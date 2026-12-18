@@ -87,16 +87,20 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
     bool completed = false;
     const bool preserve = !saved.value("files").toMap().isEmpty();
     auto files = saved.value("files").toMap();
+    const auto persist = [&] {
+        saved.insert("files", files);
+        QSaveFile state(checkpoint);
+        if (QDir().mkpath(profile) && state.open(QIODevice::WriteOnly)) {
+            QDataStream out(&state);
+            out.setVersion(QDataStream::Qt_6_0);
+            out << saved;
+            return out.status() == QDataStream::Ok && state.commit();
+        }
+        return false;
+    };
     const auto finish = qScopeGuard([&] {
         if (!completed && (stop.stop_requested() ? keep && keep->load() : preserve) && !files.empty()) {
-            saved.insert("files", files);
-            QSaveFile state(checkpoint);
-            if (QDir().mkpath(profile) && state.open(QIODevice::WriteOnly)) {
-                QDataStream out(&state);
-                out.setVersion(QDataStream::Qt_6_0);
-                out << saved;
-                if (out.status() == QDataStream::Ok && state.commit()) return;
-            }
+            if (persist()) return;
             qWarning("Could not save split checkpoint. Local pieces retained.");
             return;
         }
@@ -129,17 +133,26 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
         qint64 written = 0;
         if (files.contains(number)) {
             const auto entry = files.value(number).toMap();
-            written = entry.value("bytes").toLongLong();
+            // An unclean exit leaves the active part without a final change stamp.
+            // A preallocated length is only an upper bound, never proof of progress.
+            const auto active = entry.value("active").toByteArray();
+            written = active.isEmpty() ? entry.value("bytes").toLongLong() : QFileInfo(output).size();
             const auto version = detail::fileVersion(local);
-            if (version.empty() || version != entry.value("version").toByteArray().toStdString() ||
+            if (version.empty() || (active.isEmpty() && version != entry.value("version").toByteArray().toStdString()) ||
                 written < 0 || written > part.bytes || fs::hard_link_count(local) != 1 ||
                 !output.open(QIODevice::ReadWrite | QIODevice::ExistingOnly | QIODevice::Unbuffered) ||
+                (!active.isEmpty() && detail::fileIdentity(output) != active.toStdString()) ||
                 output.size() < written || output.size() > part.bytes || !source.seek(part.offset)) return false;
             for (qint64 offset = 0; offset < written;) {
                 if (stop.stop_requested()) return false;
                 const auto n = std::min<qint64>(written - offset, data.size());
-                if (source.read(data.data(), n) != n || output.read(compare.data(), n) != n ||
-                    std::memcmp(data.data(), compare.data(), size_t(n))) return false;
+                if (source.read(data.data(), n) != n || output.read(compare.data(), n) != n) return false;
+                if (std::memcmp(data.data(), compare.data(), size_t(n))) {
+                    if (active.isEmpty()) return false;
+                    written = offset;
+                    if (!output.seek(offset)) return false;
+                    break;
+                }
                 offset += n;
                 if (progress) progress(*item, Phase::checking, double(offset) / written);
             }
@@ -152,6 +165,12 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
             files.insert(number, QVariantMap{{"bytes", written},
                 {"version", QByteArray::fromStdString(detail::fileVersion(local))}});
         });
+        if (written < part.bytes) {
+            const auto id = detail::fileIdentity(output);
+            if (id.empty()) return false;
+            files.insert(number, QVariantMap{{"active", QByteArray::fromStdString(id)}});
+            if (!persist()) return false;
+        }
         if (progress && written < part.bytes) progress(*item, Phase::cutting, double(written) / part.bytes);
         for (auto& pos = written; pos < part.bytes;) {
             if (stop.stop_requested()) return false;

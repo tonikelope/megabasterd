@@ -3018,14 +3018,21 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             const auto pathToSplit = std::filesystem::path(resumePath.toStdU16String());
             const auto makeParts = [&] { return prepareUploadParts(inspectUploads({pathToSplit}), 4 * 1048576 + 1, 0, {}, {}); };
             for (const bool keep : {false, true}) {
+                if (keep) {
+                    QProcess child;
+                    child.start(QCoreApplication::applicationFilePath(), {"--interrupt-cut", resumePath});
+                    if (!child.waitForFinished(15000) || child.exitCode() != 42) return false;
+                }
                 auto splitPlan = makeParts();
                 core::StopSource halt;
                 auto keepPieces = std::make_shared<std::atomic_bool>(keep);
+                double resumed = -1;
                 auto resultCut = cleanup::prepare(splitPlan, true, false, false, halt.get_token(),
                     [&](const UploadItem&, cleanup::Phase phase, double fraction) {
+                        if (phase == cleanup::Phase::cutting && resumed < 0) resumed = fraction;
                         if (phase == cleanup::Phase::cutting && fraction > 0 && fraction < 1) halt.request_stop();
                     }, keepPieces);
-                if (resultCut || splitPlan.error != PlanError::cancelled || !QFile::exists(resumePath)) return false;
+                if ((keep && resumed <= 0) || resultCut || splitPlan.error != PlanError::cancelled || !QFile::exists(resumePath)) return false;
                 const auto dirs = QDir(splitFolder.path()).entryList(QDir::Dirs | QDir::Hidden | QDir::NoDotAndDotDot);
                 if (dirs.size() != int(keep)) return false;
             }
@@ -6426,6 +6433,18 @@ int main(int argc, char* argv[])
         return dlc_test::verify() ? EXIT_SUCCESS : EXIT_FAILURE;
     }
     const QGuiApplication application{argc, argv};
+    if (argc == 3 && application.arguments().at(1) == "--interrupt-cut") {
+        using namespace mb2::mega_service;
+        namespace cleanup = mb2::desktop::cleanup;
+        const auto input = std::filesystem::path(application.arguments().at(2).toStdU16String());
+        auto plan = prepareUploadParts(inspectUploads({input}), 4 * 1048576 + 1, 0, {}, {});
+        (void)cleanup::prepare(plan, true, false, false, {},
+            [](const UploadItem&, cleanup::Phase phase, double fraction) {
+                if (phase == cleanup::Phase::cutting && fraction > 0 && fraction < 1)
+                    std::_Exit(42); // Skip all guards, including the normal checkpoint.
+            });
+        return EXIT_FAILURE;
+    }
     if (argc == 5 && application.arguments().at(1) == "--wait-links")
         return mb2::desktop::AccountTest::waitLoopback(application.arguments().at(2), application.arguments().at(3),
                                                        application.arguments().at(4).toInt())

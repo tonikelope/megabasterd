@@ -6,6 +6,7 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#include <io.h>
 #else
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -72,6 +73,25 @@ std::string version(const fs::path& path, const std::string* remove, std::string
 
 std::string fileVersion(const fs::path& path) {
     return version(path, nullptr);
+}
+
+std::string fileIdentity(QFile& file) {
+    const auto fd = file.handle();
+    if (fd < 0) return {};
+#ifdef Q_OS_WIN
+    const auto h = reinterpret_cast<HANDLE>(_get_osfhandle(fd));
+    BY_HANDLE_FILE_INFORMATION info{};
+    if (GetFileType(h) != FILE_TYPE_DISK || !GetFileInformationByHandle(h, &info) ||
+        info.nNumberOfLinks != 1 || (info.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) ||
+        (!info.nFileIndexLow && !info.nFileIndexHigh)) return {};
+    const quint64 stable[] = {info.dwVolumeSerialNumber, info.nFileIndexHigh, info.nFileIndexLow,
+        info.ftCreationTime.dwLowDateTime, info.ftCreationTime.dwHighDateTime};
+#else
+    struct stat s{};
+    if (fstat(fd, &s) || !S_ISREG(s.st_mode) || s.st_nlink != 1 || !s.st_ino) return {};
+    const quint64 stable[] = {quint64(s.st_dev), quint64(s.st_ino)};
+#endif
+    return digest(stable);
 }
 
 bool removeVersion(const fs::path& path, const std::string& expected) {
