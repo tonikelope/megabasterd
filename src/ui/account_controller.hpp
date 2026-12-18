@@ -133,6 +133,8 @@ public:
     [[nodiscard]] bool canAppend() const;
     QString planningMessage() const { return planningMessage_; }
     Q_INVOKABLE void cancelPreparation(bool keepParts = false) {
+        if (planningStop_.stop_requested()) return;
+        if (!shuttingDown_ && activeCut_) queue_->abandonCut(activeCut_);
         if (keepParts_) keepParts_->store(keepParts);
         planningStop_.request_stop();
     }
@@ -349,6 +351,7 @@ private:
     bool preparing_ = false;
     QString planningMessage_;
     cleanup::Keep keepParts_;
+    const void* activeCut_ = nullptr;
     core::StopSource planningStop_;
     bool refreshPending_ = false;
     bool uploading_ = false;

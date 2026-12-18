@@ -80,6 +80,7 @@ struct UploadReports {
 };
 
 struct SplitDraft {
+    std::map<std::filesystem::path, std::string> versions;
     std::vector<UploadRecord> records;
     QSet<QByteArray> frozen;
     bool removeOriginal = false;

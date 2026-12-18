@@ -962,6 +962,7 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
         // after the worker finishes, since other jobs can reserve space.
         preparing_ = true;
         const auto token = planningStop_.get_token();
+        activeCut_ = batch.get();
         auto saved = queue_->reserveParts(batch.get(), plan.items, owners, batch->fromRoot, batch->share,
                                           batch->removeOriginal, batch->removeUploaded);
         queue_->cutter_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, token, saved, keep = keepParts_] {
@@ -972,7 +973,10 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
             batch->split = false;
             QMetaObject::invokeMethod(queue, [guard, queue, batch] {
                 queue->cuttingBytes_.remove(batch.get());
-                if (guard) guard->finishPlan(batch);
+                if (guard) {
+                    guard->activeCut_ = nullptr;
+                    guard->finishPlan(batch);
+                }
                 queue->abandonCut(batch.get());
             }, Qt::QueuedConnection);
         });

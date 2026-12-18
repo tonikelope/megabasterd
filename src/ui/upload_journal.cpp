@@ -1,5 +1,6 @@
 #include "upload_journal.hpp"
 #include "upload_cleanup.hpp"
+#include "file_revision.hpp"
 #include "upload_imports.hpp"
 #include "video_metadata.hpp"
 #include "persistence/sqlite_support.hpp"
@@ -580,11 +581,21 @@ void UploadJournal::saveCut(const SplitDraft& draft)
     std::lock_guard lock(state_->mutex);
     const auto* key = state_->key();
     const auto id = draft.records.front()->id;
+    std::map<std::filesystem::path, std::string> versions;
     Buffer clear;
     QDataStream out(&clear.data, QIODevice::WriteOnly);
     out.setVersion(QDataStream::Qt_6_0);
     out << quint32(0x43555431) << id << draft.removeOriginal << draft.removeUploaded << quint32(draft.records.size());
     for (const auto& job : draft.records) {
+        const auto& file = job->file;
+        if (file.generatedText.empty()) {
+            auto [it, inserted] = versions.try_emplace(file.source);
+            if (inserted) it->second = detail::fileVersion(file.source);
+            require(!it->second.empty());
+            out << QByteArray::fromStdString(it->second);
+        } else {
+            out << QByteArray{};
+        }
         out << job->id << draft.frozen.contains(job->id) << pack(*job, job->id, key);
         require(out.status() == QDataStream::Ok && clear.data.size() <= 256 * 1024 * 1024);
     }
@@ -619,9 +630,15 @@ std::vector<SplitDraft> UploadJournal::cuts()
         for (quint32 i = 0; i < count; ++i) {
             QByteArray id, data;
             bool frozen = false;
-            in >> id >> frozen >> data;
+            QByteArray version;
+            in >> version >> id >> frozen >> data;
             require(in.status() == QDataStream::Ok && (i || id == batch));
             draft.records.push_back(unpack(id, reinterpret_cast<const unsigned char*>(data.constData()), int(data.size()), false, key));
+            const auto& file = draft.records.back()->file;
+            if (file.generatedText.empty()) {
+                require(!version.isEmpty());
+                draft.versions.emplace(file.source, version.toStdString());
+            }
             if (frozen) draft.frozen.insert(id);
         }
         require(in.atEnd());

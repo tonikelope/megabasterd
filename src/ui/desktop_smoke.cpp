@@ -3762,7 +3762,11 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
             UploadQueue queue(nullptr);
             queue.openJournal(path);
             if (!wait([&] { return !queue.restoring(); }) || queue.count() != 2 || !queue.hasFrozen() ||
-                !queue.storageWarning().isEmpty() || !UploadJournal(path).cuts().empty()) return reject(__LINE__);
+                !queue.storageWarning().isEmpty() || !UploadJournal(path).cuts().empty()) {
+                qWarning() << "Recovered split pass" << pass << "count" << queue.count() << "frozen" << queue.hasFrozen()
+                           << "restoring" << queue.restoring() << "warning" << queue.storageWarning();
+                return reject(__LINE__);
+            }
             QByteArray joined;
             for (const auto& record : UploadJournal(path).restore()) {
                 QFile part(QString::fromStdU16String(record->file.source.u16string()));
@@ -3773,6 +3777,20 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
             if (joined != expected || !QFile::exists(input)) return reject(__LINE__);
         }
         UploadJournal(path).erase(draft.frozen.values());
+        for (const auto& job : draft.records) {
+            if (!QFile::remove(input + QString::fromStdString(job->file.part.suffix()))) return reject(__LINE__);
+        }
+        draft.removeOriginal = true;
+        UploadJournal(path).saveCut(draft);
+        const auto local = std::filesystem::path(input.toStdU16String());
+        const auto timestamp = std::filesystem::last_write_time(local);
+        if (!QFile::rename(input, input + ".old") || !QFile::copy(input + ".old", input)) return reject(__LINE__);
+        std::filesystem::last_write_time(local, timestamp);
+        UploadQueue changed(nullptr);
+        changed.openJournal(path);
+        if (!wait([&] { return !changed.restoring(); }) || changed.count() ||
+            changed.storageWarning().isEmpty() || !QFile::exists(input) || !UploadJournal(path).cuts().empty())
+            return reject(__LINE__);
     }
     // A resumed pending sibling must not start items frozen before an exit or session loss.
     {

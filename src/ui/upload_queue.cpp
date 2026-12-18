@@ -2,6 +2,7 @@
 #include <map>
 #include "persistence/transfer_store.hpp"
 #include "upload_cleanup.hpp"
+#include "file_revision.hpp"
 #include <QCoreApplication>
 #include "desktop_preferences.hpp"
 #include "link_clipboard.hpp"
@@ -366,6 +367,18 @@ void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& p
     for (auto& draft : cuts) {
         if (recoveryClosing_.load()) break;
         const auto id = draft.records.front()->id;
+        // Never apply saved deletion permissions to a replacement of the same size and timestamp.
+        if (std::ranges::any_of(draft.versions, [](const auto& pair) {
+                return detail::fileVersion(pair.first) != pair.second;
+            })) {
+            qWarning("Split recovery rejected a changed source");
+            journal.forgetCut(id);
+            QMetaObject::invokeMethod(this, [this] {
+                storageWarning_ = tr("Some files could not be read.");
+                emit changed();
+            }, Qt::QueuedConnection);
+            continue;
+        }
         mega_service::UploadPlan plan;
         for (const auto& job : draft.records) {
             plan.items.push_back(job->file);
@@ -375,6 +388,7 @@ void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& p
                                         recoveryStop_.get_token(), progress, recoveryKeep_);
         if (recoveryClosing_.load()) break;
         if (!pending || recoveryStop_.stop_requested() || plan.error != mega_service::PlanError::none) {
+            qWarning("Split recovery interrupted, plan status %d", int(plan.error));
             journal.forgetCut(id);
             if (!recoveryStop_.stop_requested()) QMetaObject::invokeMethod(this, [this] {
                 storageWarning_ = tr("Some files could not be read.");
@@ -415,6 +429,7 @@ void UploadQueue::openJournal(QString path, std::filesystem::path historyPath)
             auto journal = std::make_unique<UploadJournal>(path);
             try { recoverCuts(*journal, progress); }
             catch (const std::exception&) {
+                qWarning("Split journal recovery failed");
                 QMetaObject::invokeMethod(this, [this] {
                     storageWarning_ = tr("The upload list could not be restored. Your saved data has been preserved.");
                     emit changed();
