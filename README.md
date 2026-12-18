@@ -49,7 +49,7 @@ The ZIP and its SHA-256 checksum are in `out/linux/`.
 On an x86-64 Linux host with Docker, build the Linux x64 ZIP first. Then run the following command from the same checkout.
 
 ```bash
-bash docker/build-arm64.sh "$PWD/out/linux/MegaBasterd2-1.0.17-Linux-x64.zip"
+bash docker/build-arm64.sh "$PWD/out/linux/MegaBasterd2-1.0.18-Linux-x64.zip"
 ```
 
 The ARM64 ZIP is in `docker/dist/`.
