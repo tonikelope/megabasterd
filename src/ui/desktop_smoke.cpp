@@ -11720,19 +11720,22 @@ int main(int argc, char* argv[])
         return fail("The existing destination changed");
     }
     mb2::desktop::TransferController reopened{database};
-    if (!waitForIdle(reopened) || reopened.rowCount() != 3 || reopened.history()->rowCount() != 3 || reopened.downloads()->rowCount() || reopened.uploads()->rowCount() != 1 || !reopened.historyMessage().isEmpty()) {
+    if (!waitForIdle(reopened)) return fail("Terminal history restoration did not settle");
+    const auto savedHistory = mb2::persistence::TransferStore{database}.recent(3);
+    const auto retryRows = static_cast<int>(std::ranges::count(savedHistory, true, &mb2::persistence::HistoryEntry::retryableDownload));
+    if (reopened.rowCount() != retryRows + 1 || reopened.history()->rowCount() != 3 || reopened.downloads()->rowCount() || reopened.uploads()->rowCount() != 1 || !reopened.historyMessage().isEmpty()) {
         return fail("The desktop did not restore terminal history");
     }
     const int upload = reopened.sourceRow(0, 2);
-    const int dest = upload ? 0 : 2;
-    if (!reopened.moveTransfer(upload, dest) || reopened.sourceRow(0, 2) != dest)
+    const int dest = upload ? 0 : retryRows;
+    if (upload < 0 || (retryRows && !reopened.moveTransfer(upload, dest)) || reopened.sourceRow(0, 2) != dest)
         return fail("Reordering finished rows corrupted the filtered model");
     reopened.dismissResult(dest);
-    if (!waitForIdle(reopened) || reopened.rowCount() != 2 || reopened.history()->rowCount() != 3 ||
+    if (!waitForIdle(reopened) || reopened.rowCount() != retryRows || reopened.history()->rowCount() != 3 ||
         reopened.uploads()->rowCount() || mb2::persistence::TransferStore{database}.visibleResults().size() != 2)
         return fail("Removing one result changed another row or its history");
     reopened.removeHistory(0);
-    if (!waitForIdle(reopened) || reopened.history()->rowCount() != 2 || reopened.rowCount() != 2 ||
+    if (!waitForIdle(reopened) || reopened.history()->rowCount() != 2 || reopened.rowCount() != retryRows ||
         mb2::persistence::TransferStore{database}.recent(3).size() != 2)
         return fail("Removing one history item changed the queue");
     reopened.recordUpload(QStringLiteral("isolated.bin"), 5, true, false, 1);
