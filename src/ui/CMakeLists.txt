@@ -351,7 +351,8 @@ if(BUILD_TESTING)
     add_test(NAME desktop.smoke COMMAND mb2_desktop_smoke "${CMAKE_CURRENT_SOURCE_DIR}/Main.qml")
     add_test(NAME desktop.i18n.es COMMAND mb2_desktop_smoke "${CMAKE_CURRENT_SOURCE_DIR}/Main.qml"
         --spanish "${CMAKE_CURRENT_BINARY_DIR}/megabasterd2_es.qm")
-    set(desktop_tests desktop.dlc desktop.smoke desktop.i18n.es)
+    add_test(NAME desktop.split.stress COMMAND mb2_desktop_smoke --stress-cuts)
+    set(desktop_tests desktop.dlc desktop.smoke desktop.i18n.es desktop.split.stress)
     find_package(Python3 QUIET COMPONENTS Interpreter)
     if(Python3_Interpreter_FOUND)
         add_test(NAME desktop.catalogs COMMAND Python3::Interpreter -B

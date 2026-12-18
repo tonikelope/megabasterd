@@ -14,18 +14,23 @@ LAYERS = {
     "ui": ("mb2_desktop_smoke",),
     "uploads": ("mb2_desktop_smoke", "mb2_slot_budget", "mb2_history_smoke", "mb2_account_smoke"),
     "network": (),
+    "stress": ("mb2_slot_budget", "mb2_smartproxy_smoke", "mb2_history_smoke", "mb2_desktop_smoke"),
     "full": (),
 }
 PATTERNS = {
     "ui": r"desktop\.(smoke|i18n\.es|tray|catalogs)",
     "uploads": r"desktop\.queue\.native|core\.slot_budget|sdk\.account|persistence\.history",
     "network": r"(smartproxy|sdk|core|megacrypter)\..*|desktop\.download\.waits",
+    "stress": r"desktop\.split\.stress|core\.slot_budget|smartproxy\.policy|persistence\.history",
     "full": ".*",
 }
 
 
 def classify(path):
     path = path.lower()
+    if path in {"tests/desktop/split_stress.hpp", "tests/mega/slot_budget.cpp",
+                "tests/smartproxy/route_policy_smoke.cpp", "tests/persistence/history_smoke.cpp"}:
+        return {"stress"}
     if path.endswith(".md"):
         return {"docs"}
     if path.startswith("src/ui/i18n/") and path.endswith(".ts"):
@@ -97,6 +102,8 @@ def main():
     tests = json.loads(subprocess.check_output([*ctest, "--show-only=json-v1"]))["tests"]
     names = {t["name"] for t in tests}
     required = set()
+    if "stress" in selected:
+        required.update(("desktop.split.stress", "core.slot_budget", "smartproxy.policy", "persistence.history"))
     if "uploads" in selected:
         required.update(PATTERNS["uploads"].replace("\\", "").split("|"))
     if "ui" in selected:

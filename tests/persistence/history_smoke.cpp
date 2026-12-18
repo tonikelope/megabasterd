@@ -9,6 +9,7 @@
 #include <iostream>
 #include <memory>
 #include <random>
+#include <set>
 #include <stdexcept>
 
 namespace {
@@ -37,6 +38,7 @@ public:
     bool cleanup()
     {
         std::error_code error;
+        fs::remove(path / "stress.sqlite", error);
         fs::remove(path / "usage.sqlite", error);
         fs::remove(path / "cancel.sqlite", error);
         fs::remove(path / "pages.sqlite", error);
@@ -361,6 +363,52 @@ void verifyPages(const fs::path& filename)
             !db.historyPage(0).older && db.historyPage(0).entries.empty(), "Bad end of history");
     db.clearHistory();
     require(db.olderLinkIds(*first.older).empty() && db.historyPage(2, first.older).entries.empty(), "Cleared history came back on a later page");
+}
+
+void verifyLifecycle(const fs::path& filename)
+{
+    std::set<std::string> history, visible;
+    std::mt19937 rng(1018);
+    int serial = 0;
+    for (int pass = 0; pass < 24; ++pass) {
+        TransferStore store(filename);
+        const auto pick = [&](const auto& rows) {
+            return *std::next(rows.begin(), rng() % rows.size());
+        };
+        for (int step = 0; step < 32; ++step) {
+            const auto operation = rng() % 32;
+            if (operation == 0) {
+                store.clearHistory();
+                history.clear();
+            } else if (operation == 1) {
+                store.dismissResults();
+                visible.clear();
+            } else if (operation < 10 && !history.empty()) {
+                const auto id = pick(history);
+                require(store.removeHistory(id), "History removal failed after reopen");
+                history.erase(id);
+            } else if (operation < 18 && !visible.empty()) {
+                const auto id = pick(visible);
+                require(store.dismissResult(id), "Result removal failed after reopen");
+                visible.erase(id);
+            } else {
+                auto id = std::to_string(++serial);
+                id.insert(0, 32 - id.size(), '0');
+                const HistoryEntry job{id, std::chrono::sys_seconds{150s}, Direction::download,
+                    rng() % 2 ? Outcome::completed : Outcome::cancelled, 0, "same.bin"};
+                require(store.record(job).inserted && !store.record(job).inserted, "Terminal event duplicated");
+                history.insert(id);
+                visible.insert(id);
+            }
+            const auto matches = [](const auto& records, const auto& expected) {
+                std::set<std::string> ids;
+                for (const auto& record : records) ids.insert(record.transferId);
+                return records.size() == ids.size() && ids == expected;
+            };
+            if (!matches(store.recent(1000), history) || !matches(store.visibleResults(), visible))
+                throw std::runtime_error("History drift seed=1018 step=" + std::to_string(pass * 32 + step));
+        }
+    }
 }
 
 void verifyHistory(const fs::path& filename)
@@ -727,6 +775,7 @@ int main()
         verifyFrozen(scratch.path / "frozen.sqlite");
         verifyEncryptedUsage(scratch.path / "usage.sqlite");
         verifyCancelledBatch(scratch.path / "cancel.sqlite");
+        verifyLifecycle(scratch.path / "stress.sqlite");
         verifyPages(scratch.path / "pages.sqlite");
         verifyHistory(scratch.path / "history.sqlite");
         verifyUploadRetries(scratch.path / "retries.sqlite");

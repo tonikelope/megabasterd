@@ -5,6 +5,7 @@
 #include <array>
 #include <chrono>
 #include <future>
+#include <random>
 #include <iostream>
 #include <optional>
 #include <stdexcept>
@@ -34,6 +35,61 @@ ProxyEndpoint endpoint(std::string_view uri, std::optional<CredentialId> credent
     auto parsed = ProxyEndpoint::parse(uri, credential);
     require(parsed.has_value(), "Expected a valid fixture endpoint");
     return std::move(*parsed);
+}
+
+void stressRoutes()
+{
+    const auto a = endpoint("http://a.test:80");
+    const auto b = endpoint("http://b.test:80");
+    const auto c = endpoint("http://c.test:80");
+    constexpr std::array outcomes{RouteOutcome::completed, RouteOutcome::cancelled,
+        RouteOutcome::proxyConnectionFailed, RouteOutcome::proxyAuthenticationRejected,
+        RouteOutcome::originRateLimited, RouteOutcome::originQuotaExceeded,
+        RouteOutcome::originTlsRejected, RouteOutcome::originIntegrityFailed, RouteOutcome::originRequestFailed};
+    for (unsigned seed = 1; seed <= 32; ++seed) {
+        RoutePolicy policy({.authorizedEndpoints = 3, .concurrentRequests = 5,
+                            .concurrentRequestsPerEndpoint = 2, .proxyCooldown = 30s});
+        std::mt19937 rng(seed);
+        std::array<std::optional<RoutePolicy::Lease>, 12> workers;
+        auto now = at;
+        bool swapped = false;
+        require(policy.replaceRoutes({a,b,c}), "Initial routes rejected");
+        for (int step = 0; step < 1000; ++step) {
+            now += std::chrono::milliseconds(rng() % 6000);
+            auto i = unsigned(rng() % workers.size());
+            if (rng() % 19 == 0) {
+                swapped = !swapped;
+                require(policy.replaceRoutes(swapped ? std::vector{c,b} : std::vector{a,b,c}), "Refresh failed");
+            }
+            if (workers[i]) {
+                if (rng() % 4) workers[i]->complete(outcomes[rng() % outcomes.size()], now);
+                workers[i].reset();
+            } else {
+                workers[i] = policy.acquire(RouteMode::requiredProxy, now, i);
+                if (workers[i]) {
+                    const auto* route = workers[i]->endpoint();
+                    require(route && (!swapped || *route != a), "Direct or retired route selected");
+                }
+            }
+            int total = 0, ca = 0, cb = 0, cc = 0;
+            for (const auto& worker : workers) if (worker) {
+                ++total;
+                const auto& route = *worker->endpoint();
+                if (route == a) ++ca;
+                else if (route == b) ++cb;
+                else if (route == c) ++cc;
+                else require(false, "Unknown route");
+            }
+            if (total > 5 || std::max({ca, cb, cc}) > 2)
+                throw std::runtime_error("Admission overflow seed=" + std::to_string(seed) + " step=" + std::to_string(step));
+        }
+        for (auto& worker : workers) worker.reset();
+        std::array<std::optional<RoutePolicy::Lease>, 5> direct;
+        for (auto& slot : direct) {
+            slot = policy.acquire(RouteMode::direct, now);
+            require(slot.has_value(), "Leaked global slot");
+        }
+    }
 }
 
 void endpointValidation()
@@ -342,6 +398,7 @@ void concurrentAdmission()
 int main()
 {
     try {
+        stressRoutes();
         endpointValidation();
         admissionAndCooldown();
         workerAffinity();

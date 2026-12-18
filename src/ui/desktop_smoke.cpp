@@ -6460,6 +6460,8 @@ namespace mb2::desktop {
 int checkDesktopTray(int argc, char** argv);
 }
 
+#include "../../tests/desktop/split_stress.hpp"
+
 int main(int argc, char* argv[])
 {
     if (argc == 3 && std::string_view(argv[1]) == "--tray")
@@ -6477,6 +6479,17 @@ int main(int argc, char* argv[])
         return dlc_test::verify() ? EXIT_SUCCESS : EXIT_FAILURE;
     }
     const QGuiApplication application{argc, argv};
+    if (argc == 2 && application.arguments().at(1) == "--stress-cuts") {
+        QTemporaryDir profile;
+        if (!profile.isValid()) return EXIT_FAILURE;
+        for (unsigned seed = 1; seed <= 64; ++seed) {
+            if (!verifyCutSchedule(seed)) {
+                std::cerr << "Cut schedule failed at seed " << seed << std::endl;
+                return EXIT_FAILURE;
+            }
+        }
+        return EXIT_SUCCESS;
+    }
     if (argc == 3 && application.arguments().at(1) == "--interrupt-cut") {
         using namespace mb2::mega_service;
         namespace cleanup = mb2::desktop::cleanup;

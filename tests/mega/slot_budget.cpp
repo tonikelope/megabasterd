@@ -4,6 +4,8 @@
 #include <atomic>
 #include <iostream>
 #include <thread>
+#include <random>
+#include <array>
 #include <vector>
 
 using mb2::core::SlotBudget;
@@ -50,6 +52,31 @@ static bool exerciseRamp() {
 
 int main() {
     if (!exerciseRamp()) return 9;
+    for (unsigned seed = 1; seed <= 32; ++seed) {
+        std::mt19937 rng(seed);
+        const int cap = 1 + int(rng() % 64);
+        auto pool = std::make_shared<SlotBudget>(cap);
+        std::array<std::unique_ptr<SlotClaim>, 16> claims;
+        std::array<int, 16> active{};
+        for (int step = 0; step < 1000; ++step) {
+            const auto i = rng() % claims.size();
+            if (!claims[i]) claims[i] = std::make_unique<SlotClaim>(pool);
+            if (rng() % 5 == 0) {
+                claims[i].reset();
+                active[i] = 0;
+            } else {
+                const int wanted = int(rng() % 65);
+                const int grant = claims[i]->update(wanted, active[i]);
+                if (grant < 0 || grant > wanted) return 13;
+                active[i] = grant;
+            }
+            int sum = 0;
+            for (int value : active) sum += value;
+            if (sum > cap) return 14;
+        }
+        for (auto& claim : claims) claim.reset();
+        if (SlotClaim(pool).update(cap, 0) != cap) return 15;
+    }
     {
         auto mixed = std::make_shared<SlotBudget>();
         mixed->setProxyLimit(SlotBudget::proxyInitial);
