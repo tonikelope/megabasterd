@@ -84,7 +84,8 @@ The script writes its tools and build products under `out/linux` by default. Cha
 The target is Ubuntu 24.04 x86-64. A desktop with X11 or Wayland and an unlocked Secret Service keyring is recommended. These runtime packages cover the display plugins on a minimal Ubuntu installation.
 
 ```bash
-sudo apt install -y unzip ca-certificates fonts-dejavu-core libfontconfig1 \
+sudo apt update &&
+sudo apt install -y unzip ca-certificates fonts-dejavu-core libfontconfig1 libasound2t64 libpulse0 libva-drm2 \
   libgtk-3-0t64 libgssapi-krb5-2 libstdc++6 libgl1 libglx0 libopengl0 libegl1 libdbus-1-3 libglib2.0-0t64 \
   libx11-6 libx11-xcb1 libxrender1 libxext6 libxi6 libxkbcommon0 libxkbcommon-x11-0 \
   libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 \

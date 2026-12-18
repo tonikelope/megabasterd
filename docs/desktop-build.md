@@ -120,7 +120,7 @@ sudo apt install -y \
   libxcb-render-util0 libxi-dev libxrender-dev libxext-dev libx11-dev \
   libwayland-client0 libwayland-cursor0 libwayland-egl1 libdbus-1-3 \
   libssl-dev libgl1 libglx0 libgtk-3-0t64 libgssapi-krb5-2 libx11-xcb1 libxcb-randr0 libxcb-shm0 libxcb-sync1 \
-  libxcb-xfixes0 libxcb-render0 fonts-dejavu-core
+  libxcb-xfixes0 libxcb-render0 fonts-dejavu-core libasound2t64 libpulse0 libva-drm2
 ```
 
 For embedded MEGA pages, install the optional WebKitGTK 4.1 runtime (libwebkit2gtk-4.1-0 on Ubuntu). The system browser remains available without it.
