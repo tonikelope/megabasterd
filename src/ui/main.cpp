@@ -35,6 +35,11 @@
 #include <QTemporaryDir>
 #include <QVariant>
 #include <QWindow>
+#ifdef Q_OS_LINUX
+#include <QCursor>
+#include <QScreen>
+#include <QSplashScreen>
+#endif
 
 #include <cstdlib>
 #include <filesystem>
@@ -108,6 +113,23 @@ int main(int argc, char* argv[])
     if (desktopIcon.availableSizes().isEmpty())
         desktopIcon = QIcon{QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/app-spade.png")};
     application.setWindowIcon(desktopIcon);
+#ifdef Q_OS_LINUX
+    std::unique_ptr<QSplashScreen> linuxSplash;
+    if (!startupCheck) {
+        auto* screen = QGuiApplication::screenAt(QCursor::pos());
+        if (!screen) screen = application.primaryScreen();
+        if (screen) {
+            const auto icon = desktopIcon.pixmap(QSize(188, 188), screen->devicePixelRatio());
+            if (!icon.isNull()) {
+                linuxSplash = std::make_unique<QSplashScreen>(
+                    screen, icon, Qt::Tool | Qt::WindowDoesNotAcceptFocus | Qt::WindowTransparentForInput);
+                linuxSplash->setAttribute(Qt::WA_ShowWithoutActivating);
+                linuxSplash->show();
+                linuxSplash->repaint();
+            }
+        }
+    }
+#endif
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
     const int tamil = QFontDatabase::addApplicationFont(
@@ -382,6 +404,18 @@ int main(int argc, char* argv[])
         QObject::connect(account.uploadQueue(), &mb2::desktop::UploadQueue::throughputChanged, &trayUpdate, scheduleTray);
         QObject::connect(&preferences, &Languages::languageChanged, &trayUpdate, scheduleTray);
         refreshTray();
+#ifdef Q_OS_LINUX
+        if (linuxSplash) {
+            const auto closeSplash = [&linuxSplash] { linuxSplash.reset(); };
+            QObject::connect(static_cast<QQuickWindow*>(window), &QQuickWindow::frameSwapped, window, closeSplash,
+                             Qt::ConnectionType(Qt::QueuedConnection | Qt::SingleShotConnection));
+            QObject::connect(window, &QWindow::visibilityChanged, window,
+                             [closeSplash](QWindow::Visibility visibility) {
+                if (visibility == QWindow::Hidden || visibility == QWindow::Minimized) closeSplash();
+            });
+            QTimer::singleShot(3000, window, closeSplash);
+        }
+#endif
 #ifdef Q_OS_WIN
         // The native launcher is visible until the first Qt frame. The timer
         // covers a minimized or occluded window which never swaps a frame.
