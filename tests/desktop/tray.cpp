@@ -54,7 +54,10 @@ struct TrayTest {
         };
         TestWindow host;
         // No real profile, interactive menu, notifications or user input.
-        host.setFlags(Qt::Tool | Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus);
+        // Match the framed ApplicationWindow. A frameless maximized tool can cover
+        // the whole monitor on Windows, so Qt reports it as fullscreen on restore.
+        host.setFlags(Qt::Tool | Qt::WindowTitleHint | Qt::WindowSystemMenuHint |
+                      Qt::WindowMinMaxButtonsHint | Qt::WindowCloseButtonHint | Qt::WindowDoesNotAcceptFocus);
         host.setOpacity(0);
         host.resize(40, 40);
         DesktopTray tray(&host);
@@ -126,8 +129,13 @@ struct TrayTest {
         if (!waitVisible(host, true) || !remembered) return fail(__LINE__);
         host.showMinimized();
         if (!waitVisible(host, false)) return fail(__LINE__);
+        const bool beforeRestore = tray.restoreMaximized_;
         icon->activated(QSystemTrayIcon::Trigger);
-        if (!waitVisible(host, true, true) || host.windowState() != Qt::WindowMaximized) return fail(__LINE__);
+        if (!waitVisible(host, true, true) || host.windowState() != Qt::WindowMaximized) {
+            qWarning() << "Tray restore" << beforeRestore << tray.restoreMaximized_ << host.isVisible()
+                       << host.windowStates() << tray.hiddenByTray_;
+            return fail(__LINE__);
+        }
         host.close();
         if (!waitVisible(host, false) || host.attempts) return fail(__LINE__);
         icon->activated(QSystemTrayIcon::DoubleClick);
