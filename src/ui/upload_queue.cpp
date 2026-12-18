@@ -83,6 +83,8 @@ UploadQueue::UploadQueue(QObject* parent) : QAbstractListModel(parent)
 
 UploadQueue::~UploadQueue()
 {
+    recoveryClosing_.store(true);
+    recoveryStop_.request_stop();
     inspectionStop_.request_stop();
     planner_.waitForDone();
     cutter_.waitForDone();
@@ -352,17 +354,72 @@ static QString remoteJobPath(const mega_service::UploadItem& file)
     return QString::fromStdString(mega_service::canonicalUploadName(file.remoteDirectory)) + u'/' + remoteName(file);
 }
 
+void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& progress)
+{
+    auto cuts = journal.cuts();
+    if (cuts.empty()) return;
+    QMetaObject::invokeMethod(this, [this] {
+        recoveringCut_ = true;
+        allocationMessage_ = tr("Preparing files…");
+        emit allocationChanged();
+    }, Qt::QueuedConnection);
+    for (auto& draft : cuts) {
+        if (recoveryClosing_.load()) break;
+        const auto id = draft.records.front()->id;
+        mega_service::UploadPlan plan;
+        for (const auto& job : draft.records) {
+            plan.items.push_back(job->file);
+            if (job->file.part.count > 1) progress(job->file, cleanup::Phase::waiting, 0);
+        }
+        auto pending = cleanup::prepare(plan, true, draft.removeOriginal, draft.removeUploaded,
+                                        recoveryStop_.get_token(), progress, recoveryKeep_);
+        if (recoveryClosing_.load()) break;
+        if (!pending || recoveryStop_.stop_requested() || plan.error != mega_service::PlanError::none) {
+            journal.forgetCut(id);
+            if (!recoveryStop_.stop_requested()) QMetaObject::invokeMethod(this, [this] {
+                storageWarning_ = tr("Some files could not be read.");
+                emit changed();
+            }, Qt::QueuedConnection);
+            continue;
+        }
+        std::vector<std::function<bool()>> retire;
+        for (size_t i = 0; i < plan.items.size(); ++i) {
+            auto job = std::make_shared<SavedUpload>(*draft.records.at(i));
+            job->file = std::move(plan.items[i]);
+            if (job->file.retireOriginal) retire.push_back(std::move(job->file.retireOriginal));
+            draft.records[i] = std::move(job);
+        }
+        journal.append(draft.records, draft.frozen, {}, id);
+        cleanup::accept(pending);
+        for (const auto& action : retire) {
+            bool removed = false;
+            try { removed = action(); } catch (const std::exception&) {}
+            if (!removed) QMetaObject::invokeMethod(this, [this] {
+                storageWarning_ = QCoreApplication::translate("UploadOptions", "Local file kept");
+                emit changed();
+            }, Qt::QueuedConnection);
+        }
+    }
+}
+
 void UploadQueue::openJournal(QString path, std::filesystem::path historyPath)
 {
     if (durable_ || stopping_ || path.isEmpty()) return;
     durable_ = restoring_ = true;
     trackResults_ = !historyPath.empty();
     emit changed();
-    storage_.start([this, path = std::move(path), historyPath = std::move(historyPath)] {
+    storage_.start([this, path = std::move(path), historyPath = std::move(historyPath), progress = splitProgress()] {
         std::vector<UploadRecord> saved;
         QSet<QByteArray> frozen;
         try {
             auto journal = std::make_unique<UploadJournal>(path);
+            try { recoverCuts(*journal, progress); }
+            catch (const std::exception&) {
+                QMetaObject::invokeMethod(this, [this] {
+                    storageWarning_ = tr("The upload list could not be restored. Your saved data has been preserved.");
+                    emit changed();
+                }, Qt::QueuedConnection);
+            }
             saved = journal->restore(&frozen);
             // A crash can land between the history commit and the journal erase.
             // Only a matching terminal upload can retire a started job.
@@ -380,6 +437,11 @@ void UploadQueue::openJournal(QString path, std::filesystem::path historyPath)
         } catch (const std::exception&) {}
         const bool ok = journal_ != nullptr;
         QMetaObject::invokeMethod(this, [this, saved = std::move(saved), frozen = std::move(frozen), ok] {
+            if (recoveringCut_) {
+                recoveringCut_ = false;
+                allocationMessage_.clear();
+                emit allocationChanged();
+            }
             restoring_ = false;
             if (!ok) {
                 storageWarning_ = tr("The upload list could not be restored. Your saved data has been preserved.");
@@ -587,7 +649,7 @@ void UploadQueue::setLimit(int limit, int globalSlots)
 }
 
 void UploadQueue::enqueue(std::vector<mega_service::UploadItem> jobs, const QList<AccountController*>& accounts,
-                          bool shareAfterUpload, bool cloudRoot, cleanup::Pending parts)
+                          bool shareAfterUpload, bool cloudRoot, cleanup::Pending parts, const void* batch)
 {
     if (jobs.empty() || stopping_) return;
     if (!durable_) cleanup::accept(parts);
@@ -621,8 +683,12 @@ void UploadQueue::enqueue(std::vector<mega_service::UploadItem> jobs, const QLis
     }
     endInsertRows();
     persist([this, added = std::move(added), frozenIds = std::move(frozenIds),
-             retire = std::move(retire), parts = std::move(parts)](auto& journal) {
-        journal.append(added, frozenIds);
+             retire = std::move(retire), parts = std::move(parts), cut = activeCuts_.take(batch)](auto& journal) {
+        try { journal.append(added, frozenIds, {}, cut); }
+        catch (...) {
+            if (!cut.isEmpty()) journal.forgetCut(cut);
+            throw;
+        }
         // Only a committed batch owns the pieces. Until then the preparation
         // guard can roll them back if their source and identities still match.
         cleanup::accept(parts);

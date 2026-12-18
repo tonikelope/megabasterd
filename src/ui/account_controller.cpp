@@ -962,21 +962,24 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
         // after the worker finishes, since other jobs can reserve space.
         preparing_ = true;
         const auto token = planningStop_.get_token();
-        queue_->reserveParts(batch.get(), plan.items, owners);
-        queue_->cutter_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, token, keep = keepParts_] {
+        auto saved = queue_->reserveParts(batch.get(), plan.items, owners, batch->fromRoot, batch->share,
+                                          batch->removeOriginal, batch->removeUploaded);
+        queue_->cutter_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, token, saved, keep = keepParts_] {
             try {
+                if (saved.valid()) saved.get();
                 batch->pending = cleanup::prepare(batch->plan, true, batch->removeOriginal, batch->removeUploaded, token, batch->progress, keep);
             } catch (const std::exception&) { batch->plan = {PlanError::unreadable}; }
             batch->split = false;
             QMetaObject::invokeMethod(queue, [guard, queue, batch] {
                 queue->cuttingBytes_.remove(batch.get());
                 if (guard) guard->finishPlan(batch);
+                queue->abandonCut(batch.get());
             }, Qt::QueuedConnection);
         });
         return;
     } else {
         planningMessage_.clear();
-        queue_->enqueue(std::move(plan.items), owners, batch->share, batch->fromRoot, std::move(batch->pending));
+        queue_->enqueue(std::move(plan.items), owners, batch->share, batch->fromRoot, std::move(batch->pending), batch.get());
     }
     emit stateChanged();
 }

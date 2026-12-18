@@ -3709,7 +3709,7 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
             return reject(__LINE__);
         QObject::disconnect(reorder);
         persistence::sqlite::execute(db.get(), "DROP TRIGGER reject_batch");
-        if (queue->count() != 1 || QFile::exists(a) || QFile::exists(b)) {
+        if (queue->count() != 1 || !UploadJournal(path).cuts().empty() || QFile::exists(a) || QFile::exists(b)) {
             std::cerr << "Rejected batch left " << queue->count() - 1 << " unsaved rows and "
                       << int(QFile::exists(a)) + int(QFile::exists(b)) << " staged parts\n";
             return reject(__LINE__);
@@ -3729,6 +3729,50 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
             !usageMatches() || !QFile::remove(a) || !QFile::remove(b)) return reject(__LINE__);
         std::cout << "Staged uploads (" << (automatic ? "automatic" : "manual")
                   << "): rejected journal append rolled back parts, kept older job and accepted retry\n";
+    }
+    // A terminated process leaves an encrypted plan and an unfinished local piece.
+    // Reopen the real queue twice to rule out duplicate promotion on startup.
+    {
+        using namespace mega_service;
+        const auto input = dir.filePath("recover-cut.bin");
+        QFile source(input);
+        const QByteArray expected(6 * 1048576 + 1, 'r');
+        if (!source.open(QIODevice::NewOnly | QIODevice::WriteOnly) || source.write(expected) != expected.size())
+            return reject(__LINE__);
+        source.close();
+        auto plan = prepareUploadParts(inspectUploads({std::filesystem::path(input.toStdU16String())}),
+                                       4 * 1048576 + 1, 0, {}, {});
+        SplitDraft draft;
+        for (auto& item : plan.items) {
+            auto job = std::make_shared<SavedUpload>();
+            job->id = QUuid::createUuid().toRfc4122().toHex();
+            job->identity = 3;
+            job->destination = 17;
+            job->folder = "/fixture";
+            job->file = std::move(item);
+            draft.frozen.insert(job->id);
+            draft.records.push_back(job);
+        }
+        if (draft.records.size() != 2) return reject(__LINE__);
+        UploadJournal(path).saveCut(draft);
+        QProcess child;
+        child.start(QCoreApplication::applicationFilePath(), {"--interrupt-cut", input});
+        if (!child.waitForFinished(15000) || child.exitCode() != 42) return reject(__LINE__);
+        for (int pass = 0; pass < 2; ++pass) {
+            UploadQueue queue(nullptr);
+            queue.openJournal(path);
+            if (!wait([&] { return !queue.restoring(); }) || queue.count() != 2 || !queue.hasFrozen() ||
+                !queue.storageWarning().isEmpty() || !UploadJournal(path).cuts().empty()) return reject(__LINE__);
+            QByteArray joined;
+            for (const auto& record : UploadJournal(path).restore()) {
+                QFile part(QString::fromStdU16String(record->file.source.u16string()));
+                if (record->destination != 17 || record->identity != 3 || record->folder != "/fixture" ||
+                    !draft.frozen.contains(record->id) || !part.open(QIODevice::ReadOnly)) return reject(__LINE__);
+                joined += part.readAll();
+            }
+            if (joined != expected || !QFile::exists(input)) return reject(__LINE__);
+        }
+        UploadJournal(path).erase(draft.frozen.values());
     }
     // A resumed pending sibling must not start items frozen before an exit or session loss.
     {

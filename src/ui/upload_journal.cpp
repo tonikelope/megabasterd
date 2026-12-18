@@ -475,6 +475,7 @@ struct UploadJournal::State {
         require(sodium_init() >= 0);
         db::execute(handle(), "PRAGMA synchronous=FULL; PRAGMA secure_delete=ON; PRAGMA foreign_keys=ON;"
             "CREATE TABLE IF NOT EXISTS vault(id INTEGER PRIMARY KEY CHECK(id=1),key_id TEXT NOT NULL);"
+            "CREATE TABLE IF NOT EXISTS pending_cuts(id TEXT PRIMARY KEY,data BLOB NOT NULL);"
             "CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, position INTEGER NOT NULL,"
             " started INTEGER NOT NULL DEFAULT 0 CHECK(started IN(0,1)), data BLOB NOT NULL);"
             "CREATE INDEX IF NOT EXISTS jobs_position ON jobs(position);"
@@ -500,7 +501,7 @@ struct UploadJournal::State {
     }
     bool empty()
     {
-        auto check = db::prepare(handle(), "SELECT EXISTS(SELECT 1 FROM jobs)");
+        auto check = db::prepare(handle(), "SELECT EXISTS(SELECT 1 FROM jobs) OR EXISTS(SELECT 1 FROM pending_cuts)");
         require(sqlite3_step(check.get()) == SQLITE_ROW);
         return sqlite3_column_int(check.get(), 0) == 0;
     }
@@ -571,13 +572,90 @@ std::vector<UploadRecord> UploadJournal::restore(QSet<QByteArray>* frozen)
     return entries;
 }
 
+// Bind the entire plan, including deletion permissions, to a single authenticated
+// envelope. Keep it separate from runnable jobs until every part is ready.
+void UploadJournal::saveCut(const SplitDraft& draft)
+{
+    require(!draft.records.empty() && draft.records.size() <= maxEntries);
+    std::lock_guard lock(state_->mutex);
+    const auto* key = state_->key();
+    const auto id = draft.records.front()->id;
+    Buffer clear;
+    QDataStream out(&clear.data, QIODevice::WriteOnly);
+    out.setVersion(QDataStream::Qt_6_0);
+    out << quint32(0x43555431) << id << draft.removeOriginal << draft.removeUploaded << quint32(draft.records.size());
+    for (const auto& job : draft.records) {
+        out << job->id << draft.frozen.contains(job->id) << pack(*job, job->id, key);
+        require(out.status() == QDataStream::Ok && clear.data.size() <= 256 * 1024 * 1024);
+    }
+    const auto blob = sealBuffer(clear, key);
+    auto stmt = db::prepare(state_->handle(), "INSERT INTO pending_cuts(id,data) VALUES(?,?)");
+    db::bindText(stmt.get(), 1, view(id));
+    db::check(sqlite3_bind_blob(stmt.get(), 2, blob.constData(), int(blob.size()), SQLITE_TRANSIENT), "Save cut");
+    done(stmt.get());
+}
+
+std::vector<SplitDraft> UploadJournal::cuts()
+{
+    std::lock_guard lock(state_->mutex);
+    auto query = db::prepare(state_->handle(), "SELECT id,data FROM pending_cuts ORDER BY rowid");
+    std::vector<SplitDraft> drafts;
+    int result;
+    while ((result = sqlite3_step(query.get())) == SQLITE_ROW) {
+        const auto* key = state_->key();
+        const auto size = sqlite3_column_bytes(query.get(), 1);
+        const auto* blob = static_cast<const unsigned char*>(sqlite3_column_blob(query.get(), 1));
+        require(blob && size > nonceBytes + tagBytes && size <= 256 * 1024 * 1024 + nonceBytes + tagBytes);
+        Buffer clear;
+        clear.data.resize(size - nonceBytes - tagBytes);
+        require(!crypto_secretbox_open_easy(clear.raw(), blob + nonceBytes, size - nonceBytes, blob, key));
+        QDataStream in(clear.data);
+        in.setVersion(QDataStream::Qt_6_0);
+        auto& draft = drafts.emplace_back();
+        quint32 tag = 0, count = 0;
+        QByteArray batch;
+        in >> tag >> batch >> draft.removeOriginal >> draft.removeUploaded >> count;
+        require(tag == 0x43555431 && batch.toStdString() == db::readText(query.get(), 0) && count && count <= maxEntries);
+        for (quint32 i = 0; i < count; ++i) {
+            QByteArray id, data;
+            bool frozen = false;
+            in >> id >> frozen >> data;
+            require(in.status() == QDataStream::Ok && (i || id == batch));
+            draft.records.push_back(unpack(id, reinterpret_cast<const unsigned char*>(data.constData()), int(data.size()), false, key));
+            if (frozen) draft.frozen.insert(id);
+        }
+        require(in.atEnd());
+    }
+    require(result == SQLITE_DONE);
+    return drafts;
+}
+
+static void deleteCut(sqlite3* handle, const QByteArray& id)
+{
+    auto stmt = db::prepare(handle, "DELETE FROM pending_cuts WHERE id=?");
+    db::bindText(stmt.get(), 1, view(id));
+    done(stmt.get());
+}
+
+void UploadJournal::forgetCut(const QByteArray& id)
+{
+    std::lock_guard lock(state_->mutex);
+    deleteCut(state_->handle(), id);
+    if (state_->empty()) {
+        state_->secret = {};
+        const auto status = platform::eraseCredential(state_->credential());
+        require(status == platform::CredentialStatus::success || status == platform::CredentialStatus::notFound);
+    }
+}
+
 void UploadJournal::append(const std::vector<UploadRecord>& entries, const QSet<QByteArray>& frozen,
-                           const QByteArray& replaceStarted)
+                           const QByteArray& replaceStarted, const QByteArray& finishedCut)
 {
     if (entries.empty()) return;
     std::lock_guard lock(state_->mutex);
     auto* handle = state_->handle();
     db::Transaction tx(handle);
+    if (!finishedCut.isEmpty()) deleteCut(handle, finishedCut);
     // Retrying before a restart can encounter the previous attempt if history
     // failed. Retire only that started job, atomically with its replacement.
     if (!replaceStarted.isEmpty()) {

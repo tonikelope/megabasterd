@@ -68,7 +68,7 @@ public:
     explicit UploadQueue(QObject* parent);
     ~UploadQueue() override;
     QAbstractItemModel* splitRows() { return &splitRows_; }
-    bool allocating() const { return bool(allocation_); }
+    bool allocating() const { return bool(allocation_) || recoveringCut_; }
     QString allocationMessage() const { return allocationMessage_; }
     Q_INVOKABLE void cancelAllocation(bool keepParts = false);
     bool inspecting() const { return inspecting_; }
@@ -127,7 +127,7 @@ public:
     Q_INVOKABLE QString retryFinished(QObject* model, const QString& id, QObject* selected, bool share);
     Q_INVOKABLE bool resumeSaved(const QString& id, QObject* selected);
     void enqueue(std::vector<mega_service::UploadItem> jobs, const QList<AccountController*>& accounts,
-                 bool shareAfterUpload = false, bool cloudRoot = false, cleanup::Pending parts = {});
+                 bool shareAfterUpload = false, bool cloudRoot = false, cleanup::Pending parts = {}, const void* batch = nullptr);
     void finished(AccountController* account, bool published, bool interrupted = false, UploadRecord recovery = {},
                   std::shared_future<bool> resultSaved = {});
     Q_INVOKABLE void copyJobVideo(const QString& id) const;
@@ -140,7 +140,9 @@ public:
     Q_INVOKABLE void suspend(bool pause);
     Q_INVOKABLE void cancelAll();
     Q_INVOKABLE void stopScheduling() {
+        if (stopping_) return;
         stopping_ = true;
+        recoveryClosing_.store(true);
         inspectionStop_.request_stop();
         cancelAllocation(true);
     }
@@ -156,6 +158,13 @@ signals:
     void restored();
 private:
     friend class AccountController;
+    QHash<const void*, QByteArray> activeCuts_;
+    bool recoveringCut_ = false;
+    core::StopSource recoveryStop_;
+    cleanup::Keep recoveryKeep_ = std::make_shared<std::atomic_bool>(true);
+    std::atomic_bool recoveryClosing_{false};
+    void abandonCut(const void* batch);
+    void recoverCuts(UploadJournal& journal, const cleanup::Progress& progress);
     QStandardItemModel splitRows_;
     cleanup::Progress splitProgress();
     imports::Resolver importResolver() const;
@@ -175,8 +184,9 @@ private:
     qint64 reserved(quint64 identity);
     QThreadPool planner_, cutter_;
     QHash<const void*, QHash<quint64, qint64>> cuttingBytes_;
-    void reserveParts(const void* batch, const std::vector<mega_service::UploadItem>& items,
-                      const QList<AccountController*>& accounts);
+    UploadStart reserveParts(const void* batch, const std::vector<mega_service::UploadItem>& items,
+                      const QList<AccountController*>& accounts, bool cloudRoot, bool share,
+                      bool removeOriginal, bool removeUploaded);
     core::StopSource inspectionStop_;
     bool inspecting_ = false;
     QString selectionText_;

@@ -79,6 +79,13 @@ struct UploadReports {
     static bool purgeEmpty(persistence::TransferStore& store);
 };
 
+struct SplitDraft {
+    std::vector<UploadRecord> records;
+    QSet<QByteArray> frozen;
+    bool removeOriginal = false;
+    bool removeUploaded = false;
+};
+
 class UploadJournal final {
 public:
     explicit UploadJournal(const QString& path);
@@ -86,8 +93,11 @@ public:
     UploadJournal(const UploadJournal&) = delete;
     UploadJournal& operator=(const UploadJournal&) = delete;
     std::vector<UploadRecord> restore(QSet<QByteArray>* frozen = nullptr);
+    void saveCut(const SplitDraft& draft);
+    std::vector<SplitDraft> cuts();
+    void forgetCut(const QByteArray& id);
     void append(const std::vector<UploadRecord>& entries, const QSet<QByteArray>& frozen = {},
-                const QByteArray& replaceStarted = {});
+                const QByteArray& replaceStarted = {}, const QByteArray& finishedCut = {});
     void setRemoval(const QByteArray& id, const std::string& version);
     void unfreeze(const QSet<QByteArray>& ids);
     void markStarted(const QByteArray& id, bool resetProgress = false);
