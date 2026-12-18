@@ -43,6 +43,7 @@
 #ifdef Q_OS_WIN
 #include <QWinEventNotifier>
 #include <qt_windows.h>
+#include "platform/windows_startup_splash.hpp"
 
 namespace {
 void signalPortableReady()
@@ -72,20 +73,6 @@ int main(int argc, char* argv[])
     application.setApplicationVersion(QStringLiteral(MB2_APPLICATION_VERSION));
     application.setOrganizationName(QStringLiteral("MegaBasterd"));
     application.setDesktopFileName(QStringLiteral("io.github.tonikelope.megabasterd2"));
-    // Give the title bar and tray the same pre-scaled frames as the executable.
-    QIcon desktopIcon{QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/app-spade.ico")};
-    if (desktopIcon.availableSizes().isEmpty())
-        desktopIcon = QIcon{QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/app-spade.png")};
-    application.setWindowIcon(desktopIcon);
-    QQuickStyle::setStyle(QStringLiteral("Basic"));
-
-    const int tamil = QFontDatabase::addApplicationFont(
-        QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/CoronaPokerSans-Tamil.ttf"));
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
-    if (tamil >= 0)
-        QFontDatabase::setApplicationFallbackFontFamilies(
-            QChar::Script_Tamil, QFontDatabase::applicationFontFamilies(tamil));
-#endif
     QTranslator translator;
     const bool startupCheck = application.arguments().contains(QStringLiteral("--check-startup"));
     std::optional<mb2::desktop::DesktopInstance> instance;
@@ -108,6 +95,28 @@ int main(int argc, char* argv[])
         }
         if (result != Result::primary) return result == Result::activated ? EXIT_SUCCESS : EXIT_FAILURE;
     }
+#ifdef Q_OS_WIN
+    std::optional<mb2::desktop::WindowsStartupSplash> installedSplash;
+    const QDir installRoot(application.applicationDirPath() + "/..");
+    if (!startupCheck && !qEnvironmentVariableIsSet("MB2_DESKTOP_READY") &&
+        installRoot.exists("unins000.exe") && installRoot.exists("LICENSE")) {
+        installedSplash.emplace(GetModuleHandleW(nullptr));
+    }
+#endif
+    // Give the title bar and tray the same pre-scaled frames as the executable.
+    QIcon desktopIcon{QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/app-spade.ico")};
+    if (desktopIcon.availableSizes().isEmpty())
+        desktopIcon = QIcon{QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/app-spade.png")};
+    application.setWindowIcon(desktopIcon);
+    QQuickStyle::setStyle(QStringLiteral("Basic"));
+
+    const int tamil = QFontDatabase::addApplicationFont(
+        QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/CoronaPokerSans-Tamil.ttf"));
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+    if (tamil >= 0)
+        QFontDatabase::setApplicationFallbackFontFamilies(
+            QChar::Script_Tamil, QFontDatabase::applicationFontFamilies(tamil));
+#endif
     std::optional<QTemporaryDir> temporary;
     if (startupCheck) {
 #ifdef Q_OS_WIN
@@ -380,6 +389,18 @@ int main(int argc, char* argv[])
             QObject::connect(static_cast<QQuickWindow*>(window), &QQuickWindow::frameSwapped, window,
                              &signalPortableReady, Qt::SingleShotConnection);
             QTimer::singleShot(3000, window, &signalPortableReady);
+        }
+        if (installedSplash) {
+            auto* quickWindow = static_cast<QQuickWindow*>(window);
+            const auto closeSplash = [&installedSplash] { installedSplash->close(); };
+            QObject::connect(quickWindow, &QQuickWindow::frameSwapped, window, closeSplash,
+                             Qt::ConnectionType(Qt::QueuedConnection | Qt::SingleShotConnection));
+            QObject::connect(window, &QWindow::visibilityChanged, window,
+                             [closeSplash](QWindow::Visibility visibility) {
+                if (visibility == QWindow::Hidden || visibility == QWindow::Minimized) closeSplash();
+            });
+            // An occluded window may not swap a frame. Never leave the splash behind.
+            QTimer::singleShot(3000, window, closeSplash);
         }
         // Avoid unpacking a second runtime when this exact build is already
         // running in our Windows session. DesktopInstance still owns the lock.

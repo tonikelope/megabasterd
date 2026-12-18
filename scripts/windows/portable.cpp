@@ -3,11 +3,13 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
+#include "../../src/ui/platform/windows_startup_splash.hpp"
 #include <compressapi.h>
 #include <objbase.h>
 #include <filesystem>
 #include <cstdio>
 #include <memory>
+#include <optional>
 #include <shlobj.h>
 #include <string_view>
 #include <algorithm>
@@ -21,13 +23,10 @@ struct Item { const wchar_t* path; int resource; DWORD size; };
 #include "portable_files.inc"
 
 
-// Show the existing multi-resolution icon before the first LZMS block is
-// expanded. A layered, non-activating window needs no disk assets or Qt.
 struct Splash {
-    HWND window = nullptr;
+    std::optional<mb2::desktop::WindowsStartupSplash> visual;
     HANDLE ready = nullptr;
     bool checking;
-    bool drawn = false;
 
     Splash(HINSTANCE image, bool check) : checking(check) {
         GUID guid{};
@@ -38,50 +37,12 @@ struct Splash {
             if (ready) SetEnvironmentVariableW(L"MB2_DESKTOP_READY", name.c_str());
         }
         SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
-        POINT point{};
-        GetCursorPos(&point);
-        MONITORINFO screen{sizeof(MONITORINFO)};
-        if (!GetMonitorInfoW(MonitorFromPoint(point, MONITOR_DEFAULTTOPRIMARY), &screen)) return;
-        const auto& rect = screen.rcWork;
-        window = CreateWindowExW(WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TRANSPARENT,
-                                 L"STATIC", L"MegaBasterd2", WS_POPUP, rect.left, rect.top, 1, 1,
-                                 nullptr, nullptr, image, nullptr);
-        if (!window) return;
-        const int size = std::clamp(MulDiv(188, static_cast<int>(GetDpiForWindow(window)), 96), 128, 256);
-        const auto icon = static_cast<HICON>(LoadImageW(image, MAKEINTRESOURCEW(1), IMAGE_ICON, size, size, 0));
-        if (!icon) return;
-        BITMAPINFO dib{};
-        dib.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-        dib.bmiHeader.biWidth = size;
-        dib.bmiHeader.biHeight = -size;
-        dib.bmiHeader.biPlanes = 1;
-        dib.bmiHeader.biBitCount = 32;
-        void* bits = nullptr;
-        const auto dc = CreateCompatibleDC(nullptr);
-        const auto bitmap = CreateDIBSection(dc, &dib, DIB_RGB_COLORS, &bits, nullptr, 0);
-        if (dc && bitmap && bits) {
-            const auto previous = SelectObject(dc, bitmap);
-            ZeroMemory(bits, static_cast<size_t>(size) * size * 4);
-            POINT pt{(rect.left + rect.right - size) / 2, (rect.top + rect.bottom - size) / 2};
-            POINT source{};
-            SIZE dimensions{size, size};
-            BLENDFUNCTION blend{AC_SRC_OVER, 0, 255, AC_SRC_ALPHA};
-            drawn = DrawIconEx(dc, 0, 0, icon, size, size, 0, nullptr, DI_NORMAL) &&
-                UpdateLayeredWindow(window, nullptr, &pt, &dimensions, dc, &source, 0, &blend, ULW_ALPHA);
-            SelectObject(dc, previous);
-        }
-        if (bitmap) DeleteObject(bitmap);
-        if (dc) DeleteDC(dc);
-        DestroyIcon(icon);
-        if (drawn && !checking) {
-            ShowWindow(window, SW_SHOWNOACTIVATE);
-            UpdateWindow(window);
-        }
+        visual.emplace(image, !checking);
     }
 
     void pump() const {
         MSG msg{};
-        while (window && PeekMessageW(&msg, window, 0, 0, PM_REMOVE)) {
+        while (visual->handle() && PeekMessageW(&msg, visual->handle(), 0, 0, PM_REMOVE)) {
             TranslateMessage(&msg);
             DispatchMessageW(&msg);
         }
@@ -100,13 +61,11 @@ struct Splash {
                 pump();
             }
         }
-        if (window) DestroyWindow(window);
-        window = nullptr;
-        return !checking || (drawn && signalled);
+        visual->close();
+        return !checking || (visual->drawn() && signalled);
     }
 
     ~Splash() {
-        if (window) DestroyWindow(window);
         if (ready) CloseHandle(ready);
     }
 };
