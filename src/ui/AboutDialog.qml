@@ -7,9 +7,18 @@ import QtQuick.Layouts
 Dialog {
     id: dialog
 
+    property var updater: null
+    property bool canRestart: false
+    signal restart()
+    readonly property string phase: updater ? updater.state : ""
+    readonly property bool hasUpdate: !!updater && !!updater.version
+    Connections {
+        target: dialog.updater
+        function onRestartRequested() { dialog.restart() }
+    }
     required property AppTheme colors
     required property real interfaceScale
-    readonly property real zoom: Math.min(interfaceScale, (Overlay.overlay.width - 30) / 720, (Overlay.overlay.height - 30) / 585)
+    readonly property real zoom: Math.min(interfaceScale, (Overlay.overlay.width - 30) / 720, (Overlay.overlay.height - 30) / 680)
     objectName: "aboutDialog"
     anchors.centerIn: Overlay.overlay
     width: 720 * zoom
@@ -85,6 +94,68 @@ Dialog {
             text: qsTr("Version %1").arg(Qt.application.version)
             font.pixelSize: Math.round(16 * dialog.zoom)
             color: dialog.colors.muted
+        }
+
+        RowLayout {
+            visible: !!dialog.updater
+            Layout.alignment: Qt.AlignHCenter
+            spacing: 10 * dialog.zoom
+            Label {
+                Layout.maximumWidth: 345 * dialog.zoom
+                wrapMode: Text.WordWrap
+                color: dialog.phase === "error" ? dialog.colors.accent : dialog.colors.text
+                font.pixelSize: Math.round(14 * dialog.zoom)
+                visible: text.length > 0
+                text: {
+                    switch (dialog.phase) {
+                    case "checking": return qsTr("Checking for updates…")
+                    case "current": return qsTr("No newer release found.")
+                    case "available": return qsTr("New version %1").arg(dialog.updater.version)
+                    case "downloading": return qsTr("Downloading %1%").arg(dialog.updater.progress)
+                    case "testing": return qsTr("Verifying startup…")
+                    case "ready": return dialog.canRestart ? qsTr("Version %1 is ready.").arg(dialog.updater.version)
+                                                           : qsTr("Finish pending tasks before restarting.")
+                    case "error": return qsTr("Update failed. Try again or visit GitHub Releases.")
+                    default: return ""
+                    }
+                }
+            }
+            AppButton {
+                colors: dialog.colors
+                font.pixelSize: Math.round(14 * dialog.zoom)
+                visible: dialog.phase !== "testing" && dialog.phase !== "installing"
+                enabled: dialog.phase !== "ready" || dialog.canRestart
+                primary: dialog.phase === "ready" || dialog.phase === "available"
+                text: {
+                    switch (dialog.phase) {
+                    case "checking": case "downloading": return qsTranslate("Main", "Cancel")
+                    case "available": return dialog.updater.automatic ? qsTr("Download update") : qsTr("Open release")
+                    case "ready": return qsTr("Install and restart")
+                    default: return qsTr("Check for updates")
+                    }
+                }
+                onClicked: {
+                    switch (dialog.phase) {
+                    case "checking": case "downloading": dialog.updater.cancel(); break
+                    case "available": if (dialog.updater.automatic) dialog.updater.download(); else dialog.updater.openRelease(); break
+                    case "ready": if (dialog.canRestart) dialog.updater.install(); break
+                    default: dialog.updater.check()
+                    }
+                }
+            }
+            AppButton {
+                colors: dialog.colors
+                visible: dialog.phase === "error"
+                text: qsTr("Open release")
+                font.pixelSize: Math.round(14 * dialog.zoom)
+                onClicked: dialog.updater.openRelease()
+            }
+        }
+        ProgressBar {
+            Layout.fillWidth: true
+            visible: dialog.phase === "downloading" || dialog.phase === "testing"
+            indeterminate: dialog.phase === "testing"
+            value: dialog.updater ? dialog.updater.progress / 100 : 0
         }
 
         Label {

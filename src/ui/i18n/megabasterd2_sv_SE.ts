@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Söker uppdateringar…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Ingen nyare version hittades.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Ny version %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Hämtar %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Kontrollerar start…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Version %1 är klar.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Slutför uppgifterna innan omstart.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Uppdateringen misslyckades. Försök igen eller besök GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Hämta uppdatering</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Visa version</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Installera och starta om</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Sök uppdateringar</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Mer MEGA, men framför allt mer BASTERD än någonsin!</translation>
         </message>

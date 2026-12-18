@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>புதுப்பிப்புகளைத் தேடுகிறது…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>புதிய பதிப்பு இல்லை.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>புதிய பதிப்பு %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>பதிவிறக்கம் %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>தொடக்கத்தைச் சரிபார்க்கிறது…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>பதிப்பு %1 தயார்.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>மீண்டும் தொடங்கும் முன் பணிகளை முடிக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>புதுப்பிப்பு தோல்வி. மீண்டும் முயலவும் அல்லது GitHub Releases பார்க்கவும்.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>புதுப்பிப்பைப் பதிவிறக்கு</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>வெளியீட்டைக் காட்டு</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>நிறுவி மீண்டும் தொடங்கு</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>புதுப்பிப்புகளைத் தேடு</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>அதிகமான MEGA, ஆனால் எல்லாவற்றிற்கும் மேலாக, முன்பை விட அதிகமான BASTERD!</translation>
         </message>

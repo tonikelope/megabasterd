@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>正在检查更新…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>没有更新的版本。</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>新版本 %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>正在下载 %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>正在验证启动…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>版本 %1 已就绪。</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>请先完成待处理任务再重启。</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>更新失败。请重试或访问 GitHub Releases。</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>下载更新</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>查看版本</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>安装并重启</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>检查更新</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>更多的MEGA,但最重要的是比以往任何时候都更多的BASTERD!</translation>
         </message>

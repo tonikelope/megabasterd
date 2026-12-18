@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Cercant actualitzacions…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>No hi ha versions més recents.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Nova versió %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Baixant %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Comprovant l’inici…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Versió %1 preparada.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Acaba les tasques pendents abans de reiniciar.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Ha fallat l’actualització. Torna-ho a provar o visita GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Baixa l’actualització</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Mostra la versió</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Instal·la i reinicia</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Cerca actualitzacions</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Més MEGA, però sobretot més BASTERD que mai!</translation>
         </message>

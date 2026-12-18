@@ -7,6 +7,7 @@
 #include "desktop_preferences.hpp"
 #include "desktop_tray.hpp"
 #include "desktop_instance.hpp"
+#include "release_update.hpp"
 #include "platform/windows_profile.hpp"
 
 #include <QDir>
@@ -143,6 +144,7 @@ int main(int argc, char* argv[])
         QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
     mb2::platform::useWindowsProfile(std::filesystem::path{credentialDirectory.toStdU16String()});
 #endif
+    mb2::desktop::ReleaseUpdate updater;
     const auto runDesktop = [&](mb2::desktop::DesktopPreferences& preferences,
                                 mb2::desktop::ProxyController& proxies,
                                 mb2::desktop::TransferController& transfers) {
@@ -183,7 +185,8 @@ int main(int argc, char* argv[])
         publicFolder.setTransferController(transfers);
         accountBook.setTransferController(transfers);
         QQmlApplicationEngine engine;
-        engine.setInitialProperties({{QStringLiteral("startupCheck"), startupCheck},
+        engine.setInitialProperties({{QStringLiteral("releaseUpdate"), QVariant::fromValue(&updater)},
+                                     {QStringLiteral("startupCheck"), startupCheck},
                                      {QStringLiteral("startMaximized"), preferences.windowMaximized()},
                                      {QStringLiteral("tamilInterface"), code == QStringLiteral("ta_IN") && tamil >= 0},
                                      {QStringLiteral("transferController"), QVariant::fromValue(&transfers)},
@@ -399,6 +402,7 @@ int main(int argc, char* argv[])
         tray.setEnabled(preferences.trayEnabled());
         QObject::connect(&preferences, &mb2::desktop::DesktopPreferences::trayEnabledChanged,
                          &tray, &mb2::desktop::DesktopTray::setEnabled);
+        QTimer::singleShot(2000, &updater, [&updater] { if (updater.state() == "idle") updater.check(); });
         return application.exec();
     };
     if (startupCheck) {
@@ -414,8 +418,16 @@ int main(int argc, char* argv[])
         mb2::desktop::ProxyController proxies;
         mb2::desktop::TransferController transfers;
         const int result = runDesktop(preferences, proxies, transfers);
-        if (result != EXIT_SUCCESS || !preferences.resetScope()) return result;
+        if (result != EXIT_SUCCESS) return result;
+        if (!preferences.resetScope() && updater.state() != "installing") return result;
         reset = preferences.resetScope();
+    }
+    if (!reset) {
+        instance.reset();
+        if (updater.restart()) return EXIT_SUCCESS;
+        QMessageBox::warning(nullptr, application.applicationDisplayName(),
+            QCoreApplication::translate("AboutDialog", "Update failed. Try again or visit GitHub Releases."));
+        return EXIT_FAILURE;
     }
     QSettings settings;
     if (mb2::desktop::resetProfile(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation),

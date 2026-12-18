@@ -19,6 +19,7 @@ Button {
     readonly property bool overflowIcon: symbol === "more" && !text.length
     property bool centerIcon: false
     property bool primary: false
+    property bool updateNotice: false
     property bool navigation: false
     property bool selected: false
 
@@ -42,6 +43,7 @@ Button {
         color: {
             if (!control.enabled)
                 return control.colors.disabledText;
+            if (control.updateNotice) return "#302100";
             if (control.primary)
                 return control.colors.accentText;
             if (control.navigation)
@@ -60,7 +62,7 @@ Button {
             : control.navigation || control.hasLabel ? 12 : (control.width - width) / 2
         visible: control.symbol.length > 0 && !control.overflowIcon
         symbol: control.symbol
-        ink: !control.enabled ? control.colors.disabledText
+        ink: control.updateNotice ? "#302100" : !control.enabled ? control.colors.disabledText
                               : control.navigation ? (control.selected ? control.colors.accent : control.colors.muted)
                                                    : control.colors.text
     }
@@ -70,6 +72,7 @@ Button {
         color: {
             if (!control.enabled)
                 return control.colors.disabled;
+            if (control.updateNotice) return control.down ? "#e4ad27" : control.hovered ? "#ffe58c" : "#ffd253";
             if (control.primary) {
                 if (control.down)
                     return control.colors.accentPressed;

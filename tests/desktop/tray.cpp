@@ -158,7 +158,7 @@ struct TrayTest {
 int checkDesktopTray(int argc, char** argv)
 {
     QApplication app(argc, argv);
-    app.setApplicationVersion(QStringLiteral("2.0.14"));
+    app.setApplicationVersion(QStringLiteral("2.0.15"));
     const auto path = app.arguments().at(2);
     QIcon icon(path);
     if (icon.availableSizes().isEmpty())

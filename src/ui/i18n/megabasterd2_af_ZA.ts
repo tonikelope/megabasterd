@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Soek tans opdaterings…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Geen nuwer weergawe gevind nie.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Nuwe weergawe %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Laai af %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Toets aanskakeling…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Weergawe %1 is gereed.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Voltooi take voor herbegin.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Opdatering het misluk. Probeer weer of besoek GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Laai opdatering af</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Sien weergawe</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Installeer en herbegin</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Soek opdaterings</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Meer MEGA, maar veral meer BASTERD as ooit!</translation>
         </message>

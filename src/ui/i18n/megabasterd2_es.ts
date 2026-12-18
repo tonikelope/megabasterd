@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Buscando actualizaciones…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>No hay versiones más recientes.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Nueva versión %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Descargando %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Comprobando el arranque…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Versión %1 lista.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Termina las tareas pendientes antes de reiniciar.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Error de actualización. Reinténtalo o visita GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Descargar actualización</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Ver versión</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Instalar y reiniciar</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Buscar actualizaciones</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>¡Más MEGA, pero sobre todo más BASTERD que nunca!</translation>
         </message>

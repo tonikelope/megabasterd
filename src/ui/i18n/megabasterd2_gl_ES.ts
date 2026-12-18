@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Buscando actualizacións…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Non hai versións máis recentes.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Nova versión %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Descargando %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Comprobando o inicio…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Versión %1 lista.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Remata as tarefas pendentes antes de reiniciar.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Fallou a actualización. Téntao de novo ou visita GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Descargar actualización</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Ver versión</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Instalar e reiniciar</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Buscar actualizacións</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Máis MEGA, pero sobre todo máis BASTERD que nunca!</translation>
         </message>

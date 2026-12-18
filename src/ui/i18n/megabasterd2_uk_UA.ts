@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Перевірка оновлень…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Новіших версій немає.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Нова версія %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Завантаження %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Перевірка запуску…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Версія %1 готова.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Завершіть завдання перед перезапуском.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Помилка оновлення. Спробуйте ще раз або відкрийте GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Завантажити оновлення</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Відкрити випуск</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Встановити й перезапустити</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Перевірити оновлення</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Більше MEGA, але перш за все більше BASTERD!</translation>
         </message>

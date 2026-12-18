@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Έλεγχος ενημερώσεων…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Δεν βρέθηκε νεότερη έκδοση.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Νέα έκδοση %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Λήψη %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Έλεγχος εκκίνησης…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Η έκδοση %1 είναι έτοιμη.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Ολοκληρώστε τις εργασίες πριν την επανεκκίνηση.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Η ενημέρωση απέτυχε. Δοκιμάστε ξανά ή δείτε το GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Λήψη ενημέρωσης</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Προβολή έκδοσης</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Εγκατάσταση και επανεκκίνηση</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Έλεγχος ενημερώσεων</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Περισσότερα MEGA, αλλά πάνω απ' όλα περισσότερα BASTERD από ποτέ!</translation>
         </message>

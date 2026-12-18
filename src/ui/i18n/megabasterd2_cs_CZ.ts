@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Hledání aktualizací…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Novější verze nenalezena.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Nová verze %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Stahování %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Ověřování spuštění…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Verze %1 je připravena.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Před restartem dokončete úlohy.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Aktualizace selhala. Zkuste to znovu nebo navštivte GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Stáhnout aktualizaci</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Zobrazit vydání</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Instalovat a restartovat</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Vyhledat aktualizace</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Více MEGA, ale především více BASTERD než kdy předtím!</translation>
         </message>

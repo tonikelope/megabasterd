@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Frissítések keresése…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Nincs újabb verzió.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Új verzió %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Letöltés %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Indítás ellenőrzése…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>A(z) %1 verzió készen áll.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Újraindítás előtt fejezze be a feladatokat.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Sikertelen frissítés. Próbálja újra vagy nézze meg a GitHub Releases oldalt.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Frissítés letöltése</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Kiadás megnyitása</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Telepítés és újraindítás</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Frissítések keresése</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Több MEGA, de mindenekelőtt több BASTERD mint valaha!</translation>
         </message>

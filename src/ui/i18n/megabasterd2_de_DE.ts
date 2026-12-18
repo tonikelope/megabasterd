@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Suche nach Updates…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Keine neuere Version gefunden.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Neue Version %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Download %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Start wird geprüft…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Version %1 ist bereit.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Vor dem Neustart ausstehende Aufgaben abschließen.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Update fehlgeschlagen. Erneut versuchen oder GitHub Releases öffnen.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Update herunterladen</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Release öffnen</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Installieren und neu starten</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Nach Updates suchen</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Mehr MEGA, aber vor allem mehr BASTERD als je zuvor!</translation>
         </message>

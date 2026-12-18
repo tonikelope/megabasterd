@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>更新を確認中…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>新しいバージョンはありません。</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>新しいバージョン %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>ダウンロード中 %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>起動を確認中…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>バージョン %1 の準備ができました。</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>再起動前にタスクを完了してください。</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>更新に失敗しました。再試行するか GitHub Releases をご覧ください。</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>更新をダウンロード</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>リリースを開く</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>インストールして再起動</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>更新を確認</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>MEGAは増えましたが 特にBASTERDは増えました</translation>
         </message>

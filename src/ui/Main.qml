@@ -11,6 +11,7 @@ ApplicationWindow {
 
     objectName: "desktopWindow"
 
+    property var releaseUpdate: null
     required property var transferController
     required property var accountController
     required property var accountBook
@@ -1774,6 +1775,12 @@ ApplicationWindow {
 
     AboutDialog {
         id: aboutDialog
+        updater: window.releaseUpdate
+        canRestart: window.idleAfterChecks() && !accountBook.checks.busy && !accountBook.checks.cleaning
+        onRestart: {
+            aboutDialog.close()
+            window.stopAndClose()
+        }
 
         colors: theme
         interfaceScale: window.interfaceScale
@@ -1925,6 +1932,8 @@ ApplicationWindow {
 
                 AppButton {
                     objectName: "aboutButton"
+                    updateNotice: aboutDialog.hasUpdate
+                    helpText: updateNotice ? qsTranslate("AboutDialog", "New version %1").arg(window.releaseUpdate.version) : ""
                     Layout.fillWidth: true
                     colors: theme
                     navigation: true

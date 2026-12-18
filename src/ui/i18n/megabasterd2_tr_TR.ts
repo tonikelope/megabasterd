@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Güncellemeler denetleniyor…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Daha yeni sürüm bulunamadı.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Yeni sürüm %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>İndiriliyor %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Başlatma doğrulanıyor…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>%1 sürümü hazır.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Yeniden başlatmadan önce görevleri bitirin.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Güncelleme başarısız. Yeniden deneyin veya GitHub Releases sayfasına gidin.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Güncellemeyi indir</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Sürümü aç</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Kur ve yeniden başlat</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Güncellemeleri denetle</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Daha fazla MEGA, ama her şeyden önce daha fazla BASTERD!</translation>
         </message>

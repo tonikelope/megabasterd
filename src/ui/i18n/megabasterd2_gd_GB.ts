@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>A’ lorg ùrachaidhean…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Cha deach tionndadh nas ùire a lorg.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Tionndadh ùr %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>A’ luchdadh a-nuas %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>A’ dearbhadh an tòiseachaidh…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Tha tionndadh %1 deiseil.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Crìochnaich na gnìomhan mus tòisich thu às ùr.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Dh’fhàillig an t-ùrachadh. Feuch a-rithist no tadhal air GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Luchdaich a-nuas</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Seall an tionndadh</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Stàlaich is tòisich às ùr</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Lorg ùrachaidhean</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Barrachd MEGA, ach os cionn a h-uile càil BASTERD nas motha na bha a-riamh!</translation>
         </message>

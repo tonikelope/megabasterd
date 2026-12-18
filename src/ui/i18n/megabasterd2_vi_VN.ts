@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Đang kiểm tra cập nhật…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Không có phiên bản mới hơn.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Phiên bản mới %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Đang tải %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Đang kiểm tra khởi động…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Phiên bản %1 đã sẵn sàng.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Hoàn tất công việc trước khi khởi động lại.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Cập nhật thất bại. Thử lại hoặc xem GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Tải bản cập nhật</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Xem bản phát hành</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Cài đặt và khởi động lại</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Kiểm tra cập nhật</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>MEGA hơn, nhưng trên hết là BASTERD hơn bao giờ hết!</translation>
         </message>

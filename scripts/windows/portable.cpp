@@ -210,6 +210,9 @@ int WINAPI wWinMain(HINSTANCE image, HINSTANCE, PWSTR arguments, int) {
                 if (activated) return EXIT_SUCCESS;
             }
         }
+        std::wstring launcher(32768, L'\0');
+        const auto length = GetModuleFileNameW(nullptr, launcher.data(), static_cast<DWORD>(launcher.size()));
+        if (length && length < launcher.size()) SetEnvironmentVariableW(L"MB2_PORTABLE_PATH", launcher.c_str());
         Unpacked app;
         Splash splash(image, check);
         app.extract(image, splash);

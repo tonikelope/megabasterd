@@ -88,7 +88,7 @@ else()
     list(APPEND desktop_controllers account_web_unix.cpp)
 endif()
 
-qt_add_executable(megabasterd2 main.cpp desktop_tray.cpp desktop_tray.hpp ${desktop_controllers})
+qt_add_executable(megabasterd2 main.cpp release_update.hpp release_update.cpp desktop_tray.cpp desktop_tray.hpp ${desktop_controllers})
 set_target_properties(megabasterd2 PROPERTIES
     AUTOMOC ON
     WIN32_EXECUTABLE ON
@@ -325,6 +325,12 @@ qt_generate_deploy_qml_app_script(
 install(SCRIPT "${deployment_script}")
 
 if(BUILD_TESTING)
+    add_executable(mb2_release_test ../../tests/release_update_test.cpp release_update.hpp release_update.cpp)
+    mb2_application_target(mb2_release_test)
+    set_target_properties(mb2_release_test PROPERTIES AUTOMOC ON)
+    target_include_directories(mb2_release_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(mb2_release_test PRIVATE Qt6::Gui Qt6::Network)
+    add_test(NAME desktop.release COMMAND mb2_release_test)
     set(crypter_test_library mb2_megacrypter)
     if(MB2_TEST_MEGACRYPTER)
         set(crypter_test_library mb2_crypter_loopback)

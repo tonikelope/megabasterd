@@ -4,6 +4,54 @@
     <context>
         <name>AboutDialog</name>
         <message>
+            <source>Checking for updates…</source>
+            <translation>Ieškoma naujinimų…</translation>
+        </message>
+        <message>
+            <source>No newer release found.</source>
+            <translation>Naujesnės versijos nerasta.</translation>
+        </message>
+        <message>
+            <source>New version %1</source>
+            <translation>Nauja versija %1</translation>
+        </message>
+        <message>
+            <source>Downloading %1%</source>
+            <translation>Atsiunčiama %1%</translation>
+        </message>
+        <message>
+            <source>Verifying startup…</source>
+            <translation>Tikrinamas paleidimas…</translation>
+        </message>
+        <message>
+            <source>Version %1 is ready.</source>
+            <translation>Versija %1 paruošta.</translation>
+        </message>
+        <message>
+            <source>Finish pending tasks before restarting.</source>
+            <translation>Prieš paleisdami iš naujo baikite užduotis.</translation>
+        </message>
+        <message>
+            <source>Update failed. Try again or visit GitHub Releases.</source>
+            <translation>Atnaujinti nepavyko. Bandykite dar kartą arba apsilankykite GitHub Releases.</translation>
+        </message>
+        <message>
+            <source>Download update</source>
+            <translation>Atsisiųsti naujinimą</translation>
+        </message>
+        <message>
+            <source>Open release</source>
+            <translation>Rodyti leidimą</translation>
+        </message>
+        <message>
+            <source>Install and restart</source>
+            <translation>Įdiegti ir paleisti iš naujo</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Ieškoti naujinimų</translation>
+        </message>
+        <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
             <translation>Daugiau MEGA, bet visų pirma daugiau BASTERD nei bet kada!</translation>
         </message>
