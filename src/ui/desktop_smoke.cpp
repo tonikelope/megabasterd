@@ -11584,6 +11584,7 @@ int main(int argc, char* argv[])
             return fail("Selection of a collapsed branch failed");
         QCoreApplication::processEvents();
         const auto folderDb = database.parent_path() / "batch.sqlite3";
+        bool storedFolderLinks = false;
         {
             mb2::desktop::TransferController batch{folderDb};
             batch.suspendAll(true);
@@ -11603,6 +11604,7 @@ int main(int argc, char* argv[])
             std::erase_if(jobs, [](const auto& job) { return job.state == mb2::persistence::QueueState::retiring; });
             if (!jobs.empty()) {
                 if (jobs.size() != 2) return fail("Only part of the batch reached the vault");
+                storedFolderLinks = true;
                 for (const auto& job : jobs) {
                     if (job.destination.parent_path().filename() != std::filesystem::path{u"Fotografías"})
                         return fail("Folder hierarchy was not preserved");
@@ -11619,20 +11621,22 @@ int main(int argc, char* argv[])
         }
         {
             mb2::desktop::TransferController restored{folderDb};
-            if (!waitForIdle(restored) || restored.rowCount() != 2 || restored.history()->rowCount() != 2 ||
-                restored.queuedCount() != 0) return fail("Batch results missing after reopening");
-            if (QGuiApplication::platformName() == QStringLiteral("offscreen") &&
-                restored.data(restored.index(0), restored.roleNames().key("canCopyOriginal")).toBool()) {
+            // Session-only downloads keep their history but have no saved link to retry.
+            if (!waitForIdle(restored) || restored.history()->rowCount() != 2 || restored.queuedCount() != 0)
+                return fail("Batch results missing after reopening");
+            if (restored.rowCount() != (storedFolderLinks ? 2 : 0))
+                return fail("Restored retry rows did not match persisted folder links");
+            for (int i = 0; i < restored.rowCount(); ++i)
+                if (!restored.data(restored.index(i), restored.roleNames().key("canCopyOriginal")).toBool() ||
+                    !restored.data(restored.index(i), restored.roleNames().key("canRetry")).toBool())
+                    return fail("Stored folder selection lost its retry target on restart");
+            if (storedFolderLinks && QGuiApplication::platformName() == QStringLiteral("offscreen")) {
                 restored.copyOriginal(0);
                 if (!waitForIdle(restored) || QGuiApplication::clipboard()->text() !=
                     QStringLiteral("https://mega.nz/folder/AAAAAAAA#AAAAAAAAAAAAAAAAAAAAAA"))
                     return fail("Copied internal token instead of original folder link");
             }
             restored.suspendAll(true);
-            const auto retryRole = restored.roleNames().key("canRetry");
-            if (restored.data(restored.index(0), restored.roleNames().key("canCopyOriginal")).toBool() &&
-                !restored.data(restored.index(0), retryRole).toBool())
-                return fail("Stored folder selection lost its retry target on restart");
             restored.dismissFinished();
             if (!waitForIdle(restored) || restored.rowCount() || restored.history()->rowCount() != 2)
                 return fail("Clearing results unexpectedly removed history");

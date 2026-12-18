@@ -6,10 +6,42 @@
 #include <cstdlib>
 
 #include <QTimer>
+#include <QTcpServer>
+#include <QTcpSocket>
+#include <QNetworkProxy>
 #include <QThread>
 
 namespace mb2::desktop {
 struct ReleaseUpdateTest {
+    static bool receive(ReleaseUpdate& updater, const QByteArray& body, bool cancel = false) {
+        QTcpServer server;
+        if (!server.listen(QHostAddress::LocalHost)) return false;
+        QObject::connect(&server, &QTcpServer::newConnection, &server, [&] {
+            auto* client = server.nextPendingConnection();
+            QObject::connect(client, &QTcpSocket::readyRead, client, [client, body] {
+                client->readAll();
+                client->write("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: " +
+                              QByteArray::number(body.size()) + "\r\n\r\n" + body);
+                client->disconnectFromHost();
+            });
+        });
+        updater.network_.setProxy(QNetworkProxy::NoProxy);
+        updater.work_ = std::make_unique<QTemporaryDir>();
+        if (!updater.work_->isValid()) return false;
+        updater.zip_.setFileName(updater.work_->filePath("download.zip"));
+        updater.hash_.reset();
+        if (!updater.zip_.open(QIODevice::NewOnly | QIODevice::WriteOnly)) return false;
+        QEventLoop loop;
+        QObject::connect(&updater, &ReleaseUpdate::changed, &loop, [&] {
+            if (updater.state() == "ready" || updater.state() == "error") loop.quit();
+        });
+        QTimer::singleShot(15000, &loop, &QEventLoop::quit);
+        updater.request(QUrl(QString("http://127.0.0.1:%1/test").arg(server.serverPort())));
+        if (cancel) updater.cancel();
+        else loop.exec();
+        return !updater.active_ && !updater.child_ && !updater.zip_.isOpen();
+    }
+
     static bool simulate() {
 #if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
         QTemporaryDir root;
@@ -37,18 +69,29 @@ import sys, zipfile
 with zipfile.ZipFile(sys.argv[1], 'w') as archive:
     app = zipfile.ZipInfo('MegaBasterd2-2.0.10-Linux-x64/bin/megabasterd2')
     app.external_attr = 0o100755 << 16
-    archive.writestr(app, '#!/bin/sh\nif [ "$1" = "--check-startup" ]; then exit 0; fi\ntouch restarted\n')
+    archive.writestr(app, '#!/bin/sh\nif [ "$1" = "--check-startup" ]; then test -z "$MB2_PROBE_FAILURE"; exit $?; fi\ntouch restarted\n')
 )PY", updater.zip_.fileName()}) != 0) return false;
 #endif
-        QEventLoop loop;
-        QObject::connect(&updater, &ReleaseUpdate::changed, &loop, [&] {
-            if (updater.state() == "ready" || updater.state() == "error") loop.quit();
-        });
-        QTimer::singleShot(10000, &loop, &QEventLoop::quit);
-        updater.unpack();
-        loop.exec();
-        if (updater.state() != "ready") return false;
+        QFile original(updater.zip_.fileName());
+        if (!original.open(QIODevice::ReadOnly)) return false;
+        const auto data = original.readAll();
+        original.close();
+        updater.package_.digest = QCryptographicHash::hash(data, QCryptographicHash::Sha256);
+        updater.package_.size = data.size();
+        if (!receive(updater, data, true) || updater.work_) return false;
+        for (const auto& invalid : {data.left(data.size() / 2), data + "!", QByteArray(data.size(), 'x')}) {
+            if (!receive(updater, invalid) || updater.state() != "error" || updater.work_) return false;
+        }
+        qputenv("MB2_PROBE_FAILURE", "1");
+        const bool rejected = receive(updater, data) && updater.state() == "error" && !updater.work_;
+        qunsetenv("MB2_PROBE_FAILURE");
+        if (!rejected || !QFileInfo::exists(updater.target_)) return false;
+        if (!receive(updater, data) || updater.state() != "ready") return false;
         updater.install();
+        QFile collision(updater.target_ + ".previous-2.0.9");
+        if (!collision.open(QIODevice::NewOnly | QIODevice::WriteOnly)) return false;
+        collision.close();
+        if (updater.restart() || !QFileInfo::exists(updater.target_) || !collision.remove()) return false;
         if (!updater.restart()) return false;
         for (int i = 0; i < 250 && !QFileInfo::exists(marker); ++i)
             QThread::msleep(20);
@@ -66,7 +109,7 @@ int main(int argc, char** argv)
     QCoreApplication app(argc, argv);
 #ifdef Q_OS_WIN
     if (QCoreApplication::applicationFilePath().endsWith("/MegaBasterd2.exe", Qt::CaseInsensitive)) {
-        if (app.arguments().contains("--check-startup")) return EXIT_SUCCESS;
+        if (app.arguments().contains("--check-startup")) return qEnvironmentVariableIsSet("MB2_PROBE_FAILURE") ? EXIT_FAILURE : EXIT_SUCCESS;
         QFile marker("restarted");
         return marker.open(QIODevice::NewOnly | QIODevice::WriteOnly) ? EXIT_SUCCESS : EXIT_FAILURE;
     }

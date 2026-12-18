@@ -32,13 +32,14 @@ public:
     }
 };
 
-bool waitVisible(const QWindow& window, bool visible)
+bool waitVisible(const QWindow& window, bool visible, bool maximized = false)
 {
     QElapsedTimer timer;
     timer.start();
     do {
         QCoreApplication::processEvents(QEventLoop::AllEvents, 10);
-        if (window.isVisible() == visible) return true;
+        if (window.isVisible() == visible && (!maximized || window.windowState() == Qt::WindowMaximized))
+            return true;
         QThread::msleep(2);
     } while (timer.elapsed() < 1500);
     return false;
@@ -126,11 +127,11 @@ struct TrayTest {
         host.showMinimized();
         if (!waitVisible(host, false)) return fail(__LINE__);
         icon->activated(QSystemTrayIcon::Trigger);
-        if (!waitVisible(host, true) || host.windowState() != Qt::WindowMaximized) return fail(__LINE__);
+        if (!waitVisible(host, true, true) || host.windowState() != Qt::WindowMaximized) return fail(__LINE__);
         host.close();
         if (!waitVisible(host, false) || host.attempts) return fail(__LINE__);
         icon->activated(QSystemTrayIcon::DoubleClick);
-        if (!waitVisible(host, true) || host.windowState() != Qt::WindowMaximized) return fail(__LINE__);
+        if (!waitVisible(host, true, true) || host.windowState() != Qt::WindowMaximized) return fail(__LINE__);
         host.showNormal();
         if (!waitVisible(host, true) || remembered) return fail(__LINE__);
         host.close();
