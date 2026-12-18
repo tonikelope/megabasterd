@@ -121,6 +121,15 @@ int main(int argc, char** argv)
         return QJsonObject{{"tag_name", "v" + version}, {"prerelease", beta}, {"draft", false},
                            {"assets", QJsonArray{asset}}};
     };
+    const auto stable = QJsonDocument(QJsonArray{
+        release("1.0.18", "Windows-x64"), release("1.0.19", "Windows-x64", true),
+        release("1.0.17", "Windows-x64")}).toJson();
+    if (selectRelease(stable, "1.0.17", "Windows-x64").version != "1.0.18" ||
+        selectRelease(stable, "1.0.18", "Windows-x64").size ||
+        selectRelease(stable, "2.0.16", "Windows-x64").size) {
+        qCritical("Stable release selection offered a downgrade, duplicate or prerelease");
+        return EXIT_FAILURE;
+    }
     QJsonArray rows{release("8.61", "Windows-x64"), release("2.0.20", "Windows-x64", true),
                     release("2.0.10", "Windows-x64"), release("2.0.9", "Windows-x64"),
                     release("2.0.11", "Linux-x64")};
