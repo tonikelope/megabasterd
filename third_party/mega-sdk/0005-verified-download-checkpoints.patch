@@ -1,0 +1,153 @@
+diff --git a/include/mega/download_checkpoint.h b/include/mega/download_checkpoint.h
+new file mode 100644
+--- /dev/null
++++ b/include/mega/download_checkpoint.h
+@@ -0,0 +1,31 @@
++#pragma once
++
++#include <cstdint>
++#include <memory>
++
++namespace mega
++{
++class chunkmac_map;
++class SymmCipher;
++
++// Optional, one private staging directory per GET. The caller authenticates each
++// complete chunk. The SDK recomputes its MAC and always checks the final meta MAC.
++struct DownloadCheckpoint
++{
++    virtual ~DownloadCheckpoint() = default;
++    enum class Read { missing, verified, stop };
++    virtual bool bind(int64_t size, const unsigned char* key, int64_t iv, int64_t meta) noexcept = 0;
++    virtual Read read(int64_t offset, unsigned char* bytes, unsigned length) noexcept = 0;
++    virtual void record(int64_t offset, const unsigned char* bytes, unsigned length) noexcept = 0;
++    virtual void endRead() noexcept = 0;
++
++    void restore(chunkmac_map&, SymmCipher*, int64_t iv, int64_t size);
++    void committed(int64_t offset, const unsigned char* bytes, int64_t length, int64_t size);
++};
++
++struct DownloadCheckpointProvider
++{
++    virtual ~DownloadCheckpointProvider() = default;
++    virtual std::shared_ptr<DownloadCheckpoint> downloadCheckpoint() const noexcept = 0;
++};
++}
+diff --git a/include/mega/transfer.h b/include/mega/transfer.h
+--- a/include/mega/transfer.h
++++ b/include/mega/transfer.h
+@@ -25,6 +25,7 @@
+ #include "backofftimer.h"
+ #include "command.h"
+ #include "filefingerprint.h"
++#include "download_checkpoint.h"
+ #include "http.h"
+ #include "raid.h"
+ 
+@@ -145,6 +146,7 @@
+     SymmCipher *transfercipher();
+ 
+     chunkmac_map chunkmacs;
++    std::shared_ptr<DownloadCheckpoint> downloadCheckpoint;
+ 
+     // upload handle for file attribute attachment (only set if file attribute queued)
+     UploadHandle uploadhandle;
+diff --git a/src/transfer.cpp b/src/transfer.cpp
+--- a/src/transfer.cpp
++++ b/src/transfer.cpp
+@@ -53,6 +53,43 @@
+ } // namespace
+ #endif
+ 
++void DownloadCheckpoint::restore(chunkmac_map& chunks, SymmCipher* cipher, int64_t iv, int64_t size)
++{
++    std::vector<byte> buffer;
++    for (m_off_t pos = 0; pos < size; )
++    {
++        const auto end = ChunkedHash::chunkceil(pos, size);
++        const auto length = static_cast<unsigned>(end - pos);
++        buffer.resize(length + SymmCipher::BLOCKSIZE);
++        const auto status = read(pos, buffer.data(), length);
++        if (status == Read::stop) break;
++        if (status == Read::verified)
++        {
++            // The final AES block may be short. Do not mix in bytes from a previous chunk.
++            std::fill(buffer.begin() + length, buffer.end(), byte{});
++            chunks.ctr_encrypt(pos, cipher, buffer.data(), length, pos, iv, true);
++        }
++        pos = end;
++    }
++    endRead();
++}
++
++void DownloadCheckpoint::committed(int64_t offset, const unsigned char* bytes,
++                                   int64_t length, int64_t size)
++{
++    // A write flushed during teardown may contain only part of a chunk.
++    if (offset < 0 || offset >= size || length <= 0 || length > size - offset) return;
++    auto pos = ChunkedHash::chunkfloor(offset);
++    if (pos < offset) pos = ChunkedHash::chunkceil(pos, size);
++    while (pos < offset + length)
++    {
++        const auto end = ChunkedHash::chunkceil(pos, size);
++        if (end > offset + length) break;
++        record(pos, bytes + (pos - offset), static_cast<unsigned>(end - pos));
++        pos = end;
++    }
++}
++
+ TransferCategory::TransferCategory(direction_t d, filesizetype_t s)
+     : direction(d)
+     , sizetype(s)
+@@ -197,7 +234,7 @@
+     {
+         if (type == GET && !localfilename.empty())
+         {
+-            if (!keepDownloadTarget)
++            if (!keepDownloadTarget && !downloadCheckpoint)
+                 client->fsaccess->unlinklocal(localfilename);
+         }
+         client->transfercachedel(this, committer);
+diff --git a/src/megaapi_impl.cpp b/src/megaapi_impl.cpp
+--- a/src/megaapi_impl.cpp
++++ b/src/megaapi_impl.cpp
+@@ -6948,7 +6948,22 @@
+     {
+         transfer->localfilename = getLocalname();
+         assert(transfer->localfilename.isAbsolute() || transfer->localfilename.isURI());
+-        transfer->localfilename.changeLeaf(LocalPath::tmpNameLocal());
++        auto* provider = megaTransfer ?
++            dynamic_cast<DownloadCheckpointProvider*>(megaTransfer->getListener()) : nullptr;
++        auto checkpoint = provider && transfer->files.size() == 1 && !transfer->localfilename.isURI() ?
++            provider->downloadCheckpoint() : nullptr;
++        if (checkpoint && checkpoint->bind(transfer->size, transfer->transferkey.data(),
++                                           transfer->ctriv, transfer->metamac))
++        {
++            transfer->localfilename.changeLeaf(LocalPath::fromRelativePath("sdk.part"));
++            transfer->downloadCheckpoint = std::move(checkpoint);
++            transfer->downloadCheckpoint->restore(transfer->chunkmacs, transfer->transfercipher(),
++                                                  transfer->ctriv, transfer->size);
++        }
++        else
++        {
++            transfer->localfilename.changeLeaf(LocalPath::tmpNameLocal());
++        }
+     }
+ }
+ 
+diff --git a/src/raid.cpp b/src/raid.cpp
+--- a/src/raid.cpp
++++ b/src/raid.cpp
+@@ -1038,6 +1038,11 @@
+ 
+ void TransferBufferManager::bufferWriteCompletedAction(FilePiece& r)
+ {
++    if (transfer->downloadCheckpoint)
++    {
++        transfer->downloadCheckpoint->committed(r.pos, r.buf.datastart(),
++                                               static_cast<int64_t>(r.buf.datalen()), transfer->size);
++    }
+     r.chunkmacs.copyEntriesTo(transfer->chunkmacs);
+     r.chunkmacs.clear();
+     transfer->setProgresscompleted(static_cast<m_off_t>(r.buf.datalen()), true /*append*/);

@@ -1,0 +1,39 @@
+--- a/src/posix/net.cpp
++++ b/src/posix/net.cpp
+@@ -1301,7 +1301,13 @@
+                 LOG_warn << "Unknown proxy type";
+             }
+ 
+-            curl_easy_setopt(curl, CURLOPT_PROXY, httpio->proxyip.c_str());
++            // Explicit custom routes take precedence over the process NO_PROXY list.
++            if (curl_easy_setopt(curl, CURLOPT_NOPROXY, "") != CURLE_OK ||
++                curl_easy_setopt(curl, CURLOPT_PROXY, httpio->proxyip.c_str()) != CURLE_OK)
++            {
++                failRoutedSetup(httpctx, curl, CURLE_BAD_FUNCTION_ARGUMENT);
++                return;
++            }
+             curl_easy_setopt(curl, CURLOPT_PROXYAUTH, CURLAUTH_ANY);
+ 
+             if (httpio->proxyusername.size())
+@@ -1399,7 +1405,12 @@
+     {
+         // No need to resolve the proxy's IP: cURL will resolve it for us.
+         std::ostringstream ostream;
+-        ostream << proxyhost << ":" << proxyport;
++        // crackURI returns the IPv6 literal without the brackets needed by libcurl.
++        if (proxyhost.find(':') != std::string::npos)
++            ostream << '[' << proxyhost << ']';
++        else
++            ostream << proxyhost;
++        ostream << ":" << proxyport;
+         proxyip = ostream.str();
+     }
+ }
+@@ -2823,6 +2834,7 @@
+         else if (!cfg.proxyschema.compare(0, 5, "socks"))
+             curl_easy_setopt(easy, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS5_HOSTNAME);
+ 
++        curl_easy_setopt(easy, CURLOPT_NOPROXY, "");
+         curl_easy_setopt(easy, CURLOPT_PROXY, cfg.proxyip.c_str());
+         curl_easy_setopt(easy, CURLOPT_PROXYAUTH, CURLAUTH_ANY);
+         if (cfg.proxyusername.size())

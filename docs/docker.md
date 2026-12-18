@@ -1,0 +1,63 @@
+# Docker on a NAS or VPS (preview)
+
+<div align="justify">
+
+[Back to the README](../README.md)
+
+- [Deploy with Docker Compose](#deploy-with-docker-compose)
+- [Browser access and files](#browser-access-and-files)
+- [Stop or upgrade](#stop-or-upgrade)
+- [Build the ARM64 Docker package from source](#build-the-arm64-docker-package-from-source)
+
+## Deploy with Docker Compose
+
+Run the Linux desktop on **x86-64 or ARM64** in a browser with [Docker Compose](../docker/compose.yaml) and KasmVNC. One private desktop is shared by all connected browsers. Anyone with access can control the app and its accounts. Use a trusted, single-user host with Docker Engine and Compose v2 or newer.
+
+1. Check the Docker server with `docker info --format '{{.Architecture}}'`. Download the matching [MegaBasterd2 package](https://github.com/tonikelope/megabasterd/releases) and verify its SHA-256 against the release notes. The same Compose file builds for the server CPU and checks the executable architecture. The ARM64 ZIP targets this Ubuntu 24.04 container. A 32-bit ARM NAS is unsupported.
+
+   | Docker server | ZIP suffix |
+   | --- | --- |
+   | x86_64 / amd64 | Linux-x64.zip |
+   | aarch64 / arm64 | Linux-arm64.zip |
+
+2. Run the following on the Linux host as UID 1000. Use a dedicated profile volume, never an existing desktop profile. The container runs as UID 1000 and needs write access to the downloads directory and read access to both secret files.
+
+```bash
+cd docker
+case "$(docker info --format '{{.Architecture}}')" in
+  x86_64|amd64) arch=x64 ;;
+  aarch64|arm64) arch=arm64 ;;
+  *) echo "Unsupported Docker architecture"; exit 1 ;;
+esac
+cp "$HOME/Downloads/MegaBasterd2-2.0.14-Linux-$arch.zip" app.zip || exit 1
+mkdir -p downloads uploads
+umask 077
+test -s web_password || openssl rand -hex 16 > web_password
+test -s keyring_password || openssl rand -hex 32 > keyring_password
+docker compose up -d --build
+```
+
+## Browser access and files
+
+From your computer, run `ssh -N -L 5800:127.0.0.1:5800 user@nas` with your SSH login. Open **http://127.0.0.1:5800/** and sign in as **mb2** using the contents of `docker/web_password`. Skip SSH if the browser runs on the Docker host. Keep the port on loopback. The internal HTTP connection is unencrypted.
+
+New profiles default to `/downloads` when the mount is writable. For an existing profile, check Settings → Downloads. The folder button opens PCManFM inside the browser desktop. To access files from another device, share the host downloads directory through your NAS. Put upload sources in `docker/uploads` on the host and select them under `/uploads` (read-only). File pickers browse the container, not the browser device.
+
+In Firefox, click the link box in **New download** and press **Ctrl+V** to paste local text directly. Clipboard Up and Clipboard Seamless are enabled by default. Firefox forwards text on paste without polling your clipboard.
+
+## Stop or upgrade
+
+Closing the browser leaves the app running. The browser desktop is a preview. Live transfers during a container restart have not been tested. Pause transfers before stopping the container with `docker compose stop`. Resume with `docker compose start`. To upgrade, replace `app.zip` and rebuild. Keep the profile volume and both password files backed up securely. Do not use `docker compose down -v` unless you intend to delete the profile.
+
+## Build the ARM64 Docker package from source
+
+On a Linux x86-64 workstation with Git, Bash, tar and Docker Engine, run the following from the repository root. Build the matching x64 ZIP first using the [Linux desktop build instructions](desktop-build.md#build-on-linux) or use the verified release ZIP. The cross-build uses its Qt file list and license notices. All executable files come from the ARM64 build, Qt kit and FFmpeg archive. The script builds the committed source at HEAD in a disposable Ubuntu container. Set `JOBS` to limit compiler parallelism.
+
+```bash
+JOBS=6 bash docker/build-arm64.sh "$HOME/Downloads/MegaBasterd2-2.0.14-Linux-x64.zip"
+sha256sum docker/dist/*-Linux-arm64.zip
+```
+
+Copy the resulting ZIP to the ARM64 server as `docker/app.zip` and follow the setup above, skipping the release download and copy.
+
+</div>

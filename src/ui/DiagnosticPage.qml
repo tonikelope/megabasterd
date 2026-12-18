@@ -1,0 +1,168 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQuick.Dialogs
+
+Pane {
+    id: dialog
+    objectName: "diagnosticsPage"
+    required property AppTheme colors
+    required property var logModel
+    padding: 16
+    onVisibleChanged: if (!visible && logModel && search && problem) {
+        search.clear()
+        logModel.live()
+        problem.visible = false
+    }
+    background: Rectangle { radius: 14; color: dialog.colors.surface; border.color: dialog.colors.line }
+    FileDialog {
+        id: chooser
+        property bool saving: false
+        fileMode: saving ? FileDialog.SaveFile : FileDialog.OpenFile
+        defaultSuffix: "txt"
+        nameFilters: ["TXT (*.txt)", "LOG (*.log)"]
+        onAccepted: dialog.logModel.file(selectedFile, saving)
+    }
+    Connections {
+        target: dialog.logModel
+        function onFileDone(ok) {
+            problem.visible = !ok
+            if (ok && !chooser.saving) search.clear()
+            if (!dialog.visible) dialog.logModel.live()
+        }
+    }
+
+    component Tool: AppButton {
+        colors: dialog.colors
+        implicitWidth: 38
+        implicitHeight: 38
+        leftPadding: 0
+        rightPadding: 0
+    }
+
+    contentItem: ColumnLayout {
+        spacing: 12
+        RowLayout {
+            Label {
+                Layout.fillWidth: true
+                color: dialog.colors.text
+                font.pixelSize: 22
+                font.weight: Font.DemiBold
+                elide: Text.ElideRight
+                text: qsTranslate("Main", "Debug log")
+            }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            AppSwitch {
+                objectName: "recordDiagnostics"
+                Layout.fillWidth: true
+                colors: dialog.colors
+                visible: !dialog.logModel.reading
+                checked: dialog.logModel.recording
+                text: qsTranslate("Main", "Record activity")
+                onToggled: dialog.logModel.recording = checked
+            }
+            AppButton {
+                colors: dialog.colors
+                Layout.fillWidth: true
+                visible: dialog.logModel.reading
+                text: qsTranslate("Main", "Live log")
+                onClicked: { search.clear(); dialog.logModel.live() }
+            }
+            Tool {
+                symbol: "folder"
+                enabled: !dialog.logModel.busy
+                Accessible.name: qsTranslate("Main", "Open log")
+                onClicked: { chooser.saving = false; chooser.open() }
+            }
+            Tool {
+                objectName: "copyDiagnostics"
+                symbol: "copy"
+                enabled: rows.count > 0
+                Accessible.name: qsTranslate("EditMenu", "Copy")
+                onClicked: dialog.logModel.copyRows(-1)
+            }
+            Tool {
+                symbol: "backup"
+                enabled: !dialog.logModel.busy && rows.count > 0
+                Accessible.name: qsTranslate("CommonActions", "Save")
+                onClicked: { chooser.saving = true; chooser.open() }
+            }
+            Tool {
+                objectName: "clearDiagnostics"
+                symbol: "clear"
+                visible: !dialog.logModel.reading
+                enabled: rows.count > 0
+                Accessible.name: qsTranslate("Main", "Clear log")
+                onClicked: { search.clear(); dialog.logModel.clearLog() }
+            }
+        }
+        RowLayout {
+            AppTextField {
+                id: search
+                objectName: "searchDiagnostics"
+                Layout.fillWidth: true
+                colors: dialog.colors
+                placeholderText: qsTranslate("Main", "Search log")
+                onTextChanged: dialog.logModel.search(text)
+            }
+            Label { color: dialog.colors.muted; text: rows.count + " / 2000" }
+        }
+        Label {
+            id: problem
+            visible: false
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+            color: dialog.colors.attention
+            text: qsTranslate("Main", "Could not read or write the log.")
+        }
+        Rectangle {
+            Layout.fillHeight: true
+            Layout.fillWidth: true
+            color: dialog.colors.surfaceRaised
+            border.color: dialog.colors.line
+            radius: 9
+            ListView {
+                id: rows
+                objectName: "diagnosticRows"
+                anchors.fill: parent
+                anchors.margins: 10
+                spacing: 3
+                clip: true
+                reuseItems: true
+                boundsBehavior: Flickable.StopAtBounds
+                model: dialog.visible ? dialog.logModel : null
+                onCountChanged: if (count && !moving && !search.text.length && (atYEnd || count < 10)) Qt.callLater(positionViewAtEnd)
+                ScrollBar.vertical: ScrollBar {}
+                delegate: TextEdit {
+                    id: entry
+                    required property string display
+                    width: rows.width - 12
+                    text: display
+                    color: dialog.colors.text
+                    selectedTextColor: dialog.colors.accentText
+                    selectionColor: dialog.colors.accent
+                    selectByMouse: true
+                    readOnly: true
+                    textFormat: TextEdit.PlainText
+                    wrapMode: TextEdit.WrapAnywhere
+                    font.family: Qt.platform.os === "windows" ? "Consolas" : "monospace"
+                    font.pixelSize: 14
+                    ListView.onReused: deselect()
+                    TapHandler {
+                        acceptedButtons: Qt.RightButton
+                        onTapped: context.popup()
+                    }
+                    Menu {
+                        id: context
+                        MenuItem { text: qsTranslate("EditMenu", "Copy"); onTriggered: dialog.logModel.copyRows(entry.index) }
+                    }
+                    required property int index
+                }
+            }
+        }
+    }
+}

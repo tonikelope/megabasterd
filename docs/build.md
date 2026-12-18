@@ -1,0 +1,131 @@
+# Build and verify
+
+<div align="justify">
+
+## Windows x64 portable build
+
+Start with the [Windows prerequisites and clone instructions](desktop-build.md#build-on-windows). Run the following in a **new PowerShell window** at the repository root. This command produces the portable Windows release.
+
+```powershell
+.\build-windows.cmd
+```
+
+[build-windows.cmd](../build-windows.cmd) finds the x64 Visual Studio developer environment with vswhere. It selects the bundled CMake and Ninja, and runs [build.py](../scripts/windows/build.py). It only changes the environment of the build process. You can run it from a normal terminal without an administrator shell or a PowerShell execution policy change.
+
+### What gets installed
+
+| Component | Source and location |
+| :--- | :--- |
+| Python tools | A private virtual environment in `venv` uses PyCryptodome 3.23.0 for the local MegaCrypter fixture and aqtinstall 3.3.0 for the default Qt download. |
+| Qt 6.10.1 | The MSVC 2022 x64 kit goes in `qt\6.10.1\msvc2022_64`. It contains qtbase, qtdeclarative, qtsvg, qttools and qttranslations. |
+| MEGA SDK | [FetchDependencies.cmake](../cmake/FetchDependencies.cmake) checks out the pinned revision in `sdk`. The script applies desktop patches 0002 through 0011 in order and recognizes already applied patches. Patch 0001 belongs to the separate loopback experiment. |
+| vcpkg | The pinned checkout in `vcpkg` bootstraps the package manager. CMake resolves [the manifest](../vcpkg.json) for x64-windows and applies the Crypto++ compatibility overlay. |
+| Build | The Release preset uses Ninja in `build`. CMake 3.25 or newer is required. The desktop, external Qt kit, SDK route provider, native credential tests and local MegaCrypter tests are enabled. |
+
+The script prints the working directory at startup. By default it is under `%LOCALAPPDATA%\mb2\`, with a separate subdirectory for each checkout path. Keep it between builds. vcpkg may also reuse its normal binary cache. Allow several GB of space for sources, libraries, temporary builds and packaging. First builds need access to GitHub, PyPI, Qt mirrors and the upstream download locations used by vcpkg. Test traffic stays local.
+
+### Options
+
+| Option | Example | When to use it |
+| :--- | :--- | :--- |
+| `-j` or `--jobs` | `-j 2` | Limit compiler parallelism. The default is up to four jobs. |
+| `--work-dir` | `--work-dir C:\mb2-build` | Use a dedicated short writable directory for the build and dependencies. Keep using the same argument to reuse it. |
+| `--qt` | `--qt C:\Qt\6.10.1\msvc2022_64` | Use an existing MSVC x64 kit with the five components above. Point to the directory containing `bin`, `lib`, `plugins` and `qml`. |
+
+### Checks before packaging
+
+1. CTest runs the configured suite with a software Qt backend. It includes local HTTP fixtures, SDK and SmartProxy tests, persistence, the native Windows credential store, desktop flows and translation catalogs. The desktop tests use a temporary capture directory for the rendering checks. The native tests create and remove synthetic credentials. Unset any `MB2_TEST_*` environment variables before starting. The build rejects live test overrides.
+2. CMake installs into a fresh staging directory, deploys Qt plugins and checks native DLL dependencies. The [portable packer](../scripts/windows/portable.py) embeds the staged app and runtime using Windows compression. The launcher, application and archive get the version from the manifest.
+3. The script runs the **packaged EXE** with `--check-startup` and each language code. It uses a temporary profile, the Windows platform plugin and a PATH restricted to Windows system directories. It checks the exit status and the rendered window, then removes the capture.
+4. The builder checks every ZIP entry against the original file and writes a SHA-256 sidecar. The output directory is `out\windows`. The EXE inside the ZIP matches the standalone EXE byte for byte.
+
+To check a ZIP from the repository root, run the following in PowerShell. It selects the most recently written archive.
+
+```powershell
+$zip = Get-ChildItem .\out\windows\*.zip | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$expected = (Get-Content -LiteralPath ($zip.FullName + '.sha256') -Raw).Split(' ')[0]
+(Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash -eq $expected
+```
+
+### Troubleshooting
+
+| Symptom | Action |
+| :--- | :--- |
+| Visual Studio, cl, rc, CMake or Ninja missing | Modify the Visual Studio installation. Check the C++ workload, x64 tools, Windows SDK and CMake tools. Reopen the terminal. |
+| Python or pip missing | Check `py -3.12 --version` or `python.exe --version`. Repair the Python installation with pip and venv enabled. |
+| Download interrupted | Reconnect and run the same command again. A Qt download is moved into the cache only after extraction succeeds. |
+| SDK revision mismatch, patch conflict or invalid CMake cache | Use a fresh `--work-dir` for the new revision. Keep any local edits to dependencies in the old directory. |
+| Very long paths or compiler memory errors | Choose a shorter `--work-dir` or lower the job count with `-j 2`. |
+| Test failed or skipped | Read `build\Testing\Temporary\LastTest.log` and `build\tests.xml` in the printed work directory. Use a normal signed-in desktop session with the Windows credential store available. |
+| EXE in use | Exit the previous copy from the tray, then run the command again. |
+
+Treat any nonzero exit as a failure. Files from an earlier successful build can still be present. The build does not publish artifacts, create releases or change Git settings for the application repository.
+
+## Linux x64 desktop
+
+Start with the [Ubuntu desktop build prerequisites and commands](desktop-build.md#build-on-linux). Run [build-linux.sh](../build-linux.sh) at the repository root as an unprivileged user. The script uses a native x86-64 compiler, the Release CMake preset and the x64-linux-dynamic vcpkg triplet. Keep the checkout and working directory at stable paths. Git, CMake, Qt and vcpkg store absolute paths in their build trees.
+
+### What gets installed
+
+The script writes its tools and build products under `out/linux` by default. Change that directory with `MB2_WORK_DIR`. The usual pip and vcpkg download caches can also be reused across builds.
+
+| Directory | Contents |
+| :--- | :--- |
+| `venv` | Python environment for CMake, Ninja, aqtinstall and the local MegaCrypter fixture |
+| `qt/6.10.1/gcc_64` | Qt, ICU, QML, translations, SVG and the graphics plugins |
+| `sdk` and `vcpkg` | Pinned Git checkouts. Desktop SDK patches 0002–0011 are checked before application. |
+| `build/vcpkg_installed/x64-linux-dynamic` | Libraries for the SDK and the desktop client, including libsecret |
+| `build/src/ui` | Development executable `megabasterd2` and desktop test binary |
+| `build/Testing/Temporary` | CTest logs. The machine-readable report is `build/tests.xml`. |
+| `MegaBasterd2-<version>-Linux-x64.zip` and `.zip.sha256` | Relocatable x86-64 desktop package and checksum |
+
+### Running the Linux ZIP
+
+The target is Ubuntu 24.04 x86-64. A desktop with X11 or Wayland and an unlocked Secret Service keyring is recommended. These runtime packages cover the display plugins on a minimal Ubuntu installation.
+
+```bash
+sudo apt install -y unzip ca-certificates fonts-dejavu-core libfontconfig1 \
+  libgtk-3-0t64 libgssapi-krb5-2 libstdc++6 libgl1 libglx0 libopengl0 libegl1 libdbus-1-3 libglib2.0-0t64 \
+  libx11-6 libx11-xcb1 libxrender1 libxext6 libxi6 libxkbcommon0 libxkbcommon-x11-0 \
+  libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 \
+  libxcb-xkb1 libxcb-image0 libxcb-render-util0 libxcb-randr0 libxcb-shm0 \
+  libxcb-sync1 libxcb-xfixes0 libxcb-render0 libwayland-client0 \
+  libwayland-cursor0 libwayland-egl1
+```
+
+Install `gnome-keyring` if your desktop lacks a Secret Service provider. The optional embedded browser uses `libwebkit2gtk-4.1-0`. Verify and extract the [Linux ZIP](desktop-build.md#3-verify-and-run-the-linux-zip) without elevated privileges. Run `bin/megabasterd2` inside the extracted folder. The executable locates its own libraries relative to its directory.
+
+### Validation
+
+The default build exercises the SDK, SmartProxy, persistence, the local MegaCrypter server, desktop UI and translations. The [packager](../scripts/package_linux.py) extracts the ZIP to a temporary path with spaces and a non-ASCII character. It checks ELF dependencies and runtime paths, creates a video with the bundled FFmpeg, verifies its metadata with FFprobe and runs the extracted application with `--check-startup` in English and every catalog language. It publishes the local ZIP and checksum only after these checks pass. These offscreen tests do not establish that the system tray, notifications or hardware rendering work on a particular desktop.
+
+The optional native tests exercise synthetic credentials and queues. To run them, start a session with an unlocked Secret Service collection and use the following command.
+
+```bash
+MB2_TEST_NATIVE_CREDENTIAL_VAULT=ON ./build-linux.sh
+```
+
+The tests use synthetic entries. No MEGA login is needed. The script fails on skipped tests. Without a usable keyring, manually queued links may only be available in the current session. A watched TXT stays in place if its links cannot be saved securely.
+
+### Troubleshooting
+
+| Symptom | Action |
+| :--- | :--- |
+| Qt cannot find ICU or a platform plugin | Install the packages from the README and rerun the script. Check `ldd out/linux/qt/6.10.1/gcc_64/plugins/platforms/libqxcb.so` for missing libraries. |
+| The app exits with a display error | Launch it from a graphical session with X11 or Wayland. The build only sets offscreen rendering inside the test process. |
+| The keyring is unavailable | Check that your desktop starts a Secret Service provider on the session D-Bus. Unlock the default collection. Run the native tests as that user. |
+| Dependency revision or patch mismatch | Use a fresh `MB2_WORK_DIR` so edits in the earlier dependency checkouts are preserved. |
+| Compiler terminated due to memory pressure | Retry with `MB2_JOBS=2` or `MB2_JOBS=1`. |
+| WSL build is slow | Work inside the Linux filesystem and check that build tools come from Linux paths. |
+| A test fails | Read `out/linux/build/Testing/Temporary/LastTest.log` and `out/linux/build/tests.xml` for the failing scenario. |
+
+## Build the desktop on your own Mac
+
+Follow [Build on macOS](desktop-build.md#build-on-macos). Use `MB2_JOBS=2 bash build-macos.sh` to reduce peak memory. A dedicated work path such as `MB2_WORK_DIR="$HOME/mb2-arm64"` keeps dependency checkouts and compiler output outside the source directory. Use a fresh path after changing architecture or updating a pinned SDK revision.
+
+- If `xcrun` cannot find the SDK, choose Xcode under **Xcode → Settings → Locations → Command Line Tools**.
+- If the build stops during configuration, check the first failed port under `build/vcpkg_installed` and the log path printed by vcpkg. Keep the work directory for the next run.
+- For test failures, inspect `build/tests.xml` and `build/Testing/Temporary/LastTest.log` inside the work directory. To report a problem, include the commit, `uname -m`, `sw_vers`, `xcodebuild -version` and the first error. Omit account data, private links and credentials.
+- The [manual workflow](../.github/workflows/macos.yml) invokes the same script. A queued job with no build steps has not compiled any source. Check the job annotations before retrying.
+
+</div>

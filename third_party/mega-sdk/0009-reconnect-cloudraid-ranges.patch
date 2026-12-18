@@ -1,0 +1,27 @@
+diff --git a/src/transferslot.cpp b/src/transferslot.cpp
+--- a/src/transferslot.cpp
++++ b/src/transferslot.cpp
+@@ -461,9 +461,22 @@
+ void TransferSlot::disconnect(unsigned connectionNum)
+ {
+     if (reqs[connectionNum])
+     {
+-        disconnect(reqs[connectionNum]);
++        // The parent of a CloudRAID range has no HTTP handle. Release its
++        // child requests before CurlHttpIO recreates the multi handles, then
++        // restart this unfinished range through the normal dispatch path.
++        // Completed ranges, async writes and service backoff stay intact.
++        auto& pending = reqs[connectionNum];
++        if (cloudRaid && transferbuf.isNewRaid() && pending->status == REQ_INFLIGHT &&
++            cloudRaid->removeRaidReq(static_cast<int>(connectionNum)))
++        {
++            pending->bufpos = 0;
++            pending->notifiedbufpos = 0;
++            pending->status = REQ_PREPARED;
++            return;
++        }
++        disconnect(pending);
+     }
+ }
+ 
+ // abort one HTTP req

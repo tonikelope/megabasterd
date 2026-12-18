@@ -1,0 +1,39 @@
+#include "link_clipboard.hpp"
+
+#include <QApplicationStatic>
+#include <QClipboard>
+#include <QGuiApplication>
+#include <QMimeData>
+
+namespace mb2::desktop {
+
+Q_APPLICATION_STATIC(AppClipboard, appClipboard)
+
+AppClipboard& AppClipboard::instance() { return *appClipboard; }
+
+void AppClipboard::copyPublicLinks(const QString& text, qsizetype count)
+{
+    if (count < 1) return;
+    // A single formatted link can include several lines of file metadata.
+    const auto feedback = count == 1
+        ? QCoreApplication::translate("mb2::desktop::AccountController", "Public link copied.")
+        : QCoreApplication::translate("mb2::desktop::AccountController", "Links copied") +
+          QStringLiteral(" / ") + QString::number(count);
+    copy(text, feedback);
+}
+
+void AppClipboard::copy(const QString& text, const QString& feedback, bool notify)
+{
+    if (text.isEmpty()) return;
+    auto* clipboard = QGuiApplication::clipboard();
+    auto* data = new QMimeData;
+    data->setText(text);
+    // Keep application copies out of automatic link detection.
+    data->setData(linkClipboardTag, QByteArrayLiteral("1"));
+    clipboard->setMimeData(data);
+    // Only signal our own writes. Never read or echo another application's text.
+    if (notify && (clipboard->ownsClipboard() || clipboard->mimeData() == data))
+        emit instance().copied(feedback);
+}
+
+} // namespace mb2::desktop

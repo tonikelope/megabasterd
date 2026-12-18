@@ -1,0 +1,137 @@
+diff --git a/include/mega/upload_checkpoint.h b/include/mega/upload_checkpoint.h
+new file mode 100644
+--- /dev/null
++++ b/include/mega/upload_checkpoint.h
+@@ -0,0 +1,14 @@
++#pragma once
++#include <string>
++
++namespace mega {
++// The listener owns the authenticated checkpoint. No disk I/O or API calls
++// from the SDK thread. Only restore after verifying the complete input.
++struct UploadCheckpointProvider
++{
++    virtual ~UploadCheckpointProvider() = default;
++    virtual std::string takeUploadCheckpoint() noexcept = 0;
++    virtual bool wantsUploadCheckpoint(long long confirmed) noexcept = 0;
++    virtual void acceptUploadCheckpoint(std::string&& record) noexcept = 0;
++};
++}
+diff --git a/include/mega/upload_resume.h b/include/mega/upload_resume.h
+new file mode 100644
+--- /dev/null
++++ b/include/mega/upload_resume.h
+@@ -0,0 +1,81 @@
++#pragma once
++#include "mega/upload_checkpoint.h"
++#include "mega.h"
++#ifdef MEGA_USE_WSUPLOAD
++#include "mega/wsupload.h"
++#endif
++
++namespace mega {
++// Never count encrypted bytes awaiting an ACK. Transfer::unserialize derives
++// progress from the chunk MAC map and leaves out-of-order holes intact.
++inline bool hasUploadProgress(const Transfer& t)
++{
++    return t.type == PUT && t.ctriv && !t.ultoken && t.progresscompleted > 0 &&
++           t.progresscompleted < t.size && !t.discardedTempUrlsSize &&
++           ((!t.ws_session_url.empty() && t.ws_fileno) ||
++            (t.tempurls.size() == 1 && !t.tempurls.front().empty()));
++}
++
++inline void offerUploadCheckpoint(Transfer* t, UploadCheckpointProvider& listener)
++{
++    if (!t || t->files.size() != 1 || !hasUploadProgress(*t) ||
++        !listener.wantsUploadCheckpoint(t->progresscompleted))
++        return;
++
++    std::string serialized;
++    if (t->serialize(&serialized))
++        listener.acceptUploadCheckpoint(std::move(serialized));
++}
++
++// Offer a single transfer to startxfer's native cached PUT lookup. It owns
++// the transfer only after consuming the map entry. No pending Files, no
++// automatic dispatch, no global resumption or interference with other jobs.
++class ScopedUploadCheckpoint
++{
++    MegaClient& client;
++    Transfer* offered = nullptr;
++
++public:
++    ScopedUploadCheckpoint(MegaClient& c, File& source, UploadCheckpointProvider* listener):
++        client(c)
++    {
++        if (!listener || !client.multi_cachedtransfers[PUT].empty()) return;
++        auto data = listener->takeUploadCheckpoint();
++        if (data.empty()) return;
++        transfer_multimap scratch[2];
++        std::unique_ptr<Transfer> t(Transfer::unserialize(&client, &data, scratch));
++        volatile char* bytes = data.data();
++        for (size_t i = 0; i < data.size(); ++i) bytes[i] = 0;
++        if (!t || !hasUploadProgress(*t) || !source.isvalid || t->size != source.size ||
++            t->crc != source.crc || source.getLocalname().empty())
++            return;
++
++        // The app makes a new private snapshot on each attempt. The caller
++        // has verified a full digest. Retain the new snapshot path and mtime.
++        static_cast<FileFingerprint&>(*t) = source;
++        t->localfilename = source.getLocalname();
++        t->state = TRANSFERSTATE_QUEUED;
++#ifdef MEGA_USE_WSUPLOAD
++        if (t->ws_fileno && client.wsEngine())
++            client.wsEngine()->reserveFileNos(t->ws_fileno);
++#endif
++        client.multi_cachedtransfers[PUT].emplace(t.get(), t.get());
++        offered = t.release();
++    }
++
++    ScopedUploadCheckpoint(const ScopedUploadCheckpoint&) = delete;
++    ScopedUploadCheckpoint& operator=(const ScopedUploadCheckpoint&) = delete;
++    ~ScopedUploadCheckpoint()
++    {
++        if (!offered) return;
++        auto& pending = client.multi_cachedtransfers[PUT];
++        for (auto it = pending.begin(); it != pending.end(); ++it)
++        {
++            if (it->second != offered) continue;
++            pending.erase(it);
++            delete offered;
++            break;
++        }
++    }
++};
++}
+diff --git a/src/megaapi_impl.cpp b/src/megaapi_impl.cpp
+--- a/src/megaapi_impl.cpp
++++ b/src/megaapi_impl.cpp
+@@ -27,6 +27,7 @@
+ #define USE_VARARGS
+ #define PREFER_STDARG
+ #include "megaapi_impl.h"
++#include "mega/upload_resume.h"
+ 
+ #include "mega/canceller.h"
+ #include "mega/common/node_key_data.h"
+@@ -19011,6 +19012,11 @@
+     MegaTransferListener* listener = transfer->getListener();
+     if(listener)
+     {
++        if (transfer->getType() == MegaTransfer::TYPE_UPLOAD)
++        {
++            if (auto* sink = dynamic_cast<UploadCheckpointProvider*>(listener))
++                offerUploadCheckpoint(transfer->getTransfer(), *sink);
++        }
+         listener->onTransferUpdate(api, transfer);
+     }
+ }
+@@ -21243,6 +21249,8 @@
+                     f->setPitag(transfer->getPitag());
+ 
+                     error result = API_OK;
++                    ScopedUploadCheckpoint restore(*client, *f,
++                        dynamic_cast<UploadCheckpointProvider*>(transfer->getListener()));
+                     bool started = client->startxfer(PUT, f, committer, true, startFirst, transfer->isBackupTransfer(), UseLocalVersioningFlag, &result, nextTag);
+                     if (!started)
+                     {

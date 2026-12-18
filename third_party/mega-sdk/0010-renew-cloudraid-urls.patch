@@ -1,0 +1,31 @@
+diff --git a/src/raid.cpp b/src/raid.cpp
+--- a/src/raid.cpp
++++ b/src/raid.cpp
+@@ -1120,4 +1120,5 @@
+     bool mStarted;
+     uint8_t mUnusedRaidConnection;
++    uint8_t mRejectedPart = RAIDPARTS;
+     std::pair<::mega::error, dstime> mTransferFailed; // Error and backoff to call transfer->failed()
+ 
+@@ -1175,4 +1176,21 @@
+             setTransferFailure(failValues.first, failValues.second);
+         }
++        else if (!mTransferFailed.first && req->status == REQ_READY &&
++                 (req->httpstatus == 403 || req->httpstatus == 404))
++        {
++            // Five parts can still reconstruct the file. If two distinct
++            // storage URLs are rejected, swapping the spare part can never
++            // repair this set. Let Transfer::failed refresh the URLs with
++            // normal SDK backoff and keep the committed download chunks.
++            if (mRejectedPart == RAIDPARTS)
++            {
++                mRejectedPart = part;
++            }
++            else if (part != mRejectedPart)
++            {
++                req->status = REQ_FAILURE;
++                setTransferFailure(API_EAGAIN, 0);
++            }
++        }
+         return true;
+     }

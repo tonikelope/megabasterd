@@ -1,0 +1,848 @@
+diff --git a/include/mega/http.h b/include/mega/http.h
+index 6c84000..7313a2c 100644
+--- a/include/mega/http.h
++++ b/include/mega/http.h
+@@ -239,9 +239,17 @@ extern std::mutex g_APIURL_default_mutex;
+ extern string g_APIURL_default;
+ extern bool g_disablepkp_default;
+ 
++class MegaDownloadRouteProvider;
++
+ // generic host HTTP I/O interface
+ struct MEGA_API HttpIO : public EventTrigger
+ {
++    virtual bool setPublicDownloadRouteProvider(std::shared_ptr<MegaDownloadRouteProvider>)
++    {
++        return false;
++    }
++    virtual bool hasPublicDownloadRouteProvider() const { return false; }
++
+     // set whenever a network request completes successfully
+     bool success;
+ 
+@@ -474,6 +482,8 @@ struct MEGA_API HttpReq
+ 
+     // prevent raw data from being dumped in debug mode
+     bool binary;
++    bool mRequiresPublicDownloadRoute = false;
++    int mPublicWorker = -1;
+ 
+     HttpReq(bool = false);
+     virtual ~HttpReq();
+diff --git a/include/mega/posix/meganet.h b/include/mega/posix/meganet.h
+index b685ecc..93bd064 100644
+--- a/include/mega/posix/meganet.h
++++ b/include/mega/posix/meganet.h
+@@ -104,6 +104,8 @@ private:
+ };
+ 
+ struct MEGA_API CurlHttpContext;
++class MegaDownloadRouteLease;
++struct MegaDownloadRouteOutcome;
+ class CurlHttpIO: public HttpIO
+ {
+ protected:
+@@ -130,6 +132,12 @@ protected:
+     string proxypassword;
+     int proxyinflight;
+     std::queue<CurlHttpContext *> pendingrequests;
++    std::shared_ptr<MegaDownloadRouteProvider> mPublicDownloadRouteProvider;
++    std::set<CurlHttpContext*> mRoutedRequests;
++#ifdef MB2_TEST_ROUTE_PROVIDER
++    std::string mDownloadRouteFixtureCa;
++    std::string mDownloadRouteFixtureProxyCa;
++#endif
+     std::map<string, DNSEntry> dnscache;
+     int pkpErrors;
+ 
+@@ -183,6 +191,9 @@ protected:
+     static void curlsh_unlock(CURL*, curl_lock_data, void*);
+ 
+     static void send_request(CurlHttpContext*);
++    static void finishRoute(CurlHttpContext*, MegaDownloadRouteOutcome) noexcept;
++    static void failRoutedSetup(CurlHttpContext*, CURL*, CURLcode) noexcept;
++    void cancelRoutedRequests() noexcept;
+     // Re-derives proxyip from proxyhost/proxyport. PRECONDITION: caller holds mNetConfigMutex.
+     void request_proxy_ip_locked();
+     static struct curl_slist* clone_curl_slist(struct curl_slist*);
+@@ -231,6 +242,12 @@ public:
+ 
+     void setuseragent(string*) override;
+     void setproxy(const Proxy&) override;
++    bool setPublicDownloadRouteProvider(std::shared_ptr<MegaDownloadRouteProvider>) override;
++    bool hasPublicDownloadRouteProvider() const override;
++#ifdef MB2_TEST_ROUTE_PROVIDER
++    void setDownloadRouteFixtureCa(std::string path) { mDownloadRouteFixtureCa = std::move(path); }
++    void setDownloadRouteFixtureProxyCa(std::string path) { mDownloadRouteFixtureProxyCa = std::move(path); }
++#endif
+     std::optional<Proxy> getproxy() const override;
+ 
+     // Coherent, by-value copy of the configuration configureWsEasy() consumes, taken under
+@@ -358,6 +375,8 @@ private:
+ 
+ struct MEGA_API CurlHttpContext
+ {
++    ~CurlHttpContext();
++
+     CURL* curl;
+     direction_t d;
+ 
+@@ -375,6 +394,8 @@ struct MEGA_API CurlHttpContext
+     const char* data;
+     std::unique_ptr<curl_slist, decltype(&curl_slist_free_all)> mCurlDnsList{nullptr,
+                                                                              curl_slist_free_all};
++    std::shared_ptr<MegaDownloadRouteProvider> mRouteProvider;
++    std::unique_ptr<MegaDownloadRouteLease> mRouteLease;
+ };
+ 
+ // Separate a URI into its constituent pieces.
+diff --git a/include/mega/raid.h b/include/mega/raid.h
+index 5bd0f45..7ff2d6e 100644
+--- a/include/mega/raid.h
++++ b/include/mega/raid.h
+@@ -330,7 +330,7 @@ private:
+ 
+         /* RaidProxy functionality for TransferSlot */
+         bool init(TransferSlot* tslot, MegaClient* client, int connections);
+-        bool balancedRequest(int connection, const std::vector<std::string>& tempUrls, size_t cfilesize, m_off_t cstart, size_t creqlen);
++        bool balancedRequest(int connection, const std::vector<std::string>& tempUrls, size_t cfilesize, m_off_t cstart, size_t creqlen, int publicWorker);
+         bool removeRaidReq(int connection);
+         bool resumeAllConnections();
+         bool raidReqDoio(int connection);
+diff --git a/include/mega/raidproxy.h b/include/mega/raidproxy.h
+index 4eccdb6..f12cb46 100644
+--- a/include/mega/raidproxy.h
++++ b/include/mega/raidproxy.h
+@@ -158,6 +158,7 @@ class RaidReq
+ public:
+     struct Params
+     {
++        int publicWorker = -1;
+         std::vector<std::string> tempUrls;
+         size_t filesize;
+         m_off_t reqStartPos;
+diff --git a/include/megaapi.h b/include/megaapi.h
+index fc02c2d..c2d5b21 100644
+--- a/include/megaapi.h
++++ b/include/megaapi.h
+@@ -24,6 +24,7 @@
+ 
+ #include <cstdint>
+ #include <inttypes.h>
++#include <memory>
+ #include <optional>
+ #include <string>
+ #include <vector>
+@@ -36,6 +37,62 @@
+ {
+ typedef uint64_t MegaHandle;
+ typedef int64_t MegaTimeStamp; // unix timestamp
++
++enum class MegaDownloadRouteProtocol { httpConnect, httpsConnect, socks5RemoteDns, socks4RemoteDns };
++
++struct MegaDownloadRouteEndpoint
++{
++    MegaDownloadRouteProtocol protocol;
++    std::string host;
++    uint16_t port;
++    std::string username;
++    std::string password;
++    long connectTimeoutMs;
++};
++
++enum class MegaDownloadRouteResult
++{
++    completed,
++    cancelled,
++    configurationRejected,
++    proxyConnectionFailed,
++    proxyAuthenticationRejected,
++    originRateLimited,
++    originQuotaExceeded,
++    tlsRejected,
++    otherFailure,
++};
++
++struct MegaDownloadRouteOutcome
++{
++    MegaDownloadRouteResult result;
++    long originHttpStatus;
++    long proxyConnectStatus;
++    unsigned curlCode;
++};
++
++class MegaDownloadRouteLease
++{
++public:
++    virtual ~MegaDownloadRouteLease() = default;
++    virtual const MegaDownloadRouteEndpoint& endpoint() const noexcept = 0;
++    virtual void finished(MegaDownloadRouteOutcome) noexcept = 0;
++};
++
++class MegaDownloadRouteProvider
++{
++public:
++    virtual ~MegaDownloadRouteProvider() = default;
++
++    // Called on the SDK worker with the SDK mutex held. Never block or call back into MegaApi.
++    // Return an immutable lease from an already-authorized pool. nullptr means no route is ready.
++    // Every acquired lease receives one terminal outcome. The SDK controls all retries and backoff.
++    virtual std::unique_ptr<MegaDownloadRouteLease> acquire(uint32_t requestId) noexcept = 0;
++    virtual std::unique_ptr<MegaDownloadRouteLease> acquireForWorker(uint32_t requestId, unsigned) noexcept
++    {
++        return acquire(requestId);
++    }
++};
+ 
+ struct MegaTotpTokenLifetime
+ {
+@@ -14257,6 +14314,11 @@
+          */
+         void setProxySettings(MegaProxy *proxySettings, MegaRequestListener *listener = NULL);
+ 
++        // Install on an idle, dedicated public-file download instance before starting transfers.
++        // Eligible data requests require a route. Unsupported external file layouts are rejected.
++        // API traffic continues to use the instance proxy settings. nullptr restores stock behavior.
++        bool setPublicDownloadRouteProvider(std::shared_ptr<MegaDownloadRouteProvider> provider);
++
+         /**
+          * @brief Detect the system's proxy settings.
+          *
+diff --git a/include/megaapi_impl.h b/include/megaapi_impl.h
+index dc27ff0..7593717 100644
+--- a/include/megaapi_impl.h
++++ b/include/megaapi_impl.h
+@@ -4634,6 +4634,7 @@ class MegaApiImpl : public MegaApp
+         void changeEmail(const char *email, MegaRequestListener *listener = NULL);
+         void confirmChangeEmail(const char *link, const char *pwd, MegaRequestListener *listener = NULL);
+         void setProxySettings(MegaProxy *proxySettings, MegaRequestListener *listener = NULL);
++        bool setPublicDownloadRouteProvider(std::shared_ptr<MegaDownloadRouteProvider> provider);
+         MegaProxy *getAutoProxySettings();
+         int isLoggedIn();
+         void loggedInStateChanged(sessiontype_t, handle me, const string &email) override;
+diff --git a/src/megaapi.cpp b/src/megaapi.cpp
+index 2984f5d..17f051c 100644
+--- a/src/megaapi.cpp
++++ b/src/megaapi.cpp
+@@ -2694,6 +2694,11 @@ void MegaApi::setProxySettings(MegaProxy *proxySettings, MegaRequestListener *li
+     pImpl->setProxySettings(proxySettings, listener);
+ }
+ 
++bool MegaApi::setPublicDownloadRouteProvider(std::shared_ptr<MegaDownloadRouteProvider> provider)
++{
++    return pImpl->setPublicDownloadRouteProvider(std::move(provider));
++}
++
+ MegaProxy *MegaApi::getAutoProxySettings()
+ {
+     return pImpl->getAutoProxySettings();
+diff --git a/src/megaapi_impl.cpp b/src/megaapi_impl.cpp
+index 9dbb90a..a26ea27 100644
+--- a/src/megaapi_impl.cpp
++++ b/src/megaapi_impl.cpp
+@@ -26597,6 +26597,16 @@ void MegaApiImpl::setProxySettings(MegaProxy* proxySettings, MegaRequestListener
+     waiter->notify();
+ }
+ 
++bool MegaApiImpl::setPublicDownloadRouteProvider(std::shared_ptr<MegaDownloadRouteProvider> provider)
++{
++    SdkMutexGuard guard(sdkMutex);
++    if (!client->multi_transfers[GET].empty() || !client->hdrns.empty())
++    {
++        return false;
++    }
++    return httpio->setPublicDownloadRouteProvider(std::move(provider));
++}
++
+ void MegaApiImpl::getLastAvailableVersion(const char* /*anyAppKey*/, MegaRequestListener* listener)
+ {
+     MegaRequestPrivate* request = new MegaRequestPrivate(MegaRequest::TYPE_APP_VERSION, listener);
+diff --git a/src/megaclient.cpp b/src/megaclient.cpp
+index 0b03520..381dabe 100644
+--- a/src/megaclient.cpp
++++ b/src/megaclient.cpp
+@@ -18056,6 +18056,16 @@ void MegaClient::queueread(handle handle,
+ {
+     assert(callback);
+ 
++    if (httpio->hasPublicDownloadRouteProvider() &&
++        (isPublicHandle || (privateAuth && *privateAuth) || (publicAuth && *publicAuth) ||
++         (chatAuth && *chatAuth)))
++    {
++        DirectRead::CallbackParam param{std::in_place_type<DirectRead::Failure>,
++                                        Error(API_EACCESS), 0, 0};
++        callback(param);
++        return;
++    }
++
+     // A null cipher means there is no usable key for this read (e.g. the node key
+     // was not applied). Fail the read here, before DirectReadNode dereferences the
+     // cipher.
+diff --git a/src/posix/net.cpp b/src/posix/net.cpp
+index 3d2349a..37d5915 100644
+--- a/src/posix/net.cpp
++++ b/src/posix/net.cpp
+@@ -26,6 +26,7 @@
+ #include "mega/testhooks.h"
+ #include "mega/transfer/ws/ws_restore_policy.h" // ws::wsUrlHash8 (WS builds)
+ #include "mega/utils.h"
++#include "megaapi.h"
+ 
+ #ifdef _WIN32
+ #define WIN32_LEAN_AND_MEAN // Reduce content pulled in by Windows.h -> speed up compile time
+@@ -58,6 +59,98 @@
+ bool fitsInCurlOffT(size_t value)
+ {
+     return value <= static_cast<size_t>(std::numeric_limits<curl_off_t>::max());
++}
++
++bool configurePublicDownloadRoute(CURL* curl,
++                                  const MegaDownloadRouteEndpoint& endpoint,
++                                  const std::string& originHost)
++{
++    const bool ipv6 = isValidIPv6Address(endpoint.host);
++    const bool validHost = ipv6 || std::all_of(endpoint.host.begin(), endpoint.host.end(), [](unsigned char ch)
++    {
++        return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
++               (ch >= '0' && ch <= '9') || ch == '.' || ch == '-';
++    });
++    if (endpoint.host.empty() || endpoint.host.size() > 254 || !validHost || !endpoint.port ||
++        endpoint.connectTimeoutMs < 1 || endpoint.connectTimeoutMs > 30000 ||
++        endpoint.username.find('\0') != std::string::npos || endpoint.password.find('\0') != std::string::npos ||
++        (endpoint.username.empty() && !endpoint.password.empty()))
++    {
++        return false;
++    }
++
++    const char* scheme = nullptr;
++    switch (endpoint.protocol)
++    {
++    case MegaDownloadRouteProtocol::httpConnect:
++        scheme = "http://";
++        break;
++    case MegaDownloadRouteProtocol::httpsConnect:
++        scheme = "https://";
++        break;
++    case MegaDownloadRouteProtocol::socks4RemoteDns:
++        // SOCKS4 carries IPv4 and a user ID. Use 4a for host names, never local DNS.
++        if (!endpoint.password.empty() || endpoint.username.size() > 255 || isValidIPv6Address(originHost))
++        {
++            return false;
++        }
++        scheme = isValidIPv4Address(originHost) ? "socks4://" : "socks4a://";
++        break;
++    case MegaDownloadRouteProtocol::socks5RemoteDns:
++        scheme = "socks5h://";
++        break;
++    }
++    if (!scheme)
++    {
++        return false;
++    }
++    const std::string authority = std::string(scheme) + (ipv6 ? "[" + endpoint.host + "]" : endpoint.host) +
++                                  ":" + std::to_string(endpoint.port);
++    const bool socks4 = endpoint.protocol == MegaDownloadRouteProtocol::socks4RemoteDns;
++    const bool socks = socks4 || endpoint.protocol == MegaDownloadRouteProtocol::socks5RemoteDns;
++    if ((!socks && curl_easy_setopt(curl, CURLOPT_HTTPPROXYTUNNEL, 1L) != CURLE_OK) ||
++        (endpoint.protocol == MegaDownloadRouteProtocol::httpsConnect &&
++         (curl_easy_setopt(curl, CURLOPT_PROXY_SSL_VERIFYPEER, 1L) != CURLE_OK ||
++          curl_easy_setopt(curl, CURLOPT_PROXY_SSL_VERIFYHOST, 2L) != CURLE_OK)))
++    {
++        return false;
++    }
++    if (!endpoint.username.empty() &&
++        ((!socks4 && curl_easy_setopt(curl, socks ? CURLOPT_SOCKS5_AUTH : CURLOPT_PROXYAUTH, CURLAUTH_BASIC) != CURLE_OK) ||
++         curl_easy_setopt(curl, CURLOPT_PROXYUSERNAME, endpoint.username.c_str()) != CURLE_OK ||
++         (!socks4 && curl_easy_setopt(curl, CURLOPT_PROXYPASSWORD, endpoint.password.c_str()) != CURLE_OK)))
++    {
++        return false;
++    }
++    return curl_easy_setopt(curl, CURLOPT_PROXY, authority.c_str()) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_NOPROXY, "") == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT_MS, endpoint.connectTimeoutMs) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 1L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 2L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_PROTOCOLS_STR, "https") == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 0L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_SSL_SESSIONID_CACHE, 0L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_FRESH_CONNECT, 1L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_FORBID_REUSE, 1L) == CURLE_OK;
++}
++
++MegaDownloadRouteOutcome routeOutcome(CURL* curl, const HttpReq& req, CURLcode code)
++{
++    long connectStatus = 0;
++    curl_easy_getinfo(curl, CURLINFO_HTTP_CONNECTCODE, &connectStatus);
++    const auto kind = [&]
++    {
++        if (req.httpstatus == 429) return MegaDownloadRouteResult::originRateLimited;
++        if (req.httpstatus == 509) return MegaDownloadRouteResult::originQuotaExceeded;
++        if (connectStatus == 407) return MegaDownloadRouteResult::proxyAuthenticationRejected;
++        if (code == CURLE_COULDNT_RESOLVE_PROXY || (connectStatus == 0 && code == CURLE_COULDNT_CONNECT))
++            return MegaDownloadRouteResult::proxyConnectionFailed;
++        if (code == CURLE_PEER_FAILED_VERIFICATION || code == CURLE_SSL_PINNEDPUBKEYNOTMATCH ||
++            code == CURLE_SSL_CONNECT_ERROR) return MegaDownloadRouteResult::tlsRejected;
++        if (code == CURLE_OK && req.status == REQ_SUCCESS) return MegaDownloadRouteResult::completed;
++        return MegaDownloadRouteResult::otherFailure;
++    }();
++    return {kind, req.httpstatus, connectStatus, static_cast<unsigned>(code)};
+ }
+ 
+ } // unnamed namespace
+@@ -597,6 +690,7 @@
+ 
+ CurlHttpIO::~CurlHttpIO()
+ {
++    cancelRoutedRequests();
+     disconnecting = true;
+     curl_multi_cleanup(curlm[API]);
+     curl_multi_cleanup(curlm[GET]);
+@@ -671,6 +765,7 @@
+ void CurlHttpIO::disconnect()
+ {
+     LOG_debug << "Reinitializing the network layer";
++    cancelRoutedRequests();
+     disconnecting = true;
+     assert(!numconnections[API] && !numconnections[GET] && !numconnections[PUT]);
+ 
+@@ -936,6 +1031,44 @@
+     }
+     return nullptr;
+ }
++CurlHttpContext::~CurlHttpContext() = default;
++
++void CurlHttpIO::finishRoute(CurlHttpContext* context, MegaDownloadRouteOutcome outcome) noexcept
++{
++    if (auto lease = std::move(context->mRouteLease))
++    {
++        context->httpio->mRoutedRequests.erase(context);
++        lease->finished(outcome);
++    }
++}
++
++void CurlHttpIO::failRoutedSetup(CurlHttpContext* context, CURL* curl, CURLcode reason) noexcept
++{
++    HttpReq* req = context->req;
++    if (curl)
++    {
++        curl_easy_cleanup(curl);
++    }
++    curl_slist_free_all(context->headers);
++    req->mErrCode = static_cast<unsigned>(reason);
++    req->status = REQ_FAILURE;
++    req->httpiohandle = nullptr;
++    req->httpio = nullptr;
++    context->httpio->statechange = true;
++    finishRoute(context, {MegaDownloadRouteResult::configurationRejected, 0, 0, req->mErrCode});
++    delete context;
++}
++
++void CurlHttpIO::cancelRoutedRequests() noexcept
++{
++    while (!mRoutedRequests.empty())
++    {
++        auto* req = (*mRoutedRequests.begin())->req;
++        req->httpio = nullptr;
++        cancel(req);
++    }
++}
++
+ void CurlHttpIO::send_request(CurlHttpContext* httpctx)
+ {
+     CurlHttpIO* httpio = httpctx->httpio;
+@@ -943,9 +1076,13 @@
+     const auto len = httpctx->len;
+     const char* data = httpctx->data;
+     const auto requestSize = data ? len : req->out->size();
+-
+-    LOG_debug << httpctx->req->getLogName() << req->getMethodString()
+-              << " target URL: " << getSafeUrl(req->posturl);
++    const bool routed = static_cast<bool>(httpctx->mRouteLease);
++
++    if (!routed)
++    {
++        LOG_debug << httpctx->req->getLogName() << req->getMethodString()
++                  << " target URL: " << getSafeUrl(req->posturl);
++    }
+ 
+     if (req->binary)
+     {
+@@ -972,7 +1109,10 @@
+             gencash(req->mHashcashToken, req->mHashcashEasiness, req->mCancelSnapshot);
+         string xHashcashHeader{"X-Hashcash: 1:" + req->mHashcashToken + ":" + std::move(nextValue)};
+         httpctx->headers = curl_slist_append(httpctx->headers, xHashcashHeader.c_str());
+-        LOG_warn << httpctx->req->getLogName() << "X-Hashcash computed: " << xHashcashHeader;
++        if (!routed)
++        {
++            LOG_warn << httpctx->req->getLogName() << "X-Hashcash computed: " << xHashcashHeader;
++        }
+         req->mHashcashToken.clear();
+     }
+ 
+@@ -1024,7 +1164,10 @@
+         curl_easy_setopt(curl, CURLOPT_USERAGENT, httpio->useragent.c_str());
+         curl_easy_setopt(curl, CURLOPT_HTTPHEADER, httpctx->headers);
+         curl_easy_setopt(curl, CURLOPT_ENCODING, "");
+-        curl_easy_setopt(curl, CURLOPT_SHARE, httpio->curlsh);
++        if (!routed)
++        {
++            curl_easy_setopt(curl, CURLOPT_SHARE, httpio->curlsh);
++        }
+         // Bound the shared DNS cache, including libcurl's negative entries (see meganet.h).
+         curl_easy_setopt(curl, CURLOPT_DNS_CACHE_TIMEOUT, CurlHttpIO::kDnsCacheTimeoutSecs);
+         curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_data);
+@@ -1096,7 +1239,7 @@
+                 }
+             }
+         }
+-        else
++        else if (!routed)
+         {
+             curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0);
+             if (httpio->disablepkp)
+@@ -1105,13 +1248,15 @@
+             }
+         }
+ 
+-        curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0);
+-        curl_easy_setopt(curl, CURLOPT_CAINFO, NULL);
+-        curl_easy_setopt(curl, CURLOPT_CAPATH, NULL);
+-
+-        curl_easy_setopt(curl, CURLOPT_DEBUGFUNCTION, debug_callback);
+-        curl_easy_setopt(curl, CURLOPT_DEBUGDATA, (void*)req);
+-        curl_easy_setopt(curl, CURLOPT_VERBOSE, 1);
++        if (!routed)
++        {
++            curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0);
++            curl_easy_setopt(curl, CURLOPT_CAINFO, NULL);
++            curl_easy_setopt(curl, CURLOPT_CAPATH, NULL);
++            curl_easy_setopt(curl, CURLOPT_DEBUGFUNCTION, debug_callback);
++            curl_easy_setopt(curl, CURLOPT_DEBUGDATA, (void*)req);
++            curl_easy_setopt(curl, CURLOPT_VERBOSE, 1);
++        }
+ 
+         // An HTTPS request through any HTTP proxy is tunnelled with CONNECT; the proxy's own
+         // CONNECT response(s) ("HTTP/1.1 200 Connection established", preceded by a "407"
+@@ -1126,7 +1271,32 @@
+         curl_easy_setopt(curl, CURLOPT_SUPPRESS_CONNECT_HEADERS, 1L);
+ #endif
+ 
+-        if (httpio->proxyip.size())
++        if (routed)
++        {
++            if (!configurePublicDownloadRoute(curl, httpctx->mRouteLease->endpoint(), httpctx->hostname))
++            {
++                failRoutedSetup(httpctx, curl, CURLE_BAD_FUNCTION_ARGUMENT);
++                return;
++            }
++#ifdef MB2_TEST_ROUTE_PROVIDER
++            const auto& endpoint = httpctx->mRouteLease->endpoint();
++            const bool loopbackOrigin = httpctx->hostname == "127.0.0.1" ||
++                                        ((endpoint.protocol == MegaDownloadRouteProtocol::socks5RemoteDns ||
++                                          endpoint.protocol == MegaDownloadRouteProtocol::socks4RemoteDns) &&
++                                         httpctx->hostname == "localhost");
++            if (endpoint.host == "127.0.0.1" && loopbackOrigin &&
++                ((!httpio->mDownloadRouteFixtureCa.empty() &&
++                  curl_easy_setopt(curl, CURLOPT_CAINFO, httpio->mDownloadRouteFixtureCa.c_str()) != CURLE_OK) ||
++                 (endpoint.protocol == MegaDownloadRouteProtocol::httpsConnect &&
++                  !httpio->mDownloadRouteFixtureProxyCa.empty() &&
++                  curl_easy_setopt(curl, CURLOPT_PROXY_CAINFO, httpio->mDownloadRouteFixtureProxyCa.c_str()) != CURLE_OK)))
++            {
++                failRoutedSetup(httpctx, curl, CURLE_SSL_CACERT_BADFILE);
++                return;
++            }
++#endif
++        }
++        else if (httpio->proxyip.size())
+         {
+             if (!httpio->proxyschema.size() || !httpio->proxyschema.compare(0, 4, "http"))
+             {
+@@ -1171,12 +1341,12 @@
+             curl_easy_setopt(curl, CURLOPT_PROXY, nullptr);
+         }
+ 
+-        if (!httpio->dnsservers.empty())
++        if (!routed && !httpio->dnsservers.empty())
+         {
+             curl_easy_setopt(curl, CURLOPT_DNS_SERVERS, httpio->dnsservers.c_str());
+         }
+ 
+-        if (!httpio->proxyip.size())
++        if (!routed && !httpio->proxyip.size())
+         {
+             auto it = httpio->dnscache.find(httpctx->hostname);
+ 
+@@ -1203,12 +1373,27 @@
+             }
+         }
+ 
++        if (routed)
++        {
++            httpio->mRoutedRequests.insert(httpctx);
++        }
+         httpio->numconnections[httpctx->d]++;
+-        curl_multi_add_handle(httpio->curlm[httpctx->d], curl);
++        const auto addResult = curl_multi_add_handle(httpio->curlm[httpctx->d], curl);
++        if (routed && addResult != CURLM_OK)
++        {
++            httpio->numconnections[httpctx->d]--;
++            failRoutedSetup(httpctx, curl, CURLE_FAILED_INIT);
++            return;
++        }
+         httpctx->curl = curl;
+     }
+     else
+     {
++        if (routed)
++        {
++            failRoutedSetup(httpctx, nullptr, CURLE_FAILED_INIT);
++            return;
++        }
+         req->status = REQ_FAILURE;
+         req->httpiohandle = NULL;
+         curl_slist_free_all(httpctx->headers);
+@@ -1274,6 +1459,11 @@
+ // POST request to URL
+ void CurlHttpIO::post(HttpReq* req, const char* data, size_t len)
+ {
++    const bool requiresRoute = req->mRequiresPublicDownloadRoute;
++    if (requiresRoute)
++    {
++        req->httpstatus = 0;
++    }
+     CurlHttpContext* httpctx = new CurlHttpContext;
+     httpctx->curl = NULL;
+     httpctx->httpio = this;
+@@ -1285,11 +1475,16 @@
+     req->httpiohandle = (void*)httpctx;
+ 
+     bool validrequest = true;
+-    if ((proxyurl.size() && !proxyhost.size()) // malformed proxy string
++    if ((!requiresRoute && proxyurl.size() && !proxyhost.size()) // malformed proxy string
+         || (validrequest =
+                 crackURI(req->posturl, httpctx->schema, httpctx->hostname, httpctx->port)) !=
+                true) // invalid request
+     {
++        if (requiresRoute)
++        {
++            failRoutedSetup(httpctx, nullptr, CURLE_URL_MALFORMAT);
++            return;
++        }
+         if (validrequest)
+         {
+             LOG_err << "Malformed proxy string: " << proxyurl;
+@@ -1310,6 +1505,29 @@
+     req->status = REQ_INFLIGHT;
+     req->postStartTime = std::chrono::steady_clock::now();
+ 
++    if (requiresRoute)
++    {
++        if (!mPublicDownloadRouteProvider || !dynamic_cast<HttpReqDL*>(req) ||
++            req->type != REQ_BINARY || req->method != METHOD_POST || httpctx->d != GET ||
++            !req->binary || req->mExpectRedirect || httpctx->schema != "https" ||
++            (req->protect && disablepkp))
++        {
++            failRoutedSetup(httpctx, nullptr, CURLE_BAD_FUNCTION_ARGUMENT);
++            return;
++        }
++        httpctx->mRouteProvider = mPublicDownloadRouteProvider;
++        httpctx->mRouteLease = req->mPublicWorker < 0 ?
++            httpctx->mRouteProvider->acquire(req->getId()) :
++            httpctx->mRouteProvider->acquireForWorker(req->getId(), static_cast<unsigned>(req->mPublicWorker));
++        if (!httpctx->mRouteLease)
++        {
++            failRoutedSetup(httpctx, nullptr, CURLE_ABORTED_BY_CALLBACK);
++            return;
++        }
++        send_request(httpctx);
++        return;
++    }
++
+     if (proxyip.size() && req->method != METHOD_NONE)
+     {
+         // we are using a proxy, don't resolve the IP
+@@ -1349,6 +1567,21 @@
+ 
+     // Return (possibly invalid) proxy configuration.
+     return proxy;
++}
++
++bool CurlHttpIO::setPublicDownloadRouteProvider(std::shared_ptr<MegaDownloadRouteProvider> provider)
++{
++    if (numconnections[GET] || !pendingrequests.empty())
++    {
++        return false;
++    }
++    mPublicDownloadRouteProvider = std::move(provider);
++    return true;
++}
++
++bool CurlHttpIO::hasPublicDownloadRouteProvider() const
++{
++    return static_cast<bool>(mPublicDownloadRouteProvider);
+ }
+ 
+ void CurlHttpIO::setproxy(const Proxy& proxy)
+@@ -1440,6 +1673,7 @@
+             curl_slist_free_all(httpctx->headers);
+         }
+ 
++        finishRoute(httpctx, {MegaDownloadRouteResult::cancelled, 0, 0, 0});
+         httpctx->req = NULL;
+ 
+         if (req->status == REQ_FAILURE || httpctx->curl)
+@@ -1530,6 +1764,7 @@
+     while ((msg = curl_multi_info_read(curlmhandle, &dummy)) != nullptr)
+     {
+         HttpReq* req = NULL;
++        MegaDownloadRouteOutcome routedResult{MegaDownloadRouteResult::otherFailure, 0, 0, 0};
+         if (curl_easy_getinfo(msg->easy_handle, CURLINFO_PRIVATE, (char**)&req) == CURLE_OK && req)
+         {
+             req->httpio = NULL;
+@@ -1706,6 +1941,10 @@
+                 {
+                     success = true;
+                 }
++                if (auto* context = static_cast<CurlHttpContext*>(req->httpiohandle); context && context->mRouteLease)
++                {
++                    routedResult = routeOutcome(msg->easy_handle, *req, errorCode);
++                }
+             }
+             else
+             {
+@@ -1743,6 +1982,7 @@
+                 req->httpiohandle = NULL;
+ 
+                 httpctx->req = NULL;
++                finishRoute(httpctx, routedResult);
+                 delete httpctx;
+             }
+         }
+@@ -1962,7 +2202,7 @@
+             return 0;
+         });
+ 
+-    if (len > endChars)
++    if (len > endChars && !req->mRequiresPublicDownloadRoute)
+     {
+         NET_verbose << req->getLogName() << "Header: " << std::string(ptr, len - endChars);
+     }
+@@ -2007,7 +2247,10 @@
+             end--;
+         assert(end - val >= 0);
+         string buffer{val, static_cast<size_t>((end - val) + 1)};
+-        LOG_warn << req->getLogName() << "X-Hashcash received:" << buffer;
++        if (!req->mRequiresPublicDownloadRoute)
++        {
++            LOG_warn << req->getLogName() << "X-Hashcash received:" << buffer;
++        }
+ 
+         // Example of hashcash header
+         // 1:100:1731410499:RUvIePV2PNO8ofg8xp1aT5ugBcKSEzwKoLBw9o4E6F_fmn44eC3oMpv388UtFl2K
+diff --git a/src/raid.cpp b/src/raid.cpp
+index 8fd6bb7..98d2875 100644
+--- a/src/raid.cpp
++++ b/src/raid.cpp
+@@ -1235,13 +1235,14 @@ public:
+     }
+ 
+     /* CloudRaid functionality */
+-    bool balancedRequest(int connection, const std::vector<std::string> &tempUrls, size_t cfilesize, m_off_t cstart, size_t creqlen)
++    bool balancedRequest(int connection, const std::vector<std::string> &tempUrls, size_t cfilesize, m_off_t cstart, size_t creqlen, int publicWorker)
+     {
+         if (!mStarted)
+         {
+             start();
+         }
+         RaidProxy::RaidReq::Params raidReqParams(tempUrls, cfilesize, cstart, creqlen);
++        raidReqParams.publicWorker = publicWorker;
+         mRaidReqPoolArray[static_cast<size_t>(connection)].reset(new RaidProxy::RaidReqPool());
+         mRaidReqPoolArray[static_cast<size_t>(connection)]->request(raidReqParams,
+                                                                     mTSlot->getcloudRaidPtr());
+@@ -1436,11 +1437,11 @@ bool CloudRaid::init(TransferSlot* tslot, MegaClient* client, int connections)
+     return mShown;
+ }
+ 
+-bool CloudRaid::balancedRequest(int connection, const std::vector<std::string>& tempUrls, size_t cfilesize, m_off_t cstart, size_t creqlen)
++bool CloudRaid::balancedRequest(int connection, const std::vector<std::string>& tempUrls, size_t cfilesize, m_off_t cstart, size_t creqlen, int publicWorker)
+ {
+     if (!mShown)
+         return false;
+-    return mPimpl()->balancedRequest(connection, tempUrls, cfilesize, cstart, creqlen);
++    return mPimpl()->balancedRequest(connection, tempUrls, cfilesize, cstart, creqlen, publicWorker);
+ }
+ 
+ bool CloudRaid::removeRaidReq(int connection)
+diff --git a/src/raidproxy.cpp b/src/raidproxy.cpp
+index a1be24b..97ddbd8 100644
+--- a/src/raidproxy.cpp
++++ b/src/raidproxy.cpp
+@@ -694,6 +694,8 @@ RaidReq::RaidReq(const Params& p, RaidReqPool& rrp, const std::shared_ptr<CloudR
+     for(auto& httpReq : mHttpReqs)
+     {
+         httpReq = std::make_shared<HttpReqType>();
++        httpReq->mPublicWorker = p.publicWorker;
++        httpReq->mRequiresPublicDownloadRoute = p.publicWorker >= 0;
+     }
+     calculateNumLinesAndBufferSizes();
+     mData.reset(new byte[mDataSize]);
+diff --git a/src/transferslot.cpp b/src/transferslot.cpp
+index 63260b9..1796b29 100644
+--- a/src/transferslot.cpp
++++ b/src/transferslot.cpp
+@@ -689,6 +689,18 @@ void TransferSlot::doio(MegaClient* client, TransferDbCommitter& committer)
+     retrybt.reset();  // in case we don't delete the slot, and in case retrybt.next=1
+     transfer->state = TRANSFERSTATE_ACTIVE;
+ 
++    const bool requirePublicRoute = transfer->type == GET && client->httpio->hasPublicDownloadRouteProvider();
++    // A folder-link session is never an authenticated account session.
++    if (requirePublicRoute && !client->loggedIntoFolder() &&
++        !std::all_of(transfer->files.begin(), transfer->files.end(), [](const File* file)
++         {
++             return !file->hprivate && !file->hforeign && !file->syncxfer && !file->isFuseTransfer() &&
++                    file->privauth.empty() && file->pubauth.empty() && !file->chatauth;
++         }))
++    {
++        return transfer->failed(API_EACCESS, committer);
++    }
++
+     if (!createconnectionsonce()) // don't use connections, reqs, or asyncIO before this point.
+     {
+         return;
+@@ -1443,13 +1455,19 @@ void TransferSlot::doio(MegaClient* client, TransferDbCommitter& committer)
+                                                         transferbuf.tempUrlVector(),
+                                                         static_cast<size_t>(reqs[i]->size),
+                                                         reqs[i]->pos,
+-                                                        static_cast<size_t>(reqs[i]->size)))
++                                                        static_cast<size_t>(reqs[i]->size),
++                                                        requirePublicRoute ? static_cast<int>(i) : -1))
+                         {
+                             reqs[i]->status = REQ_FAILURE;
+                         }
+                     }
+                     else // if (!transferbuf.isNewRaid())
+                     {
++                        if (transfer->type == GET)
++                        {
++                            reqs[i]->mRequiresPublicDownloadRoute = requirePublicRoute;
++                            reqs[i]->mPublicWorker = requirePublicRoute ? static_cast<int>(i) : -1;
++                        }
+                         processRequestPost(client, reqs[i]);
+                     }
+ 
+@@ -1666,7 +1684,14 @@ void TransferSlot::prepareRequest(const std::shared_ptr<HttpReqXfer>& httpReq, c
+         }
+     }
+ 
+-    LOG_debug << "[TransferSlot::prepareRequest] pos = " << pos << ", npos = " << npos << ", tempURL = '" << finaltempURL << "'";
++    if (transfer->client->httpio->hasPublicDownloadRouteProvider())
++    {
++        LOG_debug << "[TransferSlot::prepareRequest] pos = " << pos << ", npos = " << npos;
++    }
++    else
++    {
++        LOG_debug << "[TransferSlot::prepareRequest] pos = " << pos << ", npos = " << npos << ", tempURL = '" << finaltempURL << "'";
++    }
+     httpReq->prepare(finaltempURL.c_str(),
+                      transfer->transfercipher(),
+                      static_cast<uint64_t>(transfer->ctriv),

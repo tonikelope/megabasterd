@@ -1,0 +1,48 @@
+add_library(mb2_credentials STATIC credential_store.cpp)
+target_include_directories(mb2_credentials PUBLIC "${PROJECT_SOURCE_DIR}/src")
+mb2_application_target(mb2_credentials)
+
+if(WIN32)
+    target_sources(mb2_credentials PRIVATE credential_store_windows.cpp)
+    target_link_libraries(mb2_credentials PRIVATE Advapi32 Crypt32 unofficial::sqlite3::sqlite3 unofficial-sodium::sodium)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    target_sources(mb2_credentials PRIVATE credential_store_macos.mm)
+    set_target_properties(mb2_credentials PROPERTIES
+        OBJCXX_STANDARD 23
+        OBJCXX_STANDARD_REQUIRED YES
+        OBJCXX_EXTENSIONS OFF)
+    set_source_files_properties(credential_store_macos.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+    find_library(MB2_FOUNDATION_LIBRARY Foundation REQUIRED)
+    find_library(MB2_LOCAL_AUTHENTICATION_LIBRARY LocalAuthentication REQUIRED)
+    find_library(MB2_SECURITY_LIBRARY Security REQUIRED)
+    target_link_libraries(mb2_credentials PRIVATE
+        "${MB2_FOUNDATION_LIBRARY}"
+        "${MB2_LOCAL_AUTHENTICATION_LIBRARY}"
+        "${MB2_SECURITY_LIBRARY}")
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(MB2_LIBSECRET REQUIRED IMPORTED_TARGET libsecret-1>=0.21)
+    target_sources(mb2_credentials PRIVATE credential_store_linux.cpp)
+    target_link_libraries(mb2_credentials PRIVATE PkgConfig::MB2_LIBSECRET)
+else()
+    message(FATAL_ERROR "No credential vault backend for ${CMAKE_SYSTEM_NAME}")
+endif()
+
+if(BUILD_TESTING)
+    option(MB2_TEST_NATIVE_CREDENTIAL_VAULT "Run synthetic CRUD against the active OS vault" OFF)
+    add_executable(mb2_credential_smoke "${PROJECT_SOURCE_DIR}/tests/platform/credential_smoke.cpp")
+    target_link_libraries(mb2_credential_smoke PRIVATE mb2_credentials)
+    mb2_application_target(mb2_credential_smoke)
+    add_test(NAME platform.credentials COMMAND mb2_credential_smoke)
+    if(MB2_TEST_NATIVE_CREDENTIAL_VAULT)
+        add_test(NAME platform.credentials.native COMMAND mb2_credential_smoke --native)
+        if(WIN32)
+            add_executable(mb2_windows_profile_smoke "${PROJECT_SOURCE_DIR}/tests/platform/windows_profile_smoke.cpp")
+            target_link_libraries(mb2_windows_profile_smoke PRIVATE mb2_credentials unofficial::sqlite3::sqlite3)
+            mb2_application_target(mb2_windows_profile_smoke)
+            add_test(NAME platform.profile.windows COMMAND mb2_windows_profile_smoke)
+            set_tests_properties(platform.profile.windows PROPERTIES TIMEOUT 40)
+        endif()
+        set_tests_properties(platform.credentials.native PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 45)
+    endif()
+endif()

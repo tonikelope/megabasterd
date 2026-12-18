@@ -1,0 +1,6 @@
+MegaBasterd2 uses dynamically linked Qt 6.10.1 libraries from Qt Base,
+Qt Declarative and Qt SVG, plus Qt Wayland on Linux. Qt is copyright The Qt
+Company Ltd. and its contributors. See LGPL-3.0-Qt.txt and the accompanying
+GPL version 3 text. The libraries can be replaced with compatible builds.
+Official source archives for this version are available from
+https://download.qt.io/archive/qt/6.10/6.10.1/submodules/

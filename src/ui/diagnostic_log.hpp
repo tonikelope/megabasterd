@@ -1,0 +1,60 @@
+#pragma once
+
+#include "mega/download_trace.hpp"
+#include "mega/slow_upload.hpp"
+#include "persistence/transfer_store.hpp"
+#include <QSortFilterProxyModel>
+#include <QStringListModel>
+#include <QThreadPool>
+#include <QTimer>
+#include <QUrl>
+
+namespace mb2::desktop {
+
+// Only typed events enter the log. Never accept SDK messages, URLs, paths,
+// credential identifiers, usernames, account handles or proxy addresses.
+class DiagnosticLog final : public QSortFilterProxyModel {
+    Q_OBJECT
+    Q_PROPERTY(bool recording READ recording WRITE setRecording NOTIFY recordingChanged)
+    Q_PROPERTY(bool reading READ reading NOTIFY viewChanged)
+    Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
+public:
+    DiagnosticLog();
+    ~DiagnosticLog() override;
+    bool recording() const { return recording_; }
+    bool reading() const { return sourceModel() == &loaded_; }
+    bool busy() const { return busy_; }
+    void setRecording(bool enabled);
+    void download(int origin, int state, int slotsCount, bool proxy);
+    void network(unsigned task, mega_service::DownloadEvent event);
+    void result(int status, int error, int service = 0);
+    void limits(int status, int seconds);
+    void reconnect(unsigned task, int idleMinutes);
+    void uploadActivity(mega_service::UploadEvent event);
+    void upload(bool complete, bool cancelled, int connections, bool linked);
+    void account(int action, int status, int error);
+    void language(int index);
+    void fileFailure(persistence::FileAction action, persistence::FileStatus status, int count);
+    Q_INVOKABLE void search(const QString& text);
+    Q_INVOKABLE void clearLog();
+    Q_INVOKABLE void copyRows(int row = -1);
+    Q_INVOKABLE void file(const QUrl& url, bool save);
+    Q_INVOKABLE void live();
+signals:
+    void recordingChanged();
+    void busyChanged();
+    void viewChanged();
+    void fileDone(bool ok);
+
+private:
+    static constexpr int limit = 2000;
+    void append(const QString& line);
+    void flush();
+    QString selection() const;
+    bool recording_ = false, busy_ = false;
+    QStringList pending_;
+    QStringListModel current_, loaded_;
+    QTimer batch_;
+    QThreadPool io_;
+};
+} // namespace mb2::desktop

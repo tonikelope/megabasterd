@@ -1,0 +1,611 @@
+#include "proxy_controller.hpp"
+#include "mega/mega_service.hpp"
+
+#include <QFile>
+#include <QCoreApplication>
+#include <QDateTime>
+#include <QSaveFile>
+#include <unordered_map>
+#include <QFileInfo>
+#include <QMetaObject>
+#include <QRunnable>
+#include <QStandardPaths>
+#include <QVariant>
+
+#include <algorithm>
+#include <optional>
+#include <stdexcept>
+#include <string_view>
+#include <utility>
+
+namespace mb2::desktop {
+namespace {
+
+enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority };
+
+QString sourceFile(const std::filesystem::path& path)
+{
+    return QString::fromStdU16String(path.u16string()) + QStringLiteral(".sources.json");
+}
+
+class LocalProxyList {
+public:
+    explicit LocalProxyList(const QString& path)
+    {
+        QFile source(path);
+        if (!QFileInfo(path).isFile() || !source.open(QIODevice::ReadOnly) || source.isSequential()) {
+            throw std::runtime_error("Unable to open the selected local proxy list");
+        }
+        content_ = source.read(static_cast<qint64>(smartproxy::maxProxyImportBytes) + 1);
+        if (source.error() != QFileDevice::NoError) {
+            content_.fill('\0');
+            throw std::runtime_error("Unable to read the selected local proxy list");
+        }
+    }
+
+    ~LocalProxyList() { content_.fill('\0'); }
+    LocalProxyList(const LocalProxyList&) = delete;
+    LocalProxyList& operator=(const LocalProxyList&) = delete;
+
+    [[nodiscard]] std::string_view text() const noexcept
+    {
+        return {content_.constData(), static_cast<std::size_t>(content_.size())};
+    }
+
+private:
+    QByteArray content_;
+};
+
+} // namespace
+
+ProxyController::ProxyController(QObject* parent)
+    : ProxyController(std::filesystem::path{QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)
+                                               .toStdU16String()} / "smartproxy.sqlite3", parent)
+{
+}
+
+ProxyController::ProxyController(std::filesystem::path catalogPath, QObject* parent)
+    : QAbstractListModel(parent), path_(std::move(catalogPath))
+{
+    // Keep the immutable routing snapshot in its original order.
+    display_.setSourceModel(this);
+    display_.setSortRole(Priority);
+    display_.sort(0);
+    rankingTimer_.setSingleShot(true);
+    rankingTimer_.setInterval(30000);
+    connect(&rankingTimer_, &QTimer::timeout, this, &ProxyController::saveRanking);
+    metricsTimer_.setInterval(750);
+    wakeMetrics_.setSingleShot(true);
+    wakeMetrics_.setTimerType(Qt::PreciseTimer);
+    connect(&wakeMetrics_, &QTimer::timeout, this, [this] { refreshStatistics(); });
+    connect(&metricsTimer_, &QTimer::timeout, this, [this] { refreshStatistics(); });
+    storage_.setMaxThreadCount(1);
+    storage_.setExpiryTimeout(2000);
+    connect(&autoRefresh_, &QTimer::timeout, this, [this] {
+        if (canEdit() && !options_.feeds.isEmpty()) refresh();
+    });
+    reload();
+}
+
+ProxyController::~ProxyController()
+{
+    stop_.request_stop();
+    if (rankingTimer_.isActive() || routesInUse_ || (lock_ && entries_ && !entries_->empty())) saveRanking();
+    storage_.waitForDone();
+}
+
+int ProxyController::rowCount(const QModelIndex& parent) const
+{
+    return parent.isValid() || !entries_ ? 0 : static_cast<int>(entries_->size());
+}
+
+QVariant ProxyController::data(const QModelIndex& index, int role) const
+{
+    if (!index.isValid() || index.row() < 0 || index.row() >= rowCount()) {
+        return {};
+    }
+    const auto& entry = (*entries_)[static_cast<std::size_t>(index.row())];
+    switch (role) {
+    case Qt::DisplayRole:
+    case Address:
+        return QString::fromStdString(entry.endpoint.uri());
+    case Score: return scores_[index.row()];
+    case Priority: return data(index, Rank).toInt() * 101 - scores_[index.row()];
+    case Rank: {
+        const auto& sample = samples_[index.row()];
+        if (!entry.supportsRouting() || sample.blockedUntil != smartproxy::RoutePolicy::TimePoint::min()) return 2;
+        if (sample.verified) return 0;
+        return sample.proxyErrors ? 2 : 1;
+    }
+    case BlockedUntil: {
+        const auto until = samples_[index.row()].blockedUntil;
+        const auto now = smartproxy::RoutePolicy::Clock::now();
+        return until > now ? QDateTime::currentMSecsSinceEpoch() +
+            std::chrono::ceil<std::chrono::milliseconds>(until - now).count() : qint64{0};
+    }
+    case Verified: return samples_.at(static_cast<std::size_t>(index.row())).verified;
+    case Health: {
+        if (entry.endpoint.protocol() == smartproxy::ProxyProtocol::socks5)
+            return tr("Local DNS unavailable. Use socks5h:// for remote DNS.");
+        const auto& sample = samples_.at(static_cast<std::size_t>(index.row()));
+        if (!sample.active && !sample.success && !sample.proxyErrors && !sample.serviceErrors)
+            return tr("Unverified");
+        QStringList parts;
+        const auto append = [&](const QString& name, std::uint64_t count) {
+            if (count) parts.append(name + " " + QString::number(static_cast<qulonglong>(count)));
+        };
+        const auto now = smartproxy::RoutePolicy::Clock::now();
+        if (sample.blockedUntil > now) {
+            const auto ms = std::chrono::ceil<std::chrono::milliseconds>(sample.blockedUntil - now).count();
+            parts.append(QCoreApplication::translate("mb2::desktop::TransferController", "Waiting for retry") +
+                         " " + QDateTime::currentDateTime().addMSecs(ms).toString(QStringLiteral("HH:mm:ss")));
+        }
+        append(tr("Active requests"), sample.active);
+        append(tr("Successful requests"), sample.success);
+        append(tr("Proxy errors"), sample.proxyErrors - sample.authenticationErrors);
+        append(QStringLiteral("HTTP 407 ×"), sample.authenticationErrors);
+        append(QStringLiteral("HTTP 429 ×"), sample.rateLimits);
+        append(QStringLiteral("HTTP 509 ×"), sample.quotaLimits);
+        append(tr("Service errors"), sample.serviceErrors - sample.rateLimits - sample.quotaLimits);
+        if (sample.success) parts.append(tr("Average duration") + " " +
+            QString::number(static_cast<qulonglong>(sample.elapsedMs / sample.success)) + " ms");
+        return parts.join(QStringLiteral("  /  "));
+    }
+    case CredentialState:
+        if (!entry.ready) {
+            return tr("Awaiting vault recovery");
+        }
+        if (entry.id >= ProxySources::firstRemote) return tr("Remote list");
+        return entry.vaultId.empty() ? tr("No authentication") : tr("Credential saved");
+    default:
+        return {};
+    }
+}
+
+QHash<int, QByteArray> ProxyController::roleNames() const
+{
+    return {{Address, "proxyAddress"}, {CredentialState, "credentialState"},
+            {Health, "routeHealth"}, {Verified, "verifiedRoute"}, {Rank, "routeRank"}, {BlockedUntil, "blockedUntil"},
+            {Score, "routeScore"}, {Priority, "routePriority"}};
+}
+
+bool ProxyController::routingSupported() const noexcept
+{
+    return mega_service::supportsSmartProxyDownloads();
+}
+
+bool ProxyController::routingAvailable() const
+{
+    return routingSupported() && lock_ && entries_ && !busy_ && !closing_ &&
+           std::ranges::any_of(*entries_, &smartproxy::CatalogEntry::supportsRouting);
+}
+
+ProxyController::CatalogSnapshot ProxyController::beginRoutedDownload()
+{
+    if (!routingAvailable()) {
+        return {};
+    }
+    if (++routesInUse_ == 1) {
+        wakeMetrics_.stop();
+        metricsTimer_.start();
+    }
+    emit busyChanged();
+    return entries_;
+}
+
+void ProxyController::endRoutedDownload()
+{
+    if (routesInUse_) {
+        if (--routesInUse_ == 0) metricsTimer_.stop();
+        refreshStatistics();
+        emit busyChanged();
+    }
+}
+
+void ProxyController::refreshStatistics(bool resetting)
+{
+    int verified = 0;
+    using Policy = smartproxy::RoutePolicy;
+    const auto now = Policy::Clock::now();
+    auto wake = Policy::TimePoint::max();
+    auto earliest = Policy::TimePoint::max();
+    if (entries_) {
+        for (std::size_t i = 0; i < entries_->size(); ++i) {
+            auto next = entries_->at(i).statistics->sample();
+            if (next.blockedUntil > now) wake = std::min(wake, next.blockedUntil);
+            else next.blockedUntil = Policy::TimePoint::min();
+            if (entries_->at(i).supportsRouting()) earliest = std::min(earliest, next.blockedUntil);
+            if (next.verified) ++verified;
+            const auto score = next.score(now);
+            if (next.verified && next.bytesPerSecond && now - next.measuredAt < smartproxy::RouteStatistics::speedLifetime)
+                wake = std::min(wake, next.measuredAt + smartproxy::RouteStatistics::speedLifetime);
+            if (samples_[i] == next && scores_[i] == score) continue;
+            if (!resetting && !rankingTimer_.isActive() && (next.success != samples_[i].success ||
+                next.proxyErrors != samples_[i].proxyErrors || next.serviceErrors != samples_[i].serviceErrors ||
+                next.blockedUntil != samples_[i].blockedUntil)) rankingTimer_.start();
+            const bool reorder = scores_[i] != score || samples_[i].verified != next.verified ||
+                bool(samples_[i].proxyErrors) != bool(next.proxyErrors) || samples_[i].blockedUntil != next.blockedUntil;
+            samples_[i] = next;
+            scores_[i] = score;
+            if (resetting) continue;
+            const auto item = index(static_cast<int>(i));
+            if (reorder) emit dataChanged(item, item, {Health, Verified, Rank, BlockedUntil, Score, Priority});
+            else emit dataChanged(item, item, {Health});
+        }
+    }
+    if (resetting) endResetModel();
+    if (!routesInUse_ && wake != Policy::TimePoint::max())
+        wakeMetrics_.start(std::chrono::ceil<std::chrono::milliseconds>(wake - now));
+    else wakeMetrics_.stop();
+    // A missing catalog is a configuration problem. Only a temporary
+    // outage of every selectable endpoint can resolve itself on a timer.
+    if (earliest == Policy::TimePoint::max()) earliest = Policy::TimePoint::min();
+    if (earliest != coolingUntil_) {
+        coolingUntil_ = earliest;
+        emit cooldownChanged();
+    }
+    if (verifiedCount_ == verified) return;
+    verifiedCount_ = verified;
+    emit statisticsChanged();
+}
+
+void ProxyController::exportWorking(const QUrl& file)
+{
+    if (!entries_ || busy_ || closing_ || !file.isLocalFile()) return;
+    refreshStatistics();
+    if (!verifiedCount_) {
+        setMessage(tr("No working proxies to export."));
+        return;
+    }
+    const auto path = file.toLocalFile();
+    if (QFileInfo(path).suffix().compare(QStringLiteral("txt"), Qt::CaseInsensitive) != 0) {
+        setMessage(tr("Could not save the proxy list."));
+        return;
+    }
+    const auto entries = entries_;
+    auto samples = samples_;
+    busy_ = true;
+    emit busyChanged();
+    storage_.start([this, entries, samples = std::move(samples), path] {
+        QSaveFile out(path);
+        bool ok = out.open(QIODevice::WriteOnly);
+        for (std::size_t i = 0; ok && i < samples.size(); ++i) {
+            if (!samples[i].verified) continue;
+            // URI contains only the scheme, host and port. Never read the vault for exports.
+            const auto uri = entries->at(i).endpoint.uri() + "\n";
+            const auto length = static_cast<qint64>(uri.size());
+            ok = out.write(uri.data(), length) == length;
+        }
+        ok = ok && out.commit();
+        QMetaObject::invokeMethod(this, [this, ok] {
+            busy_ = false;
+            setMessage(ok ? tr("Proxy list exported.") : tr("Could not save the proxy list."));
+            emit busyChanged();
+        }, Qt::QueuedConnection);
+    });
+}
+
+void ProxyController::reload()
+{
+    if (!canReload()) {
+        return;
+    }
+    schedule([path = path_, lock = lock_](core::StopToken stop) mutable {
+        if (!lock) {
+            std::filesystem::create_directories(path.parent_path());
+            lock = std::make_shared<QLockFile>(QString::fromStdU16String(path.u16string()) + QStringLiteral(".lock"));
+            lock->setStaleLockTime(0);
+            if (!lock->tryLock()) {
+                return Snapshot{{}, {}, lock->error() == QLockFile::LockFailedError ?
+                                           tr("Another MegaBasterd2 window has this proxy catalog open.") :
+                                           tr("The proxy catalog could not be locked.")};
+            }
+        }
+        smartproxy::ProxyCatalog catalog(path);
+        catalog.recover(stop);
+        return Snapshot{std::move(lock), catalog.entries(), {}};
+    }, tr("The proxy catalog could not be opened."));
+}
+
+QString ProxyController::sources() const
+{
+    QStringList rows;
+    for (auto it = options_.feeds.begin(); it != options_.feeds.end(); ++it) {
+        rows.append(QStringLiteral("#") + it.key());
+    }
+    return rows.join(QLatin1Char('\n'));
+}
+
+bool ProxyController::setRequiredByDefault(bool enabled)
+{
+    return saveSwitch(&ProxySources::required, enabled);
+}
+
+bool ProxyController::setDirectFirst(bool enabled)
+{
+    return saveSwitch(&ProxySources::directFirst, enabled);
+}
+
+bool ProxyController::saveSwitch(bool ProxySources::*field, bool enabled)
+{
+    if (!canEdit() || !routingSupported()) return false;
+    if (enabled == options_.*field) return true;
+    auto settings = options_;
+    settings.*field = enabled;
+    try {
+        settings.save(sourceFile(path_));
+    } catch (const std::exception&) {
+        setMessage(tr("Could not save the proxy list."));
+        return false;
+    }
+    options_.*field = enabled;
+    emit busyChanged();
+    return true;
+}
+
+bool ProxyController::restoreDefaults()
+{
+    ProxySources defaults;
+    defaults.feeds = options_.feeds;
+    if (restoreSettings(std::move(defaults))) return true;
+    setMessage(tr("Could not save the proxy list."));
+    return false;
+}
+
+bool ProxyController::restoreSettings(ProxySources options)
+{
+    if (!canEdit()) return false;
+    // Do not fetch a newly imported feed automatically during the import.
+    for (auto it = options.feeds.begin(); it != options.feeds.end(); ++it)
+        it.value() = options_.feeds.value(it.key());
+    options.excluded = options_.excluded;
+    try {
+        options.save(sourceFile(path_));
+    } catch (const std::exception&) {
+        return false;
+    }
+    options_ = std::move(options);
+    reload();
+    return true;
+}
+
+void ProxyController::refresh()
+{
+    if (!canEdit() || options_.feeds.isEmpty()) {
+        reload();
+        return;
+    }
+    schedule([path = path_, lock = lock_](core::StopToken stop) {
+        auto settings = ProxySources::load(sourceFile(path));
+        const auto stale = settings.refresh(stop);
+        if (!stop.stop_requested()) settings.save(sourceFile(path));
+        smartproxy::ProxyCatalog catalog(path);
+        return Snapshot{lock, catalog.entries(), stale ? tr("%1 unavailable lists. Kept the last valid entries.").arg(stale)
+                                                        : tr("Proxy lists updated.")};
+    }, tr("Could not update the proxy lists."));
+}
+
+bool ProxyController::saveAdvanced(int minutes, int seconds, int blockSeconds, bool randomize, bool rotate)
+{
+    if (!canEdit()) return false;
+    auto settings = options_;
+    settings.refreshMinutes = std::clamp(minutes, 0, 1440);
+    settings.connectSeconds = std::clamp(seconds, 3, 30);
+    settings.cooldownSeconds = std::clamp(blockSeconds, 1, 3600);
+    settings.random = randomize;
+    settings.rotateAfterSuccess = rotate;
+    if (restoreSettings(std::move(settings))) return true;
+    setMessage(tr("Could not save the proxy list."));
+    return false;
+}
+
+void ProxyController::configure(const QString& text, int minutes, int seconds, int blockSeconds,
+                                bool randomize, bool required, bool rotate)
+{
+    if (!canEdit() || text.size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return;
+    schedule([path = path_, lock = lock_, input = text.toUtf8(), minutes, seconds, blockSeconds,
+              randomize, required, rotate](core::StopToken stop) mutable {
+        struct Wipe { QByteArray& buffer; ~Wipe() { buffer.fill('\0'); } } clear{input};
+        auto settings = ProxySources::load(sourceFile(path));
+        settings.refreshMinutes = std::clamp(minutes, 0, 1440);
+        settings.connectSeconds = std::clamp(seconds, 3, 30);
+        settings.cooldownSeconds = std::clamp(blockSeconds, 1, 3600);
+        settings.random = randomize;
+        settings.rotateAfterSuccess = rotate;
+        settings.required = required;
+        const std::string_view contents{input.constData(), static_cast<std::size_t>(input.size())};
+        const auto urls = ProxySources::urls(contents);
+        if (urls.size() > static_cast<qsizetype>(smartproxy::maxProxyImportRecords))
+            return Snapshot{lock, smartproxy::ProxyCatalog(path).entries(), tr("The selected list exceeds the import limits.")};
+        // Keep a malformed feed edit from silently dropping a working catalog.
+        if (urls.isEmpty() && (input.contains("#https://") || input.contains("#http://"))) {
+            throw std::invalid_argument("Invalid list source");
+        }
+        QMap<QString, QStringList> active;
+        for (const auto& url : urls) active.insert(url, settings.feeds.value(url));
+        settings.feeds = std::move(active);
+        smartproxy::ProxyCatalog catalog(path);
+        const auto report = catalog.importAuthorizedList(contents, stop);
+        if (report.status != smartproxy::ProxyListStatus::parsed) {
+            return Snapshot{lock, catalog.entries(), tr("The selected list exceeds the import limits.")};
+        }
+        const auto stale = settings.refresh(stop);
+        if (!stop.stop_requested()) settings.save(sourceFile(path));
+        return Snapshot{lock, catalog.entries(), stale ? tr("%1 unavailable lists. Kept the last valid entries.").arg(stale)
+            : tr("%1 sources / %2 added / %3 skipped").arg(urls.size()).arg(report.saved)
+                .arg(report.skipped + report.credentialsUnavailable)};
+    }, tr("Could not update the proxy lists."));
+}
+
+void ProxyController::importFile(const QUrl& localFile)
+{
+    if (!canEdit() || !localFile.isLocalFile()) {
+        return;
+    }
+    schedule([path = path_, lock = lock_, source = localFile.toLocalFile()](core::StopToken stop) {
+        const LocalProxyList list(source);
+        smartproxy::ProxyCatalog catalog(path);
+        auto settings = ProxySources::load(sourceFile(path));
+        const auto feeds = ProxySources::urls(list.text());
+        if (!feeds.isEmpty()) {
+            for (const auto& url : feeds) {
+                if (!settings.feeds.contains(url))
+                    settings.feeds.insert(url, {});
+            }
+            if (settings.feeds.size() > static_cast<qsizetype>(smartproxy::maxProxyImportRecords))
+                return Snapshot{lock, catalog.entries(), tr("The selected list exceeds the import limits.")};
+            settings.save(sourceFile(path));
+        }
+        const auto report = catalog.importAuthorizedList(list.text(), stop);
+        auto message = report.status == smartproxy::ProxyListStatus::parsed ?
+                           tr("%1 saved / %2 skipped / %3 credentials unavailable")
+                               .arg(report.saved).arg(report.skipped).arg(report.credentialsUnavailable) :
+                           tr("The selected list exceeds the import limits.");
+        if (!feeds.isEmpty()) message += tr(" / Refresh to load remote lists");
+        return Snapshot{lock, catalog.entries(), std::move(message)};
+    }, tr("The selected proxy list could not be imported."));
+}
+
+void ProxyController::removeDisplayed(int row)
+{
+    remove(display_.mapToSource(display_.index(row, 0)).row());
+}
+
+void ProxyController::saveRanking()
+{
+    rankingTimer_.stop();
+    if (!lock_ || !entries_) return;
+    // Serialized with catalog operations. The snapshot owns its endpoints,
+    // and each counter is sampled under its own short-lived lock.
+    storage_.start([this, entries = entries_, path = path_] {
+        try {
+            smartproxy::ProxyCatalog(path).saveRanking(*entries);
+        } catch (const std::exception&) {
+            QMetaObject::invokeMethod(this, [this] {
+                setMessage(tr("Could not save the proxy list."));
+                if (!closing_ && !rankingTimer_.isActive()) rankingTimer_.start();
+            }, Qt::QueuedConnection);
+        }
+    });
+}
+
+void ProxyController::resetRanking()
+{
+    if (!canEdit() || !entries_ || entries_->empty()) return;
+    // One model reset instead of thousands of incremental proxy-sort changes.
+    beginResetModel();
+    for (const auto& entry : *entries_) entry.statistics->resetRanking();
+    samples_.assign(entries_->size(), {});
+    scores_.assign(entries_->size(), 0);
+    refreshStatistics(true);
+    saveRanking();
+}
+
+void ProxyController::removeAll()
+{
+    if (!canEdit() || !rowCount()) return;
+    schedule([path = path_, lock = lock_](core::StopToken stop) {
+        auto settings = ProxySources::load(sourceFile(path));
+        for (auto& cached : settings.feeds) cached.clear();
+        settings.save(sourceFile(path));
+        smartproxy::ProxyCatalog catalog(path);
+        const auto removed = catalog.removeAll(stop);
+        return Snapshot{lock, catalog.entries(), removed == smartproxy::CatalogRemoval::cleanupPending ?
+            tr("Proxy removed. Its credential will be removed when the vault is available.") : QString{}};
+    }, tr("The proxy could not be removed."));
+}
+
+void ProxyController::remove(int row)
+{
+    if (!canEdit() || row < 0 || row >= rowCount()) {
+        return;
+    }
+    const auto id = (*entries_)[static_cast<std::size_t>(row)].id;
+    const auto address = QString::fromStdString((*entries_)[static_cast<std::size_t>(row)].endpoint.uri());
+    schedule([path = path_, lock = lock_, id, address](core::StopToken) {
+        smartproxy::ProxyCatalog catalog(path);
+        if (id >= ProxySources::firstRemote) {
+            auto settings = ProxySources::load(sourceFile(path));
+            settings.excluded.insert(address);
+            settings.save(sourceFile(path));
+            return Snapshot{lock, catalog.entries(), {}};
+        }
+        const auto result = catalog.remove(id);
+        auto message = result == smartproxy::CatalogRemoval::cleanupPending ?
+                           tr("Proxy removed. Its credential will be removed when the vault is available.") : QString{};
+        return Snapshot{lock, catalog.entries(), std::move(message)};
+    }, tr("The proxy could not be removed."));
+}
+
+void ProxyController::requestShutdown()
+{
+    autoRefresh_.stop();
+    closing_ = true;
+    stop_.request_stop();
+}
+
+void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QString errorMessage)
+{
+    if (busy_ || closing_) {
+        return;
+    }
+    busy_ = true;
+    stop_ = core::StopSource{};
+    emit busyChanged();
+    storage_.start(QRunnable::create([this, initial = !entries_, task = std::move(task), token = stop_.get_token(),
+                                      errorMessage = std::move(errorMessage)]() mutable {
+        std::optional<Snapshot> result;
+        try {
+            result = task(token);
+            if (result->lock) {
+                result->options = ProxySources::load(sourceFile(path_));
+                result->options.appendTo(result->entries);
+                if (initial) smartproxy::ProxyCatalog(path_).restoreRanking(result->entries);
+            }
+        } catch (const std::exception&) {
+            result.reset();
+            // Report the requested operation rather than any provider or filesystem input.
+        }
+        QMetaObject::invokeMethod(this, [this, result = std::move(result), errorMessage = std::move(errorMessage)]() mutable {
+            if (result) {
+                lock_ = std::move(result->lock);
+                options_ = std::move(result->options);
+                autoRefresh_.stop();
+                if (lock_ && !closing_ && interval() && !options_.feeds.isEmpty())
+                    autoRefresh_.start(interval() * 60000);
+                std::unordered_map<std::string, const smartproxy::CatalogEntry*> previous;
+                if (entries_) for (const auto& entry : *entries_) previous.emplace(entry.endpoint.uri(), &entry);
+                const auto oldCount = previous.size();
+                std::size_t retained = 0;
+                for (auto& entry : result->entries) {
+                    const auto old = previous.find(entry.endpoint.uri());
+                    if (old != previous.end() && old->second->vaultId == entry.vaultId && entry.ready) {
+                        entry.statistics = old->second->statistics;
+                        ++retained;
+                    } else if (!entry.statistics) entry.statistics = std::make_shared<smartproxy::RouteStatistics>();
+                }
+                beginResetModel();
+                entries_ = std::make_shared<const std::vector<smartproxy::CatalogEntry>>(std::move(result->entries));
+                samples_.assign(entries_->size(), {});
+                scores_.assign(entries_->size(), 0);
+                refreshStatistics(true);
+                if (retained < oldCount) saveRanking();
+                setMessage(std::move(result->message));
+            } else {
+                setMessage(std::move(errorMessage));
+            }
+            busy_ = false;
+            emit busyChanged();
+        }, Qt::QueuedConnection);
+    }));
+}
+
+void ProxyController::setMessage(QString message)
+{
+    if (message_ != message) {
+        message_ = std::move(message);
+        emit messageChanged();
+    }
+}
+
+} // namespace mb2::desktop

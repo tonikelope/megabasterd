@@ -1,0 +1,46 @@
+diff --git a/src/posix/net.cpp b/src/posix/net.cpp
+--- a/src/posix/net.cpp
++++ b/src/posix/net.cpp
+@@ -1846,6 +1846,17 @@
+                 long httpstatus;
+                 curl_easy_getinfo(msg->easy_handle, CURLINFO_RESPONSE_CODE, &httpstatus);
+                 req->httpstatus = int(httpstatus);
++#if LIBCURL_VERSION_NUM >= 0x074200
++                if (httpstatus == 429 || httpstatus == 509)
++                {
++                    curl_off_t after = 0;
++                    if (curl_easy_getinfo(msg->easy_handle, CURLINFO_RETRY_AFTER, &after) == CURLE_OK &&
++                        after > req->timeleft && after > 0)
++                    {
++                        req->timeleft = static_cast<m_time_t>(std::min<curl_off_t>(after, 2147483647));
++                    }
++                }
++#endif
+                 // Get the used ip address, if any.
+                 char* resolvedIpAddress = nullptr;
+                 curl_easy_getinfo(msg->easy_handle, CURLINFO_PRIMARY_IP, &resolvedIpAddress);
+diff --git a/src/transferslot.cpp b/src/transferslot.cpp
+--- a/src/transferslot.cpp
++++ b/src/transferslot.cpp
+@@ -1726,9 +1726,18 @@
+     }
+     else if (httpReq->httpstatus == 429)
+     {
+-        LOG_warn << "Conn " << channel << " : 429 - too many requests - backoff 5, REQ_PREPARED" << " [httpReq = " << (void*)httpReq.get() << "]";
+-        // too many requests - back off a bit (may be added serverside at some point.  Added here 202020623)
+-        backoff = 5;
++        if (transfer->type == GET)
++        {
++            // The desktop queue can release a checkpointed transfer while the
++            // service is busy. Keep the same backoff for SDK-managed retries.
++            const auto seconds = std::clamp<dstime>(httpReq->timeleft, 0, 2147483647);
++            backoff = std::max<dstime>(backoff, seconds ? seconds * 10 : 20);
++            client->app->transfer_failed(transfer, API_ERATELIMIT, seconds * 10);
++        }
++        else
++        {
++            backoff = 5;
++        }
+         httpReq->status = REQ_PREPARED;
+     }
+     else if (httpReq->httpstatus == 503 && !transferbuf.isRaid() && !transferbuf.isNewRaid())

@@ -1,0 +1,179 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+
+Dialog {
+    id: dialog
+
+    required property AppTheme colors
+    required property real interfaceScale
+    readonly property real zoom: Math.min(interfaceScale, (Overlay.overlay.width - 30) / 720, (Overlay.overlay.height - 30) / 585)
+    objectName: "aboutDialog"
+    anchors.centerIn: Overlay.overlay
+    width: 720 * zoom
+    padding: 27 * zoom
+    title: qsTr("About MegaBasterd2")
+    modal: true
+    focus: true
+    font.pixelSize: Math.round(16 * zoom)
+
+    background: Rectangle {
+        radius: 16 * dialog.zoom
+        color: dialog.colors.surface
+        border.color: dialog.colors.line
+    }
+
+    header: Item {
+        implicitHeight: 1
+        AbstractButton {
+            id: dismiss
+            objectName: "aboutCloseButton"
+            padding: 0
+            topInset: 0
+            bottomInset: 0
+            leftInset: 0
+            rightInset: 0
+            anchors.right: parent.right
+            anchors.rightMargin: 12 * dialog.zoom
+            anchors.top: parent.top
+            anchors.topMargin: 12 * dialog.zoom
+            width: 30 * dialog.zoom
+            height: width
+            hoverEnabled: true
+            Accessible.name: qsTr("Close")
+            onClicked: dialog.close()
+            background: Rectangle {
+                radius: width / 2
+                color: dismiss.hovered || dismiss.visualFocus ? dialog.colors.highlight : "transparent"
+            }
+            AppIcon {
+                anchors.centerIn: parent
+                symbol: "cancel"
+                ink: dialog.colors.muted
+                scale: dialog.zoom
+            }
+        }
+    }
+
+    contentItem: ColumnLayout {
+        spacing: 7 * dialog.zoom
+
+        Image {
+            Layout.alignment: Qt.AlignHCenter
+            Layout.preferredWidth: 490 * dialog.zoom
+            Layout.preferredHeight: 162 * dialog.zoom
+            source: "assets/brand.png"
+            fillMode: Image.PreserveAspectFit
+            mipmap: true
+            Accessible.name: "MegaBasterd2 by Tonikelope (again)"
+        }
+
+        Label {
+            objectName: "authorCredit"
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            text: qsTr("More MEGA, but above all more BASTERD than ever!")
+            color: dialog.colors.text
+            wrapMode: Text.WordWrap
+            font.pixelSize: Math.round(20 * dialog.zoom)
+            font.weight: Font.DemiBold
+        }
+        Label {
+            Layout.alignment: Qt.AlignHCenter
+            text: qsTr("Version %1").arg(Qt.application.version)
+            font.pixelSize: Math.round(16 * dialog.zoom)
+            color: dialog.colors.muted
+        }
+
+        Label {
+            objectName: "aboutCopyright"
+            Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: 5 * dialog.zoom
+            text: "© tonikelope Solutions S.L."
+            font.pixelSize: Math.round(16 * dialog.zoom)
+            font.weight: Font.DemiBold
+            color: dialog.colors.text
+        }
+        Label {
+            objectName: "aboutMotto"
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            text: qsTr("With great power comes great responsibility.")
+            font.pixelSize: Math.round(15 * dialog.zoom)
+            font.italic: true
+            color: dialog.colors.muted
+        }
+        Item {
+            objectName: "aboutIcons"
+            Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: 6 * dialog.zoom
+            Layout.preferredWidth: 648 * dialog.zoom
+            Layout.preferredHeight: 104 * dialog.zoom
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.margins: 7 * dialog.zoom
+                spacing: 5 * dialog.zoom
+                Repeater {
+                    model: [
+                        { name: "MegaBasterd", art: "mbasterd_logo_nuevo.png", url: "https://tonikelope.github.io/megabasterd/" },
+                        { name: "MegaCrypter", art: "mega_crypter.png", url: "https://tonikelope.github.io/megacrypter/" },
+                        { name: qsTr("Made in Spain"), art: "m_in_spain.png", url: "https://en.wikipedia.org/wiki/Spain" },
+                        { name: "Kim Dotcom", art: "dot_com2.png", url: "https://www.kim.com/" }
+                    ]
+
+                    delegate: AbstractButton {
+                        id: artworkLink
+                        objectName: "aboutArtwork"
+                        required property var modelData
+                        required property int index
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: (index < 2 ? 178 : index === 2 ? 125 : 88) * dialog.zoom
+                        Layout.fillHeight: true
+                        hoverEnabled: true
+                        padding: 4 * dialog.zoom
+                        Accessible.name: modelData.name
+                        onClicked: Qt.openUrlExternally(modelData.url)
+                        background: Rectangle {
+                            color: artworkLink.modelData.art === "mega_crypter.png" ? "#182026" : "transparent"
+                            radius: 7 * dialog.zoom
+                            border.color: artworkLink.visualFocus ? dialog.colors.accent : artworkLink.hovered ? dialog.colors.line : "transparent"
+                        }
+                        contentItem: Image {
+                            source: "assets/about/" + artworkLink.modelData.art
+                            fillMode: Image.PreserveAspectFit
+                            mipmap: true
+                            Accessible.ignored: true
+                        }
+                    }
+                }
+            }
+        }
+        AbstractButton {
+            id: terms
+            objectName: "megaTerms"
+            Layout.fillWidth: true
+            Layout.topMargin: 7 * dialog.zoom
+            readonly property url link: "https://mega.io/terms"
+            hoverEnabled: true
+            text: qsTranslate("Main", "MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.\nTo use MegaBasterd2, you must comply with MEGA’s Terms of Service.")
+            Accessible.name: text
+            Accessible.role: Accessible.Link
+            onClicked: Qt.openUrlExternally(link)
+            ToolTip.visible: hovered || visualFocus
+            ToolTip.text: link.toString()
+            HoverHandler { cursorShape: Qt.PointingHandCursor }
+            contentItem: Label {
+                text: terms.text
+                font.pixelSize: Math.max(12, Math.round(14 * dialog.zoom))
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.Wrap
+                color: terms.hovered || terms.visualFocus ? dialog.colors.text : dialog.colors.muted
+                font.underline: terms.hovered || terms.visualFocus
+            }
+        }
+    }
+}

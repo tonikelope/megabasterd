@@ -1,0 +1,52 @@
+diff --git a/include/megaapi.h b/include/megaapi.h
+--- a/include/megaapi.h
++++ b/include/megaapi.h
+@@ -19153,7 +19153,7 @@
+         void setMaxConnections(int direction, int connections, MegaRequestListener* listener = NULL);
+ 
+         // Optional per-direction dispatch limit. Called on the SDK thread with
+-        // capacity, occupied high-water mark and completed bytes. No SDK reentry.
++        // capacity, occupied slot count and completed bytes. No SDK reentry.
+         void setTransferSlotWindow(int direction, std::function<unsigned(unsigned, unsigned, long long)> window);
+ 
+         /**
+diff --git a/src/transferslot.cpp b/src/transferslot.cpp
+--- a/src/transferslot.cpp
++++ b/src/transferslot.cpp
+@@ -173,19 +173,27 @@
+     const auto capacity = static_cast<unsigned>(connections);
+     const auto& window = transfer->client->transferSlotWindow[transfer->type];
+     if (!window) return {capacity, 0u};
++    const auto occupied = [this](const unsigned i) {
++        return asyncIO[i] || (reqs[i] && reqs[i]->status != REQ_READY && reqs[i]->status != REQ_DONE);
++    };
+     unsigned busy = 0;
+-    for (unsigned i = capacity; i--;)
+-    {
+-        if (asyncIO[i] || (reqs[i] && reqs[i]->status != REQ_READY && reqs[i]->status != REQ_DONE))
+-        {
+-            busy = i + 1;
+-            break;
+-        }
+-    }
++    for (unsigned i = 0; i < capacity; ++i)
++        if (occupied(i)) ++busy;
+     // A legacy RAID stripe needs its whole group to make forward progress.
+     if (transferbuf.isRaid())
+         return {(window(1, busy ? 1u : 0u, transfer->progresscompleted) || busy) ? capacity : 0u, busy};
+-    return {std::min(capacity, window(capacity, busy, transfer->progresscompleted)), busy};
++
++    // Once all ranges are assigned, keep just the outstanding reservations.
++    // Leave one lane available for finalization and reconsider on any retry.
++    const unsigned wanted = transfer->size > 0 && transfer->pos >= transfer->size ?
++                                std::max(1u, busy) : capacity;
++    auto prefix = std::min(wanted, window(wanted, busy, transfer->progresscompleted));
++    // The SDK starts work in descending lane order. A high lane may stay
++    // active after a reduction. Its reservation must not be reissued below
++    // the new limit, but empty intervening lanes cost nothing.
++    for (unsigned i = capacity; prefix && i > prefix;)
++        if (occupied(--i)) --prefix;
++    return {prefix, busy};
+ }
+ 
+ bool TransferSlot::createconnectionsonce()

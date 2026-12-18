@@ -1,0 +1,77 @@
+if(POLICY CMP0207)
+    cmake_policy(SET CMP0207 NEW)
+endif()
+
+set(stage "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}")
+set(bin_dir "${stage}/@CMAKE_INSTALL_BINDIR@")
+set(runtime_dir "@VCPKG_INSTALLED_DIR@/@VCPKG_TARGET_TRIPLET@/bin")
+set(application "${bin_dir}/megabasterd2.exe")
+
+file(GLOB_RECURSE plugins LIST_DIRECTORIES FALSE
+    "${stage}/plugins/*.dll" "${stage}/qml/*.dll"
+    "${stage}/Qt6/plugins/*.dll" "${stage}/Qt6/qml/*.dll")
+if(NOT EXISTS "${application}" OR NOT plugins)
+    message(FATAL_ERROR "Qt desktop deployment must stage the executable and plugins before resolving Windows runtime DLLs")
+endif()
+
+file(GET_RUNTIME_DEPENDENCIES
+    EXECUTABLES "${application}"
+    LIBRARIES ${plugins}
+    DIRECTORIES "${bin_dir}" "${runtime_dir}"
+    RESOLVED_DEPENDENCIES_VAR resolved
+    UNRESOLVED_DEPENDENCIES_VAR unresolved
+    CONFLICTING_DEPENDENCIES_PREFIX conflicts
+    PRE_EXCLUDE_REGEXES "^[aA][pP][iI]-[mM][sS]-" "^[eE][xX][tT]-[mM][sS]-"
+    POST_EXCLUDE_REGEXES "^[A-Za-z]:/[Ww][Ii][Nn][Dd][Oo][Ww][Ss]/")
+if(unresolved)
+    message(FATAL_ERROR "Unresolved Windows runtime DLLs: ${unresolved}")
+endif()
+
+foreach(filename IN LISTS conflicts_FILENAMES)
+    set(paths ${conflicts_${filename}})
+    list(GET paths 0 first)
+    file(SHA256 "${first}" first_hash)
+    foreach(path IN LISTS paths)
+        file(SHA256 "${path}" hash)
+        if(NOT hash STREQUAL first_hash)
+            message(FATAL_ERROR "Different Windows runtime DLLs resolve as ${filename}: ${paths}")
+        endif()
+    endforeach()
+    list(APPEND resolved "${first}")
+endforeach()
+
+file(REAL_PATH "${stage}" stage_root)
+file(REAL_PATH "${runtime_dir}" runtime_root)
+if(NOT IS_DIRECTORY "$ENV{SystemRoot}")
+    message(FATAL_ERROR "Could not identify the Windows system directory")
+endif()
+file(REAL_PATH "$ENV{SystemRoot}" system_root)
+string(TOLOWER "${stage_root}" stage_root)
+string(TOLOWER "${runtime_root}" runtime_root)
+string(TOLOWER "${system_root}" system_root)
+foreach(dependency IN LISTS resolved)
+    file(REAL_PATH "${dependency}" resolved_path)
+    string(TOLOWER "${resolved_path}" resolved_path)
+    cmake_path(IS_PREFIX stage_root "${resolved_path}" NORMALIZE already_staged)
+    cmake_path(IS_PREFIX system_root "${resolved_path}" NORMALIZE supplied_by_windows)
+    if(already_staged)
+        cmake_path(GET dependency FILENAME filename)
+        set(pinned_dll "${runtime_dir}/${filename}")
+        if(EXISTS "${pinned_dll}")
+            file(SHA256 "${dependency}" staged_hash)
+            file(SHA256 "${pinned_dll}" pinned_hash)
+            if(NOT staged_hash STREQUAL pinned_hash)
+                message(FATAL_ERROR "Staged Windows runtime DLL differs from the pinned vcpkg copy: ${filename}")
+            endif()
+        endif()
+        continue()
+    endif()
+    if(supplied_by_windows)
+        continue()
+    endif()
+    cmake_path(IS_PREFIX runtime_root "${resolved_path}" NORMALIZE from_vcpkg)
+    if(NOT from_vcpkg)
+        message(FATAL_ERROR "Windows runtime DLL resolved outside the package, Windows, and pinned vcpkg prefix: ${dependency}")
+    endif()
+    file(COPY "${dependency}" DESTINATION "${bin_dir}")
+endforeach()

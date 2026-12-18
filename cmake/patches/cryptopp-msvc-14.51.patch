@@ -1,0 +1,24 @@
+diff --git a/integer.cpp b/integer.cpp
+--- a/integer.cpp
++++ b/integer.cpp
+@@ -3056,7 +3056,7 @@ Integer::Integer(const byte *encodedInteger, size_t byteCount, Signedness s, ByteOrder o)
+ 	else
+ 	{
+ 		SecByteBlock block(byteCount);
+-#if (CRYPTOPP_MSC_VERSION >= 1500)
++#if (CRYPTOPP_MSC_VERSION >= 1500 && CRYPTOPP_MSC_VERSION < 1951)
+ 		std::reverse_copy(encodedInteger, encodedInteger+byteCount,
+ 			stdext::make_checked_array_iterator(block.begin(), block.size()));
+ #else
+diff --git a/zdeflate.cpp b/zdeflate.cpp
+--- a/zdeflate.cpp
++++ b/zdeflate.cpp
+@@ -418,7 +418,7 @@ void Deflator::LongestMatch(unsigned int &bestMatch, unsigned int &bestLength)
+ #else
+ 				std::mismatch
+ #endif
+-#if CRYPTOPP_MSC_VERSION >= 1600
++#if CRYPTOPP_MSC_VERSION >= 1600 && CRYPTOPP_MSC_VERSION < 1951
+ 				(stdext::make_unchecked_array_iterator(scan)+3, stdext::make_unchecked_array_iterator(scanEnd), stdext::make_unchecked_array_iterator(match)+3).first - stdext::make_unchecked_array_iterator(scan));
+ #else
+ 				(scan+3, scanEnd, match+3).first - scan);

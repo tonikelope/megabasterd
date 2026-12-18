@@ -1,0 +1,144 @@
+#pragma once
+
+#include "smartproxy/route_policy.hpp"
+
+#include <bit>
+#include <chrono>
+#include <algorithm>
+#include <cstdint>
+#include <mutex>
+
+namespace mb2::smartproxy {
+// Per-endpoint session data. No request URLs, headers, addresses or credentials.
+class RouteStatistics {
+public:
+    static constexpr auto speedLifetime = std::chrono::minutes{5};
+    struct Sample {
+        std::uint64_t active = 0;
+        std::uint64_t success = 0;
+        std::uint64_t proxyErrors = 0;
+        std::uint64_t serviceErrors = 0;
+        std::uint64_t authenticationErrors = 0;
+        std::uint64_t rateLimits = 0;
+        std::uint64_t quotaLimits = 0;
+        std::uint64_t elapsedMs = 0;
+        bool verified = false;
+        std::uint64_t bytesPerSecond = 0;
+        RoutePolicy::TimePoint measuredAt = RoutePolicy::TimePoint::min();
+        RoutePolicy::TimePoint blockedUntil = RoutePolicy::TimePoint::min();
+        std::uint16_t recent = 0;
+        unsigned observations = 0;
+        void observe(bool ok) noexcept {
+            recent = static_cast<std::uint16_t>((recent << 1) | unsigned(ok));
+            observations = std::min(16u, observations + 1);
+        }
+        // Only transport outcomes enter the rolling window. Speed fades out
+        // after five minutes. Apply load only when assigning new downloads.
+        int score(RoutePolicy::TimePoint now, bool shareLoad = false) const noexcept {
+            if (!verified || now < blockedUntil || !observations) return 0;
+            const int good = std::popcount(recent);
+            const int reliability = 60 * good / static_cast<int>(observations);
+            const auto rate = bytesPerSecond && now - measuredAt < speedLifetime
+                ? bytesPerSecond / (shareLoad ? active + 1 : 1) : 0;
+            const auto scale = rate + 512 * 1024;
+            const int speed = static_cast<int>((30 * rate + scale / 2) / scale);
+            return reliability + std::min(good, 10) + speed;
+        }
+        bool operator==(const Sample&) const = default;
+    };
+    void resetRanking() {
+        std::lock_guard lock(mutex_);
+        const auto active = values_.active;
+        const auto until = values_.blockedUntil;
+        values_ = {};
+        values_.active = active;
+        values_.blockedUntil = until;
+        failures_ = 0;
+    }
+    // Only called while constructing an unpublished catalog.
+    void restoreRanking(Sample saved) {
+        saved.active = 0;
+        values_ = saved;
+        authenticationBlocked_ = saved.authenticationErrors && !saved.verified;
+        if (!saved.verified) failures_ = std::min(9u, saved.observations - static_cast<unsigned>(std::bit_width(unsigned(saved.recent))));
+    }
+    void begin() {
+        std::lock_guard lock(mutex_);
+        ++values_.active;
+    }
+    bool available(RoutePolicy::TimePoint now) const {
+        std::lock_guard lock(mutex_);
+        return now >= values_.blockedUntil;
+    }
+    RoutePolicy::TimePoint end(RouteOutcome outcome, std::chrono::milliseconds duration,
+                               RoutePolicy::TimePoint now, RoutePolicy::Clock::duration maximum, std::uint64_t bytes = 0) {
+        std::lock_guard lock(mutex_);
+        if (!values_.active) return values_.blockedUntil;
+        --values_.active;
+        switch (outcome) {
+        case RouteOutcome::completed:
+            ++values_.success;
+            if (now >= values_.blockedUntil) {
+                values_.observe(true);
+                values_.verified = true;
+                failures_ = 0;
+                // Use whole, uncapped ranges only. Small tails mostly measure setup latency.
+                if (bytes >= 64 * 1024 && duration.count() > 0 && now >= values_.measuredAt) {
+                    const auto rate = static_cast<std::uint64_t>(
+                        std::min<double>(1e12, static_cast<double>(bytes) * 1000 / duration.count()));
+                    const bool fresh = values_.bytesPerSecond && now - values_.measuredAt < speedLifetime;
+                    values_.bytesPerSecond = fresh ? (3 * values_.bytesPerSecond + rate) / 4 : rate;
+                    values_.measuredAt = now;
+                }
+            }
+            if (duration.count() > 0) values_.elapsedMs += static_cast<std::uint64_t>(duration.count());
+            break;
+        case RouteOutcome::proxyConnectionFailed:
+        case RouteOutcome::proxyAuthenticationRejected:
+            ++values_.proxyErrors;
+            values_.verified = false;
+            values_.bytesPerSecond = 0;
+            if (outcome == RouteOutcome::proxyAuthenticationRejected) ++values_.authenticationErrors;
+            // Do not count parallel failures of the same tunnel as consecutive
+            // incidents. A previously good route gets a shorter first timeout.
+            if (now >= values_.blockedUntil) {
+                values_.observe(false);
+                authenticationBlocked_ = outcome == RouteOutcome::proxyAuthenticationRejected;
+                auto delay = maximum;
+                if (values_.success && outcome == RouteOutcome::proxyConnectionFailed) {
+                    const RoutePolicy::Clock::duration backoff = std::chrono::seconds{10LL << failures_};
+                    delay = std::min(maximum, backoff);
+                }
+                failures_ = std::min(failures_ + 1, 9u);
+                values_.blockedUntil = now >= RoutePolicy::TimePoint::max() - delay ?
+                    RoutePolicy::TimePoint::max() : now + delay;
+            } else if (outcome == RouteOutcome::proxyAuthenticationRejected && !authenticationBlocked_) {
+                // Upgrade a short connection backoff once, never shorten a
+                // longer deadline already recorded by another download.
+                authenticationBlocked_ = true;
+                const auto until = now >= RoutePolicy::TimePoint::max() - maximum ?
+                    RoutePolicy::TimePoint::max() : now + maximum;
+                values_.blockedUntil = std::max(values_.blockedUntil, until);
+            }
+            break;
+        case RouteOutcome::cancelled:
+            break;
+        default:
+            ++values_.serviceErrors;
+            if (outcome == RouteOutcome::originRateLimited) ++values_.rateLimits;
+            if (outcome == RouteOutcome::originQuotaExceeded) ++values_.quotaLimits;
+            break;
+        }
+        return values_.blockedUntil;
+    }
+    Sample sample() const {
+        std::lock_guard lock(mutex_);
+        return values_;
+    }
+private:
+    mutable std::mutex mutex_;
+    unsigned failures_ = 0;
+    bool authenticationBlocked_ = false;
+    Sample values_;
+};
+} // namespace mb2::smartproxy

@@ -1,0 +1,24 @@
+services:
+  megabasterd2:
+    build: .
+    init: true
+    tmpfs:
+      - /tmp:mode=1777
+    ports:
+      - "127.0.0.1:5800:6080"
+    volumes:
+      - profile:/home/ubuntu
+      - ./downloads:/downloads
+      - ./uploads:/uploads:ro
+    secrets:
+      - web_password
+      - keyring_password
+    stop_grace_period: 60s
+    restart: unless-stopped
+secrets:
+  web_password:
+    file: ./web_password
+  keyring_password:
+    file: ./keyring_password
+volumes:
+  profile:

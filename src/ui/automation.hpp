@@ -1,0 +1,56 @@
+#pragma once
+
+#include <QElapsedTimer>
+#include <QObject>
+#include <QThreadPool>
+#include <QUrl>
+#include <array>
+
+namespace mb2::desktop {
+
+class Automation final : public QObject
+{
+    Q_OBJECT
+    Q_PROPERTY(bool ready READ ready NOTIFY readyChanged)
+    Q_PROPERTY(bool pending READ pending NOTIFY pendingChanged)
+public:
+    enum Event { Quota, Downloads, Uploads, Transfers, Checks, Search, Count };
+    Q_ENUM(Event)
+    explicit Automation(const QString& profile);
+    ~Automation() override;
+    bool ready() const { return ready_; }
+    bool pending() const { return pending_ > 0; }
+    Q_INVOKABLE QString value(int event) const;
+    Q_INVOKABLE bool enabled(int event) const;
+    Q_INVOKABLE bool valid(int event, const QString& text) const;
+    Q_INVOKABLE QString program(const QUrl& file) const;
+    Q_INVOKABLE void save(int event, const QString& text, bool enable);
+    Q_INVOKABLE void test(int event, const QString& text);
+    Q_INVOKABLE void drained(bool downloads, bool uploads, bool idle, bool clean);
+    Q_INVOKABLE void checksFinished() { trigger(Checks); }
+    Q_INVOKABLE void searchFinished() { trigger(Search); }
+    void quotaReached() { trigger(Quota); }
+    void completed(bool upload);
+signals:
+    void readyChanged();
+    void pendingChanged();
+    void saved(int event, bool ok);
+    void executed(int event, bool ok, bool manual);
+private:
+    struct Action {
+        QString text;
+        QByteArray id;
+        bool active{}, saving{}, running{};
+        QElapsedTimer cooldown;
+    };
+    void trigger(Event event);
+    void launch(int event, const QString& text, bool manual);
+    void dispatched(int event, bool ok, bool manual);
+    QString profile_;
+    std::array<Action, Count> actions_{};
+    QThreadPool storage_;
+    int pending_{};
+    bool ready_{}, downloaded_{}, uploaded_{}, any_{};
+};
+
+} // namespace mb2::desktop

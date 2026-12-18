@@ -1,0 +1,49 @@
+name: Build macOS
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      MB2_WORK_DIR: ${{ github.workspace }}/out/macos
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/out/vcpkg-cache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check host and install build tools
+        run: |
+          uname -m
+          xcodebuild -version
+          for formula in pkgconf autoconf automake autoconf-archive libtool nasm; do
+            brew list --versions "$formula" >/dev/null || brew install "$formula"
+          done
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: macos15-${{ runner.arch }}-${{ hashFiles('vcpkg.json', 'cmake/DependencyRevisions.cmake', 'cmake/PrepareCryptoPpPort.cmake') }}
+      - name: Build, test and check the extracted app
+        run: bash build-macos.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MegaBasterd2-macOS-${{ runner.arch }}
+          path: |
+            ${{ env.MB2_WORK_DIR }}/*.zip
+            ${{ env.MB2_WORK_DIR }}/*.zip.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

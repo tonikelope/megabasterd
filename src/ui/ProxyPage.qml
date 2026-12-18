@@ -1,0 +1,756 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Dialogs
+import QtQuick.Layouts
+
+ColumnLayout {
+    id: page
+
+    required property AppTheme colors
+    required property var proxies
+    required property var preferences
+    required property string publicQuotaTime
+    signal requestDefaults()
+    spacing: 12
+
+    Dialog {
+        id: setup
+        objectName: "proxyOptions"
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(760, parent.width - 30)
+        padding: 20
+        modal: true
+        focus: true
+        font.family: page.fontFamily
+        font.pixelSize: 15
+        background: Rectangle { radius: 15; color: page.colors.surface; border.color: page.colors.line }
+        onAboutToShow: {
+            addresses.text = page.proxies.sources
+        }
+        onClosed: addresses.clear()
+
+        contentItem: ColumnLayout {
+            spacing: setup.parent.height < 625 ? 5 : 10
+            GridLayout {
+                Layout.fillWidth: true
+                columns: setup.availableWidth < 420 ? 1 : 2
+                Label {
+                    Layout.fillWidth: true
+                    text: qsTr("Add proxies")
+                    color: page.colors.text
+                    font.pixelSize: 21
+                    font.weight: Font.DemiBold
+                    wrapMode: Text.Wrap
+                }
+                AppButton {
+                    id: importList
+                    Layout.maximumWidth: setup.availableWidth
+                    objectName: "importProxyList"
+                    colors: page.colors
+                    symbol: "document"
+                    enabled: page.proxies.canEdit
+                    text: qsTranslate("Main", "Import TXT…")
+                    helpText: qsTr("Import authorized proxy list") + " (*.txt)"
+                    onClicked: importDialog.open()
+                }
+            }
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                color: page.colors.muted
+                font.pixelSize: 13
+                text: qsTr("Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.")
+            }
+            ScrollView {
+                Layout.fillWidth: true
+                Layout.preferredHeight: Math.min(360, Math.max(65, setup.parent.height - 300))
+                clip: true
+                AppTextArea {
+                    id: addresses
+                    objectName: "smartProxySources"
+                    colors: page.colors
+                    font.pixelSize: 14
+                    placeholderText: "#https://example.org/proxies.txt\n127.0.0.1:8080\n*127.0.0.1:1080"
+                }
+            }
+            RowLayout {
+                Layout.alignment: Qt.AlignRight
+                AppButton {
+                    colors: page.colors
+                    text: qsTr("Cancel")
+                    onClicked: setup.close()
+                }
+                AppButton {
+                    colors: page.colors
+                    primary: true
+                    enabled: page.proxies.canEdit && addresses.length <= 8388608
+                    objectName: "saveProxyList"
+                    text: qsTr("Save and refresh")
+                    onClicked: {
+                        page.proxies.configure(addresses.text, page.proxies.interval, page.proxies.timeout,
+                            page.proxies.cooldown, page.proxies.randomOrder, page.proxies.requiredByDefault,
+                            page.proxies.rotateAfterSuccess)
+                        setup.close()
+                    }
+                }
+            }
+        }
+    }
+
+    readonly property string fontFamily: title.font.family
+
+    Dialog {
+        id: advanced
+        objectName: "advancedProxyOptions"
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(660, parent.width - 30)
+        padding: 20
+        modal: true
+        focus: true
+        font.family: page.fontFamily
+        font.pixelSize: 15
+        background: Rectangle { radius: 15; color: page.colors.surface; border.color: page.colors.line }
+        property int proxySlotLimit: 1
+        property int retryMinutes: 60
+        onAboutToShow: {
+            retryMinutes = page.preferences.directRecheckMinutes
+            recheck.text = String(retryMinutes)
+            autoSlots.checked = page.preferences.autoProxySlots
+            proxySlotLimit = page.preferences.proxySlotLimit
+            minutes.text = page.proxies.interval.toString()
+            seconds.text = page.proxies.timeout.toString()
+            cooldown.text = page.proxies.cooldown.toString()
+            shuffle.checked = page.proxies.randomOrder
+            rotate.checked = page.proxies.rotateAfterSuccess
+        }
+        contentItem: ColumnLayout {
+            spacing: 10
+            Label {
+                text: qsTr("Advanced settings")
+                color: page.colors.text
+                font.pixelSize: 21
+                font.weight: Font.DemiBold
+            }
+            ScrollView {
+                Layout.fillWidth: true
+                id: advancedScroll
+                Layout.preferredHeight: Math.min(fields.implicitHeight, Math.max(100, advanced.parent.height - 185))
+                contentWidth: availableWidth
+                clip: true
+                ColumnLayout {
+                    id: fields
+                    width: advancedScroll.availableWidth - 14
+                    spacing: 10
+                    GridLayout {
+                        Layout.fillWidth: true
+                        columns: 2
+                        rowSpacing: 6
+                        columnSpacing: 12
+                        Layout.maximumWidth: 400
+                        Layout.alignment: Qt.AlignLeft
+                        Label {
+                            Layout.fillWidth: true
+                            color: page.colors.text
+                            wrapMode: Text.Wrap
+                            Layout.minimumWidth: 0
+                            text: qsTr("Refresh every (min, 0 to disable)")
+                        }
+                        AppTextField {
+                            id: minutes
+                            objectName: "proxyRefresh"
+                            horizontalAlignment: TextInput.AlignRight
+                            Layout.preferredWidth: 92
+                            Layout.preferredHeight: 34
+                            colors: page.colors
+                            maximumLength: 4
+                            validator: IntValidator { bottom: 0; top: 1440 }
+                            Accessible.name: qsTr("Refresh interval")
+                        }
+                        Label {
+                            Layout.fillWidth: true
+                            color: page.colors.text
+                            wrapMode: Text.Wrap
+                            Layout.minimumWidth: 0
+                            text: qsTr("Connection timeout (3–30 s)")
+                        }
+                        AppTextField {
+                            id: seconds
+                            objectName: "proxyTimeout"
+                            horizontalAlignment: TextInput.AlignRight
+                            Layout.preferredWidth: 92
+                            Layout.preferredHeight: 34
+                            colors: page.colors
+                            maximumLength: 2
+                            validator: IntValidator { bottom: 3; top: 30 }
+                            Accessible.name: qsTr("Connection timeout")
+                        }
+                        Label {
+                            Layout.fillWidth: true
+                            color: page.colors.text
+                            wrapMode: Text.Wrap
+                            Layout.minimumWidth: 0
+                            text: qsTr("Block failed proxies for (1–3600 s)")
+                        }
+                        AppTextField {
+                            id: cooldown
+                            objectName: "proxyBlock"
+                            horizontalAlignment: TextInput.AlignRight
+                            Layout.preferredWidth: 92
+                            Layout.preferredHeight: 34
+                            colors: page.colors
+                            maximumLength: 4
+                            validator: IntValidator { bottom: 1; top: 3600 }
+                            Accessible.name: qsTr("Block duration")
+                        }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        visible: page.proxies.directFirst
+                        Layout.maximumWidth: 400
+                        Layout.alignment: Qt.AlignLeft
+                        spacing: 12
+                        Label {
+                            id: recheckLabel
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                            color: page.colors.text
+                            wrapMode: Text.Wrap
+                            text: qsTr("Time on SmartProxy after the wait (min)")
+                        }
+                        AppTextField {
+                            id: recheck
+                            objectName: "directRecheckMinutes"
+                            Layout.preferredWidth: 92
+                            Layout.preferredHeight: 34
+                            colors: page.colors
+                            enabled: page.proxies.canEdit
+                            horizontalAlignment: TextInput.AlignRight
+                            maximumLength: 4
+                            validator: IntValidator { bottom: 1; top: 1440 }
+                            Accessible.name: recheckLabel.text
+                            Accessible.description: recheckHelp.text
+                            function applyInterval() {
+                                if (acceptableInput) advanced.retryMinutes = Number.fromLocaleString(Qt.locale(), text)
+                                text = String(advanced.retryMinutes)
+                            }
+                            onEditingFinished: applyInterval()
+                            onActiveFocusChanged: if (!activeFocus && !acceptableInput) applyInterval()
+                        }
+                    }
+                    Label {
+                        id: recheckHelp
+                        Layout.fillWidth: true
+                        visible: page.proxies.directFirst
+                        text: qsTr("After this interval, the next attempt can use the direct connection again. Active transfers keep their route.")
+                        color: page.colors.muted
+                        font.pixelSize: 13
+                        wrapMode: Text.Wrap
+                    }
+                    AppSwitch {
+                        id: shuffle
+                        Layout.fillWidth: true
+                        wrapLabel: true
+                        objectName: "proxyShuffle"
+                        colors: page.colors
+                        text: qsTr("Choose randomly among equally ranked proxies")
+                    }
+                    AppSwitch {
+                        id: rotate
+                        Layout.fillWidth: true
+                        wrapLabel: true
+                        objectName: "rotateProxyAfterSuccess"
+                        colors: page.colors
+                        text: qsTr("Rotate after each successful block")
+                    }
+                    AppSwitch {
+                        id: autoSlots
+                        objectName: "autoProxySlots"
+                        colors: page.colors
+                        visible: page.proxies.routingSupported
+                        Layout.fillWidth: true
+                        wrapLabel: true
+                        text: qsTranslate("Main", "Adjust SmartProxy slots automatically")
+                        helpText: qsTranslate("Main", "Maximum total slots") + " / SmartProxy"
+                    }
+
+                    SettingStepper {
+                        colors: page.colors
+                        preferences: advanced
+                        visible: page.proxies.routingSupported
+                        enabled: autoSlots.checked
+                        opacity: enabled ? 1 : 0.6
+                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignLeft
+                        Layout.leftMargin: 54
+                        title: qsTranslate("Main", "Maximum total slots")
+                        setting: "proxySlotLimit"
+                        maximum: page.preferences.slotMaximum
+                    }
+                }
+            }
+            RowLayout {
+                Layout.alignment: Qt.AlignRight
+                AppButton {
+                    colors: page.colors
+                    text: qsTr("Cancel")
+                    onClicked: advanced.close()
+                }
+                AppButton {
+                    colors: page.colors
+                    primary: true
+                    enabled: page.proxies.canEdit && minutes.acceptableInput && seconds.acceptableInput
+                             && cooldown.acceptableInput
+                    objectName: "saveProxyOptions"
+                    text: qsTranslate("CommonActions", "Save")
+                    onClicked: {
+                        recheck.applyInterval()
+                        if (!page.proxies.saveAdvanced(Number(minutes.text), Number(seconds.text),
+                                Number(cooldown.text), shuffle.checked, rotate.checked)) return
+                        if (page.proxies.directFirst) page.preferences.directRecheckMinutes = advanced.retryMinutes
+                        page.preferences.proxySlotLimit = advanced.proxySlotLimit
+                        page.preferences.autoProxySlots = autoSlots.checked
+                        advanced.close()
+                    }
+                }
+            }
+        }
+    }
+
+
+    FileDialog {
+        id: importDialog
+
+        title: qsTr("Import authorized proxy list")
+        nameFilters: ["TXT (*.txt)", "* (*)"]
+        fileMode: FileDialog.OpenFile
+        onAccepted: page.proxies.importFile(selectedFile)
+    }
+
+    FileDialog {
+        id: exportDialog
+        title: qsTr("Export proxies")
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "txt"
+        nameFilters: ["TXT (*.txt)"]
+        onAccepted: page.proxies.exportWorking(selectedFile)
+    }
+
+    GridLayout {
+        Layout.fillWidth: true
+        readonly property real actionsWidth: restore.implicitWidth + advancedButton.implicitWidth + columnSpacing
+        columns: page.width >= title.implicitWidth + actionsWidth + columnSpacing ? 3 :
+                 page.width >= actionsWidth ? 2 : 1
+        columnSpacing: 12
+        rowSpacing: 8
+        SectionTitle {
+            symbol: "network"
+            id: title
+            Layout.columnSpan: parent.columns === 2 ? 2 : 1
+            Layout.fillWidth: true
+            text: qsTr("SmartProxy")
+            color: page.colors.text
+        }
+        AppButton {
+            id: restore
+            objectName: "restoreProxyDefaults"
+            colors: page.colors
+            enabled: page.proxies.canEdit
+            Layout.maximumWidth: page.width
+            Layout.alignment: parent.columns === 1 ? Qt.AlignLeft : Qt.AlignRight
+            symbol: "retry"
+            text: qsTranslate("Main", "Restore defaults")
+            onClicked: page.requestDefaults()
+        }
+        AppButton {
+            id: advancedButton
+            Layout.alignment: parent.columns === 3 ? Qt.AlignRight : Qt.AlignLeft
+            objectName: "advancedProxySettings"
+            Layout.maximumWidth: page.width
+            centerIcon: true
+            colors: page.colors
+            symbol: "settings"
+            text: qsTr("Advanced settings")
+            enabled: page.proxies.canEdit
+            onClicked: advanced.open()
+        }
+    }
+
+    GridLayout {
+        objectName: "proxyColumns"
+        Layout.fillWidth: true
+        Layout.minimumWidth: 0
+        Layout.maximumWidth: page.colors.settingsWidth
+        Layout.alignment: Qt.AlignHCenter
+        columns: page.width >= 1000 && page.publicQuotaTime.length > 0 ? 2 : 1
+        columnSpacing: page.colors.settingsGap
+        rowSpacing: 12
+        GridLayout {
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
+            Layout.preferredWidth: 1
+            Layout.alignment: Qt.AlignTop
+            columns: !page.publicQuotaTime.length && page.width >= 1000 ? 2 : 1
+            columnSpacing: page.colors.settingsGap
+            uniformCellWidths: true
+            rowSpacing: 8
+            AppSwitch {
+                objectName: "requireSmartProxy"
+                colors: page.colors
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                wrapLabel: true
+                visible: page.proxies.routingSupported
+                text: qsTranslate("Main", "Enable SmartProxy")
+                enabled: page.proxies.canEdit
+                checked: page.proxies.requiredByDefault
+                onToggled: {
+                    if (!page.proxies.setRequiredByDefault(checked))
+                        checked = Qt.binding(() => page.proxies.requiredByDefault)
+                }
+            }
+            AppSwitch {
+                objectName: "directFirst"
+                colors: page.colors
+                visible: page.proxies.routingSupported
+                Layout.fillWidth: true
+                wrapLabel: true
+                enabled: page.proxies.canEdit
+                text: qsTranslate("Main", "Use direct MEGA quota first")
+                checked: page.proxies.directFirst
+                onToggled: {
+                    if (!page.proxies.setDirectFirst(checked))
+                        checked = Qt.binding(() => page.proxies.directFirst)
+                }
+            }
+
+        }
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
+            Layout.preferredWidth: 1
+            Layout.alignment: Qt.AlignTop
+            implicitHeight: recovery.implicitHeight + 24
+            visible: page.proxies.routingSupported && page.publicQuotaTime.length > 0
+            color: page.colors.surface
+            border.color: page.colors.line
+            radius: 11
+            ColumnLayout {
+                id: recovery
+                width: parent.width - 28
+                x: 14
+                y: 12
+                spacing: 6
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 8
+                    AppIcon {
+                        symbol: "history"
+                        ink: page.publicQuotaTime.length > 0 ? page.colors.attention : page.colors.muted
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        color: page.colors.text
+                        text: qsTr("Quota recovery")
+                        font.weight: Font.DemiBold
+                        wrapMode: Text.Wrap
+                    }
+                }
+                Label {
+                    objectName: "proxyQuotaNotice"
+                    Layout.fillWidth: true
+                    visible: page.publicQuotaTime.length > 0
+                    color: page.colors.attention
+                    wrapMode: Text.Wrap
+                    text: visible ? qsTranslate("mb2::desktop::TransferController", "Direct MEGA download quota reached. Retry at %1.")
+                        .arg(page.publicQuotaTime) : ""
+                }
+
+            }
+        }
+
+    }
+
+    Label {
+        Layout.fillWidth: true
+        Layout.maximumWidth: page.colors.settingsWidth
+        Layout.alignment: Qt.AlignHCenter
+        text: page.proxies.routingSupported ?
+                  qsTr("Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.") :
+                  qsTr("This build uses the default MEGA connection for transfers.")
+        wrapMode: Text.Wrap
+        color: page.colors.muted
+    }
+
+    GridLayout {
+        Layout.fillWidth: true
+        readonly property int buttonWidth: Math.ceil(Math.max(editLists.implicitWidth, exportButton.implicitWidth,
+                                                               refresh.implicitWidth, resetRanking.implicitWidth,
+                                                               removeAll.implicitWidth)) + 6
+        readonly property real rowWidth: editLists.implicitWidth + exportButton.implicitWidth + refresh.implicitWidth
+                                         + resetRanking.implicitWidth + removeAll.implicitWidth + 4 * columnSpacing + 30
+        columns: page.width >= rowWidth ? 5 :
+                 page.width >= 3 * buttonWidth + 2 * columnSpacing ? 3 :
+                 page.width >= 2 * buttonWidth + columnSpacing ? 2 : 1
+        columnSpacing: 8
+        rowSpacing: 8
+        Layout.maximumWidth: buttonWidth * columns + (columns - 1) * columnSpacing
+        uniformCellWidths: columns !== 5 || page.width >= Layout.maximumWidth
+
+        AppButton {
+            id: editLists
+            Layout.fillWidth: true
+            centerIcon: true
+            Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+            Layout.maximumWidth: page.width
+            objectName: "editProxyLists"
+            helpText: qsTr("Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.").replace(/\. /g, ".\n")
+            colors: page.colors
+            enabled: page.proxies.canEdit
+            text: qsTr("Add proxies")
+            onClicked: setup.open()
+        }
+        AppButton {
+            id: exportButton
+            Layout.fillWidth: true
+            centerIcon: true
+            objectName: "exportWorking"
+            helpText: qsTr("Only addresses that passed a data request in this session are exported. Credentials are excluded.").replace(/\. /g, ".\n")
+            Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+            Layout.maximumWidth: page.width
+            symbol: "upload"
+            colors: page.colors
+            enabled: page.proxies.verifiedCount > 0 && !page.proxies.busy
+            text: qsTr("Export proxies")
+            onClicked: exportDialog.open()
+        }
+        AppButton {
+            id: refresh
+            objectName: "refreshProxySources"
+            Layout.fillWidth: true
+            centerIcon: true
+            Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+            Layout.maximumWidth: page.width
+            colors: page.colors
+            enabled: page.proxies.canReload
+            text: qsTr("Refresh")
+            onClicked: page.proxies.refresh()
+        }
+        AppButton {
+            id: resetRanking
+            objectName: "resetProxyRanking"
+            Layout.fillWidth: true
+            Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+            Layout.maximumWidth: page.width
+            centerIcon: true
+            colors: page.colors
+            symbol: "retry"
+            text: qsTr("Reset ranking")
+            enabled: page.proxies.canEdit && entries.count > 0
+            onClicked: confirmClear.confirm(true)
+        }
+        AppButton {
+            id: removeAll
+            Layout.fillWidth: true
+            centerIcon: true
+            objectName: "removeAllProxies"
+            colors: page.colors
+            symbol: "clear"
+            text: qsTr("Remove all proxies")
+            Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+            Layout.maximumWidth: page.width
+            enabled: page.proxies.canEdit && entries.count > 0
+            onClicked: confirmClear.confirm(false)
+        }
+    }
+
+    Label {
+        Layout.fillWidth: true
+        text: qsTr("Working proxies") + " " + page.proxies.verifiedCount + " / " + entries.count
+            + (page.proxies.routedCount ? "   /   " + qsTr("Routing") + " " + page.proxies.routedCount : "")
+        wrapMode: Text.Wrap
+        color: page.colors.muted
+    }
+
+    Dialog {
+        id: confirmClear
+        property bool rankingOnly: false
+        function confirm(ranking) {
+            rankingOnly = ranking
+            open()
+        }
+        objectName: "confirmClearProxies"
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(480, parent.width - 30)
+        padding: 20
+        modal: true
+        focus: true
+        background: Rectangle { radius: 15; color: page.colors.surface; border.color: page.colors.line }
+        contentItem: ColumnLayout {
+            spacing: 14
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                text: (confirmClear.rankingOnly ? resetRanking.text : removeAll.text) + " (" + entries.count + ")"
+                font.weight: Font.DemiBold
+                font.pixelSize: 18
+                color: page.colors.text
+            }
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                text: confirmClear.rankingOnly
+                    ? qsTr("Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.")
+                    : qsTr("Saved sources will refill the list on refresh.")
+                color: page.colors.muted
+            }
+            RowLayout {
+                Layout.alignment: Qt.AlignRight
+                AppButton { colors: page.colors; text: qsTr("Cancel"); onClicked: confirmClear.reject() }
+                AppButton {
+                    colors: page.colors
+                    primary: true
+                    text: confirmClear.rankingOnly ? resetRanking.text : qsTr("Remove")
+                    enabled: page.proxies.canEdit && entries.count > 0
+                    onClicked: confirmClear.accept()
+                }
+            }
+        }
+        onAccepted: {
+            if (rankingOnly) page.proxies.resetRanking()
+            else page.proxies.removeAll()
+        }
+    }
+
+    Label {
+        Layout.fillWidth: true
+        visible: text.length > 0
+        text: page.proxies.message
+        wrapMode: Text.Wrap
+        color: page.colors.muted
+    }
+
+    Rectangle {
+        objectName: "proxyTableFrame"
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        Layout.minimumHeight: 140
+        Layout.preferredHeight: 230
+        color: page.colors.surface
+        radius: 13
+        border.color: page.colors.line
+
+        ListView {
+            id: entries
+            reuseItems: true
+
+            anchors.fill: parent
+            anchors.margins: 12
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            model: page.proxies.displayList
+            ScrollBar.vertical: ScrollBar {}
+
+            delegate: RowLayout {
+                id: row
+
+                required property int index
+                required property string proxyAddress
+                required property string credentialState
+                required property string routeHealth
+                required property int routeRank
+                required property int routeScore
+                required property double blockedUntil
+                property double now: Date.now()
+                readonly property int secondsLeft: Math.max(0, Math.ceil((blockedUntil - now) / 1000))
+                readonly property color stateColor: routeRank === 0 ? page.colors.success :
+                                                   routeRank === 2 ? page.colors.accent : page.colors.muted
+                property bool pooled: false
+                ListView.onPooled: pooled = true
+                ListView.onReused: { pooled = false; now = Date.now() }
+                onBlockedUntilChanged: now = Date.now()
+                Timer {
+                    interval: 1000
+                    repeat: true
+                    running: !row.pooled && row.visible && row.secondsLeft > 0
+                    onTriggered: row.now = Date.now()
+                }
+                width: entries.width - 12
+                height: 72
+                spacing: 12
+
+                ColumnLayout {
+                    Layout.preferredWidth: 56
+                    spacing: 3
+                    AppIcon {
+                        Layout.alignment: Qt.AlignHCenter
+                        visible: row.routeRank !== 1
+                        symbol: "thumb"
+                        rotation: row.routeRank === 2 ? 180 : 0
+                        ink: row.stateColor
+                    }
+                    Label {
+                        Layout.alignment: Qt.AlignHCenter
+                        text: row.routeRank === 1 ? "—" : row.routeScore + "/100"
+                        color: row.stateColor
+                        font.weight: Font.DemiBold
+                        font.pixelSize: 12
+                    }
+                }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    spacing: 2
+
+                    Label {
+                        Layout.fillWidth: true
+                        text: row.proxyAddress
+                        textFormat: Text.PlainText
+                        elide: Text.ElideRight
+                        color: row.routeRank === 1 ? page.colors.text : row.stateColor
+                        font.weight: row.routeRank === 1 ? Font.Normal : Font.Bold
+                    }
+
+                    Label {
+                        Layout.fillWidth: true
+                        text: (row.secondsLeft ? Math.floor(row.secondsLeft / 60) + ":" +
+                            String(row.secondsLeft % 60).padStart(2, "0") + "  /  " : "") + row.routeHealth
+                        textFormat: Text.PlainText
+                        font.pixelSize: 13
+                        elide: Text.ElideRight
+                        color: row.stateColor
+                        HoverHandler { id: metricsHover }
+                        ToolTip.visible: truncated && metricsHover.hovered
+                        ToolTip.text: text
+                    }
+                    Label {
+                        text: row.credentialState
+                        color: page.colors.muted
+                        font.pixelSize: 12
+                    }
+                }
+
+                AppButton {
+                    colors: page.colors
+                    enabled: page.proxies.canEdit
+                    text: qsTr("Remove")
+                    Accessible.name: qsTr("Remove %1").arg(row.proxyAddress)
+                    property string pressedAddress
+                    onPressed: pressedAddress = row.proxyAddress
+                    onClicked: if (pressedAddress === row.proxyAddress) page.proxies.removeDisplayed(row.index)
+                }
+            }
+        }
+
+        Label {
+            anchors.centerIn: parent
+            visible: entries.count === 0
+            text: page.proxies.busy ? qsTr("Loading proxy catalog…") : qsTr("No proxies saved")
+            color: page.colors.muted
+        }
+    }
+}

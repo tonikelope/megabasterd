@@ -1,0 +1,3 @@
+Checks: '-*,bugprone-*,cppcoreguidelines-slicing,performance-*,portability-*'
+WarningsAsErrors: 'bugprone-*,cppcoreguidelines-slicing,portability-*'
+HeaderFilterRegex: '[/\\](src|tests)[/\\]'

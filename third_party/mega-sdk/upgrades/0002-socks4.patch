@@ -1,0 +1,84 @@
+diff --git a/include/megaapi.h b/include/megaapi.h
+index bc67010..c2d5b21 100644
+--- a/include/megaapi.h
++++ b/include/megaapi.h
+@@ -38,7 +38,7 @@
+ typedef uint64_t MegaHandle;
+ typedef int64_t MegaTimeStamp; // unix timestamp
+ 
+-enum class MegaDownloadRouteProtocol { httpConnect, httpsConnect, socks5RemoteDns };
++enum class MegaDownloadRouteProtocol { httpConnect, httpsConnect, socks5RemoteDns, socks4RemoteDns };
+ 
+ struct MegaDownloadRouteEndpoint
+ {
+diff --git a/src/posix/net.cpp b/src/posix/net.cpp
+index 0f0eb04..37d5915 100644
+--- a/src/posix/net.cpp
++++ b/src/posix/net.cpp
+@@ -61,7 +61,9 @@
+     return value <= static_cast<size_t>(std::numeric_limits<curl_off_t>::max());
+ }
+ 
+-bool configurePublicDownloadRoute(CURL* curl, const MegaDownloadRouteEndpoint& endpoint)
++bool configurePublicDownloadRoute(CURL* curl,
++                                  const MegaDownloadRouteEndpoint& endpoint,
++                                  const std::string& originHost)
+ {
+     const bool ipv6 = isValidIPv6Address(endpoint.host);
+     const bool validHost = ipv6 || std::all_of(endpoint.host.begin(), endpoint.host.end(), [](unsigned char ch)
+@@ -86,6 +88,14 @@
+     case MegaDownloadRouteProtocol::httpsConnect:
+         scheme = "https://";
+         break;
++    case MegaDownloadRouteProtocol::socks4RemoteDns:
++        // SOCKS4 carries IPv4 and a user ID. Use 4a for host names, never local DNS.
++        if (!endpoint.password.empty() || endpoint.username.size() > 255 || isValidIPv6Address(originHost))
++        {
++            return false;
++        }
++        scheme = isValidIPv4Address(originHost) ? "socks4://" : "socks4a://";
++        break;
+     case MegaDownloadRouteProtocol::socks5RemoteDns:
+         scheme = "socks5h://";
+         break;
+@@ -96,7 +106,8 @@
+     }
+     const std::string authority = std::string(scheme) + (ipv6 ? "[" + endpoint.host + "]" : endpoint.host) +
+                                   ":" + std::to_string(endpoint.port);
+-    const bool socks = endpoint.protocol == MegaDownloadRouteProtocol::socks5RemoteDns;
++    const bool socks4 = endpoint.protocol == MegaDownloadRouteProtocol::socks4RemoteDns;
++    const bool socks = socks4 || endpoint.protocol == MegaDownloadRouteProtocol::socks5RemoteDns;
+     if ((!socks && curl_easy_setopt(curl, CURLOPT_HTTPPROXYTUNNEL, 1L) != CURLE_OK) ||
+         (endpoint.protocol == MegaDownloadRouteProtocol::httpsConnect &&
+          (curl_easy_setopt(curl, CURLOPT_PROXY_SSL_VERIFYPEER, 1L) != CURLE_OK ||
+@@ -105,9 +116,9 @@
+         return false;
+     }
+     if (!endpoint.username.empty() &&
+-        (curl_easy_setopt(curl, socks ? CURLOPT_SOCKS5_AUTH : CURLOPT_PROXYAUTH, CURLAUTH_BASIC) != CURLE_OK ||
++        ((!socks4 && curl_easy_setopt(curl, socks ? CURLOPT_SOCKS5_AUTH : CURLOPT_PROXYAUTH, CURLAUTH_BASIC) != CURLE_OK) ||
+          curl_easy_setopt(curl, CURLOPT_PROXYUSERNAME, endpoint.username.c_str()) != CURLE_OK ||
+-         curl_easy_setopt(curl, CURLOPT_PROXYPASSWORD, endpoint.password.c_str()) != CURLE_OK))
++         (!socks4 && curl_easy_setopt(curl, CURLOPT_PROXYPASSWORD, endpoint.password.c_str()) != CURLE_OK)))
+     {
+         return false;
+     }
+@@ -1262,7 +1273,7 @@
+ 
+         if (routed)
+         {
+-            if (!configurePublicDownloadRoute(curl, httpctx->mRouteLease->endpoint()))
++            if (!configurePublicDownloadRoute(curl, httpctx->mRouteLease->endpoint(), httpctx->hostname))
+             {
+                 failRoutedSetup(httpctx, curl, CURLE_BAD_FUNCTION_ARGUMENT);
+                 return;
+@@ -1270,7 +1281,8 @@
+ #ifdef MB2_TEST_ROUTE_PROVIDER
+             const auto& endpoint = httpctx->mRouteLease->endpoint();
+             const bool loopbackOrigin = httpctx->hostname == "127.0.0.1" ||
+-                                        (endpoint.protocol == MegaDownloadRouteProtocol::socks5RemoteDns &&
++                                        ((endpoint.protocol == MegaDownloadRouteProtocol::socks5RemoteDns ||
++                                          endpoint.protocol == MegaDownloadRouteProtocol::socks4RemoteDns) &&
+                                          httpctx->hostname == "localhost");
+             if (endpoint.host == "127.0.0.1" && loopbackOrigin &&
+                 ((!httpio->mDownloadRouteFixtureCa.empty() &&

@@ -1,0 +1,427 @@
+#include "account_controller.hpp"
+#include "video_metadata.hpp"
+#include <QFile>
+#include "account_book.hpp"
+#include "profile_reset.hpp"
+#include "file_tools.hpp"
+#include "desktop_preferences.hpp"
+#include "desktop_tray.hpp"
+#include "desktop_instance.hpp"
+#include "platform/windows_profile.hpp"
+
+#include <QDir>
+#include <QStandardPaths>
+#include "proxy_controller.hpp"
+#include "public_folder_controller.hpp"
+#include "watch_folder.hpp"
+#include <QJSValue>
+#include "transfer_controller.hpp"
+
+#include <QApplication>
+#include <QAbstractItemModel>
+#include <QIcon>
+#include <QImage>
+#include <QSslSocket>
+#include <QMessageBox>
+#include <QQuickWindow>
+#include <QEventLoop>
+#include <QTimer>
+#include <QFontDatabase>
+#include <QLocale>
+#include <QQmlApplicationEngine>
+#include <QQuickStyle>
+#include <QTranslator>
+#include <QTemporaryDir>
+#include <QVariant>
+#include <QWindow>
+
+#include <cstdlib>
+#include <filesystem>
+#include <optional>
+
+#ifdef Q_OS_WIN
+#include <QWinEventNotifier>
+#include <qt_windows.h>
+
+namespace {
+void signalPortableReady()
+{
+    const auto name = qEnvironmentVariable("MB2_DESKTOP_READY");
+    if (!name.startsWith(QStringLiteral("Local\\MegaBasterd2-Ready-{")) || !name.endsWith('}')) return;
+    qunsetenv("MB2_DESKTOP_READY");
+    if (const auto event = OpenEventW(EVENT_MODIFY_STATE, FALSE, name.toStdWString().c_str())) {
+        SetEvent(event);
+        CloseHandle(event);
+    }
+}
+}
+#endif
+
+int main(int argc, char* argv[])
+{
+    // Keep WS loss recovery, but never let its optional connection boosts
+    // override the per-file grant from the shared upload budget.
+    qputenv("MEGA_WS_LOSS_CONN_BUMP", "0");
+    qputenv("MEGA_WS_DATASET_CONN_BUMP", "0");
+    qputenv("MEGA_WS_SINGLEFILE_CONN_BUMP", "0");
+    QApplication application{argc, argv};
+    // Keep the existing Qt profile identifier for settings and lock files.
+    application.setApplicationName(QStringLiteral("MegaBasterd 2"));
+    application.setApplicationDisplayName(QStringLiteral("MegaBasterd2"));
+    application.setApplicationVersion(QStringLiteral(MB2_APPLICATION_VERSION));
+    application.setOrganizationName(QStringLiteral("MegaBasterd"));
+    application.setDesktopFileName(QStringLiteral("io.github.tonikelope.megabasterd2"));
+    // Give the title bar and tray the same pre-scaled frames as the executable.
+    QIcon desktopIcon{QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/app-spade.ico")};
+    if (desktopIcon.availableSizes().isEmpty())
+        desktopIcon = QIcon{QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/app-spade.png")};
+    application.setWindowIcon(desktopIcon);
+    QQuickStyle::setStyle(QStringLiteral("Basic"));
+
+    const int tamil = QFontDatabase::addApplicationFont(
+        QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/CoronaPokerSans-Tamil.ttf"));
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+    if (tamil >= 0)
+        QFontDatabase::setApplicationFallbackFontFamilies(
+            QChar::Script_Tamil, QFontDatabase::applicationFontFamilies(tamil));
+#endif
+    QTranslator translator;
+    const bool startupCheck = application.arguments().contains(QStringLiteral("--check-startup"));
+    std::optional<mb2::desktop::DesktopInstance> instance;
+    if (!startupCheck) {
+        const auto profile = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+        if (profile.isEmpty() || !QDir{}.mkpath(profile)) return EXIT_FAILURE;
+        instance.emplace(profile);
+        using Result = mb2::desktop::DesktopInstance::Result;
+        const auto result = instance->start();
+#ifdef Q_OS_WIN
+        if (result != Result::primary) signalPortableReady();
+#endif
+        if (result == Result::differentVersion) {
+            const auto code = mb2::desktop::DesktopPreferences::matchLanguage(QLocale::system().uiLanguages());
+            if (translator.load(QStringLiteral(":/i18n/megabasterd2_") + code + QStringLiteral(".qm")))
+                application.installTranslator(&translator);
+            QMessageBox::information(nullptr, application.applicationDisplayName() + " / " + application.applicationVersion(),
+                QCoreApplication::translate("Main", "Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again."));
+            return EXIT_FAILURE;
+        }
+        if (result != Result::primary) return result == Result::activated ? EXIT_SUCCESS : EXIT_FAILURE;
+    }
+    std::optional<QTemporaryDir> temporary;
+    if (startupCheck) {
+#ifdef Q_OS_WIN
+        const auto sizes = application.windowIcon().availableSizes();
+        for (const int side : {16, 20, 24, 32, 48, 64, 128, 256}) {
+            const QSize size(side, side);
+            const auto frame = application.windowIcon().pixmap(size, 1.0).toImage();
+            if (!sizes.contains(size) || frame.size() != size || !frame.hasAlphaChannel() ||
+                frame.pixelColor(0, 0).alpha() > 5) {
+                qCritical() << "Missing or invalid application icon frame" << side;
+                return EXIT_FAILURE;
+            }
+        }
+#endif
+        temporary.emplace();
+        if (!temporary->isValid()) return EXIT_FAILURE;
+        // Test actual extraction and loading from the portable package with
+        // a system-only PATH. Do it once per build, never on a normal launch.
+        if (application.arguments().value(2) == QStringLiteral("en")) {
+            QFile clip(temporary->filePath(QStringLiteral("probe.y4m")));
+            const QByteArray header("YUV4MPEG2 W1280 H720 F25:1 Ip A1:1 C420jpeg\nFRAME\n");
+            if (!clip.open(QIODevice::WriteOnly) || clip.write(header) != header.size() ||
+                !clip.resize(header.size() + 1280 * 720 * 3 / 2)) return EXIT_FAILURE;
+            clip.close();
+            const auto info = mb2::desktop::video::read(clip.fileName(), {});
+            if (!info.labels.contains(QStringLiteral("720p")) || !info.text.contains("width = 1280")) {
+                qCritical() << "Bundled FFprobe did not read the startup fixture";
+                return EXIT_FAILURE;
+            }
+        }
+    }
+#ifdef Q_OS_WIN
+    const auto credentialDirectory = startupCheck ? temporary->path() :
+        QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    mb2::platform::useWindowsProfile(std::filesystem::path{credentialDirectory.toStdU16String()});
+#endif
+    const auto runDesktop = [&](mb2::desktop::DesktopPreferences& preferences,
+                                mb2::desktop::ProxyController& proxies,
+                                mb2::desktop::TransferController& transfers) {
+        using Languages = mb2::desktop::DesktopPreferences;
+        QString code = Languages::languageCode(preferences.languageIndex());
+        if (startupCheck && tamil < 0) return EXIT_FAILURE;
+        if (startupCheck && application.arguments().size() == 3) {
+            code = application.arguments().constLast();
+            bool valid = false;
+            for (int i = 1; i < Languages::languageNames().size(); ++i)
+                valid |= Languages::languageCode(i) == code;
+            if (!valid) return EXIT_FAILURE;
+            for (int i = 1; i < Languages::languageNames().size(); ++i)
+                if (Languages::languageCode(i) == code) preferences.setLanguageIndex(i);
+        }
+        if (code.isEmpty()) code = Languages::matchLanguage(QLocale::system().uiLanguages());
+        else QLocale::setDefault(QLocale{code});
+        if (code != QStringLiteral("en")) {
+            if (translator.load(QStringLiteral(":/i18n/megabasterd2_") + code + QStringLiteral(".qm"))) {
+                if (startupCheck && translator.translate("Main", "Transfers").isEmpty()) return EXIT_FAILURE;
+                application.installTranslator(&translator);
+            } else if (startupCheck) return EXIT_FAILURE;
+        }
+        transfers.setProxyController(proxies);
+        mb2::desktop::AccountController account;
+        transfers.setPreferences(preferences);
+        account.setPreferences(preferences);
+        QObject::connect(&account, &mb2::desktop::AccountController::linksInvalidated,
+                         &transfers, &mb2::desktop::TransferController::invalidateUploadLinks);
+        QObject::connect(&account, &mb2::desktop::AccountController::uploadEnded,
+                         &transfers, &mb2::desktop::TransferController::recordUpload);
+        mb2::desktop::FileTools fileTools;
+        transfers.observeFileTools(fileTools);
+        mb2::desktop::AccountBook accountBook{account,
+            startupCheck ? temporary->filePath(QStringLiteral("accounts.ids")) :
+                QDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)).filePath(QStringLiteral("accounts.ids"))};
+        mb2::desktop::PublicFolderController publicFolder;
+        publicFolder.setTransferController(transfers);
+        accountBook.setTransferController(transfers);
+        QQmlApplicationEngine engine;
+        engine.setInitialProperties({{QStringLiteral("startupCheck"), startupCheck},
+                                     {QStringLiteral("startMaximized"), preferences.windowMaximized()},
+                                     {QStringLiteral("tamilInterface"), code == QStringLiteral("ta_IN") && tamil >= 0},
+                                     {QStringLiteral("transferController"), QVariant::fromValue(&transfers)},
+                                     {QStringLiteral("accountController"), QVariant::fromValue(&account)},
+                                     {QStringLiteral("accountBook"), QVariant::fromValue(&accountBook)},
+                                     {QStringLiteral("fileTools"), QVariant::fromValue(&fileTools)},
+                                     {QStringLiteral("proxyController"), QVariant::fromValue(&proxies)},
+                                     {QStringLiteral("publicFolderController"), QVariant::fromValue(&publicFolder)},
+                                     {QStringLiteral("preferences"), QVariant::fromValue(&preferences)}});
+        engine.loadFromModule(QStringLiteral("MegaBasterd.Desktop"), QStringLiteral("Main"));
+        if (engine.rootObjects().isEmpty()) {
+            return EXIT_FAILURE;
+        }
+        // Translation changes must not recreate the QML tree, the queue or any SDK session.
+        auto* const ui = engine.rootObjects().constFirst();
+        QObject::connect(&preferences, &Languages::languageChanged, &engine, [&] {
+            auto selected = Languages::languageCode(preferences.languageIndex());
+            const bool system = selected.isEmpty();
+            if (system) selected = Languages::matchLanguage(QLocale::system().uiLanguages());
+            QLocale::setDefault(system ? QLocale::system() : QLocale{selected});
+            // Installing a translator can trigger QML bindings immediately. Keep the
+            // Tamil typeface active until all outgoing Tamil text has been replaced.
+            const bool useTamil = selected == QStringLiteral("ta_IN") && tamil >= 0;
+            if (useTamil) ui->setProperty("tamilInterface", true);
+            application.removeTranslator(&translator);
+            if (selected != QStringLiteral("en") &&
+                translator.load(QStringLiteral(":/i18n/megabasterd2_") + selected + QStringLiteral(".qm")))
+                application.installTranslator(&translator);
+            engine.retranslate();
+            // The delegates also read strings formatted in C++ models. Preserve indexes,
+            // scroll positions and selections by notifying without resetting the models.
+            const auto updateModel = [](QAbstractItemModel* model) {
+                if (model && model->rowCount() > 0)
+                    emit model->dataChanged(model->index(0, 0), model->index(model->rowCount() - 1, 0));
+            };
+            updateModel(&transfers);
+            updateModel(transfers.history());
+            updateModel(account.uploadQueue());
+            updateModel(&publicFolder);
+            updateModel(&proxies);
+            updateModel(&account);
+            // Refresh formatted values even when the queue is idle.
+            emit transfers.throughputChanged();
+            emit account.uploadQueue()->throughputChanged();
+            emit account.uploadQueue()->review()->changed();
+            emit account.localizedDetailsChanged();
+            for (auto* session : account.findChildren<mb2::desktop::AccountController*>()) {
+                updateModel(session);
+                emit session->localizedDetailsChanged();
+            }
+            if (!useTamil) ui->setProperty("tamilInterface", false);
+        });
+        if (startupCheck) {
+#ifdef Q_OS_WIN
+            signalPortableReady();
+#endif
+            if (!QSslSocket::supportsSsl()) return EXIT_FAILURE;
+            auto* root = qobject_cast<QQuickWindow*>(engine.rootObjects().constFirst());
+            if (!root || application.windowIcon().isNull() || !root->title().contains(application.applicationVersion()))
+                return EXIT_FAILURE;
+            auto* nav = root->findChild<QObject*>(QStringLiteral("megaDoctorNav"));
+            auto* icon = root->findChild<QObject*>(QStringLiteral("megaDoctorIcon"));
+            auto* importer = root->findChild<QObject*>(QStringLiteral("doctorMode"));
+            auto* preview = root->findChild<QObject*>(QStringLiteral("importAccountsDialog"));
+            if (!root->findChild<QObject*>(QStringLiteral("queueView")) ||
+                !root->findChild<QObject*>(QStringLiteral("doctorTree")) ||
+                !root->findChild<QObject*>(QStringLiteral("doctorNodeDialog")) ||
+                !root->findChild<QObject*>(QStringLiteral("doctorInbox")) ||
+                !root->findChild<QObject*>(QStringLiteral("accountBackupDialog")) ||
+                !root->findChild<QObject*>(QStringLiteral("exportAccountsButton")) ||
+                !root->findChild<QObject*>(QStringLiteral("openAccountBackup")) ||
+                !root->findChild<QObject*>(QStringLiteral("doctorEmptyDialog")) ||
+                !root->findChild<QObject*>(QStringLiteral("autoAllocation")) ||
+                !root->findChild<QObject*>(QStringLiteral("accountResultGroups")) ||
+                !root->findChild<QObject*>(QStringLiteral("globalDownloadSpeed")) ||
+                !root->findChild<QObject*>(QStringLiteral("globalUploadSpeed")) ||
+                !root->findChild<QObject*>(QStringLiteral("selectVisibleAccounts")) ||
+                !root->findChild<QObject*>(QStringLiteral("newDownload")) ||
+                !root->findChild<QObject*>(QStringLiteral("downloadEditor")) ||
+                !root->findChild<QObject*>(QStringLiteral("publicFileLink")) ||
+                !root->findChild<QObject*>(QStringLiteral("chooseUploadFiles")) ||
+                !root->findChild<QObject*>(QStringLiteral("reviewUploadFiles")) ||
+                !root->findChild<QObject*>(QStringLiteral("uploadReviewDialog")) ||
+                !root->findChild<QObject*>(QStringLiteral("uploadRootName")) ||
+                !root->findChild<QObject*>(QStringLiteral("requireSmartProxy")) ||
+                !root->findChild<QObject*>(QStringLiteral("exitAfterTransfers")) ||
+                !root->findChild<QObject*>(QStringLiteral("keepCrypterParts")) ||
+                !root->findChild<QObject*>(QStringLiteral("confirmExit")) ||
+                !nav || !icon || !importer || !preview || nav->property("text").toString() != "MegaDoctor" ||
+                !QMetaObject::invokeMethod(nav, "clicked") || root->property("page").toInt() != 2)
+                return EXIT_FAILURE;
+            auto* createDownload = root->findChild<QObject*>(QStringLiteral("newDownload"));
+            if (!createDownload) return EXIT_FAILURE;
+            const auto initialText = createDownload->property("text").toString();
+            const auto localizedValuesMatch = [&] {
+                const auto matches = [root](const QString& name, const QString& value) {
+                    const auto* label = root->findChild<QObject*>(name);
+                    return label && label->property("text").toString() == value;
+                };
+                auto* uploads = account.uploadQueue();
+                return matches(QStringLiteral("globalDownloadSpeed"), transfers.downloadSpeed())
+                    && matches(QStringLiteral("globalUploadSpeed"), transfers.speedText(uploads->uploadRate()))
+                    && matches(QStringLiteral("uploadReviewSummary"), uploads->review()->summary());
+            };
+            const auto initialIndex = preferences.languageIndex();
+            const auto switchTo = code == "en" ? QStringLiteral("es") : QStringLiteral("en");
+            for (int i = 1; i < Languages::languageNames().size(); ++i)
+                if (Languages::languageCode(i) == switchTo) preferences.setLanguageIndex(i);
+            const auto expected = switchTo == "es" ? QStringLiteral("Nueva descarga") : QStringLiteral("New download");
+            if (!localizedValuesMatch() || !createDownload->property("text").toString().contains(expected)
+                || root->property("page").toInt() != 2)
+                return EXIT_FAILURE;
+            preferences.setLanguageIndex(initialIndex);
+            if (!localizedValuesMatch() || createDownload->property("text").toString() != initialText
+                || root != engine.rootObjects().constFirst())
+                return EXIT_FAILURE;
+            const QImage original(QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/megadoctor-frame.png"));
+            auto* titleIcon = root->findChild<QObject*>(QStringLiteral("doctorTitleIcon"));
+            auto* title = root->findChild<QObject*>(QStringLiteral("doctorTitle"));
+            auto* navLabel = nav->property("contentItem").value<QObject*>();
+            if (!navLabel || !title || !titleIcon || titleIcon->property("status").toInt() != 1 ||
+                titleIcon->property("color") != title->property("color") ||
+                icon->property("color") != navLabel->property("color") ||
+                original.size() != QSize(270,150) || icon->property("status").toInt() != 1 ||
+                !original.rect().contains(icon->property("sourceClipRect").toRect())) return EXIT_FAILURE;
+            const QString capture = qEnvironmentVariable("MB2_STARTUP_CAPTURE");
+            if (!capture.isEmpty()) {
+                root->setFlags(Qt::Tool | Qt::WindowDoesNotAcceptFocus | Qt::FramelessWindowHint);
+                root->resize(1920, 1080);
+                root->setPosition(-30000, -30000);
+                root->show();
+                QEventLoop frame;
+                QTimer::singleShot(450, &frame, &QEventLoop::quit);
+                frame.exec();
+                if (!root->grabWindow().save(capture)) return EXIT_FAILURE;
+                auto* filter = root->findChild<QObject*>(QStringLiteral("selectVisibleAccounts"));
+                auto* empty = root->findChild<QObject*>(QStringLiteral("emptyAccountList"));
+                if (filter->property("visible").toBool() || !empty || !empty->property("visible").toBool() ||
+                    empty->property("text").toString().contains(u'\n') ||
+                    root->findChild<QObject*>(QStringLiteral("addAccount"))) {
+                    qWarning() << "Unexpected account actions on empty profile" << code;
+                    return EXIT_FAILURE;
+                }
+                root->hide();
+            }
+            auto* openAccounts = root->findChild<QObject*>(QStringLiteral("importAccountsButton"));
+            if (!openAccounts || !QMetaObject::invokeMethod(openAccounts, "clicked") ||
+                !QMetaObject::invokeMethod(importer, "clicked") || !preview->property("fromDoctor").toBool())
+                return EXIT_FAILURE;
+            QMetaObject::invokeMethod(preview, "close");
+            return EXIT_SUCCESS;
+        }
+        account.uploadQueue()->openJournal(QDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation))
+            .filePath(QStringLiteral("uploads.sqlite3")), transfers.historyPath());
+        const auto cache = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+        if (!cache.isEmpty()) publicFolder.setCacheDirectory(QDir(cache).filePath(QStringLiteral("folder-trees")));
+        accountBook.load();
+        auto* const window = qobject_cast<QWindow*>(engine.rootObjects().constFirst());
+        mb2::desktop::WatchFolder watch{preferences, transfers, proxies, [window](const QString& key) -> QObject* {
+            const auto sessions = window->property("sessions").value<QJSValue>();
+            const auto length = sessions.property(QStringLiteral("length")).toUInt();
+            for (uint i = 0; i < length; ++i) {
+                auto* session = qobject_cast<mb2::desktop::AccountController*>(sessions.property(i).toQObject());
+                if (session && session->signedIn() && session->downloadKey() == key) return session;
+            }
+            return nullptr;
+        }};
+        mb2::desktop::DesktopTray tray{window};
+        QObject::connect(&tray, &mb2::desktop::DesktopTray::maximizedChanged,
+                         &preferences, &mb2::desktop::DesktopPreferences::setWindowMaximized);
+        QTimer trayUpdate;
+        trayUpdate.setInterval(400);
+        trayUpdate.setSingleShot(true);
+        const auto refreshTray = [&] {
+            auto* uploads = account.uploadQueue();
+            tray.updateActivity(transfers.runningCount(), transfers.downloadSpeed(), uploads->activeCount(),
+                                transfers.speedText(uploads->uploadRate()));
+        };
+        const auto scheduleTray = [&] { if (!trayUpdate.isActive()) trayUpdate.start(); };
+        QObject::connect(&trayUpdate, &QTimer::timeout, &tray, refreshTray);
+        QObject::connect(&transfers, &mb2::desktop::TransferController::queueChanged, &trayUpdate, scheduleTray);
+        QObject::connect(&transfers, &mb2::desktop::TransferController::throughputChanged, &trayUpdate, scheduleTray);
+        QObject::connect(account.uploadQueue(), &mb2::desktop::UploadQueue::changed, &trayUpdate, scheduleTray);
+        QObject::connect(account.uploadQueue(), &mb2::desktop::UploadQueue::throughputChanged, &trayUpdate, scheduleTray);
+        QObject::connect(&preferences, &Languages::languageChanged, &trayUpdate, scheduleTray);
+        refreshTray();
+#ifdef Q_OS_WIN
+        // The native launcher is visible until the first Qt frame. The timer
+        // covers a minimized or occluded window which never swaps a frame.
+        if (qEnvironmentVariableIsSet("MB2_DESKTOP_READY")) {
+            QObject::connect(static_cast<QQuickWindow*>(window), &QQuickWindow::frameSwapped, window,
+                             &signalPortableReady, Qt::SingleShotConnection);
+            QTimer::singleShot(3000, window, &signalPortableReady);
+        }
+        // Avoid unpacking a second runtime when this exact build is already
+        // running in our Windows session. DesktopInstance still owns the lock.
+        const auto eventName = QStringLiteral("Local\\MegaBasterd2-Show-") + application.applicationVersion();
+        const std::unique_ptr<void, decltype(&CloseHandle)> activate(
+            CreateEventW(nullptr, FALSE, FALSE, eventName.toStdWString().c_str()), CloseHandle);
+        QWinEventNotifier notifier;
+        if (activate) {
+            notifier.setHandle(activate.get());
+            QObject::connect(&notifier, &QWinEventNotifier::activated, &tray, [&tray] { tray.showWindow(); });
+            notifier.setEnabled(true);
+        }
+#endif
+        QObject::connect(&transfers, &mb2::desktop::TransferController::transfersFinished,
+                         &tray, &mb2::desktop::DesktopTray::transfersFinished);
+        QObject::connect(accountBook.checks(), &mb2::desktop::AccountChecks::exitRequested,
+                         &tray, &mb2::desktop::DesktopTray::requestExit);
+        QObject::connect(&*instance, &mb2::desktop::DesktopInstance::activate, &tray, &mb2::desktop::DesktopTray::showWindow);
+        preferences.setTrayAvailable(tray.available());
+        tray.setEnabled(preferences.trayEnabled());
+        QObject::connect(&preferences, &mb2::desktop::DesktopPreferences::trayEnabledChanged,
+                         &tray, &mb2::desktop::DesktopTray::setEnabled);
+        return application.exec();
+    };
+    if (startupCheck) {
+        const auto base = std::filesystem::path{temporary->path().toStdU16String()};
+        mb2::desktop::DesktopPreferences preferences{temporary->filePath(QStringLiteral("settings.ini"))};
+        mb2::desktop::ProxyController proxies{base / "proxies.sqlite3"};
+        mb2::desktop::TransferController transfers{base / "queue.sqlite3"};
+        return runDesktop(preferences, proxies, transfers);
+    }
+    int reset = 0;
+    {
+        mb2::desktop::DesktopPreferences preferences;
+        mb2::desktop::ProxyController proxies;
+        mb2::desktop::TransferController transfers;
+        const int result = runDesktop(preferences, proxies, transfers);
+        if (result != EXIT_SUCCESS || !preferences.resetScope()) return result;
+        reset = preferences.resetScope();
+    }
+    QSettings settings;
+    if (mb2::desktop::resetProfile(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation),
+            QStandardPaths::writableLocation(QStandardPaths::CacheLocation), settings, reset == 2,
+            mb2::platform::resetDesktopCredentials)) return EXIT_SUCCESS;
+    QMessageBox::warning(nullptr, application.applicationDisplayName(),
+        QCoreApplication::translate("AccountSecurity", "The local reset could not be completed."));
+    return EXIT_FAILURE;
+}

@@ -1,0 +1,45 @@
+--- a/src/raid.cpp
++++ b/src/raid.cpp
+@@ -992,26 +992,25 @@
+             }
+             else
+             {
+-                // Non raid
+-                maxReqSize = (transfer->size - transfer->progresscompleted) / connectionCount / 2;
+-                if (maxReqSize > maxRequestSize)
++                // Regular downloads only. Size a range from the full file once per
++                // request, not the shrinking tail. The SDK buffers a whole request:
++                // keep its low-memory limit and cap the target across all slots.
++                constexpr m_off_t MiB = 1024 * 1024;
++                const m_off_t slots = std::max<unsigned>(1, connectionCount);
++                const m_off_t budget = std::min<m_off_t>(32, std::max<m_off_t>(1, 120 / slots));
++                const auto cap = std::min(maxRequestSize, budget * MiB);
++                const auto target = std::min(cap, transfer->size / slots);
++                const auto remaining = transfer->size - transfer->pos;
++                if (remaining <= target)
+                 {
+-                    maxReqSize = maxRequestSize;
++                    maxReqSize = remaining;
+                 }
+-
+-                if (maxReqSize > 0x100000)
++                else if (target >= MiB)
+                 {
+-                    m_off_t val = 0x100000;
+-                    while (val <= maxReqSize)
+-                    {
+-                        val <<= 1;
+-                    }
+-                    maxReqSize = val >> 1;
+-                    maxReqSize -= 0x100000;
+-                }
+-                else
+-                {
+-                    maxReqSize = 0;
++                    // Align the end without exceeding the budget. The existing
++                    // expandUnprocessedPiece check still stops before cached chunks.
++                    const auto end = ChunkedHash::chunkfloor(transfer->pos + target);
++                    maxReqSize = end - transfer->pos;
+                 }
+             }
+         }

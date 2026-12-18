@@ -1,0 +1,62 @@
+diff --git a/include/mega/downloadrange.h b/include/mega/downloadrange.h
+new file mode 100644
+--- /dev/null
++++ b/include/mega/downloadrange.h
+@@ -0,0 +1,14 @@
++#pragma once
++
++#include <cstdint>
++
++namespace mega
++{
++// Optional diagnostic metadata. Never pass a request URL, key, or credentials.
++struct DownloadRangeObserver
++{
++    virtual ~DownloadRangeObserver() = default;
++    virtual bool tooSlow(std::uint64_t received, bool limited) noexcept = 0;
++    virtual void range(std::uint32_t request, std::int64_t start, std::uint64_t size) noexcept = 0;
++};
++}
+diff --git a/src/posix/net.cpp b/src/posix/net.cpp
+--- a/src/posix/net.cpp
++++ b/src/posix/net.cpp
+@@ -21,4 +21,5 @@
+ 
+ #include "mega.h"
++#include "mega/downloadrange.h"
+ #include "mega/hashcash.h"
+ #include "mega/logging.h"
+@@ -1197,5 +1198,32 @@
+         }
+ 
+-        if (req->minspeed)
++        if (routed)
++        {
++            // CONNECT may succeed and the tunnel may then stop delivering
++            // data. Limit this one request even if other slots are moving.
++            // A user bandwidth cap can intentionally make a connection slow.
++            const auto timeout = httpctx->mRouteLease->endpoint().connectTimeoutMs;
++            curl_easy_setopt(curl, CURLOPT_LOW_SPEED_TIME, std::clamp(timeout / 500L, 10L, 20L));
++            curl_easy_setopt(curl, CURLOPT_LOW_SPEED_LIMIT, 1L);
++            if (auto* observer = dynamic_cast<DownloadRangeObserver*>(httpctx->mRouteLease.get()))
++            {
++                if (auto* dataRequest = dynamic_cast<HttpReqDL*>(req))
++                {
++                    observer->range(req->getId(), dataRequest->dlpos, dataRequest->size);
++                    curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 0L);
++                    curl_easy_setopt(curl, CURLOPT_XFERINFODATA, httpctx);
++                    curl_easy_setopt(curl, CURLOPT_XFERINFOFUNCTION,
++                        +[](void* user, curl_off_t, curl_off_t received, curl_off_t, curl_off_t) -> int
++                        {
++                            if (received <= 0) return 0;
++                            auto* ctx = static_cast<CurlHttpContext*>(user);
++                            auto* range = dynamic_cast<DownloadRangeObserver*>(ctx->mRouteLease.get());
++                            return range && range->tooSlow(static_cast<std::uint64_t>(received),
++                                                           ctx->httpio->maxspeed[GET] != 0);
++                        });
++                }
++            }
++        }
++        else if (req->minspeed)
+         {
+             LOG_debug << "Setting low speed limit (<30 Bytes/s) and how much time the speed is allowed to be lower than the limit before aborting (30 secs)";

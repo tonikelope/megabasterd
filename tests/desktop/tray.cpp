@@ -1,0 +1,171 @@
+#include "../../src/ui/desktop_tray.hpp"
+
+#include <QAction>
+#include <QApplication>
+#include <QCloseEvent>
+#include <QElapsedTimer>
+#include <QFileInfo>
+#include <QScreen>
+#include <QTimer>
+#include <QDir>
+#include <QWidget>
+#include <QIcon>
+#include <QMenu>
+#include <QSystemTrayIcon>
+#include <QThread>
+#include <QWindow>
+
+#include <cstdlib>
+#include <iostream>
+
+namespace mb2::desktop {
+
+namespace {
+class TestWindow final : public QWindow {
+public:
+    bool ignoreExit = false;
+    int attempts = 0;
+    void closeEvent(QCloseEvent* event) override {
+        ++attempts;
+        if (ignoreExit) event->ignore();
+        else event->accept();
+    }
+};
+
+bool waitVisible(const QWindow& window, bool visible)
+{
+    QElapsedTimer timer;
+    timer.start();
+    do {
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 10);
+        if (window.isVisible() == visible) return true;
+        QThread::msleep(2);
+    } while (timer.elapsed() < 1500);
+    return false;
+}
+} // namespace
+
+struct TrayTest {
+    static bool run() {
+        const auto fail = [](int at) {
+            std::cerr << "System tray test failed at " << at << '\n';
+            return false;
+        };
+        TestWindow host;
+        // No real profile, interactive menu, notifications or user input.
+        host.setFlags(Qt::Tool | Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus);
+        host.setOpacity(0);
+        host.resize(40, 40);
+        DesktopTray tray(&host);
+        tray.setEnabled(true);
+        host.show();
+        if (!waitVisible(host, true)) return fail(__LINE__);
+        bool remembered = false;
+        QObject::connect(&tray, &DesktopTray::maximizedChanged, &host, [&](bool value) { remembered = value; });
+        host.showMaximized();
+        if (!waitVisible(host, true) || !remembered) return fail(__LINE__);
+        tray.hiddenByTray_ = true;
+        host.hide();
+        host.setWindowState(Qt::WindowNoState);
+        tray.showWindow();
+        tray.showWindow();
+        if (!waitVisible(host, true) || !remembered || host.windowState() != Qt::WindowMaximized) return fail(__LINE__);
+        host.showNormal();
+        if (!waitVisible(host, true) || remembered) return fail(__LINE__);
+        const bool native = tray.available();
+        if (!native) tray.createTray();
+        const auto bounds = QGuiApplication::primaryScreen()->availableGeometry();
+        const auto path = qEnvironmentVariable("MB2_DESKTOP_CAPTURE_DIR");
+        for (const bool dark : {false, true}) {
+            host.setProperty("dark", dark);
+            tray.updateActivity(3, QStringLiteral("11 MiB/s"), 2, QStringLiteral("7 MiB/s"));
+            const QRect rect{dark ? bounds.bottomRight() - QPoint{25,25} : bounds.topLeft(), QSize{24,24}};
+            tray.inspectHover(rect.center(), rect);
+            if (tray.card_ && tray.card_->isVisible()) return fail(__LINE__);
+            tray.inspectHover(rect.center(), rect);
+            auto* card = tray.card_.get();
+            if (!card || !card->isVisible() || !bounds.contains(card->geometry()) ||
+                !card->windowFlags().testFlag(Qt::WindowDoesNotAcceptFocus) ||
+                !card->windowFlags().testFlag(Qt::WindowTransparentForInput) ||
+                !card->accessibleName().contains("3  /  11 MiB/s") ||
+                !card->accessibleName().contains("2  /  7 MiB/s")) return fail(__LINE__);
+            if (!path.isEmpty() && !card->grab().save(QDir(path).filePath(dark ? "tray-dark.png" : "tray-light.png")))
+                return fail(__LINE__);
+            tray.updateActivity(4, "120.56 MiB/s", 0, "0 B/s");
+            if (!card->accessibleName().contains("4  /  120.56 MiB/s")) return fail(__LINE__);
+            tray.inspectHover(bounds.center(), rect);
+            if (card->isVisible()) return fail(__LINE__);
+        }
+        std::cout << "Tray card hover, live counts and speeds, screen edges, no focus and dismissal passed.\n";
+        if (!native) {
+            tray.tray_.reset();
+            if (tray.tray_ || !host.close() || !waitVisible(host, false) || host.attempts != 1) return fail(__LINE__);
+            std::cout << "No system tray available. Window closes normally.\n";
+            return true;
+        }
+        auto* icon = tray.tray_.get();
+        if (!icon || !icon->isVisible() || icon->icon().isNull() || !icon->contextMenu()) return fail(__LINE__);
+        tray.updateActivity(3, QStringLiteral("11 MiB/s"), 2, QStringLiteral("7 MiB/s"));
+#ifndef Q_OS_WIN
+        if (!icon->toolTip().contains("3  /  11 MiB/s") || !icon->toolTip().contains("2  /  7 MiB/s"))
+            return fail(__LINE__);
+#endif
+        auto& menu = *icon->contextMenu();
+        const auto actions = menu.actions();
+        if (actions.size() != 4 || !actions[2]->isSeparator()) return fail(__LINE__);
+        menu.aboutToShow();
+        if (!actions[0]->isEnabled() || !actions[1]->isEnabled() || !actions[3]->isEnabled()) return fail(__LINE__);
+        actions[1]->trigger();
+        if (!waitVisible(host, false) || host.attempts) return fail(__LINE__);
+        menu.aboutToShow();
+        if (actions[1]->isEnabled() || !actions[0]->isEnabled()) return fail(__LINE__);
+        actions[0]->trigger();
+        if (!waitVisible(host, true)) return fail(__LINE__);
+        host.showMaximized();
+        if (!waitVisible(host, true) || !remembered) return fail(__LINE__);
+        host.showMinimized();
+        if (!waitVisible(host, false)) return fail(__LINE__);
+        icon->activated(QSystemTrayIcon::Trigger);
+        if (!waitVisible(host, true) || host.windowState() != Qt::WindowMaximized) return fail(__LINE__);
+        host.close();
+        if (!waitVisible(host, false) || host.attempts) return fail(__LINE__);
+        icon->activated(QSystemTrayIcon::DoubleClick);
+        if (!waitVisible(host, true) || host.windowState() != Qt::WindowMaximized) return fail(__LINE__);
+        host.showNormal();
+        if (!waitVisible(host, true) || remembered) return fail(__LINE__);
+        host.close();
+        if (!waitVisible(host, false) || host.attempts) return fail(__LINE__);
+        icon->messageClicked();
+        if (!waitVisible(host, true) || host.windowState() != Qt::WindowNoState) return fail(__LINE__);
+        host.ignoreExit = true;
+        actions[3]->trigger();
+        if (!waitVisible(host, true) || host.attempts != 1) return fail(__LINE__);
+        host.close();
+        if (!waitVisible(host, false) || host.attempts != 1) return fail(__LINE__);
+        tray.setEnabled(false);
+        if (icon->isVisible() || !waitVisible(host, true)) return fail(__LINE__);
+        tray.setEnabled(true);
+        if (!icon->isVisible()) return fail(__LINE__);
+        host.ignoreExit = false;
+        tray.transfersFinished(true, true, true);
+        if (!waitVisible(host, false) || host.attempts != 2) return fail(__LINE__);
+        std::cout << "System tray available. Menu, minimize, activate, close, message click, cancelled quit, "
+                     "disable while hidden, enable and exit after transfers passed.\n";
+        return true;
+    }
+};
+
+int checkDesktopTray(int argc, char** argv)
+{
+    QApplication app(argc, argv);
+    app.setApplicationVersion(QStringLiteral("2.0.14"));
+    const auto path = app.arguments().at(2);
+    QIcon icon(path);
+    if (icon.availableSizes().isEmpty())
+        icon = QIcon(QFileInfo(path).absolutePath() + QStringLiteral("/app-spade.png"));
+    app.setWindowIcon(icon);
+    if (app.windowIcon().pixmap(16).isNull()) return EXIT_FAILURE;
+    std::cout << "Qt platform: " << app.platformName().toStdString() << '\n';
+    return TrayTest::run() ? EXIT_SUCCESS : EXIT_FAILURE;
+}
+} // namespace mb2::desktop

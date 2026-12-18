@@ -1,0 +1,229 @@
+#include "automation.hpp"
+#include "platform/credential_store.hpp"
+
+#include <QDir>
+#include <QFileInfo>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QProcess>
+#include <QSettings>
+#include <QTimer>
+#include <QUuid>
+#include <memory>
+#include <utility>
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
+
+namespace mb2::desktop {
+namespace {
+using namespace platform;
+constexpr int cooldownMs = 120000;
+constexpr const char* names[] = {"quota", "downloads", "uploads", "transfers", "checks", "search"};
+static_assert(std::size(names) == Automation::Count);
+bool known(int event) { return event >= 0 && event < Automation::Count; }
+QString setting(int event) { return QStringLiteral("automation/") + QString::fromLatin1(names[event]); }
+auto settings(const QString& profile)
+{
+    return profile.isEmpty() ? std::make_unique<QSettings>() : std::make_unique<QSettings>(profile, QSettings::IniFormat);
+}
+CredentialId actionKey(const QByteArray& id)
+{
+    return {CredentialKind::automation, {id.constData(), static_cast<std::size_t>(id.size())}};
+}
+
+// The command is entirely user-supplied. Never interpolate a link, file name,
+// error, account or other externally controlled value. Do not start a shell.
+bool launchCommand(const QString& command)
+{
+    auto args = QFileInfo(command).isFile() ? QStringList{command} : QProcess::splitCommand(command);
+    if (args.isEmpty()) return false;
+    QProcess process;
+    process.setProgram(args.takeFirst());
+    process.setArguments(args);
+    process.setStandardInputFile(QProcess::nullDevice());
+    process.setStandardOutputFile(QProcess::nullDevice());
+    process.setStandardErrorFile(QProcess::nullDevice());
+#ifdef Q_OS_WIN
+    process.setCreateProcessArgumentsModifier([](QProcess::CreateProcessArguments* args) {
+        args->flags |= CREATE_NO_WINDOW;
+    });
+#endif
+    return process.startDetached();
+}
+} // namespace
+
+Automation::Automation(const QString& profile) : profile_(profile)
+{
+    storage_.setMaxThreadCount(1);
+    storage_.setExpiryTimeout(2000);
+    const auto config = settings(profile_);
+    bool empty = true;
+    for (int i = 0; i < Count; ++i) {
+        actions_[i].id = config->value(setting(i)).toByteArray();
+        if (!actions_[i].id.isEmpty()) empty = false;
+    }
+    if (empty) { ready_ = true; return; }
+    storage_.start([this] {
+        std::array<QString, Count> values;
+        std::array<bool, Count> active{};
+        [[maybe_unused]] CredentialBatch batch;
+        for (int i = 0; i < Count; ++i) {
+            if (actions_[i].id.isEmpty()) continue;
+            const auto stored = readCredential(actionKey(actions_[i].id));
+            const auto bytes = stored.secret.bytes();
+            // The protected record binds the event and enable flag to the exact user input.
+            if (stored.status != CredentialStatus::success || bytes.size() < 3 || bytes[0] != std::byte(i)) continue;
+            auto text = QString::fromUtf8(reinterpret_cast<const char*>(bytes.data()) + 2, qsizetype(bytes.size() - 2));
+            if (!valid(i, text)) continue;
+            values[i] = std::move(text);
+            active[i] = bytes[1] == std::byte{1};
+        }
+        QMetaObject::invokeMethod(this, [this, values, active] {
+            for (int i = 0; i < Count; ++i) {
+                actions_[i].text = values[i];
+                actions_[i].active = active[i];
+            }
+            ready_ = true;
+            emit readyChanged();
+        }, Qt::QueuedConnection);
+    });
+}
+
+Automation::~Automation() { storage_.waitForDone(); }
+
+QString Automation::value(int event) const { return known(event) ? actions_[event].text : QString{}; }
+bool Automation::enabled(int event) const { return known(event) && actions_[event].active; }
+
+QString Automation::program(const QUrl& file) const
+{
+    if (!file.isLocalFile()) return {};
+    return u'"' + QDir::toNativeSeparators(file.toLocalFile()) + u'"';
+}
+
+bool Automation::valid(int event, const QString& text) const
+{
+    if (!known(event) || text.trimmed().isEmpty() || text.contains(QChar::Null) || text.contains('\r') ||
+        text.contains('\n') || text.toUtf8().size() > qsizetype(maxCredentialBytes - 2)) return false;
+    if (event < Transfers) return !(text.count('"') % 2) && !QProcess::splitCommand(text).isEmpty();
+    const QUrl url(text, QUrl::StrictMode);
+    return url.isValid() && !url.host().isEmpty() && url.userInfo().isEmpty() && !url.hasFragment() &&
+           (url.scheme() == "https" || url.scheme() == "http");
+}
+
+void Automation::save(int event, const QString& input, bool enable)
+{
+    const auto text = input.trimmed();
+    if (!ready_ || !known(event) || actions_[event].saving ||
+        ((enable || !text.isEmpty()) && !valid(event, text))) { emit saved(event, false); return; }
+    auto& action = actions_[event];
+    action.saving = true;
+    const auto id = action.id.isEmpty() ? QUuid::createUuid().toRfc4122().toHex() : action.id;
+    storage_.start([this, id, event, text, enable, fresh = action.id.isEmpty()] {
+        const auto key = actionKey(id);
+        const auto config = settings(profile_);
+        bool ok = false;
+        if (text.isEmpty()) {
+            const auto status = fresh ? CredentialStatus::notFound : eraseCredential(key);
+            ok = status == CredentialStatus::success || status == CredentialStatus::notFound;
+            if (ok) config->remove(setting(event));
+        } else {
+            auto bytes = text.toUtf8();
+            bytes.prepend(char(enable)).prepend(char(event));
+            ok = writeCredential(key, std::as_bytes(std::span(bytes.constData(), std::size_t(bytes.size())))) ==
+                 CredentialStatus::success;
+            bytes.fill('\0');
+            if (ok && fresh) config->setValue(setting(event), id);
+        }
+        config->sync();
+        if (ok && config->status() != QSettings::NoError && fresh) {
+            if (!text.isEmpty()) (void)eraseCredential(key);
+            ok = false;
+        }
+        QMetaObject::invokeMethod(this, [this, event, ok, text, id, enable] {
+            auto& current = actions_[event];
+            current.saving = false;
+            if (ok) {
+                current.id = text.isEmpty() ? QByteArray{} : id;
+                if (current.text != text) current.cooldown.invalidate();
+                current.text = text;
+                current.active = enable;
+            }
+            emit saved(event, ok);
+        }, Qt::QueuedConnection);
+    });
+}
+
+void Automation::completed(bool upload)
+{
+    if (upload) uploaded_ = true;
+    else downloaded_ = true;
+    any_ = true;
+}
+
+void Automation::drained(bool downloads, bool uploads, bool idle, bool clean)
+{
+    if (downloads && std::exchange(downloaded_, false)) trigger(Downloads);
+    if (uploads && std::exchange(uploaded_, false)) trigger(Uploads);
+    if (idle && std::exchange(any_, false) && clean) trigger(Transfers);
+}
+
+void Automation::trigger(Event event)
+{
+    auto& action = actions_[event];
+    if (!ready_ || !action.active || action.saving || action.running) return;
+    if (event < Transfers) {
+        if (action.cooldown.isValid() && action.cooldown.elapsed() < cooldownMs) return;
+        action.cooldown.start();
+    }
+    launch(event, action.text, false);
+}
+
+void Automation::test(int event, const QString& input)
+{
+    const auto text = input.trimmed();
+    if (!valid(event, text) || actions_[event].running) { emit executed(event, false, true); return; }
+    launch(event, text, true);
+}
+
+void Automation::launch(int event, const QString& text, bool manual)
+{
+    actions_[event].running = true;
+    ++pending_;
+    emit pendingChanged();
+    if (event < Transfers) {
+        storage_.start([this, event, text, manual] {
+            const bool ok = launchCommand(text);
+            QMetaObject::invokeMethod(this, [this, event, ok, manual] { dispatched(event, ok, manual); },
+                                      Qt::QueuedConnection);
+        });
+        return;
+    }
+    // One isolated GET, no account data, redirects, cookies or automatic retries.
+    auto* manager = new QNetworkAccessManager(this);
+    QNetworkRequest request{QUrl(text, QUrl::StrictMode)};
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+    request.setAttribute(QNetworkRequest::CookieLoadControlAttribute, QNetworkRequest::Manual);
+    request.setAttribute(QNetworkRequest::CookieSaveControlAttribute, QNetworkRequest::Manual);
+    request.setAttribute(QNetworkRequest::AuthenticationReuseAttribute, QNetworkRequest::Manual);
+    auto* reply = manager->get(request);
+    reply->setReadBufferSize(8192);
+    connect(reply, &QNetworkReply::readyRead, reply, [reply] { reply->readAll(); });
+    QTimer::singleShot(15000, reply, &QNetworkReply::abort);
+    connect(reply, &QNetworkReply::finished, this, [this, manager, reply, event, manual] {
+        const int http = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        const bool ok = reply->error() == QNetworkReply::NoError && http >= 200 && http < 300;
+        manager->deleteLater();
+        dispatched(event, ok, manual);
+    });
+}
+
+void Automation::dispatched(int event, bool ok, bool manual)
+{
+    actions_[event].running = false;
+    --pending_;
+    emit pendingChanged();
+    emit executed(event, ok, manual);
+}
+} // namespace mb2::desktop

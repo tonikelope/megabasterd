@@ -1,0 +1,183 @@
+diff --git a/include/mega/http.h b/include/mega/http.h
+index 6c84000..31db800 100644
+--- a/include/mega/http.h
++++ b/include/mega/http.h
+@@ -603,6 +603,22 @@ struct MEGA_API HttpReqUL : public HttpReqXfer
+ // file chunk download
+ struct MEGA_API HttpReqDL : public HttpReqXfer
+ {
++#ifdef MB2_SDK_LOOPBACK_REQUEST_ROUTE
++    // MegaBasterd 2 experiment. Both ports belong to the controlled loopback fixture.
++    struct LoopbackProxyRoute
++    {
++        uint16_t originPort;
++        uint16_t proxyPort;
++        string username;
++        string password;
++        string caBundle;
++    };
++
++    std::optional<LoopbackProxyRoute> mLoopbackProxyRoute;
++    long mLoopbackConnectStatus{0};
++    long mLoopbackPeerPort{0};
++#endif
++
+     m_off_t dlpos;
+     bool buffer_released;
+ 
+diff --git a/src/posix/net.cpp b/src/posix/net.cpp
+index 3d2349a..b1d8ce3 100644
+--- a/src/posix/net.cpp
++++ b/src/posix/net.cpp
+@@ -936,6 +936,47 @@ const char* CurlHttpIO::pubkeyForUrl(const char* url) const
+     }
+     return nullptr;
+ }
++#ifdef MB2_SDK_LOOPBACK_REQUEST_ROUTE
++namespace
++{
++HttpReqDL* requestWithLoopbackProxy(HttpReq* req)
++{
++    auto* download = dynamic_cast<HttpReqDL*>(req);
++    return download && download->mLoopbackProxyRoute ? download : nullptr;
++}
++
++bool validLoopbackProxyRequest(const HttpReqDL& req)
++{
++    const auto& route = *req.mLoopbackProxyRoute;
++    const string origin = "https://127.0.0.1:" + std::to_string(route.originPort) + "/";
++    return route.originPort && route.proxyPort && req.method == METHOD_GET &&
++           req.type == REQ_BINARY && !req.protect && req.posturl.compare(0, origin.size(), origin) == 0;
++}
++
++bool setLoopbackProxyOptions(CURL* curl, const HttpReqDL::LoopbackProxyRoute& route)
++{
++    const string endpoint = "http://127.0.0.1:" + std::to_string(route.proxyPort);
++    const char* caBundle = route.caBundle.empty() ? nullptr : route.caBundle.c_str();
++    return curl_easy_setopt(curl, CURLOPT_PROXY, endpoint.c_str()) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_NOPROXY, "") == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_HTTPPROXYTUNNEL, 1L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_PROXYAUTH, CURLAUTH_BASIC) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_PROXYUSERNAME, route.username.c_str()) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_PROXYPASSWORD, route.password.c_str()) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_VERBOSE, 0L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 1L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 2L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_CAINFO, caBundle) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_PROTOCOLS_STR, "https") == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 0L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_SHARE, nullptr) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_SSL_SESSIONID_CACHE, 0L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_FRESH_CONNECT, 1L) == CURLE_OK &&
++           curl_easy_setopt(curl, CURLOPT_FORBID_REUSE, 1L) == CURLE_OK;
++}
++}
++#endif
++
+ void CurlHttpIO::send_request(CurlHttpContext* httpctx)
+ {
+     CurlHttpIO* httpio = httpctx->httpio;
+@@ -1126,6 +1167,24 @@ void CurlHttpIO::send_request(CurlHttpContext* httpctx)
+         curl_easy_setopt(curl, CURLOPT_SUPPRESS_CONNECT_HEADERS, 1L);
+ #endif
+ 
++#ifdef MB2_SDK_LOOPBACK_REQUEST_ROUTE
++        const auto* loopback = requestWithLoopbackProxy(req);
++        if (loopback)
++        {
++            if (!setLoopbackProxyOptions(curl, *loopback->mLoopbackProxyRoute))
++            {
++                req->mErrCode = CURLE_FAILED_INIT;
++                req->status = REQ_FAILURE;
++                req->httpiohandle = nullptr;
++                curl_easy_cleanup(curl);
++                curl_slist_free_all(httpctx->headers);
++                delete httpctx;
++                httpio->statechange = true;
++                return;
++            }
++        }
++        else
++#endif
+         if (httpio->proxyip.size())
+         {
+             if (!httpio->proxyschema.size() || !httpio->proxyschema.compare(0, 4, "http"))
+@@ -1176,7 +1235,11 @@ void CurlHttpIO::send_request(CurlHttpContext* httpctx)
+             curl_easy_setopt(curl, CURLOPT_DNS_SERVERS, httpio->dnsservers.c_str());
+         }
+ 
+-        if (!httpio->proxyip.size())
++        if (
++#ifdef MB2_SDK_LOOPBACK_REQUEST_ROUTE
++            !loopback &&
++#endif
++            !httpio->proxyip.size())
+         {
+             auto it = httpio->dnscache.find(httpctx->hostname);
+ 
+@@ -1274,6 +1337,21 @@ int CurlHttpIO::debug_callback(CURL*, curl_infotype type, char* data, size_t siz
+ // POST request to URL
+ void CurlHttpIO::post(HttpReq* req, const char* data, size_t len)
+ {
++#ifdef MB2_SDK_LOOPBACK_REQUEST_ROUTE
++    auto* loopback = requestWithLoopbackProxy(req);
++    if (loopback)
++    {
++        loopback->mLoopbackConnectStatus = 0;
++        loopback->mLoopbackPeerPort = 0;
++        if (!validLoopbackProxyRequest(*loopback))
++        {
++            req->mErrCode = CURLE_BAD_FUNCTION_ARGUMENT;
++            req->status = REQ_FAILURE;
++            statechange = true;
++            return;
++        }
++    }
++#endif
+     CurlHttpContext* httpctx = new CurlHttpContext;
+     httpctx->curl = NULL;
+     httpctx->httpio = this;
+@@ -1285,7 +1363,11 @@ void CurlHttpIO::post(HttpReq* req, const char* data, size_t len)
+     req->httpiohandle = (void*)httpctx;
+ 
+     bool validrequest = true;
+-    if ((proxyurl.size() && !proxyhost.size()) // malformed proxy string
++    if ((
++#ifdef MB2_SDK_LOOPBACK_REQUEST_ROUTE
++         !loopback &&
++#endif
++         proxyurl.size() && !proxyhost.size()) // malformed proxy string
+         || (validrequest =
+                 crackURI(req->posturl, httpctx->schema, httpctx->hostname, httpctx->port)) !=
+                true) // invalid request
+@@ -1310,7 +1392,11 @@ void CurlHttpIO::post(HttpReq* req, const char* data, size_t len)
+     req->status = REQ_INFLIGHT;
+     req->postStartTime = std::chrono::steady_clock::now();
+ 
+-    if (proxyip.size() && req->method != METHOD_NONE)
++    if (
++#ifdef MB2_SDK_LOOPBACK_REQUEST_ROUTE
++        loopback ||
++#endif
++        (proxyip.size() && req->method != METHOD_NONE))
+     {
+         // we are using a proxy, don't resolve the IP
+         LOG_debug << "Sending the request through the proxy";
+@@ -1540,6 +1626,17 @@ bool CurlHttpIO::multidoio(CURLM *curlmhandle)
+ 
+                 CURLcode errorCode = msg->data.result;
+                 req->mErrCode = errorCode;
++#ifdef MB2_SDK_LOOPBACK_REQUEST_ROUTE
++                if (auto* loopback = requestWithLoopbackProxy(req))
++                {
++                    curl_easy_getinfo(msg->easy_handle,
++                                      CURLINFO_HTTP_CONNECTCODE,
++                                      &loopback->mLoopbackConnectStatus);
++                    curl_easy_getinfo(msg->easy_handle,
++                                      CURLINFO_PRIMARY_PORT,
++                                      &loopback->mLoopbackPeerPort);
++                }
++#endif
+                 if (errorCode != CURLE_OK && errorCode != CURLE_HTTP_RETURNED_ERROR && errorCode != CURLE_WRITE_ERROR)
+                 {
+                     LOG_debug << req->getLogName() << "CURLMSG_DONE with error " << errorCode

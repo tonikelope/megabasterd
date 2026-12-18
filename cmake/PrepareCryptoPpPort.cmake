@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.25)
+
+if(NOT IS_DIRECTORY "${SDK_SOURCE}/cmake/vcpkg_overlay_ports/cryptopp" OR NOT OVERLAY_DIR)
+    message(FATAL_ERROR "Set SDK_SOURCE and OVERLAY_DIR to the pinned SDK checkout and the generated overlay directory")
+endif()
+
+set(port "${OVERLAY_DIR}/cryptopp")
+file(COPY "${SDK_SOURCE}/cmake/vcpkg_overlay_ports/cryptopp" DESTINATION "${OVERLAY_DIR}")
+file(COPY "${CMAKE_CURRENT_LIST_DIR}/patches/cryptopp-msvc-14.51.patch" DESTINATION "${port}")
+file(READ "${port}/portfile.cmake" contents)
+set(anchor "      apple-silicon-hw-crypto.patch\n)")
+string(FIND "${contents}" "${anchor}" offset)
+if(offset EQUAL -1)
+    message(FATAL_ERROR "Review the Crypto++ compatibility patch when changing the pinned SDK")
+endif()
+string(REPLACE "${anchor}" "      apple-silicon-hw-crypto.patch\n      cryptopp-msvc-14.51.patch\n)" contents "${contents}")
+file(WRITE "${port}/portfile.cmake" "${contents}")

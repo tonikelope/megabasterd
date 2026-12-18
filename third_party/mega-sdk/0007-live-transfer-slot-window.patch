@@ -1,0 +1,161 @@
+diff --git a/include/megaapi.h b/include/megaapi.h
+--- a/include/megaapi.h
++++ b/include/megaapi.h
+@@ -28,6 +28,7 @@
+ #include <optional>
+ #include <string>
+ #include <vector>
++#include <functional>
+ 
+ #ifdef __APPLE__
+ #include <TargetConditionals.h>
+@@ -19151,6 +19152,10 @@
+          */
+         void setMaxConnections(int direction, int connections, MegaRequestListener* listener = NULL);
+ 
++        // Optional per-direction dispatch limit. Called on the SDK thread with
++        // capacity, occupied slot count and completed bytes. No SDK reentry.
++        void setTransferSlotWindow(int direction, std::function<unsigned(unsigned, unsigned, long long)> window);
++
+         /**
+          * @brief Set the maximum number of connections per transfer for downloads and uploads
+          *
+diff --git a/include/megaapi_impl.h b/include/megaapi_impl.h
+--- a/include/megaapi_impl.h
++++ b/include/megaapi_impl.h
+@@ -4903,6 +4903,7 @@
+         bool areTransfersPaused(int direction);
+         void resumeTransfersForNotLoggedInInstance();
+         void setAutoResumeTransfers(bool enable);
++        void setTransferSlotWindow(int direction, std::function<unsigned(unsigned, unsigned, long long)> window);
+         void setMaxConnections(int direction,
+                                int connections,
+                                MegaRequestListener* listener = NULL);
+diff --git a/include/mega/megaclient.h b/include/mega/megaclient.h
+--- a/include/mega/megaclient.h
++++ b/include/mega/megaclient.h
+@@ -1122,6 +1122,7 @@
+ 
+     // number of parallel connections per transfer (PUT/GET)
+     unsigned char connections[2];
++    std::function<unsigned(unsigned, unsigned, long long)> transferSlotWindow[2];
+ 
+     // helpfer function for preparing a putnodes call for new node
+     error putnodes_prepareOneFile(NewNode* newnode,
+diff --git a/include/mega/transferslot.h b/include/mega/transferslot.h
+--- a/include/mega/transferslot.h
++++ b/include/mega/transferslot.h
+@@ -166,6 +166,7 @@
+ 
+     // helper for doio to delay connection creation until we know if it's raid or non-raid
+     bool createconnectionsonce();
++    std::pair<unsigned, unsigned> dispatchWindow() const;
+ 
+     // disconnect and reconnect all open connections for this transfer
+     void disconnect();
+diff --git a/src/megaapi.cpp b/src/megaapi.cpp
+--- a/src/megaapi.cpp
++++ b/src/megaapi.cpp
+@@ -3702,6 +3702,11 @@
+ 
+ //-1 -> AUTO, 0 -> NONE, >0 -> b/s
+ void MegaApi::setUploadLimit(int /*bpslimit*/) {}
++
++void MegaApi::setTransferSlotWindow(int direction, std::function<unsigned(unsigned, unsigned, long long)> window)
++{
++    pImpl->setTransferSlotWindow(direction, std::move(window));
++}
+ 
+ void MegaApi::setMaxConnections(int direction, int connections, MegaRequestListener *listener)
+ {
+diff --git a/src/megaapi_impl.cpp b/src/megaapi_impl.cpp
+--- a/src/megaapi_impl.cpp
++++ b/src/megaapi_impl.cpp
+@@ -25396,6 +25396,14 @@
+             return API_OK;
+ }
+ 
++void MegaApiImpl::setTransferSlotWindow(int direction, std::function<unsigned(unsigned, unsigned, long long)> window)
++{
++    if (direction != MegaTransfer::TYPE_UPLOAD && direction != MegaTransfer::TYPE_DOWNLOAD) return;
++    SdkMutexGuard guard(sdkMutex);
++    client->transferSlotWindow[direction == MegaTransfer::TYPE_UPLOAD ? PUT : GET] = std::move(window);
++    waiter->notify();
++}
++
+ void MegaApiImpl::setMaxConnections(int direction, int connections, MegaRequestListener* listener)
+ {
+     MegaRequestPrivate* request = new MegaRequestPrivate(MegaRequest::TYPE_SET_MAX_CONNECTIONS, listener);
+diff --git a/src/transferslot.cpp b/src/transferslot.cpp
+--- a/src/transferslot.cpp
++++ b/src/transferslot.cpp
+@@ -166,6 +166,36 @@
+ #endif
+ }
+ 
++// Limit only the issuance of new ranges. Reducing the SDK connection count
++// itself would discard the running TransferSlot and requeue the transfer.
++std::pair<unsigned, unsigned> TransferSlot::dispatchWindow() const
++{
++    const auto capacity = static_cast<unsigned>(connections);
++    const auto& window = transfer->client->transferSlotWindow[transfer->type];
++    if (!window) return {capacity, 0u};
++    const auto occupied = [this](const unsigned i) {
++        return asyncIO[i] || (reqs[i] && reqs[i]->status != REQ_READY && reqs[i]->status != REQ_DONE);
++    };
++    unsigned busy = 0;
++    for (unsigned i = 0; i < capacity; ++i)
++        if (occupied(i)) ++busy;
++    // A legacy RAID stripe needs its whole group to make forward progress.
++    if (transferbuf.isRaid())
++        return {(window(1, busy ? 1u : 0u, transfer->progresscompleted) || busy) ? capacity : 0u, busy};
++
++    // Once all ranges are assigned, keep just the outstanding reservations.
++    // Leave one lane available for finalization and reconsider on any retry.
++    const unsigned wanted = transfer->size > 0 && transfer->pos >= transfer->size ?
++                                std::max(1u, busy) : capacity;
++    auto prefix = std::min(wanted, window(wanted, busy, transfer->progresscompleted));
++    // The SDK starts work in descending lane order. A high lane may stay
++    // active after a reduction. Its reservation must not be reissued below
++    // the new limit, but empty intervening lanes cost nothing.
++    for (unsigned i = capacity; prefix && i > prefix;)
++        if (occupied(--i)) --prefix;
++    return {prefix, busy};
++}
++
+ bool TransferSlot::createconnectionsonce()
+ {
+     // delay creating these until we know if it's raid or non-raid
+@@ -706,6 +736,17 @@
+         return;
+     }
+ 
++    const auto [window, busy] = dispatchWindow();
++    if (!window && !busy)
++    {
++        // Sleep while another transfer owns the last slot. Keep the existing
++        // slot alive and do not count scheduler wait time as a data timeout.
++        lastdata = Waiter::ds;
++        retrybt.backoff(2);
++        retrying = true;
++        return;
++    }
++
+     dstime backoff = 0;
+     m_off_t p = 0;
+     bool earliestUploadCompleted = false;
+@@ -1274,12 +1315,13 @@
+         {
+             if (!reqs[i] || (reqs[i]->status == REQ_READY))
+             {
++                if (i >= window && !asyncIO[i]) continue;
+                 bool newInputBufferSupplied = false;
+                 bool pauseConnectionInputForRaid = false;
+                 std::pair<m_off_t, m_off_t> posrange =
+                     transferbuf.nextNPosForConnection(i,
+                                                       maxRequestSize,
+-                                                      static_cast<unsigned int>(connections),
++                                                      std::max(1u, window),
+                                                       newInputBufferSupplied,
+                                                       pauseConnectionInputForRaid,
+                                                       client->httpio->uploadSpeed);

@@ -1,0 +1,115 @@
+#pragma once
+#include "mega/upload_cancellation.hpp"
+#include <algorithm>
+#include <limits>
+#include <map>
+#include <mutex>
+#include <utility>
+
+namespace mb2::mega_service::detail {
+
+// All channel state is protected by the account mutex. The SDK keeps a connection
+// limit per WS pool, but one speed limit for the entire account.
+class UploadChannels {
+    struct Entry { int grant{}, ceiling{}; };
+    std::map<const void*, Entry> active_;
+    int appliedSlots_ = 0;
+    std::int64_t appliedSpeed_ = -1;
+    std::uint64_t generation_ = 0;
+public:
+    struct Retired {};
+    std::uint64_t generation() const noexcept { return generation_; }
+    void retire() noexcept {
+        ++generation_;
+        active_.clear();
+        appliedSlots_ = 0;
+        appliedSpeed_ = -1;
+    }
+    template<class Api>
+    class Channel {
+        UploadChannels& group_;
+        Api& api_;
+        UploadStopTarget& target_;
+        const std::uint64_t generation_;
+        bool pauseRequested_ = false, paused_ = false;
+    public:
+        Channel(UploadChannels& group, Api& api, UploadStopTarget& target, int ceiling)
+            : group_(group), api_(api), target_(target), generation_(group.generation_) {
+            group_.active_.emplace(this, Entry{0, ceiling});
+        }
+        Channel(const Channel&) = delete;
+        Channel& operator=(const Channel&) = delete;
+        ~Channel() {
+            if (generation_ == group_.generation_) group_.active_.erase(this);
+        }
+        void check() const {
+            if (generation_ != group_.generation_) throw Retired{};
+        }
+        // A pause can arrive between submission and onTransferStart. Retry it
+        // once the SDK assigns the file a tag. Never pause or resume a sibling.
+        void applyPause() {
+            const int tag = target_.tag();
+            if (paused_ != pauseRequested_ && tag >= 0) {
+                api_.pauseTransferByTag(tag, pauseRequested_);
+                paused_ = pauseRequested_;
+            }
+        }
+        void pauseTransfers(bool value, int) {
+            pauseRequested_ = value;
+            applyPause();
+        }
+        void retryPendingConnections(bool disconnect, bool includeTransfers) {
+            if (group_.active_.size() == 1) api_.retryPendingConnections(disconnect, includeTransfers);
+        }
+        void grant(int value) { group_.active_.at(this).grant = value; }
+        void reconcile(int direction) {
+            applyPause();
+            int requested = 0, cap = 20;
+            for (const auto& pair : group_.active_) {
+                const auto& file = pair.second;
+                if (file.grant <= 0) continue;
+                requested = std::max(requested, file.grant);
+                if (file.grant < file.ceiling) cap = std::min(cap, file.grant);
+            }
+            const auto limit = std::min(requested, cap);
+            if (limit && limit != group_.appliedSlots_) {
+                api_.setMaxConnections(direction, limit);
+                group_.appliedSlots_ = limit;
+            }
+        }
+        bool setMaxUploadSpeed(std::int64_t rate) {
+            const auto count = std::max<std::int64_t>(1, std::count_if(group_.active_.begin(), group_.active_.end(),
+                [](const auto& entry) { return entry.second.grant > 0; }));
+            const auto total = std::min(rate, std::numeric_limits<std::int64_t>::max() / count) * count;
+            if (total == group_.appliedSpeed_) return true;
+            if (!api_.setMaxUploadSpeed(total)) return false;
+            group_.appliedSpeed_ = total;
+            return true;
+        }
+    };
+};
+
+// The SDK owns the event loop. While waiting for its callbacks, let other
+// files submit work. Reacquire the mutex and validate the session before
+// touching any SDK object, including during cancellation or timeout.
+template<class Channel, class Result>
+struct SharedUploadWait {
+    Channel& channel;
+    Result& result;
+    std::unique_lock<std::mutex>& lock;
+    auto wait(std::chrono::steady_clock::time_point deadline, core::StopToken stop) {
+        lock.unlock();
+        try {
+            auto terminal = result.wait(deadline, stop);
+            lock.lock();
+            channel.check();
+            return terminal;
+        } catch (...) {
+            if (!lock.owns_lock()) lock.lock();
+            channel.check();
+            throw;
+        }
+    }
+};
+
+} // namespace mb2::mega_service::detail

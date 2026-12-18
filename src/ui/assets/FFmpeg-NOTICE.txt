@@ -1,0 +1,15 @@
+FFmpeg 8.0.1 / FFprobe and FFmpeg
+Copyright (c) the FFmpeg developers. https://ffmpeg.org/
+
+This package uses the unmodified native programs and shared libraries
+from the Bytedeco FFmpeg 8.0.1-1.5.13 platform artifacts. The programs
+run in separate processes. The distributed builds report LGPL version 3
+or later. See LGPL-3.0-Qt.txt for the LGPL v3 text and
+GPL-3.0-MegaBasterd-artwork.txt for the GPL v3 terms it incorporates.
+
+FFmpeg source
+https://ffmpeg.org/releases/ffmpeg-8.0.1.tar.xz
+Platform build recipes and dependency versions
+https://github.com/bytedeco/javacpp-presets/tree/1.5.13/ffmpeg
+Original platform archives
+https://repo.maven.apache.org/maven2/org/bytedeco/ffmpeg/8.0.1-1.5.13/
