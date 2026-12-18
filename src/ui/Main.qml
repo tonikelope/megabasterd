@@ -2705,6 +2705,7 @@ ApplicationWindow {
                             accountList.close()
                         } else window.openUploadLogin()
                     }
+                    onCancelFilePreparation: target => transferList.cancelPreparation(target)
                     onBatchStarted: target => {
                         const index = window.sessions.indexOf(target)
                         if (index >= 0) window.selectedAccount = index

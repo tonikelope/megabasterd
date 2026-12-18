@@ -8,6 +8,7 @@
 #include "upload_imports.hpp"
 #include "video_metadata.hpp"
 #include <QAbstractListModel>
+#include <QStandardItemModel>
 #include <QPointer>
 #include <QSet>
 #include <QUrl>
@@ -31,11 +32,13 @@ using UploadStart = std::shared_future<UploadWriters>;
 // GUI-thread coordinator. All SDK calls remain on the owning session's worker.
 class UploadQueue final : public QAbstractListModel {
     Q_OBJECT
+    Q_PROPERTY(QAbstractItemModel* splitRows READ splitRows CONSTANT)
     Q_PROPERTY(bool allocating READ allocating NOTIFY allocationChanged)
     Q_PROPERTY(QString allocationMessage READ allocationMessage NOTIFY allocationChanged)
     Q_PROPERTY(bool inspecting READ inspecting NOTIFY selectionChanged)
     Q_PROPERTY(bool importingLinks READ importingLinks NOTIFY selectionChanged)
     Q_PROPERTY(QString importName READ importName NOTIFY selectionChanged)
+    Q_PROPERTY(QList<QUrl> draftFiles READ draftFiles NOTIFY selectionChanged)
     Q_PROPERTY(bool selectionReady READ selectionReady NOTIFY selectionChanged)
     Q_PROPERTY(qint64 selectionBytes READ selectionBytes NOTIFY selectionChanged)
     Q_PROPERTY(qint64 largestFile READ largestFile NOTIFY selectionChanged)
@@ -64,9 +67,10 @@ class UploadQueue final : public QAbstractListModel {
 public:
     explicit UploadQueue(QObject* parent);
     ~UploadQueue() override;
+    QAbstractItemModel* splitRows() { return &splitRows_; }
     bool allocating() const { return bool(allocation_); }
     QString allocationMessage() const { return allocationMessage_; }
-    Q_INVOKABLE void cancelAllocation();
+    Q_INVOKABLE void cancelAllocation(bool keepParts = false);
     bool inspecting() const { return inspecting_; }
     Q_INVOKABLE QList<QUrl> importLinks(const QString& text) const { return imports::links(text); }
     bool importingLinks() const { return !selectionFiles_.isEmpty() && !selectionFiles_.front().isLocalFile(); }
@@ -90,7 +94,10 @@ public:
     bool canReview() const {
         return selection_ && !importingLinks() && (reviewed_.original || foldersSelected() || selectedSources() > 1);
     }
+    QList<QUrl> draftFiles() const { return selectionFiles_; }
     Q_INVOKABLE bool beginReview();
+    Q_INVOKABLE bool editDraft();
+    Q_INVOKABLE void appendDraft(const QList<QUrl>& files);
     bool canNameFolder() const {
         return !importingLinks() && foldersSelected() && selectedSources() == 1 &&
             (!reviewed_.original || reviewed_.original->sources.size() == 1);
@@ -135,7 +142,7 @@ public:
     Q_INVOKABLE void stopScheduling() {
         stopping_ = true;
         inspectionStop_.request_stop();
-        cancelAllocation();
+        cancelAllocation(true);
     }
     std::uint64_t generation() const { return generation_; }
 signals:
@@ -149,6 +156,8 @@ signals:
     void restored();
 private:
     friend class AccountController;
+    QStandardItemModel splitRows_;
+    cleanup::Progress splitProgress();
     imports::Resolver importResolver() const;
 #ifdef MB2_DESKTOP_TEST
     friend struct AccountTest;
@@ -159,12 +168,15 @@ private:
     QString allocationMessage_;
     void allocate(const QList<QUrl>& files, const QVariantList& sessions, int partMiB,
                   bool splitFolder, bool together, bool share, int onlyPart, std::string remotePath,
-                  bool includeMetadata, bool checksum, bool removeOriginal, bool removeUploaded, qint64 folderCap);
+                  bool includeMetadata, bool checksum, bool removeOriginal, bool removeUploaded, qint64 folderCap, bool createParts);
     void advanceAllocation();
     void endAllocation(QString message);
     std::optional<QHash<quint64, qint64>> reservations_;
     qint64 reserved(quint64 identity);
-    QThreadPool planner_;
+    QThreadPool planner_, cutter_;
+    QHash<const void*, QHash<quint64, qint64>> cuttingBytes_;
+    void reserveParts(const void* batch, const std::vector<mega_service::UploadItem>& items,
+                      const QList<AccountController*>& accounts);
     core::StopSource inspectionStop_;
     bool inspecting_ = false;
     QString selectionText_;
@@ -180,7 +192,7 @@ private:
     };
     Reviewed reviewed_, parked_;
     UploadReview review_{this};
-    void inspectSelection(const QList<QUrl>& files, Reviewed review);
+    void inspectSelection(const QList<QUrl>& files, Reviewed review, bool inlineEdit = false);
     bool acceptsDraft(const QList<QUrl>& files) const {
         return !reviewed_.original || (selection_ && selectionFiles_ == files);
     }

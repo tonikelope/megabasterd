@@ -1853,6 +1853,42 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Odottaa jakamista</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Lasketaan SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Luodaan osaa…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Osa luotu</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Tarkistetaan osaa…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Valmis lähetettäväksi</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Perutaanko jakaminen? Säilytä tai poista valmiit ja keskeneräiset osat. Alkuperäinen säilyy.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Säilytä osat</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Poista osat</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Poistetaan valmistuttua</translation>
         </message>

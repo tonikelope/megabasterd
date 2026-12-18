@@ -1853,6 +1853,42 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Αναμονή διαχωρισμού</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Υπολογισμός SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Δημιουργία τμήματος…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Το τμήμα δημιουργήθηκε</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Έλεγχος τμήματος…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Έτοιμο για μεταφόρτωση</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Ακύρωση διαχωρισμού; Διατήρηση ή διαγραφή πλήρων και ημιτελών τμημάτων; Το πρωτότυπο διατηρείται.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Διατήρηση τμημάτων</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Διαγραφή τμημάτων</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Θα διαγραφεί στο τέλος</translation>
         </message>

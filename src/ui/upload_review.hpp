@@ -31,6 +31,7 @@ public:
     Q_INVOKABLE void toggleExpanded(int row);
 signals:
     void changed();
+    void edited();
 private:
     struct Node {
         QString name;

@@ -185,6 +185,7 @@ void UploadReview::setSelected(int row, bool include)
     recount();
     emit dataChanged(index(0), index(rowCount() - 1), {Check, Size});
     emit changed();
+    emit edited();
 }
 
 void UploadReview::selectAll(bool include)

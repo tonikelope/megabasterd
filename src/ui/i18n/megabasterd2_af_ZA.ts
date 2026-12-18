@@ -1853,6 +1853,42 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Wag om te verdeel</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Bereken SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Skep deel…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Deel geskep</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Kontroleer deel…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Gereed om op te laai</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Kanselleer verdeling? Behou of verwyder volledige en gedeeltelike dele. Die oorspronklike bly behoue.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Behou dele</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Verwyder dele</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Word ná voltooiing uitgevee</translation>
         </message>

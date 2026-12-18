@@ -132,7 +132,10 @@ public:
     [[nodiscard]] bool canUpload() const;
     [[nodiscard]] bool canAppend() const;
     QString planningMessage() const { return planningMessage_; }
-    Q_INVOKABLE void cancelPreparation() { planningStop_.request_stop(); }
+    Q_INVOKABLE void cancelPreparation(bool keepParts = false) {
+        if (keepParts_) keepParts_->store(keepParts);
+        planningStop_.request_stop();
+    }
     [[nodiscard]] bool uploading() const noexcept { return uploading_; }
     [[nodiscard]] double uploadProgress() const noexcept { return progress_; }
 
@@ -176,7 +179,7 @@ public:
     Q_INVOKABLE void uploadBatch(const QList<QUrl>& files, const QVariantList& sessions, bool automatic, int partMiB,
                                  bool distribute = false, bool together = false, bool shareAfterUpload = false, int onlyPart = 0,
                                  const QString& remotePath = {}, bool includeMetadata = false, bool checksum = false,
-                                 bool removeOriginal = false, bool removeUploaded = false);
+                                 bool removeOriginal = false, bool removeUploaded = false, bool createParts = false);
     Q_INVOKABLE void upload(const QUrl& localFile);
     Q_INVOKABLE QString uploadDisplayName(const QUrl& localFile) const;
     [[nodiscard]] bool uploadPaused() const noexcept { return uploading_ && paused_.load(); }
@@ -234,7 +237,7 @@ private:
     enum class Action { signIn, restore, save, refresh, loadMore, browse, storage, editNode, links, upload, signOut };
     struct Backend;
     using UploadPlanner = std::function<mega_service::UploadPlan(mega_service::UploadSelection,
-                                                               core::StopToken, std::string_view)>;
+                                                               core::StopToken, std::string_view, const cleanup::Progress&)>;
     void prepareBatch(const QList<QUrl>& files, bool share, const QString& remotePath, bool includeMetadata,
                       UploadPlanner planner, bool split = false, bool removeOriginal = false, bool removeUploaded = false);
     struct BatchPlan;
@@ -345,6 +348,7 @@ private:
     std::atomic_bool paused_{false};
     bool preparing_ = false;
     QString planningMessage_;
+    cleanup::Keep keepParts_;
     core::StopSource planningStop_;
     bool refreshPending_ = false;
     bool uploading_ = false;

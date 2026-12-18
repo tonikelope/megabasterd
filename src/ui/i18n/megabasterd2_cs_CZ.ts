@@ -1853,6 +1853,42 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Čeká na rozdělení</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Výpočet SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Vytváření části…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Část vytvořena</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Kontrola části…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Připraveno k nahrání</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Zrušit rozdělení? Ponechat nebo smazat hotové i neúplné části? Originál zůstane zachován.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Ponechat části</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Smazat části</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Po dokončení se smaže</translation>
         </message>

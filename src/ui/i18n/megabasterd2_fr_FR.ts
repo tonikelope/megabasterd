@@ -1853,6 +1853,42 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>En attente de découpage</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Calcul du SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Création de la partie…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Partie créée</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Vérification de la partie…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Prêt à envoyer</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Annuler le découpage ? Conserver ou supprimer les parties complètes et incomplètes ? Le fichier original sera conservé.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Garder les parties</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Supprimer les parties</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Sera supprimé à la fin</translation>
         </message>

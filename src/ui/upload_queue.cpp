@@ -1,4 +1,5 @@
 #include "upload_queue.hpp"
+#include <map>
 #include "persistence/transfer_store.hpp"
 #include "upload_cleanup.hpp"
 #include <QCoreApplication>
@@ -23,8 +24,48 @@ namespace {
 enum Role { FileName = Qt::UserRole + 1, Destination, Size, Held, Owner, Detached, Interrupted, Identifier, Sharing, Confirmed, Frozen, PublishedFile, RemoteFolder, Cleanup, VideoId, IsFolder };
 }
 
+// Each plan owns its preview until it commits or fails. Keep model work on the
+// GUI thread, even when the last reference is released by a cancelled worker.
+cleanup::Progress UploadQueue::splitProgress()
+{
+    auto lifetime = std::shared_ptr<QObject>(new QObject, [](QObject* object) { object->deleteLater(); });
+    auto rows = std::make_shared<QList<QPersistentModelIndex>>();
+    connect(lifetime.get(), &QObject::destroyed, this, [this, rows] {
+        for (auto it = rows->crbegin(); it != rows->crend(); ++it)
+            if (it->isValid()) splitRows_.removeRow(it->row());
+    });
+    using Key = std::pair<std::filesystem::path, int>;
+    return [this, lifetime, rows, indices = std::map<Key, int>{}, timer = QElapsedTimer{},
+            lastRow = -1, lastPhase = cleanup::Phase::waiting]
+           (const mega_service::UploadItem& item, cleanup::Phase phase, double value) mutable {
+        const auto [it, added] = indices.try_emplace({item.source, item.part.index}, int(indices.size()));
+        // Throttle only repeated byte counts. A resumed part can start at any percentage.
+        if (lastRow == it->second && lastPhase == phase && value > 0 && value < 1 &&
+            timer.isValid() && timer.elapsed() < 100) return;
+        lastRow = it->second;
+        lastPhase = phase;
+        timer.start();
+        const auto name = added ? video::uploadName(item) : QString{};
+        QMetaObject::invokeMethod(this, [this, rows, row = it->second, name, bytes = item.part.bytes,
+                                         phase, value, added] {
+            if (added) {
+                auto* entry = new QStandardItem(name);
+                entry->setData(QLocale{}.formattedDataSize(bytes), Qt::UserRole + 1);
+                entry->setData(int(phase), Qt::UserRole + 2);
+                entry->setData(value, Qt::UserRole + 3);
+                splitRows_.appendRow(entry);
+                rows->append(QPersistentModelIndex(entry->index()));
+                return;
+            }
+            splitRows_.setItemData(rows->at(row), {{Qt::UserRole + 2, int(phase)}, {Qt::UserRole + 3, value}});
+        }, Qt::QueuedConnection);
+    };
+}
+
 UploadQueue::UploadQueue(QObject* parent) : QAbstractListModel(parent)
 {
+    splitRows_.setItemRoleNames({{Qt::DisplayRole, "pieceName"}, {Qt::UserRole + 1, "pieceSize"},
+                                 {Qt::UserRole + 2, "piecePhase"}, {Qt::UserRole + 3, "pieceProgress"}});
     connect(this, &UploadQueue::changed, this, [this] { reservations_.reset(); });
     meterTimer_.setInterval(250);
     connect(&meterTimer_, &QTimer::timeout, this, [this] {
@@ -34,6 +75,8 @@ UploadQueue::UploadQueue(QObject* parent) : QAbstractListModel(parent)
     });
     storage_.setMaxThreadCount(1);
     storage_.setExpiryTimeout(2000);
+    cutter_.setMaxThreadCount(1);
+    cutter_.setExpiryTimeout(2000);
     planner_.setMaxThreadCount(2);
     planner_.setExpiryTimeout(2000);
 }
@@ -42,6 +85,7 @@ UploadQueue::~UploadQueue()
 {
     inspectionStop_.request_stop();
     planner_.waitForDone();
+    cutter_.waitForDone();
     storage_.waitForDone();
 }
 
@@ -109,9 +153,66 @@ QString UploadQueue::selectedName() const
     return QString::fromStdU16String(selection_->sources.front().path.filename().u16string());
 }
 
+bool UploadQueue::editDraft()
+{
+    if (!selection_ || importingLinks() || stopping_ || !review_.any()) return false;
+    auto original = reviewed_.original;
+    if (!original) original = std::make_shared<const mega_service::UploadSelection>(std::move(*selection_));
+    auto files = selectionFiles_;
+    inspectSelection(files, {std::move(original), review_.mask(), files, reviewed_.remoteRoot}, true);
+    return true;
+}
+
+void UploadQueue::appendDraft(const QList<QUrl>& files)
+{
+    using namespace mega_service;
+    if (!selection_ || importingLinks() || stopping_ || inspecting_) return;
+    QList<QUrl> combined = selectionFiles_;
+    std::vector<std::filesystem::path> paths;
+    for (const auto& file : files) {
+        if (!file.isLocalFile() || combined.contains(file)) continue;
+        combined.append(file);
+        paths.emplace_back(file.toLocalFile().toStdU16String());
+    }
+    if (paths.empty()) return;
+    auto original = reviewed_.original;
+    if (!original) original = std::make_shared<const UploadSelection>(*selection_);
+    inspecting_ = true;
+    inspectionStop_.request_stop();
+    inspectionStop_ = core::StopSource{};
+    emit selectionChanged();
+    planner_.start([this, combined, paths = std::move(paths), original, stop = inspectionStop_.get_token()] {
+        std::shared_ptr<UploadSelection> merged;
+        try {
+            auto extra = inspectUploads(paths, stop);
+            if (extra.error == PlanError::none &&
+                extra.files + extra.folders + original->files + original->folders <= uploadEntryLimit &&
+                extra.bytes <= std::numeric_limits<qint64>::max() - original->bytes) {
+                merged = std::make_shared<UploadSelection>(*original);
+                merged->files += extra.files;
+                merged->folders += extra.folders;
+                merged->bytes += extra.bytes;
+                for (auto& src : extra.sources) merged->sources.push_back(std::move(src));
+            }
+        } catch (const std::exception&) { merged.reset(); }
+        QMetaObject::invokeMethod(this, [this, stop, combined, merged] {
+            if (stop.stop_requested() || stopping_) return;
+            inspecting_ = false;
+            if (!merged) {
+                selectionText_ = tr("Some files could not be read.");
+                emit selectionChanged();
+                return;
+            }
+            auto checked = review_.mask();
+            checked.resize(merged->files + merged->folders, true);
+            inspectSelection(combined, {merged, std::move(checked), combined, {}});
+        }, Qt::QueuedConnection);
+    });
+}
+
 bool UploadQueue::beginReview()
 {
-    if (!canReview() || stopping_) return false;
+    if (!selection_ || importingLinks() || stopping_) return false;
     return review_.load(reviewed_.original ? *reviewed_.original : *selection_, reviewed_.checked);
 }
 
@@ -152,10 +253,17 @@ void UploadQueue::inspect(const QList<QUrl>& files, bool resumeReview)
     inspectSelection(files, std::move(previous));
 }
 
-void UploadQueue::inspectSelection(const QList<QUrl>& files, Reviewed review)
+void UploadQueue::inspectSelection(const QList<QUrl>& files, Reviewed review, bool inlineEdit)
 {
     using namespace mega_service;
-    clearSelection();
+    if (!inlineEdit) clearSelection();
+    else {
+        inspectionStop_.request_stop();
+        selection_.reset();
+        video_ = {};
+        videoSelected_ = folderVideos_ = false;
+        emit metadataChanged();
+    }
     if (files.isEmpty() || stopping_) return;
     reviewed_ = std::move(review);
     selectionFiles_ = files;
@@ -164,7 +272,7 @@ void UploadQueue::inspectSelection(const QList<QUrl>& files, Reviewed review)
     selectionText_ = tr("Preparing files…");
     emit selectionChanged();
     const bool remote = importingLinks();
-    planner_.start([this, files, remote, reviewed = reviewed_, resolve = remote ? importResolver() : imports::Resolver{},
+    planner_.start([this, files, remote, inlineEdit, reviewed = reviewed_, resolve = remote ? importResolver() : imports::Resolver{},
                     stop = inspectionStop_.get_token()] {
         UploadSelection selection{PlanError::unreadable};
         try {
@@ -201,13 +309,14 @@ void UploadQueue::inspectSelection(const QList<QUrl>& files, Reviewed review)
         if ((single || children) && video::probeExecutable().isEmpty()) single = children = false;
         const auto probe = single && selection.sources.size() == 1 ?
             QString::fromStdU16String(selection.sources.front().path.u16string()) : QString{};
-        QMetaObject::invokeMethod(this, [this, stop, single, children, selection = std::move(selection)]() mutable {
+        QMetaObject::invokeMethod(this, [this, stop, single, children, inlineEdit, selection = std::move(selection)]() mutable {
             if (stop.stop_requested()) return;
             inspecting_ = false;
             if (selection.error == PlanError::none) {
                 selectionText_ = UploadReview::describe(static_cast<int>(selection.files),
                     static_cast<int>(selection.folders), selection.bytes);
                 selection_.emplace(std::move(selection));
+                if (!inlineEdit && !importingLinks()) beginReview();
                 videoSelected_ = single;
                 folderVideos_ = children;
                 if (single || children) emit metadataChanged();

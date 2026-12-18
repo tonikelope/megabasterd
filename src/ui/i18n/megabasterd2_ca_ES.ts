@@ -1853,6 +1853,42 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Esperant per dividir</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Calculant SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Creant la part…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Part creada</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Verificant la part…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>A punt per pujar</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Vols aturar la divisió? Pots conservar les parts completes i parcials o eliminar-les. Es conserva l’original.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Conserva les parts</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Elimina les parts</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>S’esborrarà en acabar</translation>
         </message>

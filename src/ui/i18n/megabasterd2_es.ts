@@ -1853,6 +1853,42 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Esperando para cortar</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Calculando SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Creando trozo…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Trozo creado</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Verificando trozo…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Listo para subir</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>¿Cancelar el corte? Puedes conservar los trozos completos y a medias para reutilizarlos o borrarlos. El original se conservará.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Conservar trozos</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Borrar trozos</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Se borrará al terminar</translation>
         </message>

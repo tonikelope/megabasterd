@@ -1853,6 +1853,42 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>A’ feitheamh ri roinneadh</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Ag obrachadh a-mach SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>A’ cruthachadh pàirt…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Pàirt deiseil</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>A’ dearbhadh pàirt…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Deiseil airson luchdadh suas</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Sguir dhen roinneadh? Cum no sguab às na pàirtean slàna is neo-choileanta. Thèid am faidhle tùsail a chumail.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Cum na pàirtean</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Sguab às na pàirtean</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Thèid a sguabadh às aig an deireadh</translation>
         </message>

@@ -1853,6 +1853,42 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Venter på opdeling</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Beregner SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Opretter del…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Del oprettet</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Kontrollerer del…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Klar til upload</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Annuller opdeling? Behold eller slet færdige og ufuldstændige dele. Originalen bevares.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Behold dele</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Slet dele</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Slettes ved afslutning</translation>
         </message>

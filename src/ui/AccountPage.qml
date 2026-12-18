@@ -28,6 +28,7 @@ ColumnLayout {
     }
     signal manageTarget(var target, var files, var draft)
     signal batchStarted(var target)
+    signal cancelFilePreparation(var target)
     function newUpload(files, specific = false, draft = null) {
         confirmUpload.selectInputs(files || [], specific, !!(draft && draft.reviewed))
         uploadPath.text = draft ? draft.directory : ""
@@ -365,6 +366,7 @@ ColumnLayout {
 
     UploadReviewDialog {
         id: reviewUpload
+        onClosed: if (confirmUpload.visible && queue.selectionReady) queue.beginReview()
         colors: page.colors
         queue: confirmUpload.queue
         onApplyRequested: folderName => {
@@ -421,7 +423,11 @@ ColumnLayout {
         }
         Connections {
             target: confirmUpload.queue
-            function onSelectionChanged() { confirmUpload.updateSpace() }
+            function onSelectionChanged() {
+                if (confirmUpload.queue.selectionReady && !confirmUpload.queue.importingLinks)
+                    confirmUpload.files = Array.from(confirmUpload.queue.draftFiles)
+                confirmUpload.updateSpace()
+            }
         }
         onManualChanged: {
             if (!manual) {
@@ -475,7 +481,27 @@ ColumnLayout {
             page.manageTarget(account, urls, draft)
         }
         function showFiles(urls) { showSelection(urls, false) }
-        function showSelection(urls, specific) { selectInputs(urls, specific, false) }
+        function showSelection(urls, specific) {
+            if (visible && queue.selectionReady && !queue.importingLinks && !specific &&
+                    Array.from(urls).every(url => String(url).startsWith("file:"))) {
+                if (!queue.inspecting) queue.appendDraft(urls)
+                return
+            }
+            selectInputs(urls, specific, false)
+        }
+        Connections {
+            target: confirmUpload.queue.review
+            function onEdited() {
+                if (!confirmUpload.visible || reviewUpload.visible || confirmUpload.queue.inspecting) return
+                if (!confirmUpload.queue.review.any) {
+                    confirmUpload.files = []
+                    confirmUpload.queue.clearSelection()
+                    return
+                }
+                uploadOptions.returning = uploadOptions.draft()
+                confirmUpload.queue.editDraft()
+            }
+        }
         function selectInputs(urls, specific, resumeReview) {
             if (!visible) chosenAccount = null
             files = Array.from(urls)
@@ -626,7 +652,17 @@ ColumnLayout {
                     }
                     Rectangle {
                         Layout.fillWidth: true
-                        implicitHeight: 72
+                        implicitHeight: draftTree.visible ? 58 + Math.min(196, Math.max(50, draftTree.contentHeight + 16)) : 72
+                        SelectionTree {
+                            id: draftTree
+                            objectName: "draftUploadTree"
+                            prefix: "draft"
+                            model: confirmUpload.queue.review
+                            visible: count > 0 && !confirmUpload.queue.importingLinks
+                            enabled: !confirmUpload.queue.inspecting
+                            colors: page.colors
+                            anchors.topMargin: 58
+                        }
                         radius: 10
                         color: page.colors.input
                         border.color: uploadSourceDrop.containsDrag ? page.colors.accent : page.colors.line
@@ -634,7 +670,7 @@ ColumnLayout {
                             id: uploadSourceDrop
                             anchors.fill: parent
                             function accepts(event) {
-                                return event.hasUrls && (event.supportedActions & Qt.CopyAction) && event.urls.length > 0 &&
+                                return !confirmUpload.queue.inspecting && event.hasUrls && (event.supportedActions & Qt.CopyAction) && event.urls.length > 0 &&
                                     Array.from(event.urls).every(url => page.account.uploadDisplayName(url).length > 0)
                             }
                             onEntered: event => { event.accepted = accepts(event) }
@@ -646,8 +682,9 @@ ColumnLayout {
                         }
                         AppButton {
                             id: reviewFiles
+                            anchors.verticalCenterOffset: draftTree.visible ? (58 - parent.height) / 2 : 0
                             objectName: "reviewUploadFiles"
-                            visible: confirmUpload.queue.canReview
+                            visible: confirmUpload.queue.canReview && !confirmUpload.queue.inspecting
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.right: parent.right
                             anchors.rightMargin: 12
@@ -662,11 +699,13 @@ ColumnLayout {
                         }
                         ColumnLayout {
                             anchors.left: parent.left
+                            anchors.verticalCenterOffset: draftTree.visible ? (58 - parent.height) / 2 : 0
                             anchors.right: reviewFiles.visible ? reviewFiles.left : parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.margins: 12
                             Label {
                                 Layout.fillWidth: true
+                                visible: !draftTree.visible
                                 text: !confirmUpload.files.length ? qsTr("Drop files and folders here.") :
                                     confirmUpload.queue.importingLinks ? (confirmUpload.queue.importName ||
                                         (confirmUpload.files.length === 1 ? qsTranslate("Main", "1 link")
@@ -841,7 +880,7 @@ ColumnLayout {
                     primary: true
                     objectName: "startUpload"
                     text: confirmUpload.queue.importingLinks ? qsTr("Import") : qsTr("Start upload")
-                    enabled: !confirmUpload.checkingAccount && !confirmUpload.insufficientSpace && uploadPath.validPath && !confirmUpload.queue.allocating && confirmUpload.queue.selectionReady && confirmUpload.files.length > 0
+                    enabled: !confirmUpload.queue.inspecting && !confirmUpload.checkingAccount && !confirmUpload.insufficientSpace && uploadPath.validPath && !confirmUpload.queue.allocating && confirmUpload.queue.selectionReady && confirmUpload.files.length > 0
                         && !uploadAccess.waiting && uploadOptions.valid
                         && (autoSwitch.checked ? confirmUpload.eligible : confirmUpload.destination.canAppend || uploadAccess.canConnect)
                     onClicked: {
@@ -1181,7 +1220,7 @@ ColumnLayout {
                     visible: page.account.uploading || page.account.preparing || page.account.managingLinks
                     colors: page.colors
                     text: qsTr("Cancel")
-                    onClicked: page.account.preparing ? page.account.cancelPreparation() : page.account.cancel()
+                    onClicked: page.account.preparing ? page.cancelFilePreparation(page.account) : page.account.cancel()
                 }
             }
 

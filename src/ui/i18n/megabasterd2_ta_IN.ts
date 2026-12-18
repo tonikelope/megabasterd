@@ -1853,6 +1853,42 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>பிரிக்கக் காத்திருக்கிறது</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>SHA-1 கணக்கிடப்படுகிறது…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>பகுதி உருவாகிறது…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>பகுதி உருவானது</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>பகுதி சரிபார்க்கப்படுகிறது…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>பதிவேற்றத் தயார்</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>பிரிப்பை நிறுத்தவா? முழுமையான மற்றும் முடிவடையாத பகுதிகளை வைத்திருக்கலாம் அல்லது நீக்கலாம். மூலக் கோப்பு பாதுகாக்கப்படும்.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>பகுதிகளை வைத்திரு</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>பகுதிகளை நீக்கு</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>முடிந்ததும் நீக்கப்படும்</translation>
         </message>

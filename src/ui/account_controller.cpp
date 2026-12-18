@@ -853,7 +853,7 @@ void AccountController::uploadToFolder(const QList<QUrl>& files, bool share, con
                                        bool splitFolder, bool includeMetadata)
 {
     prepareBatch(files, share, remotePath, includeMetadata,
-        [splitFolder](mega_service::UploadSelection selection, core::StopToken stop, std::string_view path) {
+        [splitFolder](mega_service::UploadSelection selection, core::StopToken stop, std::string_view path, const cleanup::Progress&) {
             return mega_service::prepareUploads(std::move(selection), splitFolder, stop, path);
         });
 }
@@ -863,6 +863,7 @@ struct AccountController::BatchPlan {
     bool fromRoot, share, split, removeOriginal, removeUploaded;
     mega_service::UploadPlan plan{mega_service::PlanError::unreadable};
     cleanup::Pending pending{};
+    cleanup::Progress progress{};
 };
 
 void AccountController::prepareBatch(const QList<QUrl>& files, bool shareAfterUpload, const QString& remotePath,
@@ -902,9 +903,11 @@ void AccountController::prepareBatch(const QList<QUrl>& files, bool shareAfterUp
         inspected = std::move(queue_->selection_);
         queue_->clearSelection();
     }
+    keepParts_ = std::make_shared<std::atomic_bool>(false);
     planningStop_ = core::StopSource{};
     auto batch = std::make_shared<BatchPlan>(BatchPlan{identity_, *folder, queue_->generation(),
         fromRoot, shareAfterUpload, split, removeOriginal, removeUploaded});
+    if (split) batch->progress = queue_->splitProgress();
     preparing_ = true;
     planningMessage_ = tr("Preparing files…");
     emit stateChanged();
@@ -914,7 +917,7 @@ void AccountController::prepareBatch(const QList<QUrl>& files, bool shareAfterUp
         directory = std::move(directory), preview, includeMetadata, stop = planningStop_.get_token()]() mutable {
         try {
             if (!inspected) inspected = inspectUploads(paths, stop);
-            batch->plan = planner(std::move(*inspected), stop, directory);
+            batch->plan = planner(std::move(*inspected), stop, directory, batch->progress);
             video::addReports(batch->plan, preview, stop, includeMetadata);
             if (!batch->split)
                 batch->pending = cleanup::prepare(batch->plan, false, false, batch->removeUploaded, stop);
@@ -954,17 +957,19 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
         planningMessage_ = tr("The selected files exceed the upload queue limit.");
     } else if (queue_->overlaps(plan.items, owners, batch->fromRoot)) {
         planningMessage_ = tr("A file with this name is already in the upload list.");
-    } else if (batch->split && (batch->removeOriginal || batch->removeUploaded)) {
+    } else if (batch->split) {
         // Check space and destination before writing parts. Recheck both
         // after the worker finishes, since other jobs can reserve space.
         preparing_ = true;
         const auto token = planningStop_.get_token();
-        queue_->planner_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, token] {
+        queue_->reserveParts(batch.get(), plan.items, owners);
+        queue_->cutter_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, token, keep = keepParts_] {
             try {
-                batch->pending = cleanup::prepare(batch->plan, true, batch->removeOriginal, batch->removeUploaded, token);
+                batch->pending = cleanup::prepare(batch->plan, true, batch->removeOriginal, batch->removeUploaded, token, batch->progress, keep);
             } catch (const std::exception&) { batch->plan = {PlanError::unreadable}; }
             batch->split = false;
-            QMetaObject::invokeMethod(queue, [guard, batch] {
+            QMetaObject::invokeMethod(queue, [guard, queue, batch] {
+                queue->cuttingBytes_.remove(batch.get());
                 if (guard) guard->finishPlan(batch);
             }, Qt::QueuedConnection);
         });
@@ -1175,7 +1180,7 @@ void AccountController::requestShutdown()
         });
         worker->requestShutdown();
     }
-    planningStop_.request_stop();
+    if (!planningStop_.stop_requested()) cancelPreparation(true);
     if (!needsShutdown_) {
         emit shutdownReady();
         return;

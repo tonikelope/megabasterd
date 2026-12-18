@@ -1853,6 +1853,42 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Várakozás darabolásra</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>SHA-1 számítása…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Darab létrehozása…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Darab elkészült</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Darab ellenőrzése…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Feltöltésre kész</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Megszakítod a darabolást? Megtartod vagy törlöd a kész és félkész darabokat? Az eredeti fájl megmarad.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Darabok megtartása</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Darabok törlése</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Befejezéskor törlődik</translation>
         </message>

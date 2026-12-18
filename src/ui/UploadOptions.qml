@@ -58,7 +58,7 @@ ColumnLayout {
             together.visible && together.checked, share,
             onePart.visible && onePart.checked ? Number(selectedPart.text) : 0, directory, metadata.visible && metadata.checked,
             checksum.visible && checksum.checked, removeOriginal.visible && removeOriginal.enabled && removeOriginal.checked,
-            removeUploaded.visible && removeUploaded.enabled && removeUploaded.checked)
+            removeUploaded.visible && removeUploaded.enabled && removeUploaded.checked, createsParts)
     }
     Connections {
         target: options.queue

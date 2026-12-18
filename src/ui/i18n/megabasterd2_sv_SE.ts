@@ -1853,6 +1853,42 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Väntar på delning</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Beräknar SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Skapar del…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Del skapad</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Kontrollerar del…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Klar för uppladdning</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Avbryta delningen? Behåll eller ta bort färdiga och ofullständiga delar. Originalet sparas.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Behåll delar</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Ta bort delar</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Raderas när det är klart</translation>
         </message>

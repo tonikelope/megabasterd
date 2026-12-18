@@ -1022,6 +1022,18 @@ struct AccountTest {
         };
     }
     static void setFolder(AccountController& account, std::uint64_t folder) { account.currentFolder_ = folder; }
+    static cleanup::Progress previewParts(AccountController& account) {
+        auto progress = account.uploadQueue()->splitProgress();
+        constexpr qint64 size = 1024LL * 1024 * 20450;
+        for (int i = 1; i <= 3; ++i) {
+            mega_service::UploadItem item{std::filesystem::path{"Ejemplo.zip"},
+                {size * 3, size * (i - 1), size, i, 3}, 0};
+            progress(item, i == 1 ? cleanup::Phase::written :
+                i == 2 ? cleanup::Phase::cutting : cleanup::Phase::waiting, i == 1 ? 1 : i == 2 ? 0.62 : -1);
+        }
+        return progress;
+    }
+
     static void stage(AccountController& account, const QString& source = {}) {
         std::vector<mega_service::UploadItem> files;
         for (int i = 1; i < 5; ++i) {
@@ -2995,6 +3007,44 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             if (whole.error != PlanError::none || whole.items.size() != 1 || whole.items[0].retireOriginal ||
                 cleanup::removePublished(whole.items[0], true, {}) || !QFile::exists(testSource)) return false;
         }
+        // An interrupted partial write is reusable, including when neither deletion option is enabled.
+        {
+            QTemporaryDir splitFolder;
+            const auto resumePath = splitFolder.filePath("resume.bin");
+            QFile sourceFile(resumePath);
+            const QByteArray contents(6 * 1048576 + 1, 'p');
+            if (!sourceFile.open(QIODevice::WriteOnly) || sourceFile.write(contents) != contents.size()) return false;
+            sourceFile.close();
+            const auto pathToSplit = std::filesystem::path(resumePath.toStdU16String());
+            const auto makeParts = [&] { return prepareUploadParts(inspectUploads({pathToSplit}), 4 * 1048576 + 1, 0, {}, {}); };
+            for (const bool keep : {false, true}) {
+                auto splitPlan = makeParts();
+                core::StopSource halt;
+                auto keepPieces = std::make_shared<std::atomic_bool>(keep);
+                auto resultCut = cleanup::prepare(splitPlan, true, false, false, halt.get_token(),
+                    [&](const UploadItem&, cleanup::Phase phase, double fraction) {
+                        if (phase == cleanup::Phase::cutting && fraction > 0 && fraction < 1) halt.request_stop();
+                    }, keepPieces);
+                if (resultCut || splitPlan.error != PlanError::cancelled || !QFile::exists(resumePath)) return false;
+                const auto dirs = QDir(splitFolder.path()).entryList(QDir::Dirs | QDir::Hidden | QDir::NoDotAndDotDot);
+                if (dirs.size() != int(keep)) return false;
+            }
+            auto remaining = makeParts();
+            double firstFraction = -1;
+            auto completed = cleanup::prepare(remaining, true, false, false, {},
+                [&](const UploadItem&, cleanup::Phase phase, double fraction) {
+                    if (phase == cleanup::Phase::cutting && firstFraction < 0) firstFraction = fraction;
+                });
+            if (!completed || firstFraction <= 0 || firstFraction >= 1 || !QFile::exists(resumePath)) return false;
+            cleanup::accept(completed);
+            QByteArray joined;
+            for (const auto& piece : remaining.items) {
+                QFile partFile(QString::fromStdU16String(piece.source.u16string()));
+                if (!partFile.open(QIODevice::ReadOnly)) return false;
+                joined += partFile.readAll();
+            }
+            if (joined != contents) return false;
+        }
         auto partial = prepareUploadParts(inspectUploads({testLocal}), 4, 2, {}, {});
         auto retainedPart = cleanup::prepare(partial, true, false, true, {});
         if (!retainedPart || partial.error != PlanError::none || partial.items.size() != 1 ||
@@ -3006,8 +3056,22 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
         auto selected = prepareUploadParts(inspectUploads({testLocal}), 4, 2, {}, {});
         (void)cleanup::prepare(selected, true, true, false, {});
         if (selected.error == PlanError::none || !QFile::exists(testSource)) return false;
+        // Stop after the first piece. A subsequent plan must validate and reuse it.
+        auto interruptedParts = prepareUploadParts(inspectUploads({testLocal}), 4, 0, {}, {});
+        core::StopSource cutStop;
+        auto keepCut = std::make_shared<std::atomic_bool>(true);
+        auto interruptedCut = cleanup::prepare(interruptedParts, true, true, true, cutStop.get_token(),
+            [&](const UploadItem&, cleanup::Phase phase, double) {
+                if (phase == cleanup::Phase::written) cutStop.request_stop();
+            }, keepCut);
+        if (interruptedCut || interruptedParts.error != PlanError::cancelled || !QFile::exists(testSource)) return false;
         auto testParts = prepareUploadParts(inspectUploads({testLocal}), 4, 0, {}, {});
-        auto prepared = cleanup::prepare(testParts, true, true, true, {});
+        bool rewrote = false;
+        auto prepared = cleanup::prepare(testParts, true, true, true, {},
+            [&](const UploadItem& input, cleanup::Phase phase, double) {
+                if (input.part.index == 1 && phase == cleanup::Phase::cutting) rewrote = true;
+            });
+        if (rewrote) return false;
         cleanup::accept(prepared);
         if (testParts.error != PlanError::none || testParts.items.size() != 3 ||
             !testParts.items[0].retireOriginal || !QFile::exists(testSource)) return false;
@@ -4243,7 +4307,14 @@ bool verifyReviewedUpload()
         const QVariantList accounts{QVariant::fromValue(&root)};
         queue->inspect(input);
         auto* tree = queue->review();
-        const auto ready = [&] { return queue->selectionReady(); };
+        const auto ready = [&] { return queue->selectionReady() && !queue->inspecting(); };
+        if (!wait(ready) || tree->rowCount() != 3 || !write("added", 3)) return false;
+        tree->keepOnly(2);
+        if (!queue->editDraft() || !wait(ready) || queue->selectionBytes() != 80) return false;
+        const auto extra = QUrl::fromLocalFile(directory.filePath("added"));
+        queue->appendDraft({extra, extra});
+        if (!wait(ready) || queue->selectionBytes() != 83 || queue->selectedSources() != 2) return false;
+        queue->inspect(input);
         if (!wait(ready) || !queue->beginReview() || tree->rowCount() != 3) return false;
         tree->toggleExpanded(1);
         if (tree->rowCount() != 5 || tree->index(3).data().toString() != "b") return false;
@@ -7411,6 +7482,20 @@ int main(int argc, char* argv[])
                     tabs->property("count").toInt() != 2 || !pending->property("visible").toBool() ||
                     !quickWindow->grabWindow().save(output.filePath(QStringLiteral("pending-spanish.png"))))
                     return fail("Could not capture inline pending uploads");
+                {
+                    auto progress = mb2::desktop::AccountTest::previewParts(account);
+                    QCoreApplication::processEvents();
+                    quickWindow->grabWindow();
+                    const auto* rows = window->findChild<QQuickItem*>("preparingUploadParts");
+                    if (!quickWindow->grabWindow().save(output.filePath("split-progress-spanish.png")) ||
+                        !rows || !rows->isVisible() || rows->property("count").toInt() != 3) {
+                        qWarning() << "Split model" << account.uploadQueue()->splitRows()->rowCount() << rows
+                                   << (rows ? rows->property("count") : QVariant{});
+                        return fail("Missing split progress rows");
+                    }
+                }
+                QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+                if (account.uploadQueue()->splitRows()->rowCount()) return fail("Stale split progress rows");
                 const auto beforeReset = mb2::desktop::AccountTest::blockUntilStopped(account);
                 account.uploadQueue()->suspend(false);
                 QCoreApplication::processEvents();
@@ -7988,8 +8073,13 @@ int main(int argc, char* argv[])
                     !inspected() || allocation->property("checked").toBool() || !remote->property("text").toString().isEmpty() ||
                     !QMetaObject::invokeMethod(batch, "showFiles", Q_ARG(QVariant, urls)) || !inspected() ||
                     allocation->property("checked").toBool()) return fail("Explicit upload destination was replaced by auto allocation");
+                if (queue->selectedSources() != 3 || queue->review()->rowCount() != 3)
+                    return fail("Adding files replaced the existing upload draft");
+                // Start a fresh selection for the single-part checks.
+                QMetaObject::invokeMethod(batch, "close");
+                settle();
                 auto* partNumber = window->findChild<QObject*>("selectedUploadPart");
-                if (!partNumber || !QMetaObject::invokeMethod(batch, "showFiles", Q_ARG(QVariant, singleInput)) ||
+                if (!partNumber || !QMetaObject::invokeMethod(batch, "showSelection", Q_ARG(QVariant, singleInput), Q_ARG(QVariant, true)) ||
                     !inspected() || !QMetaObject::invokeMethod(onePart,"click") ||
                     !partNumber->setProperty("text", QStringLiteral("3")) || shaSwitch->property("visible").toBool() ||
                     usable(deleteInput) || !usable(deletePart))

@@ -1853,6 +1853,42 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Đang chờ chia</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Đang tính SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Đang tạo phần…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Đã tạo phần</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Đang xác minh phần…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Sẵn sàng tải lên</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Hủy chia tệp? Giữ hoặc xóa các phần hoàn chỉnh và dang dở. Tệp gốc được giữ nguyên.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Giữ các phần</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Xóa các phần</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Sẽ xóa khi hoàn tất</translation>
         </message>

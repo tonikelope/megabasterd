@@ -1853,6 +1853,42 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Bölme bekleniyor</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>SHA-1 hesaplanıyor…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Parça oluşturuluyor…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Parça oluşturuldu</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Parça doğrulanıyor…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Yüklemeye hazır</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Bölme iptal edilsin mi? Tam ve yarım parçaları saklayabilir veya silebilirsiniz. Asıl dosya korunur.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Parçaları sakla</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Parçaları sil</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Bitince silinecek</translation>
         </message>

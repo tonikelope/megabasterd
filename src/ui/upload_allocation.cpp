@@ -29,10 +29,14 @@ namespace {
 // Run on the existing cancellable planner. Keep only the 40-byte digest
 // in the upload journal and stage it like the optional metadata TXT.
 mega_service::UploadPlan splitPlan(mega_service::UploadSelection selection, int partMiB,
-                                   int onlyPart, bool checksum, core::StopToken stop, std::string_view path)
+                                   int onlyPart, bool checksum, core::StopToken stop, std::string_view path,
+                                   const cleanup::Progress& progress)
 {
     using namespace mega_service;
     auto plan = prepareUploadParts(std::move(selection), std::int64_t{partMiB} * 1048576, onlyPart, stop, path);
+    if (plan.error == PlanError::none && progress)
+        for (const auto& item : plan.items)
+            if (item.part.count > 1) progress(item, cleanup::Phase::waiting, -1);
     if (!checksum || onlyPart > 1 || plan.error != PlanError::none) return plan;
 
     std::set<std::pair<std::string, QString>> names;
@@ -55,6 +59,7 @@ mega_service::UploadPlan splitPlan(mega_service::UploadSelection selection, int 
         QFile file(QString::fromStdU16String(original.source.u16string()));
         if (!uploadSelectionUnchanged(original, stop) || !file.open(QIODevice::ReadOnly) ||
             file.size() != original.part.sourceBytes) return {PlanError::unreadable};
+        if (progress) progress(original, cleanup::Phase::hashing, 0);
         QCryptographicHash sha(QCryptographicHash::Sha1);
         for (auto left = file.size(); left > 0;) {
             if (stop.stop_requested()) return {PlanError::cancelled};
@@ -62,7 +67,9 @@ mega_service::UploadPlan splitPlan(mega_service::UploadSelection selection, int 
             if (file.read(buffer.data(), n) != n) return {PlanError::unreadable};
             sha.addData(QByteArrayView{buffer.constData(), n});
             left -= n;
+            if (progress) progress(original, cleanup::Phase::hashing, 1.0 - double(left) / original.part.sourceBytes);
         }
+        if (progress) progress(original, cleanup::Phase::waiting, -1);
         if (stop.stop_requested()) return {PlanError::cancelled};
         if (!uploadSelectionUnchanged(original, stop)) return {PlanError::unreadable};
         result.items.push_back({original.source, original.part, original.target, {}, original.remoteDirectory,
@@ -74,7 +81,7 @@ mega_service::UploadPlan splitPlan(mega_service::UploadSelection selection, int 
 
 void AccountController::uploadBatch(const QList<QUrl>& files, const QVariantList& sessions,
                                     bool automatic, int partMiB, bool distribute, bool together, bool shareAfterUpload, int onlyPart,
-                                    const QString& remotePath, bool includeMetadata, bool checksum, bool removeOriginal, bool removeUploaded)
+                                    const QString& remotePath, bool includeMetadata, bool checksum, bool removeOriginal, bool removeUploaded, bool createParts)
 {
     if (files.isEmpty() || partMiB < 0) return;
     if (onlyPart && !partMiB) return;
@@ -88,18 +95,19 @@ void AccountController::uploadBatch(const QList<QUrl>& files, const QVariantList
             emit stateChanged();
             return;
         }
-        queue_->allocate(files, sessions, partMiB, distribute, together, shareAfterUpload, onlyPart, std::move(directory), includeMetadata, checksum, removeOriginal, removeUploaded, folderCap);
+        queue_->allocate(files, sessions, partMiB, distribute, together, shareAfterUpload, onlyPart, std::move(directory), includeMetadata, checksum, removeOriginal, removeUploaded, folderCap, createParts);
         return;
     }
     prepareBatch(files, shareAfterUpload, remotePath, includeMetadata,
-        [partMiB, onlyPart, checksum, distribute, folderCap](mega_service::UploadSelection selection, core::StopToken stop, std::string_view path) {
+        [partMiB, onlyPart, checksum, distribute, folderCap](mega_service::UploadSelection selection, core::StopToken stop, std::string_view path,
+                                                               const cleanup::Progress& progress) {
             if (!partMiB) {
                 auto plan = mega_service::prepareUploads(std::move(selection), distribute, stop, path);
                 if (distribute) return mega_service::splitUploadFolders(std::move(plan), folderCap, stop);
                 return plan;
             }
-            return splitPlan(std::move(selection), partMiB, onlyPart, checksum, stop, path);
-        }, partMiB > 0, removeOriginal, removeUploaded);
+            return splitPlan(std::move(selection), partMiB, onlyPart, checksum, stop, path, progress);
+        }, partMiB > 0 && (createParts || removeOriginal || removeUploaded), removeOriginal, removeUploaded);
 }
 
 struct UploadQueue::AllocationRun {
@@ -123,8 +131,22 @@ struct UploadQueue::AllocationRun {
     qint64 total = 0, assigned = 0;
     bool materialize = false, removeOriginal = false, removeUploaded = false;
     cleanup::Pending pending;
+    cleanup::Progress progress;
+    cleanup::Keep keep = std::make_shared<std::atomic_bool>(false);
     core::StopSource stop;
 };
+
+// Local reservations are per account. Release this batch before its final
+// capacity check; other allocations continue to see the outstanding bytes.
+void UploadQueue::reserveParts(const void* batch, const std::vector<mega_service::UploadItem>& items,
+                               const QList<AccountController*>& accounts)
+{
+    auto& held = cuttingBytes_[batch];
+    for (const auto& item : items) {
+        auto& bytes = held[accounts.at(qsizetype(item.target))->identity_];
+        bytes += std::clamp<qint64>(item.uploadBytes(), 0, std::numeric_limits<qint64>::max() - bytes);
+    }
+}
 
 qint64 UploadQueue::reserved(quint64 identity)
 {
@@ -138,12 +160,15 @@ qint64 UploadQueue::reserved(quint64 identity)
         for (const auto& job : jobs_) count(job.record);
         for (const auto& active : activeRecords_) count(active);
     }
-    return reservations_->value(identity);
+    auto bytes = reservations_->value(identity);
+    for (const auto& held : std::as_const(cuttingBytes_))
+        bytes += std::min(held.value(identity), std::numeric_limits<qint64>::max() - bytes);
+    return bytes;
 }
 
 void UploadQueue::allocate(const QList<QUrl>& files, const QVariantList& sessions, int partMiB,
                            bool splitFolder, bool together, bool share, int onlyPart, std::string remotePath,
-                           bool includeMetadata, bool checksum, bool removeOriginal, bool removeUploaded, qint64 folderCap)
+                           bool includeMetadata, bool checksum, bool removeOriginal, bool removeUploaded, qint64 folderCap, bool createParts)
 {
     using namespace mega_service;
     if (stopping_ || allocation_ || files.isEmpty() || partMiB < 0 || !acceptsDraft(files)) return;
@@ -152,7 +177,8 @@ void UploadQueue::allocate(const QList<QUrl>& files, const QVariantList& session
     run->splitFolders = splitFolder && !together;
     run->includeMetadata = includeMetadata;
     run->share = share;
-    run->materialize = partMiB > 0 && (removeOriginal || removeUploaded);
+    if (partMiB) run->progress = splitProgress();
+    run->materialize = partMiB > 0 && (createParts || removeOriginal || removeUploaded);
     run->removeOriginal = removeOriginal;
     run->removeUploaded = removeUploaded;
     QSet<QString> excluded;
@@ -196,7 +222,7 @@ void UploadQueue::allocate(const QList<QUrl>& files, const QVariantList& session
             const auto stop = run->stop.get_token();
             if (!inspected) inspected = inspectUploads(paths, stop);
             // Materialise the immutable file/part manifests once. Resolve accounts lazily on the GUI thread.
-            plan = partMiB ? splitPlan(std::move(*inspected), partMiB, onlyPart, checksum, stop, remotePath)
+            plan = partMiB ? splitPlan(std::move(*inspected), partMiB, onlyPart, checksum, stop, remotePath, run->progress)
                            : prepareUploads(std::move(*inspected), splitFolder, stop, remotePath);
             if (splitFolder) plan = splitUploadFolders(std::move(plan), folderCap, stop);
             video::addReports(plan, preview, stop, includeMetadata);
@@ -228,9 +254,10 @@ void UploadQueue::endAllocation(QString message)
     emit allocationChanged();
 }
 
-void UploadQueue::cancelAllocation()
+void UploadQueue::cancelAllocation(bool keepParts)
 {
     if (!allocation_) return;
+    allocation_->keep->store(keepParts);
     allocation_->stop.request_stop();
     for (const auto& row : allocation_->rows) {
         auto* session = row.account.data();
@@ -447,13 +474,15 @@ void UploadQueue::advanceAllocation()
         run->materialize = false;
         allocationMessage_ = tr("Preparing files…");
         emit allocationChanged();
-        planner_.start([this, run, items = std::move(run->items)]() mutable {
+        reserveParts(run.get(), run->items, owners);
+        cutter_.start([this, run, items = std::move(run->items)]() mutable {
             mega_service::UploadPlan plan{mega_service::PlanError::none, std::move(items)};
             cleanup::Pending pending;
             try {
-                pending = cleanup::prepare(plan, true, run->removeOriginal, run->removeUploaded, run->stop.get_token());
+                pending = cleanup::prepare(plan, true, run->removeOriginal, run->removeUploaded, run->stop.get_token(), run->progress, run->keep);
             } catch (const std::exception&) { plan.error = mega_service::PlanError::unreadable; }
             QMetaObject::invokeMethod(this, [this, run, plan = std::move(plan), pending = std::move(pending)]() mutable {
+                cuttingBytes_.remove(run.get());
                 if (allocation_ != run || stopping_) return;
                 if (plan.error != mega_service::PlanError::none) return endAllocation(tr("Some files could not be read."));
                 run->items = std::move(plan.items);

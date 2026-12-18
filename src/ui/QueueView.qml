@@ -678,7 +678,8 @@ ColumnLayout {
         Layout.fillWidth: true
         Label {
             Layout.fillWidth: true
-            text: view.uploadsModel.allocationMessage
+            text: pieces.count && view.uploadsModel.allocationMessage === qsTranslate("mb2::desktop::UploadQueue", "Preparing files…")
+                  ? qsTranslate("AccountPage", "Split file") : view.uploadsModel.allocationMessage
             textFormat: Text.PlainText
             elide: Text.ElideMiddle
             color: view.uploadsModel.allocating ? view.colors.muted : view.colors.accent
@@ -687,7 +688,7 @@ ColumnLayout {
             visible: view.uploadsModel.allocating
             symbol: "cancel"
             Accessible.name: qsTr("Cancel")
-            onClicked: view.uploadsModel.cancelAllocation()
+            onClicked: pieces.count ? cutCancel.ask(true, false) : view.uploadsModel.cancelAllocation()
         }
     }
     RowLayout {
@@ -695,7 +696,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Label {
             Layout.fillWidth: true
-            text: view.targetAccount.planningMessage
+            text: pieces.count && view.targetAccount.preparing ? qsTranslate("AccountPage", "Split file") : view.targetAccount.planningMessage
             textFormat: Text.PlainText
             color: view.targetAccount.preparing ? view.colors.muted : view.colors.accent
             wrapMode: Text.Wrap
@@ -704,7 +705,7 @@ ColumnLayout {
             visible: view.targetAccount.preparing
             symbol: "cancel"
             Accessible.name: qsTr("Cancel")
-            onClicked: view.targetAccount.cancelPreparation()
+            onClicked: view.cancelPreparation(view.targetAccount)
         }
     }
     RowLayout {
@@ -798,7 +799,7 @@ ColumnLayout {
         }
         AppButton {
             colors: view.colors
-            visible: view.up ? jobs.visible : view.transfers.activeCount + view.transfers.queuedCount > 0
+            visible: view.up ? jobs.visible || pieces.count > 0 : view.transfers.activeCount + view.transfers.queuedCount > 0
             objectName: view.up ? "cancelAllUploads" : "cancelAllDownloads"
             text: qsTr("Cancel all")
             helpText: view.up ? qsTr("Cancel uploads") : qsTr("Cancel downloads")
@@ -810,10 +811,62 @@ ColumnLayout {
             }
         }
     }
+    function cancelPreparation(account) {
+        if (pieces.count) cutCancel.ask(false, false, account)
+        else account.cancelPreparation()
+    }
+    Dialog {
+        id: cutCancel
+        property bool automatic
+        property bool allJobs
+        property var owner
+        function ask(autoPlan, all, account) {
+            automatic = autoPlan
+            allJobs = all
+            owner = account || view.targetAccount
+            open()
+        }
+        function decide(keep) {
+            close()
+            if (!pieces.count) return
+            if (automatic || allJobs) view.uploadsModel.cancelAllocation(keep)
+            if (allJobs) {
+                for (const session of view.sessions)
+                    if (session.preparing) session.cancelPreparation(keep)
+            } else if (!automatic && owner && owner.preparing) owner.cancelPreparation(keep)
+            if (allJobs) view.uploadsModel.cancelAll()
+        }
+        Connections {
+            target: pieces
+            function onCountChanged() { if (!pieces.count) cutCancel.close() }
+        }
+        modal: true
+        focus: true
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(620, Overlay.overlay.width - 40)
+        padding: 18
+        background: Rectangle { radius: 13; color: view.colors.surface; border.color: view.colors.controlLine }
+        contentItem: ColumnLayout {
+            spacing: 16
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                color: view.colors.text
+                text: qsTr("Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.")
+            }
+            Flow {
+                Layout.fillWidth: true
+                spacing: 8
+                AppButton { colors: view.colors; text: qsTr("Back"); onClicked: cutCancel.close() }
+                AppButton { colors: view.colors; text: qsTr("Keep parts"); onClicked: cutCancel.decide(true) }
+                AppButton { colors: view.colors; text: qsTr("Delete parts"); primary: true; onClicked: cutCancel.decide(false) }
+            }
+        }
+    }
     Dialog {
         id: confirmCancel
         property bool up: false
-        readonly property int affected: up ? view.uploads + view.uploadsModel.count
+        readonly property int affected: up ? view.uploads + view.uploadsModel.count + pieces.count
                                            : view.transfers.runningCount + view.transfers.pausedCount + view.transfers.queuedCount
         onAffectedChanged: if (visible && !affected) close()
         anchors.centerIn: Overlay.overlay
@@ -848,11 +901,72 @@ ColumnLayout {
                     text: qsTr("Cancel all")
                     objectName: confirmCancel.up ? "confirmCancelUploads" : "confirmCancelDownloads"
                     onClicked: {
-                        if (confirmCancel.up) view.uploadsModel.cancelAll()
+                        if (confirmCancel.up && pieces.count) cutCancel.ask(true, true)
+                        else if (confirmCancel.up) view.uploadsModel.cancelAll()
                         else view.transfers.cancelDownloads()
                         confirmCancel.close()
                     }
                 }
+            }
+        }
+    }
+    ListView {
+        id: pieces
+        objectName: "preparingUploadParts"
+        visible: view.up && count > 0
+        Layout.fillWidth: true
+        Layout.fillHeight: !jobs.visible
+        Layout.preferredHeight: Math.min(contentHeight, view.height * 0.35)
+        clip: true
+        model: view.uploadsModel.splitRows
+        ScrollBar.vertical: ScrollBar {}
+        delegate: RowLayout {
+            id: piece
+            required property int index
+            onPiecePhaseChanged: if ((piecePhase === 2 || piecePhase === 4) && !pieces.moving)
+                pieces.positionViewAtIndex(index, ListView.Contain)
+            required property string pieceName
+            required property string pieceSize
+            required property int piecePhase
+            required property real pieceProgress
+            width: pieces.width - 16
+            height: 88
+            spacing: 12
+            Item {
+                Layout.preferredWidth: 36
+                Layout.preferredHeight: 36
+                id: tool
+                property real angle: 12
+                SequentialAnimation on angle {
+                    running: piece.piecePhase === 2 && piece.visible && pieces.visible && view.visible
+                    loops: Animation.Infinite
+                    NumberAnimation { from: 22; to: 4; duration: 230; easing.type: Easing.InOutSine }
+                    NumberAnimation { from: 4; to: 22; duration: 260; easing.type: Easing.InOutSine }
+                }
+                Repeater {
+                    model: 2
+                    Item {
+                        required property int index
+                        anchors.centerIn: parent
+                        rotation: (index ? 1 : -1) * (piece.piecePhase === 2 ? tool.angle : 18)
+                        Rectangle {
+                            x: -17; y: -5; width: 10; height: 10; radius: 5
+                            color: "transparent"; border.width: 2; border.color: view.colors.attention
+                        }
+                        Rectangle {
+                            x: -8; y: -1; width: 24; height: 2; radius: 1
+                            color: view.colors.attention
+                        }
+                    }
+                }
+            }
+            Details {
+                title: piece.pieceName
+                sizeLabel: piece.pieceSize
+                status: [qsTr("Waiting to split"), qsTr("Calculating SHA-1…"), qsTr("Creating part…"),
+                         qsTr("Part created"), qsTr("Verifying part…"), qsTr("Ready to upload")][piece.piecePhase]
+                progress: piece.pieceProgress
+                tint: view.colors.attention
             }
         }
     }
@@ -1288,7 +1402,7 @@ ColumnLayout {
     }
     Item {
         id: emptyQueue
-        visible: view.up ? !jobs.visible : !downloadResults.count
+        visible: view.up ? !jobs.visible && !pieces.visible : !downloadResults.count
         Layout.fillWidth: true
         Layout.fillHeight: true
         ColumnLayout {

@@ -1853,6 +1853,42 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
     <context>
         <name>QueueView</name>
         <message>
+            <source>Waiting to split</source>
+            <translation>Laukiama skaidymo</translation>
+        </message>
+        <message>
+            <source>Calculating SHA-1…</source>
+            <translation>Skaičiuojama SHA-1…</translation>
+        </message>
+        <message>
+            <source>Creating part…</source>
+            <translation>Kuriama dalis…</translation>
+        </message>
+        <message>
+            <source>Part created</source>
+            <translation>Dalis sukurta</translation>
+        </message>
+        <message>
+            <source>Verifying part…</source>
+            <translation>Tikrinama dalis…</translation>
+        </message>
+        <message>
+            <source>Ready to upload</source>
+            <translation>Paruošta įkelti</translation>
+        </message>
+        <message>
+            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <translation>Atšaukti skaidymą? Palikti ar pašalinti užbaigtas ir nebaigtas dalis? Originalas liks.</translation>
+        </message>
+        <message>
+            <source>Keep parts</source>
+            <translation>Palikti dalis</translation>
+        </message>
+        <message>
+            <source>Delete parts</source>
+            <translation>Pašalinti dalis</translation>
+        </message>
+        <message>
             <source>Will be deleted when finished</source>
             <translation>Baigus bus ištrinta</translation>
         </message>
