@@ -8,6 +8,7 @@
 #include <QNetworkReply>
 #include <QRegularExpression>
 #include <QTimer>
+#include <QStandardPaths>
 #include <QVersionNumber>
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -34,7 +35,9 @@ ReleasePackage selectRelease(const QByteArray& json, const QString& current, con
         const auto version = stable.match(tag).captured(1);
         const auto number = QVersionNumber::fromString(version);
         if (version.isEmpty() || number <= latest) continue;
-        const auto file = QString("MegaBasterd2-%1-%2.zip").arg(version, platform.isEmpty() ? QStringLiteral("Windows-x64") : platform);
+        const auto file = platform == "Windows-x64-Setup"
+            ? QString("MegaBasterd2-%1-Windows-x64-Setup.exe").arg(version)
+            : QString("MegaBasterd2-%1-%2.zip").arg(version, platform.isEmpty() ? QStringLiteral("Windows-x64") : platform);
         for (const auto& value : row["assets"].toArray()) {
             const auto asset = value.toObject();
             if (asset["name"].toString() != file || asset["state"].toString() != "uploaded") continue;
@@ -51,11 +54,15 @@ ReleasePackage selectRelease(const QByteArray& json, const QString& current, con
 ReleaseUpdate::ReleaseUpdate()
 {
 #if defined(Q_OS_WIN) && defined(Q_PROCESSOR_X86_64)
-
+    const QDir home(QCoreApplication::applicationDirPath() + "/..");
+    if (home.exists("unins000.exe") && home.exists("LICENSE")) {
+        platform_ = "Windows-x64-Setup";
+        target_ = home.absolutePath();
+        return;
+    }
     target_ = QDir::fromNativeSeparators(qEnvironmentVariable("MB2_PORTABLE_PATH"));
     if (!QDir::isAbsolutePath(target_) || !target_.endsWith("/MegaBasterd2.exe", Qt::CaseInsensitive)) return;
 #elif defined(Q_OS_LINUX) && defined(Q_PROCESSOR_X86_64)
-
     target_ = QFileInfo(QCoreApplication::applicationDirPath()).absolutePath();
     if (QFileInfo::exists("/.dockerenv") || QFileInfo::exists("/run/.containerenv") ||
         !QFileInfo::exists(target_ + "/licenses/mega-sdk.txt") ||
@@ -106,7 +113,7 @@ void ReleaseUpdate::download()
     if (!automatic() || state_ != "available" || active_) return;
     work_ = std::make_unique<QTemporaryDir>(QFileInfo(target_).absolutePath() + "/.mb2-update-XXXXXX");
     if (!work_->isValid()) return setState("error");
-    zip_.setFileName(work_->filePath("package.zip"));
+    zip_.setFileName(work_->filePath(platform_ == "Windows-x64-Setup" ? "setup.exe" : "package.zip"));
     if (!zip_.open(QIODevice::WriteOnly | QIODevice::NewOnly)) return setState("error");
     hash_.reset();
     progress_ = 0;
@@ -123,7 +130,7 @@ void ReleaseUpdate::cancel()
     reply->deleteLater();
     zip_.close();
     work_.reset();
-    setState("idle");
+    setState(package_.size > 0 ? "available" : "idle");
 }
 
 void ReleaseUpdate::request(const QUrl& url)
@@ -164,6 +171,7 @@ void ReleaseUpdate::request(const QUrl& url)
         const bool valid = ok && zip_.flush() && zip_.size() == package_.size && hash_.result() == package_.digest;
         zip_.close();
         if (!valid) { work_.reset(); return setState("error"); }
+        if (platform_ == "Windows-x64-Setup") return setState("ready");
         unpack();
     });
     setState(downloading ? "downloading" : "checking");
@@ -199,7 +207,16 @@ void ReleaseUpdate::run(QString command, QStringList arguments, bool probe)
     auto env = QProcessEnvironment::systemEnvironment();
     for (const auto& key : {"LD_LIBRARY_PATH", "QT_PLUGIN_PATH", "QML_IMPORT_PATH", "MB2_DESKTOP_READY"})
         env.remove(key);
-    if (probe) env.insert("QT_QPA_PLATFORM", "offscreen");
+    if (probe) {
+#ifdef Q_OS_WIN
+        // The portable and installed runtimes ship qwindows, not qoffscreen.
+        env.insert("QT_QPA_PLATFORM", "windows");
+        env.insert("QT_QPA_DISABLE_MESSAGE_BOX", "1");
+#else
+        env.insert("QT_QPA_PLATFORM", "offscreen");
+#endif
+        env.insert("QT_QUICK_BACKEND", "software");
+    }
     process->setProcessEnvironment(env);
     auto finish = [this, process, probe](bool success) {
         if (child_ != process) return;
@@ -241,6 +258,21 @@ static bool movePath(const QString& from, const QString& to)
 
 bool ReleaseUpdate::restart()
 {
+#ifdef Q_OS_WIN
+    if (state_ == "installing" && platform_ == "Windows-x64-Setup") {
+        // Keep the verified setup in the user's download folder after the app exits.
+        const auto location = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
+        if (location.isEmpty() || !QDir().mkpath(location)) return false;
+        const QDir downloads(location);
+        const auto setup = downloads.filePath(QFileInfo(package_.file).fileName());
+        if (!QFileInfo::exists(setup) && !QFile::copy(zip_.fileName(), setup)) return false;
+        QFile file(setup);
+        QCryptographicHash sha(QCryptographicHash::Sha256);
+        if (QFileInfo(setup).isSymLink() || !file.open(QIODevice::ReadOnly) ||
+            file.size() != package_.size || !sha.addData(&file) || sha.result() != package_.digest) return false;
+        return QProcess::startDetached(setup, {"/SILENT", "/NORESTART", "/MB2UPDATE=1"}, downloads.path());
+    }
+#endif
     const auto backup = target_ + ".previous-" + QCoreApplication::applicationVersion();
     if (state_ != "installing" || QFileInfo::exists(backup)) return false;
 #ifdef Q_OS_LINUX

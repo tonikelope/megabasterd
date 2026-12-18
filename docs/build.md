@@ -4,7 +4,7 @@
 
 ## Windows x64 portable build
 
-Start with the [Windows prerequisites and clone instructions](desktop-build.md#build-on-windows). Run the following in a **new PowerShell window** at the repository root. This command produces the portable Windows release.
+Start with the [Windows prerequisites and clone instructions](desktop-build.md#build-on-windows). Run the following in a **new PowerShell window** at the repository root. This command produces the portable Windows release. For the per-user setup executable, follow [Optional Windows installer](desktop-build.md#optional-windows-installer).
 
 ```powershell
 .\build-windows.cmd

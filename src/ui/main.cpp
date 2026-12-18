@@ -383,6 +383,8 @@ int main(int argc, char* argv[])
         }
         // Avoid unpacking a second runtime when this exact build is already
         // running in our Windows session. DesktopInstance still owns the lock.
+        const std::unique_ptr<void, decltype(&CloseHandle)> installedMutex(
+            CreateMutexW(nullptr, FALSE, L"Local\\MegaBasterd2-Installed-Running"), CloseHandle);
         const auto eventName = QStringLiteral("Local\\MegaBasterd2-Show-") + application.applicationVersion();
         const std::unique_ptr<void, decltype(&CloseHandle)> activate(
             CreateEventW(nullptr, FALSE, FALSE, eventName.toStdWString().c_str()), CloseHandle);

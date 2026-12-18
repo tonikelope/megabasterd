@@ -157,7 +157,7 @@ def file_digest(path):
         return digest(stream)
 
 
-def package(build, python):
+def package(build, python, installer):
     version = json.loads((ROOT / "vcpkg.json").read_text(encoding="utf-8"))["version-string"]
     output = ROOT / "out/windows"
     output.mkdir(parents=True, exist_ok=True)
@@ -168,6 +168,11 @@ def package(build, python):
         notices = stage / "share/licenses/megabasterd2"
         for name in ("mega-sdk.txt", "LGPL-3.0-Qt.txt", "Qt-NOTICE.txt", "openssl.txt", "libsodium.txt", "WebView2.txt", "FFmpeg-NOTICE.txt"):
             require((notices / name).is_file(), f"Missing runtime notice: {name}")
+        if installer:
+            run(installer, "/Q", f"/DReleaseVersion={version}", f"/DStage={stage}",
+                f"/DOutput={scratch}", ROOT / "scripts/windows/setup.iss")
+            setup = scratch / f"MegaBasterd2-{version}-Windows-x64-Setup.exe"
+            require(setup.is_file(), "Missing Windows installer")
         exe = scratch / "MegaBasterd2.exe"
         run(python, "-I", "-B", ROOT / "scripts/windows/portable.py", stage, exe, version,
             ROOT / "src/ui/assets/app-spade.ico")
@@ -185,7 +190,12 @@ def package(build, python):
                     require(digest(packed) == file_digest(file), f"ZIP mismatch for {name}")
         checksum = archive.with_suffix(".zip.sha256")
         checksum.write_text(f"{file_digest(archive)}  {archive.name}\n", encoding="ascii")
-        for file in (exe, archive, checksum):
+        files = [exe, archive, checksum]
+        if installer:
+            setup_hash = setup.with_suffix(".exe.sha256")
+            setup_hash.write_text(f"{file_digest(setup)}  {setup.name}\n", encoding="ascii")
+            files.extend([setup, setup_hash])
+        for file in files:
             file.replace(output / file.name)
             print(output / file.name)
 
@@ -196,7 +206,14 @@ def main():
     parser.add_argument("--work-dir", type=Path, help="dedicated short local path for tools and build files")
     parser.add_argument("-j", "--jobs", type=int, default=min(4, os.cpu_count() or 1),
                         help="parallel compile jobs (default up to 4)")
+    parser.add_argument("--installer", action="store_true", help="also build a per-user installer with Inno Setup 6.7+")
     args = parser.parse_args()
+    installer = None
+    if args.installer:
+        installer = shutil.which("ISCC.exe") or next((path for base in (
+            Path(os.environ["LOCALAPPDATA"]) / "Programs", Path(os.environ["ProgramFiles(x86)"]))
+            if (path := base / "Inno Setup 6" / "ISCC.exe").is_file()), None)
+        require(installer, "Install Inno Setup 6.7 or later to use --installer.")
     require(sys.platform == "win32" and sys.maxsize > 2**32 and sys.version_info >= (3, 10),
             "Use 64-bit Python 3.12 on Windows x64.")
     require(args.jobs > 0, "Choose at least one compile job.")
@@ -221,7 +238,7 @@ def main():
     python, qt = setup_tools(work, args.qt.resolve() if args.qt else None)
     dependencies(work)
     build = compile_and_test(work, args.jobs, python, qt)
-    package(build, python)
+    package(build, python, installer)
 
 
 if __name__ == "__main__":

@@ -13,6 +13,8 @@
 
 Run the Linux desktop on **x86-64 or ARM64** in a browser with [Docker Compose](../docker/compose.yaml) and KasmVNC. One private desktop is shared by all connected browsers. Anyone with access can control the app and its accounts. Use a trusted, single-user host with Docker Engine and Compose v2 or newer.
 
+Use the `docker/` directory from the matching source tag, including its hidden `.dockerignore` file. Run the commands from the repository root. The host needs Bash, OpenSSL, Docker Engine with Compose v2 and access to GitHub and Ubuntu package servers. Verify `docker compose version` and `id -u` first.
+
 1. Check the Docker server with `docker info --format '{{.Architecture}}'`. Download the matching [MegaBasterd2 package](https://github.com/tonikelope/megabasterd/releases) and verify its SHA-256 against the release notes. The same Compose file builds for the server CPU and checks the executable architecture. The ARM64 ZIP targets this Ubuntu 24.04 container. A 32-bit ARM NAS is unsupported.
 
    | Docker server | ZIP suffix |
@@ -23,7 +25,7 @@ Run the Linux desktop on **x86-64 or ARM64** in a browser with [Docker Compose](
 2. Run the following on the Linux host as UID 1000. Use a dedicated profile volume, never an existing desktop profile. The container runs as UID 1000 and needs write access to the downloads directory and read access to both secret files.
 
 ```bash
-cd docker
+cd docker || exit 1
 case "$(docker info --format '{{.Architecture}}')" in
   x86_64|amd64) arch=x64 ;;
   aarch64|arm64) arch=arm64 ;;
@@ -32,8 +34,10 @@ esac
 cp "$HOME/Downloads/MegaBasterd2-2.0.15-Linux-$arch.zip" app.zip || exit 1
 mkdir -p downloads uploads
 umask 077
-test -s web_password || openssl rand -hex 16 > web_password
-test -s keyring_password || openssl rand -hex 32 > keyring_password
+test -s web_password || openssl rand -hex 16 > web_password || exit 1
+test -s keyring_password || openssl rand -hex 32 > keyring_password || exit 1
+chmod 600 web_password keyring_password || exit 1
+docker compose config -q || exit 1
 docker compose up -d --build
 ```
 
@@ -47,11 +51,11 @@ In Firefox, click the link box in **New download** and press **Ctrl+V** to paste
 
 ## Stop or upgrade
 
-Closing the browser leaves the app running. The browser desktop is a preview. Live transfers during a container restart have not been tested. Pause transfers before stopping the container with `docker compose stop`. Resume with `docker compose start`. To upgrade, replace `app.zip` and rebuild. Keep the profile volume and both password files backed up securely. Do not use `docker compose down -v` unless you intend to delete the profile.
+Closing the browser leaves the app running. The browser desktop is a preview. Live transfers during a container restart have not been tested. Pause transfers before stopping the container with `docker compose stop`. Resume with `docker compose start`. To upgrade, run `docker compose stop`, replace `app.zip` with the verified ZIP for the same architecture and run `docker compose up -d --build` from the same directory. Check `docker compose ps` and `docker compose logs --tail=50`. Keep the profile volume and both password files backed up securely. Do not use `docker compose down -v` unless you intend to delete the profile.
 
 ## Build the ARM64 Docker package from source
 
-On a Linux x86-64 workstation with Git, Bash, tar and Docker Engine, run the following from the repository root. Build the matching x64 ZIP first using the [Linux desktop build instructions](desktop-build.md#build-on-linux) or use the verified release ZIP. The cross-build uses its Qt file list and license notices. All executable files come from the ARM64 build, Qt kit and FFmpeg archive. The script builds the committed source at HEAD in a disposable Ubuntu container. Set `JOBS` to limit compiler parallelism.
+Use a Git clone checked out at the target release tag. The script uses `git archive HEAD`, so a downloaded source ZIP alone is insufficient. On a Linux x86-64 workstation with Git, Bash, tar and Docker Engine, run the following from the repository root. Build the matching x64 ZIP first using the [Linux desktop build instructions](desktop-build.md#build-on-linux) or use the verified release ZIP. The cross-build uses its Qt file list and license notices. All executable files come from the ARM64 build, Qt kit and FFmpeg archive. The script builds the committed source at HEAD in a disposable Ubuntu container. Set `JOBS` to limit compiler parallelism.
 
 ```bash
 JOBS=6 bash docker/build-arm64.sh "$HOME/Downloads/MegaBasterd2-2.0.15-Linux-x64.zip"

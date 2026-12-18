@@ -50,14 +50,25 @@ if ($LASTEXITCODE -ne 0) { throw "Build failed. Check the first error above." }
 
 Already cloned? Run **`.\build-windows.cmd`** from the repository root. The script sets up the x64 compiler, installs the Python test tools in a private environment, downloads Qt 6.10.1 and the [pinned SDK and vcpkg revisions](../cmake/DependencyRevisions.cmake), applies the desktop patches and builds Release with Ninja. Keep the first build running while vcpkg compiles its dependencies.
 
+### Optional Windows installer
+
+To build the portable files and installer together, install [Inno Setup 6.7.3](https://jrsoftware.org/isdl.php) and run the following from the repository root. The build looks for `ISCC.exe` on PATH and in the default per-user and machine-wide Inno Setup 6 directories.
+
+```powershell
+.\build-windows.cmd --installer
+if ($LASTEXITCODE -ne 0) { throw "Windows packaging failed" }
+```
+
+The additional files are `out\windows\MegaBasterd2-<version>-Windows-x64-Setup.exe` and its `.exe.sha256` checksum. Setup installs the extracted runtime under `%LOCALAPPDATA%\Programs\MegaBasterd2` and registers an uninstaller. Removing the application preserves the user profile. The portable ZIP needs no installer.
+
 ### 3. Verify and run the Windows ZIP
 
-Open **`out\windows`**. A successful build writes three files.
+Open **`out\windows`**. The default portable build writes three files.
 
 | File | Purpose |
 | :--- | :--- |
 | `MegaBasterd2.exe` | Portable launcher with the app, Qt, plugins, translations and runtime libraries embedded. |
-| `MegaBasterd2-<version>-Windows-x64.zip` | The **same EXE** and third-party notices in `licenses/`. |
+| `MegaBasterd2-<version>-Windows-x64.zip` | The **same EXE**, the project LICENSE and third-party notices in `licenses/`. |
 | `MegaBasterd2-<version>-Windows-x64.zip.sha256` | SHA-256 checksum of the ZIP. |
 
 In PowerShell, compare the computed hash with the one in the checksum file before sharing the ZIP.

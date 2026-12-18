@@ -132,6 +132,11 @@ int main(int argc, char** argv)
         selectRelease("{}", "2.0.8", "").size != -1 ||
         selectRelease(QByteArray(json).replace("sha256:", "broken:"), "2.0.8", "Windows-x64").size != -1)
         return EXIT_FAILURE;
+    const auto installer = QByteArray(json).replace("Windows-x64.zip", "Windows-x64-Setup.exe");
+    if (selectRelease(installer, "2.0.8", "Windows-x64-Setup").version != "2.0.10" ||
+        selectRelease(json, "2.0.8", "Windows-x64-Setup").size ||
+        selectRelease(installer, "2.0.8", "Windows-x64").size)
+        return EXIT_FAILURE;
     app.setApplicationVersion("2.0.9");
     return ReleaseUpdateTest::simulate() ? EXIT_SUCCESS : EXIT_FAILURE;
 }
