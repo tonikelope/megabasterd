@@ -20,49 +20,31 @@
 
 <div align="justify">
 
-Choose your platform and follow its setup guide before running the build command from the repository root.
+Start with the guide for your build machine. Each desktop guide covers installing the tools, cloning the repository, building the app and checking the package. The first build downloads dependencies. You do not need a MEGA account.
 
 ### Windows x64
 
-[Windows prerequisites](docs/desktop-build.md#build-on-windows)
+[Build the portable ZIP and optional installer on Windows](docs/desktop-build.md#build-on-windows)
 
-```powershell
-.\build-windows.cmd
-```
-
-The portable EXE and ZIP are in `out\windows\`. To build the installer as well, install Inno Setup 6.7.3 and run `.\build-windows.cmd --installer`.
+Use Git, Python 3.12 x64 and Visual Studio 2026 or Build Tools with Desktop development with C++. Install Inno Setup 6.7.3 only if you want the installer. Packages go to `out/windows/`.
 
 ### Linux x64
 
-[Ubuntu 24.04 prerequisites](docs/desktop-build.md#build-on-linux)
+[Install the Ubuntu 24.04 dependencies, build and verify the ZIP](docs/desktop-build.md#build-on-linux)
 
-```bash
-bash build-linux.sh
-```
-
-The ZIP and its SHA-256 checksum are in `out/linux/`.
+Install the system packages first, then build as your regular user. The ZIP and its SHA-256 checksum go to `out/linux/`.
 
 ### Linux ARM64 for Docker
 
-[ARM64 cross-build guide](docs/docker.md#build-the-arm64-docker-package-from-source)
+[Cross-compile the ARM64 package and check startup](docs/docker.md#build-the-arm64-docker-package-from-source)
 
-On an x86-64 Linux host with Docker, build the Linux x64 ZIP first. Then run the following command from the same checkout.
-
-```bash
-bash docker/build-arm64.sh "$PWD/out/linux/MegaBasterd2-1.0.18-Linux-x64.zip"
-```
-
-The ARM64 ZIP is in `docker/dist/`.
+Use an x86-64 Linux host with Docker. Build the Linux x64 ZIP from the same revision first. The cross-build uses its shared resources and writes the ARM64 ZIP to `docker/dist/`.
 
 ### macOS preview
 
-[macOS prerequisites for Apple Silicon and Intel](docs/desktop-build.md#build-on-macos)
+[Build locally on Apple Silicon or Intel](docs/desktop-build.md#build-on-macos)
 
-```bash
-bash build-macos.sh
-```
-
-The build writes to `out/macos-arm64/` or `out/macos-x86_64/`, depending on the Mac.
+Use macOS 14 or later with Xcode and Homebrew. The build targets the Mac's native architecture and writes to `out/macos-arm64/` or `out/macos-x86_64/`.
 
 [Build options, package verification and troubleshooting](docs/build.md)
 
