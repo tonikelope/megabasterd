@@ -2,7 +2,7 @@
 
 <div align="justify">
 
-[Getting started](getting-started.md) · [Build from source](../README.md) · [Preview limits](#preview-limits)
+[Getting started](getting-started.md) / [Build from source](../README.md) / [Preview limits](#preview-limits)
 
 ## Feature overview
 

@@ -1,16 +1,8 @@
 # Getting started
 
-<h2 align="center"><strong>More MEGA. More BASTERD than ever!</strong></h2>
-<p align="center">Windows x64 &nbsp; / &nbsp; Linux x64 &nbsp; / &nbsp; Docker x64 + ARM64 &nbsp; / &nbsp; macOS (preview) &nbsp; / &nbsp; C++23 &nbsp; / &nbsp; Qt Quick</p>
-
-<p align="center">
-  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-007ec6?style=flat-square" alt="License: GNU GPL v3"></a>
-  <img src="https://img.shields.io/badge/status-active_development-007ec6?style=flat-square" alt="Status: active development">
-</p>
-
 <div align="justify">
 
-[Build from source](../README.md) · [User guide](features.md) · [Docker guide](docker.md)
+[Build from source](../README.md) / [User guide](features.md) / [Docker guide](docker.md)
 
 The original Java edition remains available on [legacy-java](https://github.com/tonikelope/megabasterd/tree/legacy-java).
 
@@ -39,11 +31,3 @@ The Windows x64 portable launcher and extracted Linux x64 desktop package can in
 On macOS and source builds, **Open release** takes you to GitHub. For containers, [rebuild the Docker image](docker.md) with the matching package.
 
 </div>
-
-## Credits
-
-<p align="center">
-  © tonikelope Solutions S.L.<br>
-  MegaBasterd2 is not an official MEGA application. It uses the <a href="https://github.com/meganz/sdk">official MEGA SDK</a> with local patches.<br>
-  You must comply with <a href="https://mega.io/terms">MEGA’s Terms of Service</a> when using MegaBasterd2.
-</p>
