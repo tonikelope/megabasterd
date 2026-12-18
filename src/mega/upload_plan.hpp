@@ -90,7 +90,7 @@ struct UploadSelection {
 [[nodiscard]] UploadSelection filterUploads(const UploadSelection& inspected, const std::vector<bool>& keep,
                                              core::StopToken stop = {});
 struct UploadPlan {
-    PlanError error;
+    PlanError error = PlanError::none;
     std::vector<UploadItem> items{};
 };
 [[nodiscard]] UploadPlan prepareUploads(UploadSelection selection, bool splitFolder = false,

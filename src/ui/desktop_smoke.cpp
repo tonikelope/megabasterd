@@ -3730,11 +3730,16 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         std::cout << "Staged uploads (" << (automatic ? "automatic" : "manual")
                   << "): rejected journal append rolled back parts, kept older job and accepted retry\n";
     }
+    const int repetitions = std::clamp(qEnvironmentVariableIntValue("MB2_RECOVERY_REPEAT"), 1, 500);
+    for (int iteration = 0; iteration < repetitions; ++iteration)
     // A terminated process leaves an encrypted plan and an unfinished local piece.
     // Reopen the real queue twice to rule out duplicate promotion on startup.
     {
         using namespace mega_service;
-        const auto input = dir.filePath("recover-cut.bin");
+        std::cerr << "Recovery iteration " << iteration << std::endl;
+        const UploadPlan emptyPlan;
+        if (emptyPlan.error != PlanError::none || !emptyPlan.items.empty()) return reject(__LINE__);
+        const auto input = dir.filePath(QStringLiteral("recover-cut-%1.bin").arg(iteration));
         QFile source(input);
         const QByteArray expected(6 * 1048576 + 1, 'r');
         if (!source.open(QIODevice::NewOnly | QIODevice::WriteOnly) || source.write(expected) != expected.size())
@@ -3758,11 +3763,32 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         QProcess child;
         child.start(QCoreApplication::applicationFilePath(), {"--interrupt-cut", input});
         if (!child.waitForFinished(15000) || child.exitCode() != 42) return reject(__LINE__);
+#ifdef Q_OS_WIN
+        if (iteration == 0) {
+            QFile locked(input);
+            if (!locked.open(QIODevice::ReadWrite | QIODevice::ExistingOnly)) return reject(__LINE__);
+            UploadQueue offline(nullptr);
+            offline.openJournal(path);
+            if (!wait([&] { return !offline.restoring(); }) || offline.count() ||
+                offline.storageWarning().isEmpty() || UploadJournal(path).cuts().size() != 1)
+                return reject(__LINE__);
+        }
+#endif
         for (int pass = 0; pass < 2; ++pass) {
             UploadQueue queue(nullptr);
+#ifdef Q_OS_WIN
+            // Simulate transient sharing contention as the crashed process releases its handles.
+            QFile busy(input);
+            if (!pass && iteration == 0) {
+                if (!busy.open(QIODevice::ReadWrite | QIODevice::ExistingOnly)) return reject(__LINE__);
+                QTimer::singleShot(125, &busy, [&busy] { busy.close(); });
+            }
+#endif
             queue.openJournal(path);
             if (!wait([&] { return !queue.restoring(); }) || queue.count() != 2 || !queue.hasFrozen() ||
                 !queue.storageWarning().isEmpty() || !UploadJournal(path).cuts().empty()) {
+                std::cerr << "Pass=" << pass << " jobs=" << queue.count() << " warning="
+                          << queue.storageWarning().toStdString() << " drafts=" << UploadJournal(path).cuts().size() << std::endl;
                 qWarning() << "Recovered split pass" << pass << "count" << queue.count() << "frozen" << queue.hasFrozen()
                            << "restoring" << queue.restoring() << "warning" << queue.storageWarning();
                 return reject(__LINE__);
@@ -3791,6 +3817,7 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         if (!wait([&] { return !changed.restoring(); }) || changed.count() ||
             changed.storageWarning().isEmpty() || !QFile::exists(input) || !UploadJournal(path).cuts().empty())
             return reject(__LINE__);
+        if (!QFile::remove(input) || !QFile::remove(input + ".old")) return reject(__LINE__);
     }
     // A resumed pending sibling must not start items frozen before an exit or session loss.
     {

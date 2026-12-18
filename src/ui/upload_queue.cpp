@@ -11,6 +11,7 @@
 
 #include <QFileInfo>
 #include <QTimer>
+#include <QThread>
 #include <QElapsedTimer>
 #include <limits>
 #include <stdexcept>
@@ -368,18 +369,35 @@ void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& p
         if (recoveryClosing_.load()) break;
         const auto id = draft.records.front()->id;
         // Never apply saved deletion permissions to a replacement of the same size and timestamp.
-        if (std::ranges::any_of(draft.versions, [](const auto& pair) {
-                return detail::fileVersion(pair.first) != pair.second;
-            })) {
-            qWarning("Split recovery rejected a changed source");
-            journal.forgetCut(id);
-            QMetaObject::invokeMethod(this, [this] {
-                storageWarning_ = tr("Some files could not be read.");
+        bool changedSource = false, unavailable = false;
+        QElapsedTimer retry;
+        retry.start();
+        for (const auto& [source, expected] : draft.versions) {
+            auto current = detail::fileVersion(source);
+            // Windows can deny the metadata handle briefly after process exit.
+            // Bound the delay per batch, on the storage worker, not per file.
+            while (current.empty() && retry.elapsed() < 1500 && !recoveryStop_.stop_requested()) {
+                QThread::msleep(25);
+                current = detail::fileVersion(source);
+            }
+            if (recoveryStop_.stop_requested()) break;
+            unavailable = current.empty();
+            changedSource = !unavailable && current != expected;
+            if (unavailable || changedSource) break;
+        }
+        if (recoveryClosing_.load()) break;
+        if (changedSource || unavailable) {
+            if (changedSource) journal.forgetCut(id);
+            qWarning("Split recovery: source %s", unavailable ? "unavailable, plan retained" : "replaced, plan rejected");
+            QMetaObject::invokeMethod(this, [this, unavailable] {
+                storageWarning_ = unavailable
+                    ? tr("The upload list could not be restored. Your saved data has been preserved.")
+                    : tr("Some files could not be read.");
                 emit changed();
             }, Qt::QueuedConnection);
             continue;
         }
-        mega_service::UploadPlan plan;
+        mega_service::UploadPlan plan{};
         for (const auto& job : draft.records) {
             plan.items.push_back(job->file);
             if (job->file.part.count > 1) progress(job->file, cleanup::Phase::waiting, 0);
@@ -388,8 +406,10 @@ void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& p
                                         recoveryStop_.get_token(), progress, recoveryKeep_);
         if (recoveryClosing_.load()) break;
         if (!pending || recoveryStop_.stop_requested() || plan.error != mega_service::PlanError::none) {
-            qWarning("Split recovery interrupted, plan status %d", int(plan.error));
-            journal.forgetCut(id);
+            // Lost access to a temporary file or a full disk must not erase the
+            // authenticated plan. Only explicit cancellation retires it here.
+            if (recoveryStop_.stop_requested()) journal.forgetCut(id);
+            else qWarning("Split recovery deferred, plan status %d", int(plan.error));
             if (!recoveryStop_.stop_requested()) QMetaObject::invokeMethod(this, [this] {
                 storageWarning_ = tr("Some files could not be read.");
                 emit changed();
