@@ -2,7 +2,21 @@
 
 <div align="justify">
 
-[Home](../README.md) / [Build for Windows](build.md) / [Preview limits](#preview-limits)
+[Getting started](getting-started.md) · [Build from source](../README.md) · [Preview limits](#preview-limits)
+
+## Feature overview
+
+| Area | What you can do |
+| :--- | :--- |
+| [Downloads](#downloads-and-folders) | Extract MEGA and MegaCrypter links, open DLC containers, select files in a folder tree or watch a folder for TXT link lists. |
+| [SmartProxy](#smartproxy) | Download ranges in parallel. See which proxies are delivering data, review failures and cooldowns, and export working routes. Rankings persist across restarts and can be reset in Settings. |
+| [Uploads](#uploads-and-automatic-allocation) | Choose a destination or let MegaDoctor find space. Distribute large folders, split individual files and send an optional SHA-1 checksum with the first part. |
+| [Transfers](#transfers-and-queue-recovery) | See sizes, progress and speeds per transfer. Monitor both directions from the tray, reorder jobs and pause individual transfers. |
+| [MegaDoctor](#megadoctor-accounts-and-files) | Import accounts and cached file trees. Export selected or filtered accounts to an encrypted file. Permanently delete selected items with confirmation or review the contents before emptying a single account. Search across drives, manage public links, review allocation exclusions, open an account in a private browser window and read selected Mail.tm inboxes together. |
+| [Reports and video](#uploads-and-automatic-allocation) | Review resolution, HDR and audio tracks before uploading. Copy file details and links, export a UTF-8 report or attach a metadata TXT file. |
+| [Split and join](#split-and-join-files) | Work with large files locally or join downloaded parts automatically. If a SHA-1 check fails, the app keeps the parts, the checksum and the joined file. |
+| [Automation](#automation) | Run a local command when a transfer queue finishes or the download quota is reached. Send webhooks for completed transfers, account checks and searches. |
+| [Desktop](#desktop-history-and-preferences) | Switch languages, themes and zoom without restarting. Use tray notifications, review previous attempts and export preferences as a ZIP. |
 
 ## Transfers and queue recovery
 
