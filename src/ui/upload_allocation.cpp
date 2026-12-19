@@ -141,7 +141,7 @@ struct UploadQueue::AllocationRun {
 // capacity check; other allocations continue to see the outstanding bytes.
 UploadStart UploadQueue::reserveParts(const void* batch, const std::vector<mega_service::UploadItem>& items,
                                const QList<AccountController*>& accounts, bool cloudRoot, bool share,
-                               bool removeOriginal, bool removeUploaded)
+                               bool removeOriginal, bool removeUploaded, cleanup::Ready& ready)
 {
     SplitDraft draft;
     draft.removeOriginal = removeOriginal;
@@ -165,7 +165,44 @@ UploadStart UploadQueue::reserveParts(const void* batch, const std::vector<mega_
         bytes += std::clamp<qint64>(item.uploadBytes(), 0, std::numeric_limits<qint64>::max() - bytes);
     }
     if (!durable_ || std::ranges::none_of(items, [](const auto& item) { return item.part.count > 1; })) return {};
-    activeCuts_.insert(batch, draft.records.front()->id);
+    const auto cut = draft.records.front()->id;
+    activeCuts_.insert(batch, cut);
+    if (size_t(draft.frozen.size()) < draft.records.size()) {
+        QList<QPointer<AccountController>> owners;
+        for (auto* account : accounts) owners.append(QPointer<AccountController>(account));
+        ready = [this, batch, owners, cut, records = draft.records, frozen = draft.frozen]
+                (size_t index, const mega_service::UploadItem& file) {
+            auto job = std::make_shared<SavedUpload>(*records.at(index));
+            job->file = file;
+            const bool freeze = frozen.contains(job->id);
+            // The journal locks each transaction. Commit ownership before allowing
+            // the cutter to release the local rollback guard, even during shutdown.
+            journal_->append({job}, freeze ? QSet<QByteArray>{job->id} : QSet<QByteArray>{}, {}, {}, cut);
+            QMetaObject::invokeMethod(this, [this, batch, owner = owners.at(qsizetype(file.target)), job, freeze] {
+                if (stopping_) return;
+                auto* account = owner.data();
+                if (account && account->identity_ != job->identity) account = nullptr;
+                if (auto heldIt = cuttingBytes_.find(batch); heldIt != cuttingBytes_.end())
+                    heldIt.value()[job->identity] -= job->file.uploadBytes();
+                if (allocation_.get() == batch) {
+                    auto& row = allocation_->rows.at(job->file.target);
+                    row.assigned -= job->file.uploadBytes();
+                    row.used = row.assigned > 0;
+                    allocation_->total -= job->file.uploadBytes();
+                    allocation_->assigned -= job->file.uploadBytes();
+                }
+                reservations_.reset();
+                beginInsertRows({}, count(), count());
+                if (account) ++account->queuedUploads_;
+                jobs_.push_back({account, job, !account, false, freeze});
+                endInsertRows();
+                if (account) emit account->stateChanged();
+                emit changed();
+                emit batchAdded();
+                dispatch();
+            }, Qt::QueuedConnection);
+        };
+    }
     return persist([draft = std::move(draft)](UploadJournal& journal) { journal.saveCut(draft); });
 }
 
@@ -509,20 +546,22 @@ void UploadQueue::advanceAllocation()
         spaceAccount_.clear();
         allocationMessage_ = tr("Preparing files…");
         emit allocationChanged();
+        cleanup::Ready ready;
         auto saved = reserveParts(run.get(), run->items, owners, true, run->share, run->removeOriginal,
-                                  run->removeUploaded);
-        cutter_.start([this, run, saved, items = std::move(run->items)]() mutable {
+                                  run->removeUploaded, ready);
+        cutter_.start([this, run, saved, ready, items = std::move(run->items)]() mutable {
             mega_service::UploadPlan plan{mega_service::PlanError::none, std::move(items)};
             cleanup::Pending pending;
             try {
                 if (saved.valid()) saved.get();
-                pending = cleanup::prepare(plan, true, run->removeOriginal, run->removeUploaded, run->stop.get_token(), run->progress, run->keep);
+                pending = cleanup::prepare(plan, true, run->removeOriginal, run->removeUploaded, run->stop.get_token(), run->progress, run->keep, ready);
             } catch (const std::exception&) { plan.error = mega_service::PlanError::unreadable; }
             QMetaObject::invokeMethod(this, [this, run, plan = std::move(plan), pending = std::move(pending)]() mutable {
                 cuttingBytes_.remove(run.get());
                 if (allocation_ != run || stopping_) return;
                 if (plan.error != mega_service::PlanError::none) return endAllocation(tr("Some files could not be read."));
                 run->items = std::move(plan.items);
+                run->next = run->items.size();
                 run->pending = std::move(pending);
                 advanceAllocation();
             }, Qt::QueuedConnection);

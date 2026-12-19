@@ -399,12 +399,19 @@ void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& p
             continue;
         }
         mega_service::UploadPlan plan{};
+        std::set<size_t> sent;
         for (const auto& job : draft.records) {
+            if (draft.delivered.contains(job->id)) sent.insert(plan.items.size());
             plan.items.push_back(job->file);
             if (job->file.part.count > 1) progress(job->file, cleanup::Phase::waiting, 0);
         }
         auto pending = cleanup::prepare(plan, true, draft.removeOriginal, draft.removeUploaded,
-                                        recoveryStop_.get_token(), progress, recoveryKeep_);
+                                        recoveryStop_.get_token(), progress, recoveryKeep_, {}, sent);
+        std::erase_if(draft.records, [&](const auto& job) {
+            if (!draft.delivered.contains(job->id)) return false;
+            draft.frozen.remove(job->id);
+            return true;
+        });
         if (recoveryClosing_.load()) break;
         if (!pending || recoveryStop_.stop_requested() || plan.error != mega_service::PlanError::none) {
             // Lost access to a temporary file or a full disk must not erase the

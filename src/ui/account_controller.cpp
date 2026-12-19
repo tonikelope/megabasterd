@@ -973,12 +973,13 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
         preparing_ = true;
         const auto token = planningStop_.get_token();
         activeCut_ = batch.get();
+        cleanup::Ready ready;
         auto saved = queue_->reserveParts(batch.get(), plan.items, owners, batch->fromRoot, batch->share,
-                                          batch->removeOriginal, batch->removeUploaded);
-        queue_->cutter_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, token, saved, keep = keepParts_] {
+                                          batch->removeOriginal, batch->removeUploaded, ready);
+        queue_->cutter_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, token, saved, ready, keep = keepParts_] {
             try {
                 if (saved.valid()) saved.get();
-                batch->pending = cleanup::prepare(batch->plan, true, batch->removeOriginal, batch->removeUploaded, token, batch->progress, keep);
+                batch->pending = cleanup::prepare(batch->plan, true, batch->removeOriginal, batch->removeUploaded, token, batch->progress, keep, ready);
             } catch (const std::exception&) { batch->plan = {PlanError::unreadable}; }
             batch->split = false;
             QMetaObject::invokeMethod(queue, [guard, queue, batch] {

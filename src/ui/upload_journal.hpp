@@ -68,6 +68,7 @@ struct UploadRetries {
 };
 
 struct SplitDraft {
+    QSet<QByteArray> delivered;
     std::map<std::filesystem::path, std::string> versions;
     std::vector<UploadRecord> records;
     QSet<QByteArray> frozen;
@@ -86,7 +87,7 @@ public:
     std::vector<SplitDraft> cuts();
     void forgetCut(const QByteArray& id);
     void append(const std::vector<UploadRecord>& entries, const QSet<QByteArray>& frozen = {},
-                const QByteArray& replaceStarted = {}, const QByteArray& finishedCut = {});
+                const QByteArray& replaceStarted = {}, const QByteArray& finishedCut = {}, const QByteArray& partialCut = {});
     void setRemoval(const QByteArray& id, const std::string& version);
     void unfreeze(const QSet<QByteArray>& ids);
     void markStarted(const QByteArray& id, bool resetProgress = false);

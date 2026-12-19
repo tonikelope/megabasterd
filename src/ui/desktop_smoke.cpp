@@ -3654,7 +3654,7 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
                   << "): rejected journal append rolled back parts, kept older job and accepted retry\n";
     }
     const int repetitions = std::clamp(qEnvironmentVariableIntValue("MB2_RECOVERY_REPEAT"), 1, 500);
-    for (int iteration = 0; iteration < repetitions; ++iteration)
+    for (int iteration = 0; iteration <= repetitions; ++iteration)
     // A terminated process leaves an encrypted plan and an unfinished local piece.
     // Reopen the real queue twice to rule out duplicate promotion on startup.
     {
@@ -3683,9 +3683,29 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         }
         if (draft.records.size() != 2) return reject(__LINE__);
         UploadJournal(path).saveCut(draft);
-        QProcess child;
-        child.start(QCoreApplication::applicationFilePath(), {"--interrupt-cut", input});
-        if (!child.waitForFinished(15000) || child.exitCode() != 42) return reject(__LINE__);
+        if (iteration == repetitions) {
+            // Commit one piece and stop before the second exists. Reopening must
+            // finish the same draft without duplicating the first job.
+            UploadPlan partial;
+            for (const auto& job : draft.records) partial.items.push_back(job->file);
+            core::StopSource halt;
+            bool promoted = false;
+            auto pending = cleanup::prepare(partial, true, false, false, halt.get_token(), {}, {},
+                [&](size_t slot, const UploadItem& file) {
+                    if (slot || QFile::exists(input + ".part2-2")) return;
+                    auto job = std::make_shared<SavedUpload>(*draft.records.front());
+                    job->file = file;
+                    UploadJournal(path).append({job}, {job->id}, {}, {}, job->id);
+                    promoted = true;
+                    halt.request_stop();
+                });
+            if (pending || !promoted || UploadJournal(path).restore().size() != 1 ||
+                !QFile::exists(input + ".part1-2")) return reject(__LINE__);
+        } else {
+            QProcess child;
+            child.start(QCoreApplication::applicationFilePath(), {"--interrupt-cut", input});
+            if (!child.waitForFinished(15000) || child.exitCode() != 42) return reject(__LINE__);
+        }
 #ifdef Q_OS_WIN
         if (iteration == 0) {
             QFile locked(input);

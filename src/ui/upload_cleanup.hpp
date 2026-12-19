@@ -2,6 +2,7 @@
 #include "mega/upload_plan.hpp"
 #include <functional>
 #include <atomic>
+#include <set>
 
 namespace mb2::desktop::cleanup {
 [[nodiscard]] bool eligible(const mega_service::UploadItem& item);
@@ -11,10 +12,12 @@ namespace mb2::desktop::cleanup {
 using Keep = std::shared_ptr<std::atomic_bool>;
 enum class Phase { waiting, hashing, cutting, written, checking, ready };
 using Progress = std::function<void(const mega_service::UploadItem&, Phase, double)>;
+using Ready = std::function<void(size_t, const mega_service::UploadItem&)>;
 struct PendingParts;
 using Pending = std::shared_ptr<PendingParts>;
 [[nodiscard]] Pending prepare(mega_service::UploadPlan& plan, bool split, bool removeOriginal,
-                              bool removeUploaded, core::StopToken stop, const Progress& progress = {}, const Keep& keep = {});
+                              bool removeUploaded, core::StopToken stop, const Progress& progress = {}, const Keep& keep = {},
+                              const Ready& ready = {}, const std::set<size_t>& delivered = {});
 void accept(const Pending& pending);
 [[nodiscard]] bool removePublished(const mega_service::UploadItem& item, bool confirmed,
                                     core::StopToken stop);

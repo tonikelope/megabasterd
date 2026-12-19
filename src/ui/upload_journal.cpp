@@ -383,6 +383,7 @@ struct UploadJournal::State {
         db::execute(handle(), "PRAGMA synchronous=FULL; PRAGMA secure_delete=ON; PRAGMA foreign_keys=ON;"
             "CREATE TABLE IF NOT EXISTS vault(id INTEGER PRIMARY KEY CHECK(id=1),key_id TEXT NOT NULL);"
             "CREATE TABLE IF NOT EXISTS pending_cuts(id TEXT PRIMARY KEY,data BLOB NOT NULL);"
+            "CREATE TABLE IF NOT EXISTS cut_jobs(batch TEXT REFERENCES pending_cuts(id) ON DELETE CASCADE,job TEXT,PRIMARY KEY(batch,job));"
             "CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, position INTEGER NOT NULL,"
             " started INTEGER NOT NULL DEFAULT 0 CHECK(started IN(0,1)), data BLOB NOT NULL);"
             "CREATE INDEX IF NOT EXISTS jobs_position ON jobs(position);"
@@ -548,6 +549,12 @@ std::vector<SplitDraft> UploadJournal::cuts()
             if (frozen) draft.frozen.insert(id);
         }
         require(in.atEnd());
+        auto sent = db::prepare(state_->handle(), "SELECT job FROM cut_jobs WHERE batch=?");
+        db::bindText(sent.get(), 1, view(batch));
+        int status;
+        while ((status = sqlite3_step(sent.get())) == SQLITE_ROW)
+            draft.delivered.insert(QByteArray::fromStdString(db::readText(sent.get(), 0)));
+        require(status == SQLITE_DONE && size_t(draft.delivered.size()) < draft.records.size());
     }
     require(result == SQLITE_DONE);
     return drafts;
@@ -572,12 +579,19 @@ void UploadJournal::forgetCut(const QByteArray& id)
 }
 
 void UploadJournal::append(const std::vector<UploadRecord>& entries, const QSet<QByteArray>& frozen,
-                           const QByteArray& replaceStarted, const QByteArray& finishedCut)
+                           const QByteArray& replaceStarted, const QByteArray& finishedCut, const QByteArray& partialCut)
 {
     if (entries.empty()) return;
     std::lock_guard lock(state_->mutex);
     auto* handle = state_->handle();
     db::Transaction tx(handle);
+    if (!partialCut.isEmpty()) {
+        require(entries.size() == 1 && finishedCut.isEmpty());
+        auto mark = db::prepare(handle, "INSERT INTO cut_jobs(batch,job) VALUES(?,?)");
+        db::bindText(mark.get(), 1, view(partialCut));
+        db::bindText(mark.get(), 2, view(entries.front()->id));
+        done(mark.get());
+    }
     if (!finishedCut.isEmpty()) deleteCut(handle, finishedCut);
     // Retrying before a restart can encounter the previous attempt if history
     // failed. Retire only that started job, atomically with its replacement.

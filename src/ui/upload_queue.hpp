@@ -197,7 +197,7 @@ private:
     QHash<const void*, QHash<quint64, qint64>> cuttingBytes_;
     UploadStart reserveParts(const void* batch, const std::vector<mega_service::UploadItem>& items,
                       const QList<AccountController*>& accounts, bool cloudRoot, bool share,
-                      bool removeOriginal, bool removeUploaded);
+                      bool removeOriginal, bool removeUploaded, cleanup::Ready& ready);
     core::StopSource inspectionStop_;
     bool inspecting_ = false;
     QString selectionText_;

@@ -39,7 +39,8 @@ void rollback(const std::vector<CreatedGroup>& groups) noexcept {
 }
 
 bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool removeOriginal,
-               bool removeUploaded, core::StopToken stop, CreatedGroup& created, const Progress& progress, const Keep& keep) {
+               bool removeUploaded, core::StopToken stop, CreatedGroup& created, const Progress& progress, const Keep& keep,
+               UploadItem* base, const Ready& ready, const std::set<size_t>& delivered) {
     auto& first = *parts.front();
     const auto original = detail::fileVersion(path);
     if (original.empty() || !uploadSelectionUnchanged(first, stop)) return false;
@@ -121,93 +122,10 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
     created.original = original;
     created.pieces.reserve(parts.size());
     qint64 cursor = 0;
-    for (auto* item : parts) {
-        const auto& part = item->part;
-        if (stop.stop_requested() || (removeOriginal &&
-            (part.offset != cursor || part.count != static_cast<int>(parts.size())))) return false;
-        const auto dest = name + QString::fromStdString(part.suffix());
-        if (QFileInfo::exists(dest) || QFileInfo(dest).isSymLink()) return false;
-        const auto number = QString::number(part.index);
-        QFile output(stage.filePath(number));
-        const auto local = fs::path(output.fileName().toStdU16String());
-        qint64 written = 0;
-        if (files.contains(number)) {
-            const auto entry = files.value(number).toMap();
-            // An unclean exit leaves the active part without a final change stamp.
-            // A preallocated length is only an upper bound, never proof of progress.
-            const auto active = entry.value("active").toByteArray();
-            written = active.isEmpty() ? entry.value("bytes").toLongLong() : QFileInfo(output).size();
-            const auto version = detail::fileVersion(local);
-            if (version.empty() || (active.isEmpty() && version != entry.value("version").toByteArray().toStdString()) ||
-                written < 0 || written > part.bytes || fs::hard_link_count(local) != 1 ||
-                !output.open(QIODevice::ReadWrite | QIODevice::ExistingOnly | QIODevice::Unbuffered) ||
-                (!active.isEmpty() && detail::fileIdentity(output) != active.toStdString()) ||
-                output.size() < written || output.size() > part.bytes || !source.seek(part.offset)) return false;
-            for (qint64 offset = 0; offset < written;) {
-                if (stop.stop_requested()) return false;
-                const auto n = std::min<qint64>(written - offset, data.size());
-                if (source.read(data.data(), n) != n || output.read(compare.data(), n) != n) return false;
-                if (std::memcmp(data.data(), compare.data(), size_t(n))) {
-                    if (active.isEmpty()) return false;
-                    written = offset;
-                    if (!output.seek(offset)) return false;
-                    break;
-                }
-                offset += n;
-                if (progress) progress(*item, Phase::checking, double(offset) / written);
-            }
-        } else if (!output.open(QIODevice::WriteOnly | QIODevice::NewOnly | QIODevice::Unbuffered)) return false;
-        const auto remember = qScopeGuard([&] {
-            if (output.isOpen()) {
-                if (keep && keep->load()) (void)detail::FileReader::flush(output, true);
-                output.close();
-            }
-            files.insert(number, QVariantMap{{"bytes", written},
-                {"version", QByteArray::fromStdString(detail::fileVersion(local))}});
-        });
-        if (written < part.bytes) {
-            const auto id = detail::fileIdentity(output);
-            if (id.empty()) return false;
-            files.insert(number, QVariantMap{{"active", QByteArray::fromStdString(id)}});
-            if (!persist()) return false;
-        }
-        if (progress && written < part.bytes) progress(*item, Phase::cutting, double(written) / part.bytes);
-        for (auto& pos = written; pos < part.bytes;) {
-            if (stop.stop_requested()) return false;
-            auto n = reader.tryClone(output, part.offset + pos, pos, part.bytes - pos, part.bytes);
-            if (!n) {
-                n = std::min<qint64>(part.bytes - pos, data.size());
-                if (!reader.copy(output, part.offset + pos, pos, data.data(), n)) return false;
-            }
-            pos += n;
-            if (progress) progress(*item, Phase::cutting, double(pos) / part.bytes);
-        }
-        if (!detail::FileReader::flush(output, true) || output.size() != part.bytes) return false;
-        output.close();
-        if (output.error() != QFileDevice::NoError) return false;
-        if (progress) progress(*item, Phase::written, 1);
-        cursor += part.bytes;
-    }
-    if ((removeOriginal && cursor != source.size()) || detail::fileVersion(path) != original) return false;
-    for (auto* item : parts) {
-        const auto part = item->part;
-        if (removeOriginal) {
-            if (progress) progress(*item, Phase::checking, 0);
-            QFile verify(stage.filePath(QString::number(part.index)));
-            if (!verify.open(QIODevice::ReadOnly) || !source.seek(part.offset)) return false;
-            for (qint64 pos = 0; pos < part.bytes;) {
-                if (stop.stop_requested()) return false;
-                const auto n = std::min<qint64>(part.bytes - pos, data.size());
-                if (source.read(data.data(), n) != n || verify.read(compare.data(), n) != n ||
-                    std::memcmp(data.constData(), compare.constData(), static_cast<std::size_t>(n))) return false;
-                pos += n;
-                if (progress) progress(*item, Phase::checking, double(pos) / part.bytes);
-            }
-        }
-        if (removeOriginal && progress) progress(*item, Phase::ready, 1);
-    }
-    if (stop.stop_requested() || detail::fileVersion(path) != original) return false;
-    for (auto* item : parts) {
+    auto verified = created.pieces;
+    bool completeSet = true;
+    const auto publish = [&](UploadItem* item) {
+        const auto slot = size_t(item - base);
         const auto part = item->part;
         const auto dest = name + QString::fromStdString(part.suffix());
         const auto piece = fs::path(dest.toStdU16String());
@@ -222,10 +140,116 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
         item->source = piece;
         item->part = {part.bytes, 0, part.bytes, 1, 1, fs::last_write_time(piece)};
         if (removeUploaded) item->removeVersion = id;
+        if (removeOriginal) verified.emplace_back(piece, id);
+        // Keep the last piece for the final capacity check and source retirement.
+        if (ready && item != parts.back()) {
+            if (!detail::syncParent(path)) return false;
+            ready(slot, *item);
+            created.pieces.pop_back();
+        }
+        return true;
+    };
+    for (auto* item : parts) {
+        const auto part = item->part;
+        if (stop.stop_requested() || (removeOriginal &&
+            (part.offset != cursor || part.count != static_cast<int>(parts.size())))) return false;
+        const auto slot = size_t(item - base);
+        if (delivered.contains(slot)) {
+            cursor += part.bytes;
+            completeSet = false;
+            continue;
+        }
+        const auto dest = name + QString::fromStdString(part.suffix());
+        if (QFileInfo::exists(dest) || QFileInfo(dest).isSymLink()) return false;
+        {
+            const auto number = QString::number(part.index);
+            QFile output(stage.filePath(number));
+            const auto local = fs::path(output.fileName().toStdU16String());
+            qint64 written = 0;
+            if (files.contains(number)) {
+                const auto entry = files.value(number).toMap();
+                // An unclean exit leaves the active part without a final change stamp.
+                // A preallocated length is only an upper bound, never proof of progress.
+                const auto active = entry.value("active").toByteArray();
+                written = active.isEmpty() ? entry.value("bytes").toLongLong() : QFileInfo(output).size();
+                const auto version = detail::fileVersion(local);
+                if (version.empty() || (active.isEmpty() && version != entry.value("version").toByteArray().toStdString()) ||
+                    written < 0 || written > part.bytes || fs::hard_link_count(local) != 1 ||
+                    !output.open(QIODevice::ReadWrite | QIODevice::ExistingOnly | QIODevice::Unbuffered) ||
+                    (!active.isEmpty() && detail::fileIdentity(output) != active.toStdString()) ||
+                    output.size() < written || output.size() > part.bytes || !source.seek(part.offset)) return false;
+                for (qint64 offset = 0; offset < written;) {
+                    if (stop.stop_requested()) return false;
+                    const auto n = std::min<qint64>(written - offset, data.size());
+                    if (source.read(data.data(), n) != n || output.read(compare.data(), n) != n) return false;
+                    if (std::memcmp(data.data(), compare.data(), size_t(n))) {
+                        if (active.isEmpty()) return false;
+                        written = offset;
+                        if (!output.seek(offset)) return false;
+                        break;
+                    }
+                    offset += n;
+                    if (progress) progress(*item, Phase::checking, double(offset) / written);
+                }
+            } else if (!output.open(QIODevice::WriteOnly | QIODevice::NewOnly | QIODevice::Unbuffered)) return false;
+            const auto remember = qScopeGuard([&] {
+                if (output.isOpen()) {
+                    if (keep && keep->load()) (void)detail::FileReader::flush(output, true);
+                    output.close();
+                }
+                files.insert(number, QVariantMap{{"bytes", written},
+                    {"version", QByteArray::fromStdString(detail::fileVersion(local))}});
+            });
+            if (written < part.bytes) {
+                const auto id = detail::fileIdentity(output);
+                if (id.empty()) return false;
+                files.insert(number, QVariantMap{{"active", QByteArray::fromStdString(id)}});
+                if (!persist()) return false;
+            }
+            if (progress && written < part.bytes) progress(*item, Phase::cutting, double(written) / part.bytes);
+            for (auto& pos = written; pos < part.bytes;) {
+                if (stop.stop_requested()) return false;
+                auto n = reader.tryClone(output, part.offset + pos, pos, part.bytes - pos, part.bytes);
+                if (!n) {
+                    n = std::min<qint64>(part.bytes - pos, data.size());
+                    if (!reader.copy(output, part.offset + pos, pos, data.data(), n)) return false;
+                }
+                pos += n;
+                if (progress) progress(*item, Phase::cutting, double(pos) / part.bytes);
+            }
+            if (!detail::FileReader::flush(output, true) || output.size() != part.bytes) return false;
+            output.close();
+            if (output.error() != QFileDevice::NoError) return false;
+            if (progress) progress(*item, Phase::written, 1);
+            cursor += part.bytes;
+        }
+        if (removeOriginal) {
+            if (progress) progress(*item, Phase::checking, 0);
+            QFile verify(stage.filePath(QString::number(part.index)));
+            if (!verify.open(QIODevice::ReadOnly) || !source.seek(part.offset)) return false;
+            for (qint64 pos = 0; pos < part.bytes;) {
+                if (stop.stop_requested()) return false;
+                const auto n = std::min<qint64>(part.bytes - pos, data.size());
+                if (source.read(data.data(), n) != n || verify.read(compare.data(), n) != n ||
+                    std::memcmp(data.constData(), compare.constData(), static_cast<std::size_t>(n))) return false;
+                pos += n;
+                if (progress) progress(*item, Phase::checking, double(pos) / part.bytes);
+            }
+        }
+        if (removeOriginal && progress) progress(*item, Phase::ready, 1);
+        if (stop.stop_requested() || detail::fileVersion(path) != original) return false;
+        if (ready && !publish(item)) return false;
     }
-    if (removeOriginal) {
+    if ((removeOriginal && cursor != source.size()) || detail::fileVersion(path) != original) return false;
+    if (!ready) {
+        for (auto* item : parts) {
+            if (delivered.contains(size_t(item - base))) continue;
+            if (stop.stop_requested() || !publish(item)) return false;
+        }
+    }
+    if (removeOriginal && completeSet) {
         if (!detail::syncParent(path)) return false;
-        first.retireOriginal = [path, original, verified = created.pieces] {
+        (ready ? *parts.back() : first).retireOriginal = [path, original, verified = std::move(verified)] {
             for (const auto& [piece, id] : verified) if (detail::fileVersion(piece) != id) return false;
             return detail::removeVersion(path, original);
         };
@@ -320,7 +344,8 @@ void accept(const Pending& pending) {
     if (pending) pending->groups.clear();
 }
 
-Pending prepare(UploadPlan& plan, bool split, bool removeOriginal, bool removeUploaded, core::StopToken stop, const Progress& progress, const Keep& keep) {
+Pending prepare(UploadPlan& plan, bool split, bool removeOriginal, bool removeUploaded, core::StopToken stop, const Progress& progress, const Keep& keep,
+                const Ready& ready, const std::set<size_t>& delivered) {
     if ((!split && !removeOriginal && !removeUploaded) || plan.error != PlanError::none) return {};
     std::map<fs::path, std::vector<UploadItem*>> groups;
     for (auto& item : plan.items) {
@@ -344,11 +369,21 @@ Pending prepare(UploadPlan& plan, bool split, bool removeOriginal, bool removeUp
     }
     if (groups.empty()) return {};
     auto pending = std::make_shared<PendingParts>();
+    auto sent = delivered;
+    Ready submit;
+    if (ready) submit = [&](size_t index, const UploadItem& file) {
+        sent.insert(index);
+        ready(index, file);
+    };
     for (auto& [path, parts] : groups) {
-        if (!split || !splitFile(path, parts, removeOriginal, removeUploaded, stop, pending->groups.emplace_back(), progress, keep)) {
+        if (!split || !splitFile(path, parts, removeOriginal, removeUploaded, stop, pending->groups.emplace_back(), progress, keep, plan.items.data(), submit, delivered)) {
             plan.error = stop.stop_requested() ? PlanError::cancelled : PlanError::unreadable;
             return {};
         }
+    }
+    if (!sent.empty()) {
+        size_t index = 0;
+        std::erase_if(plan.items, [&](const auto&) { return sent.contains(index++); });
     }
     return pending;
 }
