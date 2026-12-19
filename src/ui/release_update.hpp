@@ -17,14 +17,14 @@ ReleasePackage selectRelease(const QByteArray& json, const QString& current, con
 
 class ReleaseUpdate final : public QObject {
     Q_OBJECT
-    Q_PROPERTY(bool automatic READ automatic NOTIFY changed)
+    Q_PROPERTY(bool automatic READ automatic CONSTANT)
     Q_PROPERTY(QString state READ state NOTIFY changed)
     Q_PROPERTY(QString version READ version NOTIFY changed)
     Q_PROPERTY(int progress READ progress NOTIFY changed)
 public:
     ReleaseUpdate();
     ~ReleaseUpdate() override;
-    bool automatic() const { return !platform_.isEmpty() && !webOnly_; }
+    bool automatic() const { return !platform_.isEmpty(); }
     Q_INVOKABLE void openRelease() const;
     QString state() const { return state_; }
     QString version() const { return package_.version; }
@@ -44,7 +44,9 @@ private:
     void request(const QUrl& url);
     void checkWebRelease();
     void acceptReleaseRedirect(const QUrl& url);
-    bool webOnly_ = false;
+    void checkWebAsset(const QString& tag, const QString& version);
+    void checkWebSize(ReleasePackage candidate);
+    static QByteArray webDigest(const QByteArray& html, const QString& file);
     void unpack();
     void run(QString command, QStringList arguments, bool probe);
     QString platform_, target_, staged_, state_ = "idle";

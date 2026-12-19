@@ -46,7 +46,15 @@ struct ReleaseUpdateTest {
         const auto previous = QCoreApplication::applicationVersion();
         QCoreApplication::setApplicationVersion("1.2.3");
         ReleaseUpdate updater;
-        updater.platform_ = "Windows-x64";
+        updater.platform_.clear();
+        const QString file = "v1.2.4/MegaBasterd2-1.2.4-Windows-x64.zip";
+        const QByteArray anchor = "<li><a href=\"/tonikelope/megabasterd/releases/download/" + file.toUtf8() + "\">zip</a>";
+        const QByteArray digest = "<span>sha256:" + QByteArray(64, 'a') + "</span></li>";
+        const auto row = anchor + digest;
+        if (ReleaseUpdate::webDigest(row, file) != QByteArray::fromHex(QByteArray(64, 'a')) ||
+            !ReleaseUpdate::webDigest(row + row, file).isEmpty() ||
+            !ReleaseUpdate::webDigest(anchor + "</li><li>" + digest, file).isEmpty() ||
+            !ReleaseUpdate::webDigest(row, file + ".exe").isEmpty()) return false;
         const QString base = "https://github.com/tonikelope/megabasterd/releases/tag/";
         for (const auto& bad : QStringList{base + "1.2.4-beta", base + "1.2.4?x", "https://example.org/tag/1.2.4"}) {
             updater.acceptReleaseRedirect(QUrl(bad));

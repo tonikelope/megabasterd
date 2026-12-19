@@ -21,6 +21,22 @@
 #endif
 
 namespace mb2::desktop {
+static QString releaseFile(const QString& version, const QString& platform)
+{
+    return platform == "Windows-x64-Setup"
+        ? QString("MegaBasterd2-%1-Windows-x64-Setup.exe").arg(version)
+        : QString("MegaBasterd2-%1-%2.zip").arg(version, platform.isEmpty() ? QStringLiteral("Windows-x64") : platform);
+}
+
+static void restrictAssetRedirects(QNetworkReply* reply)
+{
+    QObject::connect(reply, &QNetworkReply::redirected, reply, [reply](const QUrl& to) {
+        if (to.scheme() == "https" && to.host() == "release-assets.githubusercontent.com" &&
+            to.port(443) == 443 && to.userInfo().isEmpty()) reply->redirectAllowed();
+        else reply->abort();
+    });
+}
+
 ReleasePackage selectRelease(const QByteArray& json, const QString& current, const QString& platform)
 {
     const auto doc = QJsonDocument::fromJson(json);
@@ -36,9 +52,7 @@ ReleasePackage selectRelease(const QByteArray& json, const QString& current, con
         const auto version = stable.match(tag).captured(1);
         const auto number = QVersionNumber::fromString(version);
         if (version.isEmpty() || number <= latest) continue;
-        const auto file = platform == "Windows-x64-Setup"
-            ? QString("MegaBasterd2-%1-Windows-x64-Setup.exe").arg(version)
-            : QString("MegaBasterd2-%1-%2.zip").arg(version, platform.isEmpty() ? QStringLiteral("Windows-x64") : platform);
+        const auto file = releaseFile(version, platform);
         for (const auto& value : row["assets"].toArray()) {
             const auto asset = value.toObject();
             if (asset["name"].toString() != file || asset["state"].toString() != "uploaded") continue;
@@ -102,7 +116,6 @@ void ReleaseUpdate::setState(QString state)
 void ReleaseUpdate::check()
 {
     if (active_ || child_ || state_ == "installing" || state_ == "ready") return;
-    webOnly_ = false;
     package_ = {};
     request(QUrl("https://api.github.com/repos/tonikelope/megabasterd/releases?per_page=30"));
 }
@@ -135,9 +148,71 @@ void ReleaseUpdate::acceptReleaseRedirect(const QUrl& url)
     const auto current = QVersionNumber::fromString(QCoreApplication::applicationVersion());
     if (!match.hasMatch() || current.isNull()) return setState("error");
     if (QVersionNumber::fromString(match.captured(2)) <= current) return setState("current");
-    webOnly_ = true;
+    if (automatic()) return checkWebAsset(match.captured(1), match.captured(2));
     package_ = {match.captured(2), match.captured(1), {}, 0};
     setState("available");
+}
+
+QByteArray ReleaseUpdate::webDigest(const QByteArray& html, const QString& file)
+{
+    // Match the exact asset and digest in one GitHub-generated list item.
+    const auto anchor = QByteArray("<a href=\"/tonikelope/megabasterd/releases/download/") + file.toUtf8() + "\"";
+    const auto pos = html.indexOf(anchor);
+    if (pos < 0 || html.indexOf(anchor, pos + 1) >= 0) return {};
+    const auto end = html.indexOf("</li>", pos);
+    if (end < 0) return {};
+    const auto row = html.mid(pos, end - pos);
+    if (row.contains("<li ") || row.indexOf("<a href=", 8) >= 0) return {};
+    static const QRegularExpression digest(QStringLiteral(">sha256:([a-f0-9]{64})</span>"));
+    const auto text = QString::fromUtf8(row);
+    auto matches = digest.globalMatch(text);
+    if (!matches.hasNext()) return {};
+    const auto hex = matches.next().captured(1);
+    return matches.hasNext() ? QByteArray{} : QByteArray::fromHex(hex.toLatin1());
+}
+
+void ReleaseUpdate::checkWebAsset(const QString& tag, const QString& version)
+{
+    QNetworkRequest req(QUrl("https://github.com/tonikelope/megabasterd/releases/expanded_assets/" + tag));
+    req.setTransferTimeout(15000);
+    req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+    auto* reply = active_ = network_.get(req);
+    mb2::audit::monitor(reply, mb2::audit::Service::github);
+    connect(reply, &QNetworkReply::readyRead, reply, [reply] {
+        if (reply->bytesAvailable() > 4 * 1024 * 1024) reply->abort();
+    });
+    connect(reply, &QNetworkReply::finished, this, [this, reply, tag, version] {
+        active_ = nullptr;
+        reply->deleteLater();
+        if (reply->error() != QNetworkReply::NoError ||
+            reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 200) return setState("error");
+        const auto file = tag + "/" + releaseFile(version, platform_);
+        const auto digest = webDigest(reply->readAll(), file);
+        if (digest.size() != 32) return setState("error");
+        checkWebSize({version, file, digest, 0});
+    });
+}
+
+void ReleaseUpdate::checkWebSize(ReleasePackage candidate)
+{
+    QNetworkRequest req(QUrl("https://github.com/tonikelope/megabasterd/releases/download/" + candidate.file));
+    req.setTransferTimeout(15000);
+    req.setMaximumRedirectsAllowed(4);
+    req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::UserVerifiedRedirectPolicy);
+    auto* reply = active_ = network_.head(req);
+    mb2::audit::monitor(reply, mb2::audit::Service::github);
+    restrictAssetRedirects(reply);
+    connect(reply, &QNetworkReply::finished, this, [this, reply, candidate]() mutable {
+        active_ = nullptr;
+        reply->deleteLater();
+        const auto size = reply->header(QNetworkRequest::ContentLengthHeader).toLongLong();
+        if (reply->error() != QNetworkReply::NoError ||
+            reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 200 ||
+            size <= 0 || size > 512 * 1024 * 1024) return setState("error");
+        candidate.size = size;
+        package_ = std::move(candidate);
+        setState("available");
+    });
 }
 
 void ReleaseUpdate::openRelease() const
@@ -182,11 +257,8 @@ void ReleaseUpdate::request(const QUrl& url)
     req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::UserVerifiedRedirectPolicy);
     auto* reply = active_ = network_.get(req);
     mb2::audit::monitor(reply, mb2::audit::Service::github);
-    connect(reply, &QNetworkReply::redirected, this, [reply, downloading](const QUrl& to) {
-        if (downloading && to.scheme() == "https" && to.host() == "release-assets.githubusercontent.com")
-            reply->redirectAllowed();
-        else reply->abort();
-    });
+    if (downloading) restrictAssetRedirects(reply);
+    else connect(reply, &QNetworkReply::redirected, reply, [reply] { reply->abort(); });
     auto consume = [this, reply, downloading] {
         if (!downloading) return reply->bytesAvailable() <= 4 * 1024 * 1024;
         if (reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 200) return true;
