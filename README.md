@@ -46,9 +46,15 @@ Use an x86-64 Linux host with Docker. Build the Linux x64 ZIP from the same revi
 
 Use macOS 14 or later with Xcode and Homebrew. The build targets the Mac's native architecture and writes to `out/macos-arm64/` or `out/macos-x86_64/`.
 
+### Extra build help
 [Build options, package verification and troubleshooting](docs/build.md)
 
 </div>
+
+<p align="center">
+<img width="411" height="90" alt="coffee" src="https://github.com/user-attachments/assets/0ff8dfae-0805-42bc-8058-f41b924f3c33" />
+<img width="200" height="200" alt="ethereum_toni" src="https://github.com/user-attachments/assets/a6e5a722-b82e-46ef-b410-b32c6b283e50" />
+</p>
 
 <h2 align="center">Credits</h2>
 
