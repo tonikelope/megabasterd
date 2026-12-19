@@ -47,7 +47,7 @@ From your computer, run `ssh -N -L 5800:127.0.0.1:5800 user@nas` with your SSH l
 
 Set TZ=Europe/Madrid in docker/.env and recreate the container to use that time zone in diagnostic timestamps. The default is UTC.
 
-On Linux SMB/CIFS destinations, downloads use local profile cache space for incomplete files, then copy verified data to the share before final publication. Allow room for active downloads on the profile volume or choose a separate local temporary folder in Settings. The share must support exclusive rename or hard links.
+On Linux SMB/CIFS destinations, downloads use local profile cache space for incomplete files, then copy verified data to the share before final publication. Allow room for active downloads on the profile volume or choose a separate local temporary folder in Settings. The share must support exclusive rename or hard links. Keep it mounted before starting or resuming downloads. If a mount changes during transfer, reconnect it before retrying. Linux keeps resumable blocks under `$XDG_CACHE_HOME/megabasterd2` (normally `~/.cache/megabasterd2`) when staging automatically for SMB.
 
 New profiles default to `/downloads` when the mount is writable. For an existing profile, check Settings → Downloads. The folder button opens PCManFM inside the browser desktop. To access files from another device, share the host downloads directory through your NAS. Put upload sources in `docker/uploads` on the host and select them under `/uploads` (read-only). File pickers browse the container, not the browser device.
 

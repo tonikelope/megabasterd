@@ -2060,7 +2060,8 @@ void TransferController::startNext()
                 break;
             case Status::temporaryUnavailable:
                 detail = tr("Temporary folder unavailable. Check %1 and retry.")
-                    .arg(QDir::toNativeSeparators(QString::fromStdU16String(job.temporaryFolder.u16string())));
+                    .arg(QDir::toNativeSeparators(job.temporaryFolder.empty() ? QFileInfo(QString::fromStdU16String(path.u16string())).absolutePath() :
+                        QString::fromStdU16String(job.temporaryFolder.u16string())));
                 QMetaObject::invokeMethod(this, [this, pos, job = std::move(job), reason = std::move(detail)]() mutable {
                     finish(pos.row(), State::locked, std::move(reason), std::move(job));
                 }, Qt::QueuedConnection);

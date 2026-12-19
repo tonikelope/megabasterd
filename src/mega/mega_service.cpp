@@ -47,8 +47,7 @@
 
 #ifndef _WIN32
 #ifdef __linux__
-#include <sys/vfs.h>
-#include <cstdlib>
+#include "mega/linux_staging.hpp"
 #endif
 #include <sys/stat.h>
 #include <unistd.h>
@@ -342,6 +341,11 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
             !fs::is_directory(*temporaryFolder, ec) || ec) return {Status::temporaryUnavailable};
         parent = *temporaryFolder;
     }
+#ifdef __linux__
+    // Bind publication to the same mounted share that we validated at admission.
+    const linux_io::Destination mount(destination.parent_path());
+    if (!mount.valid()) return {Status::unsafeDestination};
+#endif
     parent = detail::checkpointParent(parent);
     if (parent.empty()) return {Status::temporaryUnavailable};
     const auto stage = resume ? resume(parent) : temporary.emplace(parent).path();
@@ -362,6 +366,17 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
         fs::file_size(stagedPath, error) != static_cast<std::uintmax_t>(result.bytes) || error) {
         return {Status::sdkError, mega::MegaError::API_EWRITE};
     }
+#ifdef __linux__
+    if (mount.network()) {
+        if (!mount.matches(destination.parent_path()))
+            return {Status::sdkError, mega::MegaError::API_EWRITE};
+        // An open directory handle keeps a lazy unmount from redirecting the copy
+        // into the local directory underneath the share.
+        auto published = detail::copyAndPublish(stagedPath, mount.pinned() / destination.filename(), stop, std::move(result));
+        if (published.status == Status::success) published.path = destination;
+        return published;
+    }
+#endif
     if (const auto publishError = detail::publishWithoutReplacement(stagedPath, destination)) {
         if ((custom || parent != destination.parent_path()) && publishError == std::errc::cross_device_link)
             return detail::copyAndPublish(stagedPath, destination, stop, std::move(result));
@@ -521,31 +536,10 @@ std::error_code detail::publishByLink(const fs::path& staged, const fs::path& de
 
 fs::path detail::checkpointParent(const fs::path& parent) {
 #ifdef __linux__
-    // CIFS may synthesize ownership and modes even after mkdir(0700).
-    // Keep journals and resumable plaintext on a private local volume.
-    const auto smb = [](const struct statfs& volume) {
-        const auto type = static_cast<unsigned int>(volume.f_type);
-        return type == 0xff534d42U || type == 0xfe534d42U;
-    };
-    struct statfs volume{};
-    if (::statfs(parent.c_str(), &volume) != 0) return {};
-    if (smb(volume)) {
-        const auto* xdg = std::getenv("XDG_CACHE_HOME");
-        const auto* home = std::getenv("HOME");
-        fs::path cache;
-        if (xdg && *xdg == '/') cache = xdg;
-        else if (home && *home == '/') cache = fs::path(home) / ".cache";
-        else return {};
-        cache /= "megabasterd2";
-        std::error_code ec;
-        fs::create_directories(cache, ec);
-        if (ec) return {};
-        const auto local = fs::canonical(cache, ec);
-        if (ec || ::statfs(local.c_str(), &volume) != 0 || smb(volume)) return {};
-        return local;
-    }
-#endif
+    return linux_io::workspace(parent);
+#else
     return parent;
+#endif
 }
 
 bool detail::createPrivateDirectory(const fs::path& path) {
@@ -576,7 +570,7 @@ FileResult detail::copyAndPublish(const fs::path& source, const fs::path& destin
     std::ifstream input(source, std::ios::binary);
 #if defined(__linux__)
     // A share may ignore directory modes. Never truncate an entry planted there.
-    std::ofstream output(staged, std::ios::binary | std::ios::out | std::ios::noreplace);
+    linux_io::Output output(staged);
 #else
     std::ofstream output(staged, std::ios::binary | std::ios::out);
 #endif

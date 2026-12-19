@@ -14,6 +14,9 @@
 #endif
 #include <windows.h>
 #else
+#ifdef __linux__
+#include "mega/linux_staging.hpp"
+#endif
 #include <sys/stat.h>
 #include <unistd.h>
 #endif
@@ -83,6 +86,16 @@ fs::path Checkpoint::open(const fs::path& parent, std::string_view id, bool sdk)
 {
     if (!validId(id)) return {};
     auto folder = location(parent, id);
+#ifdef __linux__
+    // A previous SMB attempt may still own verified blocks even when the
+    // share has disappeared and its mount point now looks like a local disk.
+    const auto cache = mega_service::linux_io::cachePath();
+    if (!cache.empty() && cache != parent) {
+        std::error_code ec;
+        const auto previous = location(cache, id);
+        if (previous != folder && fs::is_directory(previous, ec) && !fs::equivalent(cache, parent, ec)) return {};
+    }
+#endif
     const auto path = folder / "chunks";
     ledger_.setFileName(path);
     if (mega_service::detail::createPrivateDirectory(folder)) {
@@ -147,6 +160,15 @@ Workspace lookup(const fs::path& destination, std::string_view id, const fs::pat
     std::error_code ec;
     const bool custom = !temporaryFolder.empty();
     if (custom && !core::validTemporaryFolder(temporaryFolder)) return Workspace::unavailable;
+#ifdef __linux__
+    // Cleanup and retry must not lose local receipts on an offline share.
+    const auto cache = mega_service::linux_io::cachePath();
+    if (!cache.empty()) {
+        folder = location(cache, id);
+        if (owned(folder, id)) return Workspace::owned;
+        if (owned(folder, id, true)) return Workspace::sdk;
+    }
+#endif
     const auto parent = fs::canonical(custom ? temporaryFolder : destination.parent_path(), ec);
     // Keep a cleanup request if the user has disconnected the temporary drive.
     if (custom && (ec || parent != temporaryFolder)) return Workspace::unavailable;
