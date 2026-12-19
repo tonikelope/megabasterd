@@ -9569,6 +9569,10 @@ int main(int argc, char* argv[])
                            marked == QSet<QString>{"Manual.pdf", "Datos.zip", "Paisaje.jpg"};
                 };
                 if (!checkProviderPlacement()) return fail("Provider marks missing or misplaced in downloads");
+                const auto* group = visibleChild(visibleChild, quickWindow->contentItem(), "downloadFolderHeader");
+                if (!group || group->property("members").toInt() != 1 ||
+                    !group->property("section").toString().endsWith("/Fotos"))
+                    return fail("Missing full-folder download header");
                 if (!quickWindow->grabWindow().save(output.filePath("providers-spanish.png"))) return fail("No provider image");
                 controller.cancelDownloads();
                 if (!waitForIdle(controller) || controller.history()->rowCount() != 3) {
@@ -9603,8 +9607,37 @@ int main(int argc, char* argv[])
                 window->setProperty("page", 0);
                 controller.dismissFinished(1);
                 controller.clearHistory();
-                controller.suspendAll(false);
                 if (!waitForIdle(controller)) return fail("Could not clear the provider fixture");
+                const QByteArray folderSource("https://mega.nz/folder/AAAAAAAA#AAAAAAAAAAAAAAAAAAAAAA");
+                if (!controller.enqueueFolder(QUrl::fromLocalFile(directory.path()), {
+                        {1, "Trip/a.jpg", 1, folderSource, true},
+                        {2, "Trip/Photos/b.jpg", 2, folderSource, true},
+                        {3, "Partial/one.txt", 1, folderSource, false}}, false) || !waitForIdle(controller))
+                    return fail("Could not prepare nested download fixture");
+                settle();
+                auto* grouped = controller.downloads();
+                const auto folderRole = grouped->roleNames().key("folderRoot");
+                const auto memberRole = grouped->roleNames().key("folderMember");
+                const auto rootName = grouped->index(0, 0).data(folderRole).toString();
+                int visibleHeaders = 0;
+                const auto checkHeaders = [&](auto& visit, QQuickItem* item) -> void {
+                    if (!item->isVisible()) return;
+                    if (item->objectName() == "downloadFolderName") ++visibleHeaders;
+                    for (auto* child : item->childItems()) visit(visit, child);
+                };
+                checkHeaders(checkHeaders, quickWindow->contentItem());
+                if (visibleHeaders != 1 || !rootName.endsWith("/Trip") || grouped->index(1, 0).data(folderRole).toString() != rootName ||
+                    !grouped->index(2, 0).data(folderRole).toString().isEmpty() ||
+                    grouped->index(1, 0).data(memberRole).toString() != "Photos/b.jpg" ||
+                    controller.folderFiles(rootName) != 2 ||
+                    !quickWindow->grabWindow().save(output.filePath("nested-downloads.png")))
+                    return fail("Nested downloads lost their folder or absorbed a partial selection");
+                controller.cancelDownloads();
+                if (!waitForIdle(controller)) return fail("Download group cancellation did not settle");
+                controller.dismissFinished(1);
+                controller.clearHistory();
+                controller.suspendAll(false);
+                if (!waitForIdle(controller)) return fail("Could not clear the nested folder fixture");
                 auto* progressTabs = window->findChild<QObject*>("transferTabs");
                 if (!progressTabs) return fail("No progress tabs");
                 const auto verifyBars = [&](bool upload) {

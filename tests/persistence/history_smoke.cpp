@@ -198,7 +198,7 @@ void verifyFrozen(const fs::path& filename)
         require(waits.size() == 1 && waits[0].scope == a && waits[0].status == 509 &&
                 waits[0].untilMs == 1800000001000LL && waits[0].attempts == 2 &&
                 store.loadWaits(1800000001000LL).empty(), "Download waits did not survive restart or expire");
-        require(store.prepareDownload(a, target, DownloadRoute::standard, true, true) &&
+        require(store.prepareDownload(a, target, DownloadRoute::standard, true, true, {}, {}, DownloadOrigin::folder, false, 2) &&
                 store.setDownloadReady(a) && store.updateDownloadSchedule(a, {true, true, true}) &&
                 store.prepareDownload(b, target, DownloadRoute::standard, false, true) &&
                 store.prepareDownload(c, target, DownloadRoute::authorizedProxies, false, true) &&
@@ -207,7 +207,8 @@ void verifyFrozen(const fs::path& filename)
     }
     TransferStore reopened(filename);
     auto rows = reopened.downloads();
-    require(rows.size() == 3 && rows[0].privateNode && rows[0].schedule == DownloadSchedule{true, true, true} &&
+    require(rows.size() == 3 && rows[0].privateNode && rows[0].folderDepth == 2 && !rows[1].folderDepth &&
+            rows[0].schedule == DownloadSchedule{true, true, true} &&
             rows[1].schedule.frozen && rows[2].schedule == DownloadSchedule{true, false}, "Lost hold type");
     require(!reopened.unfreezeDownloads({a, "invalid"}) && reopened.downloads()[0].schedule.frozen,
             "Incomplete unfreeze was not rolled back");

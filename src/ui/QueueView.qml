@@ -1253,6 +1253,63 @@ ColumnLayout {
         Layout.minimumHeight: 40
         rowHeight: 90
         model: view.transfers.downloads
+        // Sections keep each file virtualized and preserve proxy/source row mapping.
+        section.property: "folderRoot"
+        section.criteria: ViewSection.FullString
+        section.delegate: Rectangle {
+            id: group
+            required property string section
+            objectName: section.length ? "downloadFolderHeader" : ""
+            width: downloadResults.width
+            height: section.length ? 54 : 0
+            // ListView manages section item visibility when recycling headers.
+            // Keep the content hidden for ordinary files even if Qt shows the wrapper.
+            clip: true
+            radius: 8
+            color: view.colors.input
+            property int members: section.length ? view.transfers.folderFiles(section) : 0
+            property string rate: section.length ? view.transfers.folderSpeed(section) : ""
+            function refresh() {
+                if (!section.length) return
+                members = view.transfers.folderFiles(section)
+                rate = view.transfers.folderSpeed(section)
+            }
+            onSectionChanged: refresh()
+            Connections {
+                target: view.transfers
+                enabled: group.visible && group.section.length > 0
+                function onQueueChanged() { group.refresh() }
+                function onThroughputChanged() { group.rate = view.transfers.folderSpeed(group.section) }
+            }
+            RowLayout {
+                visible: group.section.length > 0
+                anchors.fill: parent
+                anchors.leftMargin: 12
+                anchors.rightMargin: 20
+                spacing: 12
+                TransferBadge { colors: view.colors; origin: 3 }
+                Label {
+                    objectName: "downloadFolderName"
+                    text: group.section.split("/").pop()
+                    textFormat: Text.PlainText
+                    color: view.colors.text
+                    font.weight: Font.DemiBold
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    elide: Text.ElideMiddle
+                    HoverHandler { id: folderHover }
+                    ToolTip.visible: folderHover.hovered
+                    ToolTip.text: group.section
+                }
+                Label {
+                    text: qsTranslate("mb2::desktop::AccountController", "Files") + " · " + group.members
+                    visible: group.width > 520
+                    color: view.colors.muted
+                    font.pixelSize: 13
+                }
+                Label { text: group.rate; color: view.colors.download; font.weight: Font.DemiBold }
+            }
+        }
         // Measure the live delegates only. Buttons and translated retry labels vary
         // by result. Keep one shared trailing edge without reserving empty columns.
         readonly property real actionWidth: {
@@ -1270,6 +1327,9 @@ ColumnLayout {
                 view.transfers.moveTransfer(view.transfers.sourceRow(a, 1),
                                             view.transfers.sourceRow(b, 1))
             required property int downloadOrigin
+            required property string folderRoot
+            required property string folderMember
+            readonly property bool grouped: folderRoot.length > 0
             required property string downloadDirectory
             function sourceIndex() { return downloadResults.visible ? view.transfers.sourceRow(index, 1) : -1 }
             required property bool canCopyOriginal
@@ -1289,9 +1349,21 @@ ColumnLayout {
             required property bool canSchedule
             required property bool queueHeld
             required property bool queuePrioritized
+            Rectangle {
+                visible: row.grouped
+                anchors.left: parent.left
+                anchors.leftMargin: 28
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width - 40
+                height: parent.height - 6
+                color: row.colors.input
+                border.color: row.colors.line
+                radius: 8
+            }
             RowLayout {
+                anchors.leftMargin: row.grouped ? 36 : 0
                 anchors.fill: parent
-                anchors.rightMargin: 12
+                anchors.rightMargin: row.grouped ? 22 : 12
                 spacing: 10
                 Item {
                     Layout.preferredWidth: 20
@@ -1310,11 +1382,13 @@ ColumnLayout {
                     colors: view.colors
                     up: false
                     done: false
+                    visible: !row.grouped
                     objectName: "resultBadge" + row.index
                     origin: row.downloadOrigin
                 }
+                AppIcon { visible: row.grouped; symbol: "document"; ink: view.colors.muted; scale: 0.8 }
                 Details {
-                    title: row.fileName
+                    title: row.folderMember
                     origin: row.downloadOrigin
                     sizeLabel: row.transferSize
                     proxies: row.proxyCount

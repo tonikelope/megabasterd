@@ -56,7 +56,7 @@ namespace mb2::desktop {
 namespace {
 
 enum Role { FileName = Qt::UserRole + 1, TransferStatus, TransferDetail, CanCancel, TransferProgress,
-            CanRetry, CanSchedule, QueueHeld, QueuePrioritized, Active, Suspended, Rate, Remaining, SlotLimit, CanCopy, DirectionRole, CanDismiss, DownloadDirectory, RetryResult, CanReconnect, Completed, UploadDestination, Origin, FileOperationFailed, ResultLabel, ResultId, QueueDirection, TransferSize, ProxyCount };
+            CanRetry, CanSchedule, QueueHeld, QueuePrioritized, Active, Suspended, Rate, Remaining, SlotLimit, CanCopy, DirectionRole, CanDismiss, DownloadDirectory, RetryResult, CanReconnect, Completed, UploadDestination, Origin, FileOperationFailed, ResultLabel, ResultId, QueueDirection, TransferSize, ProxyCount, FolderRoot, FolderMember };
 constexpr std::size_t queueCapacity = persistence::TransferStore::maxQueueRows;
 constexpr std::size_t historyPageSize = 250;
 
@@ -676,6 +676,10 @@ QVariant TransferController::data(const QModelIndex& index, int role) const
     case FileName:
         return row.fileName;
     case Origin: return static_cast<int>(row.origin);
+    case FolderRoot: return row.folderRoot;
+    case FolderMember:
+        return row.folderRoot.isEmpty() ? row.fileName :
+            QDir::fromNativeSeparators(row.downloadTarget).mid(row.folderRoot.size() + 1);
     case Completed: return row.state == State::complete;
     case QueueDirection:
         if (row.upload) return row.reportCleared ? QString{} : QStringLiteral("up");
@@ -772,7 +776,10 @@ QVariant TransferController::data(const QModelIndex& index, int role) const
 
 QHash<int, QByteArray> TransferController::roleNames() const
 {
-    return transferRoles();
+    auto roles = transferRoles();
+    roles.insert(FolderRoot, "folderRoot");
+    roles.insert(FolderMember, "folderMember");
+    return roles;
 }
 
 bool TransferController::systemDark() const
@@ -939,7 +946,7 @@ bool TransferController::destinationInUse(const QString& path) const
 }
 
 void TransferController::appendDownload(QString path, QByteArray link, bool proxy, QPersistentModelIndex previous, bool wholeFolder,
-                                         std::shared_ptr<InboxBatch> inbox, std::string inboxId)
+                                         std::shared_ptr<InboxBatch> inbox, std::string inboxId, int folderDepth)
 {
     const auto row = rowCount();
     const auto id = inbox ? std::move(inboxId) : QUuid::createUuid().toRfc4122().toHex().toStdString();
@@ -968,6 +975,7 @@ void TransferController::appendDownload(QString path, QByteArray link, bool prox
     using Source = persistence::DownloadOrigin;
     added.origin = wholeFolder ? Source::folder : source.starts_with(folderTag) ? Source::selection :
         (source.starts_with(DownloadScope::unresolved) || megacrypter::accepts(source)) ? Source::crypter : Source::mega;
+    if (wholeFolder) added.groupFolder(previous.isValid() ? rows_.at(previous.row()).folderDepth : folderDepth);
     added.temporarySource = std::make_shared<platform::Secret>(
         std::as_bytes(std::span<const char>{link.constData(), static_cast<std::size_t>(link.size())}));
     endInsertRows();
@@ -1057,7 +1065,7 @@ bool TransferController::queueFiles(const QUrl& directory, const QVector<FolderI
         const auto inboxId = inbox ? inbox->entryId(file.source, file.handle) : std::string{};
         if (usesAccount(file))
             sealed = account.wrap(sealed);
-        appendDownload(targets.at(targetIndex++), std::move(sealed), proxy, {}, file.wholeFolder, inbox, inboxId);
+        appendDownload(targets.at(targetIndex++), std::move(sealed), proxy, {}, file.wholeFolder, inbox, inboxId, file.depth);
     }
     emit queueChanged();
     return true;
@@ -1488,7 +1496,7 @@ void TransferController::prepareDownload(int row, std::string id, QString path, 
                                : std::filesystem::path{};
     storagePool_.start(QRunnable::create([this, pos = QPersistentModelIndex{index(row)}, id = std::move(id), path = std::move(path),
                                           link = std::move(link), persist, route, previous, prior, frozen, inbox, origin = rows_[row].origin,
-                                          directFirst = rows_[row].directFirst, folder = std::move(folder)]() mutable {
+                                          depth = rows_[row].folderDepth, directFirst = rows_[row].directFirst, folder = std::move(folder)]() mutable {
         bool stored = false;
         bool duplicate = false;
         std::string resumeId;
@@ -1498,7 +1506,7 @@ void TransferController::prepareDownload(int row, std::string id, QString path, 
                 persistence::TransferStore store{historyPath_};
                 duplicate = inbox && store.acceptedDownload(id);
                 if (!duplicate && store.prepareDownload(id, std::filesystem::path{path.toStdU16String()}, route,
-                                          text.starts_with(PrivateDownloadItem::tag), frozen, folder, prior, origin, directFirst)) {
+                                          text.starts_with(PrivateDownloadItem::tag), frozen, folder, prior, origin, directFirst, depth)) {
                     const auto secret = std::as_bytes(std::span<const char>{text.data(), text.size()});
                     try {
                         if (platform::writeCredential(transferCredential(id), secret) == platform::CredentialStatus::success) {
@@ -2127,6 +2135,25 @@ QString TransferController::downloadActivity() const
     return operations.join(QStringLiteral(" / "));
 }
 
+int TransferController::folderFiles(const QString& root) const
+{
+    if (root.isEmpty()) return 0;
+    int count = 0;
+    for (const auto& job : pending_) if (rows_.at(job.row).folderRoot == root) ++count;
+    for (const auto& [row, task] : active_) if (rows_.at(row).folderRoot == root) ++count;
+    return count;
+}
+
+QString TransferController::folderSpeed(const QString& root) const
+{
+    qint64 rate = 0;
+    for (const auto& [id, task] : active_) {
+        const auto& row = rows_.at(id);
+        if (row.folderRoot == root && !task.progress->paused.load()) rate += row.speed;
+    }
+    return speedText(rate);
+}
+
 QString TransferController::downloadSpeed() const
 {
     qint64 rate = 0;
@@ -2495,6 +2522,7 @@ void TransferController::restorationDone(persistence::HistoryPage history,
             rows_.back().privateNode = job.privateNode;
             rows_.back().origin = job.origin;
             rows_.back().downloadTarget = pending_.back().path;
+            rows_.back().groupFolder(job.folderDepth);
             rows_.back().requireProxy = job.route == persistence::DownloadRoute::authorizedProxies;
             rows_.back().directFirst = job.directFirst;
             endInsertRows();

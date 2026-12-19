@@ -192,6 +192,10 @@ public:
             CREATE TABLE IF NOT EXISTS queued_frozen (
                 transfer_id TEXT PRIMARY KEY REFERENCES queued_download(transfer_id) ON DELETE CASCADE
             ) STRICT;
+            CREATE TABLE IF NOT EXISTS queued_folder_depth (
+                transfer_id TEXT PRIMARY KEY REFERENCES queued_download(transfer_id) ON DELETE CASCADE,
+                depth INTEGER NOT NULL CHECK(depth BETWEEN 1 AND 128)
+            );
             CREATE TABLE IF NOT EXISTS queued_origin (
                 transfer_id TEXT PRIMARY KEY REFERENCES queued_download(transfer_id) ON DELETE CASCADE,
                 origin INTEGER NOT NULL CHECK(origin BETWEEN 1 AND 4)
@@ -910,7 +914,7 @@ bool TransferStore::acceptedDownload(std::string_view id) const
 bool TransferStore::prepareDownload(std::string_view id, const std::filesystem::path& destination,
                                     DownloadRoute route, bool privateNode, bool frozen,
                                     const std::filesystem::path& temporaryFolder, std::string_view replacing,
-                                    DownloadOrigin origin, bool directFirst)
+                                    DownloadOrigin origin, bool directFirst, int folderDepth)
 {
     if (!replacing.empty() && (!validId(replacing) || replacing == id || !recoverDownloadResults(replacing).empty()))
         return false;
@@ -953,6 +957,13 @@ bool TransferStore::prepareDownload(std::string_view id, const std::filesystem::
         bindInteger(source.get(), 2, static_cast<int>(origin));
         const int rc = sqlite3_step(source.get());
         if (rc != SQLITE_DONE) fail("Store download origin", rc);
+        if (origin == DownloadOrigin::folder && folderDepth > 0 && folderDepth <= 128) {
+            auto depth = prepare(database, "INSERT INTO queued_folder_depth VALUES (?1,?2)");
+            bindText(depth.get(), 1, id);
+            bindInteger(depth.get(), 2, folderDepth);
+            const int saved = sqlite3_step(depth.get());
+            if (saved != SQLITE_DONE) fail("Store download folder depth", saved);
+        }
     }
     if (privateNode && !updateById(database, "INSERT INTO queued_private VALUES (?)", id)) return false;
     // Older versions see a conventional hold, even if they ignore this marker.
@@ -1244,7 +1255,8 @@ std::vector<QueuedDownload> TransferStore::downloads() const
                (SELECT folder FROM queued_folder w WHERE w.transfer_id=queued_download.transfer_id),
                (SELECT origin FROM queued_origin o WHERE o.transfer_id=queued_download.transfer_id),
                EXISTS(SELECT 1 FROM queued_direct_first d WHERE d.transfer_id=queued_download.transfer_id),
-               (SELECT retry_ms FROM queued_direct_recheck r WHERE r.transfer_id=queued_download.transfer_id)
+               (SELECT retry_ms FROM queued_direct_recheck r WHERE r.transfer_id=queued_download.transfer_id),
+               (SELECT depth FROM queued_folder_depth d WHERE d.transfer_id=queued_download.transfer_id)
           FROM queued_download ORDER BY sequence;
     )sql");
     std::vector<QueuedDownload> entries;
@@ -1277,7 +1289,7 @@ std::vector<QueuedDownload> TransferStore::downloads() const
                            std::move(resumeId), readTemporaryFolder(query.get(), 9),
                            static_cast<DownloadOrigin>(sqlite3_column_int(query.get(), 10)),
                            route == 1 && sqlite3_column_int(query.get(), 11) != 0,
-                           route == 1 ? sqlite3_column_int64(query.get(), 12) : 0});
+                           route == 1 ? sqlite3_column_int64(query.get(), 12) : 0, sqlite3_column_int(query.get(), 13)});
     }
     if (result != SQLITE_DONE) {
         fail("Read queued downloads", result);

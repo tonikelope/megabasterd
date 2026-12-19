@@ -19,6 +19,7 @@
 #include <QTimer>
 #include <QSortFilterProxyModel>
 #include <QUrl>
+#include <QDir>
 #include <QVector>
 
 #include <algorithm>
@@ -188,6 +189,8 @@ public:
     UploadRecord retryUploadRecord(const QString& id) const;
     void removeRetriedUpload(const QString& id);
     Q_INVOKABLE int sourceRow(int row, int filter) const;
+    Q_INVOKABLE QString folderSpeed(const QString& root) const;
+    Q_INVOKABLE int folderFiles(const QString& root) const;
     Q_INVOKABLE QString speedText(qint64 rate) const;
     Q_INVOKABLE void dismissFinished(int filter = 0, int outcome = -1);
     Q_INVOKABLE void dismissResult(int row);
@@ -279,6 +282,21 @@ private:
         bool reportCleared = false;
         int proxyCount = 0;
         qint64 totalBytes = -1;
+        QString folderRoot{};
+        int folderDepth = 0;
+
+        void groupFolder(int depth)
+        {
+            if (origin != persistence::DownloadOrigin::folder || downloadTarget.isEmpty()) return;
+            const auto path = QDir::fromNativeSeparators(downloadTarget);
+            // Old queue records only know the immediate parent.
+            folderDepth = depth > 0 && depth <= 128 ? depth : 1;
+            const auto split = path.lastIndexOf('/');
+            if (split <= 0) return;
+            const auto directory = path.left(split);
+            const auto name = directory.section('/', -folderDepth, -1);
+            if (!name.isEmpty() && !name.startsWith('/')) folderRoot = directory.left(directory.size() - name.size()) + name.section('/', 0, 0);
+        }
 
         const DownloadScope& waitScope() const {
             // SmartProxy jobs are anonymous. Observe their storage wait even
@@ -343,7 +361,7 @@ private:
     QString legacyTarget(int row) const;
     void restartDownload(int row, QString newTarget = {}, bool proxy = false);
     void appendDownload(QString path, QByteArray link, bool proxy, QPersistentModelIndex previous = {},
-                        bool wholeFolder = false, std::shared_ptr<InboxBatch> inbox = {}, std::string inboxId = {});
+                        bool wholeFolder = false, std::shared_ptr<InboxBatch> inbox = {}, std::string inboxId = {}, int folderDepth = 0);
     void setMessage(QString message, bool linkError = false);
     bool clearingHistory_ = false;
     bool clearingReport_ = false;

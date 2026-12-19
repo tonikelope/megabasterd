@@ -108,6 +108,7 @@ struct QueuedDownload {
     DownloadOrigin origin = DownloadOrigin::unknown;
     bool directFirst = false;
     std::int64_t directAfterMs = 0;
+    int folderDepth = 0;
 };
 
 struct PartialCleanup {
@@ -179,7 +180,7 @@ public:
                          DownloadRoute route = DownloadRoute::standard, bool privateNode = false,
                          bool frozen = false, const std::filesystem::path& temporaryFolder = {},
                          std::string_view replacing = {}, DownloadOrigin origin = DownloadOrigin::unknown,
-                         bool directFirst = false);
+                         bool directFirst = false, int folderDepth = 0);
     // Startup only. Until the new item is ready the original result owns the retry.
     void retireIncompleteReplacements();
     bool setDownloadReady(std::string_view id);

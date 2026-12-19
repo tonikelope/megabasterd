@@ -18,7 +18,9 @@ ListView {
     property real grabOffset: 0
     property real firstY: 0
     property bool dragging: false
-    readonly property real dragTop: Math.max(firstY, Math.min(firstY + (count - 1) * rowHeight,
+    readonly property bool sectioned: section.property.length > 0
+    readonly property real dragTop: Math.max(sectioned ? originY : firstY,
+                                            Math.min(sectioned ? originY + contentHeight - rowHeight : firstY + (count - 1) * rowHeight,
                                                     contentY + pointerY - grabOffset))
     onModelChanged: endDrag()
     onVisibleChanged: if (!visible) endDrag()
@@ -32,7 +34,13 @@ ListView {
         pointerY = y
         if (!dragging && Math.abs(y - pressY) < Qt.styleHints.startDragDistance) return
         dragging = true
-        dropIndex = Math.max(0, Math.min(count - 1, Math.round((dragTop - firstY) / rowHeight)))
+        if (sectioned) {
+            // Section headers add height but have no model index.
+            const target = indexAt(width / 2, dragTop + rowHeight / 2)
+            if (target >= 0) dropIndex = target
+        } else {
+            dropIndex = Math.max(0, Math.min(count - 1, Math.round((dragTop - firstY) / rowHeight)))
+        }
     }
     Timer {
         interval: 35
