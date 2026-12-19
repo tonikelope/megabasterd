@@ -24,6 +24,7 @@ using namespace mega_service;
 
 struct CreatedGroup {
     fs::path source;
+    std::function<void()> clearCheckpoint;
     std::string original;
     std::vector<std::pair<fs::path, std::string>> pieces;
 };
@@ -31,6 +32,7 @@ struct CreatedGroup {
 void rollback(const std::vector<CreatedGroup>& groups) noexcept {
     for (const auto& group : groups) {
         try {
+            if (group.clearCheckpoint) group.clearCheckpoint();
             // If the original is gone or changed the parts might be the only copy.
             if (detail::fileVersion(group.source) != group.original) continue;
             for (const auto& [path, id] : group.pieces) (void)detail::removeVersion(path, id);
@@ -100,7 +102,8 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
         return false;
     };
     const auto finish = qScopeGuard([&] {
-        if (!completed && (stop.stop_requested() ? keep && keep->load() : preserve) && !files.empty()) {
+        if (completed) return; // PendingParts owns the checkpoint until the queue commits.
+        if ((stop.stop_requested() ? keep && keep->load() : preserve) && !files.empty()) {
             if (persist()) return;
             qWarning("Could not save split checkpoint. Local pieces retained.");
             return;
@@ -122,7 +125,8 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
     created.original = original;
     created.pieces.reserve(parts.size());
     qint64 cursor = 0;
-    auto verified = created.pieces;
+    decltype(created.pieces) verified;
+    std::set<size_t> recovered;
     bool completeSet = true;
     const auto publish = [&](UploadItem* item) {
         const auto slot = size_t(item - base);
@@ -130,11 +134,24 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
         const auto dest = name + QString::fromStdString(part.suffix());
         const auto piece = fs::path(dest.toStdU16String());
         const auto staged = fs::path(stage.filePath(QString::number(part.index)).toStdU16String());
-        const auto expected = files.value(QString::number(part.index)).toMap().value("version").toByteArray();
-        if (expected.isEmpty() || detail::fileVersion(staged) != expected.toStdString()) return false;
-        if (mega_service::detail::publishWithoutReplacement(
-                staged, piece)) return false;
+        const auto number = QString::number(part.index);
+        auto entry = files.value(number).toMap();
+        if (!recovered.contains(slot)) {
+            const auto expected = entry.value("version").toByteArray();
+            if (expected.isEmpty() || detail::fileVersion(staged) != expected.toStdString()) return false;
+            QFile candidate(stage.filePath(number));
+            if (!candidate.open(QIODevice::ReadOnly)) return false;
+            const auto identityBeforeMove = detail::fileIdentity(candidate);
+            candidate.close();
+            if (identityBeforeMove.empty()) return false;
+            // A crash between rename and journal commit must never turn our
+            // own piece into a name collision, or authorize an unrelated file.
+            entry.insert("publishing", QByteArray::fromStdString(identityBeforeMove));
+            files.insert(number, entry);
+            if (!persist() || mega_service::detail::publishWithoutReplacement(staged, piece)) return false;
+        }
         const auto id = detail::fileVersion(piece);
+        if (recovered.contains(slot) && id != entry.value("publishedVersion").toByteArray().toStdString()) return false;
         if (id.empty() || fs::file_size(piece) != static_cast<std::uintmax_t>(part.bytes)) return false;
         created.pieces.emplace_back(piece, id);
         item->source = piece;
@@ -160,7 +177,34 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
             continue;
         }
         const auto dest = name + QString::fromStdString(part.suffix());
-        if (QFileInfo::exists(dest) || QFileInfo(dest).isSymLink()) return false;
+        if (QFileInfo(dest).isSymLink()) return false;
+        if (QFileInfo::exists(dest)) {
+            const auto number = QString::number(part.index);
+            auto entry = files.value(number).toMap();
+            const auto expected = entry.value("publishing").toByteArray();
+            const auto piece = fs::path(dest.toStdU16String());
+            const auto version = detail::fileVersion(piece);
+            QFile candidate(dest);
+            if (expected.isEmpty() || version.empty() || QFileInfo::exists(stage.filePath(number)) ||
+                !candidate.open(QIODevice::ReadOnly) || candidate.size() != part.bytes ||
+                detail::fileIdentity(candidate) != expected.toStdString() || !source.seek(part.offset)) return false;
+            compare.resize(data.size());
+            for (qint64 pos = 0; pos < part.bytes;) {
+                const auto n = std::min<qint64>(part.bytes - pos, data.size());
+                if (stop.stop_requested() || source.read(data.data(), n) != n ||
+                    candidate.read(compare.data(), n) != n || std::memcmp(data.data(), compare.data(), size_t(n))) return false;
+                pos += n;
+                if (progress) progress(*item, Phase::checking, double(pos) / part.bytes);
+            }
+            candidate.close();
+            if (detail::fileVersion(piece) != version || detail::fileVersion(path) != original) return false;
+            entry.insert("publishedVersion", QByteArray::fromStdString(version));
+            files.insert(number, entry);
+            recovered.insert(slot);
+            cursor += part.bytes;
+            if (ready && !publish(item)) return false;
+            continue;
+        }
         {
             const auto number = QString::number(part.index);
             QFile output(stage.filePath(number));
@@ -254,6 +298,10 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
             return detail::removeVersion(path, original);
         };
     }
+    const auto statePath = fs::path(checkpoint.toStdU16String());
+    created.clearCheckpoint = [statePath, version = detail::fileVersion(statePath), parent, leaf] {
+        if (detail::removeVersion(statePath, version)) parent.rmdir(leaf);
+    };
     completed = true;
     return true;
 }
@@ -341,7 +389,15 @@ struct PendingParts {
 };
 
 void accept(const Pending& pending) {
-    if (pending) pending->groups.clear();
+    if (!pending) return;
+    for (auto& group : pending->groups) {
+        // Queue ownership is already durable. Cleanup failures must not roll
+        // back files referenced by committed rows.
+        group.pieces.clear();
+        try { if (group.clearCheckpoint) group.clearCheckpoint(); }
+        catch (...) { qWarning("Split checkpoint cleanup deferred"); }
+    }
+    pending->groups.clear();
 }
 
 Pending prepare(UploadPlan& plan, bool split, bool removeOriginal, bool removeUploaded, core::StopToken stop, const Progress& progress, const Keep& keep,

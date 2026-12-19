@@ -3653,8 +3653,34 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         std::cout << "Staged uploads (" << (automatic ? "automatic" : "manual")
                   << "): rejected journal append rolled back parts, kept older job and accepted retry\n";
     }
+    for (const bool automatic : {false, true}) {
+        DesktopPreferences prefs(dir.filePath("progressive.ini"));
+        prefs.setFreezeUploads(false);
+        std::atomic_int calls{0};
+        AccountController owner;
+        owner.setPreferences(prefs);
+        AccountTest::setUploadFixture(owner, 3, [&](const QString&, core::StopToken) { ++calls; return true; });
+        AccountTest::freeSpace(owner, 8 * 1024 * 1024);
+        auto* queue = owner.uploadQueue();
+        queue->openJournal(path);
+        if (!wait([&] { return !queue->restoring(); })) return reject(__LINE__);
+        const auto name = dir.filePath(automatic ? "auto.bin" : "manual.bin");
+        QFile source(name);
+        if (!source.open(QIODevice::NewOnly | QIODevice::WriteOnly) ||
+            source.write(QByteArray(2097153, 'p')) != 2097153) return reject(__LINE__);
+        source.close();
+        int batches = 0;
+        QObject::connect(queue, &UploadQueue::batchAdded, &owner, [&] { ++batches; });
+        owner.uploadBatch({QUrl::fromLocalFile(name)}, {QVariant::fromValue(&owner)}, automatic, 1,
+                          false, false, false, 0, {}, false, false, false, false, true);
+        if (!wait([&] { return calls == 3 && !owner.busy() && UploadJournal(path).restore().empty(); }) ||
+            batches != 3 || !UploadJournal(path).cuts().empty() || !source.exists()) {
+            std::cerr << "Progressive uploads auto=" << automatic << " calls=" << calls << " batches=" << batches << std::endl;
+            return reject(__LINE__);
+        }
+    }
     const int repetitions = std::clamp(qEnvironmentVariableIntValue("MB2_RECOVERY_REPEAT"), 1, 500);
-    for (int iteration = 0; iteration <= repetitions; ++iteration)
+    for (int iteration = 0; iteration <= repetitions + 2; ++iteration)
     // A terminated process leaves an encrypted plan and an unfinished local piece.
     // Reopen the real queue twice to rule out duplicate promotion on startup.
     {
@@ -3703,7 +3729,9 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
                 !QFile::exists(input + ".part1-2")) return reject(__LINE__);
         } else {
             QProcess child;
-            child.start(QCoreApplication::applicationFilePath(), {"--interrupt-cut", input});
+            const auto mode = iteration == repetitions + 1 ? "--interrupt-publish" :
+                              iteration == repetitions + 2 ? "--interrupt-handoff" : "--interrupt-cut";
+            child.start(QCoreApplication::applicationFilePath(), {QString::fromLatin1(mode), input});
             if (!child.waitForFinished(15000) || child.exitCode() != 42) return reject(__LINE__);
         }
 #ifdef Q_OS_WIN
@@ -6468,6 +6496,19 @@ int main(int argc, char* argv[])
             }
         }
         return EXIT_SUCCESS;
+    }
+    if (argc == 3 && (application.arguments().at(1) == "--interrupt-publish" ||
+                      application.arguments().at(1) == "--interrupt-handoff")) {
+        using namespace mb2::mega_service;
+        namespace cleanup = mb2::desktop::cleanup;
+        const auto input = std::filesystem::path(application.arguments().at(2).toStdU16String());
+        auto plan = prepareUploadParts(inspectUploads({input}), 4 * 1048576 + 1, 0, {}, {});
+        cleanup::Ready callback;
+        if (application.arguments().at(1) == "--interrupt-publish")
+            callback = [](size_t, const UploadItem&) { std::_Exit(42); };
+        auto pending = cleanup::prepare(plan, true, false, false, {}, {}, {}, callback);
+        if (pending) std::_Exit(42);
+        return EXIT_FAILURE;
     }
     if (argc == 3 && application.arguments().at(1) == "--interrupt-cut") {
         using namespace mb2::mega_service;
