@@ -18,7 +18,7 @@
 | [ARM64 Docker package on Linux x64](docker.md#build-the-arm64-docker-package-from-source) | `bash docker/build-arm64.sh /absolute/path/to/Linux-x64.zip` | `docker/dist/` |
 | [macOS on Apple Silicon or Intel](#build-on-macos) | `bash build-macos.sh` | `out/macos-arm64/` or `out/macos-x86_64/` |
 
-The examples build **1.0.21** from its Git tag. A detached HEAD is expected. To build the latest development code, omit `--branch 1.0.21`. In an existing clone, check `git status` and `git rev-parse HEAD` before building. For a desktop source ZIP, extract it and start in the directory containing `vcpkg.json`. Skip the clone and directory change. The ARM64 Docker build requires a Git clone.
+The examples build the default branch. To reproduce a release, add `--branch <tag>` after `git clone`, replacing `<tag>` with the exact release tag. In an existing clone, check `git status` and `git rev-parse HEAD` before building. For a desktop source ZIP, extract it and start in the directory containing `vcpkg.json`. Skip the clone and directory change. The ARM64 Docker build requires a Git clone.
 
 The scripts fetch Qt, the patched MEGA SDK and [FFmpeg and FFprobe](../scripts/prepare_video.py). Git is required even with a source ZIP. Keep the build directory to reuse dependencies. No Java installation is required.
 
@@ -43,7 +43,7 @@ Open a **new PowerShell window** after installation. No separate Qt, MEGA SDK, M
 Start in a short, writable local path. Use a new directory for the clone and close any running copy from the tray before replacing the launcher. The script requires CMake 3.25 or newer and the MSVC x64 redistributable files supplied by the C++ workload.
 
 ```powershell
-git clone --branch 1.0.21 https://github.com/tonikelope/megabasterd.git
+git clone https://github.com/tonikelope/megabasterd.git
 if ($LASTEXITCODE -ne 0) { throw "Clone failed" }
 Set-Location -LiteralPath .\megabasterd -ErrorAction Stop
 .\build-windows.cmd
@@ -136,7 +136,7 @@ For persistent accounts and queued links, use an unlocked Secret Service keyring
 Start in a new, writable directory on a native Linux filesystem. Use a short path without spaces for the build tools. In WSL, choose a directory inside the distribution to keep the compiler and dependencies off the Windows mount.
 
 ```bash
-git clone --branch 1.0.21 https://github.com/tonikelope/megabasterd.git &&
+git clone https://github.com/tonikelope/megabasterd.git &&
 cd megabasterd &&
 bash build-linux.sh
 ```
@@ -176,7 +176,7 @@ For keyring, display and dependency problems, see [Linux build and troubleshooti
 
 ## Build on macOS
 
-**There is no prebuilt Mac download in release 1.0.21.** Build on the Mac where you want to run the app. The local script creates a standalone `MegaBasterd2.app` inside a ZIP. You do not need a GitHub Actions runner. This preview still needs validation on Mac hardware.
+Build on the Mac where you want to run the app. The local script creates a standalone `MegaBasterd2.app` inside a ZIP. You do not need a GitHub Actions runner. This preview still needs validation on Mac hardware.
 
 | Mac running macOS 14 or later | Expected `uname -m` | Default output |
 | --- | --- | --- |
@@ -207,7 +207,7 @@ Check that Xcode reports a version, the SDK path exists and Python reports 3.12.
 #### 2. Compile and run the local tests
 
 ```bash
-git clone --branch 1.0.21 https://github.com/tonikelope/megabasterd.git &&
+git clone https://github.com/tonikelope/megabasterd.git &&
 cd megabasterd &&
 bash build-macos.sh
 ```
@@ -226,17 +226,17 @@ Open the output folder from the repository root in the same Terminal session.
 open "${MB2_WORK_DIR:-out/macos-$(uname -m)}"
 ```
 
-In Finder, double-click `MegaBasterd2-1.0.21-macOS-arm64.zip` or `MegaBasterd2-1.0.21-macOS-x86_64.zip`, then open the extracted **MegaBasterd2.app**. Keep the app bundle intact. You can move it to your Applications folder. The adjacent `.sha256` file is a text checksum.
+In Finder, double-click the ZIP you just built (ending in `-macOS-arm64.zip` or `-macOS-x86_64.zip`), then open the extracted **MegaBasterd2.app**. Keep the app bundle intact. You can move it to your Applications folder. The adjacent `.sha256` file is a text checksum.
 
 The app has an ad hoc signature and no Apple notarization. Build locally on each target Mac. If macOS refuses to open the app, check the exact warning and [Apple’s distribution guide](https://developer.apple.com/macos/distribution/). Keep system security protections enabled.
 
 <details>
 <summary>Optional check after copying or storing the ZIP</summary>
 
-Keep the ZIP and its original checksum together. From the directory containing both files, run the following for the archive you built.
+Keep the ZIP and its original checksum together. Place the ZIP and its checksum together in a new folder. From that folder, run the following command.
 
 ```bash
-shasum -a 256 -c "MegaBasterd2-1.0.21-macOS-$(uname -m).zip.sha256"
+shasum -a 256 -c MegaBasterd2-*-macOS-*.zip.sha256
 ```
 
 Expect `OK`. On failure, check the version and architecture, then copy both files again from the build machine. The checksum detects changes to the archive. It cannot identify the publisher.

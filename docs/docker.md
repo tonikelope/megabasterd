@@ -33,7 +33,13 @@ case "$(docker info --format '{{.Architecture}}')" in
   aarch64|arm64) arch=arm64 ;;
   *) echo "Unsupported Docker architecture"; exit 1 ;;
 esac
-cp "$HOME/Downloads/MegaBasterd2-1.0.21-Linux-$arch.zip" app.zip || exit 1
+shopt -s nullglob
+packages=("$HOME/Downloads"/MegaBasterd2-*-Linux-"$arch".zip)
+if (( ${#packages[@]} != 1 )); then
+  echo "Expected exactly one matching ZIP in Downloads. Check the directory and architecture."
+  exit 1
+fi
+cp "${packages[0]}" app.zip || exit 1
 mkdir -p downloads uploads
 umask 077
 test -s web_password || openssl rand -hex 16 > web_password || exit 1
@@ -64,14 +70,15 @@ Closing the browser leaves the app running. The browser desktop is a preview. Li
 
 ## Build the ARM64 Docker package from source
 
-Use a Git clone checked out at the target release tag. The script uses `git archive HEAD`, so a downloaded source ZIP alone is insufficient. On a Linux x86-64 workstation with Git, Bash, tar and Docker Engine, run the following from the repository root. Build the matching x64 ZIP first using the [Linux desktop build instructions](desktop-build.md#build-on-linux) or use the verified release ZIP. The cross-build uses its Qt file list and license notices. All executable files come from the ARM64 build, Qt kit and FFmpeg archive. The script builds the committed source at HEAD in a disposable Ubuntu container. Set `JOBS` to limit compiler parallelism.
+Use a Git clone checked out at the target release tag. The script uses `git archive HEAD`, so a downloaded source ZIP alone is insufficient. On a Linux x86-64 workstation with Python 3, Git, Bash, tar and Docker Engine, run the following from the repository root. Build the matching x64 ZIP first using the [Linux desktop build instructions](desktop-build.md#build-on-linux) or use the verified release ZIP. The cross-build uses its Qt file list and license notices. All executable files come from the ARM64 build, Qt kit and FFmpeg archive. The script builds the committed source at HEAD in a disposable Ubuntu container. Set `JOBS` to limit compiler parallelism.
 
 ```bash
-JOBS=6 bash docker/build-arm64.sh "$HOME/Downloads/MegaBasterd2-1.0.21-Linux-x64.zip" &&
-sha256sum docker/dist/MegaBasterd2-1.0.21-Linux-arm64.zip
+version=$(python3 -c 'import json; print(json.load(open("vcpkg.json"))["version-string"])') &&
+JOBS=6 bash docker/build-arm64.sh "$HOME/Downloads/MegaBasterd2-$version-Linux-x64.zip" &&
+sha256sum "docker/dist/MegaBasterd2-$version-Linux-arm64.zip"
 ```
 
-For a local x64 build, replace the input path with `"$PWD/out/linux/MegaBasterd2-1.0.21-Linux-x64.zip"`. The cross-build checks the package structure. Test startup on the target architecture separately.
+For a local x64 build, replace the input path with `"$PWD/out/linux/MegaBasterd2-$version-Linux-x64.zip"`. The cross-build checks the package structure. Test startup on the target architecture separately.
 
 Copy the resulting ZIP to the ARM64 server as `docker/app.zip` and follow the setup above, skipping the release download and copy.
 

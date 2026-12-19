@@ -44,7 +44,7 @@ Use an x86-64 Linux host with Docker. Build the Linux x64 ZIP from the same revi
 
 [Build and open the app on Apple Silicon or Intel](docs/desktop-build.md#build-on-macos)
 
-There is no Mac binary in the 1.0.21 release. Build on your own Mac with macOS 14 or later, Xcode and Homebrew. The build targets the Mac's native architecture and writes to `out/macos-arm64/` or `out/macos-x86_64/`.
+Build on your own Mac with macOS 14 or later, Xcode and Homebrew. The build targets the Mac's native architecture and writes to `out/macos-arm64/` or `out/macos-x86_64/`.
 
 ### Extra build help
 [Build options, package verification and troubleshooting](docs/build.md)
