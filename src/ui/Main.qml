@@ -2000,7 +2000,7 @@ ApplicationWindow {
                     colors: theme
                     navigation: true
                     font.pixelSize: window.layoutWidth < 880 ? 13 : 15
-                    symbol: "info"
+                    symbol: updateNotice ? "bell" : "info"
                     text: qsTr("About")
                     onClicked: aboutDialog.open()
                 }

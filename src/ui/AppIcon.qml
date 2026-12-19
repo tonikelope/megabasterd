@@ -51,6 +51,7 @@ Item {
                     case "folder": return "M2 5Q2 3.5 4 3.5H8L10 6H16Q18 6 18 8V15Q18 17 16 17H4Q2 17 2 15Z"
                     case "network": return "M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10 M2 10H18 M10 2C5 6 5 14 10 18C15 14 15 6 10 2"
                     case "settings": return "M2 6H5 M10 6H18 M2 14H11 M16 14H18 M10 6A2.5 2.5 0 1 1 5 6A2.5 2.5 0 1 1 10 6 M16 14A2.5 2.5 0 1 1 11 14A2.5 2.5 0 1 1 16 14"
+                    case "bell": return "M4.5 8A5.5 5.5 0 0 1 15.5 8C15.5 12 17.5 12.5 17.5 14.5H2.5C2.5 12.5 4.5 12 4.5 8Z M10 1.3V2.5 M8 17A2.2 2.2 0 0 0 12 17"
                     case "info": return "M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10 M10 9V14 M10 5.8V6.2"
                     case "download": return "M10 2V14 M5 9L10 14 15 9 M4 17.5H16"
                     case "upload": return "M10 15V3 M5 8L10 3 15 8 M4 17.5H16"
