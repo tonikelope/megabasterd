@@ -46,6 +46,7 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         SectionTitle {
+            proxyScope: 1
             symbol: "folder"
             Layout.fillWidth: true
             objectName: "folderTitle"

@@ -4,6 +4,7 @@
 #include "persistence/transfer_store.hpp"
 
 #include <QByteArray>
+#include <QCryptographicHash>
 #include <QHash>
 #include <algorithm>
 #include <limits>
@@ -13,7 +14,7 @@ namespace mb2::desktop {
 
 // An anonymous MEGA file, a folder child and a MegaCrypter data URL share
 // storage. Only the metadata API is specific to the MegaCrypter provider.
-// Changing slots or a proxy route must not reset a service wait.
+// Direct quota, service throttling and provider API deadlines can overlap.
 struct DownloadScope {
     // Inside the existing protected queue credential only. Preserve the
     // original URL verbatim while the provider cannot supply a file name.
@@ -31,11 +32,26 @@ public:
         for (const auto& wait : waits) entries_.insert(QByteArray::fromStdString(wait.scope), wait);
     }
 
-    const Wait* active(const DownloadScope& scope, qint64 now) const {
+    static const QByteArray& publicStorage() {
+        static const auto value = DownloadScope::from({}).storage;
+        return value;
+    }
+    static const QByteArray& serviceKey() {
+        static const auto value = QCryptographicHash::hash("mega-public-service", QCryptographicHash::Sha256).first(16).toHex();
+        return value;
+    }
+    const Wait* directQuota(qint64 now) const {
+        const auto it = entries_.constFind(publicStorage());
+        return it != entries_.cend() && it->status == 509 && it->untilMs > now ? &it.value() : nullptr;
+    }
+    const Wait* active(const DownloadScope& scope, qint64 now, bool smart = false) const {
         const Wait* result = nullptr;
-        for (const auto* key : {&scope.storage, &scope.api}) {
+        const bool shared = scope.storage == publicStorage();
+        for (const auto* key : {&scope.storage, &scope.api, &serviceKey()}) {
+            if (key == &serviceKey() && !shared) continue;
             if (key->isEmpty()) continue;
             const auto it = entries_.constFind(*key);
+            if (smart && shared && key == &scope.storage && directQuota(now)) continue;
             if (it != entries_.cend() && it->untilMs > now && (!result || it->untilMs > result->untilMs))
                 result = &it.value();
         }
@@ -57,7 +73,9 @@ public:
     }
 
     void succeeded(const DownloadScope& scope, qint64 now) {
-        for (const auto* key : {&scope.storage, &scope.api}) {
+        const bool shared = scope.storage == publicStorage();
+        for (const auto* key : {&scope.storage, &scope.api, &serviceKey()}) {
+            if (key == &serviceKey() && !shared) continue;
             auto it = entries_.find(*key);
             if (it != entries_.end() && it->untilMs <= now) entries_.erase(it);
         }

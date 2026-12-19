@@ -2,6 +2,7 @@
 #include "transfer_controller.hpp"
 #include "watch_folder.hpp"
 #include "file_tools.hpp"
+#include "account_book.hpp"
 #include "proxy_controller.hpp"
 #include "desktop_preferences.hpp"
 #include "download_name.hpp"
@@ -9,6 +10,7 @@
 #include "video_metadata.hpp"
 
 #include "mega/mega_service.hpp"
+#include "mega/sdk_account_proxy.hpp"
 #include "mega/mega_account.hpp"
 #include "mega/sdk_checkpoint.hpp"
 #include "mega/mega_public_folder.hpp"
@@ -23,6 +25,7 @@
 #include <QThreadStorage>
 #include <charconv>
 #include "mega/megacrypter.hpp"
+#include "mega/mc_checkpoint.hpp"
 #include "platform/credential_store.hpp"
 
 #include <QDateTime>
@@ -107,6 +110,18 @@ persistence::HistoryEntry historyEntry(std::string id, std::string fileName, per
 std::string_view bytesOf(const QByteArray& buffer)
 {
     return {buffer.constData(), static_cast<std::size_t>(buffer.size())};
+}
+
+// A locked vault must not disable verified chunk receipts. Derive a stable
+// workspace name from the full protected descriptor and destination, without
+// writing the source itself. The SDK and MegaCrypter revalidate every receipt.
+std::string localWorkspace(const QByteArray& descriptor, const QString& destination)
+{
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    hash.addData("mb2-local-recovery-v1");
+    hash.addData(QCryptographicHash::hash(descriptor, QCryptographicHash::Sha256));
+    hash.addData(QDir::cleanPath(destination).toUtf8());
+    return hash.result().first(16).toHex().toStdString();
 }
 
 platform::CredentialId transferCredential(std::string_view id)
@@ -219,6 +234,7 @@ bool prepareTreePath(const std::filesystem::path& path, unsigned depth)
 }
 
 struct FolderWorker {
+    mega_service::AccountRoute proxy = mega_service::detail::dataProxy();
     bool signedIn = false;
     std::weak_ptr<const int> registration;
     QTemporaryDir directory;
@@ -256,7 +272,7 @@ mega_service::FileResult downloadNode(std::string_view token, const std::filesys
     auto& worker = sessions.localData();
     const auto digest = QCryptographicHash::hash(QByteArrayView{token.data(), static_cast<qsizetype>(token.size())},
                                                  QCryptographicHash::Sha256);
-    if (!worker || worker->digest != digest || !worker->session || !worker->session->isOpen() ||
+    if (!worker || worker->proxy != mega_service::detail::dataProxy() || worker->digest != digest || !worker->session || !worker->session->isOpen() ||
         worker->signedIn != (control.account != nullptr) ||
         (control.account && (!control.account->validFor(true) ||
                              worker->registration.lock() != control.account->session.lock()))) {
@@ -288,13 +304,14 @@ DownloadScope DownloadScope::from(std::string_view link)
         return QCryptographicHash::hash(label, QCryptographicHash::Sha256).first(16).toHex();
     };
     static const auto storage = key("mega-public");
+    const auto bound = LinkAccount::peel(link);
     if (link.starts_with(unresolved)) link.remove_prefix(unresolved.size());
-    if (const auto bound = LinkAccount::peel(link)) return {LinkAccount::key(bound->identity), {}};
+    const auto storageKey = bound ? LinkAccount::key(bound->identity) : storage;
     if (const auto item = PrivateDownloadItem::decode(link)) return {LinkAccount::key(item->node.identity), {}};
-    if (!megacrypter::accepts(link)) return {storage, {}};
+    if (!megacrypter::accepts(link)) return {storageKey, {}};
     const auto encoded = QByteArray::fromRawData(link.data(), static_cast<qsizetype>(link.size()));
     const auto host = QUrl::fromEncoded(encoded, QUrl::StrictMode).host().toLower();
-    return {storage, key("crypter:" + host.toUtf8())};
+    return {storageKey, key("crypter:" + host.toUtf8())};
 }
 
 static bool hasOriginal(const persistence::HistoryEntry& entry)
@@ -844,6 +861,12 @@ int TransferController::queuedCount() const
     return static_cast<int>(pending_.size());
 }
 
+bool TransferController::usesDownloadAccount(const QString& link) const
+{
+    const auto encoded = link.trimmed().toUtf8();
+    return !megacrypter::accepts(bytesOf(encoded)) || megacrypter::sidAllowed(bytesOf(encoded));
+}
+
 bool TransferController::isMegaCrypter(const QString& link) const
 {
     return megacrypter::accepts(bytesOf(link.trimmed().toUtf8()));
@@ -1001,12 +1024,14 @@ bool TransferController::queueFiles(const QUrl& directory, const QVector<FolderI
         setMessage(tr("The selection exceeds the queue capacity of %1 files.").arg(queueCapacity));
         return false;
     }
-    // In a mixed batch only anonymous links (including MegaCrypter) can use SmartProxy.
+    // Only anonymous links can use SmartProxy.
     // Do not require a proxy list when every selected file uses an account.
     const auto usesAccount = [&account](const FolderItem& file) {
         if (!account.identity) return false;
-        const auto source = bytesOf(file.source);
-        return mega_service::isPublicFileLink(source) || mega_service::isPublicFolderLink(source);
+        auto source = bytesOf(file.source);
+        if (source.starts_with(DownloadScope::unresolved)) source.remove_prefix(DownloadScope::unresolved.size());
+        return mega_service::isPublicFileLink(source) || mega_service::isPublicFolderLink(source) ||
+               megacrypter::sidAllowed(source);
     };
     proxy = proxy && !privateNode && !std::ranges::all_of(files, usesAccount);
     if (proxy && (!proxyController_ || !proxyController_->routingAvailable())) {
@@ -1501,7 +1526,8 @@ void TransferController::prepareDownload(int row, std::string id, QString path, 
         bool duplicate = false;
         std::string resumeId;
         const auto text = bytesOf(link);
-        if (persist && text.size() <= platform::maxCredentialBytes) {
+        const auto localId = localWorkspace(link, path);
+        if (persist) {
             try {
                 persistence::TransferStore store{historyPath_};
                 duplicate = inbox && store.acceptedDownload(id);
@@ -1510,7 +1536,9 @@ void TransferController::prepareDownload(int row, std::string id, QString path, 
                     const auto secret = std::as_bytes(std::span<const char>{text.data(), text.size()});
                     try {
                         if (platform::writeCredential(transferCredential(id), secret) == platform::CredentialStatus::success) {
-                            resumeId = store.enableResume(id, prior, &folder);
+                            const auto recovered = prior.empty() && megacrypter::Checkpoint::hasData(
+                                std::filesystem::path{path.toStdU16String()}, localId, folder);
+                            resumeId = store.enableResume(id, prior, &folder, recovered ? localId : std::string{});
                             stored = !resumeId.empty();
                         }
                     } catch (const std::exception&) {
@@ -1526,6 +1554,7 @@ void TransferController::prepareDownload(int row, std::string id, QString path, 
             }
         }
         const bool rejected = !stored && (inbox || !prior.empty());
+        if (!stored && !rejected) resumeId = localId;
         if (stored || rejected) {
             link.fill('\0');
             link.clear();
@@ -1572,16 +1601,18 @@ void TransferController::preparationDone(int row, bool stored, QByteArray link, 
         job->storage = stored ? JobStorage::vault : JobStorage::sessionOnly;
         job->link = std::move(link);
         job->temporaryFolder = std::move(temporaryFolder);
-        if (stored) job->resumeId = std::move(resumeId);
+        job->resumeId = std::move(resumeId);
+        if (!stored) {
+            rows_[row].localRecovery = std::make_shared<persistence::PartialCleanup>(persistence::PartialCleanup{
+                job->id, std::filesystem::path{job->path.toStdU16String()}, job->resumeId, job->temporaryFolder});
+        }
         if (rows_.at(row).state == State::cancelling || (shuttingDown_ && !stored)) {
             cancel(row);
         } else if (shuttingDown_) {
             pending_.erase(job);
         } else if (!stored && !vaultNoticeShown_) {
             vaultNoticeShown_ = true;
-            setMessage(rows_.at(row).privateNode ?
-                tr("The private download could not be saved. It will only be available in this session.") :
-                tr("The link could not be saved. This download stays in this session."));
+            setMessage(tr("The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks."));
         }
         notifySchedule(row);
     }
@@ -1626,7 +1657,8 @@ const persistence::DownloadWait* TransferController::serviceWait(int row) const
         const auto it = active_.find(row);
         if (it == active_.end() || !it->second.progress->sdkWaiting) return nullptr;
     } else if (item.state != State::waiting) return nullptr;
-    return waits_.active(item.waitScope(), QDateTime::currentMSecsSinceEpoch());
+    return waits_.active(item.waitScope(), QDateTime::currentMSecsSinceEpoch(),
+                         item.requireProxy && proxyController_ && proxyController_->routingSupported());
 }
 
 QString TransferController::waitMessage(const persistence::DownloadWait& wait, const QByteArray& providerApi)
@@ -1642,8 +1674,7 @@ QString TransferController::waitMessage(const persistence::DownloadWait& wait, c
 
 qint64 TransferController::publicQuotaUntil() const
 {
-    static const auto anonymous = DownloadScope::from({});
-    const auto* wait = waits_.active(anonymous, QDateTime::currentMSecsSinceEpoch());
+    const auto* wait = waits_.directQuota(QDateTime::currentMSecsSinceEpoch());
     return wait && wait->status == 509 ? wait->untilMs : 0;
 }
 
@@ -1670,7 +1701,9 @@ void TransferController::rememberWait(const QByteArray& key, mega_service::Downl
         if (!providerApi && limit.status == 509) preferences_->automation()->quotaReached();
     }
     const auto now = QDateTime::currentMSecsSinceEpoch();
-    auto wait = waits_.report(key, limit, now);
+    const auto& target = limit.status == 429 && key == DownloadWaits::publicStorage()
+        ? DownloadWaits::serviceKey() : key;
+    auto wait = waits_.report(target, limit, now);
     if (!wait && exhausted && !key.isEmpty()) {
         // Another file may already have registered a longer wait for this host.
         // Persist this file's route change too, without shortening that deadline.
@@ -1681,8 +1714,8 @@ void TransferController::rememberWait(const QByteArray& key, mega_service::Downl
     }
     if (!wait) return;
     if (exhausted) {
-        // The service wait is mandatory. The route window begins when the
-        // queue may run again. Never interrupt a healthy range to switch back.
+        // The direct leg stays parked across restarts. Authorized proxies
+        // can start immediately, without shortening the direct retry deadline.
         const int minutes = preferences_ ? preferences_->directRecheckMinutes() : DesktopPreferences::defaultRecheckMinutes;
         exhausted->directAfterMs = wait->untilMs + 60000LL * minutes;
     }
@@ -1707,7 +1740,7 @@ void TransferController::rememberWait(const QByteArray& key, mega_service::Downl
 qint64 TransferController::proxyRetryTime(const Job& job, qint64 now) const
 {
     if (job.route != persistence::DownloadRoute::authorizedProxies || !proxyController_ ||
-        job.wouldUseDirect(proxyController_->directFirst(), now)) return 0;
+        (job.wouldUseDirect(proxyController_->directFirst(), now) && !waits_.directQuota(now))) return 0;
     const auto until = proxyController_->coolingUntil();
     const auto clock = smartproxy::RoutePolicy::Clock::now();
     if (until <= clock) return 0;
@@ -1718,10 +1751,11 @@ qint64 TransferController::proxyRetryTime(const Job& job, qint64 now) const
 bool TransferController::dispatchable(const Job& job, qint64 now) const
 {
     const auto& row = rows_.at(job.row);
-    if (job.schedule.held || row.state != State::waiting || waits_.active(row.waitScope(), now)) return false;
+    if (job.schedule.held || row.state != State::waiting || waits_.active(row.waitScope(), now,
+        job.route == persistence::DownloadRoute::authorizedProxies && proxyController_ && proxyController_->routingSupported())) return false;
     if (job.route == persistence::DownloadRoute::authorizedProxies && proxyController_ &&
         proxyController_->routingSupported() && proxyController_->busy() &&
-        !job.wouldUseDirect(proxyController_->directFirst(), now)) return false;
+        (!job.wouldUseDirect(proxyController_->directFirst(), now) || waits_.directQuota(now))) return false;
     return !proxyRetryTime(job, now);
 }
 
@@ -1754,12 +1788,14 @@ void TransferController::startNext()
     }
     ProxyController::CatalogSnapshot routes;
     if (next->route == persistence::DownloadRoute::authorizedProxies) {
-        rows_[next->row].directFirst = next->chooseDirect(proxyController_ && proxyController_->directFirst(),
-                                                         QDateTime::currentMSecsSinceEpoch());
-        if (!next->directFirst && proxyController_) {
+        // An existing direct wait also applies to newly queued and restored files.
+        // Preserve their direct-first preference for when the wait ends.
+        const bool direct = !waits_.directQuota(now) && next->chooseDirect(proxyController_ && proxyController_->directFirst(), now);
+        rows_[next->row].directFirst = direct;
+        if (!direct && proxyController_) {
             routes = proxyController_->beginRoutedDownload();
         }
-        if (!next->directFirst && !routes) {
+        if (!direct && !routes) {
             setState(next->row, State::locked, tr("This download requires an authorized SmartProxy route."));
             QMetaObject::invokeMethod(this, [this] { startNext(); }, Qt::QueuedConnection);
             return;
@@ -1775,7 +1811,10 @@ void TransferController::startNext()
     options.connections = preferences_ ? preferences_->downloadSlots() : 6;
     if (preferences_) options.bandwidth = preferences_->downloadPool();
     options.crypterWorkers = options.connections;
-    if (routes) options.trace.delivering = task.progress->delivering = std::make_shared<std::atomic_int>(0);
+    if (routes) {
+        options.trace.delivering = task.progress->delivering = std::make_shared<std::atomic_int>(0);
+        options.trace.routeQuota = std::make_shared<std::atomic_bool>(false);
+    }
     options.autoSlots = routes && (!preferences_ || preferences_->autoProxySlots());
     rows_[job.row].connections = job.retrySlots ? std::min(options.connections, job.retrySlots) : options.connections;
     setState(job.row, State::running);
@@ -1803,9 +1842,10 @@ void TransferController::startNext()
     };
     const bool privateNode = rows_.at(job.row).privateNode;
     const auto known = rows_.at(job.row).scope;
-    pool_.start(QRunnable::create([this, pos, privateNode, job = std::move(job), routes = std::move(routes), options,
+    pool_.start(QRunnable::create([this, pos, privateNode, proxySettings = mega_service::detail::snapshot(), job = std::move(job), routes = std::move(routes), options,
                                   scope = known, waits = known.storage.isEmpty() ? waits_ : DownloadWaits{},
                                   stop = task.stop.get_token(), progress = task.progress]() mutable {
+        mega_service::detail::TrafficScope proxyScope(mega_service::detail::Traffic::download, proxySettings);
         auto state = State::failed;
         std::int64_t bytes = 0;
         QString detail;
@@ -1834,7 +1874,7 @@ void TransferController::startNext()
             std::optional<LinkAccount> bound;
             if (link.starts_with(LinkAccount::tag)) {
                 bound = LinkAccount::peel(link);
-                if (!bound || privateNode || (!link.starts_with(folderTag) && !mega_service::isPublicFileLink(link)))
+                if (!bound || privateNode)
                     throw std::invalid_argument("Invalid account download");
             }
             const bool deferredName = link.starts_with(DownloadScope::unresolved);
@@ -1842,9 +1882,12 @@ void TransferController::startNext()
                 link.remove_prefix(DownloadScope::unresolved.size());
                 if (!megacrypter::accepts(link)) throw std::invalid_argument("Invalid pending download");
             }
+            if (bound && !link.starts_with(folderTag) && !mega_service::isPublicFileLink(link) &&
+                !megacrypter::accepts(link)) throw std::invalid_argument("Invalid account source");
             const bool restored = scope.storage.isEmpty();
             if (restored) {
-                scope = bound ? DownloadScope{LinkAccount::key(bound->identity), {}} : DownloadScope::from(link);
+                scope = DownloadScope::from(link);
+                if (bound) scope.storage = LinkAccount::key(bound->identity);
                 const auto origin = link.starts_with(folderTag) ? persistence::DownloadOrigin::selection :
                     megacrypter::accepts(link) ? persistence::DownloadOrigin::crypter : persistence::DownloadOrigin::mega;
                 QMetaObject::invokeMethod(this, [this, pos, scope, bound, origin] {
@@ -1861,39 +1904,55 @@ void TransferController::startNext()
                     }
                 }, Qt::QueuedConnection);
             }
-            const auto defer = [&](mega_service::DownloadLimit limit, bool api) {
-                QMetaObject::invokeMethod(this, [this, pos, scope, limit, api, job = std::move(job)]() mutable {
+            const auto defer = [&](mega_service::DownloadLimit limit, bool api, bool rotate = false) {
+                QMetaObject::invokeMethod(this, [this, pos, scope, limit, api, rotate, traceId = progress->traceId, routed = static_cast<bool>(routes), job = std::move(job)]() mutable {
                     const auto row = pos.row();
                     rows_[row].scope = scope;
+                    if (preferences_ && rotate) preferences_->diagnostics()->quotaSwitch(traceId, false);
                     if (limit) {
                         job.noteThrottle(limit, api, rows_[row].connections);
-                        const auto exhausted = job.consumeDirectQuota(limit, api);
-                        if (exhausted) rows_[row].directFirst = false;
-                        rememberWait(api ? scope.api : scope.storage, limit, exhausted ? &job : nullptr, api);
+                        const auto exhausted = !routed && job.consumeDirectQuota(limit, api);
+                        if (exhausted) {
+                            rows_[row].directFirst = false;
+                            if (preferences_) preferences_->diagnostics()->quotaSwitch(traceId, true);
+                        }
+                        // A routed SDK limit without a corresponding data-plane 509
+                        // is a service response, not evidence against any endpoint.
+                        const auto& key = api ? scope.api : routed ? DownloadWaits::serviceKey() : scope.storage;
+                        rememberWait(key, limit, exhausted ? &job : nullptr, api);
                     }
                     finish(row, State::waiting, {}, std::move(job));
                 }, Qt::QueuedConnection);
             };
             if (restored) {
-                if (waits.active(scope, QDateTime::currentMSecsSinceEpoch())) {
+                if (waits.active(scope, QDateTime::currentMSecsSinceEpoch(), static_cast<bool>(routes))) {
                     defer({}, false);
                     return;
                 }
             }
             const auto path = std::filesystem::path{job.path.toStdU16String()};
             // Older vault-backed entries acquire their first checkpoint on dispatch.
-            if (job.storage == JobStorage::vault && job.resumeId.empty())
-                job.resumeId = persistence::TransferStore{historyPath_}.enableResume(job.id);
+            if (job.storage == JobStorage::vault && job.resumeId.empty()) {
+                try { job.resumeId = persistence::TransferStore{historyPath_}.enableResume(job.id); }
+                catch (const std::exception&) {}
+            }
+            if (job.resumeId.empty()) {
+                QMetaObject::invokeMethod(this, [this, pos, job = std::move(job)]() mutable {
+                    finish(pos.row(), State::locked, tr("Could not save download progress. Check local storage and retry."), std::move(job));
+                }, Qt::QueuedConnection);
+                return;
+            }
             mega_service::TransferControl control{&progress->paused, &progress->reconnect, &job.temporaryFolder};
             std::optional<mega_service::detail::SdkResume> resume;
-            if (!job.resumeId.empty() && !megacrypter::accepts(link)) {
+            if (!megacrypter::accepts(link)) {
                 resume = mega_service::detail::sdkResume(job.resumeId, stop);
                 control.resume = &*resume;
             }
             control.limit = &progress->limit;
             control.slotTrace = &options.trace;
             control.retrySlots = job.retrySlots;
-            progress->sdkOwnsWait.store(!resume && !megacrypter::accepts(link));
+            control.smartQueue = job.route == persistence::DownloadRoute::authorizedProxies;
+            progress->sdkOwnsWait.store(!resume && !control.smartQueue && !megacrypter::accepts(link));
             const auto observe = [progress](const mega_service::DownloadProgress& update) { progress->update(update); };
             mega_service::FileResult outcome{mega_service::Status::invalidInput};
             const auto needAccount = [&](quint64 identity, const QString& email) {
@@ -1904,7 +1963,7 @@ void TransferController::startNext()
             };
             mega_service::PublicLinkGrant accountGrant;
             if (bound) {
-                const bool folder = link.starts_with(folderTag);
+                const bool folder = link.starts_with(folderTag) || megacrypter::accepts(link);
                 accountGrant = accountDownloads_->publicLink(bound->identity, folder);
                 if (!accountGrant.validFor(folder) && !stop.stop_requested()) {
                     needAccount(bound->identity, bound->email);
@@ -2042,9 +2101,16 @@ void TransferController::startNext()
                 needAccount(bound->identity, bound->email);
                 return;
             }
-            if (resume && outcome.status != Status::success && !stop.stop_requested()) {
+            if (resume && outcome.status != Status::success && !stop.stop_requested() && resume->writeFailed()) {
+                QMetaObject::invokeMethod(this, [this, pos, job = std::move(job)]() mutable {
+                    finish(pos.row(), State::locked, tr("Could not save download progress. Check local storage and retry."), std::move(job));
+                }, Qt::QueuedConnection);
+                return;
+            }
+            if ((resume || control.smartQueue) && outcome.status != Status::success && !stop.stop_requested()) {
                 if (const auto limit = progress->limit.get()) {
-                    defer(limit, false);
+                    const bool rotate = limit.status == 509 && options.trace.routeQuota && options.trace.routeQuota->load();
+                    defer(rotate ? mega_service::DownloadLimit{} : limit, false, rotate);
                     return;
                 }
             }
@@ -3003,12 +3069,46 @@ bool TransferController::hasHistoryDownloadLinks() const
 
 void TransferController::copyHistoryDownloadLinks() { copySources({}, true); }
 
-void TransferController::copySources(std::optional<int> row, bool fromHistory)
+QStringList TransferController::selectableHistoryIds() const
+{
+    QStringList ids;
+    for (const auto& entry : history_.history_) {
+        if (entry.outcome != persistence::Outcome::completed || entry.fileAction != persistence::FileAction::none) continue;
+        if (hasOriginal(entry) || (entry.direction == persistence::Direction::upload && entry.uploadTarget))
+            ids.append(QString::fromStdString(entry.transferId));
+    }
+    return ids;
+}
+
+void TransferController::copyHistorySelection(const QStringList& ids, QObject* book, const QVariantList& sessions)
+{
+    if (shuttingDown_ || ids.isEmpty()) return;
+    const QSet<QString> selected(ids.cbegin(),ids.cend());
+    QList<QVariantMap> missing;
+    for (const auto& entry : history_.history_) {
+        if (entry.direction != persistence::Direction::upload || entry.outcome != persistence::Outcome::completed ||
+            entry.fileAction != persistence::FileAction::none || !entry.uploadTarget ||
+            !selected.contains(QString::fromStdString(entry.transferId))) continue;
+        const int row = resultRow(entry.transferId);
+        if (row < 0 || !rows_.at(row).shared.url) missing.append(destinationInfo(entry));
+    }
+    auto* accounts = qobject_cast<AccountBook*>(book);
+    if (!accounts || missing.isEmpty()) { copySources({}, true, selected); return; }
+    accounts->resolvePublicBatch(std::move(missing), sessions,
+        [owner = QPointer<TransferController>(this), selected](const auto& resolved) {
+            if (owner) owner->copySources({}, true, selected, resolved);
+        });
+}
+
+void TransferController::copySources(std::optional<int> row, bool fromHistory,
+                                     const QSet<QString>& selected, const QHash<QString,QString>& uploaded)
 {
     if (shuttingDown_) return;
     struct Source {
         std::string id;
         std::shared_ptr<platform::Secret> temporary;
+        QString publicUrl{};
+        bool upload = false;
     };
     std::vector<Source> sources;
     std::optional<persistence::HistoryCursor> older;
@@ -3020,11 +3120,26 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory)
             if (item.temporarySource && item.finished() && !item.privateNode)
                 temporary.emplace(item.resultId, item.temporarySource);
         for (const auto& entry : history_.history_) {
+            if (!selected.isEmpty()) {
+                const auto id = QString::fromStdString(entry.transferId);
+                if (!selected.contains(id) || entry.outcome != persistence::Outcome::completed ||
+                    entry.fileAction != persistence::FileAction::none) continue;
+                if (entry.direction == persistence::Direction::upload) {
+                    auto link = uploaded.value(id);
+                    const int index = resultRow(entry.transferId);
+                    if (index >= 0 && rows_.at(index).shared.url && rows_.at(index).state == State::complete) {
+                        const auto bytes = rows_.at(index).shared.url->bytes();
+                        link = QString::fromUtf8(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size()));
+                    }
+                    sources.push_back({entry.transferId, {}, link, true});
+                    continue;
+                }
+            }
             if (!hasOriginal(entry)) continue;
             const auto it = temporary.find(entry.transferId);
             sources.push_back({entry.transferId, it == temporary.end() ? nullptr : it->second});
         }
-        if (!history_.oldestLink_.empty()) older = history_.older_;
+        if (selected.isEmpty() && !history_.oldestLink_.empty()) older = history_.older_;
     } else {
         const auto first = row.value_or(0);
         const auto end = row ? first + 1 : downloadRows_.rowCount();
@@ -3039,35 +3154,35 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory)
         return;
     }
     ++storageTasks_;
-    storagePool_.start([this, fromHistory, older, sources = std::move(sources)] {
+    storagePool_.start([this, fromHistory, older, batch = !selected.isEmpty(), sources = std::move(sources)] {
         [[maybe_unused]] platform::CredentialBatch vaultBatch;
         QStringList links;
         QSet<QString> seen;
         bool incomplete = false;
-        const auto appendLink = [&](const auto& id, const auto& temporary) {
-            auto text = originalUrl(id, temporary);
+        const auto appendLink = [&](QString text) {
             if (text.isEmpty()) incomplete = true;
             else if (!seen.contains(text)) {
                 seen.insert(text);
                 links.append(std::move(text));
             }
         };
-        for (const auto& source : sources) appendLink(source.id, source.temporary);
+        for (const auto& source : sources) appendLink(source.upload ? source.publicUrl : originalUrl(source.id, source.temporary));
         // Keep the click-time boundary even if the UI loads more pages while the vault is busy.
         if (older) {
             try {
                 const auto ids = persistence::TransferStore{historyPath_}.olderLinkIds(*older);
-                for (const auto& id : ids) appendLink(id, nullptr);
+                for (const auto& id : ids) appendLink(originalUrl(id, nullptr));
             } catch (const std::exception&) {
                 incomplete = true;
             }
         }
-        QMetaObject::invokeMethod(this, [this, fromHistory, incomplete, links = std::move(links)] {
+        QMetaObject::invokeMethod(this, [this, fromHistory, incomplete, batch, links = std::move(links)] {
             --storageTasks_;
             if (!shuttingDown_) {
-                if (!links.isEmpty()) AppClipboard::copy(links.join(u'\n'),
-                    links.size() == 1 ? tr("Original link copied.") : tr("Download links copied."), !incomplete);
-                const auto error = links.isEmpty() ? tr("The original link is unavailable.") :
+                if (batch && !links.isEmpty()) AppClipboard::copyPublicLinks(links.join(u'\n'),links.size());
+                else if (!links.isEmpty()) AppClipboard::copy(links.join(u'\n'),
+                    incomplete ? tr("Some links could not be copied.") : links.size() == 1 ? tr("Original link copied.") : tr("Download links copied."));
+                const auto error = links.isEmpty() ? (batch ? tr("No links available") : tr("The original link is unavailable.")) :
                     incomplete ? tr("Some links could not be copied.") : QString{};
                 if (fromHistory) {
                     historyMessage_ = error;
@@ -3319,7 +3434,19 @@ void TransferController::recordHistory(std::vector<persistence::HistoryEntry> en
     }
     ++storageTasks_;
     const bool persist = static_cast<bool>(queueLock_);
-    const bool keepBlocks = !preferences_ || preferences_->keepCrypterParts();
+    const bool keepBlocks = shuttingDown_ || !preferences_ || preferences_->keepCrypterParts();
+    {
+        for (const auto& entry : entries) {
+            if (entry.outcome != persistence::Outcome::completed &&
+                (entry.outcome != persistence::Outcome::cancelled || keepBlocks)) continue;
+            const auto row = resultRow(entry.transferId);
+            if (row < 0 || !rows_.at(row).localRecovery) continue;
+            const auto recovery = std::move(rows_[row].localRecovery);
+            storagePool_.start([recovery] {
+                megacrypter::discardPartial(recovery->destination, recovery->resumeId, recovery->temporaryFolder);
+            });
+        }
+    }
     const bool autoMerge = preferences_ && preferences_->autoMerge();
     storagePool_.start(QRunnable::create([this, pending = std::move(entries), persist, keepBlocks, autoMerge, retry = std::move(retry),
                                         report = std::move(report), handoff = std::move(handoff)]() mutable {

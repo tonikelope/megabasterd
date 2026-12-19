@@ -60,7 +60,7 @@ void DiagnosticLog::download(int origin, int state, int slotsCount, bool proxy) 
 void DiagnosticLog::network(unsigned task, mega_service::DownloadEvent e) {
     if (!recording_) return;
     using Phase = mega_service::DownloadEvent::Phase;
-    const auto tag = QStringLiteral("#%1 ").arg(task);
+    const auto tag = task ? QStringLiteral("#%1 ").arg(task) : QStringLiteral("streaming ");
     switch (e.phase) {
     case Phase::catalog:
         append(tag + QStringLiteral("SmartProxy eligible=%1/%2 cooling=%3").arg(e.eligible).arg(e.count).arg(e.cooling));
@@ -82,6 +82,7 @@ void DiagnosticLog::network(unsigned task, mega_service::DownloadEvent e) {
         QStringLiteral("data slot=%1").arg(e.worker);
     const auto cause = e.tunnel == 407 ? "proxy authentication" :
         e.tunnel && e.tunnel != 200 ? "tunnel rejected" :
+        e.http == 509 && e.phase == Phase::route && e.blockedMs > 0 ? "SmartProxy exit quota, select another eligible route" :
         e.http == 429 || e.http == 509 ? "service wait" :
         e.slow ? "slow range" : e.curl == 28 ? "timeout" : e.curl == 5 ? "proxy DNS" : e.curl == 6 ? "DNS" :
         e.curl == 7 ? "connection failed" : e.curl == 60 || e.curl == 35 ? "TLS" :
@@ -103,6 +104,12 @@ void DiagnosticLog::result(int status, int error, int service) {
 
 void DiagnosticLog::reconnect(unsigned task, int idleMinutes) {
     if (recording_) append(QStringLiteral("#%1 reconnect idleMinutes=%2").arg(task).arg(idleMinutes));
+}
+
+void DiagnosticLog::quotaSwitch(unsigned task, bool direct) {
+    if (recording_) append(QStringLiteral("#%1 SmartProxy HTTP=509 ").arg(task) +
+        (direct ? QStringLiteral("direct quota exhausted, switching to proxy catalog")
+                : QStringLiteral("exit quota exhausted, retrying via proxy catalog")));
 }
 
 void DiagnosticLog::limits(int status, int seconds) {
@@ -230,3 +237,18 @@ void DiagnosticLog::file(const QUrl& url, bool save) {
     });
 }
 } // namespace mb2::desktop
+
+void mb2::desktop::DiagnosticLog::service(int service, int action, int code, bool finished) {
+    if (!recording_) return;
+    static const QStringList names{"SDK", "MegaCrypter", "GitHub", "mail.tm", "SmartProxy feeds", "DLC", "Automation"};
+    append(names.value(service) + (finished ? QStringLiteral(" response op=%1 status=%2").arg(action).arg(code)
+                                            : QStringLiteral(" request op=%1").arg(action)));
+}
+
+void mb2::desktop::DiagnosticLog::streaming(int method, int status, qint64 start, qint64 end, qint64 bytes) {
+    if (!recording_) return;
+    append(QStringLiteral("Streaming %1 %2 range=%3-%4 bytes=%5")
+        .arg(method == 1 ? "GET" : method == 2 ? "HEAD" : "OTHER")
+        .arg(status ? QStringLiteral("response HTTP %1").arg(status) : QStringLiteral("request"))
+        .arg(start).arg(end).arg(bytes));
+}

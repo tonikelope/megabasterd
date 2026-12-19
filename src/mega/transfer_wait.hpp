@@ -4,6 +4,7 @@
 #include "core/bandwidth.hpp"
 #include "mega/slow_upload.hpp"
 #include "mega/transfer_control.hpp"
+#include "mega/download_transport.hpp"
 #include <megaapi.h>
 
 #include <algorithm>
@@ -34,16 +35,17 @@ auto waitForTransfer(Api& api, int direction, Completion& completion,
 {
     using Clock = std::chrono::steady_clock;
     std::int64_t applied = -1;
-    if (!control.pause && !control.reconnect && !control.limit && !share && !monitor && !poll) return completion.wait(deadline, stop);
+    if (!control.pause && !control.reconnect && !control.resume && !control.limit && !share && !monitor && !poll) return completion.wait(deadline, stop);
     std::optional<DownloadReconnect::Request> download;
     bool paused = false;
     while (!stop.stop_requested()) {
         const auto now = Clock::now();
         if (now >= deadline) break;
-        // A durable download can hand the wait back to the queue and free its
-        // worker. Session-only downloads keep the SDK's own timer and bytes.
-        if (direction == mega::MegaTransfer::TYPE_DOWNLOAD && control.limit && control.resume &&
+        // A SmartProxy job must return to the scheduler to select a new route.
+        // Ordinary session-only jobs keep the SDK timer and temporary bytes.
+        if (direction == mega::MegaTransfer::TYPE_DOWNLOAD && control.limit && (control.resume || control.smartQueue) &&
             control.limit->get()) break;
+        if (control.resume && control.resume->writeFailed && control.resume->writeFailed()) break;
         const bool manual = control.paused();
         const auto dispatch = poll ? poll(manual) : DispatchState::running;
         const bool requested = manual || dispatch == DispatchState::pauseSdk;

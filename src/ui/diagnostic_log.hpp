@@ -28,12 +28,15 @@ public:
     void download(int origin, int state, int slotsCount, bool proxy);
     void network(unsigned task, mega_service::DownloadEvent event);
     void result(int status, int error, int service = 0);
+    void quotaSwitch(unsigned task, bool direct);
     void limits(int status, int seconds);
     void reconnect(unsigned task, int idleMinutes);
     void uploadActivity(mega_service::UploadEvent event);
     void upload(bool complete, bool cancelled, int connections, bool linked);
     void account(int action, int status, int error);
     void language(int index);
+    void service(int service, int action, int code, bool finished);
+    void streaming(int method, int status, qint64 start, qint64 end, qint64 bytes);
     void fileFailure(persistence::FileAction action, persistence::FileStatus status, int count);
     Q_INVOKABLE void search(const QString& text);
     Q_INVOKABLE void clearLog();

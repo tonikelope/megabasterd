@@ -17,6 +17,8 @@ inline bool validPlaybackRead(std::int64_t size, std::int64_t offset, std::size_
 
 FileResult playPublicFile(std::string_view appKey, std::string_view link, core::StopToken stop,
                           const Playback& play, const PublicLinkGrant* account = nullptr,
-                          core::Bandwidth bandwidth = {});
+                          core::Bandwidth bandwidth = {},
+                          std::span<const smartproxy::CatalogEntry> routes = {},
+                          SmartProxyOptions options = {});
 
 } // namespace mb2::mega_service

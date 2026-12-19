@@ -96,7 +96,11 @@ struct TrayTest {
                 !card->accessibleName().contains("2  /  7 MiB/s")) return fail(__LINE__);
             if (!path.isEmpty() && !card->grab().save(QDir(path).filePath(dark ? "tray-dark.png" : "tray-light.png")))
                 return fail(__LINE__);
+            const auto normal = card->height();
+            tray.updateActivity(4, "120.56 MiB/s", 0, "0 B/s", 8);
+            if (card->height() <= normal || !card->accessibleName().contains("Streaming  8")) return fail(__LINE__);
             tray.updateActivity(4, "120.56 MiB/s", 0, "0 B/s");
+            if (card->height() != normal || card->accessibleName().contains("Streaming")) return fail(__LINE__);
             if (!card->accessibleName().contains("4  /  120.56 MiB/s")) return fail(__LINE__);
             tray.inspectHover(bounds.center(), rect);
             if (card->isVisible()) return fail(__LINE__);

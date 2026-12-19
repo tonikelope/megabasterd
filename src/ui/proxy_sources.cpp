@@ -1,3 +1,4 @@
+#include "http_audit.hpp"
 #include "proxy_sources.hpp"
 
 #include <QEventLoop>
@@ -129,7 +130,7 @@ int ProxySources::refresh(core::StopToken stop)
 {
     if (feeds.isEmpty()) return 0;
     QNetworkAccessManager network;
-    network.setProxy(QNetworkProxy::NoProxy);
+    network.setProxy(QNetworkProxy::applicationProxy());
     return refresh(stop, network);
 }
 
@@ -178,6 +179,7 @@ int ProxySources::refresh(core::StopToken stop, QNetworkAccessManager& network)
             request.setAttribute(QNetworkRequest::CookieSaveControlAttribute, QNetworkRequest::Manual);
             request.setRawHeader("Accept", "text/plain");
             auto* reply = network.get(request);
+            mb2::audit::monitor(reply, mb2::audit::Service::feeds);
             active.insert(reply);
             auto job = std::make_shared<Pending>(Pending{reply, {}, source});
             reply->setReadBufferSize(65536);

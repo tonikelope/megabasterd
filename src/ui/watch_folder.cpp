@@ -188,7 +188,7 @@ void WatchFolder::submit(QStringList links)
     if (links.isEmpty()) return advance(false);
     QObject* account = nullptr;
     const auto key = prefs_.downloadAccount();
-    if (!key.isEmpty() && std::ranges::any_of(links, [this](const auto& link) { return !transfers_.isMegaCrypter(link); })) {
+    if (!key.isEmpty() && std::ranges::any_of(links, [this](const auto& link) { return transfers_.usesDownloadAccount(link); })) {
         account = findAccount_(key);
         if (!account) return advance(false);
     }

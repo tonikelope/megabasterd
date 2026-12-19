@@ -1,3 +1,4 @@
+#include "mega/sdk_audit.hpp"
 #include "mega/upload_tree.hpp"
 #include "mega/upload_checkpoint_pump.hpp"
 #include "mega/sdk_path.hpp"
@@ -354,7 +355,8 @@ NodeIssue AccountResult::nodeIssue() const noexcept {
     }
 }
 
-void detail::applyAccountProxy(mega::MegaApi& sdk, mega::MegaRequestListener& listener, const AccountRoute& route) {
+void detail::applyAccountProxy(mega::MegaApi& sdk, mega::MegaRequestListener& listener, const AccountRoute& selected) {
+    const auto route = selected ? selected : dataProxy();
     mega::MegaProxy proxy;
     proxy.setProxyType(route ? mega::MegaProxy::PROXY_CUSTOM : mega::MegaProxy::PROXY_NONE);
     if (route) {
@@ -458,6 +460,10 @@ struct MegaAccountSession::Impl {
         if (downloads && api) downloads->detach(accountHandle, api.get());
     }
 
+    // A changed route applies before the next account request, never halfway
+    // through a transfer sharing this SDK instance.
+    AccountRoute applied;
+    std::shared_ptr<const int> pins = std::make_shared<const int>(0);
     detail::UploadChannels uploads;
     void reset() {
         uploads.retire();
@@ -477,6 +483,23 @@ struct MegaAccountSession::Impl {
 
         AccountRequest listener;
         try {
+            if (state != SessionState::signedOut && traffic == detail::Traffic::doctor &&
+                pins.use_count() == 1 && !route) {
+                detail::TrafficScope scope(traffic);
+                const auto desired = detail::dataProxy();
+                if (desired != applied) {
+                    AccountRequest changed;
+                    detail::applyAccountProxy(*api, changed, desired);
+                    const auto status = changed.wait(deadline, stop);
+                    if (!status) {
+                        reset();
+                        return stopped(stop);
+                    }
+                    api->removeRequestListener(&changed);
+                    if (*status != mega::MegaError::API_OK) return nativeResult(*status);
+                    applied = desired;
+                }
+            }
             std::forward<Submit>(submit)(*api, listener);
             const auto code = listener.wait(deadline, stop);
             if (!code) {
@@ -515,9 +538,12 @@ struct MegaAccountSession::Impl {
 
         if (route && !route->valid()) return {AccountStatus::invalidInput};
         api = std::make_unique<mega::MegaApi>(nullptr, cache.c_str(), "MegaBasterd2");
+        api->addRequestListener(&audit::requests);
         // Finish configuring the SDK before either login or fastLogin may enqueue a command.
         const auto configured = request(stop, deadline, [this](auto& sdk, auto& listener) {
-            detail::applyAccountProxy(sdk, listener, route);
+            detail::TrafficScope scope(traffic);
+            applied = route ? route : detail::dataProxy();
+            detail::applyAccountProxy(sdk, listener, applied);
         });
         if (configured.status != AccountStatus::success) {
             reset();
@@ -645,6 +671,7 @@ struct MegaAccountSession::Impl {
 
     fs::path directory;
     AccountRoute route;
+    detail::Traffic traffic = detail::Traffic::doctor;
     std::shared_ptr<DriveDownloads> downloads;
     std::mutex mutex;
     std::unique_ptr<mega::MegaApi> api;
@@ -743,6 +770,32 @@ AccountResult MegaAccountSession::restoreSession(platform::CredentialId id, core
         return vaultResult(stored.status);
     }
     return impl_->useSession(stored.secret.bytes(), stop, deadline);
+}
+
+std::shared_ptr<const int> MegaAccountSession::pinUploadRoute() {
+    std::lock_guard lock(impl_->mutex);
+    return impl_->applied == detail::proxyFor(detail::Traffic::upload) ? impl_->pins : nullptr;
+}
+
+AccountResult MegaAccountSession::openUploadSession(MegaAccountSession& source,
+                                                            std::uint64_t expected, core::StopToken stop) {
+    if (&source == this || isOpen()) return {AccountStatus::invalidState};
+    platform::Secret token;
+    {
+        std::lock_guard lock(source.impl_->mutex);
+        if (!source.impl_->api || source.impl_->accountHandle != expected)
+            return {AccountStatus::expiredSession};
+        const SensitiveCString session(source.impl_->api->dumpSession());
+        if (!session) return {AccountStatus::expiredSession};
+        token = platform::Secret(std::as_bytes(std::span(session.get(), std::strlen(session.get()))));
+    }
+    impl_->traffic = detail::Traffic::upload;
+    const auto signedIn = fastLogin(token.bytes(), stop);
+    if (signedIn.status != AccountStatus::success) return signedIn;
+    const auto fetched = fetchNodes(stop);
+    if (fetched.status == AccountStatus::success && identity() != expected)
+        return {AccountStatus::expiredSession};
+    return fetched;
 }
 
 AccountResult MegaAccountSession::saveSession(platform::CredentialId id) {
@@ -1769,12 +1822,15 @@ AccountUploadResult MegaAccountSession::uploadFile(const fs::path &localFile,
         listener.activity.sample(Clock::now(), false, recovery);
         if (terminal->sdkError != mega::MegaError::API_OK) listener.flush();
     } catch (const detail::UploadChannels::Retired&) {
+        listener.flush();
         outcome.sessionOpen = false;
         outcome.result = {AccountStatus::expiredSession};
         return outcome;
     } catch (...) {
         cancel->cancel();
         impl_->reset();
+        // Drain a late ACK or retry the pending snapshot after a journal error.
+        try { listener.flush(); } catch (...) {}
         throw;
     }
     if (terminal->sdkError != mega::MegaError::API_OK) {

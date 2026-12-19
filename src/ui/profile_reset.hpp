@@ -18,7 +18,7 @@ inline bool resetProfile(const QString& path, const QString& cache, QSettings& s
     const QDir root(path);
     if (path.isEmpty() || !root.isAbsolute() || root.isRoot() || !root.exists() ||
         !safe(QFileInfo(path)) || !eraseSecrets) return false;
-    QStringList names{"accounts.ids", "accounts.ids.refresh.ini"};
+    QStringList names{"accounts.ids", "accounts.ids.refresh.ini", "network.ini.permissions"};
     if (all) {
         names << "accounts.ids.routes" << "smartproxy.sqlite3.sources.json";
         for (const auto* base : {"transfer-history.sqlite3", "uploads.sqlite3", "smartproxy.sqlite3", "protected-items.sqlite3"})

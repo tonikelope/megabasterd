@@ -1,3 +1,4 @@
+#include "http_audit.hpp"
 #include "dlc_importer.hpp"
 #include "desktop_preferences.hpp"
 #include "mega/legacy_crypto.hpp"
@@ -29,6 +30,7 @@ QByteArray fetch(const QNetworkRequest& request, const QByteArray& body, mb2::co
     if (stop.stop_requested()) return {};
     QNetworkAccessManager manager;
     auto* reply = manager.post(request, body);
+    mb2::audit::monitor(reply, mb2::audit::Service::dlc);
     reply->setReadBufferSize(maxReply + 1);
     QEventLoop loop;
     QTimer poll;

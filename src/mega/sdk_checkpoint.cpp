@@ -90,13 +90,13 @@ public:
     }
 
     void endRead() noexcept override { input_.reset(); }
+    std::atomic_bool writeFailed{false};
 
     void record(int64_t offset, const unsigned char* data, unsigned length) noexcept override
     {
         try {
-            // Missing or torn receipts only cost one chunk on the next attempt.
-            ledger_.record(offset, tag(offset, data, length));
-        } catch (...) {}
+            if (!ledger_.record(offset, tag(offset, data, length))) writeFailed.store(true);
+        } catch (...) { writeFailed.store(true); }
     }
 
 private:
@@ -126,7 +126,8 @@ SdkResume sdkResume(std::string id, core::StopToken stop)
 {
     auto checkpoint = std::make_shared<SdkCheckpoint>(std::move(id), std::move(stop));
     return {[checkpoint](const fs::path& parent) { return checkpoint->open(parent); },
-            checkpoint, [checkpoint](const fs::path& path) { return checkpoint->owns(path); }};
+            checkpoint, [checkpoint](const fs::path& path) { return checkpoint->owns(path); },
+            [checkpoint] { return checkpoint->writeFailed.load(); }};
 }
 
 bool canRetrySdkDownload(const FileResult& result, const fs::path& destination, std::string_view id,

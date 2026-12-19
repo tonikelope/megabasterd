@@ -36,6 +36,7 @@ ScrollView {
         width: view.availableWidth
         spacing: 16
         SectionTitle {
+            proxyScope: 16
             text: qsTr("Automation")
             symbol: "play"
             color: view.colors.text

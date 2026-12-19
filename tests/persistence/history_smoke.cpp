@@ -47,6 +47,7 @@ public:
         fs::remove(path / "retries.sqlite", error);
         fs::remove(path / "report-removal.sqlite", error);
         fs::remove(path / "partials.sqlite", error);
+        fs::remove(path / "recovered-session.db", error);
         fs::remove(path / "replacement.sqlite", error);
         fs::remove(path / "queue.sqlite", error);
         fs::remove(path / "legacy.sqlite", error);
@@ -497,6 +498,19 @@ void verifyPartialRecovery(const fs::path& path)
 {
     const std::string first(32, '1'), other(32, '2'), next(32, '3'), last(32,'4'), legacy(32,'5');
     const auto target = path.parent_path() / "data.bin";
+    {
+        TransferStore queue{path.parent_path() / "recovered-session.db"};
+        const std::string workspace(32, '9');
+        require(queue.prepareDownload(first, target) && queue.enableResume(first, {}, nullptr, workspace) == workspace,
+                "Re-entered source did not claim local receipts");
+        require(queue.record(HistoryEntry{first, std::chrono::sys_seconds{150s}, Direction::download,
+                             Outcome::failed, 42, "data.bin"}, true, {}, false).inserted &&
+                queue.discardedPartials().empty(), "Failed download discarded receipts");
+        require(queue.prepareDownload(other, path.parent_path() / "other.bin") &&
+                queue.enableResume(other, {}, nullptr, workspace) == other, "Stole a pending retry workspace");
+        require(queue.prepareDownload(next, target) && queue.enableResume(next, first) == workspace,
+                "Retry did not claim failed download progress");
+    }
     const auto folder = path.parent_path() / u8"carpeta temporal á";
     const auto cancelled = [](const std::string& id) {
         return HistoryEntry{id, std::chrono::sys_seconds{150s}, Direction::download,

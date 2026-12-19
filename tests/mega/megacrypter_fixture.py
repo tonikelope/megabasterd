@@ -60,6 +60,7 @@ shared_ready = threading.Event()
 shared_wave = threading.Barrier(4, timeout=8)
 stalled = threading.Barrier(2, timeout=6)
 tunnels = {}
+quota_exits = []
 range_lock = threading.Lock()
 # Hold worker zero until worker one has requested another block through the spare route.
 used_spare = threading.Event()
@@ -115,7 +116,9 @@ class Server(http.server.BaseHTTPRequestHandler):
             if kind in large_files:
                 rawkey = large_key
             encoded = base64.urlsafe_b64encode(rawkey).rstrip(b"=").decode()
-            return self.respond({"name": field(b"file.bin") if locked else "file.bin",
+            return self.respond({"name": field(b"file.bin") if locked else
+                                 {"plain": "film.mkv.part2-2", "second": "film.mkv.part1-2",
+                                  "other": "other.mp4"}.get(kind, "file.bin") if getattr(self.server, "stream_test", False) else "file.bin",
                                  "key": field(rawkey) if locked else encoded,
                                  "size": 0 if kind == "empty" else len(large_cipher) if kind in large_files else len(data), "expire": "123#opaque",
                                  "pass": "26#bad" if kind == "malformed" else
@@ -124,7 +127,7 @@ class Server(http.server.BaseHTTPRequestHandler):
         assert set(req) == {"m", "link", "ssl", "noexpire"}
         calls[kind] = calls.get(kind, 0) + 1
         path = "stale" if kind == "renew" and calls[kind] == 1 else kind
-        url = origin + "/" + path
+        url = origin + "/" + ("routed" if getattr(self.server, "stream_route", False) else path)
         if kind == "fourdomain":
             url = url.replace("127.0.0.1", "localhost")
         if kind == "badurl":
@@ -137,6 +140,9 @@ class Server(http.server.BaseHTTPRequestHandler):
         _, kind, part = self.path.split("/")
         if kind in ("routed", "rotate", "recover", "scale", "broken", "coolrecover") and self.headers.get("X-Test-Tunnel") != "1":
             return self.respond(b"", 403)
+        if kind in ("quotaexit", "quotaagain"):
+            quota_exits.append((kind, 0))
+            return self.respond(b"", 509, (("X-MEGA-Time-Left", "120"),))
         if kind == "stale":
             return self.respond(b"", 403)
         if kind.startswith("batch"):
@@ -169,12 +175,24 @@ class Server(http.server.BaseHTTPRequestHandler):
                 shared_ready.set()
             # Neither file may finish a range until both have two live requests.
             shared_wave.wait()
+        gate = getattr(self.server, "stream_gate", None)
+        if gate and int(start) in range(4096, 4096 * 9, 4096):
+            gate.wait()
         if kind == "parallel":
             parallel.wait()
         source = large_cipher if kind in large_files else cipher
         if kind == "replaced" and calls[kind] > 1:
             source = replacement_cipher
         block = source[int(start):int(end)+1 if end else len(source)]
+        if kind == "localresume" and server.interrupt:
+            if start == "0":
+                self.send_response(206)
+                self.send_header("Content-Length", str(len(block)))
+                self.end_headers()
+                self.wfile.write(block[:393216 + 127])
+                self.wfile.flush()
+            wait_for_close(self)
+            return
         if kind == "queueclip":
             if calls[kind] > 1:
                 retried.append(int(start))
@@ -265,6 +283,11 @@ class Tunnel(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         if "Proxy-Authorization" in self.headers or "Authorization" in self.headers:
             return self.send_error(403)
+        if self.path.startswith("/routed/") and getattr(server, "stream_quota", False) and self.server is spare:
+            self.send_response(509)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         if self.path.startswith("/abortstall/"):
             _, _, part = self.path.split("/")
             start, _, end = part.partition("-")
@@ -325,6 +348,24 @@ class Tunnel(http.server.BaseHTTPRequestHandler):
                 self.wfile.write(raw[:127])
             else:
                 self.wfile.write(raw)
+            return
+        if self.path.startswith(("/quotaexit/", "/quotaagain/")):
+            with range_lock:
+                port = self.server.server_port
+                quota_exits.append((self.path.split("/")[1], port))
+                exhausted = next(p for _, p in quota_exits if p) == port
+            if exhausted:
+                self.send_response(509)
+                self.send_header("Content-Length", "0")
+                self.send_header("X-MEGA-Time-Left", "120")
+                self.end_headers()
+                return
+            start, _, end = self.path.split("/")[-1].partition("-")
+            raw = cipher[int(start):int(end)+1 if end else len(cipher)]
+            self.send_response(206)
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
             return
         if self.path.startswith("/coolrecover/"):
             _, _, part = self.path.split("/")
@@ -450,10 +491,111 @@ with tempfile.TemporaryDirectory() as work, http.server.ThreadingHTTPServer(("12
         proxy.transferred = 0
         threading.Thread(target=proxy.serve_forever, daemon=True).start()
     try:
+        if sys.argv[1] == "--stream":
+            import socket
+            import urllib.parse
+            class Forward(http.server.BaseHTTPRequestHandler):
+                counts = []
+                def log_message(self, *_):
+                    pass
+                def do_POST(self):
+                    assert self.headers["Proxy-Authorization"] == "Basic " + base64.b64encode(b"demo:local-test").decode()
+                    target = urllib.parse.urlsplit(self.path)
+                    assert target.netloc == f"127.0.0.1:{server.server_port}"
+                    Forward.counts.append(self.command)
+                    body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+                    conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+                    conn.request(self.command, target.path, body)
+                    reply = conn.getresponse()
+                    result = reply.read()
+                    self.send_response(reply.status)
+                    self.send_header("Content-Length", str(len(result)))
+                    self.end_headers()
+                    self.wfile.write(result)
+                    conn.close()
+                do_GET = do_POST
+            proxy = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Forward)
+            threading.Thread(target=proxy.serve_forever, daemon=True).start()
+            for route, general in [(0, 0), (spare.server_port, 0), (0, proxy.server_port), (spare.server_port, proxy.server_port)]:
+                spare.checked = 0
+                Forward.counts.clear()
+                server.stream_test = True
+                server.stream_route = bool(route)
+                server.stream_quota = bool(route and general)
+                extra[0].checked = 0
+                extra[0].transferred = 0
+                if server.stream_quota:
+                    route = f"{route},{extra[0].server_port}"
+                with socket.socket() as sock:
+                    sock.bind(("127.0.0.1", 0))
+                    port = sock.getsockname()[1]
+                flag = pathlib.Path(work, "url")
+                proc = subprocess.Popen([sys.argv[2], "--stream", origin, str(port), str(route), str(flag), str(general)])
+                try:
+                    for _ in range(500):
+                        if flag.exists() and flag.stat().st_size:
+                            break
+                        assert proc.poll() is None, proc.returncode
+                        time.sleep(.025)
+                    url, other = map(urllib.parse.urlsplit,flag.read_text().splitlines())
+                    assert other.path != url.path and other.port == url.port
+                    assert url.hostname == "localhost" and url.port == port and url.path.startswith("/megabasterd2/streaming/")
+                    def fetch(method, span, expected, body, path=url.path):
+                        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+                        conn.request(method, path, headers={"Range": span} if span else {})
+                        res = conn.getresponse()
+                        assert res.status == expected, res.status
+                        assert res.read() == body, (method, span)
+                        conn.close()
+                    n = len(data)
+                    fetch("HEAD", "", 200, b"")
+                    fetch("GET", "bytes=-23", 206, data[-23:], other.path)
+                    fetch("GET", f"bytes={n}-", 416, b"", other.path)
+                    fetch("GET", "bytes=3-28", 206, data[3:29])
+                    fetch("GET", f"bytes={n-4}-{n+6}", 206, data[-4:]+data[:7])
+                    fetch("GET", "bytes=-23", 206, data[-23:])
+                    fetch("GET", f"bytes={2*n-8}-", 206, data[-8:])
+                    fetch("GET", f"bytes={2*n}-", 416, b"")
+                    fetch("GET", "bytes=1-2,3-4", 416, b"")
+                    fetch("GET", "", 404, b"", "/wrong")
+                    if not route:
+                        # All eight reads must reach the origin before any can return.
+                        from concurrent.futures import ThreadPoolExecutor
+                        server.stream_gate = threading.Barrier(8, timeout=4)
+                        with ThreadPoolExecutor(max_workers=8) as pool:
+                            jobs = [pool.submit(fetch, "GET", f"bytes={i}-{i+95}", 206, data[i:i+96])
+                                    for i in range(4096, 4096 * 9, 4096)]
+                            for job in jobs:
+                                job.result()
+                        server.stream_gate = None
+                    fetch("GET", "", 200, data+data)
+                    assert bool(spare.checked) == bool(route)
+                    if server.stream_quota:
+                        assert extra[0].transferred >= 2*n and spare.checked == 1, (extra[0].transferred, spare.checked)
+                    assert ("POST" in Forward.counts) == bool(general)
+                    assert ("GET" in Forward.counts) == bool(general and not route)
+                finally:
+                    flag.unlink(missing_ok=True)
+                    assert proc.wait(timeout=12) == 0
+            sys.exit(0)
         if sys.argv[1] == "--queue":
+            for mode in ("stop", "crash"):
+                folder = pathlib.Path(work, mode)
+                folder.mkdir()
+                cmd = [sys.argv[2], "--local-recovery", origin, str(folder)]
+                server.interrupt = True
+                stopped = subprocess.run(cmd + [mode], timeout=12)
+                assert stopped.returncode == (42 if mode == "crash" else 0), (mode, stopped.returncode)
+                server.interrupt = False
+                ranges["localresume"] = []
+                subprocess.run(cmd + ["resume"], timeout=12, check=True)
+                starts = [int(span.partition("-")[0]) for span in ranges["localresume"]]
+                assert starts and min(starts) == 393216, (mode, starts)
+                assert (folder / "local.bin").read_bytes() == data and not list(folder.glob("*.mctemp"))
+                print(mode, "resumed without a saved link at byte", min(starts))
             stage = pathlib.Path(work, "queue")
             stage.mkdir()
-            result = subprocess.run([sys.argv[2], "--wait-links", origin, str(stage), str(spare.server_port)],
+            result = subprocess.run([sys.argv[2], "--wait-links", origin, str(stage), str(spare.server_port), str(extra[0].server_port)],
                                     timeout=33, stdout=subprocess.PIPE, env=dict(os.environ, NO_PROXY="*", no_proxy="*"))
             if result.returncode:
                 raise RuntimeError(f"queue exit {result.returncode}, metadata {batch_info}, data {batch_data}, "
@@ -471,6 +613,16 @@ with tempfile.TemporaryDirectory() as work, http.server.ThreadingHTTPServer(("12
                 assert [offset for offset, _ in cooldown_attempts[:2]] == [0, 131072], cooldown_attempts
                 assert cooldown_attempts[1][1] - cooldown_attempts[0][1] >= 0.99, cooldown_attempts
                 assert (stage / "file (4).bin").read_bytes() == data
+                exits = [port for kind, port in quota_exits if kind == "quotaexit"]
+                again = [port for kind, port in quota_exits if kind == "quotaagain"]
+                # Direct workers can have parallel requests in flight before the first 509.
+                assert exits[0] == 0 and set(exits) == {0, spare.server_port, extra[0].server_port}, quota_exits
+                denied = next(port for port in exits if port)
+                assert 0 not in exits[exits.index(denied):], exits
+                assert again and set(again) == set(exits) - {0, denied}, quota_exits
+                assert (stage / "quotaexit.bin").read_bytes() == data
+                assert (stage / "quotaagain.bin").read_bytes() == data
+                print("Direct 509, proxy 509, second proxy and subsequent job passed")
                 print("Protected download resumed at 131072 after the proxy cooldown with exact bytes")
             print("Batch recovery passed, 429, 509, local truncation, retry, three names and exact bytes")
             sys.exit(0)

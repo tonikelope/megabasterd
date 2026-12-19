@@ -21,7 +21,7 @@
 namespace mb2::desktop {
 namespace {
 
-enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority };
+enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked };
 
 QString sourceFile(const std::filesystem::path& path)
 {
@@ -117,18 +117,22 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
         if (sample.verified) return 0;
         return sample.proxyErrors ? 2 : 1;
     }
+    case QuotaBlocked: return samples_[index.row()].quotaBlocked &&
+                              samples_[index.row()].blockedUntil > smartproxy::RoutePolicy::Clock::now();
     case BlockedUntil: {
         const auto until = samples_[index.row()].blockedUntil;
         const auto now = smartproxy::RoutePolicy::Clock::now();
         return until > now ? QDateTime::currentMSecsSinceEpoch() +
             std::chrono::ceil<std::chrono::milliseconds>(until - now).count() : qint64{0};
     }
-    case Verified: return samples_.at(static_cast<std::size_t>(index.row())).verified;
+    case Verified: return samples_[index.row()].verified &&
+                          samples_[index.row()].blockedUntil <= smartproxy::RoutePolicy::Clock::now();
     case Health: {
         if (entry.endpoint.protocol() == smartproxy::ProxyProtocol::socks5)
             return tr("Local DNS unavailable. Use socks5h:// for remote DNS.");
         const auto& sample = samples_.at(static_cast<std::size_t>(index.row()));
-        if (!sample.active && !sample.success && !sample.proxyErrors && !sample.serviceErrors)
+        if (!sample.active && !sample.success && !sample.proxyErrors && !sample.serviceErrors &&
+            sample.blockedUntil <= smartproxy::RoutePolicy::Clock::now())
             return tr("Unverified");
         QStringList parts;
         const auto append = [&](const QString& name, std::uint64_t count) {
@@ -165,7 +169,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
 QHash<int, QByteArray> ProxyController::roleNames() const
 {
     return {{Address, "proxyAddress"}, {CredentialState, "credentialState"},
-            {Health, "routeHealth"}, {Verified, "verifiedRoute"}, {Rank, "routeRank"}, {BlockedUntil, "blockedUntil"},
+            {Health, "routeHealth"}, {Verified, "verifiedRoute"}, {Rank, "routeRank"}, {BlockedUntil, "blockedUntil"}, {QuotaBlocked, "quotaBlocked"},
             {Score, "routeScore"}, {Priority, "routePriority"}};
 }
 
@@ -213,9 +217,9 @@ void ProxyController::refreshStatistics(bool resetting)
         for (std::size_t i = 0; i < entries_->size(); ++i) {
             auto next = entries_->at(i).statistics->sample();
             if (next.blockedUntil > now) wake = std::min(wake, next.blockedUntil);
-            else next.blockedUntil = Policy::TimePoint::min();
+            else { next.blockedUntil = Policy::TimePoint::min(); next.quotaBlocked = false; }
             if (entries_->at(i).supportsRouting()) earliest = std::min(earliest, next.blockedUntil);
-            if (next.verified) ++verified;
+            if (next.verified && next.blockedUntil <= now) ++verified;
             const auto score = next.score(now);
             if (next.verified && next.bytesPerSecond && now - next.measuredAt < smartproxy::RouteStatistics::speedLifetime)
                 wake = std::min(wake, next.measuredAt + smartproxy::RouteStatistics::speedLifetime);
@@ -223,13 +227,13 @@ void ProxyController::refreshStatistics(bool resetting)
             if (!resetting && !rankingTimer_.isActive() && (next.success != samples_[i].success ||
                 next.proxyErrors != samples_[i].proxyErrors || next.serviceErrors != samples_[i].serviceErrors ||
                 next.blockedUntil != samples_[i].blockedUntil)) rankingTimer_.start();
-            const bool reorder = scores_[i] != score || samples_[i].verified != next.verified ||
+            const bool reorder = samples_[i].quotaBlocked != next.quotaBlocked || scores_[i] != score || samples_[i].verified != next.verified ||
                 bool(samples_[i].proxyErrors) != bool(next.proxyErrors) || samples_[i].blockedUntil != next.blockedUntil;
             samples_[i] = next;
             scores_[i] = score;
             if (resetting) continue;
             const auto item = index(static_cast<int>(i));
-            if (reorder) emit dataChanged(item, item, {Health, Verified, Rank, BlockedUntil, Score, Priority});
+            if (reorder) emit dataChanged(item, item, {Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked});
             else emit dataChanged(item, item, {Health});
         }
     }
@@ -270,7 +274,7 @@ void ProxyController::exportWorking(const QUrl& file)
         QSaveFile out(path);
         bool ok = out.open(QIODevice::WriteOnly);
         for (std::size_t i = 0; ok && i < samples.size(); ++i) {
-            if (!samples[i].verified) continue;
+            if (!samples[i].verified || samples[i].blockedUntil != smartproxy::RoutePolicy::TimePoint::min()) continue;
             // URI contains only the scheme, host and port. Never read the vault for exports.
             const auto uri = entries->at(i).endpoint.uri() + "\n";
             const auto length = static_cast<qint64>(uri.size());

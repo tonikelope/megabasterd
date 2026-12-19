@@ -186,7 +186,7 @@ public:
     bool setDownloadReady(std::string_view id);
     // Claim a retry's existing workspace only after its replacement link is in the vault.
     std::string enableResume(std::string_view id, std::string_view previous = {},
-                             std::filesystem::path* inheritedFolder = nullptr);
+                             std::filesystem::path* inheritedFolder = nullptr, std::string_view recovered = {});
     std::vector<PartialCleanup> discardedPartials() const;
     void forgetPartial(std::string_view id);
     bool updateDownloadSchedule(std::string_view id, DownloadSchedule schedule);

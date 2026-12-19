@@ -52,7 +52,7 @@ CredentialRead readNativeCredential(const std::string &key) {
             return {CredentialStatus::unavailable};
         }
         NSData *data = value;
-        return copyNativeCredential({static_cast<const std::byte *>(data.bytes), data.length});
+        return copyNativeCredential({static_cast<const std::byte *>(data.bytes), data.length}, itemCapacity(key));
     }
 }
 

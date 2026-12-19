@@ -30,6 +30,7 @@ struct DownloadTrace {
     std::function<void(DownloadEvent)> sink{};
     // Per transfer, not the number of credentials, sockets or configured slots.
     std::shared_ptr<std::atomic_int> delivering{};
+    std::shared_ptr<std::atomic_bool> routeQuota{};
     void operator()(const DownloadEvent& event) const noexcept {
         if (sink) {
             try { sink(event); } catch (...) { /* Reporting cannot interrupt the transfer. */ }

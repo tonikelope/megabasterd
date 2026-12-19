@@ -88,6 +88,7 @@ struct TransferControl {
     const DownloadTrace* slotTrace = nullptr;
     int adaptiveStart = 0;
     int retrySlots = 0;
+    bool smartQueue = false;
     constexpr TransferControl(const std::atomic_bool* paused = nullptr, DownloadReconnect* reset = nullptr,
                               const std::filesystem::path* folder = nullptr)
         : pause(paused), reconnect(reset), temporaryFolder(folder) {}

@@ -520,7 +520,7 @@ RecordedHistory TransferStore::recordInTransaction(const HistoryEntry& entry, bo
         // Preserve the cleanup request across a crash between committing history and filesystem I/O.
         auto partial = prepare(database, "INSERT INTO result_partial SELECT transfer_id,resume_id,?1 "
                                          "FROM queued_partial WHERE transfer_id=?2");
-        bindInteger(partial.get(), 1, !retainPartial || entry.outcome != Outcome::cancelled);
+        bindInteger(partial.get(), 1, entry.outcome == Outcome::completed || (entry.outcome == Outcome::cancelled && !retainPartial));
         bindText(partial.get(), 2, entry.transferId);
         const int code = sqlite3_step(partial.get());
         if (code != SQLITE_DONE) fail("Move download workspace", code);
@@ -1016,14 +1016,24 @@ bool TransferStore::setDownloadReady(std::string_view id)
 }
 
 std::string TransferStore::enableResume(std::string_view id, std::string_view previous,
-                                        std::filesystem::path* inheritedFolder)
+                                        std::filesystem::path* inheritedFolder, std::string_view recovered)
 {
+    if (!recovered.empty() && !validId(recovered)) return {};
     if (!validId(id) || (!previous.empty() && !validId(previous))) return {};
     auto* db = database_->get();
     Transaction tx(db);
     // New downloads and older queued links without a workspace use the same path.
     if (!updateById(db, "UPDATE queued_download SET state=1 WHERE transfer_id=? AND state IN (0,1)", id)) return {};
     auto resumeId = std::string{id};
+    if (previous.empty() && !recovered.empty()) {
+        // Never take over another live queue or history entry's workspace.
+        auto owner = prepare(db, "SELECT 1 FROM queued_partial WHERE resume_id=?1 "
+                                 "UNION ALL SELECT 1 FROM result_partial WHERE resume_id=?1 LIMIT 1");
+        bindText(owner.get(), 1, recovered);
+        const int result = sqlite3_step(owner.get());
+        if (result == SQLITE_DONE) resumeId = recovered;
+        else if (result != SQLITE_ROW) fail("Check recovered workspace ownership", result);
+    }
     std::optional<std::filesystem::path> inherited;
     if (!previous.empty()) {
         auto find = prepare(db, R"sql(

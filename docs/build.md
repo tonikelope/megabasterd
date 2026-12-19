@@ -106,7 +106,7 @@ The optional native tests exercise synthetic credentials and queues. To run them
 MB2_TEST_NATIVE_CREDENTIAL_VAULT=ON ./build-linux.sh
 ```
 
-The tests use synthetic entries. No MEGA login is needed. The script fails on skipped tests. Without a usable keyring, manually queued links may only be available in the current session. A watched TXT stays in place if its links cannot be saved securely.
+The tests use synthetic entries. No MEGA login is needed. The script fails on skipped tests. Without a usable keyring, manually queued links may only be available in the current session. Re-entering the same source with the same destination and temporary folder lets the client reuse verified blocks. A watched TXT stays in place if its links cannot be saved securely.
 
 ### Troubleshooting
 

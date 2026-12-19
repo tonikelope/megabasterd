@@ -24,7 +24,7 @@ public:
     Q_INVOKABLE bool available() const;
     Q_INVOKABLE void setEnabled(bool enabled);
 
-    void updateActivity(int downloads, const QString& downSpeed, int uploads, const QString& upSpeed);
+    void updateActivity(int downloads, const QString& downSpeed, int uploads, const QString& upSpeed, int readers = -1);
     void showWindow();
     void requestExit();
     void transfersFinished(bool quit, bool downloads, bool uploads);
@@ -44,7 +44,7 @@ private:
     bool hovering_ = false;
     bool menuOpen_ = false;
     bool suppressed_ = false;
-    int downloads_ = 0, uploads_ = 0;
+    int downloads_ = 0, uploads_ = 0, readers_ = -1;
     QString downSpeed_, upSpeed_;
     bool eventFilter(QObject* watched, QEvent* event) override;
     bool quitting_ = false;

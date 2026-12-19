@@ -1,3 +1,4 @@
+#include "http_audit.hpp"
 #include "release_update.hpp"
 #include <QCoreApplication>
 #include <QDir>
@@ -124,6 +125,7 @@ void ReleaseUpdate::cancel()
 {
     if (!active_) return;
     auto* reply = active_;
+    mb2::audit::monitor(reply, mb2::audit::Service::github);
     active_ = nullptr;
     reply->disconnect(this);
     reply->abort();

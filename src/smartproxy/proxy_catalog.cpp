@@ -104,6 +104,7 @@ public:
             throw std::runtime_error("Unsupported proxy database schema version");
         }
         sql::execute(database.get(), R"sql(
+            CREATE TABLE IF NOT EXISTS proxy_quota (endpoint TEXT PRIMARY KEY, deadline INTEGER) STRICT;
             CREATE TABLE IF NOT EXISTS proxy_ranking (
                 endpoint TEXT PRIMARY KEY, success INTEGER, failures INTEGER, auth INTEGER,
                 service INTEGER, rate_limits INTEGER, quotas INTEGER, elapsed INTEGER,
@@ -134,7 +135,8 @@ void ProxyCatalog::saveRanking(const std::vector<CatalogEntry>& entries)
 {
     auto* db = database_->database.get();
     sql::Transaction transaction(db);
-    sql::execute(db, "DELETE FROM proxy_ranking");
+    sql::execute(db, "DELETE FROM proxy_ranking; DELETE FROM proxy_quota;");
+    auto quota = sql::prepare(db, "INSERT INTO proxy_quota VALUES(?,?)");
     auto insert = sql::prepare(db, "INSERT INTO proxy_ranking VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)");
     const auto now = RoutePolicy::Clock::now();
     const auto wall = std::chrono::duration_cast<Millis>(WallClock::now().time_since_epoch()).count();
@@ -157,8 +159,15 @@ void ProxyCatalog::saveRanking(const std::vector<CatalogEntry>& entries)
         sql::bindInteger(stmt, 10, s.observations);
         sql::bindInteger(stmt, 11, speed ? s.bytesPerSecond : 0);
         sql::bindInteger(stmt, 12, speed ? wall - std::chrono::duration_cast<Millis>(std::max(now, s.measuredAt) - s.measuredAt).count() : 0);
-        sql::bindInteger(stmt, 13, s.blockedUntil > now ?
-            wall + std::chrono::ceil<Millis>(s.blockedUntil - now).count() : 0);
+        const auto deadline = s.blockedUntil > now ? wall + std::chrono::ceil<Millis>(s.blockedUntil - now).count() : 0;
+        sql::bindInteger(stmt, 13, deadline);
+        if (deadline && s.quotaBlocked) {
+            sql::check(sqlite3_reset(quota.get()), "Reset proxy quota statement");
+            sql::bindText(quota.get(), 1, rankingKey(entry));
+            sql::bindInteger(quota.get(), 2, deadline);
+            const auto code = sqlite3_step(quota.get());
+            if (code != SQLITE_DONE) sql::fail("Store proxy quota", code);
+        }
         const auto result = sqlite3_step(stmt);
         if (result != SQLITE_DONE) sql::fail("Store proxy statistics", result);
     }
@@ -167,7 +176,7 @@ void ProxyCatalog::saveRanking(const std::vector<CatalogEntry>& entries)
 
 void ProxyCatalog::restoreRanking(std::vector<CatalogEntry>& entries) const
 {
-    auto query = sql::prepare(database_->database.get(), "SELECT * FROM proxy_ranking");
+    auto query = sql::prepare(database_->database.get(), "SELECT r.*, q.deadline FROM proxy_ranking r LEFT JOIN proxy_quota q ON r.endpoint=q.endpoint");
     auto* stmt = query.get();
     int result = sqlite3_step(stmt);
     if (result == SQLITE_DONE) return;
@@ -196,7 +205,8 @@ void ProxyCatalog::restoreRanking(std::vector<CatalogEntry>& entries) const
         s.observations = static_cast<unsigned>(value(9));
         if (value(12) > wall && value(12) <= wall + 3600000)
             s.blockedUntil = now + Millis{value(12) - wall};
-        s.verified = (s.recent & 1) && s.blockedUntil <= now;
+        s.quotaBlocked = s.blockedUntil > now && value(13) == value(12);
+        s.verified = (s.recent & 1) && (s.blockedUntil <= now || s.quotaBlocked);
         if (s.verified && value(10) && value(11) <= wall && Millis{wall - value(11)} < RouteStatistics::speedLifetime) {
             s.measuredAt = now - Millis{wall - value(11)};
             s.bytesPerSecond = value(10);

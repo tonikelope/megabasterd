@@ -18,6 +18,7 @@ struct SdkResume {
     ResumeStage stage;
     std::shared_ptr<mega::DownloadCheckpoint> checkpoint;
     std::function<bool(const std::filesystem::path&)> owns;
+    std::function<bool()> writeFailed{};
 };
 std::filesystem::path checkpointParent(const std::filesystem::path& parent);
 bool createPrivateDirectory(const std::filesystem::path& path);

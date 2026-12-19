@@ -10,6 +10,14 @@ Rectangle {
     required property AppTheme colors
     required property var transferModel
     required property var uploadNames
+    property var selectedIds: []
+    function toggleResult(id) {
+        const ids = selectedIds.slice()
+        const pos = ids.indexOf(id)
+        if (pos < 0) ids.push(id)
+        else ids.splice(pos, 1)
+        selectedIds = ids
+    }
     readonly property int count: transferList.count
     signal showResult(var target, Item anchor, real x, real y)
     required property string listTitle
@@ -86,6 +94,16 @@ Rectangle {
                 anchors.leftMargin: 18
                 spacing: 12
 
+                AppCheckBox {
+                    objectName: "historySelect" + transfer.index
+                    colors: panel.colors
+                    visible: transfer.completedTransfer && transfer.resultId.length > 0 &&
+                        (transfer.directionName === "down" ? transfer.canCopyOriginal :
+                         transfer.directionName === "up" && !!transfer.uploadDestination.id)
+                    checked: panel.selectedIds.indexOf(transfer.resultId) >= 0
+                    Accessible.name: transfer.fileName
+                    onClicked: panel.toggleResult(transfer.resultId)
+                }
                 TransferBadge {
                     objectName: "historyBadge" + transfer.index
                     colors: panel.colors

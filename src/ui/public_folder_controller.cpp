@@ -1,5 +1,7 @@
 #include "public_folder_controller.hpp"
 #include "transfer_controller.hpp"
+#include "mega/private_download.hpp"
+#include "mega/sdk_account_proxy.hpp"
 #include "account_controller.hpp"
 #include <QDateTime>
 #include "mega/megacrypter.hpp"
@@ -312,8 +314,10 @@ void PublicFolderController::startLinks(QStringList links, Policy policy)
     stop_ = core::StopSource{};
     replace({}, {}, {});
     auto service = transfers_ ? transfers_->waits_ : DownloadWaits{};
-    pool_.start([this, links = std::move(links), policy, path = cacheDirectory_, stop = stop_.get_token(),
+    pool_.start([this, identity = downloadAccount_.identity, registry = transfers_ ? transfers_->accountDownloads() : nullptr,
+                 links = std::move(links), policy, path = cacheDirectory_, stop = stop_.get_token(),
                  service = std::move(service)]() mutable {
+        mega_service::detail::TrafficScope downloadRoute(mega_service::detail::Traffic::download);
         using namespace mega_service;
         std::optional<FolderCache> cache;
         if (!path.isEmpty() && policy == Policy::ask) {
@@ -363,7 +367,8 @@ void PublicFolderController::startLinks(QStringList links, Policy policy)
                     QTemporaryDir directory;
                     if (directory.isValid()) {
                         MegaPublicFolderSession session{std::filesystem::path{directory.path().toStdU16String()}};
-                        const auto opened = session.open(link, stop);
+                        const auto grant = identity && registry ? registry->publicLink(identity, true) : PublicLinkGrant{};
+                        const auto opened = session.open(link, stop, std::chrono::seconds{60}, identity ? &grant : nullptr);
                         status = opened.result.status;
                         if (status == PublicFolderStatus::success && opened.root) {
                             status = readTree(part, opened.requestedNode ? *opened.requestedNode : *opened.root,
@@ -388,7 +393,9 @@ void PublicFolderController::startLinks(QStringList links, Policy policy)
                             }
                         }
                     } else {
-                        result.file = inspectPublicFile(applicationKeyFromEnvironment(), link, stop);
+                        const auto grant = identity && registry ? registry->publicLink(identity, false) : PublicLinkGrant{};
+                        result.file = inspectPublicFile(applicationKeyFromEnvironment(), link, stop, std::chrono::seconds{30},
+                                                        identity ? &grant : nullptr);
                     }
                     const bool locked = pendingName || result.failure == megacrypter::Failure::passwordRequired;
                     if (locked || (result.file.status == Status::success && !result.file.displayName.empty())) {

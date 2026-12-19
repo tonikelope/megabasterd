@@ -1,6 +1,6 @@
 {
   "name": "megabasterd2",
-  "version-string": "1.0.20",
+  "version-string": "1.0.21",
   "builtin-baseline": "9e593bb18ea69cc5095e012465dcd675a822ed0d",
   "dependencies": [
     "cryptopp",

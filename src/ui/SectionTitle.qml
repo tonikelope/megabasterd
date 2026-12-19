@@ -5,6 +5,26 @@ import QtQuick.Controls.impl as ControlsImpl
 Label {
     id: heading
     required property string symbol
+    property int proxyScope: 0
+    readonly property bool routed: proxyScope !== 0 && !!Window.window &&
+        ((Window.window.activeProxyMask || 0) & proxyScope) !== 0
+    rightPadding: routed ? proxyBadge.implicitWidth + 12 : 0
+    Label {
+        id: proxyBadge
+        objectName: heading.objectName + "ProxyBadge"
+        visible: heading.routed
+        x: Math.min(heading.width - width, heading.leftPadding + heading.contentWidth + 12)
+        anchors.verticalCenter: parent.verticalCenter
+        text: "PROXY"
+        font.pixelSize: 12
+        font.weight: Font.Bold
+        color: "#332600"
+        leftPadding: 8
+        rightPadding: 8
+        topPadding: 4
+        bottomPadding: 4
+        background: Rectangle { radius: 6; color: "#ffda57" }
+    }
     readonly property bool doctor: symbol === "doctor"
     readonly property int side: Math.round(font.pixelSize)
     leftPadding: (doctor ? Math.round(side * 1.32) : side) + Math.round(side * 0.4)

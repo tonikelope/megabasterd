@@ -354,6 +354,7 @@ ColumnLayout {
         columnSpacing: 12
         rowSpacing: 8
         SectionTitle {
+            proxyScope: 16
             symbol: "network"
             id: title
             Layout.columnSpan: parent.columns === 2 ? 2 : 1
@@ -678,10 +679,11 @@ ColumnLayout {
                 required property string routeHealth
                 required property int routeRank
                 required property int routeScore
+                required property bool quotaBlocked
                 required property double blockedUntil
                 property double now: Date.now()
                 readonly property int secondsLeft: Math.max(0, Math.ceil((blockedUntil - now) / 1000))
-                readonly property color stateColor: routeRank === 0 ? page.colors.success :
+                readonly property color stateColor: quotaBlocked && secondsLeft ? "#f5b942" : routeRank === 0 ? page.colors.success :
                                                    routeRank === 2 ? page.colors.accent : page.colors.muted
                 property bool pooled: false
                 ListView.onPooled: pooled = true
@@ -731,7 +733,8 @@ ColumnLayout {
 
                     Label {
                         Layout.fillWidth: true
-                        text: (row.secondsLeft ? Math.floor(row.secondsLeft / 60) + ":" +
+                        text: (row.quotaBlocked && row.secondsLeft ? qsTr("Quota · HTTP 509") + "  " : "") +
+                            (row.secondsLeft ? Math.floor(row.secondsLeft / 60) + ":" +
                             String(row.secondsLeft % 60).padStart(2, "0") + "  /  " : "") + row.routeHealth
                         textFormat: Text.PlainText
                         font.pixelSize: 13

@@ -136,7 +136,7 @@ CredentialRead readNativeCredential(const std::string &key) {
     if (!bytes) {
         return {CredentialStatus::unavailable};
     }
-    return copyNativeCredential({reinterpret_cast<const std::byte *>(bytes), length});
+    return copyNativeCredential({reinterpret_cast<const std::byte *>(bytes), length}, itemCapacity(key));
 }
 
 CredentialStatus writeNativeCredential(const std::string &key, std::span<const std::byte> bytes) {

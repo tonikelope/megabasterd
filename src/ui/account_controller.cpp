@@ -1,6 +1,7 @@
 #include "account_web.hpp"
 #include <QPointer>
 #include "account_controller.hpp"
+#include "mega/sdk_account_proxy.hpp"
 #include "account_checks.hpp"
 #include "session_check.hpp"
 #include "upload_previews.hpp"
@@ -1488,17 +1489,39 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                         result.action.status = AccountStatus::expiredSession;
                         break;
                     }
+                    // Never switch the proxy on a shared SDK while concurrent jobs are running.
+                    using mega_service::detail::Traffic;
+                    mega_service::detail::TrafficScope uploadScope(Traffic::upload);
+                    const auto pinnedRoute = session.pinUploadRoute();
+                    std::unique_ptr<QTemporaryDir> uploadCache;
+                    std::unique_ptr<mega_service::MegaAccountSession> isolated;
+                    if (!pinnedRoute) {
+                        uploadCache = std::make_unique<QTemporaryDir>();
+                        result.action = {AccountStatus::sdkError};
+                        if (uploadCache->isValid()) {
+                            isolated = std::make_unique<mega_service::MegaAccountSession>(
+                                std::filesystem::path{uploadCache->path().toStdU16String()});
+                            result.action = isolated->openUploadSession(session, record->identity, stop);
+                        }
+                        if (result.action.status != AccountStatus::success) {
+                            result.upload.emplace();
+                            result.upload->result = result.action;
+                            result.upload->sessionOpen = session.isOpen();
+                            break;
+                        }
+                    }
+                    auto& uploader = isolated ? *isolated : session;
                     const auto& item = record->file;
                     auto parent = record->destination;
                     if (!item.remoteDirectory.empty()) {
-                        const auto resolved = session.ensureUploadFolder(parent, item.remoteDirectory, stop, &paused_,
+                        const auto resolved = uploader.ensureUploadFolder(parent, item.remoteDirectory, stop, &paused_,
                                                                          result.receipts.empty());
                         createdDestination = resolved.created;
                         if (!resolved.handle) {
                             result.action = resolved.result;
                             result.upload.emplace();
                             result.upload->result = result.action;
-                            result.upload->sessionOpen = session.isOpen();
+                            result.upload->sessionOpen = uploader.isOpen();
                             break;
                         }
                         parent = *resolved.handle;
@@ -1528,17 +1551,17 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                     if (members) recovery.memberProgress = [members](std::size_t i, const auto* p) { members->update(i, p); };
                     if (saved.valid()) recovery.checkpoints = saved.get().checkpoints;
                     if (item.remote) {
-                        result.upload = session.importPublic(grant, parent, stop);
+                        result.upload = uploader.importPublic(grant, parent, stop);
                     } else if (generated) {
-                        result.upload = session.uploadFile(std::filesystem::path{file.toStdU16String()}, parent, stop,
+                        result.upload = uploader.uploadFile(std::filesystem::path{file.toStdU16String()}, parent, stop,
                             std::chrono::hours{24}, std::move(observe), &paused_, connections, bandwidth, std::nullopt,
                             nullptr, std::move(recovery));
                     } else if (!item.tree.empty()) {
-                        result.upload = session.uploadTree(item.source, item.tree, item.part.bytes,
+                        result.upload = uploader.uploadTree(item.source, item.tree, item.part.bytes,
                             parent, stop, std::move(observe), &paused_, connections, bandwidth, previews,
                             &result.receipts, std::move(checkpoint), std::move(recovery), item.remoteRoot, capacity.get());
                     } else {
-                        result.upload = session.uploadFile(item.source, parent, stop,
+                        result.upload = uploader.uploadFile(item.source, parent, stop,
                             std::chrono::hours{24}, std::move(observe), &paused_, connections, bandwidth,
                             item.part, previews, std::move(recovery),
                             record->publishedFile() ? std::optional{record->receipts.front()} : std::nullopt,
@@ -1549,12 +1572,12 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                     // or share anything except the exact file or folder created for this job.
                     if (record->shareAfterUpload && result.upload->sessionOpen && !stop.stop_requested() &&
                         result.upload->disposition == mega_service::UploadDisposition::published &&
-                        result.upload->node && session.identity() == record->identity) {
+                        result.upload->node && uploader.identity() == record->identity) {
                         const auto& node = *result.upload->node;
                         const auto expected = video::uploadName(item).toStdString();
                         if (node.displayName == expected) {
                             const mega_service::LinkTarget target{parent, node.handle, expected, {}};
-                            auto link = session.manageLinks(LinkAction::create, std::span(&target, 1), stop);
+                            auto link = uploader.manageLinks(LinkAction::create, std::span(&target, 1), stop);
                             if (link.result.status == AccountStatus::success && link.links.size() == 1) {
                                 result.shared = {record->identity, node.handle,
                                     std::make_shared<platform::Secret>(std::move(link.links.front()))};

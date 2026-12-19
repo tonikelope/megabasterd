@@ -222,6 +222,10 @@ class MegaAccountSession {
     [[nodiscard]] AccountResult
     restoreSession(platform::CredentialId id, core::StopToken stop = {},
                    std::chrono::milliseconds timeout = std::chrono::seconds{60});
+    [[nodiscard]] std::shared_ptr<const int> pinUploadRoute();
+    // Authenticate a separate upload SDK without changing the account SDK's proxy.
+    [[nodiscard]] AccountResult openUploadSession(MegaAccountSession& source, std::uint64_t expected,
+                                                  core::StopToken stop);
     [[nodiscard]] AccountResult saveSession(platform::CredentialId id);
 
     [[nodiscard]] AccountResult fetchNodes(core::StopToken stop = {},

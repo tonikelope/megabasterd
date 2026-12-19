@@ -71,6 +71,7 @@ CredentialRead readLegacy(const std::string &key) {
 }
 
 CredentialStatus writeLegacy(const std::string &key, std::span<const std::byte> bytes) {
+    if (bytes.size() > CRED_MAX_CREDENTIAL_BLOB_SIZE) return CredentialStatus::invalidInput;
     auto target = targetName(key);
     CREDENTIALW entry{};
     entry.Type = CRED_TYPE_GENERIC;
@@ -90,7 +91,7 @@ CredentialStatus eraseLegacy(const std::string &key) {
 // No machine-wide key and no prompts. The credential type and opaque identifier
 // bind a record to its purpose. The inner digest also catches malformed cleartext
 // on systems where DPAPI can accept a damaged blob.
-constexpr int maxProtectedBytes = 16384;
+constexpr int maxProtectedBytes = static_cast<int>(protectedItemCapacity);
 struct LocalBlob {
     DATA_BLOB value{};
     ~LocalBlob() {
@@ -102,7 +103,7 @@ struct LocalBlob {
 };
 
 struct Packet {
-    std::array<unsigned char, crypto_hash_sha256_BYTES + maxCredentialBytes> data{};
+    std::array<unsigned char, crypto_hash_sha256_BYTES + protectedItemCapacity> data{};
     ~Packet() { sodium_memzero(data.data(), data.size()); }
 };
 
@@ -155,7 +156,7 @@ CredentialRead readProtected(sqlite3* db, const std::string& key) {
     LocalBlob packet;
     if (!CryptUnprotectData(&input, nullptr, &binding, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &packet.value) ||
         packet.value.cbData <= crypto_hash_sha256_BYTES ||
-        packet.value.cbData > crypto_hash_sha256_BYTES + maxCredentialBytes) return {CredentialStatus::unavailable};
+        packet.value.cbData > crypto_hash_sha256_BYTES + itemCapacity(key)) return {CredentialStatus::unavailable};
     const auto* clear = packet.value.pbData + crypto_hash_sha256_BYTES;
     const auto length = packet.value.cbData - crypto_hash_sha256_BYTES;
     std::array<unsigned char, crypto_hash_sha256_BYTES> digest{};
@@ -163,7 +164,7 @@ CredentialRead readProtected(sqlite3* db, const std::string& key) {
     const bool valid = sodium_memcmp(digest.data(), packet.value.pbData, digest.size()) == 0;
     sodium_memzero(digest.data(), digest.size());
     if (!valid) return {CredentialStatus::unavailable};
-    return copyNativeCredential(std::as_bytes(std::span(clear, length)));
+    return copyNativeCredential(std::as_bytes(std::span(clear, length)), itemCapacity(key));
 }
 } // namespace
 

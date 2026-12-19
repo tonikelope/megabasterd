@@ -1,5 +1,8 @@
+#include "core/network_audit.hpp"
+#include "mega/sdk_account_proxy.hpp"
 #include "mega/public_link.hpp"
 #include "mega/megacrypter.hpp"
+#include "mega/megacrypter_request.hpp"
 #include "core/slot_ramp.hpp"
 #include "mega/mc_checkpoint.hpp"
 #include "mega/legacy_crypto.hpp"
@@ -185,6 +188,7 @@ using mega_service::DownloadReconnect;
 struct ReconnectRange {};
 
 struct Control {
+    const mega_service::AccountRoute proxyRoute = mega_service::detail::dataProxy();
     Control(core::StopToken token, mega_service::TransferControl transport, const core::Bandwidth& pool = {})
         : stop(token), transfer(transport), share(pool) {}
     core::StopToken stop;
@@ -564,6 +568,17 @@ public:
         set(CURLOPT_CONNECTTIMEOUT, 15L);
         set(CURLOPT_FOLLOWLOCATION, 0L);
         set(CURLOPT_PROXY, "");
+        if (const auto& proxy = control.proxyRoute; proxy && !routes) {
+            set(CURLOPT_NOPROXY, "");
+            set(CURLOPT_PROXY, proxy->endpoint.uri().c_str());
+            if (!proxy->username.empty()) {
+                const auto bytes = proxy->password.bytes();
+                Bytes password(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size()));
+                set(CURLOPT_PROXYUSERNAME, proxy->username.c_str());
+                set(CURLOPT_PROXYPASSWORD, password.constData());
+                password.fill(0);
+            }
+        }
         set(CURLOPT_SSL_VERIFYPEER, 1L);
         set(CURLOPT_SSL_VERIFYHOST, 2L);
         set(CURLOPT_USERAGENT, "MegaBasterd2");
@@ -638,11 +653,13 @@ public:
         }
         if (stream) reply.request.emplace(control.transfer.reconnect);
         const auto began = Clock::now();
+        audit::event(audit::Service::crypter, post ? 1 : 0);
         auto result = perform();
         if (result == CURLE_ABORTED_BY_CALLBACK && reply.idle) result = CURLE_OPERATION_TIMEDOUT;
         reply.request.reset();
         long status = 0;
         curl_easy_getinfo(handle.get(), CURLINFO_RESPONSE_CODE, &status);
+        audit::event(audit::Service::crypter, post ? 1 : 0, static_cast<int>(status ? status : -static_cast<long>(result)), true);
         long tunnel = 0;
         if (routes) curl_easy_getinfo(handle.get(), CURLINFO_HTTP_CONNECTCODE, &tunnel);
         if (!routes) control.trace({phase, post ? 0u : worker + 1, 0, status, 0, static_cast<unsigned>(result),
@@ -671,7 +688,7 @@ public:
                 result == CURLE_OK && (status == 200 || status == 206) && !reply.remaining ?
                 Outcome::completed : Outcome::otherFailure;
             lease->finished({outcome, status, tunnel, static_cast<unsigned>(result)});
-            if (rejected) {
+            if (rejected || (status == 509 && (!tunnel || tunnel == 200))) {
                 fresh = true;
                 throw RetryRoute{};
             }
@@ -702,7 +719,17 @@ public:
     }
 };
 
+std::mutex permissionMutex;
+std::vector<std::string> permitted;
+bool permittedOrigin(const QUrl& url) {
+    if (url.scheme() != QStringLiteral("https") || url.port(443) != 443 || !url.userInfo().isEmpty()) return false;
+    const auto host = url.host(QUrl::EncodeUnicode).toStdString();
+    std::lock_guard guard(permissionMutex);
+    return std::find(permitted.begin(), permitted.end(), host) != permitted.end();
+}
 class Resolver {
+    const mega_service::PublicLinkGrant* sid;
+
     Http api;
     Bytes address;
     QString link;
@@ -710,13 +737,10 @@ class Resolver {
     std::mutex mutex;
     Bytes dataUrl;
     QJsonObject invoke(bool dl) {
-        QJsonObject request{{"m", dl ? "dl" : "info"}, {"link", link}};
-        if (dl) {
-            request.insert("ssl", true);
-            if (!info.expiry.isEmpty()) request.insert("noexpire", QString::fromLatin1(info.expiry));
-        }
-        auto payload = QJsonDocument(request).toJson(QJsonDocument::Compact);
+        auto payload = detail::requestBody(link, dl, info.expiry, sid);
         Wipe wipe{payload};
+        if (payload.isEmpty() || (dl && sid && !permittedOrigin(QUrl::fromEncoded(address))))
+            throw Error{Failure::unavailable};
         auto body = api.request(address, &payload, 262144, {}, 0, nullptr, dl ? Phase::resolve : Phase::info);
         Wipe wipeBody{body};
         const auto json = QJsonDocument::fromJson(body).object();
@@ -730,7 +754,7 @@ class Resolver {
     }
 public:
     Resolver(Control& ctrl, const QUrl& origin, std::string_view input, std::span<const std::byte> password, bool infoOnly = false)
-        : api(ctrl), address(origin.resolved(QUrl(QStringLiteral("/api"))).toEncoded()),
+        : sid(ctrl.transfer.account), api(ctrl), address(origin.resolved(QUrl(QStringLiteral("/api"))).toEncoded()),
           link(QString::fromUtf8(input.data(), static_cast<qsizetype>(input.size()))) {
         parseInfo(info, invoke(false), password);
         if (!infoOnly) dataUrl = parseDownload(invoke(true), info);
@@ -995,6 +1019,20 @@ void transfer(Control& control, Resolver& resolver, Sink& sink, const Provider& 
 }
 } // namespace
 
+bool validSidDomain(std::string_view host) {
+    if (host.empty() || host.size() > 253) return false;
+    const auto name = QString::fromLatin1(host.data(), static_cast<qsizetype>(host.size()));
+    static const QRegularExpression dns(QStringLiteral("^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?[.])+[a-z][a-z0-9-]{0,61}[a-z0-9]$"));
+    if (!dns.match(name).hasMatch()) return false;
+    const QUrl origin(QStringLiteral("https://") + name, QUrl::StrictMode);
+    return validOrigin(origin) && origin.host(QUrl::EncodeUnicode) == name;
+}
+void setSidDomains(std::vector<std::string> hosts) {
+    std::erase_if(hosts, [](const auto& host) { return !validSidDomain(host); });
+    std::lock_guard guard(permissionMutex);
+    permitted = std::move(hosts);
+}
+bool sidAllowed(std::string_view link) { return permittedOrigin(linkUrl(link)); }
 bool accepts(std::string_view link) { return !linkUrl(link).isEmpty(); }
 
 Result inspect(std::string_view link, core::StopToken stop)
@@ -1016,14 +1054,26 @@ Result inspect(std::string_view link, core::StopToken stop)
 }
 
 Result play(std::string_view link, std::span<const std::byte> password, core::StopToken stop,
-            const mega_service::Playback& playback, core::Bandwidth bandwidth)
+            const mega_service::Playback& playback, core::Bandwidth bandwidth,
+            std::span<const smartproxy::CatalogEntry> routes, mega_service::SmartProxyOptions options,
+            const mega_service::PublicLinkGrant* sid)
 {
+    Provider provider;
+    if (!routes.empty()) {
+        auto prepared = mega_service::detail::prepareAuthorizedRoutes(routes, stop, options);
+        if (!prepared.provider) return {{prepared.status}};
+        provider = std::move(prepared.provider);
+    }
     const auto url = linkUrl(link);
     if (url.isEmpty() || !playback) return {{Status::invalidInput}};
     if (stop.stop_requested()) return {{Status::cancelled}};
     static const auto curl = curl_global_init(CURL_GLOBAL_DEFAULT);
     if (curl != CURLE_OK) return {{Status::sdkError}, Failure::network};
-    Control control{stop, nullptr, bandwidth};
+    if (sid && (!sid->validFor(true) || !permittedOrigin(url) || !routes.empty())) return {{Status::invalidInput}};
+    mega_service::TransferControl transport;
+    transport.account = sid;
+    Control control{stop, transport, bandwidth};
+    control.trace = options.trace;
     control.share.include(false);
     try {
         Resolver resolver(control, url, link, password);
@@ -1045,7 +1095,7 @@ Result play(std::string_view link, std::span<const std::byte> password, core::St
                 try {
                     PlaybackBody body(end - start);
                     control.share.include(true);
-                    http.request(base + suffix, nullptr, end - start, {}, 0, &body);
+                    http.request(base + suffix, nullptr, end - start, provider, 0, &body, Phase::data, start);
                     control.share.include(false);
                     // The SDK CTR routine operates on whole AES blocks, even at EOF.
                     body.bytes.resize((body.expected + 15) / 16 * 16, char{});
@@ -1054,6 +1104,8 @@ Result play(std::string_view link, std::span<const std::byte> password, core::St
                     std::memcpy(output.data(), body.bytes.constData() + (offset - start), output.size());
                     OPENSSL_cleanse(body.bytes.data(), static_cast<std::size_t>(body.bytes.size()));
                     return true;
+                } catch (const RetryRoute&) {
+                    if (control.cancelled() || attempt >= 4) throw Error{Failure::unavailable};
                 } catch (const Error& e) {
                     if (control.cancelled() || e.kind != Failure::network || attempt >= 2) throw;
                     if (e.code == 403 || e.code == 410) {
@@ -1082,9 +1134,8 @@ Result download(std::string_view link, std::span<const std::byte> password,
     if (stop.stop_requested()) return {{Status::cancelled}};
     static const auto curl = curl_global_init(CURL_GLOBAL_DEFAULT);
     if (curl != CURLE_OK) return {{Status::sdkError}, Failure::network};
-    // Account sessions belong exclusively to the SDK. No provider request
-    // may carry an account token, even when resolving a mixed batch.
-    if (transport.account) return {{Status::invalidInput}};
+    if (transport.account && (!permittedOrigin(url) || routes || !transport.account->validFor(true)))
+        return {{Status::invalidInput}};
     Control control{stop, transport, options.bandwidth};
     control.share.include(false); // Resolving metadata does not consume file slots.
     control.trace = options.trace;

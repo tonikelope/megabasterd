@@ -614,6 +614,44 @@ void AccountBook::copyResolvedUpload(const QString& id, AccountController& accou
 
 void AccountBook::copyUploadLink(const QVariantMap& destination, const QVariantList& sessions)
 {
+    resolveUploadLink(destination, sessions, {});
+}
+
+void AccountBook::resolvePublicBatch(QList<QVariantMap> targets, const QVariantList& sessions,
+                                      std::function<void(QHash<QString, QString>)> complete)
+{
+    // Do not retain naked session pointers across asynchronous account restores.
+    struct Batch {
+        QList<QVariantMap> pending;
+        QList<QPointer<QObject>> accounts;
+        QHash<QString, QString> links;
+        std::function<void()> next;
+    };
+    auto batch = std::make_shared<Batch>();
+    batch->pending = std::move(targets);
+    for (const auto& session : sessions) batch->accounts.append(session.value<QObject*>());
+    batch->next = [this, weak = std::weak_ptr<Batch>(batch), complete = std::move(complete)] {
+        auto state = weak.lock();
+        if (!state) return;
+        if (state->pending.isEmpty()) { complete(std::move(state->links)); return; }
+        QVariantList live;
+        for (const auto& account : state->accounts)
+            if (account) live.append(QVariant::fromValue(account.data()));
+        const auto target = state->pending.takeFirst();
+        resolveUploadLink(target, live, [this, state, id = target.value("id").toString()](QString link) {
+            if (!link.isEmpty()) state->links.insert(id, std::move(link));
+            const auto serial = linkSerial_;
+            QTimer::singleShot(0,this,[this,state,serial] {
+                if (serial == linkSerial_) state->next();
+            });
+        });
+    };
+    batch->next();
+}
+
+void AccountBook::resolveUploadLink(const QVariantMap& destination, const QVariantList& sessions,
+                                    std::function<void(QString)> batch)
+{
     disconnect(linkLogin_);
     const auto serial = ++linkSerial_;
     privateNode_.reset();
@@ -622,17 +660,27 @@ void AccountBook::copyUploadLink(const QVariantMap& destination, const QVariantL
     const auto row = uploadAccount(destination, sessions);
     const auto handle = mega_service::MegaAccountSession::decodePublicHandle(destination.value("node").toString().toStdString());
     const auto key = destination.value("key").toString().toLatin1();
-    if (row < 0 || !handle || key.isEmpty()) { emit uploadLinkProblem(missing); return; }
+    if (row < 0 || !handle || key.isEmpty()) {
+        if (batch) batch({}); else emit uploadLinkProblem(missing);
+        return;
+    }
     auto* a = qobject_cast<AccountController*>(sessions.at(row).value<QObject*>());
-    const auto resolve = [this, serial, a, key, node = *handle, missing, id = destination.value("id").toString()] {
+    const auto resolve = [this, serial, a, key, node = *handle, missing, batch, id = destination.value("id").toString()] {
         if (serial != linkSerial_) return;
         disconnect(linkLogin_);
         if (!a->signedIn_ || !a->identity_ || LinkAccount::key(a->identity_) != key || a->shuttingDown_) {
+            if (batch) { batch({}); return; }
             emit uploadLinkProblem(!a->signedIn_ && !a->message().isEmpty() ? a->message() : missing);
             return;
         }
-        a->readUploadLink(node, [book = QPointer<AccountBook>(this), serial, a, missing, id](auto target, auto url) {
+        a->readUploadLink(node, [book = QPointer<AccountBook>(this), serial, a, missing, id, batch](auto target, auto url) {
             if (!book || book->linkSerial_ != serial) return;
+            if (batch) {
+                if (!target || !target->publicHandle || !url || url->bytes().empty()) { batch({}); return; }
+                const auto bytes = url->bytes();
+                batch(QString::fromUtf8(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size())));
+                return;
+            }
             if (target && !target->publicHandle) {
                 // A copy must never turn a private node into a public one.
                 book->privateOwner_ = a;

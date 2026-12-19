@@ -88,7 +88,7 @@ else()
     list(APPEND desktop_controllers account_web_unix.cpp)
 endif()
 
-qt_add_executable(megabasterd2 main.cpp release_update.hpp release_update.cpp desktop_tray.cpp desktop_tray.hpp ${desktop_controllers})
+qt_add_executable(megabasterd2 streaming.cpp streaming.hpp main.cpp release_update.hpp release_update.cpp desktop_tray.cpp desktop_tray.hpp ${desktop_controllers})
 set_target_properties(megabasterd2 PROPERTIES
     AUTOMOC ON
     WIN32_EXECUTABLE ON
@@ -338,7 +338,7 @@ if(BUILD_TESTING)
         mb2_crypter_library(mb2_crypter_loopback)
         target_compile_definitions(mb2_crypter_loopback PRIVATE MB2_MC_LOOPBACK_FIXTURE)
     endif()
-    qt_add_executable(mb2_desktop_smoke desktop_smoke.cpp ../../tests/desktop/tray.cpp desktop_tray.cpp desktop_tray.hpp ${desktop_controllers})
+    qt_add_executable(mb2_desktop_smoke streaming.cpp streaming.hpp desktop_smoke.cpp ../../tests/desktop/tray.cpp desktop_tray.cpp desktop_tray.hpp ${desktop_controllers})
     target_compile_definitions(mb2_desktop_smoke PRIVATE MB2_DESKTOP_TEST=1)
     set_target_properties(mb2_desktop_smoke PROPERTIES AUTOMOC ON MACOSX_BUNDLE OFF)
     mb2_application_target(mb2_desktop_smoke)
@@ -368,6 +368,9 @@ if(BUILD_TESTING)
     endif()
     if(MB2_TEST_MEGACRYPTER)
         find_package(Python3 REQUIRED COMPONENTS Interpreter)
+        add_test(NAME desktop.streaming COMMAND Python3::Interpreter
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/mega/megacrypter_fixture.py" --stream $<TARGET_FILE:mb2_desktop_smoke>)
+        list(APPEND desktop_tests desktop.streaming)
         add_test(NAME desktop.download.waits COMMAND Python3::Interpreter
             "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/mega/megacrypter_fixture.py" --queue $<TARGET_FILE:mb2_desktop_smoke>)
         list(APPEND desktop_tests desktop.download.waits)

@@ -1,3 +1,6 @@
+#include "mega/sdk_account_proxy.hpp"
+#include "streaming.hpp"
+#include "mega/megacrypter_request.hpp"
 #include <QSaveFile>
 #include <QStorageInfo>
 #include "../../tests/desktop/dlc_import.hpp"
@@ -36,6 +39,7 @@
 #include <QCryptographicHash>
 #include <openssl/evp.h>
 #include <QClipboard>
+#include "link_clipboard.hpp"
 #include <QDataStream>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -169,7 +173,34 @@ struct AccountTest {
         owner.uploadMeter_->update({1048576, 4194304, rate});
         owner.refreshUploadProgress(TransferMeter::Clock::now());
     }
-    static bool waitLoopback(const QString& base, const QString& directory, int port) {
+    static bool localRecovery(const QString& base, const QString& directory, const QString& mode) {
+        if (QUrl(base).host() != QStringLiteral("127.0.0.1")) return false;
+        const QDir root(directory);
+        TransferController queue{std::filesystem::path{directory.toStdU16String()} / "recovery.sqlite"};
+        const auto until = [](auto ready) {
+            QElapsedTimer timer;
+            timer.start();
+            while (!ready() && timer.elapsed() < 8000) {
+                QCoreApplication::processEvents(QEventLoop::AllEvents, 5);
+                QThread::msleep(3);
+            }
+            return ready();
+        };
+        if (!until([&] { return queue.canQueue() && !queue.busy(); })) return false;
+        queue.queueLock_.reset(); // Simulate an unavailable profile without accessing the system vault.
+        const auto path = root.filePath("local.bin");
+        if (!queue.enqueue(base + "/!localresumeabcdefghijklmnop!abcdef12", QUrl::fromLocalFile(path), false)) return false;
+        if (mode == "resume") return until([&] { return !queue.busy() && QFileInfo::exists(path); });
+        if (!until([&] {
+                const auto stages = root.entryList({"*.mctemp"}, QDir::Dirs | QDir::Hidden);
+                return stages.size() == 1 && QFileInfo(root.filePath(stages.first() + "/download")).size() == 393216;
+            })) return false;
+        if (mode == "crash") std::_Exit(42);
+        queue.requestShutdown();
+        return until([&] { return !queue.busy(); }) && !QFileInfo::exists(path);
+    }
+
+    static bool waitLoopback(const QString& base, const QString& directory, int port, int backup) {
         if (QUrl(base).host() != QStringLiteral("127.0.0.1")) return false;
         using State = TransferController::State;
         ProxyController proxies{std::filesystem::path{directory.toStdU16String()} / "routes.sqlite"};
@@ -224,12 +255,12 @@ struct AccountTest {
             queue.rows_.at(0).state != State::complete || queue.rows_.at(1).state != State::complete ||
             queue.rows_.at(0).fileName == queue.rows_.at(1).fileName) return reject(__LINE__);
 
-        // Give the session-only fixture a workspace without using the native vault.
+        // The real admission path must create receipts even without a vault.
         queue.suspendAll(true);
         folders.addFiles({base + "/!queueclipabcdefghijklmnop!abcdef12"}, QUrl::fromLocalFile(directory), false);
         if (!until([&] { return !folders.busy() && !queue.busy() && queue.pending_.size() == 1; })) return reject(__LINE__);
         auto& pending = queue.pending_.front();
-        pending.resumeId = std::string(32, 'f');
+        if (pending.resumeId.empty()) return reject(__LINE__);
         const int row = pending.row;
         const auto path = pending.path;
         const auto role = [&](const char* name) {
@@ -259,7 +290,7 @@ struct AccountTest {
         if (!queue.enqueue(base + "/!coolrecoverabcdefghijklmnop!abcdef12",
                            QUrl::fromLocalFile(QDir(directory).filePath("protected.bin")), true) ||
             !until([&] { return !queue.busy() && queue.pending_.size() == 1; })) return reject(__LINE__);
-        queue.pending_.front().resumeId = std::string(32, 'e');
+        if (queue.pending_.front().resumeId.empty()) return reject(__LINE__);
         const auto id = QString::fromStdString(queue.pending_.front().id);
         queue.suspendAll(false);
         if (!until([&] { return !queue.busy() && !queue.pending_.empty() && queue.pending_.front().passwordRequired; }))
@@ -270,6 +301,37 @@ struct AccountTest {
             queue.downloads()->rowCount() != 1) return reject(__LINE__);
         if (!until([&] { return !queue.busy() && !queue.queuedCount(); }) ||
             queue.rows_.at(3).state != State::complete || queue.downloads()->rowCount()) return reject(__LINE__);
+        if (!proxies.setDirectFirst(true)) return reject(__LINE__);
+        proxies.configure(QStringLiteral("127.0.0.1:%1\n127.0.0.1:%2").arg(port).arg(backup), 0, 3, 60, false, true);
+        if (!until([&] { return !proxies.busy(); }) || !proxies.directFirst() || proxies.rowCount() != 2)
+            return reject(__LINE__);
+        for (const auto& suffix : {QStringLiteral("quotaexit"), QStringLiteral("quotaagain")}) {
+            if (!queue.enqueue(base + "/!" + suffix + "abcdefghijklmnop!abcdef12",
+                               QUrl::fromLocalFile(QDir(directory).filePath(suffix + ".bin")), true) ||
+                !until([&] { return !queue.busy() && !queue.queuedCount(); }) ||
+                queue.rows_.last().state != State::complete || !queue.publicQuotaUntil()) return reject(__LINE__);
+        }
+        const int reason = proxies.roleNames().key("quotaBlocked", -1);
+        const int deadline = proxies.roleNames().key("blockedUntil", -1);
+        int blocked = 0;
+        for (int i = 0; i < proxies.rowCount(); ++i) {
+            if (!proxies.index(i).data(reason).toBool()) continue;
+            if (proxies.index(i).data(deadline).toLongLong() <= QDateTime::currentMSecsSinceEpoch()) return reject(__LINE__);
+            ++blocked;
+        }
+        if (blocked != 1) return reject(__LINE__);
+        const auto snapshot = proxies.beginRoutedDownload();
+        if (!snapshot) return reject(__LINE__);
+        auto restored = *snapshot;
+        proxies.endRoutedDownload();
+        const auto db = std::filesystem::path{directory.toStdU16String()} / "quota.sqlite";
+        smartproxy::ProxyCatalog(db).saveRanking(restored);
+        for (auto& entry : restored) entry.statistics = std::make_shared<smartproxy::RouteStatistics>();
+        smartproxy::ProxyCatalog(db).restoreRanking(restored);
+        if (std::ranges::count_if(restored, [](const auto& entry) {
+                const auto sample = entry.statistics->sample();
+                return sample.quotaBlocked && sample.blockedUntil > smartproxy::RoutePolicy::Clock::now();
+            }) != 1) return reject(__LINE__);
         std::cout << "Protected proxy recovery passed\n";
         return true;
     }
@@ -492,6 +554,12 @@ struct AccountTest {
         queue.waits_.report(first.api, {429, 180}, now);
         queue.rows_[0].scope = {}; // Restart before the protected source has been read.
         queue.rows_[0].requireProxy = true;
+        if (queue.waits_.active(folder, now, true) || !queue.waits_.active(first, now, true) ||
+            queue.waits_.active(first, now, true)->status != 429) return false;
+        auto overlap = queue.waits_;
+        overlap.report(DownloadWaits::serviceKey(), {429, 3}, now);
+        if (!overlap.active(folder, now, true) || overlap.active(folder, now, true)->status != 429 ||
+            overlap.active(folder, now + 3001, true) || !overlap.active(folder, now + 3001)) return false;
         const auto retryAt = queue.publicQuotaTime();
         if (retryAt.isEmpty() || !queue.serviceWait(0) ||
             !C::waitMessage(*queue.serviceWait(0)).contains(retryAt)) return false;
@@ -3492,6 +3560,13 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             const auto shown = snapshot.value("ids").toStringList();
             if (pending.isEmpty() || shown.size() != 2 || !model.hasUploadLinks() ||
                 !snapshot.value("text").toString().contains("mock-link-key")) return failReport(__LINE__);
+            if (QGuiApplication::platformName() == "offscreen") {
+                const auto ids = model.selectableHistoryIds();
+                if (ids.size() != 1) return failReport(__LINE__);
+                model.copyHistorySelection(shown,nullptr,{});
+                if (!waitForIdle(model) || QGuiApplication::clipboard()->text().toStdString() != publicUrl)
+                    return failReport(__LINE__);
+            }
             const auto storedReportKey = store.uploadVault(Data::report).keyId;
             retainedRetryKey = store.uploadVault(Data::retry).keyId;
             if (storedReportKey.empty() || retainedRetryKey.empty()) return failReport(__LINE__);
@@ -6547,9 +6622,121 @@ int main(int argc, char* argv[])
             });
         return EXIT_FAILURE;
     }
-    if (argc == 5 && application.arguments().at(1) == "--wait-links")
+    if (argc == 7 && application.arguments().at(1) == "--stream") {
+        using namespace mb2::desktop;
+        auto args = application.arguments();
+        if (QUrl(args[2]).host() != "127.0.0.1") return EXIT_FAILURE;
+        QTemporaryDir tmp;
+        if (!tmp.isValid()) return EXIT_FAILURE;
+        ProxyController proxies{std::filesystem::path{tmp.path().toStdU16String()} / "routes.sqlite"};
+        DiagnosticLog log;
+        log.setRecording(true);
+        Streaming player(proxies,log,true);
+        const auto lifetime = std::make_shared<int>(0);
+        auto fake = std::make_shared<std::string>("synthetic_test-SID");
+        mb2::mega_service::PublicLinkGrant auth{1,true,{},std::shared_ptr<char>(fake,fake->data()),lifetime};
+        const auto body = [&](bool dl) {
+            return mb2::megacrypter::detail::requestBody("https://mc.example.org/!abcdefghijklmnop!12345678",dl,"expiry",&auth);
+        };
+        if (!body(true).isEmpty()) return fail("SID sent without consent");
+        const auto permitted = [] (const char* host) {
+            return mb2::megacrypter::sidAllowed(std::string(host) + "/!abcdefghijklmnop!12345678");
+        };
+        if (permitted("https://mc.example.org") || player.validDomain("*.example.org") ||
+            player.validDomain("mc.example.org:443") || player.validDomain("mega.nz") ||
+            player.validDomain("user@mc.example.org") || player.validDomain("127.0.0.1") ||
+            !player.permit("mc.example.org", true) || !player.permit("another.example.org", true) ||
+            QJsonDocument::fromJson(body(true)).object().value("sid").toString() != "synthetic_test-SID" ||
+            body(false).contains("synthetic_test-SID") ||
+            !permitted("https://MC.example.org") || permitted("http://mc.example.org") ||
+            permitted("https://mc.example.org:8443") || permitted("https://mc.example.org.evil.net") ||
+            permitted("https://sub.mc.example.org") || permitted("https://mc.example.org@evil.net") ||
+            !player.permit("mc.example.org", false) || permitted("https://mc.example.org") ||
+            !permitted("https://another.example.org") || !player.permit("another.example.org", false))
+            return fail("MegaCrypter session permissions did not isolate exact HTTPS origins");
+        if (!body(true).isEmpty()) return fail("Revoked domain retained SID access");
+        auth.folder = false;
+        if (!player.permit("mc.example.org", true) || !body(true).isEmpty() || !player.permit("mc.example.org", false))
+            return fail("A file login was accepted as an SID");
+        player.start("https://mega.nz/file/abcdefgh#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",8181,false,64,"missing",nullptr);
+        if (player.active() || player.message().isEmpty()) return fail("Missing streaming account fell back to anonymous");
+        player.stop();
+        const auto until = [](auto condition) {
+            QElapsedTimer clock;
+            clock.start();
+            while (!condition() && clock.elapsed() < 8000) {
+                QCoreApplication::processEvents(QEventLoop::AllEvents, 5);
+                QThread::msleep(3);
+            }
+            return condition();
+        };
+        if (args[6].toInt()) {
+            using namespace mb2;
+            auto ep = smartproxy::ProxyEndpoint::parse("http://127.0.0.1:" + args[6].toStdString());
+            if (!ep) return 8;
+            const std::string secret = "local-test";
+            const auto testProxy = std::make_shared<mega_service::AccountProxy>(
+                mega_service::AccountProxy{*ep, "demo", platform::Secret(std::as_bytes(std::span(secret)))});
+            using namespace mb2::mega_service::detail;
+            for (unsigned mask = 0; mask <= 31; ++mask) {
+                publishProxy(testProxy,mask);
+                for (auto category : {Traffic::download,Traffic::upload,Traffic::doctor,Traffic::streaming,Traffic::misc}) {
+                    TrafficScope scope(category);
+                    if (bool(dataProxy()) != bool(mask & static_cast<unsigned>(category))) return 10;
+                }
+                if (dataTraffic != Traffic::download) return 11;
+            }
+            publishProxy(testProxy,4);
+            {
+                TrafficScope oldRequest(Traffic::streaming);
+                publishProxy({},0);
+                if (dataProxy() != testProxy) return 12;
+            }
+            if (proxyFor(Traffic::streaming)) return 13;
+            publishProxy(testProxy,4);
+        }
+        const auto ports = args[4].split(',');
+        bool routed = ports.front().toInt() > 0;
+        if (routed) {
+            if (!until([&] { return !proxies.busy(); }) || !proxies.setDirectFirst(false)) return 2;
+            QStringList local;
+            for (const auto& port : ports) {
+                if (port.toInt() < 1024 || port.toInt() > 65535) return 2;
+                local.append(QStringLiteral("127.0.0.1:%1").arg(port.toInt()));
+            }
+            proxies.configure(local.join('\n'),0,3,60,false,true);
+            if (!until([&] { return !proxies.busy(); }) || !proxies.routingAvailable()) return 3;
+        }
+        player.start("Title 1 x 01.mkv [857.19 MB] " + args[2] + "/!plainabcdefghijklmnop!abcd1234, "
+                     "https://example.org/about " + args[2] + "/!otherabcdefghijklmnop!abcd1234\nSecond part: (" + args[2] + "/!secondabcdefghijklmnop!abcd1234).",
+                     args[3].toInt(),routed,64);
+        if (!until([&] { return !player.url().isEmpty(); })) return 4;
+        auto videos = player.videos();
+        if (videos.size() != 2 || videos[0].toMap().value("name").toString() != "film.mkv" ||
+            videos[1].toMap().value("name").toString() != "other.mp4") return 14;
+        int notices = 0;
+        QObject::connect(&AppClipboard::instance(),&AppClipboard::copied,&player,[&] { ++notices; });
+        player.copy(1);
+        auto other = videos[1].toMap().value("url").toString();
+        if (notices != 1 || QGuiApplication::clipboard()->text() != other) return 15;
+        QFile file(args[5]);
+        if (!file.open(QIODevice::WriteOnly)) return 5;
+        file.write(player.url().toUtf8() + "\n" + other.toUtf8());
+        file.close();
+        if (!until([&] { return !file.exists(); })) return 6;
+        player.stop();
+        if (ports.size() > 1) {
+            log.search("SmartProxy exit quota");
+            if (!log.rowCount()) return fail("Streaming quota switch missing from diagnostics");
+        }
+        return player.url().isEmpty() && !player.active() ? 0 : 7;
+    }
+    if (argc == 5 && application.arguments().at(1) == "--local-recovery")
+        return mb2::desktop::AccountTest::localRecovery(application.arguments().at(2), application.arguments().at(3),
+                                                        application.arguments().at(4)) ? EXIT_SUCCESS : EXIT_FAILURE;
+    if (argc == 6 && application.arguments().at(1) == "--wait-links")
         return mb2::desktop::AccountTest::waitLoopback(application.arguments().at(2), application.arguments().at(3),
-                                                       application.arguments().at(4).toInt())
+                                                       application.arguments().at(4).toInt(), application.arguments().at(5).toInt())
             ? EXIT_SUCCESS : fail("Deferred MegaCrypter batch did not recover");
 #ifdef Q_OS_WIN
     // The offscreen Qt platform does not discover Windows fallback fonts.
@@ -6821,7 +7008,10 @@ int main(int argc, char* argv[])
         QQmlApplicationEngine engine;
         QObject::connect(&engine, &QQmlApplicationEngine::warnings, &engine,
                          [&warnings](const QList<QQmlError>& entries) { warnings.append(entries); });
-        engine.setInitialProperties({{QStringLiteral("transferController"), QVariant::fromValue(&controller)},
+        engine.setInitialProperties({{QStringLiteral("streaming"),spanish ? QVariant(QVariantMap{
+                        {"effectiveMask",1},{"profiles",QStringList{"test"}},{"selected",0},{"mask",0},{"all",false},
+                        {"port",8181},{"capacity",64},{"buffered",0},{"active",false},{"url",""},{"message",""}}) : QVariant::fromValue(static_cast<QObject*>(nullptr))},
+                                     {QStringLiteral("transferController"), QVariant::fromValue(&controller)},
                                      {QStringLiteral("accountController"), QVariant::fromValue(&account)},
                                      {QStringLiteral("accountBook"), QVariant::fromValue(&accountBook)},
                                      {QStringLiteral("fileTools"), QVariant::fromValue(&fileTools)},
@@ -6876,6 +7066,24 @@ int main(int argc, char* argv[])
                 QGuiApplication::clipboard()->setText("unchanged");
                 if (!retrieve(112) || !publish->property("visible").toBool() || !QMetaObject::invokeMethod(publish, "reject") ||
                     QGuiApplication::clipboard()->text() != "unchanged") return fail("Copy silently published a private upload");
+                {
+                    QList<QVariantMap> targets;
+                    for (quint64 node : {111,112}) {
+                        targets.append(QVariantMap{{"key",QString::fromLatin1(LinkAccount::key(42))},
+                            {"id",QString::number(node)},{"node",QString::fromStdString(MegaAccountSession::encodeNodeHandle(node))}});
+                    }
+                    QEventLoop lookup;
+                    QHash<QString,QString> publicResults;
+                    accountBook.resolvePublicBatch(targets,window->property("sessions").toList(),[&](auto foundLinks) {
+                        publicResults = std::move(foundLinks);
+                        lookup.quit();
+                    });
+                    QTimer::singleShot(3000,&lookup,&QEventLoop::quit);
+                    lookup.exec();
+                    if (publicResults.size()!=1 || !publicResults.contains("111") ||
+                        publish->property("visible").toBool() || QGuiApplication::clipboard()->text() != "unchanged")
+                        return fail("History batch exposed a private node or changed the clipboard during lookup");
+                }
                 // Manual destination, initially signed out. Keep dispatch suspended and use a fake SDK login.
                 auto* uploads = account.uploadQueue();
                 auto* dialog = window->findChild<QObject*>("uploadBatchDialog");
@@ -7275,6 +7483,12 @@ int main(int argc, char* argv[])
             return fail("The About dialog did not display the author credit");
         }
         if (spanish) {
+            auto* routeLabel = window->findChild<QQuickItem*>("transfersTitleProxyBadge");
+            auto* directions = window->findChild<QObject*>("transferTabs");
+            if (!routeLabel || !directions || !routeLabel->isVisible()) return fail("Missing download proxy routeLabel");
+            directions->setProperty("currentIndex",1);
+            if (routeLabel->isVisible()) return fail("Download proxy routeLabel leaked to uploads");
+            directions->setProperty("currentIndex",0);
             auto* const title = window->findChild<QObject*>(QStringLiteral("transfersTitle"));
             if (!title || title->property("text").toString() != QStringLiteral("Transferencias") ||
                 aboutButton->property("text").toString() != QStringLiteral("Acerca de") ||
@@ -7304,6 +7518,35 @@ int main(int argc, char* argv[])
                 window->setProperty("page", 4);
                 QCoreApplication::processEvents();
                 quickWindow->grabWindow();
+                {
+                    QCoreApplication::processEvents();
+                    auto* master = window->findChild<QQuickItem*>("generalProxyAll");
+                    if (!master || !master->isEnabled() || master->property("checked").toBool())
+                        return fail("General proxy must start disabled");
+                    const auto controls = master->parentItem()->childItems();
+                    QList<QQuickItem*> switches;
+                    for (auto* group : controls)
+                        for (auto* child : group->childItems())
+                            if (child->objectName().startsWith("generalProxyScope")) switches.append(child);
+                    if (switches.size() != 5) return fail("Missing individual proxy controls");
+                    for (auto* item : switches)
+                        if (!item->isEnabled() || item->property("checked").toBool()) return fail("Unexpected proxy default");
+                    QMetaObject::invokeMethod(switches[3],"click");
+                    QMetaObject::invokeMethod(master,"click");
+                    for (auto* item : switches)
+                        if (item->isEnabled() || !item->property("checked").toBool()) return fail("All did not lock proxy controls");
+                    QMetaObject::invokeMethod(master,"click");
+                    for (auto* item : switches)
+                        if (!item->isEnabled() || item->property("checked").toBool() != (item == switches[3]))
+                            return fail("All lost the individual proxy choice");
+                    const auto profileData = window->property("streaming");
+                    window->setProperty("streaming",QVariant::fromValue(static_cast<QObject*>(nullptr)));
+                    QCoreApplication::processEvents();
+                    window->setProperty("streaming",profileData);
+                    QCoreApplication::processEvents();
+                    if (!master->isEnabled()) return fail("Profile refresh lost the selected proxy");
+                    window->setProperty("streaming",QVariant::fromValue(static_cast<QObject*>(nullptr)));
+                }
                 {
                     auto* reset = window->findChild<QObject*>("resetLocalDialog");
                     auto* field = window->findChild<QObject*>("resetLocalText");
@@ -9429,6 +9672,17 @@ int main(int argc, char* argv[])
                 if (!waitForIdle(accountBook, &mb2::desktop::AccountBook::changed) || savedSessions.size() != 2 ||
                     !displayed || !located) return fail("Could not display, locate or remove synthetic MegaDoctor accounts");
                 QMetaObject::invokeMethod(choices, "close");
+                settle();
+                if (!clickItem(window->findChild<QQuickItem*>(QStringLiteral("streamingButton"))))
+                    return fail("Streaming navigation missing");
+                settle();
+                auto* streamField = window->findChild<QQuickItem*>(QStringLiteral("streamingLinks"));
+                const auto streamPasteText = QStringLiteral("Title 1 x 01.mkv [857.19 MB] https://megacrypter.example.org/!abcdefghijklmnop!93abf3d4");
+                QGuiApplication::clipboard()->setText(streamPasteText);
+                if (!verifyEditor(window, streamField, true) || streamField->property("text").toString() != streamPasteText ||
+                    mb2::desktop::DesktopPreferences::extractLinks(streamPasteText).size() != 1)
+                    return fail("Streaming context paste or mixed link extraction failed");
+                streamField->setProperty("text", QString{});
                 window->setProperty("page", 3);
                 auto* toggle = window->findChild<QObject*>(QStringLiteral("requireSmartProxy"));
                 if (!waitForIdle(proxies) || !toggle || !QMetaObject::invokeMethod(toggle, "click") || !proxies.requiredByDefault())

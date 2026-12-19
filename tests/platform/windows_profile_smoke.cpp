@@ -66,7 +66,7 @@ void verify() {
             readCredential(earlier).status == CredentialStatus::notFound, "Earlier version cleanup failed");
 
     const std::string marker = "test-only-private-marker-" + identifier();
-    std::string binary(maxCredentialBytes, '\0');
+    std::string binary(4096 + 1280 + 128, '\0');
     binary.replace(0, marker.size(), marker);
     binary.back() = static_cast<char>(0xff);
     std::vector<std::string> ids;

@@ -291,6 +291,31 @@ void delayedFallback()
                 "A recent comparable speed prompted an unnecessary switch");
 }
 
+void quotaSwitch()
+{
+    auto first = entry(1, "http://first.example.test:8080");
+    auto second = entry(2, "http://second.example.test:8080");
+    first.statistics = std::make_shared<RouteStatistics>();
+    second.statistics = std::make_shared<RouteStatistics>();
+    DownloadTrace trace;
+    trace.routeQuota = std::make_shared<std::atomic_bool>(false);
+    std::vector<SdkProxyRouteInput> inputs;
+    inputs.push_back({first, {ProxyCredentialStatus::notRequired}});
+    inputs.push_back({second, {ProxyCredentialStatus::notRequired}});
+    auto prepared = prepareSdkProxyRoutes(std::move(inputs), limits(), 5s, trace);
+    require(prepared.provider != nullptr, "Could not prepare quota routes");
+    auto request = prepared.provider->acquireForWorker(1, 0);
+    require(request && request->endpoint().host == "first.example.test", "Initial route missing");
+    request->finished({NativeResult::originQuotaExceeded, 509, 200, 22});
+    const auto sample = first.statistics->sample();
+    require(trace.routeQuota->load() && sample.quotaBlocked && sample.quotaLimits == 1 &&
+            !sample.proxyErrors && sample.blockedUntil > RoutePolicy::Clock::now(), "Exit quota was not isolated");
+    auto retry = prepared.provider->acquireForWorker(2, 0);
+    require(retry && retry->endpoint().host == "second.example.test", "Quota kept the worker on an exhausted exit");
+    retry->finished({NativeResult::originRateLimited, 429, 200, 22});
+    require(!second.statistics->sample().quotaBlocked, "Rate limit confused with quota");
+}
+
 void typedOutcomeHealth()
 {
     auto prepared = oneRoute();
@@ -525,6 +550,7 @@ int main()
         singleSlotPace();
         delayedFallback();
         typedOutcomeHealth();
+        quotaSwitch();
         prioritizeWorkingRoutes();
         rotateOnlyAfterData();
         authorizedPoolCapacity();

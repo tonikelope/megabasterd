@@ -76,10 +76,8 @@ CredentialRead readCredential(CredentialId id) {
 }
 
 CredentialStatus writeCredential(CredentialId id, std::span<const std::byte> secret) {
-    if (secret.empty() || secret.size() > maxCredentialBytes) {
-        return CredentialStatus::invalidInput;
-    }
     const auto key = nativeKey(id);
+    if (secret.empty() || secret.size() > detail::itemCapacity(key)) return CredentialStatus::invalidInput;
     std::unique_lock lock(sessionWrites, std::defer_lock);
     if (id.kind == CredentialKind::megaSession) lock.lock();
     return key.empty() ? CredentialStatus::invalidInput

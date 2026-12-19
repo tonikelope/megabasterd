@@ -1,3 +1,4 @@
+#include "http_audit.hpp"
 #include "automation.hpp"
 #include "platform/credential_store.hpp"
 
@@ -208,6 +209,7 @@ void Automation::launch(int event, const QString& text, bool manual)
     request.setAttribute(QNetworkRequest::CookieSaveControlAttribute, QNetworkRequest::Manual);
     request.setAttribute(QNetworkRequest::AuthenticationReuseAttribute, QNetworkRequest::Manual);
     auto* reply = manager->get(request);
+    mb2::audit::monitor(reply, mb2::audit::Service::automation);
     reply->setReadBufferSize(8192);
     connect(reply, &QNetworkReply::readyRead, reply, [reply] { reply->readAll(); });
     QTimer::singleShot(15000, reply, &QNetworkReply::abort);

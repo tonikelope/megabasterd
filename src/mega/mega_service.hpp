@@ -58,7 +58,8 @@ std::string applicationKeyFromEnvironment();
 // Both operations block the calling thread. Run them outside the UI thread.
 FileResult inspectPublicFile(std::string_view appKey, std::string_view link,
                              core::StopToken stop = {},
-                             std::chrono::milliseconds timeout = std::chrono::seconds{30});
+                             std::chrono::milliseconds timeout = std::chrono::seconds{30},
+                             const PublicLinkGrant* account = nullptr);
 
 // The destination is an explicit filename selected locally by the caller.
 // The observer runs on the SDK worker thread. Keep it short and non-blocking.

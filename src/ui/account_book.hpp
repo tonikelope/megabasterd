@@ -57,6 +57,8 @@ public:
     bool loadingDrive() const { return loading_; }
     bool driveError() const { return error_; }
     Q_INVOKABLE QVariantMap uploadOwners(const QVariantList& sessions) const;
+    void resolvePublicBatch(QList<QVariantMap> targets, const QVariantList& sessions,
+                            std::function<void(QHash<QString, QString>)> complete);
     Q_INVOKABLE void copyUploadLink(const QVariantMap& destination, const QVariantList& sessions);
     Q_INVOKABLE void confirmUploadLink(bool approved);
     Q_INVOKABLE int uploadAccount(const QVariantMap& destination, const QVariantList& sessions) const;
@@ -128,6 +130,8 @@ private:
     quint64 privateIdentity_{};
     std::optional<mega_service::LinkTarget> privateNode_;
     QString privateResultId_;
+    void resolveUploadLink(const QVariantMap& destination, const QVariantList& sessions,
+                           std::function<void(QString)> batch);
     void copyResolvedUpload(const QString& id, AccountController& account, quint64 node, const QString& link);
     bool downloadSelection();
     void trackOnDemandSession(AccountController* account);

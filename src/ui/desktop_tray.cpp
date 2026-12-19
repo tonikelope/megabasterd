@@ -32,9 +32,13 @@ public:
         resize(372, 168);
     }
 
-    void setActivity(bool dark, int downloads, const QString& downSpeed, int uploads, const QString& upSpeed)
+    void setActivity(bool dark, int downloads, const QString& downSpeed, int uploads, const QString& upSpeed, int readers)
     {
         dark_ = dark;
+        streaming_ = readers >= 0;
+        resize(372, streaming_ ? 218 : 168);
+        rows_[2] = {QStringLiteral("Streaming"), QString::number(readers), QStringLiteral("ON"),
+                    QColor(dark ? "#ffb56a" : "#a65300")};
         rows_[0] = {QCoreApplication::translate("QueueView", "Downloads"), QString::number(downloads), downSpeed,
                     QColor(dark ? "#51d9c2" : "#00756c")};
         rows_[1] = {QCoreApplication::translate("QueueView", "Uploads"), QString::number(uploads), upSpeed,
@@ -44,7 +48,8 @@ public:
 
 private:
     struct Row { QString title, count, speed; QColor accent; };
-    Row rows_[2];
+    Row rows_[3];
+    bool streaming_ = false;
     bool dark_ = false;
 
     void paintEvent(QPaintEvent*) override
@@ -74,7 +79,7 @@ private:
         label({289, 8, 63, 34}, QGuiApplication::applicationVersion(), 13, QFont::Medium, muted, Qt::AlignRight);
         p.setPen(line);
         p.drawLine(18, 49, 354, 49);
-        for (int i = 0; i < 2; ++i) {
+        for (int i = 0; i < (streaming_ ? 3 : 2); ++i) {
             const auto& row = rows_[i];
             const int y = 81 + i * 50;
             QColor tint = row.accent;
@@ -87,10 +92,14 @@ private:
             p.translate(36, y);
             if (i) p.scale(1, -1);
             p.setPen(QPen(row.accent, 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            if (i == 2) {
+                p.drawPolygon(QPolygon({QPoint(-6,-9),QPoint(9,0),QPoint(-6,9)}));
+            } else {
             p.drawLine(0, -9, 0, 4);
             p.drawLine(-6, -2, 0, 4);
             p.drawLine(6, -2, 0, 4);
             p.drawLine(-8, 9, 8, 9);
+            }
             p.restore();
             label({65, y - 17, 114, 34}, row.title, 14, QFont::DemiBold, ink);
             label({184, y - 13, 49, 26}, row.count, 14, QFont::Bold, row.accent, Qt::AlignHCenter);
@@ -174,12 +183,14 @@ void DesktopTray::setEnabled(bool enabled)
 #endif
 }
 
-void DesktopTray::updateActivity(int downloads, const QString& downSpeed, int uploads, const QString& upSpeed)
+void DesktopTray::updateActivity(int downloads, const QString& downSpeed, int uploads, const QString& upSpeed, int readers)
 {
-    const auto text = QStringLiteral("MegaBasterd2 (by tonikelope) - %1\n↓ %2  %3  /  %4\n↑ %5  %6  /  %7")
+    auto text = QStringLiteral("MegaBasterd2 (by tonikelope) - %1\n↓ %2  %3  /  %4\n↑ %5  %6  /  %7")
         .arg(QGuiApplication::applicationVersion(), QCoreApplication::translate("QueueView", "Downloads"),
              QString::number(downloads), downSpeed, QCoreApplication::translate("QueueView", "Uploads"),
              QString::number(uploads), upSpeed);
+    if (readers >= 0) text += QStringLiteral("\n▶ Streaming  %1  /  ON").arg(readers);
+    readers_ = readers;
     if (text == tooltip_) return;
     tooltip_ = text;
     downloads_ = downloads;
@@ -189,7 +200,7 @@ void DesktopTray::updateActivity(int downloads, const QString& downSpeed, int up
     if (card_ && card_->isVisible()) {
         card_->setAccessibleName(text);
         static_cast<ActivityCard*>(card_.get())->setActivity(window_ && window_->property("dark").toBool(),
-                                                           downloads, downSpeed, uploads, upSpeed);
+                                                           downloads, downSpeed, uploads, upSpeed, readers);
     }
 #ifndef Q_OS_WIN
     if (tray_) tray_->setToolTip(tooltip_);
@@ -226,6 +237,8 @@ void DesktopTray::inspectHover(const QPoint& cursor, const QRect& icon)
     if (!screen) return;
     if (!card_) card_ = std::make_unique<ActivityCard>();
     auto& card = static_cast<ActivityCard&>(*card_);
+    if (!card.isVisible())
+        card.setActivity(window_->property("dark").toBool(), downloads_, downSpeed_, uploads_, upSpeed_, readers_);
     const auto area = screen->availableGeometry().adjusted(6, 6, -6, -6);
     if (area.width() < card.width() || area.height() < card.height()) return;
     const auto x = icon.center().x() - card.width() / 2;
@@ -235,7 +248,6 @@ void DesktopTray::inspectHover(const QPoint& cursor, const QRect& icon)
                        std::clamp(y, area.top(), area.bottom() - card.height() + 1));
     if (card.pos() != point) card.move(point);
     if (!card.isVisible()) {
-        card.setActivity(window_->property("dark").toBool(), downloads_, downSpeed_, uploads_, upSpeed_);
         card.setAccessibleName(tooltip_);
         card.show();
     }

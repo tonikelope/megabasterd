@@ -322,6 +322,33 @@ void leaseRefreshAndOutcomes()
             "Move assignment did not preserve the admission count");
 }
 
+void exitQuota()
+{
+    auto a = std::make_shared<RouteStatistics>();
+    auto b = std::make_shared<RouteStatistics>();
+    const auto first = endpoint("http://a.test:8080");
+    const auto spare = endpoint("http://b.test:8080");
+    RoutePolicy one({2, 2, 2, 60s}), two({2, 2, 2, 60s});
+    for (auto* p : {&one, &two})
+        require(p->replaceRoutes({first, spare}, {a, b}), "Shared quota catalog");
+    auto slot = one.acquire(RouteMode::requiredProxy, at, 0);
+    auto peer = two.acquire(RouteMode::requiredProxy, at, 0);
+    require(slot && peer && *slot->endpoint() == first && *peer->endpoint() == first, "Quota setup");
+    a->deferQuota(at + 60s);
+    slot->complete(RouteOutcome::originQuotaExceeded, at);
+    peer->complete(RouteOutcome::completed, at + 1s);
+    a->deferQuota(at + 10s);
+    a->resetRanking();
+    require(a->sample().quotaBlocked && !a->available(at + 59s), "Late success or reset lost a quota deadline");
+    auto replacement = two.acquire(RouteMode::requiredProxy, at + 2s, 0);
+    require(replacement && *replacement->endpoint() == spare, "Worker retained exhausted route");
+    b->deferQuota(at + 90s);
+    replacement->complete(RouteOutcome::originQuotaExceeded, at + 3s);
+    require(!one.acquire(RouteMode::requiredProxy, at + 59s), "Exhaustion fell back to direct");
+    auto retry = one.acquire(RouteMode::requiredProxy, at + 60s);
+    require(retry && *retry->endpoint() == first, "First available exit did not recover");
+}
+
 void sessionCooldown()
 {
     auto shared = std::make_shared<RouteStatistics>();
@@ -405,6 +432,7 @@ int main()
         successfulBlockRotation();
         leaseRefreshAndOutcomes();
         sessionCooldown();
+        exitQuota();
         concurrentAdmission();
         std::cout << "SmartProxy policy passed\n";
         return 0;

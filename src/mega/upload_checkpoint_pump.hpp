@@ -13,12 +13,11 @@ namespace mb2::mega_service::detail {
 // A listener is private to one file. Only the SDK thread touches last_ and
 // next_. Swap the latest record under the lock, then do SQLite I/O outside it.
 class UploadCheckpointPump : public mega::UploadCheckpointProvider {
-    using Clock = std::chrono::steady_clock;
     const UploadCheckpoints& storage_;
     UploadCheckpointKey key_;
     std::mutex mutex_;
     std::string restore_, pending_;
-    Clock::time_point next_{};
+    long long offered_{};
     long long last_{};
 
     static void wipe(std::string& data) noexcept {
@@ -40,13 +39,14 @@ public:
     }
     bool wantsUploadCheckpoint(long long confirmed) noexcept override {
         if (!storage_.save || confirmed == last_ || confirmed <= 0 || confirmed >= key_.size) return false;
-        const auto now = Clock::now();
-        if (now < next_) return false;
-        next_ = now + std::chrono::seconds{1};
-        last_ = confirmed;
+        // Keep every newly acknowledged state until the worker flushes.
+        // Never skip the final update merely because a previous ACK was recent.
+        offered_ = confirmed;
         return true;
     }
     void acceptUploadCheckpoint(std::string&& data) noexcept override {
+        if (data.empty()) return;
+        last_ = offered_;
         std::lock_guard lock(mutex_);
         wipe(pending_);
         pending_.swap(data);
@@ -61,6 +61,8 @@ public:
         try {
             storage_.save(key_, snapshot);
         } catch (...) {
+            std::lock_guard lock(mutex_);
+            if (pending_.empty()) snapshot.swap(pending_);
             wipe(snapshot);
             throw;
         }

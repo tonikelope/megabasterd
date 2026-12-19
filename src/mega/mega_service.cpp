@@ -1,3 +1,4 @@
+#include "mega/sdk_audit.hpp"
 #include "mega/sdk_path.hpp"
 #include "mega/public_link.hpp"
 #include "mega/sdk_playback.hpp"
@@ -231,6 +232,7 @@ FileResult runSdkFile(std::string_view appKey, std::string_view link,
     std::call_once(configureLogging, [] { mega::MegaApi::setLogToConsole(false); });
     mega::MegaApi api(appKey.empty() ? nullptr : std::string(appKey).c_str(), base.c_str(),
                       "MegaBasterd2");
+    api.addRequestListener(&audit::requests);
 #ifdef MB2_SDK_ROUTE_PROVIDER
     // HTTPS is the pinned SDK's normal mode. CurlHttpIO checks the data URL scheme for each lease.
     if (routeProvider && !api.setPublicDownloadRouteProvider(routeProvider)) {
@@ -243,8 +245,8 @@ FileResult runSdkFile(std::string_view appKey, std::string_view link,
 #endif
     std::unique_ptr<mega::MegaNode> publicFile;
     mega::MegaNode* file = nullptr;
-    if (grant || control.account) {
-        detail::applyAccountProxy(api, configured, grant ? grant->route : control.account->route);
+    if (grant || control.account || detail::dataProxy()) {
+        detail::applyAccountProxy(api, configured, grant ? grant->route : control.account ? control.account->route : detail::dataProxy());
         while (configured.trywait(100)) {
             if (stop.stop_requested() || Clock::now() >= deadline) return stopped(stop);
         }
@@ -457,11 +459,19 @@ std::string applicationKeyFromEnvironment() {
 }
 
 FileResult playPublicFile(std::string_view appKey, std::string_view link, core::StopToken stop,
-                          const Playback& play, const PublicLinkGrant* account, core::Bandwidth bandwidth) {
+                          const Playback& play, const PublicLinkGrant* account, core::Bandwidth bandwidth,
+                          std::span<const smartproxy::CatalogEntry> routes, SmartProxyOptions options) {
+    RouteProvider provider;
+    if (!routes.empty()) {
+        if (account) return {Status::invalidInput};
+        auto prepared = detail::prepareAuthorizedRoutes(routes, stop, options);
+        if (!prepared.provider) return {prepared.status};
+        provider = std::move(prepared.provider);
+    }
     if (!isPublicFileLink(link) || !play) return {Status::invalidInput};
     TransferControl control;
     control.account = account;
-    return runFile(appKey, link, nullptr, stop, std::chrono::seconds{30}, {}, {}, control, 1,
+    return runFile(appKey, link, nullptr, stop, std::chrono::seconds{30}, {}, provider, control, 1,
                    std::move(bandwidth), nullptr, &play);
 }
 
@@ -476,8 +486,10 @@ FileResult downloadPrivateFile(const DriveGrant& grant, const fs::path& destinat
 }
 
 FileResult inspectPublicFile(std::string_view appKey, std::string_view link, core::StopToken stop,
-                             std::chrono::milliseconds timeout) {
-    return runFile(appKey, link, nullptr, stop, timeout, {});
+                             std::chrono::milliseconds timeout, const PublicLinkGrant* account) {
+    TransferControl control;
+    control.account = account;
+    return runFile(appKey, link, nullptr, stop, timeout, {}, {}, control);
 }
 
 FileResult downloadPublicFile(std::string_view appKey, std::string_view link,

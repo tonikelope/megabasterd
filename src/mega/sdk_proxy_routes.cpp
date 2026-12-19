@@ -73,6 +73,8 @@ public:
     unsigned ordinal = 0;
     std::shared_ptr<smartproxy::RangePace> pace;
     DownloadTrace trace{};
+    std::shared_ptr<smartproxy::RouteStatistics> statistics;
+    RoutePolicy::Clock::duration cooldown{};
     mutable std::atomic_uint delivering{0};
 };
 
@@ -203,6 +205,13 @@ public:
             (outcome.originHttpStatus == 200 || outcome.originHttpStatus == 206)
             ? RouteOutcome::proxyConnectionFailed : routeOutcome(outcome);
         const auto now = RoutePolicy::Clock::now();
+        const bool quota = result == RouteOutcome::originQuotaExceeded && outcome.originHttpStatus == 509 &&
+                           (!outcome.proxyConnectStatus || outcome.proxyConnectStatus == 200) && mEndpoint->statistics;
+        if (quota) {
+            const auto deadline = RoutePolicy::TimePoint::max() - mEndpoint->cooldown;
+            mEndpoint->statistics->deferQuota(now >= deadline ? RoutePolicy::TimePoint::max() : now + mEndpoint->cooldown);
+            if (mEndpoint->trace.routeQuota) mEndpoint->trace.routeQuota->store(true);
+        }
         const auto until = mRoute.complete(result, now, limited_ ? 0 : event_.size);
         if (mEndpoint->pace) {
             if (until > now) mEndpoint->pace->blocked(mEndpoint->ordinal, now);
@@ -215,7 +224,7 @@ public:
         event_.tunnel = outcome.proxyConnectStatus;
         event_.curl = outcome.curlCode;
         event_.elapsedMs = std::chrono::duration_cast<std::chrono::milliseconds>(now - start_).count();
-        if (until > now && (result == RouteOutcome::proxyConnectionFailed ||
+        if (until > now && (quota || result == RouteOutcome::proxyConnectionFailed ||
                             result == RouteOutcome::proxyAuthenticationRejected))
             event_.blockedMs = std::chrono::ceil<std::chrono::milliseconds>(until - now).count();
         mEndpoint->trace(event_);
@@ -349,6 +358,8 @@ SdkProxyRoutePreparation prepareSdkProxyRoutes(std::vector<SdkProxyRouteInput> i
         if (pace) pace->addRoute(input.entry.statistics);
         native->ordinal = static_cast<unsigned>(endpoints.size() + 1);
         native->trace = trace;
+        native->statistics = input.entry.statistics;
+        native->cooldown = std::max<RoutePolicy::Clock::duration>(limits.proxyCooldown, std::chrono::seconds{1});
         native->pace = pace;
         if (const auto& credentials = input.preload.credentials) {
             native->native.username.assign(credentials->username());

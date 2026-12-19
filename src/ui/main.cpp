@@ -1,3 +1,4 @@
+#include "streaming.hpp"
 #include "account_controller.hpp"
 #include "video_metadata.hpp"
 #include <QFile>
@@ -176,6 +177,10 @@ int main(int argc, char* argv[])
         QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
     mb2::platform::useWindowsProfile(std::filesystem::path{credentialDirectory.toStdU16String()});
 #endif
+    if (!startupCheck && !mb2::desktop::Streaming::configure()) {
+        QMessageBox::critical(nullptr, "MegaBasterd2", QObject::tr("Cannot load proxy credentials. Unlock the system credential store and retry."));
+        return EXIT_FAILURE;
+    }
     mb2::desktop::ReleaseUpdate updater;
     const auto runDesktop = [&](mb2::desktop::DesktopPreferences& preferences,
                                 mb2::desktop::ProxyController& proxies,
@@ -216,9 +221,11 @@ int main(int argc, char* argv[])
         mb2::desktop::PublicFolderController publicFolder;
         publicFolder.setTransferController(transfers);
         accountBook.setTransferController(transfers);
+        mb2::desktop::Streaming streaming(proxies,*preferences.diagnostics(),startupCheck);
+        streaming.setRegistry(transfers.accountDownloads());
         QQmlApplicationEngine engine;
         engine.setUiLanguage(code);
-        engine.setInitialProperties({{QStringLiteral("releaseUpdate"), QVariant::fromValue(&updater)},
+        engine.setInitialProperties({{QStringLiteral("streaming"), QVariant::fromValue(&streaming)},{QStringLiteral("releaseUpdate"), QVariant::fromValue(&updater)},
                                      {QStringLiteral("startupCheck"), startupCheck},
                                      {QStringLiteral("startMaximized"), preferences.windowMaximized()},
                                      {QStringLiteral("tamilInterface"), code == QStringLiteral("ta_IN") && tamil >= 0},
@@ -409,9 +416,11 @@ int main(int argc, char* argv[])
         const auto refreshTray = [&] {
             auto* uploads = account.uploadQueue();
             tray.updateActivity(transfers.runningCount(), transfers.downloadSpeed(), uploads->activeCount(),
-                                transfers.speedText(uploads->uploadRate()));
+                                transfers.speedText(uploads->uploadRate()),
+                                streaming.url().isEmpty() ? -1 : streaming.readers());
         };
         const auto scheduleTray = [&] { if (!trayUpdate.isActive()) trayUpdate.start(); };
+        QObject::connect(&streaming, &mb2::desktop::Streaming::changed, &trayUpdate, scheduleTray);
         QObject::connect(&trayUpdate, &QTimer::timeout, &tray, refreshTray);
         QObject::connect(&transfers, &mb2::desktop::TransferController::queueChanged, &trayUpdate, scheduleTray);
         QObject::connect(&transfers, &mb2::desktop::TransferController::throughputChanged, &trayUpdate, scheduleTray);

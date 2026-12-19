@@ -90,6 +90,24 @@ void checkUploadCheckpoint(MegaClient& client, const std::filesystem::path& dire
             [&](const auto&, std::string_view bytes) { stored = bytes; }
         };
         service::UploadCheckpointKey key{0, 77, 6 * unit};
+        {
+            bool unavailable = true;
+            auto delayed = vault;
+            delayed.save = [&](const auto&, std::string_view bytes) {
+                if (unavailable) throw std::runtime_error("Journal temporarily unavailable");
+                stored = bytes;
+            };
+            service::detail::UploadCheckpointPump pump(delayed, key);
+            require(pump.wantsUploadCheckpoint(unit), "First ACK ignored");
+            pump.acceptUploadCheckpoint("first");
+            require(!pump.wantsUploadCheckpoint(unit) && pump.wantsUploadCheckpoint(3 * unit), "Rapid ACK ignored");
+            pump.acceptUploadCheckpoint("latest");
+            try { pump.flush(); } catch (const std::runtime_error&) {}
+            unavailable = false;
+            pump.flush();
+            require(stored == "latest", "Upload shutdown discarded the latest confirmed state");
+            stored.clear();
+        }
         File source;
         const auto retry = directory / "retry.bin";
         {

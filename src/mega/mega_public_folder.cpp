@@ -1,3 +1,4 @@
+#include "mega/sdk_audit.hpp"
 #include "mega/sdk_path.hpp"
 #include "mega/sdk_account_proxy.hpp"
 #include "mega/private_download.hpp"
@@ -246,7 +247,8 @@ PublicFolderOpen MegaPublicFolderSession::open(std::string_view httpsLink, core:
     }
 
     auto api = std::make_unique<mega::MegaApi>(nullptr, sdkPath(*cache).c_str(), "MegaBasterd2");
-    if (account || impl_->route) {
+    api->addRequestListener(&audit::requests);
+    if (account || impl_->route || detail::dataProxy()) {
         const auto configured = request(api, deadline, stop, [&](auto& sdk, auto& listener) {
             detail::applyAccountProxy(sdk, listener, account ? account->route : impl_->route);
         });
@@ -314,12 +316,14 @@ ImportGrant resolvePublicImport(std::string_view link, const fs::path& directory
     const AccountRoute& route, core::StopToken stop, bool authorize)
 {
     if (stop.stop_requested() || (route && !route->valid())) return {};
+    detail::TrafficScope importing(detail::Traffic::upload);
     ImportGrant result;
     if (isPublicFileLink(link)) {
         const auto cache = privateDirectory(directory);
         if (!cache) return {};
         const auto deadline = deadlineFor(std::chrono::seconds{60});
         auto api = std::make_unique<mega::MegaApi>(nullptr, sdkPath(*cache).c_str(), "MegaBasterd2");
+        api->addRequestListener(&audit::requests);
         const auto configured = request(api, deadline, stop, [&](auto& sdk, auto& listener) {
             detail::applyAccountProxy(sdk, listener, route);
         });

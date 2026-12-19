@@ -1,3 +1,4 @@
+#include "http_audit.hpp"
 #include "mail_inbox.hpp"
 #include "account_email.hpp"
 #include "link_clipboard.hpp"
@@ -39,7 +40,7 @@ void MailInbox::clear()
         reply_.clear();
     }
     network_.clearAccessCache();
-    network_.setProxy(QNetworkProxy(QNetworkProxy::NoProxy));
+    network_.setProxy(QNetworkProxy::applicationProxy());
     token_.fill('\0');
     token_.clear();
     busy_ = more_ = false;
@@ -88,7 +89,9 @@ void MailInbox::send(Request type, const QString& path, QByteArray data)
     request.setRawHeader("Accept", "application/ld+json");
     if (type == Request::login) request.setRawHeader("Content-Type", "application/json");
     else if (type != Request::domains) request.setRawHeader("Authorization", "Bearer " + token_);
+    network_.setProxy(QNetworkProxy::applicationProxy());
     auto* reply = type == Request::login ? network_.post(request, data) : network_.get(request);
+    mb2::audit::monitor(reply, mb2::audit::Service::mail);
     data.fill('\0');
     reply_ = reply;
     reply->setReadBufferSize(maximum + 1);

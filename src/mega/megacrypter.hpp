@@ -1,6 +1,7 @@
 #pragma once
 #include "mega/playback.hpp"
 #include <functional>
+#include <vector>
 #include <atomic>
 
 namespace mb2::megacrypter {
@@ -25,10 +26,17 @@ struct Recovery {
 };
 bool discardPartial(const std::filesystem::path& destination, std::string_view id,
                     const std::filesystem::path& temporaryFolder = {});
+// Exact ASCII DNS names only. A link never grants its origin permission.
+bool validSidDomain(std::string_view host);
+void setSidDomains(std::vector<std::string> hosts);
+bool sidAllowed(std::string_view link);
 [[nodiscard]] bool accepts(std::string_view link);
 [[nodiscard]] Result inspect(std::string_view link, core::StopToken stop);
 [[nodiscard]] Result play(std::string_view link, std::span<const std::byte> password, core::StopToken stop,
-                          const mega_service::Playback& playback, core::Bandwidth bandwidth = {});
+                          const mega_service::Playback& playback, core::Bandwidth bandwidth = {},
+                          std::span<const smartproxy::CatalogEntry> routes = {},
+                          mega_service::SmartProxyOptions options = {},
+                          const mega_service::PublicLinkGrant* sid = nullptr);
 [[nodiscard]] Result download(
     std::string_view link, std::span<const std::byte> password, const std::filesystem::path& destination,
     core::StopToken stop, const mega_service::DownloadProgressObserver& progress,

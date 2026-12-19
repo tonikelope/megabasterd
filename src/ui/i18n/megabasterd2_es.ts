@@ -1643,6 +1643,10 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Cuota · HTTP 509</translation>
+        </message>
+        <message>
             <source>Quota recovery</source>
             <translation>Recuperación de cuota</translation>
         </message>
@@ -3213,6 +3217,14 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <translation>Deteniendo…</translation>
         </message>
         <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>No se pudo guardar el origen. Tras reiniciar, añade el mismo archivo con el mismo destino y carpeta temporal para recuperar los bloques verificados.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>No se pudo guardar el progreso. Comprueba el almacenamiento local y vuelve a intentarlo.</translation>
+        </message>
+        <message>
             <source>The private download could not be saved. It will only be available in this session.</source>
             <translation>No se pudo guardar la descarga privada. Solo estará disponible durante esta sesión.</translation>
         </message>
@@ -3492,6 +3504,41 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Registra eventos para diagnosticar problemas. La vista en directo conserva las últimas 2000 líneas.</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>No se han encontrado enlaces a archivos de MEGA o MegaCrypter.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Comprueba el número de enlaces y el puerto.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy no está disponible.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>El puerto no está disponible.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>No se puede abrir el enlace número %1.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Comprueba los nombres y la numeración de las partes.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Vuelve a conectar la cuenta de descargas en MegaDoctor.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Error de lectura. Vuelve a abrir el enlace para reintentar la reproducción.</translation>
         </message>
     </context>
 </TS>

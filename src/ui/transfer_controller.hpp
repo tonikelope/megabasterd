@@ -1,4 +1,6 @@
 #pragma once
+#include <QSet>
+#include <QHash>
 
 #include "core/cancellation.hpp"
 #include "platform/credential_store.hpp"
@@ -142,6 +144,7 @@ public:
     Q_INVOKABLE bool reconnectDownload(int row);
     Q_INVOKABLE int reconnectActiveDownloads();
     Q_INVOKABLE bool moveTransfer(int row, int target);
+    Q_INVOKABLE bool usesDownloadAccount(const QString& link) const;
     Q_INVOKABLE bool isMegaCrypter(const QString& link) const;
     Q_INVOKABLE void unlockLink(const QString& id, const QString& password);
     Q_INVOKABLE bool validateLink(const QString& link);
@@ -167,6 +170,8 @@ public:
     Q_INVOKABLE void copyDownloadLinks();
     bool hasHistoryDownloadLinks() const;
     Q_INVOKABLE void copyHistoryDownloadLinks();
+    Q_INVOKABLE QStringList selectableHistoryIds() const;
+    Q_INVOKABLE void copyHistorySelection(const QStringList& ids, QObject* book, const QVariantList& sessions);
     Q_INVOKABLE void copyUploadLinks();
     Q_INVOKABLE void copyResultEmail(const QString& address);
     QString resolvedUploadText(const QString& resultId, const QString& url,
@@ -262,6 +267,7 @@ private:
         int connections = 0;
         std::string linkId{};
         std::shared_ptr<platform::Secret> temporarySource{};
+        std::shared_ptr<persistence::PartialCleanup> localRecovery{};
         bool upload = false;
         std::string resultId{};
         UploadLink shared{};
@@ -403,7 +409,8 @@ private:
                        std::shared_ptr<const UploadSummary> report = {}, std::shared_ptr<UploadCommit> handoff = {});
     void historyDone(std::vector<persistence::HistoryEntry> entries, bool success);
     void copyUploaded(std::optional<int> row);
-    void copySources(std::optional<int> row, bool fromHistory = false);
+    void copySources(std::optional<int> row, bool fromHistory = false,
+                     const QSet<QString>& selected = {}, const QHash<QString,QString>& uploaded = {});
     void openDestination(const QPersistentModelIndex& pos, const QString& directory);
     void signalIfIdle();
 

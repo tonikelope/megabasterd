@@ -25,6 +25,7 @@ public:
         bool verified = false;
         std::uint64_t bytesPerSecond = 0;
         RoutePolicy::TimePoint measuredAt = RoutePolicy::TimePoint::min();
+        bool quotaBlocked = false;
         RoutePolicy::TimePoint blockedUntil = RoutePolicy::TimePoint::min();
         std::uint16_t recent = 0;
         unsigned observations = 0;
@@ -50,9 +51,11 @@ public:
         std::lock_guard lock(mutex_);
         const auto active = values_.active;
         const auto until = values_.blockedUntil;
+        const auto quota = values_.quotaBlocked;
         values_ = {};
         values_.active = active;
         values_.blockedUntil = until;
+        values_.quotaBlocked = quota;
         failures_ = 0;
     }
     // Only called while constructing an unpublished catalog.
@@ -61,6 +64,15 @@ public:
         values_ = saved;
         authenticationBlocked_ = saved.authenticationErrors && !saved.verified;
         if (!saved.verified) failures_ = std::min(9u, saved.observations - static_cast<unsigned>(std::bit_width(unsigned(saved.recent))));
+    }
+    // Quota is local to this exit. Preserve successful tunnel health and
+    // authentication history, including when another slot finishes later.
+    void deferQuota(RoutePolicy::TimePoint until) {
+        std::lock_guard lock(mutex_);
+        if (until >= values_.blockedUntil) {
+            values_.blockedUntil = until;
+            values_.quotaBlocked = true;
+        }
     }
     void begin() {
         std::lock_guard lock(mutex_);
@@ -102,6 +114,7 @@ public:
             // Do not count parallel failures of the same tunnel as consecutive
             // incidents. A previously good route gets a shorter first timeout.
             if (now >= values_.blockedUntil) {
+                values_.quotaBlocked = false;
                 values_.observe(false);
                 authenticationBlocked_ = outcome == RouteOutcome::proxyAuthenticationRejected;
                 auto delay = maximum;
@@ -118,6 +131,7 @@ public:
                 authenticationBlocked_ = true;
                 const auto until = now >= RoutePolicy::TimePoint::max() - maximum ?
                     RoutePolicy::TimePoint::max() : now + maximum;
+                if (until > values_.blockedUntil) values_.quotaBlocked = false;
                 values_.blockedUntil = std::max(values_.blockedUntil, until);
             }
             break;

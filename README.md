@@ -16,6 +16,15 @@
   <a href="docs/docker.md">Docker for NAS and VPS</a>
 </p>
 
+## Features
+
+- Use a connected MEGA account for downloads and streaming. In **Settings → Downloads**, review and revoke MegaCrypter session permissions for individual HTTPS domains. All domains start without access.
+- Play public MEGA and MegaCrypter files in an external player using a local HTTP link. Each video gets a separate player URL. Seek across split files and adjust the shared read-ahead buffer in **Streaming**.
+- Save named HTTP and SOCKS5 proxy profiles in **Settings → General**. Select downloads, uploads, MegaDoctor, streaming and miscellaneous services independently, or enable all five at once. Apply changes without restarting or interrupting active transfers. SmartProxy can independently route public download and streaming data.
+- SmartProxy switches to an eligible proxy when the direct download quota runs out. The proxy list shows which exits hit HTTP 509 and counts down to their next attempt.
+- Recover verified MEGA and MegaCrypter blocks after a restart. If the system cannot save the link, re-add the same source with the same destination and temporary folder. Uploads keep the latest confirmed SDK progress for recovery.
+- Select completed uploads and downloads in **History** to copy their available public links together.
+
 ## Build from source
 
 <div align="justify">

@@ -266,7 +266,7 @@ index 0b03520..381dabe 100644
      assert(callback);
  
 +    if (httpio->hasPublicDownloadRouteProvider() &&
-+        (isPublicHandle || (privateAuth && *privateAuth) || (publicAuth && *publicAuth) ||
++        (!isPublicHandle || (privateAuth && *privateAuth) || (publicAuth && *publicAuth) ||
 +         (chatAuth && *chatAuth)))
 +    {
 +        DirectRead::CallbackParam param{std::in_place_type<DirectRead::Failure>,
@@ -637,7 +637,7 @@ index 3d2349a..37d5915 100644
  
 +    if (requiresRoute)
 +    {
-+        if (!mPublicDownloadRouteProvider || !dynamic_cast<HttpReqDL*>(req) ||
++        if (!mPublicDownloadRouteProvider || (req->mPublicWorker != -2 && !dynamic_cast<HttpReqDL*>(req)) ||
 +            req->type != REQ_BINARY || req->method != METHOD_POST || httpctx->d != GET ||
 +            !req->binary || req->mExpectRedirect || httpctx->schema != "https" ||
 +            (req->protect && disablepkp))
@@ -846,3 +846,18 @@ index 63260b9..1796b29 100644
      httpReq->prepare(finaltempURL.c_str(),
                       transfer->transfercipher(),
                       static_cast<uint64_t>(transfer->ctriv),
+diff --git a/src/transfer.cpp b/src/transfer.cpp
+--- a/src/transfer.cpp
++++ b/src/transfer.cpp
+@@ -2829,6 +2829,11 @@
+                         mThroughput[connectionNum].first = 0;
+                         mThroughput[connectionNum].second = 0;
+                         req->in.reserve(mMaxChunkSize + (mMaxChunkSize/2));
++                        if (mDr->drn->client->httpio->hasPublicDownloadRouteProvider())
++                        {
++                            req->mRequiresPublicDownloadRoute = true;
++                            req->mPublicWorker = -2; // Public streaming read, no fixed worker.
++                        }
+                         req->post(mDr->drn->client); // status will go to inflight or fail
+                         LOG_verbose << req->getLogName() << "DirectReadSlot [conn " << connectionNum
+                                     << "] POST done (new request status = " << req->status.load()

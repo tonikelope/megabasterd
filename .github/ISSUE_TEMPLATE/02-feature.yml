@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: MegaBasterd2 version
-      placeholder: "e.g. 1.0.20"
+      placeholder: "e.g. 1.0.21"
     validations:
       required: true
   - type: input
