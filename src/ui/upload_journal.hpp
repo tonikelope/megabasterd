@@ -6,6 +6,7 @@
 #include <QString>
 #include <QList>
 #include <QSet>
+#include <QUrl>
 #include <algorithm>
 #include <map>
 #include <memory>
@@ -67,7 +68,27 @@ struct UploadRetries {
     static bool purgeEmpty(persistence::TransferStore& store);
 };
 
+struct UploadTarget {
+    quint64 handle;
+    QString path;
+};
+
+struct UploadRequest {
+    QString destinationPath;
+    std::shared_ptr<const mega_service::UploadSelection> selection;
+    QByteArray id, account;
+    quint64 identity = 0, folder = 0;
+    QList<QUrl> files;
+    QList<QByteArray> candidates, versions;
+    QString directory;
+    int part = 0, only = 0;
+    bool automatic = false, distribute = false, together = false, share = false;
+    bool metadata = false, checksum = false, removeOriginal = false, removeUploaded = false, createParts = false;
+    bool simple = false;
+};
+
 struct SplitDraft {
+    UploadRequest request;
     QSet<QByteArray> delivered;
     std::map<std::filesystem::path, std::string> versions;
     std::vector<UploadRecord> records;
@@ -83,7 +104,8 @@ public:
     UploadJournal(const UploadJournal&) = delete;
     UploadJournal& operator=(const UploadJournal&) = delete;
     std::vector<UploadRecord> restore(QSet<QByteArray>* frozen = nullptr);
-    void saveCut(const SplitDraft& draft);
+    void saveRequest(UploadRequest request);
+    void saveCut(const SplitDraft& draft, const QByteArray& replace = {});
     std::vector<SplitDraft> cuts();
     void forgetCut(const QByteArray& id);
     void append(const std::vector<UploadRecord>& entries, const QSet<QByteArray>& frozen = {},

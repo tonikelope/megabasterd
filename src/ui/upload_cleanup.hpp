@@ -19,6 +19,8 @@ using Pending = std::shared_ptr<PendingParts>;
                               bool removeUploaded, core::StopToken stop, const Progress& progress = {}, const Keep& keep = {},
                               const Ready& ready = {}, const std::set<size_t>& delivered = {});
 void accept(const Pending& pending);
+void discardCheckpoint(const std::filesystem::path& source, const std::string& version,
+                       const std::vector<const mega_service::UploadItem*>& parts);
 [[nodiscard]] bool removePublished(const mega_service::UploadItem& item, bool confirmed,
                                     core::StopToken stop);
 }

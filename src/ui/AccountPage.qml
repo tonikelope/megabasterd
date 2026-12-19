@@ -513,8 +513,10 @@ ColumnLayout {
             open()
         }
         anchors.centerIn: Overlay.overlay
-        width: Math.min(980, Overlay.overlay.width - 44)
-        height: Math.min(panelHeight - 36, body.implicitHeight + 112)
+        property real userWidth: 0
+        property real userHeight: 0
+        width: Math.min(userWidth || 980, Math.max(0, Overlay.overlay.width - 44))
+        height: Math.min(Math.max(0, panelHeight - 36), userHeight || body.implicitHeight + 112)
         modal: true
         padding: 18
         onAboutToHide: uploadAccess.reset()
@@ -530,6 +532,46 @@ ColumnLayout {
             radius: 13
             color: page.colors.surface
             border.color: page.colors.controlLine
+        }
+        MouseArea {
+            id: uploadGrip
+            objectName: "uploadResizeGrip"
+            parent: confirmUpload.background
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.rightMargin: 1
+            anchors.bottomMargin: 1
+            width: 18
+            height: 18
+            z: 20
+            cursorShape: Qt.SizeFDiagCursor
+            preventStealing: true
+            property point startPoint
+            property size startSize
+            onPressed: mouse => {
+                startPoint = mapToItem(Overlay.overlay, mouse.x, mouse.y)
+                startSize = Qt.size(confirmUpload.width, confirmUpload.height)
+            }
+            onPositionChanged: mouse => {
+                if (!pressed) return
+                const p = mapToItem(Overlay.overlay, mouse.x, mouse.y)
+                confirmUpload.userWidth = Math.min(Overlay.overlay.width - 44, Math.max(540, startSize.width + 2 * (p.x - startPoint.x)))
+                confirmUpload.userHeight = Math.min(confirmUpload.panelHeight - 36, Math.max(270, startSize.height + 2 * (p.y - startPoint.y)))
+            }
+            onDoubleClicked: { confirmUpload.userWidth = 0; confirmUpload.userHeight = 0 }
+            Repeater {
+                model: 3
+                Rectangle {
+                    required property int index
+                    color: page.colors.muted
+                    width: 16 - index * 5
+                    height: 2
+                    rotation: -45
+                    radius: 1
+                    x: parent.width - 11 + index * 2 - width / 2
+                    y: parent.height - 12 + index * 2
+                }
+            }
         }
         Popup {
             id: accountsPopup

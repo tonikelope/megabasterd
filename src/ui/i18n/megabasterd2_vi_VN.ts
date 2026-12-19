@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Xóa tệp tạm</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Xem trong trình duyệt</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Thoát MegaBasterd2?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Các tác vụ đang chạy sẽ dừng. Chỉ có thể khôi phục những lượt truyền đã lưu.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Không thể lưu một số tác vụ truyền tệp. Vẫn thoát?</translation>
         </message>
         <message>
             <source>Import settings</source>

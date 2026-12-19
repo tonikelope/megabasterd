@@ -950,6 +950,29 @@ struct AccountTest {
         account.linkBatchFixture_ = std::move(change);
     }
     static void advanceRevision(AccountController& account) { ++account.revision_; }
+    static void queuedLogin(AccountController& account, const QByteArray& ref, int& logins, bool timeoutFirst = false) {
+        const QByteArray password("fixture");
+        account.importId_ = ref;
+        account.importedPassword_ = std::make_shared<platform::Secret>(
+            std::as_bytes(std::span(password.constData(), static_cast<std::size_t>(password.size()))));
+        account.signedIn_ = false;
+        account.identity_ = 0;
+        account.currentFolder_.reset();
+        account.signInFixture_ = [&account, &logins, timeoutFirst] {
+            ++logins;
+            account.busy_ = true;
+            QTimer::singleShot(5, &account, [&account, timeout = timeoutFirst && logins == 1] {
+                account.busy_ = false;
+                if (timeout) {
+                    account.loginTimedOut_ = true;
+                    emit account.stateChanged();
+                    return;
+                }
+                setExample(account, true, 3);
+                emit account.stateChanged();
+            });
+        };
+    }
     static void setUploadFixture(AccountController& account, int number,
             std::function<bool(const QString&, core::StopToken)> run) {
         setExample(account, true, number);
@@ -1287,6 +1310,7 @@ struct AccountTest {
             20LL * 1024 * 1024 * 1024 - account.available_, 20LL * 1024 * 1024 * 1024, 832, 54, 7};
         emit account.stateChanged();
     }
+    static void enterSubfolder(AccountController& a) { a.currentFolder_ = 77; }
     static void setExample(AccountController& account, bool enabled, int number = 0) {
         account.snapshot_.reset();
         account.message_.clear();
@@ -2948,7 +2972,7 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
     if (!local.open(QIODevice::WriteOnly) || local.write("123456789") != 9) return false;
     local.close();
     const auto localPath = fs::path{source.toStdU16String()};
-    const std::vector<UploadTarget> targets{{"user@example.test", 9, 100, false}};
+    const std::vector<mb2::mega_service::UploadTarget> targets{{"user@example.test", 9, 100, false}};
     auto folder = planUploads({fs::path{root.toStdU16String()}}, targets, 0);
     auto parts = planUploads({localPath}, targets, 4);
     if (folder.items.size() != 1 || parts.items.size() != 3) return false;
@@ -3591,6 +3615,152 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
             "FROM blob_usage WHERE name='jobs'");
         return sqlite3_step(check.get()) == SQLITE_ROW && sqlite3_column_int(check.get(), 0) == 1;
     };
+    {
+        const auto root = dir.filePath("reviewed");
+        if (!QDir().mkpath(root) || !QFile::copy(urls.front().toLocalFile(), root + "/a") ||
+            !QFile::copy(urls.back().toLocalFile(), root + "/b")) return reject(__LINE__);
+        auto selected = mega_service::filterUploads(mega_service::inspectUploads({
+            std::filesystem::path(root.toStdU16String())}), {true, true, false});
+        selected.remoteRoot = "Reviewed";
+        UploadRequest request;
+        request.id = QUuid::createUuid().toRfc4122().toHex();
+        request.files = {QUrl::fromLocalFile(root)};
+        request.folder = 77;
+        request.destinationPath = "/test";
+        request.identity = 4;
+        request.selection = std::make_shared<const mega_service::UploadSelection>(selected);
+        UploadJournal journal(path);
+        journal.saveRequest(request);
+        const auto pending = journal.cuts();
+        if (pending.size() != 1) return reject(__LINE__);
+        const auto& restored = pending.front().request;
+        if (!restored.selection || restored.folder != 77 || restored.destinationPath != "/test" ||
+            restored.selection->files != 1 || restored.selection->remoteRoot != "Reviewed") return reject(__LINE__);
+        const auto plan = mega_service::prepareUploads(*restored.selection, false, {}, {});
+        if (plan.items.size() != 1 || plan.items.front().tree.size() != 2 ||
+            plan.items.front().tree.back().relative != selected.sources.front().branches.front().entries.front().relative)
+            return reject(__LINE__);
+        journal.forgetCut(request.id);
+    }
+    // A close after submission, including the free-space search, keeps the request.
+    for (int phase = 0; phase < 4; ++phase) {
+        const QByteArray ref(32, 'b');
+        int logins = 0;
+        std::atomic_int calls{0};
+        if (phase >= 2) {
+            auto record = std::make_shared<SavedUpload>();
+            record->id = QUuid::createUuid().toRfc4122().toHex();
+            record->identity = 4;
+            record->destination = 1;
+            record->folder = "/";
+            record->importId = QString::fromLatin1(ref);
+            record->file = mega_service::prepareUploads(mega_service::inspectUploads({
+                std::filesystem::path(urls.front().toLocalFile().toStdU16String())}), false, {}, {}).items.at(0);
+            UploadJournal journal(path);
+            journal.append({record});
+            journal.markStarted(record->id, false);
+        } else {
+            AccountController original;
+            AccountTest::setExample(original, true, 3);
+            auto* queue = original.uploadQueue();
+            queue->openJournal(path);
+            if (!wait([&] { return !queue->restoring(); })) return reject(__LINE__);
+            if (phase == 0) AccountTest::enterSubfolder(original);
+            original.uploadBatch({urls.front()}, {QVariant::fromValue(&original)}, phase == 1, 0);
+            queue->stopScheduling();
+            original.requestShutdown();
+            if (!wait([&] { return !queue->draining(); }) || UploadJournal(path).cuts().size() != 1)
+                return reject(__LINE__);
+        }
+        AccountController owner;
+        AccountBook book(owner, {});
+        AccountTest::setUploadFixture(owner, 3, [&](const QString&, core::StopToken) { ++calls; return true; });
+        if (phase >= 2) AccountTest::queuedLogin(owner, ref, logins, phase == 3);
+        auto* queue = owner.uploadQueue();
+        queue->openJournal(path);
+        if (!wait([&] { return calls == 1 && !queue->running() && !queue->draining(); }) ||
+            logins != (phase >= 2 ? phase - 1 : 0) || !UploadJournal(path).restore().empty() || !UploadJournal(path).cuts().empty()) {
+            std::cerr << "Auto recovery phase " << phase << " logins=" << logins << " uploads=" << calls << std::endl;
+            return reject(__LINE__);
+        }
+    }
+    for (bool merge : {false, true}) {
+        const auto source = dir.filePath(merge ? "resume-local.bin.part1-1" : "cut");
+        const auto destination = dir.filePath(merge ? "resume-local.bin" : "cut.part1-1");
+        const auto plan = dir.filePath("file-work.dat");
+        const QByteArray bytes(524288, 'p');
+        QFile input(source);
+        if (!input.open(QIODevice::NewOnly | QIODevice::WriteOnly) || input.write(bytes) != bytes.size()) return reject(__LINE__);
+        input.close();
+        {
+            FileTools files;
+            files.openRecovery(plan);
+            files.beforeVerification = [&] { files.requestShutdown(); };
+            files.start({QUrl::fromLocalFile(source)}, QUrl::fromLocalFile(dir.path()), 1, merge);
+            if (!wait([&] { return !files.busy() && !files.draining(); }) || !QFile::exists(plan) ||
+                QFile::exists(destination)) {
+                std::cerr << "File close merge=" << merge << " plan=" << QFile::exists(plan) << " dest=" << QFile::exists(destination)
+                          << " msg=" << files.message().toStdString() << std::endl;
+                return reject(__LINE__);
+            }
+        }
+        (void)FileTools::takeCopyTotals();
+        FileTools files;
+        files.openRecovery(plan);
+        if (!wait([&] { return !files.busy() && !files.draining(); })) return reject(__LINE__);
+        QFile result(destination);
+        const auto [copied, cloned] = FileTools::takeCopyTotals();
+        if (!result.open(QIODevice::ReadOnly) || result.readAll() != bytes || copied || cloned ||
+            QFile::exists(plan)) return reject(__LINE__);
+    }
+    {
+        const auto plan = dir.filePath("missing-work.dat");
+        const auto source = dir.filePath("vanished.bin.part1-1");
+        QFile input(source);
+        if (!input.open(QIODevice::NewOnly | QIODevice::WriteOnly) || input.write("data") != 4) return reject(__LINE__);
+        input.close();
+        {
+            FileTools files;
+            files.openRecovery(plan);
+            files.beforeVerification = [&] { files.requestShutdown(); };
+            files.start({QUrl::fromLocalFile(source)}, QUrl::fromLocalFile(dir.path()), 0, true);
+            if (!wait([&] { return !files.busy() && !files.draining(); })) return reject(__LINE__);
+        }
+        const auto stages = [&] { return QDir(dir.path()).entryList({".mb2-parts-*"}, QDir::Dirs | QDir::Hidden); };
+        if (!input.remove() || stages().size() != 1) return reject(__LINE__);
+        // A new automatic merge arrives while recovery reads the pending manual task.
+        // Closing immediately a second time must retain both. The missing input may
+        // not block the valid merge or authorize removal of unrelated files.
+        const auto output = dir.filePath("arrived.bin");
+        const auto incoming = output + ".part1-1";
+        if (!QFile::copy(urls.front().toLocalFile(), incoming)) return reject(__LINE__);
+        const QFileInfo part(incoming);
+        const auto metadata = part.canonicalFilePath().toUtf8() + '\0' + QByteArray::number(part.size()) + '/' +
+            QByteArray::number(part.lastModified().toMSecsSinceEpoch()) + '/' + QByteArray::number(part.birthTime().toMSecsSinceEpoch());
+        const auto stamp = QString::fromLatin1(QCryptographicHash::hash(metadata, QCryptographicHash::Sha256).toHex());
+        {
+            FileTools loading;
+            loading.openRecovery(plan);
+            loading.queueMerge(incoming, {stamp}, false);
+            loading.requestShutdown();
+            if (!wait([&] { return !loading.busy() && !loading.draining(); }) || QFile::exists(output))
+                return reject(__LINE__);
+        }
+        FileTools files;
+        QString failed;
+        QObject::connect(&files, &FileTools::recoveryFailed, &files, [&](QString id) { failed = id; });
+        files.openRecovery(plan);
+        if (!wait([&] { return !files.busy() && !files.draining(); }) || failed.isEmpty() || stages().empty()) {
+            std::cerr << "Missing recovery " << files.message().toStdString() << " stages=" << stages().size()
+                      << " warned=" << !failed.isEmpty() << std::endl;
+            return reject(__LINE__);
+        }
+        QFile arrived(output);
+        if (!arrived.open(QIODevice::ReadOnly) || arrived.readAll() != "data" || !QFile::exists(incoming))
+            return reject(__LINE__);
+        files.discardFailure(failed);
+        if (!wait([&] { return !files.draining(); }) || QFile::exists(plan) || !stages().empty()) return reject(__LINE__);
+    }
     // Fail on the second new row. The original, an older frozen job and
     // unrelated files must survive. No unsaved part may remain in the queue.
     for (const bool automatic : {false, true}) {
@@ -3784,8 +3954,9 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         if (!QFile::rename(input, input + ".old") || !QFile::copy(input + ".old", input)) return reject(__LINE__);
         std::filesystem::last_write_time(local, timestamp);
         UploadQueue changed(nullptr);
+        QObject::connect(&changed, &UploadQueue::recoveryFailed, &changed, &UploadQueue::discardFailure);
         changed.openJournal(path);
-        if (!wait([&] { return !changed.restoring(); }) || changed.count() ||
+        if (!wait([&] { return !changed.restoring() && !changed.draining(); }) || changed.count() ||
             changed.storageWarning().isEmpty() || !QFile::exists(input) || !UploadJournal(path).cuts().empty())
             return reject(__LINE__);
         if (!QFile::remove(input) || !QFile::remove(input + ".old")) return reject(__LINE__);
@@ -4075,9 +4246,9 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         changed.close();
         // Removed rows cannot be targeted by a stale confirmation and changed files cannot reach the SDK.
         if (!queue->resumeSaved(pending, &root) || !wait([&] { return !queue->running(); }) ||
-            failed != 1 || calls || queue->count() != 2 || !queue->storageWarning().isEmpty()) return reject(__LINE__);
-        queue->resumeAccount(1);
-        if (!wait([&] { return calls == 1 && !queue->running(); }) || queue->count() != 1 ||
+            failed != 1 || calls != 1 || queue->count() != 1 || !queue->storageWarning().isEmpty()) return reject(__LINE__);
+        // Missing local input must not hold valid siblings on the same account.
+        if (
             queue->resumeSaved(pending, &root) || !queue->resumeSaved(first, &root) ||
             !wait([&] { return calls == 2 && !queue->running(); }) || queue->count() || linkWarnings != 2) return reject(__LINE__);
         // The worker returned no link. The files are still complete and the next private batch is independent.
@@ -4325,8 +4496,8 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         int ended = 0;
         QObject::connect(&root, &AccountController::uploadEnded, &root, [&] { ++ended; });
         root.uploadBatch({urls.front()}, {}, false, 0);
-        if (!wait([&] { return ended == 1 && !jobs->running(); }) || writes || !root.signedIn() ||
-            root.message() != UploadQueue::tr("Changes to the upload list could not be saved.")) return reject(__LINE__);
+        if (!wait([&] { return !root.busy() && !jobs->draining(); }) || ended || jobs->count() || writes || !root.signedIn() ||
+            jobs->storageWarning() != UploadQueue::tr("Changes to the upload list could not be saved.")) return reject(__LINE__);
         std::cout << "Upload journal unavailable: no remote operation started\n";
     }
     std::cout << "Upload retry after restart: failed journal write, recovery, exact second part, original session, exact destination, duplicate click, held siblings and private restart passed\n";
@@ -7677,8 +7848,8 @@ int main(int argc, char* argv[])
                     return fail("Ctrl+L did not open the new download dialog");
                 const auto initialSizeForDownload = quickWindow->size();
                 auto* viewport = window->findChild<QQuickItem*>("linkViewport");
-                const auto dragCorner = [&](QPointF delta, bool topLeft = false) {
-                    auto* bg = downloadEditor->property("background").value<QQuickItem*>();
+                const auto dragCorner = [&](QObject* editor, QPointF delta, bool topLeft = false) {
+                    auto* bg = editor->property("background").value<QQuickItem*>();
                     if (!bg) return false;
                     const auto from = bg->mapToScene(topLeft ? QPointF{9, 9} : QPointF{bg->width() - 9, bg->height() - 9});
                     for (auto type : {QEvent::MouseButtonPress, QEvent::MouseMove, QEvent::MouseButtonRelease}) {
@@ -7693,7 +7864,7 @@ int main(int argc, char* argv[])
                 };
                 if (!viewport) return fail("Missing download editor viewport");
                 const auto initial = viewport->size();
-                if (!dragCorner({100, 110}) || viewport->width() < initial.width() + 95 ||
+                if (!dragCorner(downloadEditor, {100, 110}) || viewport->width() < initial.width() + 95 ||
                     viewport->height() < initial.height() + 105) {
                     qWarning() << "Resize failed" << initial << viewport->size() << downloadEditor->property("requested");
                     return fail("Growing the download editor did not enlarge the text area");
@@ -7728,7 +7899,7 @@ int main(int argc, char* argv[])
                 }
                 if (flick->property("contentY").toReal() <= beforeWheel)
                     return fail("Mouse wheel did not scroll the resized link list");
-                if (!dragCorner({-450, -370}) || viewport->height() >= initial.height() ||
+                if (!dragCorner(downloadEditor, {-450, -370}) || viewport->height() >= initial.height() ||
                     viewport->height() < 77 || linkField->property("text").toString() != draft)
                     return fail("Shrinking the download editor lost the text or hid the field");
                 preferences.setZoomPercent(150);
@@ -7736,7 +7907,7 @@ int main(int argc, char* argv[])
                 QCoreApplication::processEvents();
                 quickWindow->grabWindow();
                 const auto small = viewport->size();
-                if (!dragCorner({-90, -90}, true) || viewport->width() < small.width() + 57 ||
+                if (!dragCorner(downloadEditor, {-90, -90}, true) || viewport->width() < small.width() + 57 ||
                     viewport->height() < small.height() + 57 || linkField->property("text").toString() != draft ||
                     !quickWindow->grabWindow().save(output.filePath("new-download-resize-150.png")))
                     return fail("Dragging at 150 percent lost text or applied an incorrect scale");
@@ -7993,6 +8164,11 @@ int main(int argc, char* argv[])
                             if (!f.open(QIODevice::NewOnly | QIODevice::WriteOnly) || !f.resize(1048576))
                                 return fail("Cannot stage member preview");
                         }
+                        for (int n = 0; n < 8; ++n) {
+                            QFile extra(group.filePath(QStringLiteral("waiting%1.txt").arg(n)));
+                            if (!extra.open(QIODevice::NewOnly | QIODevice::WriteOnly) || extra.write("file") != 4)
+                                return fail("Cannot stage waiting folder member");
+                        }
                         folders.push_back(QUrl::fromLocalFile(group.path()));
                     }
                     const auto previous = account.needsShutdown();
@@ -8013,7 +8189,8 @@ int main(int argc, char* argv[])
                         if (uploadJobs->running() != 3 || uploadJobs->count() != 1) return false;
                         for (const auto& value : uploadJobs->activeWorkers()) {
                             const auto* job = value.value<AccountController*>();
-                            if (!job || job->uploadMembers().size() != 2 || job->uploadProgress() <= 0) return false;
+                            if (!job || job->uploadMembers().size() != 2 || job->memberCount() != 10 ||
+                                job->folderMember(9).value("active").toBool() || job->uploadProgress() <= 0) return false;
                         }
                         return true;
                     };
@@ -8028,7 +8205,8 @@ int main(int argc, char* argv[])
                     if (!folderBadge || !folderBadge->property("folder").toBool() ||
                         !waitingBadge || waitingBadge->property("symbol").toString() != "folder")
                         return fail("Active or queued folder appears as an ordinary file");
-                    if (!ready() || !children || children->height() < 108 ||
+                    if (!ready() || !children || children->height() < 108 || children->property("count").toInt() != 10 ||
+                        children->property("contentHeight").toDouble() <= children->height() ||
                         !quickWindow->grabWindow().save(output.filePath("parallel-folders-spanish.png")))
                         return fail("Expected three folder rows with two live children each and one folder pending");
                     auto* middle = uploadJobs->activeWorkers()[1].value<AccountController*>();
@@ -8171,6 +8349,12 @@ int main(int argc, char* argv[])
                 if (!batch->property("visible").toBool() ||
                     !quickWindow->grabWindow().save(output.filePath(QStringLiteral("batch-spanish.png"))))
                     return fail("Could not capture batch upload options");
+                const auto batchWidth = batch->property("width").toReal();
+                if (!dragCorner(batch, {-70, -40}) || batch->property("width").toReal() > batchWidth - 60 ||
+                    batch->property("userHeight").toReal() <= 0)
+                    return fail("Upload resize grip did not resize the batch dialog");
+                batch->setProperty("userWidth", 0);
+                batch->setProperty("userHeight", 0);
                 QMetaObject::invokeMethod(batch, "close");
                 preferences.setUploadPublicLinks(false);
                 auto* distribute = window->findChild<QObject*>(QStringLiteral("distributeFolders"));
@@ -8969,13 +9153,8 @@ int main(int argc, char* argv[])
                     controller.data(controller.index(0), Qt::DisplayRole).toString() != "Itinerario.pdf" ||
                     !quickWindow->grabWindow().save(output.filePath("doctor-download-spanish.png")))
                     return fail("Private node did not appear on Downloads");
-                if (quickWindow->close()) return fail("Quit ignored the paused private download");
-                settle();
-                const auto* totalDown = window->findChild<QObject*>("exitDownloads");
-                if (!totalDown || totalDown->property("amount").toInt() != 1 ||
-                    !clickItem(window->findChild<QQuickItem*>("cancelExit")) ||
-                    controller.queuedCount() != 1 || !controller.suspended())
-                    return fail("Cancelling Exit changed the waiting download");
+                if (controller.unsavedWork() || !controller.suspended())
+                    return fail("A saved private download should resume without a confirmation prompt");
                 if (!clickItem(visibleChild(visibleChild, scene, "cancelAllDownloads")) ||
                     !clickItem(visibleChild(visibleChild, scene, "keepTransfers")) ||
                     controller.queuedCount() != 1 || !controller.suspended() ||
@@ -10925,6 +11104,10 @@ int main(int argc, char* argv[])
             account.uploadQueue()->cancelAll();
             controller.removeHistory(0);
             if (!waitForIdle(controller)) return fail("Could not remove the test attempt from history");
+            auto* recoveryError = window->findChild<QObject*>("recoveryError");
+            if (!recoveryError || !recoveryError->property("visible").toBool() ||
+                !gesture("acceptRecoveryError", "acceptRecoveryError") || recoveryError->property("visible").toBool())
+                return fail("Missing local source must raise a dismissible recovery notice");
             window->setProperty("page", 2);
             mb2::desktop::AccountTest::exampleDrive(account, true);
             const auto beforeCreation = account.folderRevision();

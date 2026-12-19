@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Vee tydelike lêers uit</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Bekyk in blaaier</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Sluit MegaBasterd2 af?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Lopende werk sal stop. Slegs gestoorde oordragte kan herstel word.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Sommige oordragte kon nie gestoor word nie. Wil jy tog afsluit?</translation>
         </message>
         <message>
             <source>Import settings</source>

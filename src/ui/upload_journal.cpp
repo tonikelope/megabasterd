@@ -482,11 +482,72 @@ std::vector<UploadRecord> UploadJournal::restore(QSet<QByteArray>* frozen)
 
 // Bind the entire plan, including deletion permissions, to a single authenticated
 // envelope. Keep it separate from runnable jobs until every part is ready.
-void UploadJournal::saveCut(const SplitDraft& draft)
+static QByteArray sourceStamp(const QUrl& url)
+{
+    const fs::path path(url.adjusted(QUrl::StripTrailingSlash).toLocalFile().toStdU16String());
+    auto stamp = detail::fileVersion(path);
+    if (stamp.empty()) {
+        std::string identity;
+        stamp = detail::directoryVersion(path, identity);
+    }
+    return QByteArray::fromStdString(stamp);
+}
+
+void UploadJournal::saveRequest(UploadRequest r)
+{
+    require(validId(r.id) && !r.files.empty() && size_t(r.files.size()) <= maxEntries);
+    if (r.selection && !r.selection->sources.empty() && !r.selection->sources.front().remote) {
+        r.files.clear();
+        for (const auto& source : r.selection->sources)
+            r.files.append(QUrl::fromLocalFile(QString::fromStdU16String(source.path.u16string())));
+    }
+    for (const auto& file : r.files) {
+        if (!file.isLocalFile() && r.selection && r.selection->sources.front().remote) {
+            r.versions.append(QByteArray{});
+            continue;
+        }
+        require(file.isLocalFile());
+        r.versions.append(sourceStamp(file));
+        require(!r.versions.back().isEmpty());
+    }
+    Buffer clear;
+    QDataStream out(&clear.data, QIODevice::WriteOnly);
+    out.setVersion(QDataStream::Qt_6_0);
+    out << quint32(0x50524531) << r.id << r.account << r.identity << r.folder << r.destinationPath << r.files << r.candidates
+        << r.versions << r.directory << r.part << r.only << r.automatic << r.distribute << r.together
+        << r.share << r.metadata << r.checksum << r.removeOriginal << r.removeUploaded << r.createParts << r.simple;
+    require(out.status() == QDataStream::Ok && clear.data.size() < 256 * 1024 * 1024);
+    std::lock_guard lock(state_->mutex);
+    const auto* key = state_->key();
+    out << bool(r.selection);
+    if (r.selection) {
+        // Preserve the filtered tree, including unchecked siblings and the
+        // edited remote name. Never re-enumerate a reviewed directory.
+        const auto plan = prepareUploads(*r.selection, false, {}, {});
+        require(plan.error == PlanError::none && plan.items.size() == size_t(r.files.size()));
+        out << quint64(r.selection->files) << quint64(r.selection->folders) << qint64(r.selection->bytes);
+        for (const auto& item : plan.items) {
+            SavedUpload snapshot{r.id, 1, 1, {}, "/", item};
+            out << pack(snapshot, r.id, key);
+            require(out.status() == QDataStream::Ok && clear.data.size() < 256 * 1024 * 1024);
+        }
+    }
+    const auto blob = sealBuffer(clear, key);
+    auto stmt = db::prepare(state_->handle(), "INSERT INTO pending_cuts(id,data) VALUES(?,?)");
+    db::bindText(stmt.get(), 1, view(r.id));
+    db::check(sqlite3_bind_blob(stmt.get(), 2, blob.constData(), int(blob.size()), SQLITE_TRANSIENT), "Save request");
+    done(stmt.get());
+}
+
+static void deleteCut(sqlite3* handle, const QByteArray& id);
+
+void UploadJournal::saveCut(const SplitDraft& draft, const QByteArray& replace)
 {
     require(!draft.records.empty() && draft.records.size() <= maxEntries);
     std::lock_guard lock(state_->mutex);
     const auto* key = state_->key();
+    db::Transaction tx(state_->handle());
+    if (!replace.isEmpty()) deleteCut(state_->handle(), replace);
     const auto id = draft.records.front()->id;
     std::map<std::filesystem::path, std::string> versions;
     Buffer clear;
@@ -511,6 +572,7 @@ void UploadJournal::saveCut(const SplitDraft& draft)
     db::bindText(stmt.get(), 1, view(id));
     db::check(sqlite3_bind_blob(stmt.get(), 2, blob.constData(), int(blob.size()), SQLITE_TRANSIENT), "Save cut");
     done(stmt.get());
+    tx.commit();
 }
 
 std::vector<SplitDraft> UploadJournal::cuts()
@@ -532,7 +594,51 @@ std::vector<SplitDraft> UploadJournal::cuts()
         auto& draft = drafts.emplace_back();
         quint32 tag = 0, count = 0;
         QByteArray batch;
-        in >> tag >> batch >> draft.removeOriginal >> draft.removeUploaded >> count;
+        in >> tag >> batch;
+        if (tag == 0x50524531) {
+            auto& r = draft.request;
+            r.id = batch;
+            in >> r.account >> r.identity >> r.folder >> r.destinationPath >> r.files >> r.candidates >> r.versions >> r.directory
+               >> r.part >> r.only >> r.automatic >> r.distribute >> r.together >> r.share >> r.metadata
+               >> r.checksum >> r.removeOriginal >> r.removeUploaded >> r.createParts >> r.simple;
+            bool snapshot = false;
+            if (!in.atEnd()) in >> snapshot;
+            if (snapshot) {
+                auto selected = std::make_shared<UploadSelection>();
+                quint64 files = 0, folders = 0;
+                qint64 bytes = 0;
+                in >> files >> folders >> bytes;
+                selected->files = size_t(files);
+                selected->folders = size_t(folders);
+                selected->bytes = bytes;
+                for (qsizetype i = 0; i < r.files.size(); ++i) {
+                    QByteArray data;
+                    in >> data;
+                    const auto saved = unpack(batch, reinterpret_cast<const unsigned char*>(data.constData()), int(data.size()), false, key);
+                    auto& item = saved->file;
+                    auto& source = selected->sources.emplace_back();
+                    source.path = item.source;
+                    source.part = item.part;
+                    source.remote = item.remote;
+                    selected->remoteRoot = item.remoteRoot;
+                    if (item.tree.empty()) continue;
+                    for (size_t j = 1; j < item.tree.size(); ++j) {
+                        auto& entry = item.tree[j];
+                        if (!entry.relative.has_parent_path()) source.branches.emplace_back();
+                        require(!source.branches.empty());
+                        auto& branch = source.branches.back();
+                        if (!entry.directory) branch.bytes += entry.part.bytes;
+                        branch.entries.push_back(std::move(entry));
+                    }
+                    if (source.branches.empty()) source.branches.emplace_back();
+                }
+                r.selection = selected;
+            }
+            require(in.status() == QDataStream::Ok && in.atEnd() && !r.files.empty() &&
+                    r.files.size() == r.versions.size() && batch.toStdString() == db::readText(query.get(), 0));
+            continue;
+        }
+        in >> draft.removeOriginal >> draft.removeUploaded >> count;
         require(tag == 0x43555431 && batch.toStdString() == db::readText(query.get(), 0) && count && count <= maxEntries);
         for (quint32 i = 0; i < count; ++i) {
             QByteArray id, data;

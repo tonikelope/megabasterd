@@ -5,6 +5,7 @@
 #include "account_book.hpp"
 #include "profile_reset.hpp"
 #include "file_tools.hpp"
+#include "diagnostic_log.hpp"
 #include "desktop_preferences.hpp"
 #include "desktop_tray.hpp"
 #include "desktop_instance.hpp"
@@ -392,10 +393,14 @@ int main(int argc, char* argv[])
             QMetaObject::invokeMethod(preview, "close");
             return EXIT_SUCCESS;
         }
+        QObject::connect(account.uploadQueue(), &mb2::desktop::UploadQueue::recoveryFailed, preferences.diagnostics(),
+                         [log = preferences.diagnostics()](const QString& id) { log->uploadRecoveryFailure(!id.isEmpty()); });
         account.uploadQueue()->openJournal(QDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation))
             .filePath(QStringLiteral("uploads.sqlite3")), transfers.historyPath());
         const auto cache = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
         if (!cache.isEmpty()) publicFolder.setCacheDirectory(QDir(cache).filePath(QStringLiteral("folder-trees")));
+        fileTools.openRecovery(QDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation))
+            .filePath(QStringLiteral("file-work.dat")));
         accountBook.load();
         auto* const window = qobject_cast<QWindow*>(engine.rootObjects().constFirst());
         mb2::desktop::WatchFolder watch{preferences, transfers, proxies, [window](const QString& key) -> QObject* {

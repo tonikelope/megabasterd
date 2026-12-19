@@ -6,6 +6,8 @@
 #include <QUrl>
 #include <QStringList>
 #include <QQueue>
+#include <QVariantMap>
+#include <future>
 #include <atomic>
 #ifdef MB2_DESKTOP_TEST
 #include <functional>
@@ -28,6 +30,10 @@ class FileTools final : public QObject {
     Q_PROPERTY(int progress READ progress NOTIFY changed)
 public:
     ~FileTools() override;
+    void openRecovery(const QString& path);
+    Q_INVOKABLE void requestShutdown();
+    Q_INVOKABLE void discardFailure(const QString& id);
+    Q_INVOKABLE bool draining() const { return storage_.activeThreadCount() != 0; }
     static QString describe(persistence::FileStatus status);
 #ifdef MB2_DESKTOP_TEST
     std::function<void()> beforeRemoval;
@@ -52,6 +58,7 @@ public:
     Q_INVOKABLE void reset();
 signals:
     void changed();
+    void recoveryFailed(QString id, QString name, QString reason);
     void automaticFailed();
     void checksumMismatch(QString fileName);
     void resultsReady(std::vector<mb2::persistence::HistoryEntry> results);
@@ -61,6 +68,14 @@ private:
     void nextMerge();
     struct Pending { QString path; QStringList receipts; bool cleanup; };
     QQueue<Pending> waiting_;
+    QString recoveryPath_;
+    QByteArray recoveryKey_;
+    QQueue<QVariantMap> plans_;
+    QList<QVariantMap> failed_;
+    QThreadPool storage_;
+    std::shared_future<bool> savePlans();
+    std::atomic_bool closing_{false};
+    bool loading_ = false, recovering_ = false;
     QString automaticFile_;
     QThreadPool pool_;
     std::atomic_bool cancelled_{false};

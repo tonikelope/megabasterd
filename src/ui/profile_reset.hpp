@@ -20,7 +20,7 @@ inline bool resetProfile(const QString& path, const QString& cache, QSettings& s
         !safe(QFileInfo(path)) || !eraseSecrets) return false;
     QStringList names{"accounts.ids", "accounts.ids.refresh.ini", "network.ini.permissions"};
     if (all) {
-        names << "accounts.ids.routes" << "smartproxy.sqlite3.sources.json";
+        names << "file-work.dat" << "accounts.ids.routes" << "smartproxy.sqlite3.sources.json";
         for (const auto* base : {"transfer-history.sqlite3", "uploads.sqlite3", "smartproxy.sqlite3", "protected-items.sqlite3"})
             for (const auto* suffix : {"", "-shm", "-wal", "-journal"}) names.append(QString::fromLatin1(base) + suffix);
     }

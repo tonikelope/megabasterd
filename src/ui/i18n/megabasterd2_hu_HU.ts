@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Ideiglenes fájlok törlése</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Megtekintés böngészőben</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Kilép a MegaBasterd2 alkalmazásból?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>A folyamatban lévő feladatok leállnak. Csak a mentett átvitelek állíthatók vissza.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Néhány átvitelt nem sikerült menteni. Mégis kilép?</translation>
         </message>
         <message>
             <source>Import settings</source>

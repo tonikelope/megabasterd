@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Geçici dosyaları sil</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Tarayıcıda görüntüle</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>MegaBasterd2 uygulamasından çıkılsın mı?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Devam eden işlemler durdurulacak. Yalnızca kaydedilmiş aktarımlar kurtarılabilir.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Bazı aktarımlar kaydedilemedi. Yine de çıkılsın mı?</translation>
         </message>
         <message>
             <source>Import settings</source>

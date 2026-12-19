@@ -1,6 +1,7 @@
 #include "account_controller.hpp"
 #include "upload_queue.hpp"
 #include <QUuid>
+#include <QScopedValueRollback>
 #include "desktop_preferences.hpp"
 #include "upload_cleanup.hpp"
 #include "mega/upload_allocation.hpp"
@@ -89,6 +90,23 @@ void AccountController::uploadBatch(const QList<QUrl>& files, const QVariantList
     if (removeOriginal && (!partMiB || onlyPart)) return;
     const qint64 folderCap = qint64{1048576} * (preferences_ ? preferences_->splitFolderMiB() :
                                                 DesktopPreferences::defaultSplitFolderMiB);
+    QScopedValueRollback restore(queue_->request_);
+    auto& request = queue_->request_;
+    if (request.id.isEmpty()) {
+        request.files = files;
+        request.directory = remotePath;
+        request.automatic = automatic;
+        request.part = partMiB;
+        request.only = onlyPart;
+        request.distribute = distribute;
+        request.together = together;
+        request.share = shareAfterUpload;
+        request.metadata = includeMetadata;
+        request.checksum = checksum;
+        request.removeOriginal = removeOriginal;
+        request.removeUploaded = removeUploaded;
+        request.createParts = createParts;
+    }
     if (automatic) {
         auto directory = remotePath.normalized(QString::NormalizationForm_C).toStdString();
         if (!mega_service::validUploadPath(directory)) {
@@ -139,9 +157,22 @@ struct UploadQueue::AllocationRun {
 
 // Local reservations are per account. Release this batch before its final
 // capacity check; other allocations continue to see the outstanding bytes.
+UploadStart UploadQueue::rememberRequest(const void* batch)
+{
+    if (!durable_ || request_.files.empty()) return {};
+    if (!request_.id.isEmpty()) {
+        activeCuts_.insert(batch, request_.id);
+        return {};
+    }
+    auto request = request_;
+    request.id = QUuid::createUuid().toRfc4122().toHex();
+    activeCuts_.insert(batch, request.id);
+    return persist([request = std::move(request)](auto& journal) { journal.saveRequest(request); });
+}
+
 UploadStart UploadQueue::reserveParts(const void* batch, const std::vector<mega_service::UploadItem>& items,
                                const QList<AccountController*>& accounts, bool cloudRoot, bool share,
-                               bool removeOriginal, bool removeUploaded, cleanup::Ready& ready)
+                               bool removeOriginal, bool removeUploaded, cleanup::Ready& ready, const UploadTarget* target)
 {
     SplitDraft draft;
     draft.removeOriginal = removeOriginal;
@@ -150,12 +181,12 @@ UploadStart UploadQueue::reserveParts(const void* batch, const std::vector<mega_
     for (const auto& item : items) {
         auto* account = accounts.at(qsizetype(item.target));
         if (durable_) {
-            auto folder = cloudRoot ? QStringLiteral("/") : account->folderPath();
+            auto folder = target ? target->path : cloudRoot ? QStringLiteral("/") : account->folderPath();
             if (!item.remoteDirectory.empty())
                 folder = uploadPath(folder, QString::fromStdString(item.remoteDirectory));
             auto job = std::make_shared<SavedUpload>(SavedUpload{
                 QUuid::createUuid().toRfc4122().toHex(), account->identity_,
-                cloudRoot ? *account->cloudRoot_ : *account->currentFolder_,
+                target ? target->handle : cloudRoot ? *account->cloudRoot_ : *account->currentFolder_,
                 QString::fromLatin1(account->importId_), folder, item});
             job->shareAfterUpload = share && !item.remote;
             if (account->preferences_ && account->preferences_->freezeUploads()) draft.frozen.insert(job->id);
@@ -166,6 +197,7 @@ UploadStart UploadQueue::reserveParts(const void* batch, const std::vector<mega_
     }
     if (!durable_ || std::ranges::none_of(items, [](const auto& item) { return item.part.count > 1; })) return {};
     const auto cut = draft.records.front()->id;
+    const auto replace = activeCuts_.value(batch);
     activeCuts_.insert(batch, cut);
     if (size_t(draft.frozen.size()) < draft.records.size()) {
         QList<QPointer<AccountController>> owners;
@@ -203,7 +235,7 @@ UploadStart UploadQueue::reserveParts(const void* batch, const std::vector<mega_
             }, Qt::QueuedConnection);
         };
     }
-    return persist([draft = std::move(draft)](UploadJournal& journal) { journal.saveCut(draft); });
+    return persist([draft = std::move(draft), replace](UploadJournal& journal) { journal.saveCut(draft, replace); });
 }
 
 void UploadQueue::abandonCut(const void* batch)
@@ -266,7 +298,7 @@ void UploadQueue::allocate(const QList<QUrl>& files, const QVariantList& session
     run->rows.erase(unique, run->rows.end());
     if (run->rows.empty()) return endAllocation(tr("No eligible accounts"));
     std::vector<std::filesystem::path> paths;
-    if (!selection_ || selectionFiles_ != files) {
+    if (!request_.selection && (!selection_ || selectionFiles_ != files)) {
         for (const auto& url : files) {
             if (!url.isLocalFile()) return endAllocation(tr("Some files could not be read."));
             paths.emplace_back(url.adjusted(QUrl::StripTrailingSlash).toLocalFile().toStdU16String());
@@ -274,16 +306,26 @@ void UploadQueue::allocate(const QList<QUrl>& files, const QVariantList& session
     }
     const auto preview = selectedSources() == 1 && selectionFiles_ == files ? video_ : video::Metadata{};
     std::optional<UploadSelection> inspected;
-    if (selection_ && selectionFiles_ == files) {
+    if (request_.selection) inspected = *request_.selection;
+    else if (selection_ && selectionFiles_ == files) {
         inspected = std::move(selection_);
         clearSelection();
     }
     allocationMessage_ = tr("Preparing files…");
     emit allocationChanged();
-    planner_.start([this, run, paths = std::move(paths), inspected = std::move(inspected), splitFolder, partMiB,
+    if (request_.id.isEmpty()) {
+        for (const auto& row : run->rows) {
+            if (!row.account->importId_.isEmpty()) request_.candidates.append(row.account->importId_);
+            else if (row.account->identity_) request_.candidates.append("@" + QByteArray::number(qulonglong(row.account->identity_)));
+        }
+    }
+    if (inspected && !request_.selection) request_.selection = std::make_shared<const UploadSelection>(*inspected);
+    const auto savedRequest = rememberRequest(run.get());
+    planner_.start([this, run, savedRequest, paths = std::move(paths), inspected = std::move(inspected), splitFolder, partMiB,
                     onlyPart, remotePath = std::move(remotePath), preview, includeMetadata, checksum, folderCap]() mutable {
         UploadPlan plan{PlanError::unreadable};
         try {
+            if (savedRequest.valid()) savedRequest.get();
             const auto stop = run->stop.get_token();
             if (!inspected) inspected = inspectUploads(paths, stop);
             // Materialise the immutable file/part manifests once. Resolve accounts lazily on the GUI thread.

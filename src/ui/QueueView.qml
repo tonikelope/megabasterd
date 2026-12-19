@@ -156,6 +156,63 @@ ColumnLayout {
         retryShare.checked = false
         restartJob.show(name, restartJob.retryOwner.accountName, job.folder, false, job.confirmed, job.publishedFile)
     }
+    Dialog {
+        id: folderContents
+        objectName: "folderContents"
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(780, Overlay.overlay.width - 44)
+        height: Math.min(580, Overlay.overlay.height - 44)
+        modal: true
+        padding: 18
+        function showFiles(name, files) {
+            folderTitle.text = name + " · " + files.length
+            fileList.model = files
+            open()
+            fileList.positionViewAtBeginning()
+        }
+        onClosed: fileList.model = null
+        background: Rectangle { radius: 14; color: view.colors.surface; border.color: view.colors.line }
+        contentItem: ColumnLayout {
+            spacing: 10
+            Label {
+                id: folderTitle
+                textFormat: Text.PlainText
+                Layout.fillWidth: true
+                elide: Text.ElideMiddle
+                font.bold: true
+                color: view.colors.text
+            }
+            ListView {
+                id: fileList
+                objectName: "folderContentsList"
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                reuseItems: true
+                ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+                delegate: Label {
+                    required property string modelData
+                    text: modelData
+                    width: fileList.width - 16
+                    verticalAlignment: Text.AlignVCenter
+                    height: 34
+                    textFormat: Text.PlainText
+                    color: view.colors.text
+                    elide: Text.ElideMiddle
+                    HoverHandler { id: fileHover }
+                    ToolTip.visible: truncated && fileHover.hovered
+                    ToolTip.text: text
+                }
+            }
+            AppButton {
+                Layout.alignment: Qt.AlignRight
+                colors: view.colors
+                text: qsTranslate("AboutDialog", "Close")
+                onClicked: folderContents.close()
+            }
+        }
+    }
     function restoreUpload(id, interrupted, name, folder, share, confirmed, publishedFile) {
         const index = uploadsModel.matchingSession(id, sessions)
         if (index < 0 || !sessions[index].signedIn) {
@@ -873,7 +930,7 @@ ColumnLayout {
                             onClicked: upload.modelData.cancel()
                         }
                     }
-                    Column {
+                    ListView {
                         id: members
                         objectName: "folderUploadMembers" + upload.index
                         anchors.left: parent.left
@@ -882,13 +939,21 @@ ColumnLayout {
                         anchors.rightMargin: 12
                         y: 102
                         spacing: 5
-                        Repeater {
-                            model: upload.modelData.uploadMembers.length
-                            Rectangle {
+                        model: upload.modelData.memberCount
+                        height: count ? Math.min(count * 59 - 5, Math.max(115, Math.min(290, jobs.height * 0.55))) : 0
+                        clip: true
+                        reuseItems: true
+                        boundsBehavior: Flickable.StopAtBounds
+                        ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+                        delegate: Rectangle {
                                 id: member
                                 required property int index
-                                readonly property var file: upload.modelData.uploadMembers[index] || null
-                                width: members.width
+                                readonly property var file: {
+                                    const revision = upload.modelData.memberRevision
+                                    const entry = upload.modelData.folderMember(index)
+                                    return entry.name ? entry : null
+                                }
+                                width: members.width - (members.contentHeight > members.height ? 14 : 0)
                                 height: 54
                                 radius: 8
                                 color: view.colors.input
@@ -922,7 +987,8 @@ ColumnLayout {
                                         }
                                         Label {
                                             visible: !upload.modelData.uploadPaused
-                                            text: member.file ? view.transfers.speedText(member.file.rate) : ""
+                                            text: !member.file ? "" : member.file.active ? view.transfers.speedText(member.file.rate)
+                                                : member.file.progress === 1 ? "✓" : qsTranslate("mb2::desktop::TransferController", "Queued")
                                             color: view.colors.upload
                                             font.pixelSize: 13
                                         }
@@ -948,7 +1014,6 @@ ColumnLayout {
                                         }
                                     }
                                 }
-                            }
                         }
                     }
                     Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: view.colors.line }
@@ -970,7 +1035,8 @@ ColumnLayout {
             required property bool shareAfterUpload
             readonly property int savedAccount: savedJob && view.visible ? view.uploadsModel.matchingSession(uploadId, view.resumeSessions) : -1
             readonly property var owner: savedAccount < 0 ? uploadOwner : view.sessions[savedAccount]
-            readonly property bool needsLogin: savedJob && (!owner || !owner.signedIn)
+            readonly property bool connecting: savedJob && !!owner && !owner.signedIn && owner.busy
+            readonly property bool needsLogin: savedJob && !connecting && (!owner || !owner.signedIn)
             MouseArea {
                 enabled: !!job.owner || !!job.uploadCleanup.id || !!job.uploadVideoId
                 anchors.fill: parent
@@ -996,6 +1062,11 @@ ColumnLayout {
                     objectName: "pendingUploadType" + job.index
                     symbol: job.uploadFolder ? "folder" : "queue"
                     ink: job.uploadFolder ? view.colors.upload : view.colors.muted
+                    HoverHandler { enabled: job.uploadFolder; cursorShape: Qt.PointingHandCursor }
+                    TapHandler {
+                        enabled: job.uploadFolder
+                        onTapped: folderContents.showFiles(job.fileName, view.uploadsModel.folderContents(job.uploadId))
+                    }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -1030,7 +1101,7 @@ ColumnLayout {
                             ToolTip.visible: truncated && destinationHover.hovered
                             ToolTip.text: text
                             HoverHandler { id: destinationHover }
-                            text: [job.shareAfterUpload ? qsTr("Public link") : "", job.interruptedJob ? qsTr("Interrupted") :
+                            text: [job.shareAfterUpload ? qsTr("Public link") : "", job.connecting ? job.owner.message : job.interruptedJob ? qsTr("Interrupted") :
                                    job.uploadFrozen ? qsTr("Frozen") : job.savedJob ? qsTr("Saved upload") : job.held ? qsTr("Paused") : "",
                                    job.needsLogin ? qsTr("Sign in to resume") : ""]
                                   .filter(Boolean).join("   /   ")
@@ -1047,7 +1118,7 @@ ColumnLayout {
                 SmallButton {
                     objectName: "resumePending" + job.index
                     symbol: job.needsLogin ? "accounts" : "play"
-                    visible: job.held
+                    visible: job.held && !job.connecting
                     Accessible.name: job.needsLogin ? qsTr("Sign in to resume") :
                         job.interruptedJob || job.uploadFrozen ? qsTr("Resume") : job.savedJob ? qsTr("Resume pending uploads") : qsTr("Resume queue")
                     onClicked: {
@@ -1117,6 +1188,7 @@ ColumnLayout {
                 TransferBadge { colors: view.colors; origin: 3 }
                 Label {
                     objectName: "downloadFolderName"
+                    TapHandler { onTapped: folderContents.showFiles(group.section, view.transfers.folderContents(group.section)) }
                     text: group.section.split("/").pop()
                     textFormat: Text.PlainText
                     color: view.colors.text
@@ -1124,7 +1196,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
                     elide: Text.ElideMiddle
-                    HoverHandler { id: folderHover }
+                    HoverHandler { id: folderHover; cursorShape: Qt.PointingHandCursor }
                     ToolTip.visible: folderHover.hovered
                     ToolTip.text: group.section
                 }

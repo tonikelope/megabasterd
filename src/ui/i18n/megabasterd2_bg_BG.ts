@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Изтриване на временните файлове</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Преглед в браузъра</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Изход от MegaBasterd2?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Текущите задачи ще спрат. Могат да бъдат възстановени само запазените прехвърляния.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Някои прехвърляния не бяха запазени. Изход въпреки това?</translation>
         </message>
         <message>
             <source>Import settings</source>

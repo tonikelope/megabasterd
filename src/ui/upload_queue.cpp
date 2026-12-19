@@ -357,6 +357,24 @@ static QString remoteJobPath(const mega_service::UploadItem& file)
     return QString::fromStdString(mega_service::canonicalUploadName(file.remoteDirectory)) + u'/' + remoteName(file);
 }
 
+void UploadQueue::discardFailure(const QString& id)
+{
+    const auto key = id.toLatin1();
+    if (!failedPlans_.remove(key)) return;
+    persist([key](UploadJournal& journal) {
+        for (const auto& draft : journal.cuts()) {
+            if (draft.records.empty() || draft.records.front()->id != key) continue;
+            for (const auto& [source, version] : draft.versions) {
+                std::vector<const mega_service::UploadItem*> parts;
+                for (const auto& record : draft.records)
+                    if (record->file.source == source && record->file.part.count > 1) parts.push_back(&record->file);
+                cleanup::discardCheckpoint(source, version, parts);
+            }
+        }
+        journal.forgetCut(key);
+    });
+}
+
 void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& progress)
 {
     auto cuts = journal.cuts();
@@ -368,6 +386,27 @@ void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& p
     }, Qt::QueuedConnection);
     for (auto& draft : cuts) {
         if (recoveryClosing_.load()) break;
+        if (!draft.request.id.isEmpty()) {
+            auto& r = draft.request;
+            bool valid = true;
+            for (qsizetype i = 0; i < r.files.size(); ++i) {
+                if (r.selection && r.selection->sources.at(size_t(i)).remote) continue;
+                const auto path = std::filesystem::path(r.files[i].adjusted(QUrl::StripTrailingSlash).toLocalFile().toStdU16String());
+                auto stamp = detail::fileVersion(path);
+                std::string identity;
+                if (stamp.empty()) stamp = detail::directoryVersion(path, identity);
+                if (stamp.empty() || stamp != r.versions[i].toStdString()) { valid = false; break; }
+            }
+            QMetaObject::invokeMethod(this, [this, request = std::move(r), valid] {
+                if (valid) pendingRequests_.append(request);
+                else {
+                    storageWarning_ = tr("Some files could not be read.");
+                    failedPlans_.insert(request.id);
+                    emit recoveryFailed(QString::fromLatin1(request.id), request.files.front().fileName(), storageWarning_);
+                }
+            }, Qt::QueuedConnection);
+            continue;
+        }
         const auto id = draft.records.front()->id;
         // Never apply saved deletion permissions to a replacement of the same size and timestamp.
         bool changedSource = false, unavailable = false;
@@ -388,9 +427,11 @@ void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& p
         }
         if (recoveryClosing_.load()) break;
         if (changedSource || unavailable) {
-            if (changedSource) journal.forgetCut(id);
+            const auto sourceName = QString::fromStdU16String(draft.records.front()->file.source.filename().u16string());
             qWarning("Split recovery: source %s", unavailable ? "unavailable, plan retained" : "replaced, plan rejected");
-            QMetaObject::invokeMethod(this, [this, unavailable] {
+            QMetaObject::invokeMethod(this, [this, unavailable, id, sourceName] {
+                failedPlans_.insert(id);
+                emit recoveryFailed(QString::fromLatin1(id), sourceName, tr("Some files could not be read."));
                 storageWarning_ = unavailable
                     ? tr("The upload list could not be restored. Your saved data has been preserved.")
                     : tr("Some files could not be read.");
@@ -418,7 +459,9 @@ void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& p
             // authenticated plan. Only explicit cancellation retires it here.
             if (recoveryStop_.stop_requested()) journal.forgetCut(id);
             else qWarning("Split recovery deferred, plan status %d", int(plan.error));
-            if (!recoveryStop_.stop_requested()) QMetaObject::invokeMethod(this, [this] {
+            if (!recoveryStop_.stop_requested()) QMetaObject::invokeMethod(this, [this, id] {
+                failedPlans_.insert(id);
+                emit recoveryFailed(QString::fromLatin1(id), {}, tr("Some files could not be read."));
                 storageWarning_ = tr("Some files could not be read.");
                 emit changed();
             }, Qt::QueuedConnection);
@@ -492,9 +535,11 @@ void UploadQueue::openJournal(QString path, std::filesystem::path historyPath)
                 beginInsertRows({}, 0, static_cast<int>(saved.size()) - 1);
                 for (auto it = saved.rbegin(); it != saved.rend(); ++it)
                     jobs_.push_front({{}, *it, true, false, frozen.contains((*it)->id)});
+                for (const auto& job : saved) reconnect_.insert(job->id);
                 endInsertRows();
                 emit restored();
             }
+            if (saved.empty() && !pendingRequests_.empty()) emit restored();
             emit changed();
         }, Qt::QueuedConnection);
     });
@@ -525,6 +570,7 @@ UploadStart UploadQueue::persist(std::function<void(UploadJournal&)> operation, 
         operation = {};
         if (!saved || acknowledged) {
             QMetaObject::invokeMethod(this, [this, saved, acknowledged] {
+                if (!saved) writeFailed_ = true;
                 if (!saved) storageWarning_ = tr("Changes to the upload list could not be saved.");
                 if (acknowledged) acknowledged(saved);
                 if (!saved) emit changed();
@@ -540,7 +586,7 @@ void UploadQueue::dropRecords(QList<QByteArray> ids)
 }
 
 bool UploadQueue::overlaps(const std::vector<mega_service::UploadItem>& batch,
-                           const QList<AccountController*>& accounts, bool cloudRoot) const
+                           const QList<AccountController*>& accounts, bool cloudRoot, const UploadTarget* target) const
 {
     // One account may be open in two sessions. Destination handles identify the actual folder.
     QHash<std::pair<quint64, quint64>, QSet<QString>> names;
@@ -548,7 +594,7 @@ bool UploadQueue::overlaps(const std::vector<mega_service::UploadItem>& batch,
     for (const auto& record : std::as_const(activeRecords_)) names[{record->identity, record->destination}].insert(remoteJobPath(record->file));
     for (const auto& item : batch) {
         const auto* account = accounts.at(static_cast<qsizetype>(item.target));
-        const auto match = names.constFind({account->identity_, cloudRoot ? *account->cloudRoot_ : *account->currentFolder_});
+        const auto match = names.constFind({account->identity_, target ? target->handle : cloudRoot ? *account->cloudRoot_ : *account->currentFolder_});
         if (match != names.cend() && match->contains(remoteJobPath(item))) return true;
     }
     return false;
@@ -692,7 +738,7 @@ void UploadQueue::setLimit(int limit, int globalSlots)
 }
 
 void UploadQueue::enqueue(std::vector<mega_service::UploadItem> jobs, const QList<AccountController*>& accounts,
-                          bool shareAfterUpload, bool cloudRoot, cleanup::Pending parts, const void* batch)
+                          bool shareAfterUpload, bool cloudRoot, cleanup::Pending parts, const void* batch, const UploadTarget* target)
 {
     if (jobs.empty() || stopping_) return;
     if (!durable_) cleanup::accept(parts);
@@ -710,12 +756,12 @@ void UploadQueue::enqueue(std::vector<mega_service::UploadItem> jobs, const QLis
         ++account->queuedUploads_;
         if (file.retireOriginal) retire.push_back(std::move(file.retireOriginal));
         affected.insert(account);
-        auto folder = cloudRoot ? QStringLiteral("/") : account->folderPath();
+        auto folder = target ? target->path : cloudRoot ? QStringLiteral("/") : account->folderPath();
         if (!file.remoteDirectory.empty())
             folder = uploadPath(folder, QString::fromStdString(file.remoteDirectory));
         // Session-only accounts are recoverable by opaque SDK identity without saving their address.
         auto record = std::make_shared<SavedUpload>(SavedUpload{
-            QUuid::createUuid().toRfc4122().toHex(), account->identity_, cloudRoot ? *account->cloudRoot_ : *account->currentFolder_,
+            QUuid::createUuid().toRfc4122().toHex(), account->identity_, target ? target->handle : cloudRoot ? *account->cloudRoot_ : *account->currentFolder_,
             QString::fromLatin1(account->importId_), std::move(folder), std::move(file)});
         record->shareAfterUpload = shareAfterUpload && !record->file.remote;
         added.push_back(record);
@@ -886,7 +932,7 @@ bool UploadQueue::restartActive(AccountController* account, const UploadRecord& 
 }
 
 void UploadQueue::finished(AccountController* account, bool published, bool interrupted, UploadRecord recovery,
-                           std::shared_future<bool> resultSaved)
+                           std::shared_future<bool> resultSaved, bool missingSource)
 {
     running_.removeOne(account);
     capacity_->distribute(totalSlots_, running());
@@ -919,7 +965,7 @@ void UploadQueue::finished(AccountController* account, bool published, bool inte
     if (stopping_) return;
     if (account->queuedUploads()) {
         if (!account->signedIn_ || !account->currentFolder_) detach(account);
-        else if (!published) {
+        else if (!published && !(record && record->restored && missingSource)) {
             held_.insert(account);
             emit dataChanged(index(0), index(count() - 1), {Held});
         } else if (!account->uploading_) account->message_ = tr("Waiting to upload");
@@ -969,6 +1015,19 @@ void UploadQueue::detach(AccountController* account)
     if (count()) emit dataChanged(index(0), index(count() - 1));
     emit account->stateChanged();
     emit changed();
+}
+
+QStringList UploadQueue::folderContents(const QString& id) const
+{
+    const auto key = id.toLatin1();
+    QStringList names;
+    for (const auto& job : jobs_) {
+        if (job.record->id != key) continue;
+        for (const auto& file : job.record->file.tree)
+            if (!file.directory) names.append(QString::fromStdU16String(file.relative.generic_u16string()));
+        break;
+    }
+    return names;
 }
 
 int UploadQueue::matchingSession(const QString& id, const QVariantList& sessions) const
@@ -1072,6 +1131,7 @@ bool UploadQueue::resumeSaved(const QString& id, QObject* selected)
     const auto key = id.toLatin1();
     const auto requested = std::ranges::find_if(jobs_, [&](const Job& item) { return item.record->id == key; });
     if (requested == jobs_.end() || !requested->detached || requested->record->identity != account->identity_) return false;
+    reconnect_.remove(key);
     // An individually frozen or interrupted row needs its own confirmation.
     const bool frozen = requested->frozen;
     const bool single = frozen || requested->record->started;

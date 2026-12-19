@@ -337,7 +337,9 @@ ApplicationWindow {
 
     property bool systemShutdown: false
     property bool startingClose: false
-    readonly property bool confirmingExit: exitPrompt.visible && !closingAfterWork
+    property bool checkingSources: false
+    readonly property bool closingProgress: checkingSources || closingAfterWork
+    readonly property bool confirmingExit: exitPrompt.visible && !closingProgress
 
     function hasUnfinishedWork() {
         const jobs = accountController.uploadQueue
@@ -347,7 +349,7 @@ ApplicationWindow {
     }
 
     function readyToClose() {
-        return !fileTools.busy && !transferController.busy && !accountBook.checks.cleaning && !window.accountsPending() &&
+        return !accountController.uploadQueue.draining() && !fileTools.draining() && !fileTools.busy && !transferController.busy && !accountBook.checks.cleaning && !window.accountsPending() &&
             !proxyController.busy && !publicFolderController.busy
     }
 
@@ -356,13 +358,20 @@ ApplicationWindow {
             event.accepted = !startingClose && readyToClose()
             return
         }
+        if (!systemShutdown && transferController.savingSources() && !confirmingExit) {
+            event.accepted = false
+            checkingSources = true
+            if (!exitPrompt.visible) exitPrompt.open()
+            return
+        }
         const unfinished = hasUnfinishedWork()
-        if (!systemShutdown && (unfinished || confirmingExit)) {
+        const needsDecision = accountController.uploadQueue.unsavedWork() || transferController.unsavedWork()
+        if (!systemShutdown && (needsDecision || confirmingExit)) {
             event.accepted = false
             if (!exitPrompt.visible) exitPrompt.open()
             return
         }
-        if (!unfinished && readyToClose()) {
+        if (!unfinished && readyToClose() && !accountController.uploadQueue.draining()) {
             accountBook.checks.cancel()
             return
         }
@@ -370,15 +379,28 @@ ApplicationWindow {
         stopAndClose()
     }
 
+    Timer {
+        interval: 80
+        running: window.checkingSources
+        repeat: true
+        onTriggered: {
+            if (window.transferController.savingSources()) return
+            window.checkingSources = false
+            if (window.accountController.uploadQueue.unsavedWork() || window.transferController.unsavedWork())
+                stayButton.forceActiveFocus()
+            else window.stopAndClose()
+        }
+    }
+
     function stopAndClose() {
+        checkingSources = false
         if (closingAfterWork) return
         startingClose = true
         closingAfterWork = true
         if (!exitPrompt.visible && !systemShutdown) exitPrompt.open()
         accountBook.checks.cancel()
         accountController.uploadQueue.stopScheduling()
-        fileTools.stopAutomatic()
-        fileTools.cancel()
+        fileTools.requestShutdown()
         transferController.requestShutdown()
         for (const session of sessions) session.requestShutdown()
         proxyController.requestShutdown()
@@ -387,6 +409,12 @@ ApplicationWindow {
         finishClose()
     }
 
+    Timer {
+        interval: 100
+        running: window.closingAfterWork
+        repeat: true
+        onTriggered: window.finishClose()
+    }
     function finishClose() {
         // Several idle accounts may report shutdown synchronously in the loop above.
         if (closingAfterWork && !startingClose && readyToClose()) Qt.callLater(window.close)
@@ -402,9 +430,9 @@ ApplicationWindow {
         padding: 22
         modal: true
         focus: true
-        closePolicy: window.closingAfterWork ? Popup.NoAutoClose : Popup.CloseOnEscape
+        closePolicy: window.closingProgress ? Popup.NoAutoClose : Popup.CloseOnEscape
         background: Rectangle { radius: 14; color: theme.surface; border.color: theme.line }
-        onOpened: if (!window.closingAfterWork) stayButton.forceActiveFocus()
+        onOpened: if (!window.closingProgress) stayButton.forceActiveFocus()
         contentItem: ColumnLayout {
             spacing: 15
             Label {
@@ -414,7 +442,7 @@ ApplicationWindow {
                 font.pixelSize: 20
                 font.weight: Font.DemiBold
                 objectName: "exitQuestion"
-                text: window.closingAfterWork ? qsTr("Closing…") : qsTr("Exit MegaBasterd2?")
+                text: window.closingProgress ? qsTr("Closing…") : qsTr("Exit MegaBasterd2?")
             }
             RowLayout {
                 Layout.fillWidth: true
@@ -442,19 +470,19 @@ ApplicationWindow {
                 }
             }
             Label {
-                visible: !window.closingAfterWork
-                text: qsTr("Work in progress will stop. Only saved transfers can be recovered.")
+                visible: !window.closingProgress
+                text: qsTr("Some transfers could not be saved. Exit anyway?")
                 Layout.fillWidth: true
                 color: theme.text
                 wrapMode: Text.Wrap
             }
             ProgressBar {
                 Layout.fillWidth: true
-                visible: window.closingAfterWork
+                visible: window.closingProgress
                 indeterminate: visible
             }
             RowLayout {
-                visible: !window.closingAfterWork
+                visible: !window.closingProgress
                 Layout.fillWidth: true
                 spacing: 8
                 Item { Layout.fillWidth: true }
@@ -830,6 +858,56 @@ ApplicationWindow {
     }
 
     Dialog {
+        id: recoveryError
+        objectName: "recoveryError"
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(540, window.layoutWidth - 32)
+        scale: window.interfaceScale
+        modal: false
+        closePolicy: Popup.NoAutoClose
+        padding: 20
+        property var pending: []
+        function report(model, key, file, reason) {
+            pending = pending.concat([{ model, key, file, reason }])
+            if (!visible && !window.closingAfterWork) open()
+        }
+        background: Rectangle { radius: 14; color: theme.surface; border.color: theme.line }
+        contentItem: ColumnLayout {
+            spacing: 14
+            Label {
+                Layout.fillWidth: true
+                color: theme.accent
+                font.bold: true
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                text: recoveryError.pending.length ? recoveryError.pending[0].reason : ""
+            }
+            Label {
+                Layout.fillWidth: true
+                color: theme.text
+                textFormat: Text.PlainText
+                wrapMode: Text.WrapAnywhere
+                text: recoveryError.pending.length ? recoveryError.pending[0].file : ""
+                visible: text.length > 0
+            }
+            AppButton {
+                objectName: "acceptRecoveryError"
+                colors: theme
+                Layout.alignment: Qt.AlignRight
+                text: recoveryError.pending.length && recoveryError.pending[0].key.length ?
+                      qsTr("Clear temporary files") : qsTranslate("AboutDialog", "Close")
+                onClicked: {
+                    const item = recoveryError.pending[0]
+                    if (item.key.length) item.model.discardFailure(item.key)
+                    recoveryError.pending = recoveryError.pending.slice(1)
+                    if (!recoveryError.pending.length) recoveryError.close()
+                }
+            }
+        }
+    }
+
+    Dialog {
         id: checksumWarning
         objectName: "checksumWarning"
         parent: Overlay.overlay
@@ -878,6 +956,7 @@ ApplicationWindow {
     }
     Connections {
         target: window.fileTools
+        function onRecoveryFailed(id, name, reason) { recoveryError.report(window.fileTools, id, name, reason) }
         function onChecksumMismatch(fileName) {
             checksumFiles.append({ failedFile: fileName })
             if (!checksumWarning.visible) checksumWarning.open()
@@ -1008,6 +1087,7 @@ ApplicationWindow {
 
     Connections {
         target: window.accountController.uploadQueue
+        function onRecoveryFailed(id, name, reason) { recoveryError.report(window.accountController.uploadQueue, id, name, reason) }
         function onRestored() {
             if (window.page === 0 && !downloadEditor.visible && !linkField.text.length) transferTabs.currentIndex = 1
         }
@@ -1194,13 +1274,13 @@ ApplicationWindow {
                 }
             }
             Repeater {
-                model: 2
+                model: 3
                 delegate: Rectangle {
                     required property int index
-                    width: 12 - index * 6
-                    height: 1.5
-                    x: parent.width - 11 + index * 2 - width / 2
-                    y: parent.height - 12 + index * 2
+                    width: 16 - index * 5
+                    height: 2
+                    x: parent.width - 12 + index * 2 - width / 2
+                    y: parent.height - 13 + index * 2
                     rotation: -45
                     radius: 1
                     color: theme.muted

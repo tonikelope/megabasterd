@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Sguab às na faidhlichean sealach</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Seall sa bhrabhsair</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>A bheil thu airson MegaBasterd2 fhàgail?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Stadaidh an obair a tha a’ dol air adhart. Chan fhaigh thu air ais ach na tar-chuir a chaidh a shàbhaladh.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Cha b’ urrainn dhuinn cuid de na tar-chuiridhean a shàbhaladh. Am fàg thu co-dhiù?</translation>
         </message>
         <message>
             <source>Import settings</source>

@@ -1,5 +1,6 @@
 #include "account_book.hpp"
 #include <utility>
+#include <QScopedValueRollback>
 #include "account_backup.hpp"
 #include "sealed_file.hpp"
 #include "account_controller.hpp"
@@ -77,6 +78,19 @@ AccountBook::AccountBook(AccountController& owner, QString indexPath)
     : owner_(owner), accountLinks_(owner), checks_(owner), indexPath_(std::move(indexPath))
 {
     connect(owner_.queue_, &UploadQueue::allocationLoginStarted, this, &AccountBook::trackOnDemandSession);
+    recoveryTimer_.setSingleShot(true);
+    connect(&recoveryTimer_, &QTimer::timeout, this, &AccountBook::recoverUploads);
+    const auto wake = [this] {
+        auto* queue = owner_.queue_;
+        if ((!queue->reconnect_.empty() || !queue->pendingRequests_.empty() || !neededDownloads_.empty()) && !recoveryTimer_.isActive())
+            recoveryTimer_.start(0);
+    };
+    connect(owner_.queue_, &UploadQueue::restored, this, wake);
+    connect(owner_.queue_, &UploadQueue::changed, this, wake);
+    connect(owner_.queue_, &UploadQueue::allocationChanged, this, wake);
+    connect(&owner_, &AccountController::uploadOwnersChanged, this, wake);
+    connect(this, &AccountBook::added, this, wake);
+    connect(this, &AccountBook::passwordsUpdated, this, [this, wake] { attempted_.clear(); retrySeconds_.clear(); wake(); });
     trimTimer_.setInterval(1000);
     connect(&trimTimer_, &QTimer::timeout, this, &AccountBook::trimOnDemandSessions);
     connect(QGuiApplication::clipboard(), &QClipboard::dataChanged, this, [this] {
@@ -941,6 +955,128 @@ void AccountBook::copyItems(const QModelIndexList& indexes, const QString& field
     if (!values.isEmpty()) AppClipboard::copy(values.join(u'\n'));
 }
 
+void AccountBook::recoverUploads()
+{
+    auto* q = owner_.queue_;
+    if (q->stopping_ || owner_.shuttingDown_) return;
+    if (connecting_ && connecting_->busy_ && !connecting_->signedIn_) {
+        recoveryTimer_.start(250);
+        return;
+    }
+    if (connecting_) {
+        const auto key = connecting_->importId_;
+        if (connecting_->signedIn_) {
+            attempted_.remove(key);
+            retrySeconds_.remove(key);
+        } else if (connecting_->loginTimedOut_ && !connecting_->mfaRequired_) {
+            // Only a timeout qualifies for automatic retries. Never retry rejected credentials.
+            auto& delay = retrySeconds_[key];
+            delay = std::clamp(delay * 2, 2, 60);
+            QTimer::singleShot(delay * 1000, this, [this, key, session = connecting_] {
+                if (!session || session->importId_ != key || !session->loginTimedOut_ ||
+                    session->signedIn_ || session->mfaRequired_ || session->busy()) return;
+                attempted_.remove(key);
+                recoveryTimer_.start(0);
+            });
+        }
+    }
+    connecting_.clear();
+    auto accounts = owner_.findChildren<AccountController*>(QString(), Qt::FindDirectChildrenOnly);
+    accounts.prepend(&owner_);
+    QHash<QByteArray, AccountController*> known;
+    QHash<quint64, AccountController*> online;
+    for (auto* a : accounts) {
+        if (a->shuttingDown_ || a->parallelOwner_ || a->queue_ != q) continue;
+        if (a->signedIn_ && a->identity_) online.insert(a->identity_, a);
+        if (!a->importId_.isEmpty()) known.insert(a->importId_, a);
+        if (!a->signedIn_ && a->uploadOwnerId() && !online.contains(a->uploadOwnerId()))
+            online.insert(a->uploadOwnerId(), a);
+    }
+    const auto resolve = [&](quint64 identity, const QByteArray& ref) -> AccountController* {
+        auto* a = online.value(identity, known.value(ref));
+        if (!a || a->mfaRequired_) return nullptr;
+        const auto key = a->importId_;
+        if (a->signedIn_) {
+            if (a->identity_ != identity) return nullptr;
+            if (a->canAppend()) return a;
+            if (a->busy()) recoveryTimer_.start(250);
+        } else if (a->busy()) recoveryTimer_.start(250);
+        else if (!connecting_ && !attempted_.contains(key) && a->imported()) {
+            attempted_.insert(key);
+            connecting_ = a;
+            a->loginTimedOut_ = false;
+            connectOnDemand(a);
+            recoveryTimer_.start(100);
+        }
+        return nullptr;
+    };
+    if (transfers_ && !transfers_->suspended()) {
+        for (auto identity : neededDownloads_.keys()) {
+            if (!transfers_->waitingForAccount(identity)) {
+                neededDownloads_.remove(identity);
+                refreshedDownloads_.remove(identity);
+                continue;
+            }
+            QByteArray ref;
+            for (auto* a : known) {
+                if (a->accountName().compare(neededDownloads_.value(identity), Qt::CaseInsensitive) == 0) {
+                    ref = a->importId_;
+                    break;
+                }
+            }
+            auto* a = resolve(identity, ref);
+            if (!a || refreshedDownloads_.contains(identity)) continue;
+            if (a->busy()) { recoveryTimer_.start(250); continue; }
+            refreshedDownloads_.insert(identity);
+            a->refresh();
+        }
+    }
+    if (q->restoring_ || q->suspended_) return;
+    QSet<AccountController*> attached;
+    for (auto& job : q->jobs_) {
+        const auto& record = *job.record;
+        if (!job.detached || job.frozen || !q->reconnect_.contains(record.id)) continue;
+        auto* a = resolve(record.identity, record.importId.toLatin1());
+        if (!a) continue;
+        q->reconnect_.remove(record.id);
+        job.account = a;
+        job.detached = false;
+        ++a->queuedUploads_;
+        attached.insert(a);
+    }
+    if (!attached.empty()) {
+        emit q->dataChanged(q->index(0), q->index(q->count() - 1));
+        for (auto* a : attached) emit a->stateChanged();
+        emit q->changed();
+        q->dispatch();
+    }
+    if (q->allocating() || q->inspecting() || q->stopping_) return;
+    for (qsizetype i = 0; i < q->pendingRequests_.size(); ++i) {
+        auto r = q->pendingRequests_.at(i);
+        QVariantList candidates;
+        auto* a = &owner_;
+        if (r.automatic) {
+            for (const auto& ref : r.candidates) {
+                auto* candidate = ref.startsWith('@') ? online.value(ref.mid(1).toULongLong()) : known.value(ref);
+                if (candidate) candidates.append(QVariant::fromValue(static_cast<QObject*>(candidate)));
+            }
+            if (candidates.isEmpty()) continue;
+        } else {
+            a = resolve(r.identity, r.account);
+            if (!a || !a->canAppend() || a->identity_ != r.identity ||
+                (r.directory.startsWith('/') && a->cloudRoot_ != r.folder)) continue;
+        }
+        if (!q->acceptsDraft(r.files)) continue;
+        q->pendingRequests_.removeAt(i);
+        QScopedValueRollback restore(q->request_, r);
+        if (r.simple) a->uploadToFolder(r.files, r.share, r.directory, r.distribute, r.metadata);
+        else a->uploadBatch(r.files, candidates, r.automatic, r.part, r.distribute, r.together, r.share,
+                            r.only, r.directory, r.metadata, r.checksum, r.removeOriginal, r.removeUploaded, r.createParts);
+        recoveryTimer_.start(250);
+        return;
+    }
+}
+
 bool AccountBook::connectOnDemand(QObject* session, const QString& pin)
 {
     auto* a = qobject_cast<AccountController*>(session);
@@ -990,6 +1126,13 @@ void AccountBook::setTransferController(TransferController& transfers)
 {
     transfers_ = &transfers;
     owner_.downloads_ = transfers.accountDownloads();
+    connect(&transfers, &TransferController::accountNeeded, this, [this](quint64 identity, QString email) {
+        neededDownloads_.insert(identity, std::move(email));
+        recoveryTimer_.start(0);
+    });
+    connect(&transfers, &TransferController::queueChanged, this, [this] {
+        if (!neededDownloads_.isEmpty() && !recoveryTimer_.isActive()) recoveryTimer_.start(0);
+    });
     connect(&owner_, &AccountController::driveReady, &transfers, &TransferController::resumeAccount);
 }
 

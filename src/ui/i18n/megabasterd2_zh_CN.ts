@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>清理临时文件</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>在浏览器中查看</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>退出 MegaBasterd2？</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>正在进行的任务将停止。只能恢复已保存的传输。</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>部分传输无法保存。仍要退出吗？</translation>
         </message>
         <message>
             <source>Import settings</source>

@@ -37,6 +37,7 @@ public:
     void language(int index);
     void service(int service, int action, int code, bool finished);
     void streaming(int method, int status, qint64 start, qint64 end, qint64 bytes);
+    void uploadRecoveryFailure(bool plan);
     void fileFailure(persistence::FileAction action, persistence::FileStatus status, int count);
     Q_INVOKABLE void search(const QString& text);
     Q_INVOKABLE void clearLog();

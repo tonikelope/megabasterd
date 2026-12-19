@@ -38,6 +38,8 @@ class AccountController final : public QAbstractListModel
     Q_PROPERTY(QString downloadKey READ downloadKey NOTIFY stateChanged)
     Q_PROPERTY(QString accountName READ accountName NOTIFY stateChanged)
     Q_PROPERTY(QString uploadVideoId READ uploadVideoId NOTIFY stateChanged)
+    Q_PROPERTY(int memberCount READ memberCount NOTIFY stateChanged)
+    Q_PROPERTY(int memberRevision READ memberRevision NOTIFY uploadMembersChanged)
     Q_PROPERTY(QVariantList uploadMembers READ uploadMembers NOTIFY uploadMembersChanged)
     Q_PROPERTY(QString uploadSizeText READ uploadSizeText NOTIFY localizedDetailsChanged)
     Q_PROPERTY(QVariantMap uploadCleanup READ uploadCleanup NOTIFY stateChanged)
@@ -86,6 +88,9 @@ public:
     UploadQueue* uploadQueue() const { return queue_; }
     QObject* uploadAccount() { return parallelOwner_ ? parallelOwner_ : this; }
     QString uploadVideoId() const;
+    int memberCount() const { return static_cast<int>(memberRows_.size()); }
+    int memberRevision() const { return memberRevision_; }
+    Q_INVOKABLE QVariantMap folderMember(int row) const;
     QVariantList uploadMembers() const { return uploadMembers_; }
     QString uploadSizeText() const;
     QVariantMap uploadCleanup() const;
@@ -335,6 +340,7 @@ private:
     bool onDemandSession_ = false;
     bool signedIn_ = false;
     bool mfaRequired_ = false;
+    bool loginTimedOut_ = false;
     bool busy_ = false;
     QString accountName_;
     QString uploadName_;
@@ -347,6 +353,8 @@ private:
     struct FolderMeters;
     std::shared_ptr<FolderMeters> folderMeters_;
     QVariantList uploadMembers_;
+    std::vector<std::size_t> memberRows_;
+    int memberRevision_ = 0;
     std::shared_ptr<TransferMeter> uploadMeter_;
     qint64 uploadRate_ = 0;
     std::atomic_bool paused_{false};

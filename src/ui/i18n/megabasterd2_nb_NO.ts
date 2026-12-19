@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Slett midlertidige filer</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Vis i nettleseren</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Avslutte MegaBasterd2?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Pågående arbeid stoppes. Bare lagrede overføringer kan gjenopprettes.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Enkelte overføringer kunne ikke lagres. Avslutte likevel?</translation>
         </message>
         <message>
             <source>Import settings</source>

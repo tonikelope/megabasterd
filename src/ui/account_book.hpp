@@ -116,6 +116,13 @@ signals:
     void removed(QVariantList accounts);
 
 private:
+    void recoverUploads();
+    QTimer recoveryTimer_;
+    QSet<QByteArray> attempted_;
+    QHash<QByteArray, int> retrySeconds_;
+    QHash<quint64, QString> neededDownloads_;
+    QSet<quint64> refreshedDownloads_;
+    QPointer<AccountController> connecting_;
     struct Entry {
         QString email;
         std::shared_ptr<const platform::Secret> password;

@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Neteja els fitxers temporals</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Mostra al navegador</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Vols sortir de MegaBasterd2?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Les tasques en curs s’aturaran. Només es podran recuperar les transferències desades.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>No s’han pogut desar algunes transferències. Vols sortir igualment?</translation>
         </message>
         <message>
             <source>Import settings</source>

@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Pašalinti laikinuosius failus</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Rodyti naršyklėje</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Išeiti iš „MegaBasterd2“?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Vykdomos užduotys bus sustabdytos. Atkurti galima tik išsaugotus perkėlimus.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Kai kurių perdavimų nepavyko išsaugoti. Vis tiek išeiti?</translation>
         </message>
         <message>
             <source>Import settings</source>

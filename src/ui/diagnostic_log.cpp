@@ -137,6 +137,12 @@ void DiagnosticLog::account(int action, int status, int error) {
     append(QStringLiteral("account %1 status=%2 sdk=%3").arg(names[action]).arg(status).arg(error));
 }
 
+void DiagnosticLog::uploadRecoveryFailure(bool plan)
+{
+    if (recording_) append(plan ? QStringLiteral("upload preparation recovery failed reason=missing_changed_or_unreadable")
+                                : QStringLiteral("upload recovery failed reason=source_changed"));
+}
+
 void DiagnosticLog::fileFailure(persistence::FileAction action, persistence::FileStatus status, int count)
 {
     using namespace persistence;

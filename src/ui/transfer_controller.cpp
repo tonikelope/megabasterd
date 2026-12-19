@@ -1433,6 +1433,17 @@ void TransferController::setSchedule(int row, bool held, bool prioritized)
     }));
 }
 
+bool TransferController::savingSources() const
+{
+    return std::ranges::any_of(pending_, [](const Job& job) { return job.storage == JobStorage::preparing; });
+}
+
+bool TransferController::unsavedWork() const
+{
+    return std::ranges::any_of(pending_, [](const Job& job) { return job.storage == JobStorage::sessionOnly; }) ||
+           std::ranges::any_of(active_, [](const auto& entry) { return entry.second.volatileSource; });
+}
+
 void TransferController::requestShutdown()
 {
     shuttingDown_ = true;
@@ -1632,6 +1643,13 @@ bool TransferController::needsAccount(quint64 identity) const
     });
 }
 
+bool TransferController::waitingForAccount(quint64 identity) const
+{
+    return !shuttingDown_ && identity && std::ranges::any_of(pending_, [identity](const Job& job) {
+        return job.waitingAccount == identity;
+    });
+}
+
 void TransferController::resumeAccount(quint64 identity)
 {
     if (!identity || shuttingDown_) return;
@@ -1804,6 +1822,7 @@ void TransferController::startNext()
     pending_.erase(next);
     auto& task = active_[job.row];
     task.path = job.path;
+    task.volatileSource = job.storage == JobStorage::sessionOnly;
     task.routed = static_cast<bool>(routes);
     task.progress = std::make_shared<ActiveProgress>();
     auto options = proxyController_ ? proxyController_->routeOptions() : mega_service::SmartProxyOptions{};
@@ -1957,7 +1976,9 @@ void TransferController::startNext()
             const auto needAccount = [&](quint64 identity, const QString& email) {
                 job.waitingAccount = identity;
                 QMetaObject::invokeMethod(this, [this, pos, job = std::move(job), email]() mutable {
+                    const auto identityNeeded = job.waitingAccount;
                     finish(pos.row(), State::locked, tr("Refresh %1 in MegaDoctor to continue.").arg(email), std::move(job));
+                    if (waitingForAccount(identityNeeded)) emit accountNeeded(identityNeeded, email);
                 }, Qt::QueuedConnection);
             };
             mega_service::PublicLinkGrant accountGrant;
@@ -2198,6 +2219,19 @@ QString TransferController::downloadActivity() const
         if (!operation.isEmpty() && !operations.contains(operation)) operations.append(operation);
     }
     return operations.join(QStringLiteral(" / "));
+}
+
+QStringList TransferController::folderContents(const QString& root) const
+{
+    QStringList names;
+    if (root.isEmpty()) return names;
+    const QDir folder(root);
+    for (const auto& row : rows_) {
+        if (row.folderRoot != root || row.upload || row.state == State::complete ||
+            row.state == State::cancelled || row.state == State::failed) continue;
+        names.append(folder.relativeFilePath(row.downloadTarget));
+    }
+    return names;
 }
 
 int TransferController::folderFiles(const QString& root) const

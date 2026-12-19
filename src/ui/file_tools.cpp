@@ -1,4 +1,8 @@
 #include "file_tools.hpp"
+#include "sealed_file.hpp"
+#include <QDataStream>
+#include <QScopeGuard>
+#include <QSaveFile>
 #include "native_file_copy.hpp"
 #include "file_revision.hpp"
 #include "mega/download_transport.hpp"
@@ -20,6 +24,7 @@
 
 namespace mb2::desktop {
 namespace {
+constexpr sealed::Format workFormat{"MB2WORK1", platform::CredentialKind::automation};
 constexpr int maxParts = 10000;
 using Status = persistence::FileStatus;
 struct Input {
@@ -150,10 +155,50 @@ bool readChecksum(const QString& path, std::optional<Input>& sidecar, QByteArray
     return file.error() == QFile::NoError && expected.size() == 40 && sidecar->unchanged();
 }
 
+// A numeric filename alone is never permission to erase a file. Bind each
+// scratch object to its native file identity and reject links or replacements.
+bool ownPiece(QFile& file, bool existing)
+{
+    const auto id = detail::fileIdentity(file);
+    if (id.empty()) return false;
+    QFile marker(file.fileName() + ".owner");
+    if (existing)
+        return !QFileInfo(marker).isSymLink() && marker.open(QIODevice::ReadOnly) &&
+               marker.read(256) == QByteArray::fromStdString(id);
+    return marker.open(QIODevice::WriteOnly | QIODevice::NewOnly) &&
+           marker.write(QByteArray::fromStdString(id)) == qint64(id.size()) && marker.flush();
+}
+
+void cleanStage(const QDir& folder, const QString& name)
+{
+    if (!name.startsWith(".mb2-parts-") || name.size() != 43 || !sealed::valid(name.right(32).toLatin1())) return;
+    QDir stage(folder.filePath(name));
+    std::string identity;
+    const auto path = std::filesystem::path(stage.path().toStdU16String());
+    if (detail::directoryVersion(path, identity).empty()) return;
+    for (const auto& marker : stage.entryList({"*.owner"}, QDir::Files | QDir::NoSymLinks)) {
+        const auto number = marker.chopped(6);
+        if (number != QString::number(number.toUInt())) continue;
+        QFile file(stage.filePath(number));
+        if (QFileInfo(file).isSymLink()) continue;
+        if (file.exists()) {
+            const auto part = std::filesystem::path(file.fileName().toStdU16String());
+            const auto version = detail::fileVersion(part);
+            if (!file.open(QIODevice::ReadOnly) || !ownPiece(file, true)) continue;
+            file.close();
+            if (!detail::removeVersion(part, version)) continue;
+        }
+        stage.remove(marker);
+    }
+    if (!QFileInfo(stage.filePath("manifest")).isSymLink()) stage.remove("manifest");
+    (void)detail::removeEmptyDirectory(path, identity);
+}
+
 template<class Report, class BeforeVerification, class BeforeRemoval>
 Status process(const QList<QUrl>& sources, const QUrl& destination, int sizeMiB,
                bool merge, bool removeParts, bool createChecksum, const QStringList& receipts,
                const std::atomic_bool& keepAutomatic, const std::atomic_bool& stop,
+               const QString& leaf, const std::atomic_bool& closing,
                Report report, BeforeVerification beforeVerification, BeforeRemoval beforeRemoval) {
     const bool automatic = !receipts.isEmpty();
     const bool cleanup = merge && removeParts;
@@ -175,7 +220,7 @@ Status process(const QList<QUrl>& sources, const QUrl& destination, int sizeMiB,
     const auto addInput = [&](const QFileInfo& f) {
         if (f.isSymLink() || !f.isFile() || !f.isReadable() || f.size() < 0 ||
             f.size() > std::numeric_limits<qint64>::max() - total) return false;
-        inputs.emplaceBack(f, cleanup || automatic);
+        inputs.emplaceBack(f, cleanup || automatic || !leaf.isEmpty());
         total += f.size();
         return true;
     };
@@ -235,8 +280,35 @@ Status process(const QList<QUrl>& sources, const QUrl& destination, int sizeMiB,
         }
     }
     // Stage on the destination volume. Never replace a destination file.
-    QTemporaryDir stage(folder.filePath(QStringLiteral(".mb2-parts-XXXXXX")));
-    if (!stage.isValid()) return Status::invalid;
+    const bool resumable = !leaf.isEmpty();
+    const auto name = QStringLiteral(".mb2-parts-") + (resumable ? leaf : QUuid::createUuid().toString(QUuid::Id128));
+    if (name.size() != 43 || !sealed::valid(name.right(32).toLatin1())) return Status::invalid;
+    QDir stage(folder.filePath(name));
+    const bool reuse = resumable && stage.exists();
+    if (!reuse && !folder.mkdir(name)) return Status::invalid;
+    std::string directoryId;
+    if (detail::directoryVersion(std::filesystem::path(stage.path().toStdU16String()), directoryId).empty())
+        return Status::invalid;
+    const auto stateFile = stage.filePath("manifest");
+    if (resumable) {
+        QCryptographicHash manifest(QCryptographicHash::Sha256);
+        manifest.addData(QByteArray::fromStdString(directoryId));
+        for (const auto& input : inputs) manifest.addData(fingerprint(input).toLatin1());
+        if (reuse && QFileInfo::exists(stateFile)) {
+            QFile state(stateFile);
+            if (!state.open(QIODevice::ReadOnly) || state.read(33) != manifest.result()) return Status::missing;
+        } else if (!sealed::commit(stateFile, manifest.result())) return Status::invalid;
+    }
+    const auto discard = qScopeGuard([&] {
+        if (resumable) {
+            if (!closing.load() && !reuse) cleanStage(folder, name);
+        } else {
+            for (qsizetype i = 0; i < outputs.size(); ++i) stage.remove(QString::number(i));
+            folder.rmdir(name);
+        }
+    });
+    qint64 reusable = 0;
+    QByteArray previous(2 * 1024 * 1024, Qt::Uninitialized);
     QCryptographicHash hash(QCryptographicHash::Sha1);
     QByteArray buffer(2 * 1024 * 1024, Qt::Uninitialized);
     qsizetype next = 0;
@@ -257,13 +329,31 @@ Status process(const QList<QUrl>& sources, const QUrl& destination, int sizeMiB,
                 if (next >= outputs.size()) return Status::invalid;
                 remaining = outputs[next].length;
                 output.setFileName(stage.filePath(QString::number(next++)));
-                if (!output.open(QIODevice::WriteOnly | QIODevice::NewOnly | QIODevice::Unbuffered)) return Status::invalid;
+                reusable = 0;
+                if (reuse && output.exists()) {
+                    if (QFileInfo(output).isSymLink() || !output.open(QIODevice::ReadWrite | QIODevice::ExistingOnly | QIODevice::Unbuffered)
+                        || !ownPiece(output, true) || output.size() > remaining) return Status::invalid;
+                    reusable = output.size();
+                } else if (!output.open(QIODevice::WriteOnly | QIODevice::NewOnly | QIODevice::Unbuffered) ||
+                           (resumable && !ownPiece(output, false))) return Status::invalid;
             }
             if (left > 0 && remaining > 0) {
                 const auto size = outputs[next - 1].length;
                 const auto src = input.size - left;
                 const auto dst = size - remaining;
-                auto n = !generate && expected.isEmpty() ? reader.tryClone(output, src, dst, std::min(left, remaining), size) : 0;
+                qint64 n = 0;
+                if (dst < reusable) {
+                    n = std::min({left, reusable - dst, qint64(buffer.size())});
+                    if (!file.seek(src) || file.read(buffer.data(), n) != n ||
+                        !output.seek(dst) || output.read(previous.data(), n) != n) return Status::invalid;
+                    if (std::memcmp(buffer.constData(), previous.constData(), size_t(n))) {
+                        // A preallocated length does not prove that the tail was written.
+                        reusable = dst;
+                        n = 0;
+                    } else if (generate || !expected.isEmpty()) hash.addData(QByteArrayView{buffer.constData(), n});
+                } else if (!generate && expected.isEmpty()) {
+                    n = reader.tryClone(output, src, dst, std::min(left, remaining), size);
+                }
                 if (!n) {
                     n = std::min({left, remaining, qint64{buffer.size()}});
                     if (!reader.copy(output, src, dst, buffer.data(), n)) return Status::invalid;
@@ -286,7 +376,12 @@ Status process(const QList<QUrl>& sources, const QUrl& destination, int sizeMiB,
             if (remaining || next >= outputs.size()) return Status::invalid;
             QFile digest(stage.filePath(QString::number(next++)));
             const auto hex = hash.result().toHex();
-            if (!digest.open(QIODevice::WriteOnly | QIODevice::NewOnly) || digest.write(hex) != hex.size() ||
+            if (reuse && digest.exists()) {
+                if (QFileInfo(digest).isSymLink() || !digest.open(QIODevice::ReadOnly) || !ownPiece(digest, true)) return Status::invalid;
+                digest.close();
+                if (!digest.remove() || !QFile::remove(digest.fileName() + ".owner")) return Status::invalid;
+            }
+            if (!digest.open(QIODevice::WriteOnly | QIODevice::NewOnly) || (resumable && !ownPiece(digest, false)) || digest.write(hex) != hex.size() ||
                 !digest.flush()) return Status::invalid;
             digest.close();
             if (digest.error() != QFileDevice::NoError) return Status::invalid;
@@ -302,7 +397,7 @@ Status process(const QList<QUrl>& sources, const QUrl& destination, int sizeMiB,
         if (verified != Status::success) return verified;
     }
     if (stop.load()) return Status::stopped;
-    if (automatic) {
+    if (automatic || resumable) {
         for (const auto& input : inputs) if (!input.unchanged()) return Status::missing;
     }
     // A companion arriving after the streaming copy requires one extra
@@ -388,6 +483,7 @@ std::pair<qint64, qint64> FileTools::takeCopyTotals() {
 FileTools::~FileTools() {
     cancel();
     pool_.waitForDone();
+    storage_.waitForDone();
 }
 
 QUrl FileTools::parentFolder(const QUrl& file) const {
@@ -412,6 +508,92 @@ void FileTools::reset() {
     emit changed();
 }
 
+void FileTools::openRecovery(const QString& path)
+{
+    if (!recoveryPath_.isEmpty() || busy_) return;
+    storage_.setMaxThreadCount(1);
+    recoveryPath_ = path;
+    if (!QFileInfo::exists(path)) return;
+    busy_ = loading_ = true;
+    emit changed();
+    storage_.start([this, path] {
+        QFile file(path);
+        sealed::Buffer clear;
+        QList<QVariantMap> plans;
+        bool ok = file.open(QIODevice::ReadOnly) && file.size() < 64 * 1024 * 1024 &&
+                  workFormat.read(file, recoveryKey_, clear);
+        if (ok) {
+            QDataStream in(clear.data);
+            in.setVersion(QDataStream::Qt_6_0);
+            in >> plans;
+            ok = in.status() == QDataStream::Ok && in.atEnd();
+        }
+        QMetaObject::invokeMethod(this, [this, ok, plans = std::move(plans)]() mutable {
+            busy_ = loading_ = false;
+            if (ok) {
+                for (auto& plan : plans) plan["restored"] = true;
+                const bool arrivedDuringLoad = !plans_.isEmpty();
+                for (auto it = plans.crbegin(); it != plans.crend(); ++it) plans_.prepend(*it);
+                if (arrivedDuringLoad) savePlans();
+            }
+            else { recoveryPath_.clear(); message_ = describe(Status::invalid); }
+            emit changed();
+            nextMerge();
+        }, Qt::QueuedConnection);
+    });
+}
+
+std::shared_future<bool> FileTools::savePlans()
+{
+    if (recoveryPath_.isEmpty() || loading_) return {};
+    auto saved = std::make_shared<std::promise<bool>>();
+    auto result = saved->get_future().share();
+    storage_.start([this, saved, plans = failed_ + QList<QVariantMap>(plans_)] {
+        if (plans.empty()) {
+            const bool removed = !QFileInfo::exists(recoveryPath_) || QFile::remove(recoveryPath_);
+            if (removed && !recoveryKey_.isEmpty()) {
+                (void)platform::eraseCredential(workFormat.credential(recoveryKey_));
+                recoveryKey_.clear();
+            }
+            saved->set_value(removed);
+            return;
+        }
+        sealed::Buffer clear;
+        QDataStream out(&clear.data, QIODevice::WriteOnly);
+        out.setVersion(QDataStream::Qt_6_0);
+        out << plans;
+        saved->set_value(out.status() == QDataStream::Ok && workFormat.write(recoveryPath_, recoveryKey_, clear));
+    });
+    return result;
+}
+
+void FileTools::discardFailure(const QString& id)
+{
+    for (qsizetype i = 0; i < failed_.size(); ++i) {
+        if (failed_.at(i).value("id").toString() != id) continue;
+        const auto folder = failed_.takeAt(i).value("folder").toUrl().toLocalFile();
+        storage_.start([folder, id] { cleanStage(QDir(folder), ".mb2-parts-" + id); });
+        savePlans();
+        return;
+    }
+}
+
+void FileTools::requestShutdown()
+{
+    closing_.store(true);
+    cancel();
+}
+
+static QVariantMap filePlan(const QList<QUrl>& sources, const QUrl& folder, int sizeMiB,
+                            bool merge, bool remove, bool checksum, const QStringList& receipts)
+{
+    QStringList urls;
+    for (const auto& source : sources) urls.append(source.toString(QUrl::FullyEncoded));
+    return {{"sources", urls}, {"folder", folder}, {"size", sizeMiB}, {"merge", merge},
+            {"remove", remove}, {"checksum", checksum}, {"receipts", receipts},
+            {"id", QUuid::createUuid().toString(QUuid::Id128)}};
+}
+
 void FileTools::start(const QList<QUrl>& sources, const QUrl& folder, int sizeMiB, bool merge, bool removeParts, bool createChecksum) {
     if (busy_) return;
     automaticFile_.clear();
@@ -421,22 +603,48 @@ void FileTools::start(const QList<QUrl>& sources, const QUrl& folder, int sizeMi
 void FileTools::queueMerge(const QString& path, const QStringList& receipts, bool cleanup) {
     const auto parsed = parsePart(QFileInfo(path).fileName());
     if (!parsed || parsed->count != receipts.size()) return;
-    waiting_.enqueue({path, receipts, cleanup});
+    if (!recoveryPath_.isEmpty()) {
+        const auto source = QUrl::fromLocalFile(path);
+        plans_.enqueue(filePlan({source}, parentFolder(source), 0, true, cleanup, false, receipts));
+        savePlans();
+    } else waiting_.enqueue({path, receipts, cleanup});
     nextMerge();
 }
 
 void FileTools::keepAutomaticParts() {
     keepAutomatic_.store(true);
     for (auto& pending : waiting_) pending.cleanup = false;
+    for (auto& plan : plans_) if (!plan.value("receipts").toStringList().isEmpty()) plan["remove"] = false;
+    if (!plans_.empty()) savePlans();
 }
 
 void FileTools::stopAutomatic() {
     waiting_.clear();
+    for (qsizetype i = plans_.size(); i > (busy_ ? 1 : 0); --i)
+        if (!plans_[i - 1].value("receipts").toStringList().isEmpty()) plans_.removeAt(i - 1);
+    savePlans();
     if (busy_ && !automaticFile_.isEmpty()) cancel();
 }
 
 void FileTools::nextMerge() {
-    if (busy_ || waiting_.isEmpty()) return;
+    if (busy_ || closing_.load()) return;
+    if (!plans_.isEmpty()) {
+        const auto plan = plans_.head();
+        QList<QUrl> sources;
+        for (const auto& url : plan.value("sources").toStringList()) sources.append(QUrl(url));
+        const auto receipts = plan.value("receipts").toStringList();
+        automaticFile_.clear();
+        if (!receipts.isEmpty() && !sources.empty()) {
+            const auto part = parsePart(sources.first().fileName());
+            if (part) automaticFile_ = part->name;
+        }
+        recovering_ = true;
+        run(sources, plan.value("folder").toUrl(), plan.value("size").toInt(), plan.value("merge").toBool(),
+            plan.value("remove").toBool(), receipts, plan.value("checksum").toBool());
+        recovering_ = false;
+        return;
+    }
+    if (waiting_.isEmpty()) return;
     auto task = waiting_.dequeue();
     const auto source = QUrl::fromLocalFile(task.path);
     automaticFile_ = parsePart(QFileInfo(task.path).fileName())->name;
@@ -500,10 +708,15 @@ void FileTools::run(const QList<QUrl>& sources, const QUrl& folder, int sizeMiB,
     checksumFailed_ = false;
     progress_ = 0;
     emit changed();
-    pool_.start([this, sources, folder, sizeMiB, merge, removeParts, createChecksum, receipts = std::move(receipts)] {
+    if (!recovering_ && !recoveryPath_.isEmpty())
+        plans_.enqueue(filePlan(sources, folder, sizeMiB, merge, removeParts, createChecksum, receipts));
+    const auto saved = savePlans();
+    const auto leaf = plans_.empty() ? QString{} : plans_.head().value("id").toString();
+    pool_.start([this, saved, leaf, sources, folder, sizeMiB, merge, removeParts, createChecksum, receipts = std::move(receipts)] {
         Status status = Status::invalid;
         try {
-            status = process(sources, folder, sizeMiB, merge, removeParts, createChecksum, receipts, keepAutomatic_, cancelled_, [this](int value) {
+            if (saved.valid() && !saved.get()) throw std::runtime_error("Cannot save file operation");
+            status = process(sources, folder, sizeMiB, merge, removeParts, createChecksum, receipts, keepAutomatic_, cancelled_, leaf, closing_, [this](int value) {
                 QMetaObject::invokeMethod(this, [this, value] {
                     progress_ = value;
                     emit changed();
@@ -521,13 +734,30 @@ void FileTools::run(const QList<QUrl>& sources, const QUrl& folder, int sizeMiB,
         auto results = fileResults(sources, folder, sizeMiB, merge, !receipts.isEmpty(), status);
         QMetaObject::invokeMethod(this, [this, status, results = std::move(results)]() mutable {
             busy_ = false;
+            if (closing_.load() && status == Status::stopped && !plans_.empty()) {
+                emit changed();
+                return;
+            }
+            if (!plans_.empty()) {
+                const auto plan = plans_.dequeue();
+                const auto id = plan.value("id").toString();
+                if (plan.value("restored").toBool() &&
+                    (status == Status::missing || status == Status::invalid || status == Status::exists)) {
+                    failed_.append(plan);
+                    emit recoveryFailed(id, QUrl(plan.value("sources").toStringList().value(0)).fileName(), describe(status));
+                } else {
+                    const auto folderPath = plan.value("folder").toUrl().toLocalFile();
+                    storage_.start([folderPath, id] { cleanStage(QDir(folderPath), ".mb2-parts-" + id); });
+                }
+                savePlans();
+            }
             checksumFailed_ = status == Status::mismatch;
             message_ = describe(status);
             if (status == Status::success || status == Status::cleanupIncomplete || checksumFailed_) progress_ = 100;
             if (checksumFailed_ && !results.empty()) emit checksumMismatch(QString::fromStdString(results.front().fileName));
             if (!results.empty()) emit resultsReady(std::move(results));
             if (!automaticFile_.isEmpty() && status != Status::success) emit automaticFailed();
-            if (!waiting_.isEmpty()) nextMerge();
+            if (!closing_.load() && (!waiting_.isEmpty() || !plans_.isEmpty())) nextMerge();
             else emit changed();
         }, Qt::QueuedConnection);
     });

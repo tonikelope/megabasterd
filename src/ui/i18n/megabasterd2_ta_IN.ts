@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>தற்காலிகக் கோப்புகளை நீக்கு</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>உலாவியில் காண்க</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>MegaBasterd2 இலிருந்து வெளியேறவா?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>நடப்புப் பணிகள் நிறுத்தப்படும். சேமித்த பரிமாற்றங்களை மட்டுமே மீட்டெடுக்க முடியும்.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>சில பரிமாற்றங்களைச் சேமிக்க முடியவில்லை. இருப்பினும் வெளியேறவா?</translation>
         </message>
         <message>
             <source>Import settings</source>

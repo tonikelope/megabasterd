@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Limpar arquivos temporários</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Ver no navegador</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Sair do MegaBasterd2?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>As tarefas em andamento serão interrompidas. Só será possível recuperar as transferências salvas.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Não foi possível salvar algumas transferências. Sair mesmo assim?</translation>
         </message>
         <message>
             <source>Import settings</source>

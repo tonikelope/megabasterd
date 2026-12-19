@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Odstranit dočasné soubory</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Zobrazit v prohlížeči</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Ukončit MegaBasterd2?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Probíhající úlohy se zastaví. Obnovit lze pouze uložené přenosy.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Některé přenosy nelze uložit. Přesto ukončit?</translation>
         </message>
         <message>
             <source>Import settings</source>

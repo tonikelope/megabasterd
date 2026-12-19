@@ -131,14 +131,15 @@ public:
     void openJournal(QString path, std::filesystem::path historyPath = {});
     QString storageWarning() const { return storageWarning_; }
     bool restoring() const { return restoring_; }
+    Q_INVOKABLE QStringList folderContents(const QString& id) const;
     Q_INVOKABLE int matchingSession(const QString& id, const QVariantList& sessions) const;
     Q_INVOKABLE QVariantMap retryInfo(QObject* model, const QString& id, const QVariantList& sessions) const;
     Q_INVOKABLE QString retryFinished(QObject* model, const QString& id, QObject* selected, bool share);
     Q_INVOKABLE bool resumeSaved(const QString& id, QObject* selected);
     void enqueue(std::vector<mega_service::UploadItem> jobs, const QList<AccountController*>& accounts,
-                 bool shareAfterUpload = false, bool cloudRoot = false, cleanup::Pending parts = {}, const void* batch = nullptr);
+                 bool shareAfterUpload = false, bool cloudRoot = false, cleanup::Pending parts = {}, const void* batch = nullptr, const UploadTarget* target = nullptr);
     void finished(AccountController* account, bool published, bool interrupted = false, UploadRecord recovery = {},
-                  std::shared_future<bool> resultSaved = {});
+                  std::shared_future<bool> resultSaved = {}, bool missingSource = false);
     Q_INVOKABLE void copyJobVideo(const QString& id) const;
     Q_INVOKABLE bool setUploadCleanup(const QString& id, bool enabled);
     Q_INVOKABLE bool move(int from, int to);
@@ -148,10 +149,18 @@ public:
     Q_INVOKABLE void unfreeze();
     Q_INVOKABLE void suspend(bool pause);
     Q_INVOKABLE void cancelAll();
+    Q_INVOKABLE void discardFailure(const QString& id);
+    Q_INVOKABLE bool draining() const {
+        return restoring_ || storage_.activeThreadCount() || planner_.activeThreadCount() || cutter_.activeThreadCount();
+    }
+    Q_INVOKABLE bool unsavedWork() const {
+        return (writeFailed_ || !durable_) && (running() || count() || allocating());
+    }
     Q_INVOKABLE void stopScheduling() {
         if (stopping_) return;
         stopping_ = true;
         recoveryClosing_.store(true);
+        recoveryStop_.request_stop();
         inspectionStop_.request_stop();
         cancelAllocation(true);
     }
@@ -166,8 +175,16 @@ signals:
     void throughputChanged();
     void batchAdded();
     void restored();
+    void recoveryFailed(QString id, QString name, QString reason);
 private:
     friend class AccountController;
+    friend class AccountBook;
+    UploadRequest request_;
+    QList<UploadRequest> pendingRequests_;
+    UploadStart rememberRequest(const void* batch);
+    bool writeFailed_ = false;
+    QSet<QByteArray> reconnect_;
+    QSet<QByteArray> failedPlans_;
     QHash<const void*, QByteArray> activeCuts_;
     bool recoveringCut_ = false;
     core::StopSource recoveryStop_;
@@ -197,7 +214,7 @@ private:
     QHash<const void*, QHash<quint64, qint64>> cuttingBytes_;
     UploadStart reserveParts(const void* batch, const std::vector<mega_service::UploadItem>& items,
                       const QList<AccountController*>& accounts, bool cloudRoot, bool share,
-                      bool removeOriginal, bool removeUploaded, cleanup::Ready& ready);
+                      bool removeOriginal, bool removeUploaded, cleanup::Ready& ready, const UploadTarget* target = nullptr);
     core::StopSource inspectionStop_;
     bool inspecting_ = false;
     QString selectionText_;
@@ -218,7 +235,7 @@ private:
         return !reviewed_.original || (selection_ && selectionFiles_ == files);
     }
     bool overlaps(const std::vector<mega_service::UploadItem>& batch,
-                  const QList<AccountController*>& accounts, bool cloudRoot = false) const;
+                  const QList<AccountController*>& accounts, bool cloudRoot = false, const UploadTarget* target = nullptr) const;
     struct Job {
         QPointer<AccountController> account;
         UploadRecord record;

@@ -155,6 +155,7 @@ public:
                        const LinkAccount& account = {});
     bool enqueuePrivate(const QVector<FolderItem>& files);
     void resumeAccount(quint64 identity);
+    bool waitingForAccount(quint64 identity) const;
     bool needsAccount(quint64 identity) const;
     std::shared_ptr<mega_service::DriveDownloads> accountDownloads() const { return accountDownloads_; }
     bool hasDownloadLinks() const { return downloadLinks_ > 0; }
@@ -189,6 +190,7 @@ public:
     void removeRetriedUpload(const QString& id);
     Q_INVOKABLE int sourceRow(int row, int filter) const;
     Q_INVOKABLE QString folderSpeed(const QString& root) const;
+    Q_INVOKABLE QStringList folderContents(const QString& root) const;
     Q_INVOKABLE int folderFiles(const QString& root) const;
     Q_INVOKABLE QString speedText(qint64 rate) const;
     Q_INVOKABLE void dismissFinished(int filter = 0, int outcome = -1);
@@ -201,6 +203,8 @@ public:
     Q_INVOKABLE void retry(int row);
     Q_INVOKABLE void retryLegacy(const QString& id, const QString& destination, bool proxy);
     Q_INVOKABLE void setSchedule(int row, bool held, bool prioritized);
+    Q_INVOKABLE bool savingSources() const;
+    Q_INVOKABLE bool unsavedWork() const;
     Q_INVOKABLE void requestShutdown();
     void setPreferences(DesktopPreferences& preferences);
     void observeFileTools(FileTools& tools);
@@ -217,6 +221,7 @@ signals:
     void queueChanged();
     void serviceWaitsChanged();
     void shutdownReady();
+    void accountNeeded(quint64 identity, QString email);
     void finishedForList(bool upload, const QString& name, const QString& size, int outcome);
     void transfersRecorded(bool successful, bool downloads, bool uploads);
     void partsReady(QString path, QStringList receipts);
@@ -428,6 +433,7 @@ private:
         core::StopSource stop;
         std::shared_ptr<ActiveProgress> progress;
         bool routed;
+        bool volatileSource = false;
         bool manuallyPaused = false;
     };
     std::map<int, Running> active_;

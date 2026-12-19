@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Διαγραφή προσωρινών αρχείων</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Προβολή στο πρόγραμμα περιήγησης</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Έξοδος από το MegaBasterd2;</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Οι εργασίες σε εξέλιξη θα σταματήσουν. Μόνο οι αποθηκευμένες μεταφορές μπορούν να ανακτηθούν.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Δεν αποθηκεύτηκαν ορισμένες μεταφορές. Έξοδος ούτως ή άλλως;</translation>
         </message>
         <message>
             <source>Import settings</source>

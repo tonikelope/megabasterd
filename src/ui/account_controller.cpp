@@ -1,6 +1,7 @@
 #include "account_web.hpp"
 #include <QPointer>
 #include "account_controller.hpp"
+#include <QScopedValueRollback>
 #include "mega/sdk_account_proxy.hpp"
 #include "account_checks.hpp"
 #include "session_check.hpp"
@@ -86,6 +87,14 @@ QString displayFailure(AccountStatus status, std::optional<platform::CredentialS
 struct AccountController::FolderMeters {
     std::mutex mutex;
     std::map<std::size_t, TransferMeter> active;
+    QSet<size_t> completed;
+    std::atomic_bool dirty{false};
+
+    void confirm(size_t index) {
+        std::lock_guard guard(mutex);
+        completed.insert(index);
+        dirty.store(true);
+    }
 
     void update(std::size_t id, const mega_service::DownloadProgress* sample) {
         std::lock_guard guard(mutex);
@@ -102,6 +111,7 @@ struct AccountController::FolderMeters {
             const auto& file = record.file.tree[id];
             const auto fraction = stats[1] > 0 ? std::clamp(double(stats[0]) / double(stats[1]), 0.0, 1.0) : 0.;
             result.append(QVariantMap{
+                {QStringLiteral("ordinal"), int(id)},
                 {QStringLiteral("name"), QString::fromStdU16String(file.relative.generic_u16string())},
                 {QStringLiteral("size"), QLocale{}.formattedDataSize(file.part.bytes)},
                 {QStringLiteral("progress"), fraction},
@@ -862,6 +872,15 @@ bool AccountController::validUploadPath(const QString& path) const
 void AccountController::uploadToFolder(const QList<QUrl>& files, bool share, const QString& remotePath,
                                        bool splitFolder, bool includeMetadata)
 {
+    QScopedValueRollback restore(queue_->request_);
+    if (queue_->request_.id.isEmpty()) {
+        queue_->request_.files = files;
+        queue_->request_.directory = remotePath;
+        queue_->request_.share = share;
+        queue_->request_.metadata = includeMetadata;
+        queue_->request_.distribute = splitFolder;
+        queue_->request_.simple = true;
+    }
     prepareBatch(files, share, remotePath, includeMetadata,
         [splitFolder](mega_service::UploadSelection selection, core::StopToken stop, std::string_view path, const cleanup::Progress&) {
             return mega_service::prepareUploads(std::move(selection), splitFolder, stop, path);
@@ -869,7 +888,9 @@ void AccountController::uploadToFolder(const QList<QUrl>& files, bool share, con
 }
 
 struct AccountController::BatchPlan {
-    std::uint64_t identity, folder, generation;
+    std::uint64_t identity;
+    UploadTarget target;
+    std::uint64_t generation;
     bool fromRoot, share, split, removeOriginal, removeUploaded;
     mega_service::UploadPlan plan{mega_service::PlanError::unreadable};
     cleanup::Pending pending{};
@@ -889,14 +910,17 @@ void AccountController::prepareBatch(const QList<QUrl>& files, bool shareAfterUp
     if (!canAppend() || !queue_->acceptsDraft(files)) return;
     using namespace mega_service;
     const bool fromRoot = directory.starts_with('/');
-    const auto folder = fromRoot ? cloudRoot_ : currentFolder_;
+    const bool replay = !queue_->request_.id.isEmpty();
+    const auto folder = replay ? std::optional<std::uint64_t>(queue_->request_.folder)
+                               : fromRoot ? cloudRoot_ : currentFolder_;
+    if (!replay) queue_->request_.destinationPath = fromRoot ? QStringLiteral("/") : folderPath();
     if (!folder) {
         planningMessage_ = tr("The destination folder is unavailable.");
         emit stateChanged();
         return;
     }
     std::vector<std::filesystem::path> paths;
-    if (!queue_->selection_ || queue_->selectionFiles_ != files) {
+    if (!queue_->request_.selection && (!queue_->selection_ || queue_->selectionFiles_ != files)) {
         for (const auto& url : files) {
             if (!url.isLocalFile()) {
                 message_ = tr("Some files could not be read.");
@@ -909,23 +933,31 @@ void AccountController::prepareBatch(const QList<QUrl>& files, bool shareAfterUp
     const auto preview = queue_->selectedSources() == 1 && queue_->selectionFiles_ == files
         ? queue_->video_ : video::Metadata{};
     std::optional<UploadSelection> inspected;
-    if (queue_->selection_ && queue_->selectionFiles_ == files) {
+    if (queue_->request_.selection) inspected = *queue_->request_.selection;
+    else if (queue_->selection_ && queue_->selectionFiles_ == files) {
         inspected = std::move(queue_->selection_);
         queue_->clearSelection();
     }
     keepParts_ = std::make_shared<std::atomic_bool>(false);
     planningStop_ = core::StopSource{};
-    auto batch = std::make_shared<BatchPlan>(BatchPlan{identity_, *folder, queue_->generation(),
+    auto batch = std::make_shared<BatchPlan>(BatchPlan{identity_, {*folder, queue_->request_.destinationPath}, queue_->generation(),
         fromRoot, shareAfterUpload, split, removeOriginal, removeUploaded});
+    queue_->request_.identity = identity_;
+    queue_->request_.account = importId_;
+    queue_->request_.folder = *folder;
+    if (inspected && !queue_->request_.selection) queue_->request_.selection = std::make_shared<const UploadSelection>(*inspected);
+    const auto savedRequest = queue_->rememberRequest(batch.get());
+    activeCut_ = batch.get();
     if (split) batch->progress = queue_->splitProgress();
     preparing_ = true;
     planningMessage_ = tr("Preparing files…");
     emit stateChanged();
     // Never queue a directory walk behind the SDK transfer it is meant to follow.
-    queue_->planner_.start([guard = QPointer<AccountController>(this), queue = queue_, batch,
+    queue_->planner_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, savedRequest,
         planner = std::move(planner), paths = std::move(paths), inspected = std::move(inspected),
         directory = std::move(directory), preview, includeMetadata, stop = planningStop_.get_token()]() mutable {
         try {
+            if (savedRequest.valid()) savedRequest.get();
             if (!inspected) inspected = inspectUploads(paths, stop);
             batch->plan = planner(std::move(*inspected), stop, directory, batch->progress);
             video::addReports(batch->plan, preview, stop, includeMetadata);
@@ -943,10 +975,11 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
     using namespace mega_service;
     if (shuttingDown_) return;
     preparing_ = false;
+    activeCut_ = nullptr;
     auto& plan = batch->plan;
     if (planningStop_.stop_requested() || batch->generation != queue_->generation()) plan.error = PlanError::cancelled;
     if (plan.error == PlanError::none && (!canAppend() || identity_ != batch->identity ||
-        (batch->fromRoot ? cloudRoot_ : currentFolder_) != batch->folder)) plan.error = PlanError::capacity;
+        (batch->fromRoot && cloudRoot_ != batch->target.handle))) plan.error = PlanError::capacity;
     if (plan.error == PlanError::none && available_ >= 0) {
         auto remaining = available_ - queue_->reserved(identity_);
         for (const auto& item : plan.items) {
@@ -965,7 +998,7 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
             plan.error == PlanError::cancelled ? tr("Upload cancelled.") : tr("Some files could not be read.");
     } else if (plan.items.size() + static_cast<std::size_t>(queue_->count()) > uploadEntryLimit) {
         planningMessage_ = tr("The selected files exceed the upload queue limit.");
-    } else if (queue_->overlaps(plan.items, owners, batch->fromRoot)) {
+    } else if (queue_->overlaps(plan.items, owners, batch->fromRoot, &batch->target)) {
         planningMessage_ = tr("A file with this name is already in the upload list.");
     } else if (batch->split) {
         // Check space and destination before writing parts. Recheck both
@@ -975,7 +1008,7 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
         activeCut_ = batch.get();
         cleanup::Ready ready;
         auto saved = queue_->reserveParts(batch.get(), plan.items, owners, batch->fromRoot, batch->share,
-                                          batch->removeOriginal, batch->removeUploaded, ready);
+                                          batch->removeOriginal, batch->removeUploaded, ready, &batch->target);
         queue_->cutter_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, token, saved, ready, keep = keepParts_] {
             try {
                 if (saved.valid()) saved.get();
@@ -994,8 +1027,9 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
         return;
     } else {
         planningMessage_.clear();
-        queue_->enqueue(std::move(plan.items), owners, batch->share, batch->fromRoot, std::move(batch->pending), batch.get());
+        queue_->enqueue(std::move(plan.items), owners, batch->share, batch->fromRoot, std::move(batch->pending), batch.get(), &batch->target);
     }
+    queue_->abandonCut(batch.get());
     emit stateChanged();
 }
 
@@ -1061,12 +1095,39 @@ void AccountController::refreshAfterUploads()
     if (signedIn_) refresh();
 }
 
+QVariantMap AccountController::folderMember(int row) const
+{
+    if (!uploadRecord_ || row < 0 || row >= memberCount()) return {};
+    const auto index = memberRows_[size_t(row)];
+    for (const auto& member : uploadMembers_) {
+        auto data = member.toMap();
+        if (data.value("ordinal").toInt() == int(index)) {
+            data.insert("active", true);
+            return data;
+        }
+    }
+    const auto& file = uploadRecord_->file.tree[index];
+    bool complete = index < uploadRecord_->receipts.size() && uploadRecord_->receipts[index] != mega_service::pendingMember;
+    if (folderMeters_) {
+        std::lock_guard guard(folderMeters_->mutex);
+        complete = complete || folderMeters_->completed.contains(index);
+    }
+    return {{"name", QString::fromStdU16String(file.relative.generic_u16string())},
+            {"size", QLocale{}.formattedDataSize(file.part.bytes)}, {"active", false},
+            {"progress", complete ? 1. : 0.}, {"rate", 0}};
+}
+
 void AccountController::beginUpload(UploadRecord item, UploadStart saved)
 {
     cleanupFinal_ = false;
     cleanupSaved_ = {};
     uploadSaved_ = std::move(saved);
     uploadRecord_ = std::move(item);
+    memberRows_.clear();
+    for (size_t i = 0; i < uploadRecord_->file.tree.size(); ++i)
+        if (!uploadRecord_->file.tree[i].directory) memberRows_.push_back(i);
+    ++memberRevision_;
+    emit uploadMembersChanged();
     start(Action::upload, {}, {}, {}, {}, QString::fromStdU16String(uploadRecord_->file.source.u16string()));
 }
 
@@ -1108,7 +1169,8 @@ void AccountController::refreshUploadProgress(TransferMeter::Clock::time_point n
     if (!uploading_ || !uploadMeter_) return;
     if (folderMeters_ && uploadRecord_) {
         auto members = folderMeters_->sample(*uploadRecord_, now, paused_.load() || stop_.stop_requested());
-        if (members != uploadMembers_) {
+        if (folderMeters_->dirty.exchange(false) || members != uploadMembers_) {
+            ++memberRevision_;
             uploadMembers_ = std::move(members);
             emit uploadMembersChanged();
         }
@@ -1311,6 +1373,12 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
             // The serial storage worker commits the batch and the started marker before any remote work.
             try {
                 if (saved.valid()) checkpoint = saved.get().receipt;
+                if (members) {
+                    checkpoint = [members, write = std::move(checkpoint)](size_t i, std::uint64_t handle) {
+                        if (write) write(i, handle);
+                        if (handle != mega_service::pendingMember) members->confirm(i);
+                    };
+                }
                 result.receipts = record->receipts;
             } catch (const std::exception&) {
                 // In durable mode, never write to MEGA if the upload could not
@@ -1389,9 +1457,11 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
         if (action == Action::upload && treeFixture_ && !record->file.tree.empty()) {
             if (members && meter) {
                 std::int64_t received = 0;
+                int shown = 0;
                 for (std::size_t i = 0; i < record->file.tree.size(); ++i) {
                     const auto& entry = record->file.tree[i];
                     if (entry.directory) continue;
+                    if (++shown > 2) break;
                     const auto total = entry.part.bytes;
                     const mega_service::DownloadProgress sample{total / static_cast<std::int64_t>(i + 1), total, 524288};
                     members->update(i, &sample);
@@ -1794,7 +1864,9 @@ void AccountController::finish(Action action, Result result, QByteArray credenti
         }
         uploadMeter_.reset();
         folderMeters_.reset();
+        memberRows_.clear();
         if (!uploadMembers_.isEmpty()) {
+            ++memberRevision_;
             uploadMembers_.clear();
             emit uploadMembersChanged();
         }
@@ -1810,6 +1882,7 @@ void AccountController::finish(Action action, Result result, QByteArray credenti
     const bool success = result.action.status == AccountStatus::success;
     if (action == Action::signIn || action == Action::restore) {
         signedIn_ = success;
+        loginTimedOut_ = result.action.status == AccountStatus::timedOut;
         mfaRequired_ = !success && (result.action.status == AccountStatus::mfaRequired ||
                                    (action == Action::signIn && mfaRequired_));
         if (success) {
@@ -1990,6 +2063,8 @@ void AccountController::finish(Action action, Result result, QByteArray credenti
         else if (result.sourceChanged) message_ = tr("The source file or folder has changed.");
         else if (uploadRecord_ && !uploadRecord_->file.tree.empty() && !success)
             message_ += QStringLiteral("  ") + tr("Some items may already be in the destination folder.");
+        if (result.sourceChanged && uploadRecord_ && uploadRecord_->restored && !stop_.stop_requested())
+            emit queue_->recoveryFailed({}, uploadName_, message_);
         auto original = std::move(uploadRecord_);
         const bool published = result.upload &&
             result.upload->disposition == mega_service::UploadDisposition::published;
@@ -2012,7 +2087,7 @@ void AccountController::finish(Action action, Result result, QByteArray credenti
                                  !published && (!cancelled || uncertain) ? message_ : QString{});
         }
         queue_->finished(this, published, interrupted, interrupted ? std::move(original) : UploadRecord{},
-                         std::move(saved));
+                         std::move(saved), result.sourceChanged);
     }
     if (signedIn_ && identity_ && (action == Action::signIn || action == Action::restore || action == Action::refresh) &&
         result.listing && result.listing->status == AccountStatus::success) emit driveReady(identity_);

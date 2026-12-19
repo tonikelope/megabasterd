@@ -40,6 +40,18 @@ void rollback(const std::vector<CreatedGroup>& groups) noexcept {
     }
 }
 
+template<class Parts>
+QString checkpointHash(const QString& name, const std::string& original, const Parts& parts)
+{
+    QCryptographicHash key(QCryptographicHash::Sha256);
+    key.addData(name.toUtf8());
+    key.addData(QByteArray::fromStdString(original));
+    for (const auto* item : parts)
+        key.addData(QByteArray::number(item->part.index) + ':' + QByteArray::number(qint64(item->part.offset))
+                    + ':' + QByteArray::number(qint64(item->part.bytes)) + ':' + QByteArray::number(item->part.count) + ';');
+    return QString::fromLatin1(key.result().toHex());
+}
+
 bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool removeOriginal,
                bool removeUploaded, core::StopToken stop, CreatedGroup& created, const Progress& progress, const Keep& keep,
                UploadItem* base, const Ready& ready, const std::set<size_t>& delivered) {
@@ -49,13 +61,7 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
     const auto name = QString::fromStdU16String(path.u16string());
     // A checkpoint is local to this exact file revision and part geometry.
     // Never trust a temporary path supplied by another directory or profile.
-    QCryptographicHash key(QCryptographicHash::Sha256);
-    key.addData(name.toUtf8());
-    key.addData(QByteArray::fromStdString(original));
-    for (const auto* item : parts)
-        key.addData(QByteArray::number(item->part.index) + ':' + QByteArray::number(qint64(item->part.offset))
-                    + ':' + QByteArray::number(qint64(item->part.bytes)) + ':' + QByteArray::number(item->part.count) + ';');
-    const auto hash = QString::fromLatin1(key.result().toHex());
+    const auto hash = checkpointHash(name, original, parts);
     const auto parent = QFileInfo(name).dir();
     QLockFile lock(parent.filePath(".mb2-split-" + hash + ".lock"));
     lock.setStaleLockTime(0);
@@ -387,6 +393,54 @@ struct PendingParts {
         } else rollback(groups);
     }
 };
+
+void discardCheckpoint(const std::filesystem::path& source, const std::string& version,
+                       const std::vector<const mega_service::UploadItem*>& parts)
+{
+    if (parts.empty() || version.empty()) return;
+    const auto name = QString::fromStdU16String(source.u16string());
+    const auto hash = checkpointHash(name, version, parts);
+    const auto parent = QFileInfo(name).dir();
+    QLockFile lock(parent.filePath(".mb2-split-" + hash + ".lock"));
+    lock.setStaleLockTime(0);
+    if (!lock.tryLock()) return;
+    const auto profile = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    QFile file(QDir(profile).filePath("split-" + hash + ".resume"));
+    if (profile.isEmpty() || !file.open(QIODevice::ReadOnly) || file.size() > 32 * 1024 * 1024) return;
+    QVariantMap saved;
+    QDataStream in(&file);
+    in.setVersion(QDataStream::Qt_6_0);
+    in >> saved;
+    if (in.status() != QDataStream::Ok || !in.atEnd()) return;
+    file.close();
+    const auto leaf = saved.value("directory").toString();
+    if (!leaf.startsWith(".mb2-split-") || leaf.size() != 17 ||
+        !std::ranges::all_of(leaf.last(6), [](QChar c) { return c.isLetterOrNumber(); })) return;
+    const QDir stage(parent.filePath(leaf));
+    const auto path = std::filesystem::path(stage.path().toStdU16String());
+    std::string identity;
+    if (!detail::directoryVersion(path, identity).empty() &&
+        identity == saved.value("identity").toByteArray().toStdString()) {
+        const auto files = saved.value("files").toMap();
+        for (const auto* part : parts) {
+            const auto num = QString::number(part->part.index);
+            const auto entry = files.value(num).toMap();
+            QFile piece(stage.filePath(num));
+            const auto local = std::filesystem::path(piece.fileName().toStdU16String());
+            auto stamp = entry.value("version").toByteArray().toStdString();
+            if (stamp.empty()) {
+                const auto active = entry.value("active").toByteArray();
+                stamp = detail::fileVersion(local);
+                if (active.isEmpty() || !piece.open(QIODevice::ReadOnly) ||
+                    detail::fileIdentity(piece) != active.toStdString()) continue;
+                piece.close();
+            }
+            (void)detail::removeVersion(local, stamp);
+        }
+        (void)detail::removeEmptyDirectory(path, identity);
+    }
+    file.remove();
+}
 
 void accept(const Pending& pending) {
     if (!pending) return;

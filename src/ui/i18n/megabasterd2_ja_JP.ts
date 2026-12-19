@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>一時ファイルを削除</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>ブラウザーで表示</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>MegaBasterd2 を終了しますか？</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>進行中の処理は停止します。復元できるのは保存済みの転送のみです。</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>一部の転送を保存できませんでした。終了しますか？</translation>
         </message>
         <message>
             <source>Import settings</source>

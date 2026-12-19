@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Clear temporary files</source>
+            <translation>Poista väliaikaistiedostot</translation>
+        </message>
+        <message>
             <source>View in browser</source>
             <translation>Näytä selaimessa</translation>
         </message>
@@ -1242,8 +1246,8 @@
             <translation>Lopetetaanko MegaBasterd2?</translation>
         </message>
         <message>
-            <source>Work in progress will stop. Only saved transfers can be recovered.</source>
-            <translation>Käynnissä olevat tehtävät pysähtyvät. Vain tallennetut siirrot voidaan palauttaa.</translation>
+            <source>Some transfers could not be saved. Exit anyway?</source>
+            <translation>Joitakin siirtoja ei voitu tallentaa. Lopetetaanko silti?</translation>
         </message>
         <message>
             <source>Import settings</source>
