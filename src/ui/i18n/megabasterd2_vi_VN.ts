@@ -1624,10 +1624,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Tạo hình thu nhỏ cho ảnh và video khi tải lên</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Lưu đường dẫn, tài khoản và thông báo cho các lượt tải lên mới (có mã hóa)</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>hiển thị biểu tượng trong tray hệ thống</translation>
         </message>
@@ -1931,30 +1927,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Chuyển chuyển hoàn thành và giữ lịch sử</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Báo cáo tải lên</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Bao gồm liên kết công khai</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Xóa báo cáo</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Không thể xóa báo cáo tải lên.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Xóa báo cáo đang hiển thị? Lịch sử, tùy chọn thử lại và các tệp sẽ được giữ nguyên.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Không thể lưu báo cáo tải lên.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Việc chuyển giao đã hết thời gian.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Không thể lưu chi tiết tải lên.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Bạn chỉ có thể thử lại trong phiên này.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Một cửa sổ MegaBasterd2 khác mở hàng chuyển nhượng này.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Không thể khôi phục một số chi tiết tải lên.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Tải siêu dữ liệu lên dưới dạng TXT · Siêu dữ liệu video</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Lưu đường dẫn, tài khoản và thông báo cho các lượt tải lên mới (có mã hóa)</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

@@ -3364,11 +3364,11 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             }
             return false;
         };
-        const auto retryKey = store.uploadVault(mb2::persistence::TransferStore::UploadData::retry).keyId;
+        const auto retryKey = store.uploadVault().keyId;
         Eraser retryCleanup{{platform::CredentialKind::uploadRetry, retryKey}};
         if (retryKey.empty() || retryKey == keyId || cancelled.isEmpty() || failed.isEmpty()) return false;
         int blobs = 0;
-        store.visitUploadData(mb2::persistence::TransferStore::UploadData::retry, [&](auto, std::span<const std::byte> bytes) {
+        store.visitUploadData([&](auto, std::span<const std::byte> bytes) {
             const auto buffer = QByteArray::fromRawData(reinterpret_cast<const char*>(bytes.data()), bytes.size());
             if (!buffer.contains("mega.nz") && !buffer.contains("Destination") &&
                 !buffer.contains("private-name") && !buffer.contains(QByteArray(20,'A'))) ++blobs;
@@ -3397,7 +3397,7 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             if (!waitForIdle(results) || results.rowCount() != 3 || results.retryUploadRecord(failed) ||
                 !results.retryUploadRecord(cancelled) || !hasWarning(results)) return false;
             results.dismissFinished(2, 1);
-            if (!waitForIdle(results) || results.rowCount() != 2 || store.uploadVault(mb2::persistence::TransferStore::UploadData::retry).empty) return false;
+            if (!waitForIdle(results) || results.rowCount() != 2 || store.uploadVault().empty) return false;
         }
         auto backup = platform::readCredential(retryCleanup.id);
         if (backup.status != platform::CredentialStatus::success ||
@@ -3405,7 +3405,7 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
         {
             TransferController results{testDb};
             if (!waitForIdle(results) || results.rowCount() != 2 || results.retryUploadRecord(cancelled) ||
-                !hasWarning(results) || store.uploadVault(mb2::persistence::TransferStore::UploadData::retry).keyId != retryKey) return false;
+                !hasWarning(results) || store.uploadVault().keyId != retryKey) return false;
         }
         if (platform::writeCredential(retryCleanup.id, backup.secret.bytes()) != platform::CredentialStatus::success)
             return false;
@@ -3414,35 +3414,32 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             if (!waitForIdle(results) || !results.retryUploadRecord(cancelled)) return false;
             results.dismissFinished(2, 2);
             if (!waitForIdle(results) || results.rowCount() != 1 || results.history()->rowCount() != 3 ||
-                !store.uploadVault(mb2::persistence::TransferStore::UploadData::retry).keyId.empty() ||
+                !store.uploadVault().keyId.empty() ||
                 platform::readCredential(retryCleanup.id).status != platform::CredentialStatus::notFound) return false;
         }
         std::cout << "Terminal retries: import, folder, swapped ciphertext, lost key, recovery and cleanup passed\n";
     }
     {
-        const auto failReport = [](int line) {
-            qWarning() << "Upload report regression at" << line;
+        const auto failBatch = [](int line) {
+            qWarning() << "Batch clipboard regression at" << line;
             return false;
         };
-        using Data = persistence::TransferStore::UploadData;
-        const auto testDb = fs::path{directory.filePath("report-details.sqlite").toStdU16String()};
-        persistence::TransferStore store{testDb};
-        DesktopPreferences prefs(directory.filePath("report-settings.ini"));
+        DesktopPreferences prefs(directory.filePath("batch-settings.ini"));
         const std::string_view publicUrl = "https://mega.nz/file/mockABCD#mock-link-key";
         if (QGuiApplication::platformName() == "offscreen") {
             TransferController model{fs::path{directory.filePath("batch-copy.sqlite").toStdU16String()}};
             model.setPreferences(prefs);
-            if (!waitForIdle(model)) return failReport(__LINE__);
+            if (!waitForIdle(model)) return failBatch(__LINE__);
             for (const auto* name : {"one.bin", "two.bin"})
                 model.recordUpload(name, 123, true, false, 4, {},
                     {7, 103, std::make_shared<platform::Secret>(std::as_bytes(std::span(publicUrl)))}, {},
                     {QStringLiteral("D:/") + name, "/Destino", "local@example.test", "abcDEF02"});
-            if (!waitForIdle(model)) return failReport(__LINE__);
+            if (!waitForIdle(model)) return failBatch(__LINE__);
             const auto ids = model.selectableHistoryIds();
-            if (ids.size() != 2) return failReport(__LINE__);
+            if (ids.size() != 2) return failBatch(__LINE__);
             QStringList expected;
             for (const auto& id : ids) {
-                if (!model.copyResultLink(id)) return failReport(__LINE__);
+                if (!model.copyResultLink(id)) return failBatch(__LINE__);
                 expected.append(QGuiApplication::clipboard()->text());
             }
             QString notice;
@@ -3453,193 +3450,8 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             QObject::disconnect(connection);
             if (!idle || !notice.endsWith(" / 2") ||
                 QGuiApplication::clipboard()->text() != expected.join(QStringLiteral("\n\n")))
-                return failReport(__LINE__);
+                return failBatch(__LINE__);
         }
-        const QString error = "Folder verification failed";
-        const video::Metadata savedMedia{{"2160p", "HDR10"}, QStringLiteral("[General]\ntitle = Vídeo privado\n"), {}};
-        QString failed, cancelledRetry;
-        {
-            TransferController model{testDb};
-            model.setPreferences(prefs);
-            if (!waitForIdle(model) || prefs.rememberUploadDetails()) return failReport(__LINE__);
-            model.recordUpload("old.bin", 512, true, false, 1, {}, {}, {},
-                               {"D:/DoNotStore/old.bin", "/Private/old.bin", "old@example.test", "abcDEF01"});
-            if (!waitForIdle(model) || !store.uploadVault(Data::report).keyId.empty()) return failReport(__LINE__);
-            prefs.setRememberUploadDetails(true);
-            model.recordUpload("done.bin", 123, true, false, 4, "Sharing failed",
-                {7, 103, std::make_shared<platform::Secret>(std::as_bytes(std::span(publicUrl)))}, {},
-                {"D:/Sensitive/é/done.bin", "/Destino/done.bin", "local@example.test", "abcDEF02",
-                 123, {}, 0, video::snapshot(savedMedia)});
-            model.recordUpload(video::uploadName(checked.front()->file), 0, false, false, 1, error, {}, checked.front(),
-                {root, "/Prueba", "folder@example.test", {}, 9});
-            if (!waitForIdle(model) || !model.uploadReport(true).contains("mock-link-key") ||
-                model.uploadReport(false).contains("mock-link-key") || !model.uploadReport(false).contains(error)) return failReport(__LINE__);
-            failed = model.retryUploadId(2);
-        }
-        const auto reportKey = store.uploadVault(Data::report).keyId;
-        const auto retryKey = store.uploadVault(Data::retry).keyId;
-        Eraser reportGuard{{platform::CredentialKind::uploadReport, reportKey}};
-        Eraser retryGuard{{platform::CredentialKind::uploadRetry, retryKey}};
-        if (failed.isEmpty() || reportKey.empty() || retryKey.empty() || reportKey == retryKey) return failReport(__LINE__);
-        int blobs = 0;
-        store.visitUploadData(Data::report, [&](auto, auto bytes) {
-            const auto buffer = QByteArray::fromRawData(reinterpret_cast<const char*>(bytes.data()), bytes.size());
-            const QString needle = "example.test";
-            if (!buffer.contains("example.test") && !buffer.contains("mock-link-key") &&
-                !buffer.contains(QByteArray::fromRawData(reinterpret_cast<const char*>(needle.utf16()), needle.size()*2))) ++blobs;
-        });
-        if (blobs != 2) return failReport(__LINE__);
-        const auto entries = store.visibleResults();
-        const auto saved = UploadReports::load(store, entries);
-        if (!saved.complete || saved.records.size() != 2) return failReport(__LINE__);
-        int videoCount = 0;
-        for (const auto& pair : saved.records) {
-            if (!pair.second->video) continue;
-            if (pair.second->account != "local@example.test" || video::reportText(pair.second->video) != savedMedia.text ||
-                pair.second->video->labels != "[2160p] [HDR10] ") return failReport(__LINE__);
-            ++videoCount;
-        }
-        if (videoCount != 1) return failReport(__LINE__);
-        {
-            TransferController model{testDb};
-            if (!waitForIdle(model) || model.rowCount() != 3 || !model.historyMessage().isEmpty()) return failReport(__LINE__);
-            const auto destinationRole = model.roleNames().key("uploadDestination");
-            int withMetadata = 0;
-            for (int i = 0; i < model.rowCount(); ++i) {
-                const auto target = model.data(model.index(i), destinationRole).toMap();
-                if (!target.value("video").toBool()) continue;
-                if (QGuiApplication::platformName() == QStringLiteral("offscreen")) {
-                    model.copyResultVideo(target.value("id").toString());
-                    if (QGuiApplication::clipboard()->text() != savedMedia.text) return failReport(__LINE__);
-                }
-                ++withMetadata;
-            }
-            if (withMetadata != 1) return failReport(__LINE__);
-            const auto text = model.uploadReport(true);
-            const auto stamp = store.visibleResults().front().finishedAt.time_since_epoch().count();
-            if (!text.contains(QLocale{}.toString(QDateTime::fromSecsSinceEpoch(stamp), QLocale::ShortFormat)) ||
-                model.hasUploadLinks() || text.contains("https://") || text.contains("DoNotStore") ||
-                text.contains("old@example.test") || !text.contains("local@example.test") ||
-                !text.contains("D:/Sensitive/é/done.bin") || !text.contains("abcDEF02") ||
-                !text.contains("Sharing failed") || !text.contains(error) || !text.contains("2/3") ||
-                !model.retryUploadRecord(failed)) return failReport(__LINE__);
-        }
-        auto raw = sql::open(testDb);
-        sql::execute(raw.get(), "UPDATE upload_report SET data=(SELECT data FROM upload_report JOIN terminal_transfer "
-            "USING(transfer_id) WHERE outcome=0) WHERE transfer_id IN (SELECT transfer_id FROM terminal_transfer WHERE outcome=1)");
-        {
-            TransferController model{testDb};
-            if (!waitForIdle(model) || model.historyMessage().isEmpty() || !model.retryUploadRecord(failed) ||
-                model.uploadReport(false).count("local@example.test") != 1 || model.uploadReport(false).contains(error))
-                return failReport(__LINE__);
-        }
-        auto backup = platform::readCredential(reportGuard.id);
-        if (backup.status != platform::CredentialStatus::success ||
-            platform::eraseCredential(reportGuard.id) != platform::CredentialStatus::success) return failReport(__LINE__);
-        {
-            TransferController model{testDb};
-            model.setPreferences(prefs);
-            if (!waitForIdle(model) || !model.retryUploadRecord(failed) || model.uploadReport(false).contains("Sensitive"))
-                return failReport(__LINE__);
-            model.recordUpload(video::uploadName(batch[1]->file), 0, false, true, 1, {}, {}, batch[1],
-                               {source, "/Destination", "cancelled@example.test", {}, 4});
-            if (!waitForIdle(model) || model.rowCount() != 4 || model.historyMessage().isEmpty() ||
-                store.uploadVault(Data::report).keyId != reportKey || store.uploadVault(Data::retry).empty ||
-                platform::readCredential(reportGuard.id).status != platform::CredentialStatus::notFound) return failReport(__LINE__);
-            cancelledRetry = model.retryUploadId(3);
-            if (cancelledRetry.isEmpty() || cancelledRetry == failed) return failReport(__LINE__);
-        }
-        if (platform::writeCredential(reportGuard.id, backup.secret.bytes()) != platform::CredentialStatus::success)
-            return failReport(__LINE__);
-        {
-            TransferController model{testDb};
-            if (!waitForIdle(model) || model.rowCount() != 4 || model.uploadReport(false).contains("cancelled@example.test") ||
-                !model.uploadReport(false).contains("local@example.test") || !model.retryUploadRecord(cancelledRetry)) return failReport(__LINE__);
-            model.dismissFinished(2, 1);
-            if (!waitForIdle(model) || store.uploadVault(Data::report).empty) return failReport(__LINE__);
-            model.dismissFinished(2, 0);
-            if (!waitForIdle(model) || !store.uploadVault(Data::report).keyId.empty() ||
-                platform::readCredential(reportGuard.id).status != platform::CredentialStatus::notFound ||
-                !model.retryUploadRecord(cancelledRetry)) return failReport(__LINE__);
-            model.dismissFinished(2);
-            if (!waitForIdle(model) || model.rowCount() || model.history()->rowCount() != 4 ||
-                !store.uploadVault(Data::retry).keyId.empty()) return failReport(__LINE__);
-        }
-        // A cleared report must not take away the retry in History.
-        prefs.setRememberUploadDetails(true);
-        QString pending;
-        std::string retainedRetryKey;
-        {
-            TransferController model{testDb};
-            model.setPreferences(prefs);
-            if (!waitForIdle(model)) return failReport(__LINE__);
-            model.clearHistory();
-            if (!waitForIdle(model)) return failReport(__LINE__);
-            model.recordUpload(video::uploadName(checked.front()->file), 0, false, false, 1, error, {}, checked.front(),
-                               {root, "/Prueba", "folder@example.test", {}, 9});
-            model.recordUpload("done.bin", 123, true, false, 4, {},
-                {7, 103, std::make_shared<platform::Secret>(std::as_bytes(std::span(publicUrl)))}, {},
-                {"D:/Sensitive/done.bin", "/Destino/done.bin", "local@example.test", "abcDEF02"});
-            if (!waitForIdle(model) || !model.hasUploadReport()) return failReport(__LINE__);
-            pending = model.retryUploadId(0);
-            const auto snapshot = model.uploadReportSnapshot(true);
-            const auto shown = snapshot.value("ids").toStringList();
-            if (pending.isEmpty() || shown.size() != 2 || !model.hasUploadLinks() ||
-                !snapshot.value("text").toString().contains("mock-link-key")) return failReport(__LINE__);
-            if (QGuiApplication::platformName() == "offscreen") {
-                const auto ids = model.selectableHistoryIds();
-                if (ids.size() != 1) return failReport(__LINE__);
-                if (!model.copyResultLink(ids.front())) return failReport(__LINE__);
-                const auto single = QGuiApplication::clipboard()->text();
-                if (!single.contains("done.bin") || !single.contains("local@example.test") ||
-                    !single.contains(QString::fromLatin1(publicUrl.data(), static_cast<qsizetype>(publicUrl.size())))) return failReport(__LINE__);
-                QGuiApplication::clipboard()->setText("unchanged");
-                int notices = 0;
-                const auto listener = QObject::connect(&AppClipboard::instance(), &AppClipboard::copied,
-                    &model, [&](const QString& feedback) { if (!feedback.isEmpty()) ++notices; });
-                model.copyHistorySelection(shown,nullptr,{});
-                const bool idle = waitForIdle(model);
-                QObject::disconnect(listener);
-                if (!idle || notices != 1 || QGuiApplication::clipboard()->text() != single)
-                    return failReport(__LINE__);
-            }
-            const auto storedReportKey = store.uploadVault(Data::report).keyId;
-            retainedRetryKey = store.uploadVault(Data::retry).keyId;
-            if (storedReportKey.empty() || retainedRetryKey.empty()) return failReport(__LINE__);
-            Eraser reportToken{{platform::CredentialKind::uploadReport, storedReportKey}};
-            sql::execute(raw.get(), "CREATE TRIGGER stop_report BEFORE DELETE ON upload_report "
-                                    "BEGIN SELECT RAISE(ABORT,'test'); END");
-            bool cleared = true;
-            QObject::connect(&model, &TransferController::uploadReportCleared, &model, [&](bool ok) { cleared = ok; });
-            model.clearUploadReport(shown);
-            if (!waitForIdle(model) || cleared || model.uploadReport(true) != snapshot.value("text").toString())
-                return failReport(__LINE__);
-            sql::execute(raw.get(), "DROP TRIGGER stop_report");
-            model.clearUploadReport(shown);
-            if (!waitForIdle(model) || !cleared) return failReport(__LINE__);
-            if (model.hasUploadReport() || !model.uploadReport(true).isEmpty()) return failReport(__LINE__);
-            if (model.hasUploadLinks()) return failReport(__LINE__);
-            if (!model.retryUploadRecord(pending)) return failReport(__LINE__);
-            if (model.history()->rowCount() != 2) return failReport(__LINE__);
-            if (!store.uploadVault(Data::report).keyId.empty()) return failReport(__LINE__);
-            if (platform::readCredential(reportToken.id).status != platform::CredentialStatus::notFound)
-                return failReport(__LINE__);
-            if (QGuiApplication::platformName() == QStringLiteral("offscreen") && !model.copyResultLink(shown.back()))
-                return failReport(__LINE__);
-        }
-        Eraser retryToken{{platform::CredentialKind::uploadRetry, retainedRetryKey}};
-        {
-            TransferController model{testDb};
-            if (!waitForIdle(model) || model.hasUploadReport() || !model.uploadReport(true).isEmpty() ||
-                !model.retryUploadRecord(pending) || model.history()->rowCount() != 2) return failReport(__LINE__);
-            model.clearHistory();
-            if (!waitForIdle(model) || model.history()->rowCount() || model.rowCount() ||
-                !store.uploadVault(Data::retry).keyId.empty() ||
-                platform::readCredential(retryToken.id).status != platform::CredentialStatus::notFound)
-                return failReport(__LINE__);
-        }
-        std::cout << "Clearing upload reports: rollback, vault, live link, history retry and restart passed\n";
-        std::cout << "Upload reports: opt-in, encryption, diagnostic, folder progress, restart, binding, missing key, independent retry and dismissal passed\n";
     }
     auto unsafe = std::make_shared<SavedUpload>(*batch.back());
     unsafe->id = QUuid::createUuid().toRfc4122().toHex();
@@ -4080,7 +3892,6 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         std::atomic_int calls{0};
         {
             DesktopPreferences prefs(dir.filePath("live-retry.ini"));
-            prefs.setRememberUploadDetails(true);
             TransferController results{history};
             results.setPreferences(prefs);
             AccountController owner;
@@ -4110,7 +3921,7 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         }
         TransferController reopened{history};
         if (!waitForIdle(reopened) || !UploadJournal(path).restore().empty() || reopened.rowCount() != 1 ||
-            !reopened.uploadReport(true).contains("resume-0.bin")) return reject(__LINE__);
+            reopened.history()->rowCount() != 1) return reject(__LINE__);
         reopened.dismissFinished(2);
         if (!waitForIdle(reopened)) return reject(__LINE__);
         std::cout << "Live retry: rejected encrypted manifest, rollback and atomic job replacement passed\n";
@@ -4120,7 +3931,6 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
     {
         const auto history = std::filesystem::path{dir.filePath("closing-upload.sqlite").toStdU16String()};
         DesktopPreferences prefs(dir.filePath("closing-upload.ini"));
-        prefs.setRememberUploadDetails(true);
         {
             TransferController results{history};
             results.setPreferences(prefs);
@@ -4146,14 +3956,10 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         TransferController restored{history};
         if (!waitForIdle(restored) || restored.rowCount() != 1 || !UploadJournal(path).restore().empty())
             return reject(__LINE__);
-        const auto report = restored.uploadReport(true);
-        const bool valid = report.contains("user003@example.test") && report.contains("/Closing/resume-0.bin") &&
-            report.contains(QDir::toNativeSeparators(urls[0].toLocalFile())) &&
-            report.contains(AccountController::tr("The upload completed but the link could not be created.")) &&
-            !report.contains("https://");
+        const bool valid = restored.history()->rowCount() == 1;
         restored.dismissFinished(2);
         if (!waitForIdle(restored) || !valid) return reject(__LINE__);
-        std::cout << "Upload confirmed during shutdown: exact account, source, destination and missing link warning restored once\n";
+        std::cout << "Upload confirmed during shutdown survived restart\n";
     }
     {
         std::atomic_int calls{0};
@@ -4254,9 +4060,6 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         jobs->suspend(false);
         if (!wait([&] { return firstAttempt->rowCount() == 1 && !jobs->running() && !firstAttempt->busy(); }) ||
             jobs->count() != 1 || !role(jobs, 0, "held").toBool()) return reject(__LINE__);
-        const auto report = firstAttempt->uploadReport(false);
-        if (!report.contains("/Parts/retry-parts.bin/retry-parts.bin.part2-2") || !report.contains(root.accountName()) || report.contains("https://"))
-            return false;
         const auto id = firstAttempt->retryUploadId(0);
         firstAttempt.reset();
         TransferController results{attempts};
@@ -4264,7 +4067,7 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         if (!waitForIdle(results) || results.rowCount() != 1 || results.retryUploadId(0) != id ||
             jobs->running() || calls != 1 || !role(jobs, 0, "held").toBool()) return reject(__LINE__);
         const auto original = results.retryUploadRecord(id);
-        if (!original || !original->restored || original->started || results.uploadReport(false).contains("Parts/"))
+        if (!original || !original->restored || original->started)
             return false;
         const auto info = jobs->retryInfo(&results, id, {QVariant::fromValue(other), QVariant::fromValue(&root)});
         if (!original || !original->shareAfterUpload || original->destination != 0xabcd12345678ULL ||
@@ -4295,7 +4098,7 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
             results.retryUploadRecord(id) != original || jobs->count() != 1 || calls != 1 ||
             jobs->running() || !role(jobs, 0, "held").toBool() ||
             UploadJournal(path).restore().size() != 1 ||
-            persistence::TransferStore{attempts}.uploadVault(mb2::persistence::TransferStore::UploadData::retry).keyId.empty()) {
+            persistence::TransferStore{attempts}.uploadVault().keyId.empty()) {
             qWarning() << "A rejected replacement lost the previous upload result or left a phantom job";
             return false;
         }
@@ -4328,7 +4131,7 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         if (!wait([&] { return calls == 2 && !jobs->running() && !results.busy(); }) ||
             jobs->count() != 1 || !role(jobs, 0, "held").toBool() || results.rowCount() != 1 ||
             !results.retryUploadId(0).isEmpty() || results.history()->rowCount() != 2) return reject(__LINE__);
-        if (!persistence::TransferStore{attempts}.uploadVault(mb2::persistence::TransferStore::UploadData::retry).keyId.empty()) return reject(__LINE__);
+        if (!persistence::TransferStore{attempts}.uploadVault().keyId.empty()) return reject(__LINE__);
         jobs->cancelAll();
     }
     if (!UploadJournal(path).restore().empty()) return reject(__LINE__);
@@ -7244,7 +7047,7 @@ int main(int argc, char* argv[])
                 if (!labelAdded || !labelRemoved) return fail("Upload owners were not refreshed in place");
                 reopened.recordUpload("test.zip", 700, true, false, 1, {}, {}, {},
                                       {"Private/test.zip", "/test.zip", "user002@example.test",
-                                       QString::fromStdString(savedNode), 700, {}, 42});
+                                       QString::fromStdString(savedNode), 700, 42});
                 if (!waitForIdle(reopened) || reopened.history()->rowCount() != 1)
                     return fail("Missing new history result");
                 const auto saved = reopened.data(reopened.index(1), reopened.roleNames().key("uploadDestination")).toMap();
@@ -7253,7 +7056,7 @@ int main(int argc, char* argv[])
                     return fail("History-only copy did not use the verified upload owner");
                 const auto privateNode = QString::fromStdString(MegaAccountSession::encodeNodeHandle(112));
                 reopened.recordUpload("test.zip", 700, true, false, 1, {}, {}, {},
-                                      {"Source/test.zip", "/test.zip", "user002@example.test", privateNode, 700, {}, 42});
+                                      {"Source/test.zip", "/test.zip", "user002@example.test", privateNode, 700, 42});
                 if (!waitForIdle(reopened) || !owner.canUpload()) return fail("Missing private result");
                 const auto privateResult = reopened.data(reopened.index(1), reopened.roleNames().key("uploadDestination")).toMap();
                 bool asked = false;
@@ -8193,7 +7996,7 @@ int main(int argc, char* argv[])
                             return fail("A cancelled folder lost its type in History");
                     controller.dismissFinished(2);
                     if (!waitForIdle(controller) || controller.rowCount() || controller.history()->rowCount() != 3)
-                        return fail("Clearing the upload report also removed the folder history");
+                        return fail("Dismissing uploads also removed the folder history");
                     controller.clearHistory();
                     if (!waitForIdle(controller) || controller.history()->rowCount())
                         return fail("Could not clear the folder fixtures");
@@ -9100,21 +8903,20 @@ int main(int argc, char* argv[])
                 const std::string_view publicExample = "https://mega.nz/file/mockABCD#example";
                 controller.recordUpload("Panorama.jpg", 5678231, true, false, 4, {},
                     {7, 103, std::make_shared<mb2::platform::Secret>(std::as_bytes(std::span(publicExample)))}, {},
-                    {"D:/Viaje/Panorama.jpg", "/Fotografías/Panorama.jpg", "user@example.test", "abcDEF12", 5678231, {}, 1,
+                    {"D:/Viaje/Panorama.jpg", "/Fotografías/Panorama.jpg", "user@example.test", "abcDEF12", 5678231, 1,
                      mb2::desktop::video::snapshot({{}, QStringLiteral("[General]\nVídeo de prueba"), {}})});
                 controller.recordUpload("Guía.pdf", 0, false, true, 4, {}, {}, {},
                     {"D:/Viaje/Guía.pdf", "/Guía.pdf", "user001@example.test", {}, 3456142});
-                const auto reportFailure = mb2::desktop::AccountController::tr("The source file or folder has changed.");
-                controller.recordUpload("Archivo.zip", 0, false, false, 4, reportFailure, {}, {},
+                const auto uploadFailure = mb2::desktop::AccountController::tr("The source file or folder has changed.");
+                controller.recordUpload("Archivo.zip", 0, false, false, 4, uploadFailure, {}, {},
                     {"D:/Viaje/Archivo.zip", "/Viajes/Archivo.zip", "user002@example.test", {}, 723514159});
-                if (!waitForIdle(controller)) return fail("Report fixtures did not finish");
+                if (!waitForIdle(controller)) return fail("Upload fixtures did not finish");
                 settle();
-                if (visibleChild(visibleChild, scene, "pendingUploads") || visibleChild(visibleChild, scene, "queueView") ||
-                    !visibleChild(visibleChild, scene, "showUploadReport"))
-                    return fail("Finished uploads are still in the live queue or the report is unavailable");
+                if (visibleChild(visibleChild, scene, "pendingUploads") || visibleChild(visibleChild, scene, "queueView"))
+                    return fail("Finished uploads are still in the live queue");
                 window->setProperty("page", 1);
                 settle();
-                if (!quickWindow->grabWindow().save(output.filePath("report-rows-spanish.png")))
+                if (!quickWindow->grabWindow().save(output.filePath("upload-rows-spanish.png")))
                     return fail("No visible upload results");
                 QString completedSuffix, failedSuffix;
                 for (int i = 0; i < 3; ++i) {
@@ -9331,51 +9133,7 @@ int main(int argc, char* argv[])
                     window->setProperty("page", 0);
                     settle();
                 }
-                auto* showReport = window->findChild<QQuickItem*>("showUploadReport");
-                auto* reportDialog = window->findChild<QObject*>("uploadReportDialog");
-                auto* reportField = window->findChild<QObject*>("uploadReportText");
-                auto* reportToggle = window->findChild<QQuickItem*>("includeUploadLinks");
-                auto* reportCopy = window->findChild<QQuickItem*>("copyUploadReport");
-                if (!showReport || !reportDialog || !reportField || !reportToggle || !reportCopy || !clickItem(showReport))
-                    return fail("No upload report on Uploads");
-                settle();
-                const auto plainReport = reportField->property("text").toString();
-                if (plainReport != controller.uploadReport(false) || plainReport.contains("https://") ||
-                    !plainReport.contains(" -> /Guía.pdf") || !plainReport.contains(" -> /Fotografías/Panorama.jpg") ||
-                    !plainReport.contains(reportFailure) || !plainReport.contains("Guía.pdf") || !plainReport.contains("Archivo.zip") ||
-                    !plainReport.contains("<H:abcDEF12>") || !plainReport.contains("/Fotografías/Panorama.jpg") ||
-                    !quickWindow->grabWindow().save(output.filePath("upload-report-spanish.png")) ||
-                    !clickItem(reportCopy) || QGuiApplication::clipboard()->text() != plainReport)
-                    return fail("Upload report lost a field or included an unrequested URL");
-                auto* copyNotice = window->findChild<QQuickItem*>("copyNotice");
-                settle();
-                if (!copyNotice || !copyNotice->isVisible() || copyNotice->property("text").toString() != "Copiado al portapapeles" ||
-                    !quickWindow->grabWindow().save(output.filePath("report-copy-spanish.png")))
-                    return fail("No confirmation over the report dialog");
-                const int start = static_cast<int>(plainReport.indexOf("Guía.pdf"));
-                const int end = start + 8;
-                if (start < 0 || !QMetaObject::invokeMethod(reportField, "select", Q_ARG(int, start), Q_ARG(int, end)) ||
-                    !clickItem(reportCopy) || QGuiApplication::clipboard()->text() != "Guía.pdf")
-                    return fail("Report selection copied unrelated entries");
-                if (!clickItem(reportToggle) || !reportField->property("text").toString().contains("https://mega.nz/"))
-                    return fail("Could not include a live public link in the upload report");
-                controller.invalidateUploadLinks(7, {103});
-                if (reportField->property("text").toString() != plainReport || reportToggle->isVisible())
-                    return fail("Revoked link remained in report preview");
-                controller.saveReport(QUrl("https://invalid.example/test.txt"), plainReport);
-                if (!reportDialog->property("saveError").toBool() || !reportDialog->property("visible").toBool() ||
-                    controller.busy()) return fail("Report export did not reject a remote target");
-                const auto localReport = directory.filePath("Informe de envío.txt");
-                controller.saveReport(QUrl::fromLocalFile(localReport), plainReport);
-                if (!waitForIdle(controller)) return fail("Report export did not finish");
-                settle();
-                QFile savedReport(localReport);
-                if (reportDialog->property("visible").toBool() || !reportField->property("text").toString().isEmpty() ||
-                    !savedReport.open(QIODevice::ReadOnly | QIODevice::Text) ||
-                    QString::fromUtf8(savedReport.readAll()) != plainReport)
-                    return fail("Saved report did not match the preview or remained open");
-
-                // A download must stay visible while paused, then move to history without disturbing reports.
+                // A download must stay visible while paused, then move to history without disturbing uploads.
                 controller.suspendAll(true);
                 if (!controller.enqueue(QStringLiteral("https://mega.nz/file/AbCdEfgh#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"),
                         QUrl::fromLocalFile(directory.filePath("local-queue.zip"))) ||
@@ -9391,8 +9149,7 @@ int main(int argc, char* argv[])
                 if (!waitForIdle(controller) || controller.queuedCount() || controller.downloads()->rowCount())
                     return fail("Cancelled download remained in the queue");
                 controller.dismissResult(controller.sourceRow(1, 2));
-                if (!waitForIdle(controller) || controller.uploads()->rowCount() != 2 ||
-                    controller.uploadReport(false).contains("Guía.pdf"))
+                if (!waitForIdle(controller) || controller.uploads()->rowCount() != 2)
                     return fail("Upload removal affected the wrong result");
                 transferTabs->setProperty("currentIndex", 0);
                 settle();
@@ -9403,32 +9160,9 @@ int main(int argc, char* argv[])
                 controller.suspendAll(false);
                 transferTabs->setProperty("currentIndex", 1);
                 settle();
-                auto* clearReport = window->findChild<QQuickItem*>("clearUploadReport");
-                auto* acceptClearReport = window->findChild<QQuickItem*>("acceptClearReport");
-                auto* cancelClearReport = window->findChild<QQuickItem*>("cancelClearReport");
-                if (!clearReport || !acceptClearReport || !cancelClearReport || !clickItem(showReport))
-                    return fail("Upload report disappeared");
-                settle();
-                if (!clickItem(clearReport)) return fail("Could not request report removal");
-                settle();
-                if (!quickWindow->grabWindow().save(output.filePath("report-clear-spanish.png")) ||
-                    !clickItem(cancelClearReport)) return fail("Could not cancel report removal");
-                settle();
-                if (controller.uploads()->rowCount() != 2 || !clickItem(clearReport))
-                    return fail("Cancelling cleared the report");
-                settle();
-                const auto historySize = controller.history()->rowCount();
-                controller.recordUpload("later.bin", 37, true, false, 1);
-                if (!waitForIdle(controller) || !clickItem(acceptClearReport) || !waitForIdle(controller))
-                    return fail("Could not confirm upload report removal");
-                settle();
-                if (reportDialog->property("visible").toBool() || controller.uploads()->rowCount() != 1 ||
-                    controller.history()->rowCount() != historySize + 1 || !controller.uploadReport(false).contains("later.bin"))
-                    return fail("Clearing the report removed a later completion or affected History");
-                std::cout << "Report confirmation: cancellation and late upload preserved\n";
                 controller.dismissFinished(2);
-                if (!waitForIdle(controller) || controller.rowCount() || !controller.uploadReport(true).isEmpty())
-                    return fail("Removed results remained in the upload report");
+                if (!waitForIdle(controller) || controller.rowCount())
+                    return fail("Removed results remained in the queue");
                 transferTabs->setProperty("currentIndex", 0);
                 window->setProperty("page", 2);
                 settle();
@@ -10003,7 +9737,8 @@ int main(int argc, char* argv[])
                     return fail("Progress columns moved or left a gap before the action buttons");
                 progressTabs->setProperty("currentIndex", 0);
                 settle();
-                if (copyNotice->isVisible()) {
+                auto* copyNotice = window->findChild<QQuickItem*>("copyNotice");
+                if (copyNotice && copyNotice->isVisible()) {
                     QEventLoop dismiss;
                     QObject::connect(copyNotice, &QQuickItem::visibleChanged, &dismiss, &QEventLoop::quit);
                     QTimer::singleShot(3000, &dismiss, &QEventLoop::quit);
@@ -10650,15 +10385,6 @@ int main(int argc, char* argv[])
                 !preferences.uploadMetadata() || !clickItem(createPreviews) || !clickItem(sendMetadata) ||
                 !preferences.uploadPreviews() || preferences.uploadMetadata())
                 return fail("Preview and TXT switches are not independent");
-            auto* archiveSwitch = window->findChild<QQuickItem*>("rememberUploadDetails");
-            revealSetting(archiveSwitch);
-            if (preferences.rememberUploadDetails() || !clickItem(archiveSwitch) || !preferences.rememberUploadDetails())
-                return fail("Cannot enable encrypted upload details");
-            QTimer::singleShot(240, &animation, &QEventLoop::quit);
-            animation.exec();
-            if (!quickWindow->grabWindow().save(output.filePath("upload-details-spanish.png")) ||
-                !clickItem(archiveSwitch) || preferences.rememberUploadDetails())
-                return fail("Cannot disable encrypted upload details");
             if (!selectSettings("generalTab", 0)) return fail("Cannot restore General settings");
             scroll->setProperty("contentY", 0.);
             QCoreApplication::processEvents();
@@ -11183,7 +10909,7 @@ int main(int argc, char* argv[])
             if (!waitForIdle(controller) || !controller.moveTransfer(2, 0)) return fail("Could not stage report removal");
             controller.dismissResult(0);
             if (!waitForIdle(controller) || controller.rowCount() != 2 || controller.history()->rowCount() != 3)
-                return fail("Removing an item from reporting did not preserve history");
+                return fail("Removing an item from the queue did not preserve history");
             if (!gesture("downloadsTab", "downloadsTab") || editor->property("visible").toBool() ||
                 !newDownload->isVisible())
                 return fail("Returning to Downloads should show the queue, not the editor");
@@ -11680,7 +11406,6 @@ int main(int argc, char* argv[])
         preferences.setKeepCrypterParts(false);
         preferences.setExitAfterTransfers(true);
         preferences.setUploadMetadata(true);
-        preferences.setRememberUploadDetails(true);
         preferences.setUploadSlots(6);
         if (preferences.languageNames().size() != 31 ||
             preferences.matchLanguage({"pt-BR"}) != "pt_BR" || preferences.matchLanguage({"pt-PT"}) != "pt_PT" ||
@@ -11752,7 +11477,6 @@ int main(int argc, char* argv[])
         preferences.setExitAfterTransfers(false);
         preferences.setUploadPublicLinks(true);
         preferences.setUploadMetadata(false);
-        preferences.setRememberUploadDetails(false);
         preferences.setZoomPercent(90);
         preferences.setDownloadLimit(0);
         preferences.setUploadLimit(0);
@@ -11767,7 +11491,7 @@ int main(int argc, char* argv[])
         if (!waitForIdle(proxies) || !preferences.importSettings(backup, &proxies) || !waitForIdle(proxies) ||
             preferences.temporaryFolder() != configuredFolder ||
             preferences.languageIndex() != 13 || preferences.zoomPercent() != priorZoom || preferences.parallelDownloads() != 2 || preferences.parallelUploads() != 4 ||
-            preferences.uploadPublicLinks() || preferences.freezeUploads() || preferences.uploadPreviews() || !preferences.uploadMetadata() || !preferences.rememberUploadDetails() || !preferences.freezeDownloads() || preferences.keepCrypterParts() || !preferences.exitAfterTransfers() || !preferences.autoFolders() || !preferences.reloadFolders() || preferences.downloadSlots() != 5 || preferences.uploadSlots() != 6 || preferences.downloadLimit() != 3072 ||
+            preferences.uploadPublicLinks() || preferences.freezeUploads() || preferences.uploadPreviews() || !preferences.uploadMetadata() || !preferences.freezeDownloads() || preferences.keepCrypterParts() || !preferences.exitAfterTransfers() || !preferences.autoFolders() || !preferences.reloadFolders() || preferences.downloadSlots() != 5 || preferences.uploadSlots() != 6 || preferences.downloadLimit() != 3072 ||
             preferences.recoverDownloads() || preferences.downloadIdleMinutes() != 7 ||
             !preferences.recoverUploads() || preferences.slowUploadKiB() != 256 || *preferences.recoveryThreshold() != 256 * 1024 ||
             preferences.uploadLimit() != 512 || proxies.timeout() != 7 || proxies.cooldown() != 45 ||
@@ -11877,11 +11601,6 @@ int main(int argc, char* argv[])
         if (!replaceSettings() || preferences.importSettings(backup, &proxies) || !preferences.uploadMetadata())
             return fail("Invalid metadata setting changed live preferences");
         desktop.remove("uploadMetadata");
-        desktop["rememberUploadDetails"] = "yes";
-        data["desktop"] = desktop;
-        if (!replaceSettings() || preferences.importSettings(backup, &proxies) || !preferences.rememberUploadDetails())
-            return fail("Invalid report setting changed live preferences");
-        desktop.remove("rememberUploadDetails");
         desktop["uploadPreviews"] = "yes";
         data["desktop"] = desktop;
         if (!replaceSettings() || preferences.importSettings(backup, &proxies) || preferences.uploadPreviews())
@@ -12367,7 +12086,7 @@ int main(int argc, char* argv[])
             return fail("Clearing by outcome combined transfer states or changed history");
     }
     reopened.recordUpload("remaining.bin", 123, true, false, 4, {}, {}, {},
-        {"C:/test/remaining.bin", "/remaining.bin", "saved@example.test", "AAAAAAAA", 123, {}, 1234});
+        {"C:/test/remaining.bin", "/remaining.bin", "saved@example.test", "AAAAAAAA", 123, 1234});
     if (!waitForIdle(reopened) || reopened.history()->rowCount() != 6) return fail("History setup failed");
     reopened.clearHistory();
     if (!waitForIdle(reopened) || reopened.history()->rowCount() || reopened.rowCount() != 1 ||

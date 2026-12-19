@@ -1624,10 +1624,6 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Crea miniatures d’imatges i vídeos en pujar-los</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Desa els camins, els comptes i els missatges de les noves pujades (xifrats)</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Mostra icones en la bandeja del sistema</translation>
         </message>
@@ -1931,30 +1927,6 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Transferències finalitzades clares i guardar història</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Informe de pujades</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Inclou els enllaços públics</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Buida l’informe</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>No s’ha pogut buidar l’informe de pujades.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Vols buidar l’informe que es mostra? Es conservaran l’historial, els reintents i els fitxers.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>No s'ha pogut desar l'informe de pujades.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>La transferència va acabar.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>No s'han pogut desar les dades de la pujada.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Només ho pots tornar a provar durant aquesta sessió.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Una altra finestra MegaBasterd2 té aquesta fila de transferències oberta.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>No s'han pogut restaurar algunes dades de les pujades.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Puja les metadades en TXT · Metadades del vídeo</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Desa els camins, els comptes i els missatges de les noves pujades (xifrats)</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

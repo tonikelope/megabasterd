@@ -65,7 +65,6 @@ class DesktopPreferences final : public QObject
     Q_PROPERTY(bool exitAfterTransfers READ exitAfterTransfers WRITE setExitAfterTransfers NOTIFY exitAfterTransfersChanged)
     Q_PROPERTY(bool keepCrypterParts READ keepCrypterParts WRITE setKeepCrypterParts NOTIFY keepCrypterPartsChanged)
     Q_PROPERTY(bool uploadMetadata READ uploadMetadata WRITE setUploadMetadata NOTIFY uploadMetadataChanged)
-    Q_PROPERTY(bool rememberUploadDetails READ rememberUploadDetails WRITE setRememberUploadDetails NOTIFY rememberUploadDetailsChanged)
     Q_PROPERTY(bool watchEnabled READ watchEnabled WRITE setWatchEnabled NOTIFY watchChanged)
     Q_PROPERTY(int watchInterval READ watchInterval WRITE setWatchInterval NOTIFY watchChanged)
     Q_PROPERTY(QString watchPath READ watchPath NOTIFY watchChanged)
@@ -117,7 +116,6 @@ public:
     bool exitAfterTransfers() const { return exitAfterTransfers_; }
     bool keepCrypterParts() const { return keepCrypterParts_; }
     bool uploadMetadata() const { return uploadMetadata_; }
-    bool rememberUploadDetails() const { return rememberUploadDetails_; }
     void setUploadPreviews(bool enabled);
     void setReloadFolders(bool enabled);
     void setAutoFolders(bool enabled);
@@ -131,7 +129,6 @@ public:
     void setExitAfterTransfers(bool enabled);
     void setKeepCrypterParts(bool enabled);
     void setUploadMetadata(bool enabled);
-    void setRememberUploadDetails(bool enabled);
     bool watchEnabled() const { return watchEnabled_; }
     int watchInterval() const { return watchInterval_; }
     QString watchPath() const;
@@ -227,7 +224,6 @@ signals:
     void exitAfterTransfersChanged();
     void keepCrypterPartsChanged();
     void uploadMetadataChanged();
-    void rememberUploadDetailsChanged();
     void watchChanged();
     void watchErrorChanged();
     void clipboardEnabledChanged();
@@ -266,7 +262,6 @@ private:
     bool exitAfterTransfers_ = false;
     bool keepCrypterParts_ = true;
     bool uploadMetadata_ = false;
-    bool rememberUploadDetails_ = false;
     bool watchEnabled_ = false;
     int watchInterval_ = 30;
     QString watchPath_, watchError_;

@@ -1624,10 +1624,6 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Yüklerken resimler ve videolar için küçük resim oluştur</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Yeni yüklemelerin yollarını, hesaplarını ve iletilerini şifreleyerek kaydet</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Sistem tablosunda simgeyi göster</translation>
         </message>
@@ -1931,30 +1927,6 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Bitmiş transferleri temizle ve tarihi koru</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Yükleme raporu</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Herkese açık bağlantıları ekle</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Raporu temizle</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Yükleme raporu temizlenemedi.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Görüntülenen rapor temizlensin mi? Geçmiş, yeniden deneme seçenekleri ve dosyalar korunacak.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Yükleme raporu kaydedilemedi.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Değişim zamanı bitmiş.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Yükleme ayrıntıları kaydedilemedi.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Yalnızca bu oturumda yeniden deneyebilirsiniz.</translation>
         </message>
@@ -3299,10 +3267,6 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Başka bir MegaBasterd2 penceresi bu transfer kuyrukunu açıyor.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Bazı yükleme ayrıntıları geri yüklenemedi.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Üst verileri TXT olarak yükle · Video üst verileri</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Yeni yüklemelerin yollarını, hesaplarını ve iletilerini şifreleyerek kaydet</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

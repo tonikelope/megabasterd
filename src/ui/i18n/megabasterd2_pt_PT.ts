@@ -1624,10 +1624,6 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
             <translation>Criar miniaturas ao carregar imagens e vídeos</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Guardar caminhos, contas e mensagens dos novos envios com encriptação</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Exibir ícone na bandeja do sistema</translation>
         </message>
@@ -1931,30 +1927,6 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Transferências feitas e registos</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Relatório de envios</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Incluir ligações públicas</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Limpar relatório</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Não foi possível limpar o relatório de carregamentos.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Limpar o relatório apresentado? O histórico, as novas tentativas e os ficheiros serão mantidos.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Não foi possível guardar o relatório de envios.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
             <translation>A transferência terminou.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Não foi possível guardar os detalhes do envio.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Só pode tentar de novo nesta sessão.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Outra janela MegaBasterd2 tem esta fila de transferência aberta.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Não foi possível recuperar alguns detalhes dos envios.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Carregar metadados em TXT · Metadados do vídeo</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Guardar caminhos, contas e mensagens dos novos envios com encriptação</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

@@ -1624,10 +1624,6 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Cruthaich dealbhagan airson dealbhan is videothan nuair a luchdaichear suas iad</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Sàbhail slighean, cunntasan is teachdaireachdan nan luchdaidhean suas ùra (crioptaichte)</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Taisbeanadh ìomhaigh ann an siostam tray</translation>
         </message>
@@ -1931,30 +1927,6 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Transfers crìochnaichte soilleir agus a chumail eachdraidh</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Aithisg nan luchdadh suas</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Gabh a-steach ceanglaichean poblach</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Falamhaich an aithisg</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Cha b’ urrainn dhuinn aithisg nan luchdadh suas fhalamhachadh.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>A bheil thu airson an aithisg seo fhalamhachadh? Glèidhear an eachdraidh, na h-ath-oidhirpean agus na faidhlichean.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Cha b’ urrainn dhuinn aithisg nan luchdadh suas a shàbhaladh.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Chaidh an gluasad a chrìochnachadh.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Cha b’ urrainn dhuinn fiosrachadh an luchdaidh suas a shàbhaladh.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Chan urrainn dhut feuchainn a-rithist ach san t-seisean seo.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Tha uinneag eile MegaBasterd2 aig a bheil an t-sreath gluasad seo fosgailte.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Cha b’ urrainn dhuinn cuid de dh’fhiosrachadh nan luchdaidhean suas aiseag.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Luchdaich suas meata-dàta mar TXT · Meata-dàta a’ bhidio</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Sàbhail slighean, cunntasan is teachdaireachdan nan luchdaidhean suas ùra (crioptaichte)</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

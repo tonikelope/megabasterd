@@ -1624,10 +1624,6 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Vytvárať miniatúry obrázkov a videí pri nahrávaní</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Ukladať cesty, účty a správy pre nové nahrávania (šifrovane)</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>zobraziť ikonu v systéme zásuvky</translation>
         </message>
@@ -1931,30 +1927,6 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Čisté hotové transfery a uchovávanie histórie</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Prehľad nahrávania</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Zahrnúť verejné odkazy</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Vymazať prehľad</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Prehľad nahrávania sa nepodarilo vymazať.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Vymazať zobrazený prehľad? História, možnosť opakovania a súbory zostanú zachované.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Prehľad nahrávania sa nepodarilo uložiť.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Prenos skončil.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Údaje o nahrávaní sa nepodarilo uložiť.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Zopakovať pokus môžete len v tejto relácii.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Ďalšie okno MegaBasterd2 má túto priečku pre prevod otvorený.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Niektoré údaje o nahrávaní sa nepodarilo obnoviť.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Nahrať metadáta ako TXT · Metadáta videa</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Ukladať cesty, účty a správy pre nové nahrávania (šifrovane)</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

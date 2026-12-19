@@ -1624,10 +1624,6 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Skapa miniatyrer för bilder och videor vid uppladdning</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Spara sökvägar, konton och meddelanden för nya uppladdningar (krypterat)</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Visa ikon i systemplattan</translation>
         </message>
@@ -1931,30 +1927,6 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Öppna färdiga överföringar och spara historia</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Uppladdningsrapport</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Inkludera offentliga länkar</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Rensa rapport</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Det gick inte att rensa uppladdningsrapporten.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Rensa rapporten som visas? Historiken, möjligheten att försöka igen och filerna finns kvar.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Det gick inte att spara uppladdningsrapporten.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Överföringen är avklarad.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Det gick inte att spara uppladdningsuppgifterna.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Du kan bara försöka igen under den här sessionen.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Ett annat fönster på MegaBasterd2 har den här överföringslistan öppen.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Vissa uppladdningsuppgifter kunde inte återställas.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Ladda upp metadata som TXT · Videometadata</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Spara sökvägar, konton och meddelanden för nya uppladdningar (krypterat)</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

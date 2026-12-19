@@ -1624,10 +1624,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>上传时生成图片和视频缩略图</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>加密保存新上传任务的路径、账号和消息</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>在系统托盘中显示图标</translation>
         </message>
@@ -1931,30 +1927,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>清晰完成的转让,保存历史</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>上传报告</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>包含公开链接</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>清空报告</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>无法清空上传报告。</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>要清空当前显示的报告吗？历史记录、重试选项和文件均会保留。</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>无法保存上传报告。</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>转会时间已结束.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>无法保存上传详情。</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>只能在本次会话中重试。</translation>
         </message>
@@ -3299,10 +3267,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>另一个MegaBasterd2窗口开放了转移队列.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>无法恢复部分上传详情。</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>以 TXT 格式上传元数据 · 视频元数据</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>加密保存新上传任务的路径、账号和消息</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

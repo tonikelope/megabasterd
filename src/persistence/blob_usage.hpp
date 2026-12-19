@@ -9,12 +9,11 @@ namespace mb2::persistence::sqlite {
 // All three stores use a data BLOB. Keep one row per table so checking a
 // storage budget does not scan encrypted records. Only fixed schema names
 // are used here. Join an existing upgrade transaction when available.
-enum class BlobTable { reports, retries, jobs };
+enum class BlobTable { retries, jobs };
 
 inline void ensureBlobUsage(sqlite3* db, BlobTable table)
 {
-    const std::string name = table == BlobTable::reports ? "upload_report" :
-                             table == BlobTable::retries ? "upload_retry" : "jobs";
+    const std::string name = table == BlobTable::retries ? "upload_retry" : "jobs";
     execute(db, "CREATE TABLE IF NOT EXISTS blob_usage (name TEXT PRIMARY KEY, "
                 "items INTEGER NOT NULL CHECK(items>=0), bytes INTEGER NOT NULL CHECK(bytes>=0)) "
                 "STRICT, WITHOUT ROWID");

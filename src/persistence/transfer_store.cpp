@@ -25,8 +25,6 @@ constexpr int schemaVersion = 4;
 constexpr std::int64_t maxRetryBytes = 256LL * 1024 * 1024;
 constexpr std::int64_t maxManifest = 32LL * 1024 * 1024 + 40;
 constexpr int maxRetries = 10000;
-constexpr int maxReport = TransferStore::maxUploadReport;
-constexpr std::int64_t maxReportBytes = 64LL * 1024 * 1024;
 
 bool validId(std::string_view id)
 {
@@ -217,20 +215,10 @@ public:
                 transfer_id TEXT PRIMARY KEY REFERENCES terminal_transfer(transfer_id) ON DELETE CASCADE,
                 data BLOB NOT NULL
             ) STRICT;
-            CREATE TABLE IF NOT EXISTS upload_report_vault (
-                id INTEGER PRIMARY KEY CHECK(id=1), key_id TEXT NOT NULL CHECK(length(key_id)=32)
-            ) STRICT;
             CREATE TABLE IF NOT EXISTS upload_target (
                 transfer_id TEXT PRIMARY KEY REFERENCES terminal_transfer(transfer_id) ON DELETE CASCADE,
                 owner_key TEXT NOT NULL CHECK(length(owner_key)=32),
                 node TEXT NOT NULL CHECK(length(node) IN (0,8))
-            ) STRICT;
-            CREATE TABLE IF NOT EXISTS upload_report (
-                transfer_id TEXT PRIMARY KEY REFERENCES terminal_transfer(transfer_id) ON DELETE CASCADE,
-                data BLOB NOT NULL
-            ) STRICT;
-            CREATE TABLE IF NOT EXISTS cleared_upload_report (
-                transfer_id TEXT PRIMARY KEY REFERENCES terminal_transfer(transfer_id) ON DELETE CASCADE
             ) STRICT;
             CREATE TABLE IF NOT EXISTS result_hidden (
                 transfer_id TEXT PRIMARY KEY REFERENCES terminal_transfer(transfer_id) ON DELETE CASCADE,
@@ -240,7 +228,6 @@ public:
         )sql");
         execute(db, "CREATE INDEX IF NOT EXISTS terminal_upload_recent "
                     "ON terminal_transfer(finished_at DESC,sequence DESC) WHERE direction=1;");
-        sqlite::ensureBlobUsage(db, sqlite::BlobTable::reports);
         sqlite::ensureBlobUsage(db, sqlite::BlobTable::retries);
         upgrade.commit();
     }
@@ -257,11 +244,31 @@ TransferStore::TransferStore(const std::filesystem::path& database)
 
 TransferStore::~TransferStore() = default;
 
-TransferStore::UploadVault TransferStore::uploadVault(UploadData kind) const
+// One-way cleanup for old profiles. Never open or deserialize the retired payloads.
+void TransferStore::retireLegacyDetails(const std::function<bool(std::string_view)>& eraseKey)
 {
-    auto query = prepare(database_->get(), kind == UploadData::retry
-        ? "SELECT (SELECT key_id FROM upload_retry_vault WHERE id=1), NOT EXISTS(SELECT 1 FROM upload_retry)"
-        : "SELECT (SELECT key_id FROM upload_report_vault WHERE id=1), NOT EXISTS(SELECT 1 FROM upload_report)");
+    auto* db = database_->get();
+    const auto exists = [&] {
+        auto q = prepare(db, "SELECT 1 FROM sqlite_master WHERE type='table' AND name='upload_report_vault'");
+        return sqlite3_step(q.get()) == SQLITE_ROW;
+    };
+    if (!exists()) return;
+    std::string key;
+    {
+        auto q = prepare(db, "SELECT key_id FROM upload_report_vault WHERE id=1");
+        if (sqlite3_step(q.get()) == SQLITE_ROW) key = readText(q.get(), 0);
+    }
+    Transaction tx(db);
+    execute(db, "DROP TABLE IF EXISTS upload_report; DROP TABLE IF EXISTS cleared_upload_report;"
+                "DELETE FROM blob_usage WHERE name='upload_report';");
+    tx.commit();
+    if (key.empty() || (validId(key) && eraseKey(key)))
+        execute(db, "DROP TABLE IF EXISTS upload_report_vault");
+}
+
+TransferStore::UploadVault TransferStore::uploadVault() const
+{
+    auto query = prepare(database_->get(), "SELECT (SELECT key_id FROM upload_retry_vault WHERE id=1), NOT EXISTS(SELECT 1 FROM upload_retry)");
     const auto rc = sqlite3_step(query.get());
     if (rc != SQLITE_ROW) fail("Read upload vault", rc);
     UploadVault vault{{}, sqlite3_column_int(query.get(), 1) != 0};
@@ -271,43 +278,36 @@ TransferStore::UploadVault TransferStore::uploadVault(UploadData kind) const
     return vault;
 }
 
-void TransferStore::createUploadVault(UploadData kind, std::string_view keyId)
+void TransferStore::createUploadVault(std::string_view keyId)
 {
-    if (!validId(keyId) || !updateById(database_->get(), kind == UploadData::retry
-            ? "INSERT INTO upload_retry_vault(id,key_id) VALUES(1,?)"
-            : "INSERT INTO upload_report_vault(id,key_id) VALUES(1,?)", keyId))
+    if (!validId(keyId) || !updateById(database_->get(), "INSERT INTO upload_retry_vault(id,key_id) VALUES(1,?)", keyId))
         throw std::runtime_error("Cannot initialize upload vault");
 }
 
-void TransferStore::removeEmptyUploadVault(UploadData kind, std::string_view keyId)
+void TransferStore::removeEmptyUploadVault(std::string_view keyId)
 {
-    if (!validId(keyId) || !updateById(database_->get(), kind == UploadData::retry
-            ? "DELETE FROM upload_retry_vault WHERE key_id=? AND NOT EXISTS(SELECT 1 FROM upload_retry)"
-            : "DELETE FROM upload_report_vault WHERE key_id=? AND NOT EXISTS(SELECT 1 FROM upload_report)", keyId))
+    if (!validId(keyId) || !updateById(database_->get(), "DELETE FROM upload_retry_vault WHERE key_id=? AND NOT EXISTS(SELECT 1 FROM upload_retry)", keyId))
         throw std::runtime_error("Cannot remove upload vault");
 }
 
-void TransferStore::visitUploadData(UploadData kind,
+void TransferStore::visitUploadData(
     const std::function<void(std::string_view, std::span<const std::byte>)>& visit) const
 {
-    const bool retry = kind == UploadData::retry;
-    const auto select = std::string{retry ? "SELECT r.transfer_id,r.data FROM upload_retry r"
-                                          : "SELECT r.transfer_id,r.data FROM upload_report r"} + R"sql(
+    const auto select = std::string{"SELECT r.transfer_id,r.data FROM upload_retry r"} + R"sql(
         JOIN terminal_transfer t ON t.transfer_id=r.transfer_id
-        WHERE t.direction=1 AND (?1=0 OR t.outcome IN (1,2))
+        WHERE t.direction=1 AND t.outcome IN (1,2)
           AND t.sequence > COALESCE((SELECT dismissed_through FROM queue_display WHERE id=1),0)
           AND NOT EXISTS(SELECT 1 FROM result_hidden h WHERE h.transfer_id=t.transfer_id AND h.in_queue)
     )sql";
     auto query = prepare(database_->get(), select.c_str());
-    bindInteger(query.get(), 1, retry);
     int rc, count = 0;
     std::int64_t bytes = 0;
     while ((rc = sqlite3_step(query.get())) == SQLITE_ROW) {
         const auto size = sqlite3_column_bytes(query.get(), 1);
         bytes += size;
-        if (++count > maxRetries || bytes > (retry ? maxRetryBytes : maxReportBytes))
+        if (++count > maxRetries || bytes > maxRetryBytes)
             throw std::runtime_error("Invalid upload storage size");
-        if (size <= 0 || size > (retry ? maxManifest : maxReport)) {
+        if (size <= 0 || size > maxManifest) {
             visit(readText(query.get(), 0), {});
             continue;
         }
@@ -416,11 +416,10 @@ void TransferStore::recordFileOperations(std::span<const HistoryEntry> entries)
 }
 
 RecordedHistory TransferStore::record(const HistoryEntry& entry, bool retainLink,
-                                      std::span<const std::byte> encryptedRetry, bool retainPartial,
-                                      std::span<const std::byte> encryptedReport)
+                                      std::span<const std::byte> encryptedRetry, bool retainPartial)
 {
     Transaction terminal(database_->get());
-    const auto saved = recordInTransaction(entry, retainLink, encryptedRetry, retainPartial, encryptedReport);
+    const auto saved = recordInTransaction(entry, retainLink, encryptedRetry, retainPartial);
     terminal.commit();
     return saved;
 }
@@ -434,18 +433,16 @@ std::vector<RecordedHistory> TransferStore::recordCancelledDownloads(std::span<c
     for (const auto& entry : entries) {
         if (entry.direction != Direction::download || entry.outcome != Outcome::cancelled)
             throw std::invalid_argument("Expected cancelled downloads");
-        saved.push_back(recordInTransaction(entry, true, {}, retainPartial, {}));
+        saved.push_back(recordInTransaction(entry, true, {}, retainPartial));
     }
     terminal.commit();
     return saved;
 }
 
 RecordedHistory TransferStore::recordInTransaction(const HistoryEntry& entry, bool retainLink,
-                                                    std::span<const std::byte> encryptedRetry, bool retainPartial,
-                                                    std::span<const std::byte> encryptedReport)
+                                                    std::span<const std::byte> encryptedRetry, bool retainPartial)
 {
-    if (!valid(entry) || entry.fileAction != FileAction::none || (!encryptedReport.empty() && (entry.direction != Direction::upload ||
-            encryptedReport.size() > maxReport)) || (!encryptedRetry.empty() && (entry.direction != Direction::upload ||
+    if (!valid(entry) || entry.fileAction != FileAction::none || (!encryptedRetry.empty() && (entry.direction != Direction::upload ||
             entry.outcome == Outcome::completed || encryptedRetry.size() > maxManifest))) {
         throw std::invalid_argument("Invalid transfer history record");
     }
@@ -468,7 +465,6 @@ RecordedHistory TransferStore::recordInTransaction(const HistoryEntry& entry, bo
     const bool inserted = sqlite3_changes(database) == 1;
     if (inserted && entry.direction == Direction::download)
         updateById(database, "INSERT INTO result_origin SELECT transfer_id,origin FROM queued_origin WHERE transfer_id=?", entry.transferId);
-    // Preserve the folder badge independently of optional reports and retry data.
     if (inserted && entry.direction == Direction::upload && entry.origin == DownloadOrigin::folder)
         updateById(database, "INSERT INTO result_origin(transfer_id, origin) VALUES(?,3)", entry.transferId);
     if (inserted && entry.direction == Direction::upload && entry.uploadTarget) {
@@ -484,29 +480,23 @@ RecordedHistory TransferStore::recordInTransaction(const HistoryEntry& entry, bo
             if (rc != SQLITE_DONE) fail("Record upload target", rc);
         }
     }
-    const auto saveData = [&](UploadData kind, std::span<const std::byte> blob) {
+    const auto saveData = [&](std::span<const std::byte> blob) {
         if (!inserted || blob.empty()) return;
-        const bool retry = kind == UploadData::retry;
-        auto save = prepare(database, retry ? R"sql(
+        auto save = prepare(database, R"sql(
             INSERT INTO upload_retry(transfer_id,data)
             SELECT ?,? FROM blob_usage WHERE name='upload_retry' AND items < ? AND bytes <= ?
               AND EXISTS(SELECT 1 FROM upload_retry_vault)
-        )sql" : R"sql(
-            INSERT INTO upload_report(transfer_id,data)
-            SELECT ?,? FROM blob_usage WHERE name='upload_report' AND items < ? AND bytes <= ?
-              AND EXISTS(SELECT 1 FROM upload_report_vault)
         )sql");
         bindText(save.get(), 1, entry.transferId);
         sqlite::check(sqlite3_bind_blob(save.get(), 2, blob.data(),
                                        static_cast<int>(blob.size()), SQLITE_STATIC), "Bind upload details");
         bindInteger(save.get(), 3, maxRetries);
-        bindInteger(save.get(), 4, (retry ? maxRetryBytes : maxReportBytes) - static_cast<std::int64_t>(blob.size()));
+        bindInteger(save.get(), 4, maxRetryBytes - static_cast<std::int64_t>(blob.size()));
         const auto rc = sqlite3_step(save.get());
         if (rc != SQLITE_DONE) fail("Save upload details", rc);
         if (!sqlite3_changes(database)) throw std::runtime_error("Upload storage unavailable or full");
     };
-    saveData(UploadData::retry, encryptedRetry);
-    saveData(UploadData::report, encryptedReport);
+    saveData(encryptedRetry);
     // The link stays in the vault. A visible result can open its original folder after a restart.
     // Moving the reference and finishing the queue item are one SQLite transaction.
     const bool kept = inserted && retainLink && entry.direction == Direction::download &&
@@ -587,7 +577,7 @@ static std::vector<HistoryEntry> readResults(sqlite3* db, std::int64_t limit, bo
                EXISTS(SELECT 1 FROM result_private AS p WHERE p.transfer_id = terminal_transfer.transfer_id),
                ?2 AND direction=1 AND retry.transfer_id IS NOT NULL,
                dest.owner_key, dest.node, (SELECT origin FROM result_origin WHERE transfer_id=terminal_transfer.transfer_id),
-               op.action, op.status, terminal_transfer.sequence, cleared.transfer_id IS NOT NULL, h.in_history,
+               op.action, op.status, terminal_transfer.sequence, h.in_history,
                NOT COALESCE(h.in_queue,0) AND terminal_transfer.sequence >
                    COALESCE((SELECT dismissed_through FROM queue_display WHERE id=1),0)
         FROM terminal_transfer LEFT JOIN download_target r
@@ -596,13 +586,11 @@ static std::vector<HistoryEntry> readResults(sqlite3* db, std::int64_t limit, bo
         LEFT JOIN file_operation op ON op.transfer_id = terminal_transfer.transfer_id
         LEFT JOIN upload_target dest ON dest.transfer_id = terminal_transfer.transfer_id
         LEFT JOIN result_hidden h ON h.transfer_id=terminal_transfer.transfer_id
-        LEFT JOIN cleared_upload_report cleared ON cleared.transfer_id=terminal_transfer.transfer_id
         LEFT JOIN upload_retry retry ON retry.transfer_id=terminal_transfer.transfer_id AND ?2
         WHERE (finished_at, sequence) < (?3, ?4)
         AND (?2 = 0 OR sequence > COALESCE(
             (SELECT dismissed_through FROM queue_display WHERE id = 1), 0))
         AND COALESCE(CASE ?2 WHEN 1 THEN h.in_queue ELSE h.in_history END,0)=0
-        AND (?2=0 OR cleared.transfer_id IS NULL OR retry.transfer_id IS NOT NULL)
     )sql";
     // A literal predicate lets SQLite use the partial index even on the first step.
     if (direction) sql += *direction == Direction::upload ? " AND direction=1" : " AND direction=0";
@@ -632,10 +620,9 @@ static std::vector<HistoryEntry> readResults(sqlite3* db, std::int64_t limit, bo
         entry.origin = static_cast<DownloadOrigin>(sqlite3_column_int(query.get(), 13));
         entry.fileAction = static_cast<FileAction>(sqlite3_column_int(query.get(), 14));
         entry.fileStatus = static_cast<FileStatus>(sqlite3_column_int(query.get(), 15));
-        entry.reportCleared = sqlite3_column_int(query.get(), 17) != 0;
-        entry.historyRemoved = sqlite3_column_int(query.get(), 18) != 0;
+        entry.historyRemoved = sqlite3_column_int(query.get(), 17) != 0;
         entry.retryableDownload = entry.hasLink && entry.direction == Direction::download &&
-            entry.outcome != Outcome::completed && sqlite3_column_int(query.get(), 19) != 0;
+            entry.outcome != Outcome::completed && sqlite3_column_int(query.get(), 18) != 0;
         if (entry.direction == Direction::upload && sqlite3_column_bytes(query.get(), 11) == 32)
             entry.uploadTarget = UploadTarget{readText(query.get(), 11),
                 sqlite3_column_bytes(query.get(), 12) == 8 ? readText(query.get(), 12) : std::string{}, {}};
@@ -731,8 +718,7 @@ static void pruneResults(sqlite3* db, std::string_view id = {})
         DELETE FROM terminal_transfer
         WHERE transfer_id IN (SELECT transfer_id FROM result_hidden WHERE in_history)
         AND (sequence <= (SELECT dismissed_through FROM queue_display WHERE id=1) OR
-          transfer_id IN (SELECT transfer_id FROM result_hidden WHERE in_queue) OR
-          transfer_id IN (SELECT transfer_id FROM cleared_upload_report))
+          transfer_id IN (SELECT transfer_id FROM result_hidden WHERE in_queue))
         AND NOT EXISTS (SELECT 1 FROM result_link WHERE result_link.transfer_id=terminal_transfer.transfer_id)
     )sql";
     if (id.empty()) execute(db, sql);
@@ -750,8 +736,6 @@ static bool hideResult(sqlite3* db, const char* statement, std::string_view id)
         "EXISTS(SELECT 1 FROM result_hidden h WHERE h.transfer_id=downloaded_part.transfer_id AND h.in_history)", id);
     updateById(db, "DELETE FROM upload_retry WHERE transfer_id=? AND "
         "EXISTS(SELECT 1 FROM result_hidden h WHERE h.transfer_id=upload_retry.transfer_id AND h.in_queue)", id);
-    updateById(db, "DELETE FROM upload_report WHERE transfer_id=? AND "
-        "EXISTS(SELECT 1 FROM result_hidden h WHERE h.transfer_id=upload_report.transfer_id AND h.in_queue)", id);
     pruneResults(db, id);
     tx.commit();
     return true;
@@ -796,28 +780,6 @@ void TransferStore::clearHistory(DownloadRetention downloads)
     tx.commit();
 }
 
-void TransferStore::clearUploadReport(std::span<const std::string> ids)
-{
-    if (ids.empty()) return;
-    auto* db = database_->get();
-    Transaction tx(db);
-    // Basic reports also exist without an encrypted detail record. Remember
-    // dismissal separately so it never consumes the History retry manifest.
-    auto mark = prepare(db, R"sql(
-        INSERT OR IGNORE INTO cleared_upload_report(transfer_id)
-        SELECT transfer_id FROM terminal_transfer WHERE direction=1 AND transfer_id=?
-    )sql");
-    auto erase = prepare(db, "DELETE FROM upload_report WHERE transfer_id=?");
-    for (const auto& id : ids) {
-        for (auto* stmt : {mark.get(), erase.get()}) {
-            sqlite3_reset(stmt);
-            bindText(stmt, 1, id);
-            if (const int rc = sqlite3_step(stmt); rc != SQLITE_DONE) fail("Clear upload report", rc);
-        }
-    }
-    pruneResults(db);
-    tx.commit();
-}
 
 void TransferStore::dismissResults(std::optional<Direction> direction, std::optional<Outcome> outcome)
 {
@@ -840,9 +802,6 @@ void TransferStore::dismissResults(std::optional<Direction> direction, std::opti
                     "SELECT 1, COALESCE(max(sequence), 0) FROM terminal_transfer;");
     }
     execute(db, "DELETE FROM upload_retry WHERE transfer_id IN (SELECT transfer_id FROM result_hidden WHERE in_queue)"
-                " OR transfer_id IN (SELECT transfer_id FROM terminal_transfer WHERE sequence <= "
-                "(SELECT dismissed_through FROM queue_display WHERE id=1))");
-    execute(db, "DELETE FROM upload_report WHERE transfer_id IN (SELECT transfer_id FROM result_hidden WHERE in_queue)"
                 " OR transfer_id IN (SELECT transfer_id FROM terminal_transfer WHERE sequence <= "
                 "(SELECT dismissed_through FROM queue_display WHERE id=1))");
     pruneResults(db);

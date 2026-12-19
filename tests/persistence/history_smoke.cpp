@@ -45,7 +45,6 @@ public:
         fs::remove(path / "frozen.sqlite", error);
         fs::remove(path / "history.sqlite", error);
         fs::remove(path / "retries.sqlite", error);
-        fs::remove(path / "report-removal.sqlite", error);
         fs::remove(path / "partials.sqlite", error);
         fs::remove(path / "recovered-session.db", error);
         fs::remove(path / "replacement.sqlite", error);
@@ -70,60 +69,8 @@ void require(bool condition, const char* message)
     }
 }
 
-void verifyReportRemoval(const fs::path& path)
-{
-    using Data = TransferStore::UploadData;
-    TransferStore store{path};
-    store.createUploadVault(Data::retry, std::string(32,'d'));
-    store.createUploadVault(Data::report, std::string(32,'e'));
-    const auto now = std::chrono::sys_seconds{202s};
-    const std::byte opaque[]{std::byte{1}, std::byte{2}};
-    const HistoryEntry retry{std::string(32,'1'), now, Direction::upload, Outcome::failed, 0, "part.bin"};
-    const HistoryEntry done{std::string(32,'2'), now, Direction::upload, Outcome::completed, 2, "part.bin"};
-    const HistoryEntry later{std::string(32,'3'), now, Direction::upload, Outcome::completed, 2, "part.bin"};
-    const HistoryEntry down{std::string(32,'4'), now, Direction::download, Outcome::completed, 2, "part.bin"};
-    store.record(retry, false, opaque, true, opaque);
-    store.record(done, false, {}, true, opaque);
-    store.record(down);
-    const std::string shown[]{retry.transferId, done.transferId};
-    store.record(later, false, {}, true, opaque);
-    const auto file = path.u8string();
-    sqlite3* raw = nullptr;
-    const auto rc = sqlite3_open_v2(reinterpret_cast<const char*>(file.c_str()), &raw, SQLITE_OPEN_READWRITE, nullptr);
-    std::unique_ptr<sqlite3, decltype(&sqlite3_close)> database(raw, &sqlite3_close);
-    require(rc == SQLITE_OK && sqlite3_exec(raw,
-        "CREATE TRIGGER stop_clear BEFORE DELETE ON upload_report WHEN OLD.transfer_id LIKE '2%' "
-        "BEGIN SELECT RAISE(ABORT,'test'); END", nullptr, nullptr, nullptr) == SQLITE_OK, "Cannot inject report failure");
-    bool failed = false;
-    try { store.clearUploadReport(shown); } catch (const std::runtime_error&) { failed = true; }
-    int count = 0;
-    store.visitUploadData(Data::report, [&](auto, auto) { ++count; });
-    require(failed && count == 3 && sqlite3_exec(raw, "DROP TRIGGER stop_clear", nullptr, nullptr, nullptr) == SQLITE_OK,
-            "Incomplete report removal did not roll back");
-    store.clearUploadReport(shown);
-    TransferStore reopened{path};
-    require(!reopened.uploadVault(Data::retry).empty && reopened.recent(5).size() == 4,
-            "Clearing the upload report erased a history retry");
-    std::string report;
-    reopened.visitUploadData(Data::report, [&](auto id, auto) { report += id; });
-    require(report == later.transferId, "Clearing a report erased a later completion");
-    const auto rows = reopened.visibleResults();
-    require(rows.size() == 3 && std::ranges::count(rows, true, &HistoryEntry::reportCleared) == 1 &&
-            std::ranges::find(rows, true, &HistoryEntry::reportCleared)->transferId == retry.transferId,
-            "The report returned after restart or hid another result");
-    reopened.clearHistory();
-    require(reopened.uploadVault(Data::retry).empty && reopened.visibleResults().size() == 2,
-            "Retained an orphan retry or lost another upload report");
-    const std::string last[]{later.transferId};
-    reopened.clearUploadReport(last);
-    require(reopened.uploadVault(Data::report).empty && reopened.visibleResults().size() == 1 &&
-            reopened.visibleResults().front().transferId == down.transferId, "History-first cleanup affected another row");
-    std::cout << "Report cleanup: rollback, snapshot, restart, retry and both removal orders passed\n";
-}
-
 void verifyUploadRetries(const fs::path& path)
 {
-    using Data = TransferStore::UploadData;
     TransferStore store{path};
     const auto now = std::chrono::sys_seconds{202s};
     HistoryEntry failed{std::string(32,'1'), now, Direction::upload, Outcome::failed, 0, "part.bin"};
@@ -132,7 +79,7 @@ void verifyUploadRetries(const fs::path& path)
     const std::byte opaque[]{std::byte{1}, std::byte{}, std::byte{3}};
     const auto remaining = [&] {
         std::string ids;
-        TransferStore{path}.visitUploadData(Data::retry, [&](auto id, auto blob) {
+        TransferStore{path}.visitUploadData([&](auto id, auto blob) {
             require(blob.size() == 3 && blob[0] == opaque[0] && blob[1] == opaque[1] && blob[2] == opaque[2],
                     "Retry bytes changed");
             ids += id.front();
@@ -143,15 +90,11 @@ void verifyUploadRetries(const fs::path& path)
     try { store.record(failed, false, opaque); } catch (const std::runtime_error&) { rolledBack = true; }
     require(rolledBack && store.recent(4).empty(), "Failed retry save committed an incomplete attempt");
     const auto key = std::string(32, 'f');
-    store.createUploadVault(Data::retry, key);
-    rolledBack = false;
-    try { store.record(failed, false, opaque, true, opaque); } catch (const std::runtime_error&) { rolledBack = true; }
-    require(rolledBack && remaining().empty() && store.recent(4).empty(), "Report and retry did not roll back together");
-    store.createUploadVault(Data::report, std::string(32,'d'));
-    require(store.record(failed, false, opaque, true, opaque).inserted &&
-            store.record(cancelled, false, opaque, true, opaque).inserted &&
+    store.createUploadVault(key);
+    require(store.record(failed, false, opaque).inserted &&
+            store.record(cancelled, false, opaque).inserted &&
             !store.record(failed, false, {opaque, 1}).inserted && remaining().size() == 2 &&
-            store.uploadVault(Data::retry).keyId == key && !store.uploadVault(Data::retry).empty, "Failed to retain individual attempts");
+            store.uploadVault().keyId == key && !store.uploadVault().empty, "Failed to retain individual attempts");
     const auto restored = TransferStore{path}.recent(4);
     require(restored.size() == 2 && restored.front().origin == DownloadOrigin::folder &&
             restored.back().origin == DownloadOrigin::unknown, "Folder type changed after reopening history");
@@ -160,20 +103,12 @@ void verifyUploadRetries(const fs::path& path)
     require(remaining().size() == 2, "Download dismissal erased uploads");
     store.dismissResults(Direction::upload, Outcome::cancelled);
     require(remaining() == "1" && store.recent(4).size() == 1, "Cancel filter removed the wrong retry");
-    unsigned reports = 0;
-    store.visitUploadData(Data::report, [&](auto id, auto blob) {
-        ++reports;
-        require(id == failed.transferId && blob.size() == sizeof(opaque), "Report matched the wrong result");
-    });
-    require(reports == 1, "Report lost or retained after dismissal");
-    require(store.dismissResult(failed.transferId) && store.uploadVault(Data::retry).empty, "Retry survived single dismissal");
+    require(store.dismissResult(failed.transferId) && store.uploadVault().empty, "Retry survived single dismissal");
     failed.transferId.back() = 'a';
     require(store.record(failed, false, opaque).inserted, "Cannot save new retry");
     store.dismissResults();
-    require(store.uploadVault(Data::report).empty, "Report survived dismissal");
-    store.removeEmptyUploadVault(Data::report, std::string(32,'d'));
-    store.removeEmptyUploadVault(Data::retry, key);
-    require(store.uploadVault(Data::retry).keyId.empty() && remaining().empty(), "Retry survived bulk dismissal");
+    store.removeEmptyUploadVault(key);
+    require(store.uploadVault().keyId.empty() && remaining().empty(), "Retry survived bulk dismissal");
     std::cout << "Retry archive: rollback, replay, independent history and filtered cleanup passed\n";
 }
 
@@ -217,72 +152,6 @@ void verifyFrozen(const fs::path& filename)
     rows = reopened.downloads();
     require(rows[0].schedule == DownloadSchedule{false, true} && rows[1].schedule.frozen &&
             rows[2].schedule.held, "Batch release changed priority, a later arrival or a manual hold");
-}
-
-void verifyEncryptedUsage(const fs::path& path)
-{
-    using Data = TransferStore::UploadData;
-    { TransferStore initial(path); }
-    const auto file = path.u8string();
-    sqlite3* raw = nullptr;
-    const auto rc = sqlite3_open_v2(reinterpret_cast<const char*>(file.c_str()), &raw,
-                                    SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr);
-    std::unique_ptr<sqlite3, decltype(&sqlite3_close)> observer(raw, &sqlite3_close);
-    const auto sql = [&](const char* command) {
-        require(sqlite3_exec(raw, command, nullptr, nullptr, nullptr) == SQLITE_OK, "Cannot stage usage test");
-    };
-    require(rc == SQLITE_OK, "Cannot open usage test");
-    // Simulate an existing profile without a usage summary.
-    sql("DROP TRIGGER usage_upload_report_insert; DROP TRIGGER usage_upload_report_delete;"
-        "DROP TRIGGER usage_upload_report_update; DELETE FROM blob_usage WHERE name='upload_report';"
-        "BEGIN; WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<9998) "
-        "INSERT INTO terminal_transfer(transfer_id,finished_at,direction,outcome,bytes,file_name) "
-        "SELECT printf('%032x',i),10,1,0,10,'test.bin' FROM n;"
-        "INSERT INTO upload_report SELECT transfer_id,zeroblob(128) FROM terminal_transfer; COMMIT;");
-    TransferStore db(path);
-    db.createUploadVault(Data::report, std::string(32,'d'));
-    db.createUploadVault(Data::retry, std::string(32,'e'));
-    const auto now = std::chrono::sys_seconds{202s};
-    const std::byte opaque[]{std::byte{1}, std::byte{2}};
-    const HistoryEntry retry{std::string(32,'a'), now, Direction::upload, Outcome::failed, 0, "part.bin"};
-    const HistoryEntry second{std::string(32,'b'), now, Direction::upload, Outcome::completed, 2, "part.bin"};
-    const HistoryEntry last{std::string(32,'c'), now, Direction::upload, Outcome::completed, 2, "part.bin"};
-    require(db.record(retry, false, opaque, true, opaque).inserted &&
-            db.record(second, false, {}, true, opaque).inserted, "Cannot fill report storage");
-    const auto start = std::chrono::steady_clock::now();
-    for (int i = 0; i < 32; ++i) {
-        bool full = false;
-        try { db.record(last, false, {}, true, opaque); } catch (const std::runtime_error&) { full = true; }
-        require(full && !db.hasUploadResult(last.transferId), "Over-limit insert partially committed");
-    }
-    const auto elapsed = std::chrono::steady_clock::now() - start;
-    std::cout << "History: 32 full report checks in "
-              << std::chrono::duration_cast<std::chrono::microseconds>(elapsed).count() << " us\n";
-    const std::string drop[]{second.transferId};
-    db.clearUploadReport(drop);
-    require(db.record(last, false, {}, true, opaque).inserted, "Removed report did not free capacity");
-    const auto checkUsage = [&] {
-        sqlite3_stmt* statement = nullptr;
-        const auto code = sqlite3_prepare_v2(raw,
-            "SELECT count(*) FROM blob_usage WHERE "
-            "(name='upload_report' AND items=(SELECT count(*) FROM upload_report) AND "
-            "bytes=(SELECT coalesce(sum(length(data)),0) FROM upload_report)) OR "
-            "(name='upload_retry' AND items=(SELECT count(*) FROM upload_retry) AND "
-            "bytes=(SELECT coalesce(sum(length(data)),0) FROM upload_retry))", -1, &statement, nullptr);
-        std::unique_ptr<sqlite3_stmt, decltype(&sqlite3_finalize)> result(statement, &sqlite3_finalize);
-        require(code == SQLITE_OK && sqlite3_step(statement) == SQLITE_ROW && sqlite3_column_int(statement, 0) == 2,
-                "Stored usage does not match encrypted data");
-    };
-    checkUsage();
-    sql("BEGIN; UPDATE upload_report SET data=zeroblob(55) WHERE transfer_id LIKE 'a%';"
-        "DELETE FROM upload_retry; ROLLBACK;");
-    checkUsage();
-    sql("PRAGMA foreign_keys=ON; UPDATE upload_report SET data=zeroblob(55) WHERE transfer_id LIKE 'a%'");
-    checkUsage();
-    sql("DELETE FROM terminal_transfer WHERE transfer_id LIKE 'a%'");
-    checkUsage();
-    { TransferStore reopened(path); }
-    checkUsage();
 }
 
 void verifyCancelledBatch(const fs::path& path)
@@ -788,13 +657,11 @@ int main()
         verifyPartialRecovery(scratch.path / "partials.sqlite");
         verifyReplacement(scratch.path / "replacement.sqlite");
         verifyFrozen(scratch.path / "frozen.sqlite");
-        verifyEncryptedUsage(scratch.path / "usage.sqlite");
         verifyCancelledBatch(scratch.path / "cancel.sqlite");
         verifyLifecycle(scratch.path / "stress.sqlite");
         verifyPages(scratch.path / "pages.sqlite");
         verifyHistory(scratch.path / "history.sqlite");
         verifyUploadRetries(scratch.path / "retries.sqlite");
-        verifyReportRemoval(scratch.path / "report-removal.sqlite");
         verifyLegacyUpgrade(scratch.path / "legacy.sqlite");
         verifyRouteUpgrade(scratch.path / "legacy-route.sqlite");
 #ifndef _WIN32

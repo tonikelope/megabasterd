@@ -1624,10 +1624,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Створювати мініатюри зображень і відео під час передавання</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Зберігати шляхи, облікові записи й повідомлення нових вивантажень у зашифрованому вигляді</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Покажіть іконку в системовому тарілку</translation>
         </message>
@@ -1931,30 +1927,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Чисті завершені переведення і збереження історії</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Звіт про вивантаження</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Додати публічні посилання</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Очистити звіт</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Не вдалося очистити звіт про вивантаження.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Очистити показаний звіт? Історію, можливість повторної спроби та файли буде збережено.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Не вдалося зберегти звіт про вивантаження.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Перенос закінчився.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Не вдалося зберегти відомості про вивантаження.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Повторити спробу можна лише в цьому сеансі.</translation>
         </message>
@@ -3299,10 +3267,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Ще один вікно MegaBasterd2 відкрив переведену чергу.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Не вдалося відновити деякі відомості про вивантаження.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Завантажити метадані у форматі TXT · Метадані відео</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Зберігати шляхи, облікові записи й повідомлення нових вивантажень у зашифрованому вигляді</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

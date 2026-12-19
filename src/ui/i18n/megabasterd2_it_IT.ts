@@ -1624,10 +1624,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Crea miniature di immagini e video durante il caricamento</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Salva percorsi, account e messaggi dei nuovi caricamenti in forma cifrata</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Visualizza l' icona nel vassoio del sistema</translation>
         </message>
@@ -1931,30 +1927,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Trasferimenti chiari e storico</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Report dei caricamenti</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Includi link pubblici</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Svuota rapporto</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Impossibile svuotare il rapporto dei caricamenti.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Svuotare il rapporto visualizzato? La cronologia, la possibilità di riprovare e i file verranno conservati.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Impossibile salvare il report dei caricamenti.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Il trasferimento è finito.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Impossibile salvare i dettagli del caricamento.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Puoi riprovare solo in questa sessione.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Un'altra finestra MegaBasterd2 ha questa coda di trasferimento aperta.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Impossibile ripristinare alcuni dettagli dei caricamenti.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Carica metadati in formato TXT · Metadati del video</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Salva percorsi, account e messaggi dei nuovi caricamenti in forma cifrata</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

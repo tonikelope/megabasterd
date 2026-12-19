@@ -25,7 +25,7 @@ std::string nativeKey(CredentialId id) {
         return std::string("routes:").append(id.opaqueId);
     case CredentialKind::automation:
         return std::string("action:").append(id.opaqueId);
-    case CredentialKind::uploadReport:
+    case CredentialKind::legacyUploadDetails:
         return std::string("report:").append(id.opaqueId);
     case CredentialKind::uploadRetry:
         return std::string("retry:").append(id.opaqueId);

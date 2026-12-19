@@ -1624,10 +1624,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Luo kuvien ja videoiden pikkukuvat lähetyksen aikana</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Tallenna uusien lähetysten polut, tilit ja viestit salattuina</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Näytä ikona järjestelmälaatikossa</translation>
         </message>
@@ -1931,30 +1927,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Selkeät ja valmiit siirrot ja historiaa</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Lähetysraportti</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Sisällytä julkiset linkit</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Tyhjennä raportti</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Lähetysraporttia ei voitu tyhjentää.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Tyhjennetäänkö näytössä oleva raportti? Historia, uudelleenyritykset ja tiedostot säilyvät.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Lähetysraportin tallentaminen epäonnistui.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Siirto päättyi.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Lähetystietoja ei voitu tallentaa.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Voit yrittää uudelleen vain tämän istunnon aikana.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Toinen ikkuno MegaBasterd2 on avautunut.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Kaikkia lähetystietoja ei voitu palauttaa.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Lähetä metatiedot TXT-tiedostona · Videon metatiedot</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Tallenna uusien lähetysten polut, tilit ja viestit salattuina</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

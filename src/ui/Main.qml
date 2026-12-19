@@ -1065,7 +1065,7 @@ ApplicationWindow {
                     symbol: "copy"
                     text: qsTranslate("QueueView", "Copy original link")
                     onClicked: {
-                        window.transferController.copyReport(originalLink.text)
+                        window.transferController.copyText(originalLink.text)
                         historySource.close()
                     }
                 }
@@ -3774,17 +3774,6 @@ ApplicationWindow {
                                         text: qsTranslate("UploadOptions", "Upload metadata as TXT")
                                         checked: window.preferences.uploadMetadata
                                         onToggled: window.preferences.uploadMetadata = checked
-                                    }
-                                    AppSwitch {
-                                        objectName: "rememberUploadDetails"
-                                        helpText: qsTranslate("SettingsHelp", "Keep encrypted upload details for later review in history.")
-                                        colors: theme
-                                        wrapLabel: true
-                                        Layout.fillWidth: true
-                                        Layout.minimumWidth: 0
-                                        text: qsTr("Save paths, accounts and messages for new uploads (encrypted)")
-                                        checked: window.preferences.rememberUploadDetails
-                                        onToggled: window.preferences.rememberUploadDetails = checked
                                     }
                                 }
                             }

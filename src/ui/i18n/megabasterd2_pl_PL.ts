@@ -1624,10 +1624,6 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
             <translation>Twórz miniatury obrazów i filmów podczas wysyłania</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Zapisuj zaszyfrowane ścieżki, konta i komunikaty dla nowych wysyłek</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Wyświetlać ikonę w tablice systemu</translation>
         </message>
@@ -1931,30 +1927,6 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Wyjaśnij gotowe transfery i zachowaj historię</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Raport z przesyłania</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Dołącz linki publiczne</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Wyczyść raport</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Nie udało się wyczyścić raportu wysyłania.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Wyczyścić wyświetlany raport? Historia, możliwość ponowienia i pliki zostaną zachowane.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Nie udało się zapisać raportu z przesyłania.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
             <translation>Przeniesienie się skończyło.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Nie udało się zapisać szczegółów wysyłania.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Możesz spróbować ponownie tylko w tej sesji.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Kolejne okno MegaBasterd2 otwiera kolejkę przeniesienia.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Nie udało się przywrócić niektórych szczegółów wysyłania.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Prześlij metadane jako TXT · Metadane filmu</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Zapisuj zaszyfrowane ścieżki, konta i komunikaty dla nowych wysyłek</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

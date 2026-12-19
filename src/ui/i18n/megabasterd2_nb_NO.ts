@@ -1624,10 +1624,6 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Lag miniatyrbilder av bilder og videoer ved opplasting</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Lagre stier, kontoer og meldinger for nye opplastinger (kryptert)</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Visa ikon i systembakken</translation>
         </message>
@@ -1931,30 +1927,6 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Klar ferdige overføringer og beholde historie</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Opplastingsrapport</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Ta med offentlige lenker</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Tøm rapport</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Kunne ikke tømme opplastingsrapporten.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Vil du tømme rapporten som vises? Historikk, muligheten til å prøve på nytt og filer beholdes.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Kunne ikke lagre opplastingsrapporten.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Overføringen er avklart.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Opplastingsdetaljene kunne ikke lagres.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Du kan bare prøve på nytt i denne økten.</translation>
         </message>
@@ -3299,10 +3267,6 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Et annet MegaBasterd2-vindu har denne overføring kø åpen.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Noen opplastingsdetaljer kunne ikke gjenopprettes.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Last opp metadata som TXT · Videometadata</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Lagre stier, kontoer og meldinger for nye opplastinger (kryptert)</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

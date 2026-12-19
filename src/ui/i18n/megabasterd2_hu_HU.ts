@@ -1624,10 +1624,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Bélyegképek készítése képek és videók feltöltésekor</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Az új feltöltések útvonalainak, fiókjainak és üzeneteinek titkosított mentése</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>A rendszer táblázatban megjelenítendő jelképet</translation>
         </message>
@@ -1931,30 +1927,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>A kész átruházások tisztázása és a történelem megőrzése</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Feltöltési jelentés</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Nyilvános hivatkozások hozzáadása</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Jelentés ürítése</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Nem sikerült kiüríteni a feltöltési jelentést.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Kiüríti a megjelenített jelentést? Az előzmények, az újrapróbálkozási lehetőségek és a fájlok megmaradnak.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Nem sikerült menteni a feltöltési jelentést.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>A szállítás lejárt.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>A feltöltés adatai nem menthetők.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Csak ebben a munkamenetben próbálkozhatsz újra.</translation>
         </message>
@@ -3299,10 +3267,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Egy másik MegaBasterd2-es ablakban nyitva van a átviteli sor.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Egyes feltöltési adatok nem állíthatók vissza.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Metaadatok feltöltése TXT-fájlként · Videó metaadatai</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Az új feltöltések útvonalainak, fiókjainak és üzeneteinek titkosított mentése</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

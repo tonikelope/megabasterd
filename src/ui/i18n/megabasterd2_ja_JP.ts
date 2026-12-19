@@ -1624,10 +1624,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>アップロード時に画像と動画のサムネイルを作成</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>新しいアップロードのパス、アカウント、メッセージを暗号化して保存</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>システムトレイでアイコンを表示する</translation>
         </message>
@@ -1931,30 +1927,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>完成した移転を明確にし,歴史を保存する</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>アップロードレポート</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>公開リンクを含める</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>レポートを消去</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>アップロードレポートを消去できませんでした。</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>表示中のレポートを消去しますか？履歴とファイルは保持され、再試行も引き続き可能です。</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>アップロードレポートを保存できませんでした。</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>移転は終了しました</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>アップロードの詳細を保存できませんでした。</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>再試行できるのはこのセッション中のみです。</translation>
         </message>
@@ -3299,10 +3267,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>もう1つのMegaBasterd2ウィンドウで この転送列が開いている.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>アップロードの詳細を一部復元できませんでした。</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>メタデータを TXT 形式でアップロード · 動画のメタデータ</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>新しいアップロードのパス、アカウント、メッセージを暗号化して保存</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

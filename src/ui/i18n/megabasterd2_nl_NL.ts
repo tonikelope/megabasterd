@@ -1624,10 +1624,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Miniaturen van afbeeldingen en video’s maken bij het uploaden</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Paden, accounts en berichten voor nieuwe uploads versleuteld opslaan</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Vertoon icoon in systeembak</translation>
         </message>
@@ -1931,30 +1927,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Verklaring van de afgeronde overdrachten en het bewaren van de geschiedenis</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Uploadrapport</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Openbare links opnemen</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Rapport wissen</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Het uploadrapport kon niet worden gewist.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Het getoonde rapport wissen? De geschiedenis, de mogelijkheid om het opnieuw te proberen en de bestanden blijven behouden.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Het uploadrapport kon niet worden opgeslagen.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>De overdracht is afgerond.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>De uploadgegevens konden niet worden opgeslagen.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Je kunt het alleen tijdens deze sessie opnieuw proberen.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Een ander MegaBasterd2-venster heeft deze overdrachtsreeks open.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Sommige uploadgegevens konden niet worden hersteld.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Metagegevens uploaden als TXT · Videometagegevens</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Paden, accounts en berichten voor nieuwe uploads versleuteld opslaan</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

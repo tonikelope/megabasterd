@@ -67,18 +67,6 @@ struct UploadRetries {
     static bool purgeEmpty(persistence::TransferStore& store);
 };
 
-// An opt-in report is a display snapshot only. It never contains an UploadLink
-// or a runnable job, and its credential is independent of the retry archive.
-struct UploadReports {
-    std::map<std::string, std::shared_ptr<const UploadSummary>, std::less<>> records;
-    bool complete = true;
-    static UploadReports load(persistence::TransferStore& store,
-                              const std::vector<persistence::HistoryEntry>& visible);
-    static QByteArray seal(persistence::TransferStore& store, const persistence::HistoryEntry& entry,
-                           const UploadSummary& summary);
-    static bool purgeEmpty(persistence::TransferStore& store);
-};
-
 struct SplitDraft {
     std::map<std::filesystem::path, std::string> versions;
     std::vector<UploadRecord> records;

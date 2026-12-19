@@ -1624,10 +1624,6 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Créer des miniatures pour les images et vidéos à l’envoi</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Chiffrer et enregistrer les chemins, comptes et messages des nouveaux envois</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Afficher l' icône dans le plateau système</translation>
         </message>
@@ -1931,30 +1927,6 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Les transferts terminés sont clairs et conservent l'historique</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Rapport des envois</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Inclure les liens publics</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Vider le rapport</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Impossible de vider le rapport des envois.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Vider le rapport affiché ? L’historique, les possibilités de réessai et les fichiers seront conservés.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Impossible d’enregistrer le rapport des envois.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Le transfert est terminé.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Les informations sur l’envoi n’ont pas pu être enregistrées.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Vous ne pouvez réessayer que pendant cette session.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Une autre fenêtre MegaBasterd2 a cette queue de transfert ouverte.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Certaines informations sur les envois n’ont pas pu être restaurées.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Envoyer les métadonnées au format TXT · Métadonnées vidéo</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Chiffrer et enregistrer les chemins, comptes et messages des nouveaux envois</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

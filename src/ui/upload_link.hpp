@@ -13,8 +13,7 @@ namespace mb2::desktop {
 struct UploadSummary {
     QString localPath, destination, account, handle;
     qint64 bytes = -1;
-    QString diagnostic{};
-    quint64 identity = 0; // Runtime only, kept out of the encrypted report format.
+    quint64 identity = 0;
     std::shared_ptr<const mega_service::UploadVideo> video{};
     bool folder = false;
 };

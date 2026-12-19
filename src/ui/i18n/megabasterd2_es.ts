@@ -1624,10 +1624,6 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <translation>Crear miniaturas al subir imágenes y vídeos</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Guardar cifrados los datos de las nuevas subidas (rutas, cuentas y mensajes)</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Mostrar el icono en la bandeja del sistema</translation>
         </message>
@@ -1931,30 +1927,6 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Limpiar finalizadas y conservar el historial</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Informe de subidas</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Incluir enlaces públicos</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Vaciar informe</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>No se ha podido vaciar el informe de subidas.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>¿Vaciar el informe que estás viendo? Se conservarán el historial, los reintentos y los archivos.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>No se ha podido guardar el informe de subidas.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3265,10 +3237,6 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <translation>Se agotó el tiempo de espera de la transferencia.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>No se han podido guardar los detalles de la subida.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Solo puedes reintentar la subida en esta sesión.</translation>
         </message>
@@ -3307,10 +3275,6 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Otra ventana de MegaBasterd2 tiene abierta esta cola de transferencias.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>No se han podido recuperar algunos detalles de las subidas.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Añade a la subida un archivo de texto con los datos del contenido multimedia.</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Guarda cifrados los detalles de las subidas para consultarlos en el historial.</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

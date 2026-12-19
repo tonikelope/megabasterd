@@ -54,7 +54,6 @@ struct HistoryEntry {
     DownloadOrigin origin = DownloadOrigin::unknown;
     FileAction fileAction = FileAction::none;
     FileStatus fileStatus = FileStatus::success;
-    bool reportCleared = false;
     bool historyRemoved = false;
     bool retryableDownload = false;
 };
@@ -121,9 +120,6 @@ struct PartialCleanup {
 // Use one handle per owning worker. The credential vault owns links, keyed by transfer ID.
 class TransferStore {
 public:
-    // Per encrypted detail, including an optional compressed video report.
-    // The total report budget remains 64 MiB.
-    static constexpr int maxUploadReport = 3 * 1024 * 1024;
     explicit TransferStore(const std::filesystem::path& database);
     ~TransferStore();
 
@@ -145,16 +141,14 @@ public:
     std::vector<RecordedHistory> recordCancelledDownloads(std::span<const HistoryEntry> entries, bool retainPartial);
     void recordFileOperations(std::span<const HistoryEntry> entries);
     RecordedHistory record(const HistoryEntry& entry, bool retainLink = false,
-                           std::span<const std::byte> encryptedRetry = {}, bool retainPartial = true,
-                           std::span<const std::byte> encryptedReport = {});
+                           std::span<const std::byte> encryptedRetry = {}, bool retainPartial = true);
 
-    // Keep reports independent of restart manifests. A report can never authorize a retry.
-    enum class UploadData { retry, report };
     struct UploadVault { std::string keyId; bool empty; };
-    UploadVault uploadVault(UploadData kind) const;
-    void createUploadVault(UploadData kind, std::string_view keyId);
-    void removeEmptyUploadVault(UploadData kind, std::string_view keyId);
-    void visitUploadData(UploadData kind,
+    UploadVault uploadVault() const;
+    void retireLegacyDetails(const std::function<bool(std::string_view)>& eraseKey);
+    void createUploadVault(std::string_view keyId);
+    void removeEmptyUploadVault(std::string_view keyId);
+    void visitUploadData(
         const std::function<void(std::string_view, std::span<const std::byte>)>& visit) const;
     std::vector<std::string> dismissedLinks() const;
     void forgetLink(std::string_view id);
@@ -164,12 +158,10 @@ public:
     std::vector<std::string> olderLinkIds(HistoryCursor before) const;
     std::vector<HistoryEntry> visibleResults(std::optional<Direction> direction = {}) const;
     bool hasUploadResult(std::string_view id) const;
-    // Clear exactly the report the user saw. History can still own an upload retry.
-    void clearUploadReport(std::span<const std::string> ids);
     void dismissResults(std::optional<Direction> direction = {}, std::optional<Outcome> outcome = {});
     bool dismissResult(std::string_view id);
     // When History is the only view of finished downloads, their retry data
-    // has no remaining owner after removal. Upload reports stay independent.
+    // has no remaining owner after removal.
     enum class DownloadRetention { keepForQueue, removeWithHistory };
     bool removeHistory(std::string_view id, DownloadRetention downloads = DownloadRetention::keepForQueue);
     void clearHistory(DownloadRetention downloads = DownloadRetention::keepForQueue);
@@ -201,8 +193,7 @@ public:
 
 private:
     RecordedHistory recordInTransaction(const HistoryEntry& entry, bool retainLink,
-                                        std::span<const std::byte> encryptedRetry, bool retainPartial,
-                                        std::span<const std::byte> encryptedReport);
+                                        std::span<const std::byte> encryptedRetry, bool retainPartial);
     class Database;
     std::unique_ptr<Database> database_;
 };

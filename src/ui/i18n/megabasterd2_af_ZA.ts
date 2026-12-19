@@ -1624,10 +1624,6 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Skep duimnaels vir prente en video’s tydens oplaai</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Stoor paaie, rekeninge en boodskappe vir nuwe oplaaie (geënkripteer)</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Wys ikoon in die stelselbak</translation>
         </message>
@@ -1931,30 +1927,6 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Maak klaar oordragte en hou geskiedenis</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Oplaaiverslag</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Sluit openbare skakels in</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Maak verslag skoon</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Kon nie die oplaaiverslag skoonmaak nie.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Maak die vertoonde verslag skoon? Geskiedenis, herprobeeropsies en lêers bly behoue.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Die oplaaiverslag kon nie gestoor word nie.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Die oordrag is uitgestel.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Die oplaaibesonderhede kon nie gestoor word nie.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Jy kan net in hierdie sessie weer probeer.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Nog 'n MegaBasterd2 venster het hierdie oordrag ry oop.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Sommige oplaaibesonderhede kon nie herstel word nie.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Laai metadata as TXT op · Videometadata</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Stoor paaie, rekeninge en boodskappe vir nuwe oplaaie (geënkripteer)</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

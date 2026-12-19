@@ -7,7 +7,7 @@
 
 namespace mb2::platform {
 
-enum class CredentialKind { megaSession, proxyCredential, transferLink, importedAccount, accountCache, uploadQueue, serviceProxy, uploadRetry, uploadReport, automation };
+enum class CredentialKind { megaSession, proxyCredential, transferLink, importedAccount, accountCache, uploadQueue, serviceProxy, uploadRetry, legacyUploadDetails, automation };
 
 struct CredentialId {
     CredentialKind kind;

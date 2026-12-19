@@ -115,7 +115,7 @@ DesktopPreferences::DesktopPreferences(QString iniFile, QObject* parent)
     exitAfterTransfers_ = settings->value(QStringLiteral("desktop/exitAfterTransfers"), false).toBool();
     keepCrypterParts_ = settings->value(QStringLiteral("desktop/keepCrypterParts"), true).toBool();
     uploadMetadata_ = settings->value(QStringLiteral("desktop/uploadMetadata"), false).toBool();
-    rememberUploadDetails_ = settings->value(QStringLiteral("desktop/rememberUploadDetails"), false).toBool();
+    settings->remove(QStringLiteral("desktop/rememberUploadDetails"));
     watchPath_ = settings->value(QStringLiteral("desktop/watchPath")).toString();
     watchInterval_ = std::clamp(settings->value(QStringLiteral("desktop/watchSeconds"), 30).toInt(), 5, 3600);
     watchEnabled_ = !watchPath_.isEmpty() && settings->value(QStringLiteral("desktop/watchEnabled"), false).toBool();
@@ -480,13 +480,6 @@ void DesktopPreferences::setUploadMetadata(bool enabled)
     emit uploadMetadataChanged();
 }
 
-void DesktopPreferences::setRememberUploadDetails(bool enabled)
-{
-    if (enabled == rememberUploadDetails_) return;
-    rememberUploadDetails_ = enabled;
-    save(QStringLiteral("desktop/rememberUploadDetails"), enabled);
-    emit rememberUploadDetailsChanged();
-}
 
 void DesktopPreferences::setUploadSlots(int value)
 {
@@ -546,7 +539,6 @@ void DesktopPreferences::restoreGeneralDefaults()
     save(QStringLiteral("desktop/watchPath"), QString{});
     emit watchChanged();
     setExitAfterTransfers(false);
-    setRememberUploadDetails(false);
     setCopyNotifications(true);
     setTransferNotifications(true);
     setTrayEnabled(true);
@@ -635,7 +627,6 @@ bool DesktopPreferences::exportSettings(const QUrl& target, QObject* proxyContro
                                {"exitAfterTransfers", exitAfterTransfers_},
                                {"keepCrypterParts", keepCrypterParts_},
                                {"uploadMetadata", uploadMetadata_},
-                               {"rememberUploadDetails", rememberUploadDetails_},
                                {"downloadFolder", destination_},
                                {"temporaryFolder", temporaryFolder_},
                                {"watchPath", watchPath_}, {"watchSeconds", watchInterval_},
@@ -739,7 +730,6 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     if (ui.contains("exitAfterTransfers") && !ui.value("exitAfterTransfers").isBool()) return false;
     if (ui.contains("keepCrypterParts") && !ui.value("keepCrypterParts").isBool()) return false;
     if (ui.contains("uploadMetadata") && !ui.value("uploadMetadata").isBool()) return false;
-    if (ui.contains("rememberUploadDetails") && !ui.value("rememberUploadDetails").isBool()) return false;
     const auto uploadSlots = ui.value("uploadSlots").toInt(-1);
     if (uploadSlots < 1 || uploadSlots > 20) return false;
     const auto temporary = ui.value("temporaryFolder").toString();
@@ -795,7 +785,6 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     setExitAfterTransfers(ui.value("exitAfterTransfers").toBool(false));
     setKeepCrypterParts(ui.value("keepCrypterParts").toBool(true));
     setUploadMetadata(ui.value("uploadMetadata").toBool(false));
-    setRememberUploadDetails(ui.value("rememberUploadDetails").toBool(false));
     // A profile copied from another machine can name a directory that is absent here.
     if (temporary.isEmpty()) resetTemporaryFolder();
     else setTemporaryFolder(QUrl::fromLocalFile(temporary));

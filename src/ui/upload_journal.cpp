@@ -301,143 +301,49 @@ platform::Secret uploadKey(platform::CredentialId id, bool empty)
     require(current.status == CredentialStatus::success && current.secret.bytes().size() == crypto_secretbox_KEYBYTES);
     return std::move(current.secret);
 }
-using Data = persistence::TransferStore::UploadData;
-
-platform::CredentialKind credentialKind(Data kind)
-{
-    return kind == Data::retry ? platform::CredentialKind::uploadRetry : platform::CredentialKind::uploadReport;
-}
-
-platform::Secret archiveKey(persistence::TransferStore& store, Data kind)
+platform::Secret archiveKey(persistence::TransferStore& store)
 {
     require(sodium_init() >= 0);
-    auto vault = store.uploadVault(kind);
+    auto vault = store.uploadVault();
     if (vault.keyId.empty()) {
         vault.keyId = QUuid::createUuid().toRfc4122().toHex().toStdString();
-        store.createUploadVault(kind, vault.keyId);
+        store.createUploadVault(vault.keyId);
     }
-    return uploadKey({credentialKind(kind), vault.keyId}, vault.empty);
+    return uploadKey({platform::CredentialKind::uploadRetry, vault.keyId}, vault.empty);
 }
 
-bool purgeArchive(persistence::TransferStore& store, Data kind)
+bool purgeArchive(persistence::TransferStore& store)
 {
     try {
-        const auto vault = store.uploadVault(kind);
+        const auto vault = store.uploadVault();
         if (!vault.empty || vault.keyId.empty()) return true;
-        const platform::CredentialId id{credentialKind(kind), vault.keyId};
+        const platform::CredentialId id{platform::CredentialKind::uploadRetry, vault.keyId};
         const auto status = platform::eraseCredential(id);
         if (status != platform::CredentialStatus::success && status != platform::CredentialStatus::notFound) return false;
         if (platform::readCredential(id).status != platform::CredentialStatus::notFound) return false;
-        store.removeEmptyUploadVault(kind, vault.keyId);
+        store.removeEmptyUploadVault(vault.keyId);
         return true;
     } catch (const std::exception&) { return false; }
 }
 
-constexpr quint32 reportTag = 0x4d425401;
-
-bool validSummary(const UploadSummary& s)
-{
-    // Do not turn a remote import URL or a raw service response into report text.
-    for (const auto* field : {&s.localPath, &s.destination, &s.account, &s.handle, &s.diagnostic}) {
-        if (field->contains(QChar::Null) || field->contains(QStringLiteral("://")) ||
-            field->contains(QStringLiteral("mega.nz/"), Qt::CaseInsensitive) ||
-            field->contains(QStringLiteral("mega.io/"), Qt::CaseInsensitive) ||
-            field->contains(QStringLiteral("mega.app/"), Qt::CaseInsensitive)) return false;
-    }
-    return s.bytes >= -1 && s.account.size() <= 320 && s.handle.size() <= 64 && s.diagnostic.size() <= 4096;
-}
 } // namespace
 
 QByteArray UploadRetries::seal(persistence::TransferStore& store, const std::string& id, const SavedUpload& record)
 {
-    const auto key = archiveKey(store, Data::retry);
+    const auto key = archiveKey(store);
     return pack(record, QByteArray::fromStdString(id), reinterpret_cast<const unsigned char*>(key.bytes().data()));
 }
 
 bool UploadRetries::purgeEmpty(persistence::TransferStore& store)
 {
-    return purgeArchive(store, Data::retry);
-}
-
-bool UploadReports::purgeEmpty(persistence::TransferStore& store)
-{
-    return purgeArchive(store, Data::report);
-}
-
-QByteArray UploadReports::seal(persistence::TransferStore& store, const persistence::HistoryEntry& entry,
-                               const UploadSummary& summary)
-{
-    require(entry.direction == persistence::Direction::upload && validSummary(summary));
-    Buffer clear;
-    QDataStream out(&clear.data, QIODevice::WriteOnly);
-    out.setVersion(QDataStream::Qt_6_0);
-    out << reportTag << QByteArray::fromStdString(entry.transferId) << QByteArray::fromStdString(entry.fileName)
-        << quint8(entry.outcome) << qint64(entry.finishedAt.time_since_epoch().count()) << qint64(entry.bytes)
-        << summary.localPath << summary.destination << summary.account << summary.handle
-        << summary.bytes << summary.diagnostic;
-    writeVideo(out, summary.video);
-    require(out.status() == QDataStream::Ok && clear.data.size() <= persistence::TransferStore::maxUploadReport - nonceBytes - tagBytes);
-    const auto key = archiveKey(store, Data::report);
-    return sealBuffer(clear, reinterpret_cast<const unsigned char*>(key.bytes().data()));
-}
-
-UploadReports UploadReports::load(persistence::TransferStore& store,
-                                  const std::vector<persistence::HistoryEntry>& visible)
-{
-    UploadReports reports;
-    try {
-        const auto vault = store.uploadVault(Data::report);
-        if (vault.empty) {
-            // No records need decrypting. An offline keyring can delay cleanup
-            // of the marker without preventing restoration of the transfer list.
-            if (!vault.keyId.empty()) (void)purgeEmpty(store);
-            return reports;
-        }
-        require(sodium_init() >= 0);
-        const auto key = uploadKey({credentialKind(Data::report), vault.keyId}, false);
-        std::map<std::string_view, const persistence::HistoryEntry*> expected;
-        for (const auto& entry : visible)
-            if (entry.direction == persistence::Direction::upload) expected.emplace(entry.transferId, &entry);
-        store.visitUploadData(Data::report, [&](std::string_view id, std::span<const std::byte> data) {
-            try {
-                const auto& entry = *expected.at(id);
-                require(data.size() > nonceBytes + tagBytes);
-                const auto* blob = reinterpret_cast<const unsigned char*>(data.data());
-                Buffer clear;
-                clear.data.resize(data.size() - nonceBytes - tagBytes);
-                require(!crypto_secretbox_open_easy(clear.raw(), blob + nonceBytes, data.size() - nonceBytes, blob,
-                        reinterpret_cast<const unsigned char*>(key.bytes().data())));
-                QDataStream in(clear.data);
-                in.setVersion(QDataStream::Qt_6_0);
-                quint32 tag{};
-                QByteArray uuid, file;
-                quint8 outcome{};
-                qint64 timestamp{}, bytes{};
-                auto summary = std::make_shared<UploadSummary>();
-                in >> tag >> uuid >> file >> outcome >> timestamp >> bytes
-                   >> summary->localPath >> summary->destination >> summary->account >> summary->handle
-                   >> summary->bytes >> summary->diagnostic;
-                if (!in.atEnd()) {
-                    quint32 extra = 0;
-                    in >> extra;
-                    require(extra == videoTag);
-                    summary->video = readVideo(in);
-                }
-                require(in.status() == QDataStream::Ok && in.atEnd() && tag == reportTag && view(uuid) == id &&
-                        view(file) == entry.fileName && outcome == quint8(entry.outcome) && bytes == entry.bytes &&
-                        timestamp == entry.finishedAt.time_since_epoch().count() && validSummary(*summary));
-                reports.records.emplace(id, std::move(summary));
-            } catch (const std::exception&) { reports.complete = false; }
-        });
-    } catch (const std::exception&) { reports.complete = false; }
-    return reports;
+    return purgeArchive(store);
 }
 
 UploadRetries UploadRetries::load(persistence::TransferStore& store)
 {
     UploadRetries retries;
     try {
-        const auto vault = store.uploadVault(Data::retry);
+        const auto vault = store.uploadVault();
         if (vault.empty) {
             // No records need decrypting. An offline keyring can delay cleanup
             // of the marker without preventing restoration of the transfer list.
@@ -446,7 +352,7 @@ UploadRetries UploadRetries::load(persistence::TransferStore& store)
         }
         require(sodium_init() >= 0);
         const auto key = uploadKey({platform::CredentialKind::uploadRetry, vault.keyId}, false);
-        store.visitUploadData(Data::retry, [&](std::string_view id, std::span<const std::byte> data) {
+        store.visitUploadData([&](std::string_view id, std::span<const std::byte> data) {
             try {
                 auto record = unpack(QByteArray(id.data(), static_cast<qsizetype>(id.size())),
                     reinterpret_cast<const unsigned char*>(data.data()), static_cast<int>(data.size()), false,

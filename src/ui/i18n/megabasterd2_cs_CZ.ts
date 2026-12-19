@@ -1624,10 +1624,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Vytvářet při nahrávání náhledy obrázků a videí</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Ukládat cesty, účty a zprávy pro nová nahrávání (šifrovaně)</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>zobrazit ikonu v systému zásobníku</translation>
         </message>
@@ -1931,30 +1927,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Čisté hotové převody a záznam</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Přehled nahrávání</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Zahrnout veřejné odkazy</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Vymazat přehled</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Přehled nahrávání se nepodařilo vymazat.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Vymazat zobrazený přehled? Historie, možnost opakování i soubory zůstanou zachovány.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Přehled nahrávání se nepodařilo uložit.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Přeprava skončila.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Údaje o nahrávání se nepodařilo uložit.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Opakovat lze jen v této relaci.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Další okno MegaBasterd2 je otevřeno.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Některé údaje o nahrávání se nepodařilo obnovit.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Nahrát metadata jako TXT · Metadata videa</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Ukládat cesty, účty a zprávy pro nová nahrávání (šifrovaně)</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

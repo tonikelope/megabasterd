@@ -35,7 +35,6 @@
 #include <QMetaObject>
 #include <QRunnable>
 #include <QStandardPaths>
-#include <QSaveFile>
 #include <QStyleHints>
 #include <QUuid>
 #include <QVariant>
@@ -637,7 +636,7 @@ void TransferController::countLinks(int first, int last, int delta)
 {
     for (int i = first; i <= last; ++i) {
         const auto& row = rows_.at(i);
-        if (!row.reportCleared && row.canCopy() && (row.upload || !row.finished()))
+        if (row.canCopy() && (row.upload || !row.finished()))
             (row.upload ? uploadLinks_ : downloadLinks_) += delta;
     }
 }
@@ -699,7 +698,7 @@ QVariant TransferController::data(const QModelIndex& index, int role) const
             QDir::fromNativeSeparators(row.downloadTarget).mid(row.folderRoot.size() + 1);
     case Completed: return row.state == State::complete;
     case QueueDirection:
-        if (row.upload) return row.reportCleared ? QString{} : QStringLiteral("up");
+        if (row.upload) return QStringLiteral("up");
         return row.finished() ? QString{} : QStringLiteral("down");
     case UploadDestination: {
         auto result = row.uploadDestination;
@@ -2456,7 +2455,6 @@ void TransferController::restoreHistory()
         persistence::HistoryPage history;
         std::vector<persistence::HistoryEntry> visible;
         UploadRetries retries;
-        UploadReports reports;
         std::vector<persistence::QueuedDownload> downloads;
         std::vector<persistence::DownloadWait> waits;
         std::shared_ptr<QLockFile> lock;
@@ -2480,7 +2478,14 @@ void TransferController::restoreHistory()
                 }
                 identifyOrigins(history.entries);
                 retries = UploadRetries::load(store);
-                reports = UploadReports::load(store, visible);
+                try {
+                    store.retireLegacyDetails([](std::string_view key) {
+                        const auto status = platform::eraseCredential({platform::CredentialKind::legacyUploadDetails, std::string(key)});
+                        return status == platform::CredentialStatus::success || status == platform::CredentialStatus::notFound;
+                    });
+                } catch (const std::exception&) {
+                    // Cleanup can be retried on the next launch without blocking queue recovery.
+                }
                 for (const auto& entry : visible) {
                     const auto it = retries.records.find(entry.transferId);
                     if (it != retries.records.end() && video::uploadName(it->second->file).toStdString() != entry.fileName) {
@@ -2499,14 +2504,14 @@ void TransferController::restoreHistory()
         }
         QMetaObject::invokeMethod(this, [this, history = std::move(history), visible = std::move(visible), downloads = std::move(downloads),
                                         lock = std::move(lock), success, ownedByAnother, retries = std::move(retries),
-                                        reports = std::move(reports), waits = std::move(waits), deferredResults]() mutable {
+                                        waits = std::move(waits), deferredResults]() mutable {
             if (deferredResults) {
                 historyMessage_ = tr("Some recent transfers could not be saved to history.");
                 emit historyMessageChanged();
             }
             waits_.restore(waits);
             if (!waits.empty()) updateWaits();
-            restorationDone(std::move(history), std::move(visible), std::move(downloads), std::move(lock), success, ownedByAnother, std::move(retries), std::move(reports));
+            restorationDone(std::move(history), std::move(visible), std::move(downloads), std::move(lock), success, ownedByAnother, std::move(retries));
         }, Qt::QueuedConnection);
     }));
 }
@@ -2524,7 +2529,6 @@ void TransferController::restoreDownloadRetries(const std::vector<persistence::H
         auto& row = rows_.back();
         row.resultId = row.linkId = item.transferId;
         row.origin = item.origin;
-        row.endedAt = item.finishedAt.time_since_epoch().count();
         row.removingHistory = clearingHistory_;
         if (item.visibleTarget) {
             row.downloadTarget = QString::fromStdU16String(item.visibleTarget->destination.u16string());
@@ -2538,25 +2542,12 @@ void TransferController::restoreDownloadRetries(const std::vector<persistence::H
 void TransferController::restorationDone(persistence::HistoryPage history,
                                          std::vector<persistence::HistoryEntry> visible,
                                          std::vector<persistence::QueuedDownload> downloads,
-                                         std::shared_ptr<QLockFile> lock, bool success, bool ownedByAnother, UploadRetries retries,
-                                         UploadReports reports)
+                                         std::shared_ptr<QLockFile> lock, bool success, bool ownedByAnother, UploadRetries retries)
 {
     --storageTasks_;
     queueLock_ = std::move(lock);
     queueInitialized_ = true;
     ownedByAnother_ = ownedByAnother;
-    // Older builds stored the location only inside the optional encrypted report.
-    const auto restoreLabels = [&](auto& entries) {
-        for (auto& entry : entries) {
-            const auto it = reports.records.find(entry.transferId);
-            if (it == reports.records.end()) continue;
-            if (!entry.uploadTarget) entry.uploadTarget.emplace();
-            entry.uploadTarget->label = it->second->account.toStdString();
-            if (entry.uploadTarget->node.empty()) entry.uploadTarget->node = it->second->handle.toStdString();
-        }
-    };
-    restoreLabels(history.entries);
-    restoreLabels(visible);
     if (!success) {
         historyMessage_ = tr("Transfer history could not be opened.");
         emit historyMessageChanged();
@@ -2565,9 +2556,6 @@ void TransferController::restorationDone(persistence::HistoryPage history,
         }
     } else if (!retries.complete) {
         historyMessage_ = UploadQueue::tr("The upload list could not be restored. Your saved data has been preserved.");
-        emit historyMessageChanged();
-    } else if (!reports.complete) {
-        historyMessage_ = tr("Some upload details could not be restored.");
         emit historyMessageChanged();
     }
     if (!shuttingDown_) {
@@ -2604,15 +2592,9 @@ void TransferController::restorationDone(persistence::HistoryPage history,
                     state == State::complete ? 1.0 : -1.0});
                 rows_.back().upload = true;
                 rows_.back().historyRemoved = item.historyRemoved;
-                rows_.back().reportCleared = item.reportCleared;
                 rows_.back().uploadDestination = destinationInfo(item);
                 rows_.back().origin = item.origin;
-                rows_.back().endedAt = item.finishedAt.time_since_epoch().count();
-                if (const auto report = reports.records.find(item.transferId); report != reports.records.end()) {
-                    rows_.back().summary = std::move(report->second);
-                    const auto& diagnostic = rows_.back().summary->diagnostic;
-                    if (!diagnostic.isEmpty()) rows_.back().detail = diagnostic;
-                } else if (rows_.back().upload && state == State::complete) {
+                if (state == State::complete) {
                     UploadSummary summary;
                     summary.bytes = item.bytes;
                     rows_.back().summary = std::make_shared<const UploadSummary>(std::move(summary));
@@ -2631,7 +2613,7 @@ void TransferController::restorationDone(persistence::HistoryPage history,
             endInsertRows();
         }
     }
-    // Retry and report fields must be available on the first history binding.
+    // Retry fields must be available on the first history binding.
     history_.restore(std::move(history));
     if (!shuttingDown_) startNext();
     emit queueChanged();
@@ -2669,9 +2651,6 @@ void TransferController::recordUpload(QString name, qint64 bytes, bool complete,
             identity ? LinkAccount::key(identity).toStdString() : std::string{},
             complete ? summary.handle.toStdString() : std::string{}, summary.account.toStdString()};
     }
-    // Only the localized status produced by AccountController belongs in the
-    // summary. Shared links remain in their revocable, in-memory field.
-    summary.diagnostic = detail.contains(QStringLiteral("://")) ? QString{} : detail;
     const auto row = rowCount();
     beginInsertRows({}, row, row);
     rows_.append(Row{name, state, complete && detail.isEmpty() ? QLocale{}.formattedDataSize(entry.bytes) : std::move(detail),
@@ -2679,16 +2658,14 @@ void TransferController::recordUpload(QString name, qint64 bytes, bool complete,
     rows_.back().resultId = entry.transferId;
     rows_.back().upload = true;
     rows_.back().uploadDestination = destinationInfo(entry);
-    rows_.back().endedAt = entry.finishedAt.time_since_epoch().count();
     if (complete) summary.bytes = entry.bytes;
     rows_.back().summary = std::make_shared<const UploadSummary>(std::move(summary));
     if (complete) rows_.back().shared = std::move(link);
     else rows_.back().retryUpload = std::move(retry);
     rows_.back().connections = connections;
     const auto manifest = rows_.back().retryUpload;
-    const auto report = preferences_ && preferences_->rememberUploadDetails() ? rows_.back().summary : nullptr;
     endInsertRows();
-    recordHistory({std::move(entry)}, manifest, report, std::move(handoff));
+    recordHistory({std::move(entry)}, manifest, std::move(handoff));
     emit queueChanged();
 }
 
@@ -2797,7 +2774,6 @@ void TransferController::invalidateUploadLinks(quint64 identity, const QList<qui
         emit dataChanged(index(i), index(i), {CanCopy});
     }
     if (previous != uploadLinks_) {
-        emit uploadReportInvalidated();
         emit queueChanged();
     }
 }
@@ -2873,122 +2849,9 @@ QString TransferController::resolvedUploadText(const QString& resultId, const QS
     return url;
 }
 
-QVariantMap TransferController::uploadReportSnapshot(bool includeLinks) const
-{
-    QStringList ids;
-    const auto text = uploadReport(includeLinks, &ids);
-    return {{"text", text}, {"ids", ids}};
-}
-
-QString TransferController::uploadReport(bool includeLinks, QStringList* ids) const
-{
-    QStringList lines;
-    const QLocale locale;
-    for (const auto& row : rows_) {
-        if (!row.upload || row.reportCleared) continue;
-        if (ids) ids->append(QString::fromStdString(row.resultId));
-        const auto* summary = row.summary.get();
-        QString line = singleLine(summary && !summary->localPath.isEmpty() ? summary->localPath : row.fileName);
-        if (summary) {
-            if (!summary->destination.isEmpty()) line += QStringLiteral(" -> ") + singleLine(summary->destination);
-            if (!summary->handle.isEmpty()) line += QStringLiteral(" <H:") + summary->handle + u'>';
-            if (summary->bytes >= 0) line += QStringLiteral(" (") + locale.formattedDataSize(summary->bytes) + u')';
-            if (!summary->account.isEmpty()) line += QStringLiteral(" [") + singleLine(summary->account) + u']';
-        }
-        line += QStringLiteral(" [") + statusText(row.state) + u']';
-        // Never reconstruct a link from an ID or use an old link after revocation.
-        if (includeLinks && row.shared.url && row.state == State::complete) {
-            const auto bytes = row.shared.url->bytes();
-            line += QStringLiteral("   ") + QString::fromUtf8(reinterpret_cast<const char*>(bytes.data()),
-                                                              static_cast<qsizetype>(bytes.size()));
-        }
-        const auto timestamp = QDateTime::fromSecsSinceEpoch(row.endedAt);
-        line += QStringLiteral("\n    ") + locale.toString(timestamp, QLocale::ShortFormat);
-        if (summary && !summary->diagnostic.isEmpty())
-            line += QStringLiteral(" / ") + singleLine(summary->diagnostic);
-        if (const auto& job = row.retryUpload; job && !job->file.tree.empty()) {
-            line += QStringLiteral("\n    ") + tr("Confirmed items %1/%2, %3 remaining")
-                .arg(job->confirmedCount()).arg(job->file.tree.size()).arg(locale.formattedDataSize(job->remainingBytes()));
-        }
-        lines.append(std::move(line));
-    }
-    lines.sort(Qt::CaseInsensitive);
-    return lines.join(QStringLiteral("\n\n"));
-}
-
-void TransferController::clearUploadReport(const QStringList& ids)
-{
-    if (!queueLock_ || shuttingDown_ || clearingReport_ || ids.isEmpty()) {
-        emit uploadReportCleared(false);
-        return;
-    }
-    // A transfer can finish while the report or the confirmation is open.
-    // Keep only the IDs in the displayed snapshot, independent of row order.
-    std::vector<std::string> shown;
-    shown.reserve(ids.size());
-    for (const auto& id : ids) shown.push_back(id.toStdString());
-    std::ranges::sort(shown);
-    clearingReport_ = true;
-    ++storageTasks_;
-    storagePool_.start([this, shown = std::move(shown)]() mutable {
-        bool saved = false;
-        bool clean = false;
-        try {
-            persistence::TransferStore store{historyPath_};
-            store.clearUploadReport(shown);
-            saved = true;
-            const bool reportClean = UploadReports::purgeEmpty(store);
-            clean = UploadRetries::purgeEmpty(store) && reportClean;
-        } catch (const std::exception&) {}
-        QMetaObject::invokeMethod(this, [this, saved, clean, shown = std::move(shown)] {
-            --storageTasks_;
-            clearingReport_ = false;
-            if (saved) {
-                for (int i = 0; i < rowCount(); ++i) {
-                    auto& row = rows_[i];
-                    if (!row.upload || row.reportCleared || !std::ranges::binary_search(shown, row.resultId)) continue;
-                    countLinks(i, i, -1);
-                    row.reportCleared = true;
-                }
-                removeUnreferencedResults();
-                if (rowCount()) emit dataChanged(index(0), index(rowCount() - 1), {QueueDirection});
-                if (!clean) setMessage(tr("List updated. Cleanup will resume on the next start."));
-            }
-            emit queueChanged();
-            emit uploadReportCleared(saved);
-            signalIfIdle();
-        }, Qt::QueuedConnection);
-    });
-    emit queueChanged();
-}
-
-void TransferController::copyReport(const QString& text) const
+void TransferController::copyText(const QString& text) const
 {
     if (!text.isEmpty()) AppClipboard::copy(text);
-}
-
-void TransferController::saveReport(const QUrl& target, const QString& text)
-{
-    const auto file = target.toLocalFile();
-    if (shuttingDown_ || text.isEmpty() || !target.isLocalFile() || !QFileInfo(file).isAbsolute() ||
-        !file.endsWith(QStringLiteral(".txt"), Qt::CaseInsensitive)) {
-        emit uploadReportSaved(false);
-        return;
-    }
-    ++storageTasks_;
-    emit queueChanged();
-    storagePool_.start([this, file, text] {
-        QSaveFile out(file);
-        const auto bytes = text.toUtf8();
-        const bool ok = out.open(QIODevice::WriteOnly | QIODevice::Text) &&
-            out.write(bytes) == bytes.size() && out.commit();
-        QMetaObject::invokeMethod(this, [this, ok] {
-            --storageTasks_;
-            emit uploadReportSaved(ok);
-            emit queueChanged();
-            signalIfIdle();
-        }, Qt::QueuedConnection);
-    });
 }
 
 void TransferController::copyUploadLinks() { copyUploaded({}); }
@@ -3009,7 +2872,7 @@ void TransferController::copyUploaded(std::optional<int> row)
     const auto end = row ? *row + 1 : rowCount();
     for (auto i = row.value_or(0); i < end; ++i) {
         const auto& item = rows_[i];
-        if (!item.upload || (!row && item.reportCleared) || item.state != State::complete || !item.shared.url) continue;
+        if (!item.upload || item.state != State::complete || !item.shared.url) continue;
         const auto text = uploadClipboardText(item);
         if (!text.isEmpty()) links.append(text);
     }
@@ -3305,7 +3168,7 @@ void TransferController::removeUnreferencedResults()
 {
     const auto retired = [&](int i) {
         const auto& row = rows_.at(i);
-        return row.historyRemoved && (!row.upload || row.reportCleared);
+        return row.historyRemoved && !row.upload;
     };
     // Removing spans preserves persistent indexes held by active SDK callbacks.
     for (int end = rowCount() - 1; end >= 0;) {
@@ -3358,8 +3221,7 @@ void TransferController::dismissResult(int row)
                 persistence::TransferStore store{historyPath_};
                 saved = store.dismissResult(id);
                 const bool retriesClean = UploadRetries::purgeEmpty(store);
-                const bool purged = UploadReports::purgeEmpty(store) && retriesClean;
-                cleaned = purgeDismissedLinks(store) && purged;
+                cleaned = purgeDismissedLinks(store) && retriesClean;
             } catch (const std::exception&) {}
             QMetaObject::invokeMethod(this, [this, saved, cleaned] {
                 --storageTasks_;
@@ -3403,8 +3265,7 @@ void TransferController::dismissFinished(int filter, int outcome)
                 store.dismissResults(direction, selected);
                 saved = true;
                 const bool retriesClean = UploadRetries::purgeEmpty(store);
-                const bool purged = UploadReports::purgeEmpty(store) && retriesClean;
-                cleaned = purgeDismissedLinks(store) && purged;
+                cleaned = purgeDismissedLinks(store) && retriesClean;
             } catch (const std::exception&) {}
             QMetaObject::invokeMethod(this, [this, saved, cleaned] {
                 --storageTasks_;
@@ -3419,9 +3280,9 @@ void TransferController::dismissFinished(int filter, int outcome)
 }
 
 void TransferController::recordHistory(std::vector<persistence::HistoryEntry> entries, UploadRecord retry,
-                                       std::shared_ptr<const UploadSummary> report, std::shared_ptr<UploadCommit> handoff)
+                                       std::shared_ptr<UploadCommit> handoff)
 {
-    Q_ASSERT((!retry && !report) || entries.size() == 1);
+    Q_ASSERT(!retry || entries.size() == 1);
     // Keep the live history consistent with the durable view, including mass cancellation.
     if (!entries.empty() && entries.front().direction == persistence::Direction::download) {
         const auto describe = [](persistence::HistoryEntry& entry, const Row& row) {
@@ -3455,9 +3316,8 @@ void TransferController::recordHistory(std::vector<persistence::HistoryEntry> en
     }
     const bool autoMerge = preferences_ && preferences_->autoMerge();
     storagePool_.start(QRunnable::create([this, pending = std::move(entries), persist, keepBlocks, autoMerge, retry = std::move(retry),
-                                        report = std::move(report), handoff = std::move(handoff)]() mutable {
-        bool reportMissing = bool(report);
-        bool reportPartFailure = false;
+                                        handoff = std::move(handoff)]() mutable {
+        bool partFailure = false;
         std::string unsaved = retry ? pending.front().transferId : std::string{};
         std::vector<persistence::HistoryEntry> recorded, deferred;
         QList<DownloadedParts> ready;
@@ -3473,7 +3333,7 @@ void TransferController::recordHistory(std::vector<persistence::HistoryEntry> en
                 for (std::size_t i = 0; i < pending.size(); ++i) {
                     auto& entry = pending[i];
                     const auto offset = i % batchSize;
-                    if (!offset && pending.size() > 1 && !retry && !report) {
+                    if (!offset && pending.size() > 1 && !retry) {
                         batch.clear();
                         const auto group = std::span{pending}.subspan(i, std::min(batchSize, pending.size() - i));
                         try {
@@ -3485,38 +3345,21 @@ void TransferController::recordHistory(std::vector<persistence::HistoryEntry> en
                     persistence::RecordedHistory result{};
                     if (!batch.empty()) {
                         result = batch[offset];
-                    } else if (retry || report) {
-                        QByteArray manifest, details;
-                        if (retry) {
-                            try { manifest = UploadRetries::seal(history, entry.transferId, *retry); }
-                            catch (const std::exception&) {}
-                        }
-                        if (report) {
-                            try { details = UploadReports::seal(history, entry, *report); }
-                            catch (const std::exception&) {}
-                        }
-                        const auto commit = [&](const QByteArray& resume, const QByteArray& info) {
-                            return history.record(entry, true,
-                                std::as_bytes(std::span(resume.constData(), resume.size())), true,
-                                std::as_bytes(std::span(info.constData(), info.size())));
-                        };
-                        // A failed job still in the journal needs a durable retry.
-                        // A report alone must never replace its encrypted manifest.
-                        const bool requireRetry = handoff && retry && entry.outcome == persistence::Outcome::failed;
-                        const auto attempt = [&](const QByteArray& resume, const QByteArray& info) {
+                    } else if (retry) {
+                        QByteArray manifest;
+                        try { manifest = UploadRetries::seal(history, entry.transferId, *retry); }
+                        catch (const std::exception&) {}
+                        const bool requireRetry = handoff && entry.outcome == persistence::Outcome::failed;
+                        bool stored = false;
+                        if (!manifest.isEmpty()) {
                             try {
-                                result = commit(resume, info);
-                                if (result.inserted && !resume.isEmpty()) unsaved.clear();
-                                if (result.inserted && !info.isEmpty()) reportMissing = false;
-                                return true;
-                            } catch (const std::exception&) { return false; }
-                        };
-                        bool stored = (!requireRetry || !manifest.isEmpty()) && attempt(manifest, details);
-                        if (!stored && !manifest.isEmpty() && !details.isEmpty())
-                            stored = attempt(manifest, {}) || (!requireRetry && attempt({}, details));
+                                result = history.record(entry, true, std::as_bytes(std::span(manifest.constData(), manifest.size())));
+                                if (result.inserted) unsaved.clear();
+                                stored = true;
+                            } catch (const std::exception&) {}
+                        }
                         if (!stored && !requireRetry) result = history.record(entry, true);
                         if (!unsaved.empty()) UploadRetries::purgeEmpty(history);
-                        if (reportMissing) UploadReports::purgeEmpty(history);
                         if (!stored && requireRetry) throw std::runtime_error("Cannot commit upload retry");
                     } else if (entry.direction == persistence::Direction::download) {
                         try {
@@ -3544,14 +3387,14 @@ void TransferController::recordHistory(std::vector<persistence::HistoryEntry> en
                                 if (!group.receipts.isEmpty()) ready.append(std::move(group));
                             } catch (const std::exception&) {
                                 // Failure to register a split part must not hide a committed download.
-                                reportPartFailure = true;
+                                partFailure = true;
                             }
                         }
                         recorded.push_back(std::move(entry));
                     }
                 }
                 if (!retry) purgePartials(history);
-                success = deferred.empty() && !reportPartFailure;
+                success = deferred.empty() && !partFailure;
             }
         } catch (const std::exception&) {
             success = false;
@@ -3566,16 +3409,12 @@ void TransferController::recordHistory(std::vector<persistence::HistoryEntry> en
             if (recorded.empty()) unsaved.clear(); // The job is still recoverable in the journal.
         }
         QMetaObject::invokeMethod(this, [this, recorded = std::move(recorded), ready = std::move(ready),
-                                         deferred = std::move(deferred), success, reportMissing,
+                                         deferred = std::move(deferred), success,
                                          unsaved = std::move(unsaved)]() mutable {
             if (!deferred.empty()) history_.add(std::move(deferred));
             if (success && !shuttingDown_ && preferences_ && preferences_->autoMerge()) {
                 for (auto& group : ready)
                     emit partsReady(std::move(group.path), std::move(group.receipts));
-            }
-            if (reportMissing && success) {
-                historyMessage_ = tr("The upload details could not be saved.");
-                emit historyMessageChanged();
             }
             if (!unsaved.empty()) {
                 const int row = resultRow(unsaved);

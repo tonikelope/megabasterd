@@ -1624,10 +1624,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Įkeliant kurti paveikslėlių ir vaizdo įrašų miniatiūras</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>Įrašyti naujų įkėlimų kelius, paskyras ir pranešimus (šifruotai)</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>Sistemos lentelėje rodomas atvaizdas</translation>
         </message>
@@ -1931,30 +1927,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>Išskyrus baigtus pervedimus ir išsaugoti istoriją</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>Įkėlimų ataskaita</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>Įtraukti viešąsias nuorodas</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>Išvalyti ataskaitą</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>Nepavyko išvalyti įkėlimų ataskaitos.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>Išvalyti rodomą ataskaitą? Istorija, galimybė bandyti dar kartą ir failai išliks.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>Nepavyko išsaugoti įkėlimų ataskaitos.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Transferas baigtas.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>Nepavyko įrašyti įkėlimo duomenų.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>Bandyti dar kartą galima tik šio seanso metu.</translation>
         </message>
@@ -3299,10 +3267,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>Kitas MegaBasterd2 langas atveria perdavimo eilę.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>Nepavyko atkurti kai kurių įkėlimo duomenų.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>Įkelti metaduomenis TXT formatu · Vaizdo įrašo metaduomenys</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>Įrašyti naujų įkėlimų kelius, paskyras ir pranešimus (šifruotai)</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>

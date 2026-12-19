@@ -105,7 +105,6 @@ class TransferController final : public QAbstractListModel
     Q_PROPERTY(bool hasDownloadLinks READ hasDownloadLinks NOTIFY queueChanged)
     Q_PROPERTY(bool hasHistoryDownloadLinks READ hasHistoryDownloadLinks NOTIFY queueChanged)
     Q_PROPERTY(bool hasUploadLinks READ hasUploadLinks NOTIFY queueChanged)
-    Q_PROPERTY(bool hasUploadReport READ hasUploadReport NOTIFY queueChanged)
     Q_PROPERTY(int finishedCount READ finishedCount NOTIFY queueChanged)
     Q_PROPERTY(int queuedCount READ queuedCount NOTIFY queueChanged)
 
@@ -160,7 +159,6 @@ public:
     std::shared_ptr<mega_service::DriveDownloads> accountDownloads() const { return accountDownloads_; }
     bool hasDownloadLinks() const { return downloadLinks_ > 0; }
     bool hasUploadLinks() const { return uploadLinks_ > 0; }
-    bool hasUploadReport() const { return uploadRows_.rowCount() > 0; }
     Q_INVOKABLE void retryHistory(const QString& id);
     int finishedCount() const { return rowCount() - activeCount() - queuedCount(); }
     Q_INVOKABLE void openDownloadFolder(int row);
@@ -178,11 +176,7 @@ public:
                                const LinkAccount& owner, quint64 node) const;
     Q_INVOKABLE void copyResultVideo(const QString& resultId) const;
     Q_INVOKABLE bool copyResultLink(const QString& resultId);
-    QString uploadReport(bool includeLinks, QStringList* ids = nullptr) const;
-    Q_INVOKABLE QVariantMap uploadReportSnapshot(bool includeLinks) const;
-    Q_INVOKABLE void clearUploadReport(const QStringList& ids);
-    Q_INVOKABLE void copyReport(const QString& text) const;
-    Q_INVOKABLE void saveReport(const QUrl& target, const QString& text);
+    Q_INVOKABLE void copyText(const QString& text) const;
     void invalidateUploadLinks(quint64 identity, const QList<quint64>& nodes);
     Q_INVOKABLE void cancelDownloads();
     QAbstractItemModel* downloads() { return &downloadRows_; }
@@ -218,9 +212,6 @@ signals:
     void messageChanged();
     void confirmLegacyRetry(QString id, QString destination, bool proxy);
     void uploadLinkNotice(QString text);
-    void uploadReportInvalidated();
-    void uploadReportSaved(bool ok);
-    void uploadReportCleared(bool ok);
     void historyMessageChanged();
     void throughputChanged();
     void queueChanged();
@@ -280,12 +271,10 @@ private:
         bool privateNode = false;
         persistence::DownloadOrigin origin = persistence::DownloadOrigin::unknown;
         std::shared_ptr<const UploadSummary> summary{};
-        qint64 endedAt = 0;
         DownloadScope scope{};
         QString downloadAccount{};
         bool removingHistory = false;
         bool historyRemoved = false;
-        bool reportCleared = false;
         int proxyCount = 0;
         qint64 totalBytes = -1;
         QString folderRoot{};
@@ -370,7 +359,6 @@ private:
                         bool wholeFolder = false, std::shared_ptr<InboxBatch> inbox = {}, std::string inboxId = {}, int folderDepth = 0);
     void setMessage(QString message, bool linkError = false);
     bool clearingHistory_ = false;
-    bool clearingReport_ = false;
     void removeUnreferencedResults();
     void changeHistory(std::string id);
     void finishHistoryRemoval(const std::string& id, bool saved);
@@ -403,10 +391,9 @@ private:
     void restorationDone(persistence::HistoryPage history,
                          std::vector<persistence::HistoryEntry> visible,
                          std::vector<persistence::QueuedDownload> downloads,
-                         std::shared_ptr<QLockFile> lock, bool success, bool ownedByAnother, UploadRetries retries,
-                         UploadReports reports);
+                         std::shared_ptr<QLockFile> lock, bool success, bool ownedByAnother, UploadRetries retries);
     void recordHistory(std::vector<persistence::HistoryEntry> entries, UploadRecord retry = {},
-                       std::shared_ptr<const UploadSummary> report = {}, std::shared_ptr<UploadCommit> handoff = {});
+                       std::shared_ptr<UploadCommit> handoff = {});
     void historyDone(std::vector<persistence::HistoryEntry> entries, bool success);
     static QString uploadClipboardText(const Row& item);
     void copyUploaded(std::optional<int> row);

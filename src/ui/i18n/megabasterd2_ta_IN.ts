@@ -1624,10 +1624,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>பதிவேற்றும்போது படங்கள் மற்றும் காணொளிகளின் சிறுபடங்களை உருவாக்கு</translation>
         </message>
         <message>
-            <source>Save paths, accounts and messages for new uploads (encrypted)</source>
-            <translation>புதிய பதிவேற்றங்களின் பாதைகள், கணக்குகள், செய்திகளை மறையாக்கிச் சேமி</translation>
-        </message>
-        <message>
             <source>Show icon in system tray</source>
             <translation>கணினி தட்டுவில் ஐகான் காண்பி</translation>
         </message>
@@ -1931,30 +1927,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <message>
             <source>Clear finished transfers and keep history</source>
             <translation>முடிக்கப்பட்ட இடமாற்றங்களை தெளிவுபடுத்துதல் மற்றும் வரலாற்றை வைத்திருத்தல்</translation>
-        </message>
-        <message>
-            <source>Upload report</source>
-            <translation>பதிவேற்ற அறிக்கை</translation>
-        </message>
-        <message>
-            <source>Include public links</source>
-            <translation>பொது இணைப்புகளைச் சேர்க்கவும்</translation>
-        </message>
-        <message>
-            <source>Clear report</source>
-            <translation>அறிக்கையை அழி</translation>
-        </message>
-        <message>
-            <source>Could not clear the upload report.</source>
-            <translation>பதிவேற்ற அறிக்கையை அழிக்க முடியவில்லை.</translation>
-        </message>
-        <message>
-            <source>Clear the displayed report? History, retries and files will be kept.</source>
-            <translation>காட்டப்படும் அறிக்கையை அழிக்கவா? வரலாறு, மீண்டும் முயற்சிக்கும் வசதி மற்றும் கோப்புகள் தக்கவைக்கப்படும்.</translation>
-        </message>
-        <message>
-            <source>Could not save the upload report.</source>
-            <translation>பதிவேற்ற அறிக்கையைச் சேமிக்க முடியவில்லை.</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -3257,10 +3229,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>இடமாற்ற நேரம் முடிந்தது.</translation>
         </message>
         <message>
-            <source>The upload details could not be saved.</source>
-            <translation>பதிவேற்ற விவரங்களைச் சேமிக்க முடியவில்லை.</translation>
-        </message>
-        <message>
             <source>Retry is only available in this session.</source>
             <translation>இந்த அமர்வில் மட்டுமே மீண்டும் முயற்சிக்க முடியும்.</translation>
         </message>
@@ -3299,10 +3267,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
             <translation>மற்றொரு MegaBasterd2 ஜன்னல் இந்த பரிமாற்ற வரிசை திறக்கப்பட்டுள்ளது.</translation>
-        </message>
-        <message>
-            <source>Some upload details could not be restored.</source>
-            <translation>சில பதிவேற்ற விவரங்களை மீட்டெடுக்க முடியவில்லை.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3476,10 +3440,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <message>
             <source>Add a text file containing the media details to the upload.</source>
             <translation>மெட்டாதரவை TXT ஆகப் பதிவேற்று · காணொளி மெட்டாதரவு</translation>
-        </message>
-        <message>
-            <source>Keep encrypted upload details for later review in history.</source>
-            <translation>புதிய பதிவேற்றங்களின் பாதைகள், கணக்குகள், செய்திகளை மறையாக்கிச் சேமி</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
