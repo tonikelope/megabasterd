@@ -24,6 +24,13 @@ ColumnLayout {
     required property var uploadsModel
     required property int filter
     readonly property bool up: filter === 2
+    property bool keepDownloads: false
+    property bool keepUploads: false
+    ListModel { id: finishedDownloads }
+    ListModel { id: finishedUploads }
+    onKeepDownloadsChanged: if (!keepDownloads) finishedDownloads.clear()
+    onKeepUploadsChanged: if (!keepUploads) finishedUploads.clear()
+    readonly property var finishedRows: up ? finishedUploads : finishedDownloads
     property string uploadNotice: ""
     Timer {
         id: reconnectNotice
@@ -36,6 +43,11 @@ ColumnLayout {
     }
     Connections {
         target: view.transfers
+        function onFinishedForList(upload, name, size, outcome) {
+            if (!(upload ? view.keepUploads : view.keepDownloads)) return
+            const rows = upload ? finishedUploads : finishedDownloads
+            rows.append({fileName: name, fileSize: size, resultCode: outcome})
+        }
         function onQueueChanged() {
             if (reconnectNotice.running && !view.transfers.runningCount) reconnectNotice.stop()
         }
@@ -1288,9 +1300,61 @@ ColumnLayout {
             Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: view.colors.line }
         }
     }
+    readonly property bool liveRows: up ? jobs.visible || pieces.visible : downloadResults.count > 0
+    ColumnLayout {
+        visible: view.finishedRows.count > 0
+        Layout.fillWidth: true
+        Layout.fillHeight: !view.liveRows
+        Layout.preferredHeight: view.liveRows ? Math.min(view.height * 0.35, 44 + finishedList.contentHeight) : -1
+        Layout.maximumHeight: view.liveRows ? Math.max(75, view.height * 0.35) : Infinity
+        spacing: 3
+        RowLayout {
+            Layout.fillWidth: true
+            Rectangle { Layout.fillWidth: true; height: 1; color: view.colors.line }
+            AppButton {
+                objectName: "clearFinishedTransfers"
+                colors: view.colors
+                symbol: "clear"
+                text: qsTr("Clear finished transfers") + " (" + view.finishedRows.count + ")"
+                onClicked: view.finishedRows.clear()
+            }
+        }
+        ListView {
+            id: finishedList
+            objectName: "finishedTransferList"
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            clip: true
+            model: view.finishedRows
+            ScrollBar.vertical: ScrollBar {}
+            delegate: RowLayout {
+                id: terminalItem
+                required property string fileName
+                required property string fileSize
+                required property int resultCode
+                width: Math.max(0, finishedList.width - 18)
+                height: 34
+                spacing: 10
+                Label {
+                    Layout.fillWidth: true
+                    text: terminalItem.fileName
+                    textFormat: Text.PlainText
+                    elide: Text.ElideMiddle
+                    color: view.colors.text
+                }
+                Label { text: terminalItem.fileSize; color: view.colors.muted }
+                Label {
+                    text: terminalItem.resultCode === 0 ? qsTranslate("mb2::desktop::TransferController", "Complete")
+                        : terminalItem.resultCode === 1 ? qsTranslate("mb2::desktop::TransferController", "Failed")
+                        : qsTranslate("mb2::desktop::TransferController", "Cancelled")
+                    color: terminalItem.resultCode === 0 ? view.colors.download : terminalItem.resultCode === 1 ? view.colors.accent : view.colors.muted
+                }
+            }
+        }
+    }
     Item {
         id: emptyQueue
-        visible: view.up ? !jobs.visible && !pieces.visible : !downloadResults.count
+        visible: !view.liveRows && !view.finishedRows.count
         Layout.fillWidth: true
         Layout.fillHeight: true
         ColumnLayout {

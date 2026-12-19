@@ -3283,6 +3283,16 @@ void TransferController::recordHistory(std::vector<persistence::HistoryEntry> en
                                        std::shared_ptr<UploadCommit> handoff)
 {
     Q_ASSERT(!retry || entries.size() == 1);
+    // Retained rows are a session view. They never own a retry, link or queue slot.
+    if (!shuttingDown_ && preferences_) {
+        for (const auto& entry : entries) {
+            if (entry.fileAction != persistence::FileAction::none) continue;
+            const bool upload = entry.direction == persistence::Direction::upload;
+            if (upload ? preferences_->keepFinishedUploads() : preferences_->keepFinishedDownloads())
+                emit finishedForList(upload, QString::fromStdString(entry.fileName),
+                    entry.bytes > 0 ? QLocale{}.formattedDataSize(entry.bytes) : QString{}, static_cast<int>(entry.outcome));
+        }
+    }
     // Keep the live history consistent with the durable view, including mass cancellation.
     if (!entries.empty() && entries.front().direction == persistence::Direction::download) {
         const auto describe = [](persistence::HistoryEntry& entry, const Row& row) {

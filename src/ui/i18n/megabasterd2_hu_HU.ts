@@ -1635,6 +1635,14 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <source>Split folder: maximum size per subfolder</source>
             <translation>Almappák legnagyobb mérete felosztáskor</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Befejezett átvitelek megtartása a listán</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>A sikeres, sikertelen és megszakított átvitelek a lista törléséig látszanak. Az előzmények megmaradnak.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>E-mail cím másolata</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Nyilvánvalóan befejezett</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Képes törlés</translation>
         </message>
@@ -2143,6 +2147,10 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <message>
             <source>Back</source>
             <translation>Vissza</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Befejezettek törlése</translation>
         </message>
     </context>
     <context>

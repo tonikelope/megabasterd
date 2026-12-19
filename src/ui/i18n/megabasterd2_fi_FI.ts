@@ -1635,6 +1635,14 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <source>Split folder: maximum size per subfolder</source>
             <translation>Alikansion enimmäiskoko jaettaessa</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Pidä päättyneet siirrot luettelossa</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Valmiit, epäonnistuneet ja perutut siirrot näkyvät luettelon tyhjentämiseen asti. Historia säilyy.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Kopioida sähköpostiosoite</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Selkeästi valmis</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Ilmoitus</translation>
         </message>
@@ -2143,6 +2147,10 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         <message>
             <source>Back</source>
             <translation>Takaisin</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Poista päättyneet</translation>
         </message>
     </context>
     <context>

@@ -1635,6 +1635,14 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <source>Split folder: maximum size per subfolder</source>
             <translation>Mida màxima per subcarpeta en dividir</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Mantén les transferències finalitzades a la llista</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Les completades, fallides i cancel·lades es mostren fins que netegis la llista. Es conserven a l’historial.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Copia d'adreça de correu electrònic</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Completament clar</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Cancel/lació clara</translation>
         </message>
@@ -2143,6 +2147,10 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <message>
             <source>Back</source>
             <translation>Enrere</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Neteja les finalitzades</translation>
         </message>
     </context>
     <context>

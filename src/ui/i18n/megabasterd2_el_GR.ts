@@ -1635,6 +1635,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <source>Split folder: maximum size per subfolder</source>
             <translation>Μέγιστο μέγεθος υποφακέλου κατά τη διαίρεση</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Διατήρηση τερματισμένων μεταφορών στη λίστα</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Οι επιτυχημένες, αποτυχημένες και ακυρωμένες μεταφορές παραμένουν μέχρι την εκκαθάριση. Το ιστορικό διατηρείται.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Αντιγραφή διεύθυνσης ηλεκτρονικού ταχυδρομείου</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Καθαρά ολοκληρωμένα</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Ακύρωση</translation>
         </message>
@@ -2143,6 +2147,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Back</source>
             <translation>Πίσω</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Εκκαθάριση τερματισμένων</translation>
         </message>
     </context>
     <context>

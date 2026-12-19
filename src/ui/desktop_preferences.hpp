@@ -58,9 +58,11 @@ class DesktopPreferences final : public QObject
     Q_PROPERTY(bool autoMerge READ autoMerge WRITE setAutoMerge NOTIFY autoMergeChanged)
     Q_PROPERTY(bool deleteJoinedParts READ deleteJoinedParts WRITE setDeleteJoinedParts NOTIFY deleteJoinedPartsChanged)
     Q_PROPERTY(bool freezeDownloads READ freezeDownloads WRITE setFreezeDownloads NOTIFY freezeDownloadsChanged)
+    Q_PROPERTY(bool keepFinishedDownloads READ keepFinishedDownloads WRITE setKeepFinishedDownloads NOTIFY keepFinishedDownloadsChanged)
     Q_PROPERTY(int directRecheckMinutes READ directRecheckMinutes WRITE setDirectRecheckMinutes NOTIFY directRecheckMinutesChanged)
     Q_PROPERTY(bool autoProxySlots READ autoProxySlots WRITE setAutoProxySlots NOTIFY autoProxySlotsChanged)
     Q_PROPERTY(bool freezeUploads READ freezeUploads WRITE setFreezeUploads NOTIFY freezeUploadsChanged)
+    Q_PROPERTY(bool keepFinishedUploads READ keepFinishedUploads WRITE setKeepFinishedUploads NOTIFY keepFinishedUploadsChanged)
     Q_PROPERTY(bool uploadPublicLinks READ uploadPublicLinks WRITE setUploadPublicLinks NOTIFY uploadPublicLinksChanged)
     Q_PROPERTY(bool exitAfterTransfers READ exitAfterTransfers WRITE setExitAfterTransfers NOTIFY exitAfterTransfersChanged)
     Q_PROPERTY(bool keepCrypterParts READ keepCrypterParts WRITE setKeepCrypterParts NOTIFY keepCrypterPartsChanged)
@@ -108,10 +110,12 @@ public:
     bool autoMerge() const { return autoMerge_; }
     bool deleteJoinedParts() const { return deleteJoinedParts_; }
     bool freezeDownloads() const { return freezeDownloads_; }
+    bool keepFinishedDownloads() const { return keepFinishedDownloads_; }
     static constexpr int defaultRecheckMinutes = 60;
     int directRecheckMinutes() const { return directRecheckMinutes_; }
     bool autoProxySlots() const { return autoProxySlots_; }
     bool freezeUploads() const { return freezeUploads_; }
+    bool keepFinishedUploads() const { return keepFinishedUploads_; }
     bool uploadPublicLinks() const { return uploadPublicLinks_; }
     bool exitAfterTransfers() const { return exitAfterTransfers_; }
     bool keepCrypterParts() const { return keepCrypterParts_; }
@@ -122,9 +126,11 @@ public:
     void setAutoMerge(bool enabled);
     void setDeleteJoinedParts(bool enabled);
     void setFreezeDownloads(bool enabled);
+    void setKeepFinishedDownloads(bool enabled);
     void setDirectRecheckMinutes(int minutes);
     void setAutoProxySlots(bool enabled);
     void setFreezeUploads(bool enabled);
+    void setKeepFinishedUploads(bool enabled);
     void setUploadPublicLinks(bool enabled);
     void setExitAfterTransfers(bool enabled);
     void setKeepCrypterParts(bool enabled);
@@ -217,9 +223,11 @@ signals:
     void autoMergeChanged();
     void deleteJoinedPartsChanged();
     void freezeDownloadsChanged();
+    void keepFinishedDownloadsChanged();
     void directRecheckMinutesChanged();
     void autoProxySlotsChanged();
     void freezeUploadsChanged();
+    void keepFinishedUploadsChanged();
     void uploadPublicLinksChanged();
     void exitAfterTransfersChanged();
     void keepCrypterPartsChanged();
@@ -255,9 +263,11 @@ private:
     bool autoMerge_ = true;
     bool deleteJoinedParts_ = true;
     bool freezeDownloads_ = false;
+    bool keepFinishedDownloads_ = false;
     int directRecheckMinutes_ = defaultRecheckMinutes;
     bool autoProxySlots_ = true;
     bool freezeUploads_ = false;
+    bool keepFinishedUploads_ = false;
     bool uploadPublicLinks_ = true;
     bool exitAfterTransfers_ = false;
     bool keepCrypterParts_ = true;

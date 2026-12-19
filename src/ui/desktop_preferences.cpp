@@ -107,10 +107,12 @@ DesktopPreferences::DesktopPreferences(QString iniFile, QObject* parent)
     deleteJoinedParts_ = settings->value(QStringLiteral("desktop/deleteJoinedParts"), true).toBool();
     const bool legacyFreeze = settings->value(QStringLiteral("desktop/freezeNew"), false).toBool();
     freezeDownloads_ = settings->value(QStringLiteral("desktop/freezeDownloads"), legacyFreeze).toBool();
+    keepFinishedDownloads_ = settings->value(QStringLiteral("desktop/keepFinishedDownloads"), false).toBool();
     directRecheckMinutes_ = std::clamp(settings->value(QStringLiteral("desktop/directRecheckMinutes"),
                                                         defaultRecheckMinutes).toInt(), 1, 1440);
     autoProxySlots_ = settings->value(QStringLiteral("desktop/autoProxySlots"), true).toBool();
     freezeUploads_ = settings->value(QStringLiteral("desktop/freezeUploads"), legacyFreeze).toBool();
+    keepFinishedUploads_ = settings->value(QStringLiteral("desktop/keepFinishedUploads"), false).toBool();
     uploadPublicLinks_ = settings->value(QStringLiteral("desktop/uploadPublicLinks"), true).toBool();
     exitAfterTransfers_ = settings->value(QStringLiteral("desktop/exitAfterTransfers"), false).toBool();
     keepCrypterParts_ = settings->value(QStringLiteral("desktop/keepCrypterParts"), true).toBool();
@@ -423,6 +425,13 @@ void DesktopPreferences::setFreezeDownloads(bool enabled)
     save(QStringLiteral("desktop/freezeDownloads"), enabled);
     emit freezeDownloadsChanged();
 }
+void DesktopPreferences::setKeepFinishedDownloads(bool enabled)
+{
+    if (enabled == keepFinishedDownloads_) return;
+    keepFinishedDownloads_ = enabled;
+    save(QStringLiteral("desktop/keepFinishedDownloads"), enabled);
+    emit keepFinishedDownloadsChanged();
+}
 
 void DesktopPreferences::setDirectRecheckMinutes(int minutes)
 {
@@ -446,6 +455,13 @@ void DesktopPreferences::setFreezeUploads(bool enabled)
     freezeUploads_ = enabled;
     save(QStringLiteral("desktop/freezeUploads"), enabled);
     emit freezeUploadsChanged();
+}
+void DesktopPreferences::setKeepFinishedUploads(bool enabled)
+{
+    if (enabled == keepFinishedUploads_) return;
+    keepFinishedUploads_ = enabled;
+    save(QStringLiteral("desktop/keepFinishedUploads"), enabled);
+    emit keepFinishedUploadsChanged();
 }
 
 void DesktopPreferences::setUploadPublicLinks(bool enabled)
@@ -570,7 +586,9 @@ void DesktopPreferences::restoreGeneralDefaults()
     setAutoMerge(true);
     setDeleteJoinedParts(true);
     setFreezeDownloads(false);
+    setKeepFinishedDownloads(false);
     setFreezeUploads(false);
+    setKeepFinishedUploads(false);
     setUploadPublicLinks(true);
     setKeepCrypterParts(true);
     setUploadMetadata(false);
@@ -619,10 +637,12 @@ bool DesktopPreferences::exportSettings(const QUrl& target, QObject* proxyContro
                                {"autoMerge", autoMerge_},
                                {"deleteJoinedParts", deleteJoinedParts_},
                                {"freezeDownloads", freezeDownloads_},
+                               {"keepFinishedDownloads", keepFinishedDownloads_},
                                {"directRecheckMinutes", directRecheckMinutes_},
                                {"autoProxySlots", autoProxySlots_},
                                {"debugLog", diagnostics_.recording()},
                                {"freezeUploads", freezeUploads_},
+                               {"keepFinishedUploads", keepFinishedUploads_},
                                {"uploadPublicLinks", uploadPublicLinks_},
                                {"exitAfterTransfers", exitAfterTransfers_},
                                {"keepCrypterParts", keepCrypterParts_},
@@ -718,12 +738,14 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     if (ui.contains("deleteJoinedParts") && !ui.value("deleteJoinedParts").isBool()) return false;
     if (ui.contains("freezeNew") && !ui.value("freezeNew").isBool()) return false;
     if (ui.contains("freezeDownloads") && !ui.value("freezeDownloads").isBool()) return false;
+    if (ui.contains("keepFinishedDownloads") && !ui.value("keepFinishedDownloads").isBool()) return false;
     if (ui.contains("debugLog") && !ui.value("debugLog").isBool()) return false;
     const int recheck = ui.contains("directRecheckMinutes")
         ? ui.value("directRecheckMinutes").toInt(-1) : defaultRecheckMinutes;
     if (recheck < 1 || recheck > 1440) return false;
     if (ui.contains("autoProxySlots") && !ui.value("autoProxySlots").isBool()) return false;
     if (ui.contains("freezeUploads") && !ui.value("freezeUploads").isBool()) return false;
+    if (ui.contains("keepFinishedUploads") && !ui.value("keepFinishedUploads").isBool()) return false;
     if (ui.contains("uploadPublicLinks") && !ui.value("uploadPublicLinks").isBool()) return false;
     if (ui.contains("copyNotifications") && !ui.value("copyNotifications").isBool()) return false;
     if (ui.contains("transferNotifications") && !ui.value("transferNotifications").isBool()) return false;
@@ -777,10 +799,12 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     setAutoMerge(ui.value("autoMerge").toBool(autoMerge_));
     setDeleteJoinedParts(ui.value("deleteJoinedParts").toBool(deleteJoinedParts_));
     setFreezeDownloads(ui.value("freezeDownloads").toBool(ui.value("freezeNew").toBool(false)));
+    setKeepFinishedDownloads(ui.value("keepFinishedDownloads").toBool(false));
     diagnostics_.setRecording(ui.value("debugLog").toBool(diagnostics_.recording()));
     setDirectRecheckMinutes(recheck);
     setAutoProxySlots(ui.value("autoProxySlots").toBool(true));
     setFreezeUploads(ui.value("freezeUploads").toBool(ui.value("freezeNew").toBool(false)));
+    setKeepFinishedUploads(ui.value("keepFinishedUploads").toBool(false));
     setUploadPublicLinks(ui.value("uploadPublicLinks").toBool(uploadPublicLinks_));
     setExitAfterTransfers(ui.value("exitAfterTransfers").toBool(false));
     setKeepCrypterParts(ui.value("keepCrypterParts").toBool(true));

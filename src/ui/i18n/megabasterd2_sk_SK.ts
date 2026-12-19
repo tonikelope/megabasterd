@@ -1635,6 +1635,14 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <source>Split folder: maximum size per subfolder</source>
             <translation>Maximálna veľkosť podpriečinka pri rozdelení</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Ponechať ukončené prenosy v zozname</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Dokončené, neúspešné a zrušené prenosy zostanú do vyčistenia zoznamu. História sa zachová.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Kopírovanie e-mailovej adresy</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Čisté dokončené</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Číslo zrušené</translation>
         </message>
@@ -2143,6 +2147,10 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         <message>
             <source>Back</source>
             <translation>Späť</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Odstrániť ukončené</translation>
         </message>
     </context>
     <context>

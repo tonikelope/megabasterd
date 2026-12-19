@@ -1635,6 +1635,14 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <source>Split folder: maximum size per subfolder</source>
             <translation>Maksimum grootte per subgids by verdeling</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Hou afgehandelde oordragte in die lys</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Voltooide, mislukte en gekanselleerde oordragte bly totdat jy die lys uitvee. Die geskiedenis bly behoue.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Kopieer e-pos adres</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Skoon voltooi</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Verwyder deur</translation>
         </message>
@@ -2143,6 +2147,10 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         <message>
             <source>Back</source>
             <translation>Terug</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Verwyder afgehandeldes</translation>
         </message>
     </context>
     <context>

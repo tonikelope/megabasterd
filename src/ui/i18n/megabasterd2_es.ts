@@ -1635,6 +1635,14 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <source>Split folder: maximum size per subfolder</source>
             <translation>Tamaño máximo por subcarpeta al dividir</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Mantener las transferencias finalizadas en la lista</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Las completadas, fallidas y canceladas permanecen aquí hasta que limpies la lista. Se conservan en el Historial.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <translation>Copiar correo</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Quitar completadas</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Quitar canceladas</translation>
         </message>
@@ -2143,6 +2147,10 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         <message>
             <source>Back</source>
             <translation>Volver</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Limpiar finalizadas</translation>
         </message>
     </context>
     <context>

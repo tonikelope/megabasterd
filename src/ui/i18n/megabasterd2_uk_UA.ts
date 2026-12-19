@@ -1635,6 +1635,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <source>Split folder: maximum size per subfolder</source>
             <translation>Максимальний розмір підпапки під час поділу</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Залишати завершені передачі у списку</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Успішні, невдалі та скасовані передачі залишаються до очищення списку. Історія зберігається.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Копія адреси електронної пошти</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Чисто завершено</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Звернення відміни</translation>
         </message>
@@ -2143,6 +2147,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Back</source>
             <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Прибрати завершені</translation>
         </message>
     </context>
     <context>

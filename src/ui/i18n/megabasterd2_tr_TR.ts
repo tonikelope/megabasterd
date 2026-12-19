@@ -1635,6 +1635,14 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <source>Split folder: maximum size per subfolder</source>
             <translation>Bölme sırasında alt klasör başına en büyük boyut</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Biten aktarımları listede tut</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Tamamlanan, başarısız ve iptal edilen aktarımlar liste temizlenene kadar kalır. Geçmiş korunur.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>E-posta adresini kopyalayın</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Açıkça tamamlanmış</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Açık iptal edildi</translation>
         </message>
@@ -2143,6 +2147,10 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <message>
             <source>Back</source>
             <translation>Geri</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Bitenleri temizle</translation>
         </message>
     </context>
     <context>

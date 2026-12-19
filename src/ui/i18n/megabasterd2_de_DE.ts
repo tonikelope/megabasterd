@@ -1635,6 +1635,14 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <source>Split folder: maximum size per subfolder</source>
             <translation>Maximale Unterordnergröße beim Aufteilen</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Beendete Übertragungen in der Liste behalten</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Erfolgreiche, fehlgeschlagene und abgebrochene Übertragungen bleiben bis zum Leeren sichtbar. Der Verlauf bleibt erhalten.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>E-Mail-Adresse kopieren</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Klar abgeschlossen</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Abgesagt</translation>
         </message>
@@ -2143,6 +2147,10 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         <message>
             <source>Back</source>
             <translation>Zurück</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Beendete entfernen</translation>
         </message>
     </context>
     <context>

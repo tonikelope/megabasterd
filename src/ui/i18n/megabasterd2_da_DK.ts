@@ -1635,6 +1635,14 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <source>Split folder: maximum size per subfolder</source>
             <translation>Maksimal størrelse pr. undermappe ved opdeling</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Behold afsluttede overførsler på listen</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Fuldførte, mislykkede og annullerede overførsler vises, indtil listen ryddes. Historikken bevares.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Kopiere e-mailadresse</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Klar færdiggjort</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Frit annulleret</translation>
         </message>
@@ -2143,6 +2147,10 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         <message>
             <source>Back</source>
             <translation>Tilbage</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Ryd afsluttede</translation>
         </message>
     </context>
     <context>

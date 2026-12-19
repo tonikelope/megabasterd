@@ -1635,6 +1635,14 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <source>Split folder: maximum size per subfolder</source>
             <translation>Taille maximale par sous-dossier lors du découpage</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Garder les transferts terminés dans la liste</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Les transferts réussis, échoués ou annulés restent visibles jusqu’au nettoyage. L’historique est conservé.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Copie de l'adresse électronique</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Complément clair</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Clément annulé</translation>
         </message>
@@ -2143,6 +2147,10 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
         <message>
             <source>Back</source>
             <translation>Retour</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Retirer les transferts terminés</translation>
         </message>
     </context>
     <context>

@@ -217,6 +217,7 @@ signals:
     void queueChanged();
     void serviceWaitsChanged();
     void shutdownReady();
+    void finishedForList(bool upload, const QString& name, const QString& size, int outcome);
     void transfersRecorded(bool successful, bool downloads, bool uploads);
     void partsReady(QString path, QStringList receipts);
     void transfersFinished(bool quit, bool downloads, bool uploads);

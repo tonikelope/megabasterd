@@ -1635,6 +1635,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <source>Split folder: maximum size per subfolder</source>
             <translation>分割時のサブフォルダーの最大サイズ</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>終了した転送を一覧に残す</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>完了、失敗、キャンセルした転送は一覧を消去するまで表示されます。履歴は保持されます。</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>メールアドレスをコピーする</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>清潔に完成した</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>クリアキャンセル</translation>
         </message>
@@ -2143,6 +2147,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Back</source>
             <translation>戻る</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>終了した転送を消去</translation>
         </message>
     </context>
     <context>

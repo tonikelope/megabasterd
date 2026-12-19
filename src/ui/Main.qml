@@ -2364,6 +2364,8 @@ ApplicationWindow {
                     }
                     QueueView {
                         id: transferList
+                        keepDownloads: window.preferences.keepFinishedDownloads
+                        keepUploads: window.preferences.keepFinishedUploads
                         interfaceScale: window.interfaceScale
                         actionWidth: transferPage.actionWidth
                         anchors.fill: parent
@@ -3485,6 +3487,17 @@ ApplicationWindow {
                                         onToggled: window.preferences.freezeDownloads = checked
                                     }
                                     AppSwitch {
+                                        objectName: "keepFinishedDownloads"
+                                        helpText: qsTr("Completed, failed and cancelled transfers stay here until cleared. History is preserved.")
+                                        colors: theme
+                                        wrapLabel: true
+                                        Layout.fillWidth: true
+                                        Layout.minimumWidth: 0
+                                        text: qsTr("Keep finished transfers in the list")
+                                        checked: window.preferences.keepFinishedDownloads
+                                        onToggled: window.preferences.keepFinishedDownloads = checked
+                                    }
+                                    AppSwitch {
                                         objectName: "monitorClipboard"
                                         helpText: qsTranslate("SettingsHelp", "Look for supported download links in copied text.")
                                         colors: theme
@@ -3741,6 +3754,17 @@ ApplicationWindow {
                                         text: qsTr("Freeze new uploads")
                                         checked: window.preferences.freezeUploads
                                         onToggled: window.preferences.freezeUploads = checked
+                                    }
+                                    AppSwitch {
+                                        objectName: "keepFinishedUploads"
+                                        helpText: qsTr("Completed, failed and cancelled transfers stay here until cleared. History is preserved.")
+                                        colors: theme
+                                        wrapLabel: true
+                                        Layout.fillWidth: true
+                                        Layout.minimumWidth: 0
+                                        text: qsTr("Keep finished transfers in the list")
+                                        checked: window.preferences.keepFinishedUploads
+                                        onToggled: window.preferences.keepFinishedUploads = checked
                                     }
                                     AppSwitch {
                                         objectName: "uploadPublicLinks"

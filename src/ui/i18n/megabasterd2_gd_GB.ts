@@ -1635,6 +1635,14 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <source>Split folder: maximum size per subfolder</source>
             <translation>Meud as motha gach fo-phasgain nuair a nithear sgaradh</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Cùm tar-chuir chrìochnaichte air an liosta</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Fuirichidh tar-chuir shoirbheachail, fhàilligte is air an sgur gus an glan thu an liosta. Thèid an eachdraidh a chumail.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Clàraich seòladh puist-d</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Fìor-cruthaichte</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Air a chuir dheth gu soilleir</translation>
         </message>
@@ -2143,6 +2147,10 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         <message>
             <source>Back</source>
             <translation>Air ais</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Glan na chaidh a chrìochnachadh</translation>
         </message>
     </context>
     <context>

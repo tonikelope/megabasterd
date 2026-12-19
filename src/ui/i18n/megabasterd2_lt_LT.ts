@@ -1635,6 +1635,14 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <source>Split folder: maximum size per subfolder</source>
             <translation>Didžiausias poaplankio dydis skaidant</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Palikti pasibaigusius siuntimus sąraše</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Baigti, nepavykę ir atšaukti siuntimai lieka, kol išvalysite sąrašą. Istorija išsaugoma.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Kopiruokite el. pašto adresą</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Šviesa užbaigta</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Atšaukiama informacija</translation>
         </message>
@@ -2143,6 +2147,10 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <message>
             <source>Back</source>
             <translation>Atgal</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Pašalinti pasibaigusius</translation>
         </message>
     </context>
     <context>

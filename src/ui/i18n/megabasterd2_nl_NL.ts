@@ -1635,6 +1635,14 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <source>Split folder: maximum size per subfolder</source>
             <translation>Maximale grootte per submap bij splitsen</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Afgeronde overdrachten in de lijst houden</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Geslaagde, mislukte en geannuleerde overdrachten blijven staan tot je de lijst wist. De geschiedenis blijft bewaard.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Kopieer e-mailadres</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Klaar afgerond</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Verklaring geannuleerd</translation>
         </message>
@@ -2143,6 +2147,10 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         <message>
             <source>Back</source>
             <translation>Terug</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Afgeronde wissen</translation>
         </message>
     </context>
     <context>

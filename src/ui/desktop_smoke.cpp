@@ -7322,6 +7322,32 @@ int main(int argc, char* argv[])
             return fail("The About dialog did not display the author credit");
         }
         if (spanish) {
+            auto* queueTabs = window->findChild<QObject*>("transferTabs");
+            auto* retained = window->findChild<QObject*>("finishedTransferList");
+            auto* clearRows = window->findChild<QObject*>("clearFinishedTransfers");
+            if (!queueTabs || !retained || !clearRows || preferences.keepFinishedDownloads() || preferences.keepFinishedUploads())
+                return fail("Finished lists must start disabled");
+            const auto priorHistory = controller.history()->rowCount();
+            const auto retainedCount = [&] { return retained->property("count").toInt(); };
+            preferences.setKeepFinishedDownloads(true);
+            for (int result = 0; result < 3; ++result) {
+                controller.finishedForList(false, "file.bin", "1 MB", result);
+                controller.finishedForList(true, "file.bin", "1 MB", result);
+            }
+            if (retainedCount() != 3) return fail("Missing successful, failed or cancelled entries");
+            queueTabs->setProperty("currentIndex", 1);
+            if (retainedCount()) return fail("Retention leaked across tabs");
+            preferences.setKeepFinishedUploads(true);
+            controller.finishedForList(true, "upload.bin", "1 MB", 1);
+            if (retainedCount() != 1 || !QMetaObject::invokeMethod(clearRows, "clicked") || retainedCount())
+                return fail("Failed uploads did not clear");
+            queueTabs->setProperty("currentIndex", 0);
+            if (retainedCount() != 3 || !QMetaObject::invokeMethod(clearRows, "clicked") || retainedCount() ||
+                controller.history()->rowCount() != priorHistory) return fail("Clear finished affected history or the other tab");
+            controller.finishedForList(false, "later.bin", "2 MB", 0);
+            preferences.setKeepFinishedDownloads(false);
+            preferences.setKeepFinishedUploads(false);
+            if (retainedCount()) return fail("Disabling retention left stale rows");
             QQmlComponent updateFixture(&engine);
             updateFixture.setData(R"(
                 import QtQuick

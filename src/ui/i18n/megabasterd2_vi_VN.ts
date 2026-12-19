@@ -1635,6 +1635,14 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <source>Split folder: maximum size per subfolder</source>
             <translation>Kích thước tối đa mỗi thư mục con khi chia</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Giữ các lượt truyền đã kết thúc trong danh sách</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Các lượt hoàn tất, thất bại và bị hủy vẫn hiện đến khi dọn danh sách. Lịch sử được giữ lại.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Bản sao địa chỉ email</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Được hoàn thành rõ ràng</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Tấm thông tin hủy</translation>
         </message>
@@ -2143,6 +2147,10 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <message>
             <source>Back</source>
             <translation>Quay lại</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Dọn các lượt đã kết thúc</translation>
         </message>
     </context>
     <context>

@@ -1635,6 +1635,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <source>Split folder: maximum size per subfolder</source>
             <translation>拆分时每个子文件夹的最大大小</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>在列表中保留已结束的传输</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>成功、失败和已取消的传输将保留到清理列表时。历史记录不受影响。</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>复制电子邮件地址</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>清晰完成</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>清除</translation>
         </message>
@@ -2143,6 +2147,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Back</source>
             <translation>返回</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>清理已结束的传输</translation>
         </message>
     </context>
     <context>

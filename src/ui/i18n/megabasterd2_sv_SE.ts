@@ -1635,6 +1635,14 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <source>Split folder: maximum size per subfolder</source>
             <translation>Maximal storlek per undermapp vid delning</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>Behåll avslutade överföringar i listan</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>Slutförda, misslyckade och avbrutna överföringar visas tills du rensar listan. Historiken sparas.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Kopiera e-postadress</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>Klart färdigställd</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>Klart avbokat</translation>
         </message>
@@ -2143,6 +2147,10 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <message>
             <source>Back</source>
             <translation>Tillbaka</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>Rensa avslutade</translation>
         </message>
     </context>
     <context>

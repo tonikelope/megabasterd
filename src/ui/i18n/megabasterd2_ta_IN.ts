@@ -1635,6 +1635,14 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <source>Split folder: maximum size per subfolder</source>
             <translation>பிரிக்கும்போது துணைக் கோப்புறையின் அதிகபட்ச அளவு</translation>
         </message>
+        <message>
+            <source>Keep finished transfers in the list</source>
+            <translation>முடிந்த பரிமாற்றங்களைப் பட்டியலில் வை</translation>
+        </message>
+        <message>
+            <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
+            <translation>வெற்றியடைந்த, தோல்வியடைந்த மற்றும் ரத்து செய்த பரிமாற்றங்கள் பட்டியலை அழிக்கும் வரை இருக்கும். வரலாறு பாதுகாக்கப்படும்.</translation>
+        </message>
     </context>
     <context>
         <name>ProxyPage</name>
@@ -1969,10 +1977,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>மின்னஞ்சல் முகவரி நகல்</translation>
         </message>
         <message>
-            <source>Clear completed</source>
-            <translation>தெளிவாக நிறைவு</translation>
-        </message>
-        <message>
             <source>Clear cancelled</source>
             <translation>தெளிவாக ரத்து செய்யப்பட்டது</translation>
         </message>
@@ -2143,6 +2147,10 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <message>
             <source>Back</source>
             <translation>பின்செல்</translation>
+        </message>
+        <message>
+            <source>Clear finished transfers</source>
+            <translation>முடிந்தவற்றை நீக்கு</translation>
         </message>
     </context>
     <context>
