@@ -42,6 +42,24 @@ struct ReleaseUpdateTest {
         return !updater.active_ && !updater.child_ && !updater.zip_.isOpen();
     }
 
+    static bool webFallback() {
+        const auto previous = QCoreApplication::applicationVersion();
+        QCoreApplication::setApplicationVersion("1.2.3");
+        ReleaseUpdate updater;
+        updater.platform_ = "Windows-x64";
+        const QString base = "https://github.com/tonikelope/megabasterd/releases/tag/";
+        for (const auto& bad : QStringList{base + "1.2.4-beta", base + "1.2.4?x", "https://example.org/tag/1.2.4"}) {
+            updater.acceptReleaseRedirect(QUrl(bad));
+            if (updater.state() != "error") return false;
+        }
+        updater.acceptReleaseRedirect(QUrl(base + "1.2.3"));
+        if (updater.state() != "current") return false;
+        updater.acceptReleaseRedirect(QUrl(base + "v1.2.4"));
+        updater.download();
+        QCoreApplication::setApplicationVersion(previous);
+        return updater.state() == "available" && updater.version() == "1.2.4" && !updater.automatic() &&
+               !updater.active_ && updater.package_.digest.isEmpty();
+    }
     static bool notices() {
         for (int run = 0; run < 2; ++run) {
             QStringList notifications;
@@ -64,7 +82,7 @@ struct ReleaseUpdateTest {
         return true;
     }
     static bool simulate() {
-        if (!notices()) return false;
+        if (!webFallback() || !notices()) return false;
 #if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
         QTemporaryDir root;
         if (!root.isValid()) return false;

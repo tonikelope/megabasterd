@@ -102,8 +102,42 @@ void ReleaseUpdate::setState(QString state)
 void ReleaseUpdate::check()
 {
     if (active_ || child_ || state_ == "installing" || state_ == "ready") return;
+    webOnly_ = false;
     package_ = {};
     request(QUrl("https://api.github.com/repos/tonikelope/megabasterd/releases?per_page=30"));
+}
+
+void ReleaseUpdate::checkWebRelease()
+{
+    // GitHub's web redirect identifies a version, never a trusted installer.
+    QNetworkRequest req(QUrl(QStringLiteral("https://github.com/tonikelope/megabasterd/releases/latest")));
+    req.setRawHeader("User-Agent", "MegaBasterd2/" + QCoreApplication::applicationVersion().toLatin1());
+    req.setTransferTimeout(15000);
+    req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+    auto* reply = active_ = network_.head(req);
+    mb2::audit::monitor(reply, mb2::audit::Service::github);
+    connect(reply, &QNetworkReply::finished, this, [this, reply] {
+        active_ = nullptr;
+        reply->deleteLater();
+        const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        if (reply->error() != QNetworkReply::NoError || status < 300 || status >= 400)
+            return setState("error");
+        const auto location = reply->attribute(QNetworkRequest::RedirectionTargetAttribute).toUrl();
+        acceptReleaseRedirect(reply->url().resolved(location));
+    });
+}
+
+void ReleaseUpdate::acceptReleaseRedirect(const QUrl& url)
+{
+    static const QRegularExpression stable(QStringLiteral(
+        "^https://github\\.com/tonikelope/megabasterd/releases/tag/(v?([0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}))$"));
+    const auto match = stable.match(url.toString(QUrl::FullyEncoded));
+    const auto current = QVersionNumber::fromString(QCoreApplication::applicationVersion());
+    if (!match.hasMatch() || current.isNull()) return setState("error");
+    if (QVersionNumber::fromString(match.captured(2)) <= current) return setState("current");
+    webOnly_ = true;
+    package_ = {match.captured(2), match.captured(1), {}, 0};
+    setState("available");
 }
 
 void ReleaseUpdate::openRelease() const
@@ -129,7 +163,6 @@ void ReleaseUpdate::cancel()
 {
     if (!active_) return;
     auto* reply = active_;
-    mb2::audit::monitor(reply, mb2::audit::Service::github);
     active_ = nullptr;
     reply->disconnect(this);
     reply->abort();
@@ -148,6 +181,7 @@ void ReleaseUpdate::request(const QUrl& url)
     req.setMaximumRedirectsAllowed(4);
     req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::UserVerifiedRedirectPolicy);
     auto* reply = active_ = network_.get(req);
+    mb2::audit::monitor(reply, mb2::audit::Service::github);
     connect(reply, &QNetworkReply::redirected, this, [reply, downloading](const QUrl& to) {
         if (downloading && to.scheme() == "https" && to.host() == "release-assets.githubusercontent.com")
             reply->redirectAllowed();
@@ -170,6 +204,9 @@ void ReleaseUpdate::request(const QUrl& url)
         const bool ok = reply->error() == QNetworkReply::NoError &&
             reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 200 && consume();
         if (!downloading) {
+            const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            if (status == 429 || (status == 403 && (reply->rawHeader("X-RateLimit-Remaining") == "0" ||
+                reply->hasRawHeader("Retry-After")))) return checkWebRelease();
             if (!ok) return setState("error");
             package_ = selectRelease(reply->readAll(), QCoreApplication::applicationVersion(), platform_);
             return setState(package_.size < 0 && automatic() ? "error" : package_.size ? "available" : "current");
