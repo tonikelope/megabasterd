@@ -25,6 +25,8 @@ Use the `docker/` directory from the matching source tag, including its hidden `
 2. Run the following on the Linux host as UID 1000. Use a dedicated profile volume, never an existing desktop profile. The container runs as UID 1000 and needs write access to the downloads directory and read access to both secret files.
 
 ```bash
+(
+set -e
 cd docker || exit 1
 case "$(docker info --format '{{.Architecture}}')" in
   x86_64|amd64) arch=x64 ;;
@@ -39,7 +41,10 @@ test -s keyring_password || openssl rand -hex 32 > keyring_password || exit 1
 chmod 600 web_password keyring_password || exit 1
 docker compose config -q || exit 1
 docker compose up -d --build
+)
 ```
+
+The setup block runs in a subshell. For the remaining Compose commands, enter the `docker` directory with `cd docker`.
 
 ## Browser access and files
 
@@ -62,9 +67,11 @@ Closing the browser leaves the app running. The browser desktop is a preview. Li
 Use a Git clone checked out at the target release tag. The script uses `git archive HEAD`, so a downloaded source ZIP alone is insufficient. On a Linux x86-64 workstation with Git, Bash, tar and Docker Engine, run the following from the repository root. Build the matching x64 ZIP first using the [Linux desktop build instructions](desktop-build.md#build-on-linux) or use the verified release ZIP. The cross-build uses its Qt file list and license notices. All executable files come from the ARM64 build, Qt kit and FFmpeg archive. The script builds the committed source at HEAD in a disposable Ubuntu container. Set `JOBS` to limit compiler parallelism.
 
 ```bash
-JOBS=6 bash docker/build-arm64.sh "$HOME/Downloads/MegaBasterd2-1.0.21-Linux-x64.zip"
-sha256sum docker/dist/*-Linux-arm64.zip
+JOBS=6 bash docker/build-arm64.sh "$HOME/Downloads/MegaBasterd2-1.0.21-Linux-x64.zip" &&
+sha256sum docker/dist/MegaBasterd2-1.0.21-Linux-arm64.zip
 ```
+
+For a local x64 build, replace the input path with `"$PWD/out/linux/MegaBasterd2-1.0.21-Linux-x64.zip"`. The cross-build checks the package structure. Test startup on the target architecture separately.
 
 Copy the resulting ZIP to the ARM64 server as `docker/app.zip` and follow the setup above, skipping the release download and copy.
 

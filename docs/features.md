@@ -9,6 +9,8 @@
 | Area | What you can do |
 | :--- | :--- |
 | [Downloads](#downloads-and-folders) | Extract MEGA and MegaCrypter links, open DLC containers, select files in a folder tree or watch a folder for TXT link lists. |
+| [Streaming](#streaming) | Play individual videos or numbered parts through a local URL. |
+| [General proxy](#general-proxy) | Choose which services use a saved proxy profile. |
 | [SmartProxy](#smartproxy) | Download ranges in parallel. See which proxies are delivering data, review failures and cooldowns, and export working routes. Rankings persist across restarts and can be reset in Settings. |
 | [Uploads](#uploads-and-automatic-allocation) | Choose a destination or let MegaDoctor find space. Distribute large folders, split individual files and send an optional SHA-1 checksum with the first part. |
 | [Transfers](#transfers-and-queue-recovery) | See sizes, progress and speeds per transfer. Monitor both directions from the tray, reorder jobs and pause individual transfers. |
@@ -75,6 +77,12 @@ To distribute a folder across accounts, enable **Automatic allocation** and **Sp
 Open **Streaming** above **Settings**. Paste text containing public MEGA or unprotected MegaCrypter file links. Titles, sizes and unrelated text are ignored. Each independent video gets its own local URL and copy button. Numbered .part files with the same base name are grouped and sorted even when other videos are pasted between the parts. Use raw splits of one video, since the server does not unpack archives or remux independent videos.
 
 Choose a local port (default 8181) and a read-ahead buffer (default 64 MiB shared across active requests). Start streaming and copy the local URL into the player’s network stream dialog. The server supports HEAD, GET and single byte ranges, including suffixes and seeks across file boundaries. The meter shows queued video data across requests. Up to 32 workers read ranges concurrently. Each connection also needs transport buffers and SDK resources. On Windows, the tray card shows Streaming and the active reader count while the server is enabled. The player has its own buffer. Stop streaming to close the listener and invalidate the URL.
+
+### If playback does not start
+
+- Open the copied URL as a network stream on the same machine. Inside Docker, `localhost` belongs to the container. A player on the browser device cannot reach that address directly.
+- Stop streaming before editing the input. If the port is busy, choose another available port, restart streaming and copy the new URL. Previous URLs expire when streaming stops.
+- For a failed multipart video, check the base names and numbering. Try one complete standalone video to distinguish problems opening the source from problems with the parts.
 
 ## General proxy
 

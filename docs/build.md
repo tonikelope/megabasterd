@@ -94,7 +94,7 @@ sudo apt install -y unzip ca-certificates fonts-dejavu-core libfontconfig1 libas
   libwayland-cursor0 libwayland-egl1
 ```
 
-Install `gnome-keyring` if your desktop lacks a Secret Service provider. The optional embedded browser uses `libwebkit2gtk-4.1-0`. Verify and extract the [Linux ZIP](desktop-build.md#3-verify-and-run-the-linux-zip) without elevated privileges. Run `bin/megabasterd2` inside the extracted folder. The executable locates its own libraries relative to its directory.
+Install `gnome-keyring` if your desktop lacks a Secret Service provider. The optional embedded browser uses `libwebkit2gtk-4.1-0`. Verify and extract the [Linux ZIP](desktop-build.md#3-run-the-linux-desktop-app) without elevated privileges. Run `bin/megabasterd2` inside the extracted folder. The executable locates its own libraries relative to its directory.
 
 ### Validation
 
@@ -122,11 +122,12 @@ The tests use synthetic entries. No MEGA login is needed. The script fails on sk
 
 ## Build the desktop on your own Mac
 
-Follow [Build on macOS](desktop-build.md#build-on-macos). Use `MB2_JOBS=2 bash build-macos.sh` to reduce peak memory. A dedicated work path such as `MB2_WORK_DIR="$HOME/mb2-arm64"` keeps dependency checkouts and compiler output outside the source directory. Use a fresh path after changing architecture or updating a pinned SDK revision.
+Follow [Build on macOS](desktop-build.md#build-on-macos). Use `MB2_JOBS=2 bash build-macos.sh` to reduce peak memory. A dedicated work path set with `export MB2_WORK_DIR="$HOME/mb2-$(uname -m)"` keeps dependency checkouts and compiler output outside the source directory. Use a fresh path after changing architecture or updating a pinned SDK revision.
 
 - If `xcrun` cannot find the SDK, choose Xcode under **Xcode → Settings → Locations → Command Line Tools**.
-- If the build stops during configuration, check the first failed port under `build/vcpkg_installed` and the log path printed by vcpkg. Keep the work directory for the next run.
+- If the build stops during configuration, check the first failed port under `vcpkg/buildtrees` inside the work directory and the log path printed by vcpkg. Keep the work directory for the next run.
 - For test failures, inspect `build/tests.xml` and `build/Testing/Temporary/LastTest.log` inside the work directory. To report a problem, include the commit, `uname -m`, `sw_vers`, `xcodebuild -version` and the first error. Omit account data, private links and credentials.
+- If the script reports `Verified` but the visible app fails, open the extracted folder in Terminal and run `./MegaBasterd2.app/Contents/MacOS/megabasterd2` to see startup diagnostics. Check that you opened the newly extracted app for the correct architecture. Remove private details before sharing logs.
 - The [manual workflow](../.github/workflows/macos.yml) invokes the same script. A queued job with no build steps has not compiled any source. Check the job annotations before retrying.
 
 </div>

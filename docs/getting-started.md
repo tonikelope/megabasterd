@@ -10,10 +10,12 @@ The original Java edition remains available on [legacy-java](https://github.com/
 
 For Windows x64, choose **Windows-x64-Setup.exe** for a per-user installation with a stable Start menu shortcut, or **Windows-x64.zip** for portable use. Exit any running instance from the tray first. Both editions use the same local profile.
 
-Download the matching package from [GitHub Releases](https://github.com/tonikelope/megabasterd/releases). Run the installer or extract the ZIP into a new folder. For **Windows portable**, open `MegaBasterd2.exe`. On **Linux**, run `bin/megabasterd2` from the extracted directory and keep the other folders alongside it. For **macOS**, follow the [native preview instructions](desktop-build.md#build-on-macos).
+Download the matching package from [GitHub Releases](https://github.com/tonikelope/megabasterd/releases). Run the installer or extract the ZIP into a new folder. For **Windows portable**, open `MegaBasterd2.exe`. On **Linux x64**, run `bin/megabasterd2` from the extracted directory and keep the other folders alongside it. For **macOS**, follow the [native preview instructions](desktop-build.md#build-on-macos).
 
 - **Download** — Choose **New download** or press `Ctrl+L`. Paste links or a block of text, review the selection and start the queue.
 - **Upload** — Import your accounts in **MegaDoctor**. Drop files or a folder onto **Transfers → Uploads** and review the destination.
+- **Play a video** — Open [Streaming](features.md#streaming), paste the links, activate streaming and copy the URL into a player on the same machine. Leave MegaBasterd2 running.
+- **Route uploads through a proxy** — In [General settings](features.md#general-proxy), select a profile, turn off **All**, enable **Uploads** and apply. Leave other switches off for uploads only.
 - **Find a result** — Open **History** to locate a file, copy its link or retry a transfer. For uploads, you can jump to the destination account.
 
 > [!IMPORTANT]

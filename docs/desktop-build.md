@@ -11,14 +11,16 @@
 
 **Build locally on your own computer.** No fork or GitHub Actions setup is required. Choose your host below for prerequisites, build steps and package verification. Run the command from the repository root. The native scripts build Release, run local tests with synthetic data and package the app with its runtime dependencies. The ARM64 cross-build produces a Docker package. See the [Docker build and startup check](docker.md#build-the-arm64-docker-package-from-source). The first run needs internet access. You do not need a MEGA account to build.
 
-| Build host | Command | ZIP and SHA-256 |
+| Build host | Command | Output directory |
 | :--- | :--- | :--- |
 | [Windows x64](#build-on-windows) | `.\build-windows.cmd` | `out\windows\` |
 | [Ubuntu 24.04 x64](#build-on-linux) | `bash build-linux.sh` | `out/linux/` |
 | [ARM64 Docker package on Linux x64](docker.md#build-the-arm64-docker-package-from-source) | `bash docker/build-arm64.sh /absolute/path/to/Linux-x64.zip` | `docker/dist/` |
 | [macOS on Apple Silicon or Intel](#build-on-macos) | `bash build-macos.sh` | `out/macos-arm64/` or `out/macos-x86_64/` |
 
-The commands below check out `master`, which contains MegaBasterd2. To build a specific release, check out its tag before running the build script. For an existing checkout, check `git status` and `git rev-parse HEAD` before building. For a source ZIP, extract it first and run the build from the directory containing `vcpkg.json`. Git is still required to fetch dependencies. The scripts provide Qt, the patched MEGA SDK and [verified native FFmpeg and FFprobe builds](../scripts/prepare_video.py). No Java installation is required.
+The examples build **1.0.21** from its Git tag. A detached HEAD is expected. To build the latest development code, omit `--branch 1.0.21`. In an existing clone, check `git status` and `git rev-parse HEAD` before building. For a desktop source ZIP, extract it and start in the directory containing `vcpkg.json`. Skip the clone and directory change. The ARM64 Docker build requires a Git clone.
+
+The scripts fetch Qt, the patched MEGA SDK and [FFmpeg and FFprobe](../scripts/prepare_video.py). Git is required even with a source ZIP. Keep the build directory to reuse dependencies. No Java installation is required.
 
 ## Build on Windows
 
@@ -41,7 +43,7 @@ Open a **new PowerShell window** after installation. No separate Qt, MEGA SDK, M
 Start in a short, writable local path. Use a new directory for the clone and close any running copy from the tray before replacing the launcher. The script requires CMake 3.25 or newer and the MSVC x64 redistributable files supplied by the C++ workload.
 
 ```powershell
-git clone --branch master https://github.com/tonikelope/megabasterd.git
+git clone --branch 1.0.21 https://github.com/tonikelope/megabasterd.git
 if ($LASTEXITCODE -ne 0) { throw "Clone failed" }
 Set-Location -LiteralPath .\megabasterd -ErrorAction Stop
 .\build-windows.cmd
@@ -61,7 +63,7 @@ if ($LASTEXITCODE -ne 0) { throw "Windows packaging failed" }
 
 The additional files are `out\windows\MegaBasterd2-<version>-Windows-x64-Setup.exe` and its `.exe.sha256` checksum. Setup installs the extracted runtime under `%LOCALAPPDATA%\Programs\MegaBasterd2` and registers an uninstaller. Removing the application preserves the user profile. The portable ZIP needs no installer.
 
-### 3. Verify and run the Windows ZIP
+### 3. Run the portable Windows app
 
 Open **`out\windows`**. The default portable build writes three files.
 
@@ -71,7 +73,9 @@ Open **`out\windows`**. The default portable build writes three files.
 | `MegaBasterd2-<version>-Windows-x64.zip` | The **same EXE**, the project LICENSE and third-party notices in `licenses/`. |
 | `MegaBasterd2-<version>-Windows-x64.zip.sha256` | SHA-256 checksum of the ZIP. |
 
-In PowerShell, compare the computed hash with the one in the checksum file before sharing the ZIP.
+To start the app, close any running instance from the tray and double-click `out\windows\MegaBasterd2.exe`. No extraction is needed for this file.
+
+**Optional integrity check.** In PowerShell, compare the computed hash with the one in the checksum file before sharing the ZIP.
 
 ```powershell
 $version = (Get-Content -LiteralPath .\vcpkg.json -Raw | ConvertFrom-Json).'version-string'
@@ -81,7 +85,7 @@ if ((Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256 -ErrorAction Stop
 "Verified $($zip.Name)"
 ```
 
-Exit any running copy from the tray first. Launch `.\out\windows\MegaBasterd2.exe`. The unsigned launcher extracts its runtime to a unique temporary directory and cleans it up on normal exit. If the configured temporary path is too long to load the Qt plugins, the launcher uses a short directory under the current user’s local application data for that run. Settings and queues stay in your Windows profile.
+The unsigned launcher extracts its runtime to a unique temporary directory and cleans it up on normal exit. If the configured temporary path is too long to load the Qt plugins, the launcher uses a short directory under the current user’s local application data for that run. Settings and queues stay in your Windows profile.
 
 The [build script](../scripts/windows/build.py) verifies the files inside the ZIP against the originals. Building the same commit reproduces the packaging process. Timestamps, compiler versions and local paths can change the hashes between builds.
 
@@ -132,16 +136,18 @@ For persistent accounts and queued links, use an unlocked Secret Service keyring
 Start in a new, writable directory on a native Linux filesystem. Use a short path without spaces for the build tools. In WSL, choose a directory inside the distribution to keep the compiler and dependencies off the Windows mount.
 
 ```bash
-git clone --branch master https://github.com/tonikelope/megabasterd.git &&
+git clone --branch 1.0.21 https://github.com/tonikelope/megabasterd.git &&
 cd megabasterd &&
 bash build-linux.sh
 ```
 
 If you already have the source, run **`bash build-linux.sh`** at its root. The [Linux build script](../build-linux.sh) creates an isolated Python environment and installs CMake 3.31.6, Ninja 1.13.2, aqtinstall 3.3.0 and PyCryptodome 3.23.0. It downloads the Qt 6.10.1 GCC kit with ICU, X11 and Wayland plugins, checks out the [pinned SDK and vcpkg](../cmake/DependencyRevisions.cmake), applies SDK patches 0002–0011, builds Release, runs local tests and creates a ZIP. It checks every language and reads video metadata from the extracted package. No MEGA account or transfer quota is required. Allow extra time and disk space on the first run.
 
-### 3. Verify and run the Linux ZIP
+### 3. Run the Linux desktop app
 
-The build places the ZIP and its checksum in `out/linux`. Extract to a fresh directory on a Linux filesystem with execution permissions. Run these commands from the checkout after the build.
+On a graphical desktop, extract the ZIP into a new folder and run `bin/megabasterd2` inside the extracted application folder. Keep the directory structure intact.
+
+**Terminal alternative with an integrity check.** The build places the ZIP and its checksum in `out/linux`. Extract to a fresh directory on a Linux filesystem with execution permissions. Run these commands from the checkout after the build.
 
 ```bash
 version=$(python3 -c 'import json; print(json.load(open("vcpkg.json"))["version-string"])') &&
@@ -162,7 +168,7 @@ The command prints the new preview directory. Move the entire extracted applicat
 | :--- | :--- |
 | Rebuild after a source update | `bash build-linux.sh` |
 | Lower memory use on smaller machines | `MB2_JOBS=2 bash build-linux.sh` (default 4 jobs) |
-| Use a separate build directory | `MB2_WORK_DIR="$PWD/out/linux-dev" bash build-linux.sh` |
+| Use a separate directory for the build and verification | `export MB2_WORK_DIR="$PWD/out/linux-dev" && bash build-linux.sh` |
 | Also test the native keyring, queue and extended UI with synthetic data | `MB2_TEST_NATIVE_CREDENTIAL_VAULT=ON bash build-linux.sh` |
 | Inspect test results | `out/linux/build/tests.xml` and `out/linux/build/Testing/Temporary/LastTest.log` |
 
@@ -170,17 +176,21 @@ For keyring, display and dependency problems, see [Linux build and troubleshooti
 
 ## Build on macOS
 
-The **macOS preview** targets macOS 14 or later and still needs verification on a Mac. Use a Mac with a recent Xcode and the macOS SDK. Start in a native Terminal session. Apple Silicon produces an arm64 app and Intel produces an x86_64 app. Use a separate work directory for each architecture.
+**There is no prebuilt Mac download in release 1.0.21.** Build on the Mac where you want to run the app. The local script creates a standalone `MegaBasterd2.app` inside a ZIP. You do not need a GitHub Actions runner. This preview still needs validation on Mac hardware.
+
+| Mac running macOS 14 or later | Expected `uname -m` | Default output |
+| --- | --- | --- |
+| Apple Silicon | `arm64` | `out/macos-arm64/` |
+| Intel | `x86_64` | `out/macos-x86_64/` |
 
 ### Option 1 — Build locally on your Mac (recommended)
-
-Use the original repository or an extracted source ZIP. This option runs entirely on your Mac, including tests, signing and packaging.
 
 #### 1. Prepare the Mac
 
 Install [Xcode](https://developer.apple.com/xcode/), open it once to finish setup, then install [Homebrew](https://brew.sh/) and follow its shell setup instructions. In a new Terminal, check the selected tools and install the remaining prerequisites.
 
 ```bash
+sw_vers -productVersion
 xcodebuild -version
 xcrun --sdk macosx --show-sdk-path
 uname -m
@@ -192,40 +202,46 @@ for tool in git python3 pkg-config autoconf automake glibtoolize nasm xcrun code
 done
 ```
 
-Resolve any missing tools first. Use the same Terminal session for the build. If you open a new one, repeat the `export PATH` command above.
+Check that Xcode reports a version, the SDK path exists and Python reports 3.12. If Apple Silicon reports `x86_64`, reopen Terminal without Rosetta and repeat the checks. If the SDK is missing, select Xcode in **Xcode → Settings → Locations → Command Line Tools**. Resolve any missing tools first. Use the same Terminal session for the build. If you open a new one, repeat the `export PATH` command above.
 
 #### 2. Compile and run the local tests
 
 ```bash
-git clone --branch master https://github.com/tonikelope/megabasterd.git &&
+git clone --branch 1.0.21 https://github.com/tonikelope/megabasterd.git &&
 cd megabasterd &&
 bash build-macos.sh
 ```
 
 Already have the source? Run `bash build-macos.sh` in the folder containing `vcpkg.json`. On a smaller Mac, use `MB2_JOBS=2 bash build-macos.sh`.
 
-The script sets up Qt 6.10.1 and the pinned MEGA SDK, runs CTest, deploys the Qt frameworks and plugins and adds an ad hoc signature. It extracts the ZIP and checks its signature, FFmpeg, FFprobe and startup in English and Spanish. The default tests leave the personal Keychain alone. Check account persistence separately on a test profile before distributing builds.
+Wait for the final `Verified` line. The first run downloads Qt and builds SDK dependencies. The script runs local tests with the native credential tests disabled, packages Qt and the media tools, signs the app locally, extracts the archive and checks the app signature, FFmpeg, FFprobe and offscreen startup in English and Spanish. This does not exercise a visible Mac window or account persistence.
 
-#### 3. Verify and run the macOS ZIP
+If the build stops, keep the work directory. Check the first error and [Mac troubleshooting](build.md#build-the-desktop-on-your-own-mac), then rerun `bash build-macos.sh` from the same directory.
 
-Find the ZIP and its checksum in `out/macos-arm64/` on Apple Silicon or `out/macos-x86_64/` on Intel. To verify the checksum and open the extracted app, run this from the repository root.
+#### 3. Open the app
+
+Open the output folder from the repository root in the same Terminal session.
 
 ```bash
-version=$(python3 -c 'import json; print(json.load(open("vcpkg.json"))["version-string"])') &&
-arch=$(uname -m) &&
-name="MegaBasterd2-$version-macOS-$arch.zip" &&
-(
-  cd "${MB2_WORK_DIR:-out/macos-$arch}" &&
-  shasum -a 256 -c "$name.sha256" &&
-  preview=$(mktemp -d "$PWD/preview.XXXXXXXX") &&
-  echo "Extracting to $preview" &&
-  ditto -x -k "$name" "$preview" &&
-  codesign --verify --deep --strict "$preview/MegaBasterd2.app" &&
-  open "$preview/MegaBasterd2.app"
-)
+open "${MB2_WORK_DIR:-out/macos-$(uname -m)}"
 ```
 
-You can remove the printed preview directory after closing the app. A local ad hoc signature provides no Developer ID or notarization. For testing on a different Mac, build from the same commit on that machine. See [Apple’s distribution guide](https://developer.apple.com/macos/distribution/).
+In Finder, double-click `MegaBasterd2-1.0.21-macOS-arm64.zip` or `MegaBasterd2-1.0.21-macOS-x86_64.zip`, then open the extracted **MegaBasterd2.app**. Keep the app bundle intact. You can move it to your Applications folder. The adjacent `.sha256` file is a text checksum.
+
+The app has an ad hoc signature and no Apple notarization. Build locally on each target Mac. If macOS refuses to open the app, check the exact warning and [Apple’s distribution guide](https://developer.apple.com/macos/distribution/). Keep system security protections enabled.
+
+<details>
+<summary>Optional check after copying or storing the ZIP</summary>
+
+Keep the ZIP and its original checksum together. From the directory containing both files, run the following for the archive you built.
+
+```bash
+shasum -a 256 -c "MegaBasterd2-1.0.21-macOS-$(uname -m).zip.sha256"
+```
+
+Expect `OK`. On failure, check the version and architecture, then copy both files again from the build machine. The checksum detects changes to the archive. It cannot identify the publisher.
+
+</details>
 
 ### Option 2 — Use GitHub Actions (optional)
 
