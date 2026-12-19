@@ -192,7 +192,7 @@ Dialog {
             reuseItems: true
             boundsBehavior: Flickable.StopAtBounds
             snapMode: ListView.SnapToItem
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
             readonly property int cursor: dialog.batch.busy ? dialog.batch.done : -1
             onCursorChanged: if (cursor >= 0 && cursor < count) positionViewAtIndex(cursor, ListView.Contain)
             delegate: Rectangle {

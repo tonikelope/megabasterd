@@ -10,7 +10,7 @@ RUN case "$TARGETARCH" in \
     libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-xinerama0 \
     libxcb-render-util0 pcmanfm xdg-utils file libglib2.0-bin adwaita-icon-theme shared-mime-info \
     libcrypto++8t64 libsodium23 libuv1t64 libicu74 libsecret-1-0 libsqlite3-0 libva-drm2 libpulse0 libasound2t64 \
-    fonts-dejavu-core unzip x11-utils ca-certificates \
+    tzdata fonts-dejavu-core unzip x11-utils ca-certificates \
  && rm -rf /var/lib/apt/lists/* /tmp/kasm.deb
 RUN --mount=type=bind,source=app.zip,target=/tmp/app.zip \
     unzip -q /tmp/app.zip -d /opt && mv /opt/MegaBasterd2-* /opt/app && chmod +x /opt/app/bin/megabasterd2 /opt/app/bin/media/ff* \

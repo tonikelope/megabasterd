@@ -157,6 +157,7 @@ Dialog {
             text: qsTr("One account per line") + "   /   user@example.com#" + qsTranslate("AccountPage", "Password").toLowerCase()
         }
         ScrollView {
+            ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
             visible: !dialog.fromDoctor
             Layout.fillWidth: true
             Layout.fillHeight: true

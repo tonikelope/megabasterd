@@ -208,7 +208,7 @@ Dialog {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             model: dialog.inbox.messages
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
             onModelChanged: positionViewAtBeginning()
             Label {
                 anchors.centerIn: parent
@@ -255,6 +255,7 @@ Dialog {
             color: dialog.colors.text
         }
         ScrollView {
+            ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: dialog.combined || dialog.reading

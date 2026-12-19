@@ -216,6 +216,7 @@ int main(int argc, char* argv[])
         publicFolder.setTransferController(transfers);
         accountBook.setTransferController(transfers);
         QQmlApplicationEngine engine;
+        engine.setUiLanguage(code);
         engine.setInitialProperties({{QStringLiteral("releaseUpdate"), QVariant::fromValue(&updater)},
                                      {QStringLiteral("startupCheck"), startupCheck},
                                      {QStringLiteral("startMaximized"), preferences.windowMaximized()},
@@ -246,6 +247,7 @@ int main(int argc, char* argv[])
             if (selected != QStringLiteral("en") &&
                 translator.load(QStringLiteral(":/i18n/megabasterd2_") + selected + QStringLiteral(".qm")))
                 application.installTranslator(&translator);
+            engine.setUiLanguage(selected);
             engine.retranslate();
             // The delegates also read strings formatted in C++ models. Preserve indexes,
             // scroll positions and selections by notifying without resetting the models.
@@ -261,6 +263,8 @@ int main(int argc, char* argv[])
             updateModel(&account);
             // Refresh formatted values even when the queue is idle.
             emit transfers.throughputChanged();
+            emit account.uploadQueue()->selectionTextChanged();
+            emit account.uploadQueue()->allocationChanged();
             emit account.uploadQueue()->throughputChanged();
             emit account.uploadQueue()->review()->changed();
             emit account.localizedDetailsChanged();
@@ -318,7 +322,9 @@ int main(int argc, char* argv[])
                     return label && label->property("text").toString() == value;
                 };
                 auto* uploads = account.uploadQueue();
-                return matches(QStringLiteral("globalDownloadSpeed"), transfers.downloadSpeed())
+                auto* queue = root->findChild<QObject*>(QStringLiteral("transferQueuePage"));
+                return queue && queue->property("multipleSlots").toString() == QCoreApplication::translate("QueueView", "%1 slots")
+                    && matches(QStringLiteral("globalDownloadSpeed"), transfers.downloadSpeed())
                     && matches(QStringLiteral("globalUploadSpeed"), transfers.speedText(uploads->uploadRate()))
                     && matches(QStringLiteral("uploadReviewSummary"), uploads->review()->summary());
             };

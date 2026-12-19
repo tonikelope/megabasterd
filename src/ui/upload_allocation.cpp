@@ -279,6 +279,7 @@ void UploadQueue::endAllocation(QString message)
     reservations_.reset();
     abandonCut(allocation_.get());
     allocation_.reset();
+    spaceAccount_.clear();
     allocationMessage_ = std::move(message);
     emit allocationChanged();
 }
@@ -395,7 +396,7 @@ void UploadQueue::advanceAllocation()
                 // A session with pending jobs is already reserved. Never interrupt its SDK operation.
                 if (!account->busy() && !account->mfaRequired_ && (account->canUpload() ||
                     (!account->signedIn_ && account->imported()))) {
-                    allocationMessage_ = tr("Checking available space…") + QStringLiteral("  /  ") + account->accountName();
+                    spaceAccount_ = account->accountName();
                     emit allocationChanged();
                     if (run != allocation_) return;
                     // Look ahead only when the batch needs more capacity. Reserve in the
@@ -505,6 +506,7 @@ void UploadQueue::advanceAllocation()
         // Do not create parts for an allocation which cannot fit. Keep the
         // assigned quotas and recheck them once more after staging.
         run->materialize = false;
+        spaceAccount_.clear();
         allocationMessage_ = tr("Preparing files…");
         emit allocationChanged();
         auto saved = reserveParts(run.get(), run->items, owners, true, run->share, run->removeOriginal,

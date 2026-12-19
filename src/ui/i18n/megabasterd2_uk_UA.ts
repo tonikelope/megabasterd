@@ -3403,4 +3403,95 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Перевірте адресу електронної пошти в рядку %1.</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>Мова · Система за умовчанням</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>система · Світло · Темно</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>Покажіть іконку в системовому тарілку · Передачі</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>Показувати підтвердження копіювання · Скопійовано до буфера обміну</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>Сповіщати в системному треї про завершення передавання</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>Вийти після успішного завершення всіх передач</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>Тимчасова тека для нових завантажень · Виберіть локальну папку, яку можна написати.</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>Додавати цілі папки без запиту на вибір файлів</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>Завжди завантажувати теки з MEGA заново</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>Автоматично об’єднувати завантажені частини</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>Видаляти частини після успішної перевірки файлу</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>Зберігати завантажені блоки під час скасування · Завантаження / Продовжити</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>Виявлення зв'язків на кліпбордах · Введіть посилання</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>Створювати мініатюри зображень і відео під час передавання</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>Завантажити метадані у форматі TXT · Метадані відео</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>Зберігати шляхи, облікові записи й повідомлення нових вивантажень у зашифрованому вигляді</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>Запустити SmartProxy</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>Спочатку використати пряму квоту MEGA · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>Випадковий вибір серед проксі з однаковим пріоритетом</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>Перейдіть після кожного успішного блоку</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>Оновити · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>Записувати дії · Журнал налагодження</translation>
+        </message>
+    </context>
 </TS>

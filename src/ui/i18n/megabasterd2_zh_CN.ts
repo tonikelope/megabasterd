@@ -3403,4 +3403,95 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>请检查第 %1 行的电子邮件地址。</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>语言 · 系统默认</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>系统 · 灯光 · 黑暗</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>在系统托盘中显示图标 · 传输</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>复制时显示确认提示 · 已复制到剪贴板</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>传输结束时在系统托盘中通知</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>所有传输成功完成后退出</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>新下载的临时文件夹 · 请选择有写入权限的本地文件夹。</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>添加整个文件夹，无需选择文件</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>始终从 MEGA 重新加载文件夹</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>自动合并已下载的分卷</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>验证成功后删除已下载的分卷</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>取消时保留已下载的数据块 · 下载 / 继续</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>在剪辑板上检测链接 · 插入链接</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>上传时生成图片和视频缩略图</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>以 TXT 格式上传元数据 · 视频元数据</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>加密保存新上传任务的路径、账号和消息</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>启用SmartProxy</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>先使用 MEGA 直连配额 · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>在优先级相同的代理中随机选择</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>在每一个成功的区块之后旋转</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>刷新 · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>记录活动 · 调试日志</translation>
+        </message>
+    </context>
 </TS>

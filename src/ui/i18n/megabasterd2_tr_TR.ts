@@ -3403,4 +3403,95 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>%1. satırdaki e-posta adresini kontrol edin.</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>Dil · Sistem varsayılanı</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>Sistem · Işık · Karanlık</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>Sistem tablosunda simgeyi göster · Aktarımlar</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>Kopyalandığında onay göster · Panoya kopyalandı</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>Aktarımlar bittiğinde sistem tepsisinde bildir</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>Tüm aktarımlar başarıyla tamamlandığında çık</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>Yeni indirmeler için geçici klasör · Yazılabilir bir yerel klasör seçin.</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>Dosya seçmemi istemeden klasörlerin tamamını ekle</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>Klasörleri her zaman MEGA’dan yeniden yükle</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>İndirilen parçaları otomatik birleştir</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>Doğrulama başarılı olduğunda indirilen parçaları sil</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>İptal edildiğinde indirilen blokları sakla · İndirmeler / Sürdür</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>Klipbordaki bağlantıları tespit edin · Bağlantıları ekle</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>Yüklerken resimler ve videolar için küçük resim oluştur</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>Üst verileri TXT olarak yükle · Video üst verileri</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>Yeni yüklemelerin yollarını, hesaplarını ve iletilerini şifreleyerek kaydet</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>SmartProxy etkinleştir</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>Önce doğrudan MEGA kotasını kullan · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>Aynı önceliğe sahip vekil sunucular arasından rastgele seç</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>Her başarılı bloktan sonra döndür</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>Yenile · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>Etkinliği kaydet · Hata ayıklama günlüğü</translation>
+        </message>
+    </context>
 </TS>

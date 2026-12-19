@@ -152,7 +152,9 @@ Workspace lookup(const fs::path& destination, std::string_view id, const fs::pat
     if (custom && (ec || parent != temporaryFolder)) return Workspace::unavailable;
     if (ec) return ec == std::errc::no_such_file_or_directory && fs::is_directory(destination.root_path(), ec)
         ? Workspace::absent : Workspace::unavailable;
-    folder = location(parent, id);
+    const auto workspace = mega_service::detail::checkpointParent(parent);
+    if (workspace.empty()) return Workspace::unavailable;
+    folder = location(workspace, id);
     if (fs::symlink_status(folder, ec).type() == fs::file_type::not_found) return Workspace::absent;
     if (owned(folder, id)) return Workspace::owned;
     return owned(folder, id, true) ? Workspace::sdk : Workspace::unavailable;

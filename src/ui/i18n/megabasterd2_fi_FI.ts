@@ -3403,4 +3403,95 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Tarkista sähköpostiosoite rivillä %1.</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>Kieli · Järjestelmän oletus</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>Järjestelmä · Valot · Pimeä</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>Näytä ikona järjestelmälaatikossa · Siirrot</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>Näytä vahvistus kopioitaessa · Kopioitu leikepöydälle</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>Ilmoita siirtojen päättymisestä ilmaisinalueella</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>Lopeta, kun kaikki siirrot ovat onnistuneet</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>Uusien latausten väliaikaiskansio · Valitse kirjoitettavissa oleva paikallinen kansi.</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>Lisää kokonaiset kansiot kysymättä tiedostovalintaa</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>Lataa kansiot aina uudelleen MEGAsta</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>Yhdistä ladatut osat automaattisesti</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>Poista ladatut osat onnistuneen tarkistuksen jälkeen</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>Säilytä ladatut lohkot peruutettaessa · Lataukset / Jatka</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>Näytä linkit pinnoitteesta · Lisää linkkejä</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>Luo kuvien ja videoiden pikkukuvat lähetyksen aikana</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>Lähetä metatiedot TXT-tiedostona · Videon metatiedot</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>Tallenna uusien lähetysten polut, tilit ja viestit salattuina</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>Voittaa SmartProxy</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>Käytä ensin suoraa MEGA-kiintiötä · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>Valitse satunnaisesti samanarvoisista välityspalvelimista</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>Käänny jokaisen onnistuneen blokin jälkeen</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>Päivitä · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>Tallenna toiminta · Virheenkorjausloki</translation>
+        </message>
+    </context>
 </TS>

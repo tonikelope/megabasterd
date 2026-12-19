@@ -30,7 +30,8 @@ void DiagnosticLog::setRecording(bool enabled) {
 }
 
 void DiagnosticLog::append(const QString& line) {
-    pending_.append(QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs) + u' ' + line);
+    const auto now = QDateTime::currentDateTime();
+    pending_.append(now.toOffsetFromUtc(now.offsetFromUtc()).toString(Qt::ISODateWithMs) + u' ' + line);
     if (pending_.size() == limit) flush();
     else if (!batch_.isActive()) batch_.start();
 }
@@ -205,8 +206,14 @@ void DiagnosticLog::file(const QUrl& url, bool save) {
                     !data.contains('\0') && data.count('\n') <= limit) {
                     rows = QString::fromUtf8(data).replace("\r\n", "\n").split(u'\n', Qt::SkipEmptyParts);
                     ok = !rows.isEmpty() && rows.size() <= limit;
-                    for (const auto& line : rows)
-                        if (line.size() > 512 || !QDateTime::fromString(line.left(24), Qt::ISODateWithMs).isValid()) ok = false;
+                    for (const auto& line : rows) {
+                        const auto end = line.indexOf(u' ');
+                        if (line.size() > 512 || (end != 24 && end != 29) ||
+                            !QDateTime::fromString(line.left(end), Qt::ISODateWithMs).isValid()) {
+                            ok = false;
+                            break;
+                        }
+                    }
                 }
             }
         }

@@ -7,6 +7,7 @@ import QtQuick.Dialogs
 
 ColumnLayout {
     id: view
+    objectName: "transferQueuePage"
     required property AppTheme colors
     readonly property ReorderList currentList: up ? jobs : downloadResults
     function showLatest() {
@@ -129,6 +130,7 @@ ColumnLayout {
                 onToggled: report.refresh()
             }
             ScrollView {
+                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
@@ -283,9 +285,10 @@ ColumnLayout {
             }
         }
     }
+    readonly property string singleSlot: qsTr("1 slot")
+    readonly property string multipleSlots: qsTr("%1 slots")
     function slotLabel(count) {
-        if (count === 1) return qsTr("1 slot")
-        return count > 0 ? qsTr("%1 slots").arg(count) : ""
+        return count === 1 ? singleSlot : count > 0 ? multipleSlots.arg(count) : ""
     }
     readonly property var activeUploads: uploadsModel.activeWorkers
     // Keep indexes stable and update saved rows when a session authenticates in place.
@@ -649,12 +652,7 @@ ColumnLayout {
         visible: view.up
         Layout.fillWidth: true
         spacing: 8
-        Label {
-            Layout.fillWidth: true
-            color: view.colors.muted
-            elide: Text.ElideRight
-            text: qsTr("Drop files and folders here.")
-        }
+        Item { Layout.fillWidth: true }
         AppButton {
             id: newUpload
             Layout.preferredWidth: view.actionWidth
@@ -675,6 +673,7 @@ ColumnLayout {
     }
     RowLayout {
         visible: view.up && view.uploadsModel.allocationMessage.length > 0
+        SearchEyes { visible: view.uploadsModel.checkingSpace; colors: view.colors }
         Layout.fillWidth: true
         Label {
             Layout.fillWidth: true
@@ -919,7 +918,7 @@ ColumnLayout {
         Layout.preferredHeight: Math.min(contentHeight, view.height * 0.35)
         clip: true
         model: view.uploadsModel.splitRows
-        ScrollBar.vertical: ScrollBar {}
+        ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
         delegate: RowLayout {
             id: piece
             required property int index
@@ -1431,7 +1430,7 @@ ColumnLayout {
                 visible: emptyQueue.height > 64
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                text: view.up ? qsTr("Select a file or folder to upload.")
+                text: view.up ? qsTr("Select a file or folder to upload.") + "  " + qsTr("Drop files and folders here.")
                     : qsTr("Drop a MEGA or MegaCrypter link here or press Ctrl+L to paste one.")
                 wrapMode: Text.Wrap
                 color: view.colors.muted

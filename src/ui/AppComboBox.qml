@@ -3,6 +3,12 @@ import QtQuick.Controls
 
 ComboBox {
     id: control
+    property string helpText: ""
+    Accessible.description: helpText
+    ToolTip.delay: 450
+    ToolTip.timeout: 9000
+    ToolTip.visible: visible && enabled && helpText.length > 0 && (hovered || visualFocus)
+    ToolTip.text: helpText
 
     required property AppTheme colors
     required property real zoom
@@ -96,7 +102,7 @@ ComboBox {
         highlightMoveDuration: 0
         boundsBehavior: Flickable.StopAtBounds
         ScrollBar.vertical: ScrollBar {
-            policy: control.count > 8 ? ScrollBar.AlwaysOn : ScrollBar.AsNeeded
+            policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
         }
     }
     popup.font.pixelSize: Math.round(control.font.pixelSize * control.zoom)

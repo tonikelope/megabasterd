@@ -34,7 +34,7 @@ ListView {
     }
 
     boundsBehavior: Flickable.StopAtBounds
-    ScrollBar.vertical: ScrollBar {}
+    ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
     delegate: Rectangle {
         id: branch
         required property int index

@@ -74,6 +74,7 @@ Dialog {
             text: qsTranslate("ImportAccountsDialog", "One account per line") + "  /  user@example.com"
         }
         ScrollView {
+            ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumHeight: 0

@@ -3403,4 +3403,95 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Controleer het e-mailadres op regel %1.</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>Taal · Systeemstandaard</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>Systeem · Verlichting · Duister</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>Vertoon icoon in systeembak · Overdrachten</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>Bevestiging tonen na kopiëren · Gekopieerd naar het klembord</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>Melding in het systeemvak tonen wanneer overdrachten klaar zijn</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>Afsluiten zodra alle overdrachten zijn geslaagd</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>Tijdelijke map voor nieuwe downloads · Kies een schrijfbare lokale map.</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>Hele mappen toevoegen zonder om een bestandskeuze te vragen</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>Mappen altijd opnieuw laden vanuit MEGA</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>Gedownloade delen automatisch samenvoegen</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>Gedownloade delen na succesvolle controle verwijderen</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>Gedownloade blokken behouden bij annuleren · Downloads / Hervatten</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>Identificeer links op het clipboard · Linken toevoegen</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>Miniaturen van afbeeldingen en video’s maken bij het uploaden</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>Metagegevens uploaden als TXT · Videometagegevens</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>Paden, accounts en berichten voor nieuwe uploads versleuteld opslaan</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>In staat stellen SmartProxy</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>Eerst het directe MEGA-quotum gebruiken · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>Willekeurig kiezen uit proxy’s met dezelfde prioriteit</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>Draai na elk succesvol blok</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>Vernieuwen · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>Activiteit vastleggen · Foutopsporingslogboek</translation>
+        </message>
+    </context>
 </TS>

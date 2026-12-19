@@ -58,7 +58,7 @@ Dialog {
             clip: true
             model: dialog.batch
             boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
             delegate: Rectangle {
                 id: row
                 required property int index

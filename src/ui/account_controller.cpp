@@ -250,7 +250,16 @@ bool AccountController::mfaRequired() const { return mfaRequired_; }
 bool AccountController::busy() const { return busy_ || preparing_ || queuedUploads_ > 0 || !parallel_.isEmpty(); }
 bool AccountController::needsShutdown() const { return needsShutdown_ || !parallel_.isEmpty(); }
 bool AccountController::hasMore() const { return nextOffset_.has_value(); }
-QString AccountController::message() const { return message_; }
+QString AccountController::message() const
+{
+    if (!uploading_) return message_;
+    if (uploadPaused()) return tr("Paused");
+    if (!reconnectDetail_.isEmpty())
+        return tr("Reconnections") + QStringLiteral(" / ") + QString::number(reconnectAttempt_) +
+            QStringLiteral(" / ") + QLocale{}.formattedDataSize(reconnectSpeed_) + QStringLiteral("/s");
+    if (!canPauseUpload()) return tr("Working with MEGA…");
+    return uploadingFolder() ? tr("Uploading folder…") : tr("Uploading file…");
+}
 QString AccountController::folderPath() const
 {
     if (path_.empty()) return QStringLiteral("/");
@@ -1497,6 +1506,8 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                     mega_service::UploadRecovery recovery{minimum, [this, record](int attempt, std::int64_t speed) {
                         QMetaObject::invokeMethod(this, [this, record, attempt, speed] {
                             if (!uploading_ || !uploadRecord_ || uploadRecord_->id != record->id) return;
+                            reconnectAttempt_ = attempt;
+                            reconnectSpeed_ = speed;
                             reconnectDetail_ = tr("Reconnections") + QStringLiteral(" / ") + QString::number(attempt) +
                                 QStringLiteral(" / ") + QLocale{}.formattedDataSize(speed) + QStringLiteral("/s");
                             if (!paused_.load()) message_ = reconnectDetail_;

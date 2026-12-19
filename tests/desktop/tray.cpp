@@ -101,6 +101,11 @@ struct TrayTest {
             if (card->isVisible()) return fail(__LINE__);
         }
         std::cout << "Tray card hover, live counts and speeds, screen edges, no focus and dismissal passed.\n";
+        tray.menu_->aboutToShow();
+        const QRect testIcon(32, 32, 20, 20);
+        for (int tick = 0; tick < 3; ++tick) tray.inspectHover(testIcon.center(), testIcon);
+        if (tray.hovering_ || (tray.card_ && tray.card_->isVisible())) return fail(__LINE__);
+        tray.menu_->aboutToHide();
         if (!native) {
             tray.tray_.reset();
             if (tray.tray_ || !host.close() || !waitVisible(host, false) || host.attempts != 1) return fail(__LINE__);
@@ -118,11 +123,16 @@ struct TrayTest {
         const auto actions = menu.actions();
         if (actions.size() != 4 || !actions[2]->isSeparator()) return fail(__LINE__);
         menu.aboutToShow();
+        const QRect simulatedIcon(32, 32, 20, 20);
+        for (int tick = 0; tick < 3; ++tick) tray.inspectHover(simulatedIcon.center(), simulatedIcon);
+        if (tray.hovering_ || (tray.card_ && tray.card_->isVisible())) return fail(__LINE__);
+        menu.aboutToHide();
         if (!actions[0]->isEnabled() || !actions[1]->isEnabled() || !actions[3]->isEnabled()) return fail(__LINE__);
         actions[1]->trigger();
         if (!waitVisible(host, false) || host.attempts) return fail(__LINE__);
         menu.aboutToShow();
         if (actions[1]->isEnabled() || !actions[0]->isEnabled()) return fail(__LINE__);
+        menu.aboutToHide();
         actions[0]->trigger();
         if (!waitVisible(host, true)) return fail(__LINE__);
         host.showMaximized();

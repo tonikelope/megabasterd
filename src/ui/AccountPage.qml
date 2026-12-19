@@ -320,6 +320,7 @@ ColumnLayout {
                 wrapMode: Text.Wrap
             }
             ScrollView {
+                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
@@ -450,7 +451,7 @@ ColumnLayout {
             background: Rectangle { radius: 12; color: page.colors.surface; border.color: page.colors.controlLine }
             contentItem: RowLayout {
                 spacing: 14
-                BusyIndicator { running: visible; implicitWidth: 42; implicitHeight: 42 }
+                SearchEyes { colors: page.colors }
                 ColumnLayout {
                     Layout.fillWidth: true
                     Label {
@@ -556,7 +557,7 @@ ColumnLayout {
                     Layout.fillHeight: true
                     clip: true
                     reuseItems: true
-                    ScrollBar.vertical: ScrollBar {}
+                    ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
                     readonly property var ordered: accountsPopup.visible ? page.sessions.filter(s => s.accountName.length)
                         .sort((a,b) => Number(b.signedIn)-Number(a.signedIn) || a.accountName.localeCompare(b.accountName)) : []
                     model: {
@@ -595,6 +596,7 @@ ColumnLayout {
         contentItem: ColumnLayout {
             spacing: 10
             ScrollView {
+                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
@@ -942,7 +944,7 @@ ColumnLayout {
             flickableDirection: Flickable.VerticalFlick
             contentWidth: width
             contentHeight: loginPanel.implicitHeight
-            ScrollBar.vertical: ScrollBar { id: loginBar }
+            ScrollBar.vertical: ScrollBar { id: loginBar; policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
             onVisibleChanged: if (visible) contentY = 0
 
             ColumnLayout {
@@ -1249,7 +1251,7 @@ ColumnLayout {
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds
                     Accessible.name: qsTr("Files in %1").arg(page.account.folderPath)
-                    ScrollBar.vertical: ScrollBar { }
+                    ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
 
                     delegate: Item {
                         id: node

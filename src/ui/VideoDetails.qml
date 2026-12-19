@@ -78,6 +78,7 @@ RowLayout {
                 wrapMode: Text.Wrap
             }
             ScrollView {
+                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true

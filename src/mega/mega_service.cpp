@@ -46,6 +46,10 @@
 #endif
 
 #ifndef _WIN32
+#ifdef __linux__
+#include <sys/vfs.h>
+#include <cstdlib>
+#endif
 #include <sys/stat.h>
 #include <unistd.h>
 #endif
@@ -338,6 +342,8 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
             !fs::is_directory(*temporaryFolder, ec) || ec) return {Status::temporaryUnavailable};
         parent = *temporaryFolder;
     }
+    parent = detail::checkpointParent(parent);
+    if (parent.empty()) return {Status::temporaryUnavailable};
     const auto stage = resume ? resume(parent) : temporary.emplace(parent).path();
     if (stage.empty() && custom) return {Status::temporaryUnavailable};
     if (stage.empty() || stage.parent_path() != parent || stage == destination) {
@@ -357,7 +363,7 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
         return {Status::sdkError, mega::MegaError::API_EWRITE};
     }
     if (const auto publishError = detail::publishWithoutReplacement(stagedPath, destination)) {
-        if (custom && publishError == std::errc::cross_device_link)
+        if ((custom || parent != destination.parent_path()) && publishError == std::errc::cross_device_link)
             return detail::copyAndPublish(stagedPath, destination, stop, std::move(result));
         return {publishError == std::errc::file_exists ? Status::unsafeDestination : Status::sdkError,
                 publishError == std::errc::file_exists ? 0 : mega::MegaError::API_EWRITE};
@@ -513,6 +519,35 @@ std::error_code detail::publishByLink(const fs::path& staged, const fs::path& de
 }
 #endif
 
+fs::path detail::checkpointParent(const fs::path& parent) {
+#ifdef __linux__
+    // CIFS may synthesize ownership and modes even after mkdir(0700).
+    // Keep journals and resumable plaintext on a private local volume.
+    const auto smb = [](const struct statfs& volume) {
+        const auto type = static_cast<unsigned int>(volume.f_type);
+        return type == 0xff534d42U || type == 0xfe534d42U;
+    };
+    struct statfs volume{};
+    if (::statfs(parent.c_str(), &volume) != 0) return {};
+    if (smb(volume)) {
+        const auto* xdg = std::getenv("XDG_CACHE_HOME");
+        const auto* home = std::getenv("HOME");
+        fs::path cache;
+        if (xdg && *xdg == '/') cache = xdg;
+        else if (home && *home == '/') cache = fs::path(home) / ".cache";
+        else return {};
+        cache /= "megabasterd2";
+        std::error_code ec;
+        fs::create_directories(cache, ec);
+        if (ec) return {};
+        const auto local = fs::canonical(cache, ec);
+        if (ec || ::statfs(local.c_str(), &volume) != 0 || smb(volume)) return {};
+        return local;
+    }
+#endif
+    return parent;
+}
+
 bool detail::createPrivateDirectory(const fs::path& path) {
 #ifdef _WIN32
     PSECURITY_DESCRIPTOR rawDescriptor = nullptr;
@@ -539,7 +574,12 @@ FileResult detail::copyAndPublish(const fs::path& source, const fs::path& destin
     if (temporary.path().empty()) return writeError;
     const auto staged = temporary.path() / "download";
     std::ifstream input(source, std::ios::binary);
+#if defined(__linux__)
+    // A share may ignore directory modes. Never truncate an entry planted there.
+    std::ofstream output(staged, std::ios::binary | std::ios::out | std::ios::noreplace);
+#else
     std::ofstream output(staged, std::ios::binary | std::ios::out);
+#endif
     if (!input || !output) return writeError;
     constexpr std::streamsize blockSize = 1024 * 1024;
     auto buffer = std::make_unique_for_overwrite<char[]>(blockSize);

@@ -3403,4 +3403,95 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Patikrinkite el. pašto adresą %1 eilutėje.</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>Kalba · Numatytasis sistemos</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>Sistema · Šviesa · Tamsa</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>Sistemos lentelėje rodomas atvaizdas · Perdavimai</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>Rodyti patvirtinimą nukopijavus · Nukopijuota į iškarpinę</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>Baigus siuntimus pranešti sistemos dėkle</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>Išeiti sėkmingai baigus visus perkėlimus</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>Laikinasis naujų atsisiuntimų aplankas · Pasirinkite užrašomą vietinį lentelę.</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>Pridėti visus aplankus neprašant pasirinkti failų</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>Visada iš naujo įkelti aplankus iš MEGA</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>Automatiškai sujungti atsisiųstas dalis</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>Po sėkmingos patikros pašalinti atsisiųstas dalis</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>Atšaukus išsaugoti atsisiųstus blokus · Atsisiuntimai / Tęsti</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>Atpažinti ryšius ant klipo plokštelės · Įveskite nuorodas</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>Įkeliant kurti paveikslėlių ir vaizdo įrašų miniatiūras</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>Įkelti metaduomenis TXT formatu · Vaizdo įrašo metaduomenys</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>Įrašyti naujų įkėlimų kelius, paskyras ir pranešimus (šifruotai)</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>Įgalinti SmartProxy</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>Pirmiausia naudoti tiesioginę MEGA kvotą · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>Atsitiktinai pasirinkti iš vienodo prioriteto tarpinių serverių</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>Po kiekvieno sėkmingo bloko sukeltas</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>Atnaujinti · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>Registruoti veiklą · Derinimo žurnalas</translation>
+        </message>
+    </context>
 </TS>

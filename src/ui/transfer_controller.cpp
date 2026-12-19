@@ -721,6 +721,11 @@ QVariant TransferController::data(const QModelIndex& index, int role) const
     }
     case TransferDetail: {
         auto detail = row.detail;
+        if (const auto it = active_.find(index.row()); it != active_.end() && row.state == State::running) {
+            const auto& sample = it->second.progress->displayed;
+            if (sample[0] >= 0)
+                detail = QLocale{}.formattedDataSize(sample[1] > 0 ? std::min(sample[0], sample[1]) : sample[0]);
+        }
         if (detail.isEmpty() && row.state == State::waiting) {
             const auto job = std::ranges::find(pending_, index.row(), &Job::row);
             if (job != pending_.cend() && job->schedule.prioritized) {

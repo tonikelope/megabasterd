@@ -12,6 +12,7 @@ ScrollView {
     clip: true
     ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
     ScrollBar.vertical: ScrollBar {
+        policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
         parent: view.parent
         x: view.x + view.width + 1
         y: view.y
@@ -137,6 +138,7 @@ ScrollView {
                                     Layout.fillWidth: true
                                     AppSwitch {
                                         id: toggle
+                                        helpText: group.hooks ? qsTr("Sends a GET request to your URL without adding account or file data.") : qsTr("Each command runs at most once every 2 minutes. Test runs it immediately.")
                                         objectName: "automationEnabled" + row.eventId
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0
@@ -162,6 +164,7 @@ ScrollView {
                                     rowSpacing: 8
                                     AppTextField {
                                         id: editor
+                                        helpText: group.hooks ? qsTr("Sends a GET request to your URL without adding account or file data.") : qsTr("Each command runs at most once every 2 minutes. Test runs it immediately.")
                                         objectName: "automationValue" + row.eventId
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0
@@ -190,6 +193,7 @@ ScrollView {
                                         spacing: 8
                                         AppButton {
                                             id: testButton
+                                            helpText: group.hooks ? qsTr("Sends a GET request to your URL without adding account or file data.") : qsTr("Each command runs at most once every 2 minutes. Test runs it immediately.")
                                             objectName: "automationTest" + row.eventId
                                             colors: view.colors
                                             implicitHeight: 42
@@ -204,6 +208,7 @@ ScrollView {
                                         }
                                         AppButton {
                                             id: store
+                                            helpText: text + " / " + row.title
                                             objectName: "automationSave" + row.eventId
                                             colors: view.colors
                                             implicitHeight: 42

@@ -35,6 +35,7 @@ Pane {
     }
 
     component Tool: AppButton {
+        helpText: Accessible.name + " / " + qsTranslate("Main", "Debug log")
         colors: dialog.colors
         implicitWidth: 38
         implicitHeight: 38
@@ -58,6 +59,7 @@ Pane {
             Layout.fillWidth: true
             AppSwitch {
                 objectName: "recordDiagnostics"
+                helpText: qsTranslate("SettingsHelp", "Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.")
                 Layout.fillWidth: true
                 colors: dialog.colors
                 visible: !dialog.logModel.reading
@@ -70,6 +72,7 @@ Pane {
                 Layout.fillWidth: true
                 visible: dialog.logModel.reading
                 text: qsTranslate("Main", "Live log")
+                helpText: qsTranslate("Main", "Debug log") + " / " + text
                 onClicked: { search.clear(); dialog.logModel.live() }
             }
             Tool {
@@ -103,6 +106,7 @@ Pane {
         RowLayout {
             AppTextField {
                 id: search
+                helpText: placeholderText + " / " + qsTranslate("Main", "Debug log")
                 objectName: "searchDiagnostics"
                 Layout.fillWidth: true
                 colors: dialog.colors
@@ -136,7 +140,7 @@ Pane {
                 boundsBehavior: Flickable.StopAtBounds
                 model: dialog.visible ? dialog.logModel : null
                 onCountChanged: if (count && !moving && !search.text.length && (atYEnd || count < 10)) Qt.callLater(positionViewAtEnd)
-                ScrollBar.vertical: ScrollBar {}
+                ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
                 delegate: TextEdit {
                     id: entry
                     required property string display

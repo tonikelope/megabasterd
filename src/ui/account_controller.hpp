@@ -39,7 +39,7 @@ class AccountController final : public QAbstractListModel
     Q_PROPERTY(QString accountName READ accountName NOTIFY stateChanged)
     Q_PROPERTY(QString uploadVideoId READ uploadVideoId NOTIFY stateChanged)
     Q_PROPERTY(QVariantList uploadMembers READ uploadMembers NOTIFY uploadMembersChanged)
-    Q_PROPERTY(QString uploadSizeText READ uploadSizeText NOTIFY stateChanged)
+    Q_PROPERTY(QString uploadSizeText READ uploadSizeText NOTIFY localizedDetailsChanged)
     Q_PROPERTY(QVariantMap uploadCleanup READ uploadCleanup NOTIFY stateChanged)
     Q_PROPERTY(qint64 uploadRate READ uploadRate NOTIFY progressChanged)
     Q_PROPERTY(bool canPauseUpload READ canPauseUpload NOTIFY stateChanged)
@@ -66,12 +66,12 @@ class AccountController final : public QAbstractListModel
     Q_PROPERTY(bool busy READ busy NOTIFY stateChanged)
     Q_PROPERTY(bool needsShutdown READ needsShutdown NOTIFY stateChanged)
     Q_PROPERTY(bool hasMore READ hasMore NOTIFY stateChanged)
-    Q_PROPERTY(QString message READ message NOTIFY stateChanged)
+    Q_PROPERTY(QString message READ message NOTIFY localizedDetailsChanged)
     Q_PROPERTY(QString folderRevision READ folderRevision NOTIFY stateChanged)
     Q_PROPERTY(QString folderPath READ folderPath NOTIFY stateChanged)
     Q_PROPERTY(bool canGoUp READ canGoUp NOTIFY stateChanged)
     Q_PROPERTY(bool canAppend READ canAppend NOTIFY stateChanged)
-    Q_PROPERTY(QString planningMessage READ planningMessage NOTIFY stateChanged)
+    Q_PROPERTY(QString planningMessage READ planningMessage NOTIFY localizedDetailsChanged)
     Q_PROPERTY(bool canUpload READ canUpload NOTIFY stateChanged)
     Q_PROPERTY(bool uploadPaused READ uploadPaused NOTIFY stateChanged)
     Q_PROPERTY(bool preparing MEMBER preparing_ NOTIFY stateChanged)
@@ -131,7 +131,7 @@ public:
     [[nodiscard]] bool canGoUp() const;
     [[nodiscard]] bool canUpload() const;
     [[nodiscard]] bool canAppend() const;
-    QString planningMessage() const { return planningMessage_; }
+    QString planningMessage() const { return preparing_ ? tr("Preparing files…") : planningMessage_; }
     Q_INVOKABLE void cancelPreparation(bool keepParts = false) {
         if (planningStop_.stop_requested()) return;
         if (!shuttingDown_ && activeCut_) queue_->abandonCut(activeCut_);
@@ -340,6 +340,8 @@ private:
     QString uploadName_;
     class DesktopPreferences* preferences_ = nullptr;
     int uploadSlots_ = 6;
+    int reconnectAttempt_ = 0;
+    qint64 reconnectSpeed_ = 0;
     QString reconnectDetail_;
     void refreshUploadProgress(TransferMeter::Clock::time_point now);
     struct FolderMeters;

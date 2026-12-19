@@ -3403,4 +3403,95 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Kiểm tra địa chỉ email ở dòng %1.</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>Ngôn ngữ · Mặc định hệ thống</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>Hệ thống · Ánh sáng · Đen tối</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>hiển thị biểu tượng trong tray hệ thống · Truyền tệp</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>Hiện xác nhận khi sao chép · Đã sao chép vào bộ nhớ tạm</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>Thông báo ở khay hệ thống khi truyền xong</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>Thoát khi tất cả các lượt truyền đều thành công</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>Thư mục tạm cho lượt tải xuống mới · Chọn một thư mục địa phương có thể viết.</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>Thêm toàn bộ thư mục mà không yêu cầu chọn tệp</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>Luôn tải lại thư mục từ MEGA</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>Tự động ghép các phần đã tải xuống</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>Xóa các phần đã tải sau khi xác minh thành công</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>Giữ các khối đã tải xuống khi hủy · Tải xuống / Tiếp tục</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>Khám phá các liên kết trên clipboard · Thêm liên kết</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>Tạo hình thu nhỏ cho ảnh và video khi tải lên</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>Tải siêu dữ liệu lên dưới dạng TXT · Siêu dữ liệu video</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>Lưu đường dẫn, tài khoản và thông báo cho các lượt tải lên mới (có mã hóa)</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>Thiết lập SmartProxy</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>Dùng hạn mức trực tiếp của MEGA trước · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>Chọn ngẫu nhiên giữa các proxy có cùng mức ưu tiên</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>Chuyển sau mỗi khối thành công</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>Làm mới · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>Ghi hoạt động · Nhật ký gỡ lỗi</translation>
+        </message>
+    </context>
 </TS>

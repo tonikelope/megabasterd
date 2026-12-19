@@ -6,6 +6,7 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 ScrollView {
+    ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
     id: dialog
     required property AppTheme colors
     required property var tools
@@ -139,7 +140,7 @@ ScrollView {
                     visible: !dialog.automaticBusy && count > 0
                     clip: true
                     model: dialog.files
-                    ScrollBar.vertical: ScrollBar {}
+                    ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
                     delegate: Label {
                         required property url modelData
                         width: Math.max(0, ListView.view.width - 16)

@@ -88,7 +88,7 @@ Dialog {
             clip: true
             model: dialog.paths || []
             boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
             delegate: Label {
                 required property string modelData
                 text: modelData
@@ -130,7 +130,7 @@ Dialog {
                 visible: !dialog.destination
                 clip: true
                 reuseItems: true
-                ScrollBar.vertical: ScrollBar {}
+                ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
                 readonly property var accounts: dialog.visible && dialog.transfer && !dialog.destination ?
                     dialog.sessions.filter(s => s.accountName.length && (s.signedIn || s.imported))
                         .sort((a,b) => Number(b.signedIn) - Number(a.signedIn) || a.accountName.localeCompare(b.accountName)) : []

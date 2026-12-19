@@ -763,6 +763,7 @@ Pane {
             onHeightChanged: Qt.callLater(keepCurrentVisible)
             onMovementEnded: Qt.callLater(finishScroll)
             ScrollBar.vertical: ScrollBar {
+                policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 id: scroll
                 onPressedChanged: if (!pressed) Qt.callLater(tree.finishScroll)
             }

@@ -163,6 +163,7 @@ qt_add_qml_module(megabasterd2
         UploadAddress.qml
         TransferList.qml
         QueueView.qml
+        SearchEyes.qml
         ReorderList.qml
         ReorderRow.qml
     RESOURCES

@@ -816,7 +816,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.min(160, contentHeight)
                 clip: true
-                ScrollBar.vertical: ScrollBar {}
+                ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
                 delegate: Label {
                     required property string failedFile
                     width: checksumsView.width - 14
@@ -999,6 +999,7 @@ ApplicationWindow {
         contentItem: ColumnLayout {
             spacing: 12
             ScrollView {
+                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.min(168, Math.max(92, originalLink.contentHeight + 20))
                 clip: true
@@ -1646,12 +1647,15 @@ ApplicationWindow {
         SettingStepper {
             colors: theme
             preferences: window.preferences
+            helpText: limits.uploading ? qsTr("Slots per transfer") + " (1–20)" :
+                qsTr("Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.")
             title: limits.uploading ? qsTr("Slots per upload") : qsTr("Slots per download")
             setting: limits.uploading ? "uploadSlots" : "downloadSlots"
         }
         SettingStepper {
             colors: theme
             preferences: window.preferences
+            helpText: title + " (1–" + maximum + ")  /  " + (limits.uploading ? qsTr("Simultaneous uploads") : qsTr("Simultaneous downloads"))
             title: qsTr("Maximum total slots")
             setting: limits.uploading ? "globalUploadSlots" : "globalDownloadSlots"
             maximum: window.preferences.slotMaximum
@@ -1697,6 +1701,10 @@ ApplicationWindow {
         }
         AppTextField {
             id: rate
+            helpText: limit.setting === "slowUploadKiB"
+                ? qsTr("Set a minimum speed above 0. Reconnect after 30 seconds below it, up to 10 times per file.")
+                : limit.setting === "splitFolderMiB" ? limit.title + " (MiB)"
+                : qsTr("Use 0 for unlimited speed. Active transfers share each limit.")
             objectName: limit.setting
             Layout.preferredWidth: 100
             implicitHeight: 34
@@ -2734,6 +2742,7 @@ ApplicationWindow {
                     // Use the outer gutter for overflow. Never shrink the page
                     // based on its height: labels wrap based on its width.
                     ScrollBar.vertical: ScrollBar {
+                        policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                         parent: proxyPane
                         x: proxyPane.width + 1
                         height: proxyPane.height
@@ -2768,6 +2777,7 @@ ApplicationWindow {
                 }
 
                 ScrollView {
+                    ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                     id: settingsView
                     objectName: "settingsView"
                     Layout.fillWidth: true
@@ -2829,6 +2839,7 @@ ApplicationWindow {
                                         }
                                         AppComboBox {
                                             objectName: "interfaceLanguage"
+                                            helpText: qsTranslate("SettingsHelp", "Change the interface language without stopping transfers.")
                                             Layout.preferredWidth: preferencesForm.fieldWidth
                                             Layout.minimumWidth: 0
                                             colors: theme
@@ -2857,6 +2868,7 @@ ApplicationWindow {
                                         AppComboBox {
                                             id: appearancePicker
                                             objectName: "appearancePicker"
+                                            helpText: qsTranslate("SettingsHelp", "Follow the system theme or choose light or dark mode.")
                                             Layout.preferredWidth: preferencesForm.fieldWidth
                                             Layout.minimumWidth: 0
                                             colors: theme
@@ -2894,6 +2906,7 @@ ApplicationWindow {
 
                                             AppButton {
                                                 objectName: "zoomOut"
+                                                helpText: qsTr("Zoom out") + " (−10%)"
                                                 implicitWidth: 42
                                                 colors: theme
                                                 text: "−"
@@ -2912,6 +2925,7 @@ ApplicationWindow {
 
                                             AppButton {
                                                 objectName: "zoomIn"
+                                                helpText: qsTr("Zoom in") + " (+10%)"
                                                 implicitWidth: 42
                                                 colors: theme
                                                 text: "+"
@@ -2922,6 +2936,7 @@ ApplicationWindow {
 
                                             AppButton {
                                                 objectName: "resetZoom"
+                                                helpText: qsTr("Reset interface zoom") + " (100%)"
                                                 Layout.fillWidth: true
                                                 colors: theme
                                                 text: qsTr("Reset")
@@ -2940,10 +2955,12 @@ ApplicationWindow {
                                         visible: window.preferences.trayAvailable
                                         text: qsTr("Show icon in system tray")
                                         checked: window.preferences.trayEnabled
+                                        helpText: qsTranslate("SettingsHelp", "Keep transfers running in the tray when you close the window.")
                                         onToggled: window.preferences.trayEnabled = checked
                                     }
                                     AppSwitch {
                                         objectName: "copyNotifications"
+                                        helpText: qsTranslate("SettingsHelp", "Show a brief notice when an item is copied to the clipboard.")
                                         colors: theme
                                         wrapLabel: true
                                         Layout.fillWidth: true
@@ -2954,6 +2971,7 @@ ApplicationWindow {
                                     }
                                     AppSwitch {
                                         objectName: "transferNotifications"
+                                        helpText: qsTranslate("SettingsHelp", "Show a desktop notification when the queue finishes.")
                                         colors: theme
                                         wrapLabel: true
                                         Layout.fillWidth: true
@@ -2966,6 +2984,7 @@ ApplicationWindow {
                                     }
                                     AppSwitch {
                                         objectName: "exitAfterTransfers"
+                                        helpText: qsTranslate("SettingsHelp", "Close the app once all transfers have succeeded. A failed transfer keeps it open.")
                                         colors: theme
                                         wrapLabel: true
                                         Layout.fillWidth: true
@@ -3092,6 +3111,7 @@ ApplicationWindow {
                                         }
                                         AppButton {
                                             objectName: "chooseDownloadFolder"
+                                            helpText: qsTr("Choose download folder")
                                             text: qsTr("Change…")
                                             colors: theme
                                             implicitHeight: 34
@@ -3129,6 +3149,7 @@ ApplicationWindow {
                                         }
                                         AppButton {
                                             objectName: "resetTemporaryFolder"
+                                            helpText: qsTr("Same as download folder")
                                             visible: window.preferences.temporaryFolderText !== ""
                                             text: qsTr("Reset")
                                             colors: theme
@@ -3140,6 +3161,7 @@ ApplicationWindow {
                                         }
                                         AppButton {
                                             objectName: "chooseTemporaryFolder"
+                                            helpText: qsTranslate("SettingsHelp", "Store incomplete downloads here. Choose a local disk with enough free space.")
                                             text: qsTr("Change…")
                                             Accessible.name: qsTr("Temporary folder for new downloads")
                                             colors: theme
@@ -3185,11 +3207,13 @@ ApplicationWindow {
                                         opacity: enabled ? 1 : 0.6
                                         title: qsTr("Minutes without progress")
                                         setting: "downloadIdleMinutes"
+                                        helpText: qsTr("Reconnect stalled downloads") + ". " + qsTr("Pauses and service wait times do not count.")
                                         maximum: 60
                                     }
                                     SettingsLine {}
                                     AppSwitch {
                                         objectName: "autoFolders"
+                                        helpText: qsTranslate("SettingsHelp", "Queue all files in a folder link without opening the selection dialog.")
                                         colors: theme
                                         wrapLabel: true
                                         Layout.fillWidth: true
@@ -3200,6 +3224,7 @@ ApplicationWindow {
                                     }
                                     AppSwitch {
                                         objectName: "reloadFolders"
+                                        helpText: qsTranslate("SettingsHelp", "Request a fresh file list from MEGA instead of using the saved copy.")
                                         colors: theme
                                         wrapLabel: true
                                         Layout.fillWidth: true
@@ -3211,6 +3236,7 @@ ApplicationWindow {
                                     }
                                     AppSwitch {
                                         objectName: "autoMerge"
+                                        helpText: qsTranslate("SettingsHelp", "Join numbered parts once the complete set has downloaded.")
                                         colors: theme
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0
@@ -3221,6 +3247,7 @@ ApplicationWindow {
                                     }
                                     AppSwitch {
                                         objectName: "deleteJoinedParts"
+                                        helpText: qsTranslate("SettingsHelp", "Keep the merged file and remove its parts only after verification succeeds.")
                                         colors: theme
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0
@@ -3233,6 +3260,7 @@ ApplicationWindow {
                                     }
                                     AppSwitch {
                                         objectName: "keepCrypterParts"
+                                        helpText: qsTranslate("SettingsHelp", "Retain partial data so you can resume a cancelled download.")
                                         colors: theme
                                         wrapLabel: true
                                         Layout.fillWidth: true
@@ -3254,6 +3282,7 @@ ApplicationWindow {
                                     }
                                     AppSwitch {
                                         objectName: "monitorClipboard"
+                                        helpText: qsTranslate("SettingsHelp", "Look for supported download links in copied text.")
                                         colors: theme
                                         wrapLabel: true
                                         Layout.fillWidth: true
@@ -3311,6 +3340,7 @@ ApplicationWindow {
                                             }
                                             AppButton {
                                                 objectName: "chooseWatchFolder"
+                                                helpText: qsTr("Choose a writable folder outside the download folder.")
                                                 colors: theme
                                                 text: qsTr("Change…")
                                                 implicitHeight: 34
@@ -3330,6 +3360,7 @@ ApplicationWindow {
                                             }
                                             AppTextField {
                                                 objectName: "watchInterval"
+                                                helpText: qsTr("Watch a folder for TXT files with download links") + " / " + watchLabel.text
                                                 colors: theme
                                                 Layout.preferredWidth: 100
                                                 implicitHeight: 34
@@ -3455,6 +3486,7 @@ ApplicationWindow {
                                     }
                                     AppSwitch {
                                         objectName: "uploadPreviews"
+                                        helpText: qsTranslate("SettingsHelp", "Generate previews for compatible photos and videos during upload.")
                                         colors: theme
                                         wrapLabel: true
                                         Layout.fillWidth: true
@@ -3465,6 +3497,7 @@ ApplicationWindow {
                                     }
                                     AppSwitch {
                                         objectName: "uploadMetadataDefault"
+                                        helpText: qsTranslate("SettingsHelp", "Add a text file containing the media details to the upload.")
                                         colors: theme
                                         wrapLabel: true
                                         Layout.fillWidth: true
@@ -3475,6 +3508,7 @@ ApplicationWindow {
                                     }
                                     AppSwitch {
                                         objectName: "rememberUploadDetails"
+                                        helpText: qsTranslate("SettingsHelp", "Keep encrypted upload details for later review in history.")
                                         colors: theme
                                         wrapLabel: true
                                         Layout.fillWidth: true

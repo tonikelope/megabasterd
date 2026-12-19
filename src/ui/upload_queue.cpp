@@ -66,6 +66,7 @@ cleanup::Progress UploadQueue::splitProgress()
 
 UploadQueue::UploadQueue(QObject* parent) : QAbstractListModel(parent)
 {
+    connect(this, &UploadQueue::selectionChanged, this, &UploadQueue::selectionTextChanged);
     splitRows_.setItemRoleNames({{Qt::DisplayRole, "pieceName"}, {Qt::UserRole + 1, "pieceSize"},
                                  {Qt::UserRole + 2, "piecePhase"}, {Qt::UserRole + 3, "pieceProgress"}});
     connect(this, &UploadQueue::changed, this, [this] { reservations_.reset(); });

@@ -3403,4 +3403,95 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Thoir sùil air an t-seòladh puist-d air loidhne %1.</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>Cànan · Ro-shealladh siostam</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>Siostam · Solas · Dubh</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>Taisbeanadh ìomhaigh ann an siostam tray · Tar-chuir</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>Seall dearbhadh às dèidh lethbhreac a dhèanamh · Chaidh lethbhreac a chur air an stòr-bhòrd</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>Cuir brath ann an treidhe an t-siostaim nuair a bhios na tar-chuiridhean deiseil</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>Fàg an aplacaid nuair a bhios gach tar-chur soirbheachail</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>Pasgan sealach airson luchdadh a-nuas ùr · Tagh clàr ionadail sgrìobhte.</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>Cuir pasganan slàna ris gun iarraidh orm faidhlichean a thaghadh</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>Ath-luchdaich pasganan o MEGA an-còmhnaidh</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>Cuir na pàirtean luchdaichte a-nuas ri chèile gu fèin-obrachail</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>Sguab às na pàirtean às dèidh dearbhadh soirbheachail</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>Glèidh na blocaichean a chaidh a luchdadh a-nuas nuair a sguireas tu dheth · Luchdaidhean a-nuas / Lean air adhart</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>Faigh ceanglaichean air a ' chlàr-cruthachaidh · Cuir ceangal a-steach</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>Cruthaich dealbhagan airson dealbhan is videothan nuair a luchdaichear suas iad</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>Luchdaich suas meata-dàta mar TXT · Meata-dàta a’ bhidio</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>Sàbhail slighean, cunntasan is teachdaireachdan nan luchdaidhean suas ùra (crioptaichte)</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>Cuir SmartProxy a-steach</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>Cleachd cuota dìreach MEGA an toiseach · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>Tagh air thuaiream am measg nam progsaidhean leis an aon phrìomhachas</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>Roth às deidh gach bloc soirbheachail</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>Ath-nuadhaich · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>Clàraich gnìomhachd · Log dì-bhugachaidh</translation>
+        </message>
+    </context>
 </TS>

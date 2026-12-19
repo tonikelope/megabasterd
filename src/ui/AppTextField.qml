@@ -3,6 +3,12 @@ import QtQuick.Controls
 
 TextField {
     id: control
+    property string helpText: ""
+    Accessible.description: helpText
+    ToolTip.delay: 450
+    ToolTip.timeout: 9000
+    ToolTip.visible: visible && enabled && helpText.length > 0 && (hovered || (activeFocus && (focusReason === Qt.TabFocusReason || focusReason === Qt.BacktabFocusReason)))
+    ToolTip.text: helpText
 
     required property AppTheme colors
 

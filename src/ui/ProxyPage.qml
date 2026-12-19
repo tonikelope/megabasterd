@@ -65,6 +65,7 @@ ColumnLayout {
                 text: qsTr("Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.")
             }
             ScrollView {
+                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.min(360, Math.max(65, setup.parent.height - 300))
                 clip: true
@@ -136,6 +137,7 @@ ColumnLayout {
                 font.weight: Font.DemiBold
             }
             ScrollView {
+                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 Layout.fillWidth: true
                 id: advancedScroll
                 Layout.preferredHeight: Math.min(fields.implicitHeight, Math.max(100, advanced.parent.height - 185))
@@ -161,6 +163,7 @@ ColumnLayout {
                         }
                         AppTextField {
                             id: minutes
+                            helpText: qsTr("Refresh every (min, 0 to disable)")
                             objectName: "proxyRefresh"
                             horizontalAlignment: TextInput.AlignRight
                             Layout.preferredWidth: 92
@@ -179,6 +182,7 @@ ColumnLayout {
                         }
                         AppTextField {
                             id: seconds
+                            helpText: qsTr("Connection timeout (3–30 s)")
                             objectName: "proxyTimeout"
                             horizontalAlignment: TextInput.AlignRight
                             Layout.preferredWidth: 92
@@ -197,6 +201,7 @@ ColumnLayout {
                         }
                         AppTextField {
                             id: cooldown
+                            helpText: qsTr("Block failed proxies for (1–3600 s)")
                             objectName: "proxyBlock"
                             horizontalAlignment: TextInput.AlignRight
                             Layout.preferredWidth: 92
@@ -232,7 +237,7 @@ ColumnLayout {
                             maximumLength: 4
                             validator: IntValidator { bottom: 1; top: 1440 }
                             Accessible.name: recheckLabel.text
-                            Accessible.description: recheckHelp.text
+                            helpText: recheckHelp.text
                             function applyInterval() {
                                 if (acceptableInput) advanced.retryMinutes = Number.fromLocaleString(Qt.locale(), text)
                                 text = String(advanced.retryMinutes)
@@ -255,6 +260,7 @@ ColumnLayout {
                         Layout.fillWidth: true
                         wrapLabel: true
                         objectName: "proxyShuffle"
+                        helpText: qsTranslate("SettingsHelp", "Break ties between proxies of the same rank at random.")
                         colors: page.colors
                         text: qsTr("Choose randomly among equally ranked proxies")
                     }
@@ -263,6 +269,7 @@ ColumnLayout {
                         Layout.fillWidth: true
                         wrapLabel: true
                         objectName: "rotateProxyAfterSuccess"
+                        helpText: qsTranslate("SettingsHelp", "Choose a new route after each block downloads successfully.")
                         colors: page.colors
                         text: qsTr("Rotate after each successful block")
                     }
@@ -274,7 +281,7 @@ ColumnLayout {
                         Layout.fillWidth: true
                         wrapLabel: true
                         text: qsTranslate("Main", "Adjust SmartProxy slots automatically")
-                        helpText: qsTranslate("Main", "Maximum total slots") + " / SmartProxy"
+                        helpText: qsTranslate("Main", "SmartProxy can use extra slots within the total download limit.")
                     }
 
                     SettingStepper {
@@ -356,6 +363,7 @@ ColumnLayout {
         }
         AppButton {
             id: restore
+            helpText: qsTr("SmartProxy") + " / " + text
             objectName: "restoreProxyDefaults"
             colors: page.colors
             enabled: page.proxies.canEdit
@@ -367,6 +375,7 @@ ColumnLayout {
         }
         AppButton {
             id: advancedButton
+            helpText: qsTr("Connection timeout") + " / " + qsTr("Block duration") + " / " + qsTr("Refresh interval")
             Layout.alignment: parent.columns === 3 ? Qt.AlignRight : Qt.AlignLeft
             objectName: "advancedProxySettings"
             Layout.maximumWidth: page.width
@@ -399,6 +408,7 @@ ColumnLayout {
             rowSpacing: 8
             AppSwitch {
                 objectName: "requireSmartProxy"
+                helpText: qsTranslate("SettingsHelp", "Use the configured SmartProxy rules by default for new downloads.")
                 colors: page.colors
                 Layout.fillWidth: true
                 Layout.minimumWidth: 0
@@ -414,6 +424,7 @@ ColumnLayout {
             }
             AppSwitch {
                 objectName: "directFirst"
+                helpText: qsTranslate("SettingsHelp", "Use your direct MEGA quota before switching to SmartProxy.")
                 colors: page.colors
                 visible: page.proxies.routingSupported
                 Layout.fillWidth: true
@@ -529,6 +540,7 @@ ColumnLayout {
         }
         AppButton {
             id: refresh
+            helpText: qsTranslate("SettingsHelp", "Reload saved SmartProxy sources now.")
             objectName: "refreshProxySources"
             Layout.fillWidth: true
             centerIcon: true
@@ -541,6 +553,7 @@ ColumnLayout {
         }
         AppButton {
             id: resetRanking
+            helpText: qsTr("Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.")
             objectName: "resetProxyRanking"
             Layout.fillWidth: true
             Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
@@ -554,6 +567,7 @@ ColumnLayout {
         }
         AppButton {
             id: removeAll
+            helpText: qsTr("Saved sources will refill the list on refresh.")
             Layout.fillWidth: true
             centerIcon: true
             objectName: "removeAllProxies"
@@ -653,7 +667,7 @@ ColumnLayout {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             model: page.proxies.displayList
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
 
             delegate: RowLayout {
                 id: row

@@ -33,6 +33,7 @@ using UploadStart = std::shared_future<UploadWriters>;
 class UploadQueue final : public QAbstractListModel {
     Q_OBJECT
     Q_PROPERTY(QAbstractItemModel* splitRows READ splitRows CONSTANT)
+    Q_PROPERTY(bool checkingSpace READ checkingSpace NOTIFY allocationChanged)
     Q_PROPERTY(bool allocating READ allocating NOTIFY allocationChanged)
     Q_PROPERTY(QString allocationMessage READ allocationMessage NOTIFY allocationChanged)
     Q_PROPERTY(bool inspecting READ inspecting NOTIFY selectionChanged)
@@ -55,7 +56,7 @@ class UploadQueue final : public QAbstractListModel {
     Q_PROPERTY(QString videoSummary READ videoSummary NOTIFY metadataChanged)
     Q_PROPERTY(QString videoReport READ videoReport NOTIFY metadataChanged)
     Q_PROPERTY(QStringList videoLabels READ videoLabels NOTIFY metadataChanged)
-    Q_PROPERTY(QString selectionText READ selectionText NOTIFY selectionChanged)
+    Q_PROPERTY(QString selectionText READ selectionText NOTIFY selectionTextChanged)
     Q_PROPERTY(QString storageWarning READ storageWarning NOTIFY changed)
     Q_PROPERTY(bool restoring READ restoring NOTIFY changed)
     Q_PROPERTY(int count READ count NOTIFY changed)
@@ -69,7 +70,11 @@ public:
     ~UploadQueue() override;
     QAbstractItemModel* splitRows() { return &splitRows_; }
     bool allocating() const { return bool(allocation_) || recoveringCut_; }
-    QString allocationMessage() const { return allocationMessage_; }
+    bool checkingSpace() const { return allocating() && !spaceAccount_.isEmpty(); }
+    QString allocationMessage() const {
+        if (checkingSpace()) return tr("Checking available space…") + QStringLiteral("  /  ") + spaceAccount_;
+        return allocating() ? tr("Preparing files…") : allocationMessage_;
+    }
     Q_INVOKABLE void cancelAllocation(bool keepParts = false);
     bool inspecting() const { return inspecting_; }
     Q_INVOKABLE QList<QUrl> importLinks(const QString& text) const { return imports::links(text); }
@@ -81,7 +86,11 @@ public:
     qint64 largestFile() const;
     bool completeSelection() const;
     bool foldersSelected() const { return selection_ && selection_->folders > 0; }
-    QString selectionText() const { return selectionText_; }
+    QString selectionText() const {
+        if (inspecting_) return tr("Preparing files…");
+        return selection_ ? UploadReview::describe(static_cast<int>(selection_->files),
+            static_cast<int>(selection_->folders), selection_->bytes) : selectionText_;
+    }
     bool videoSelected() const { return videoSelected_; }
     bool folderVideos() const { return folderVideos_; }
     QString videoSummary() const { return video_.summary; }
@@ -151,6 +160,7 @@ signals:
     void allocationChanged();
     void allocationLoginStarted(AccountController* account, QPrivateSignal);
     void selectionChanged();
+    void selectionTextChanged();
     void metadataChanged();
     void changed();
     void throughputChanged();
@@ -175,6 +185,7 @@ private:
     struct AllocationRun;
     std::shared_ptr<AllocationRun> allocation_;
     QString allocationMessage_;
+    QString spaceAccount_;
     void allocate(const QList<QUrl>& files, const QVariantList& sessions, int partMiB,
                   bool splitFolder, bool together, bool share, int onlyPart, std::string remotePath,
                   bool includeMetadata, bool checksum, bool removeOriginal, bool removeUploaded, qint64 folderCap, bool createParts);

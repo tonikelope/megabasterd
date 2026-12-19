@@ -3403,4 +3403,95 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <translation>Revisa el correo electrónico de la línea %1.</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>Cambia el idioma de la interfaz sin detener las transferencias.</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>Usa el tema del sistema o elige el modo claro u oscuro.</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>Al cerrar la ventana, las transferencias siguen en segundo plano desde la bandeja.</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>Muestra un aviso breve al copiar un elemento al portapapeles.</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>Muestra una notificación en el escritorio cuando termine la cola.</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>Cierra la aplicación cuando todas las transferencias terminen bien. Si alguna falla, queda abierta.</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>Guarda aquí las descargas incompletas. Elige un disco local con espacio suficiente.</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>Añade todos los archivos del enlace de carpeta sin abrir el selector.</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>Pide a MEGA una lista actualizada de archivos en lugar de usar la copia guardada.</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>Une las partes numeradas cuando se hayan descargado todas.</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>Conserva el archivo unido y elimina las partes solo si se verifica correctamente.</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>Conserva los datos parciales para poder reanudar una descarga cancelada.</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>Busca enlaces de descarga compatibles en el texto que copies.</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>Genera vistas previas de fotos y vídeos compatibles durante la subida.</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>Añade a la subida un archivo de texto con los datos del contenido multimedia.</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>Guarda cifrados los detalles de las subidas para consultarlos en el historial.</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>Aplica las reglas de SmartProxy configuradas a las descargas nuevas.</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>Usa la cuota directa de MEGA antes de pasar a SmartProxy.</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>Si varios proxies tienen la misma puntuación, elige uno al azar.</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>Elige otra ruta tras descargar correctamente cada bloque.</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>Actualiza ahora las fuentes de SmartProxy guardadas.</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>Registra eventos para diagnosticar problemas. La vista en directo conserva las últimas 2000 líneas.</translation>
+        </message>
+    </context>
 </TS>

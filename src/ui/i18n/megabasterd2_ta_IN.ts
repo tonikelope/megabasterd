@@ -3403,4 +3403,95 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>%1 ஆம் வரியில் உள்ள மின்னஞ்சல் முகவரியைச் சரிபார்க்கவும்.</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>மொழி · கணினி இயல்புநிலை</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>அமைப்பு · ஒளி · இருண்ட</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>கணினி தட்டுவில் ஐகான் காண்பி · பரிமாற்றங்கள்</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>நகலெடுக்கும்போது உறுதிப்படுத்தலைக் காட்டு · கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>பரிமாற்றங்கள் முடிந்ததும் கணினித் தட்டில் அறிவி</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>அனைத்துப் பரிமாற்றங்களும் வெற்றிகரமாக முடிந்ததும் வெளியேறு</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>புதிய பதிவிறக்கங்களுக்கான தற்காலிகக் கோப்புறை · எழுதக்கூடிய உள்ளூர் கோப்புறையைத் தேர்ந்தெடுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>கோப்புகளைத் தேர்ந்தெடுக்கச் சொல்லாமல் முழுக் கோப்புறைகளையும் சேர்</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>எப்போதும் MEGA இலிருந்து கோப்புறைகளை மீண்டும் ஏற்று</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>பதிவிறக்கிய பகுதிகளைத் தானாக இணை</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>சரிபார்ப்பு வெற்றியடைந்ததும் பதிவிறக்கிய பகுதிகளை நீக்கு</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>ரத்து செய்யும்போது பதிவிறக்கிய தொகுதிகளை வைத்திரு · பதிவிறக்கங்கள் / தொடர்</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>கிளிப்போர்டில் இணைப்புகளைக் கண்டறியவும் · இணைப்புகளை சேர்க்கவும்</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>பதிவேற்றும்போது படங்கள் மற்றும் காணொளிகளின் சிறுபடங்களை உருவாக்கு</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>மெட்டாதரவை TXT ஆகப் பதிவேற்று · காணொளி மெட்டாதரவு</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>புதிய பதிவேற்றங்களின் பாதைகள், கணக்குகள், செய்திகளை மறையாக்கிச் சேமி</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>இயக்குதல் SmartProxy</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>முதலில் நேரடி MEGA ஒதுக்கீட்டைப் பயன்படுத்து · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>ஒரே முன்னுரிமை கொண்ட பதிலிகளிலிருந்து சீரற்ற முறையில் தேர்ந்தெடு</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>ஒவ்வொரு வெற்றிகரமான தொகுதி பிறகு சுழற்ற</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>புதுப்பி · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>செயல்பாட்டைப் பதிவுசெய் · பிழைத்திருத்தப் பதிவு</translation>
+        </message>
+    </context>
 </TS>

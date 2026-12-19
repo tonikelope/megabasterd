@@ -19,6 +19,7 @@ struct SdkResume {
     std::shared_ptr<mega::DownloadCheckpoint> checkpoint;
     std::function<bool(const std::filesystem::path&)> owns;
 };
+std::filesystem::path checkpointParent(const std::filesystem::path& parent);
 bool createPrivateDirectory(const std::filesystem::path& path);
 // Commit an already written file without copying bytes or replacing a target.
 std::error_code publishWithoutReplacement(const std::filesystem::path& staged,

@@ -42,6 +42,7 @@ private:
     std::unique_ptr<QWidget> card_;
     QTimer* hover_ = nullptr;
     bool hovering_ = false;
+    bool menuOpen_ = false;
     bool suppressed_ = false;
     int downloads_ = 0, uploads_ = 0;
     QString downSpeed_, upSpeed_;

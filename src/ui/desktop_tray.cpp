@@ -117,7 +117,13 @@ DesktopTray::DesktopTray(QWindow* window, QObject* parent)
                 }
                 return;
             }
-            QTimer::singleShot(0, this, [this] {
+            // Let DWM finish the native minimize animation before removing the taskbar entry.
+#ifdef Q_OS_WIN
+            constexpr int hideDelay = 300;
+#else
+            constexpr int hideDelay = 0;
+#endif
+            QTimer::singleShot(hideDelay, this, [this] {
                 if (!quitting_ && window_ && available() && tray_ && tray_->isVisible() &&
                     window_->windowStates().testFlag(Qt::WindowMinimized)) {
                     hiddenByTray_ = true;
@@ -207,7 +213,7 @@ void DesktopTray::inspectHover(const QPoint& cursor, const QRect& icon)
         suppressed_ = false;
         return;
     }
-    if (suppressed_ || !window_ || (menu_ && menu_->isVisible())) return;
+    if (menuOpen_ || suppressed_ || !window_ || (menu_ && menu_->isVisible())) return;
     if (!hovering_) {
         hovering_ = true;
         hover_->setInterval(150);
@@ -256,6 +262,7 @@ void DesktopTray::createTray()
     connect(quit, &QAction::triggered, this, &DesktopTray::requestExit);
     connect(menu_.get(), &QMenu::aboutToShow, this, [this, show, hide, quit] {
         dismissCard();
+        menuOpen_ = true;
         show->setText(tr("Show"));
         hide->setText(tr("Hide"));
         quit->setText(tr("Quit"));
@@ -264,6 +271,10 @@ void DesktopTray::createTray()
         quit->setEnabled(window_);
     });
 
+    connect(menu_.get(), &QMenu::aboutToHide, this, [this] {
+        menuOpen_ = false;
+        suppressed_ = true;
+    });
     tray_ = std::make_unique<QSystemTrayIcon>(QGuiApplication::windowIcon());
 #ifndef Q_OS_WIN
     tray_->setToolTip(tooltip_.isEmpty() ? tr("MegaBasterd2") : tooltip_);

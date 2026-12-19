@@ -9,6 +9,12 @@ RowLayout {
     objectName: setting + "Control"
     required property string title
     required property string setting
+    property string helpText: title + " (1–" + maximum + ")"
+    HoverHandler { id: helpHover }
+    ToolTip.visible: visible && helpHover.hovered
+    ToolTip.delay: 450
+    ToolTip.timeout: 9000
+    ToolTip.text: helpText
     property int maximum: 20
     readonly property int value: stepper.preferences[setting]
     Layout.fillWidth: true
@@ -25,6 +31,7 @@ RowLayout {
     }
     AppButton {
         colors: stepper.colors
+        Accessible.description: stepper.helpText
         objectName: stepper.setting + "Less"
         implicitWidth: 34
         implicitHeight: 34
@@ -44,6 +51,7 @@ RowLayout {
     }
     AppButton {
         colors: stepper.colors
+        Accessible.description: stepper.helpText
         objectName: stepper.setting + "More"
         implicitWidth: 34
         implicitHeight: 34

@@ -3403,4 +3403,95 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>%1 行目のメールアドレスを確認してください。</translation>
         </message>
     </context>
+    <context>
+        <name>SettingsHelp</name>
+        <message>
+            <source>Change the interface language without stopping transfers.</source>
+            <translation>言語 · システムのデフォルト</translation>
+        </message>
+        <message>
+            <source>Follow the system theme or choose light or dark mode.</source>
+            <translation>システム · ライト · 暗闇</translation>
+        </message>
+        <message>
+            <source>Keep transfers running in the tray when you close the window.</source>
+            <translation>システムトレイでアイコンを表示する · 転送</translation>
+        </message>
+        <message>
+            <source>Show a brief notice when an item is copied to the clipboard.</source>
+            <translation>コピー時に確認メッセージを表示 · クリップボードにコピーしました</translation>
+        </message>
+        <message>
+            <source>Show a desktop notification when the queue finishes.</source>
+            <translation>転送終了時にシステムトレイで通知</translation>
+        </message>
+        <message>
+            <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
+            <translation>すべての転送が正常に完了したら終了する</translation>
+        </message>
+        <message>
+            <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
+            <translation>新規ダウンロード用の一時フォルダー · 書き込み可能なローカルフォルダーを選択します.</translation>
+        </message>
+        <message>
+            <source>Queue all files in a folder link without opening the selection dialog.</source>
+            <translation>ファイル選択を求めずにフォルダー全体を追加する</translation>
+        </message>
+        <message>
+            <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
+            <translation>常に MEGA からフォルダーを再読み込みする</translation>
+        </message>
+        <message>
+            <source>Join numbered parts once the complete set has downloaded.</source>
+            <translation>ダウンロードしたパーツを自動的に結合</translation>
+        </message>
+        <message>
+            <source>Keep the merged file and remove its parts only after verification succeeds.</source>
+            <translation>結合ファイルの検証に成功したらパーツを削除</translation>
+        </message>
+        <message>
+            <source>Retain partial data so you can resume a cancelled download.</source>
+            <translation>キャンセル時にダウンロード済みのブロックを保持する · ダウンロード / 再開</translation>
+        </message>
+        <message>
+            <source>Look for supported download links in copied text.</source>
+            <translation>クリップボードのリンクを検出する · リンクを追加する</translation>
+        </message>
+        <message>
+            <source>Generate previews for compatible photos and videos during upload.</source>
+            <translation>アップロード時に画像と動画のサムネイルを作成</translation>
+        </message>
+        <message>
+            <source>Add a text file containing the media details to the upload.</source>
+            <translation>メタデータを TXT 形式でアップロード · 動画のメタデータ</translation>
+        </message>
+        <message>
+            <source>Keep encrypted upload details for later review in history.</source>
+            <translation>新しいアップロードのパス、アカウント、メッセージを暗号化して保存</translation>
+        </message>
+        <message>
+            <source>Use the configured SmartProxy rules by default for new downloads.</source>
+            <translation>SmartProxy を有効にする</translation>
+        </message>
+        <message>
+            <source>Use your direct MEGA quota before switching to SmartProxy.</source>
+            <translation>先に MEGA の直接通信枠を使用 · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Break ties between proxies of the same rank at random.</source>
+            <translation>優先度が同じプロキシからランダムに選択する</translation>
+        </message>
+        <message>
+            <source>Choose a new route after each block downloads successfully.</source>
+            <translation>成功したブロックごとに旋回する</translation>
+        </message>
+        <message>
+            <source>Reload saved SmartProxy sources now.</source>
+            <translation>更新 · SmartProxy</translation>
+        </message>
+        <message>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
+            <translation>アクティビティを記録 · デバッグログ</translation>
+        </message>
+    </context>
 </TS>

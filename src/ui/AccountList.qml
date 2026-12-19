@@ -509,7 +509,7 @@ Pane {
             Layout.fillHeight: true
             clip: true
             reuseItems: true
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
             function choose(i) {
                 if (i < 0 || i >= count) return
                 accountList.selected(model[i].source)

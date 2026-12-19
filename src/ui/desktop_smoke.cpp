@@ -7817,6 +7817,25 @@ int main(int argc, char* argv[])
                     auto* middle = uploadJobs->activeWorkers()[1].value<AccountController*>();
                     middle->pauseUpload(true);
                     QCoreApplication::processEvents();
+                    // Retranslate the existing delegates with one paused parallel worker.
+                    const auto refreshLanguage = [&] {
+                        engine.retranslate();
+                        emit account.localizedDetailsChanged();
+                        for (auto* session : account.findChildren<AccountController*>())
+                            emit session->localizedDetailsChanged();
+                        QCoreApplication::processEvents();
+                    };
+                    auto* activity = window->findChild<QObject*>(QStringLiteral("queueActivity"));
+                    if (!activity || !application.removeTranslator(&translator)) return fail("Missing queue translator");
+                    refreshLanguage();
+                    if (middle->message() != QStringLiteral("Paused") ||
+                        activity->property("text").toString() != QStringLiteral("Uploading folder…"))
+                        return fail("Active upload retained Spanish status after switching to English");
+                    if (!application.installTranslator(&translator)) return fail("Could not restore Spanish");
+                    refreshLanguage();
+                    if (middle->message() != QStringLiteral("En pausa") ||
+                        activity->property("text").toString() != QStringLiteral("Subiendo carpeta…") || !ready())
+                        return fail("Active upload did not return to Spanish in place");
                     if (uploadJobs->activeCount() != 2 || account.uploadPaused() ||
                         !summaryLabel->property("text").toString().startsWith("2 en curso  /  1 en pausa  /  1 en cola"))
                         return fail("Folder pause propagated to siblings or miscounted a nested row");
@@ -10103,6 +10122,15 @@ int main(int argc, char* argv[])
                     journal->rowCount() != 8) return fail("Could not reload debug log");
                 journal->live();
                 if (journal->rowCount()) return fail("Loaded log was mixed into the live session");
+                QFile mixedLog(savedLog.toLocalFile());
+                const QByteArray mixedRows("2026-12-19T07:14:10.362Z legacy\n2026-12-19T12:44:10.362+05:30 local");
+                if (!mixedLog.open(QIODevice::WriteOnly) || mixedLog.write(mixedRows) != mixedRows.size())
+                    return fail("Could not write timestamp fixture");
+                mixedLog.close();
+                journal->file(savedLog, false);
+                if (!waitForIdle(*journal, &mb2::desktop::DiagnosticLog::busyChanged) || !journal->reading() ||
+                    journal->rowCount() != 2) return fail("Mixed UTC and local timestamps rejected");
+                journal->live();
                 journal->setRecording(true);
                 for (int i = 0; i < 2100; ++i) journal->result(i, -1);
                 journal->setRecording(false);
