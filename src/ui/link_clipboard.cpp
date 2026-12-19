@@ -4,6 +4,7 @@
 #include <QClipboard>
 #include <QGuiApplication>
 #include <QMimeData>
+#include <QUuid>
 
 namespace mb2::desktop {
 
@@ -29,10 +30,14 @@ void AppClipboard::copy(const QString& text, const QString& feedback, bool notif
     auto* data = new QMimeData;
     data->setText(text);
     // Keep application copies out of automatic link detection.
-    data->setData(linkClipboardTag, QByteArrayLiteral("1"));
+    const auto marker = QUuid::createUuid().toRfc4122();
+    data->setData(linkClipboardTag, marker);
     clipboard->setMimeData(data);
     // Only signal our own writes. Never read or echo another application's text.
-    if (notify && (clipboard->ownsClipboard() || clipboard->mimeData() == data))
+    if (!notify) return;
+    // The native clipboard may expose a new QMimeData wrapper for this write.
+    const auto* current = clipboard->mimeData();
+    if (current && (current == data || current->data(linkClipboardTag) == marker))
         emit instance().copied(feedback);
 }
 

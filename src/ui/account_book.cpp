@@ -678,7 +678,9 @@ void AccountBook::resolveUploadLink(const QVariantMap& destination, const QVaria
             if (batch) {
                 if (!target || !target->publicHandle || !url || url->bytes().empty()) { batch({}); return; }
                 const auto bytes = url->bytes();
-                batch(QString::fromUtf8(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size())));
+                const auto link = QString::fromUtf8(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size()));
+                batch(book->transfers_ ? book->transfers_->resolvedUploadText(
+                    id, link, a->downloadAccount(), target->handle) : link);
                 return;
             }
             if (target && !target->publicHandle) {

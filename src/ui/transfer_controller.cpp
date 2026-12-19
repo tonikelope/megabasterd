@@ -2993,6 +2993,15 @@ void TransferController::saveReport(const QUrl& target, const QString& text)
 
 void TransferController::copyUploadLinks() { copyUploaded({}); }
 
+QString TransferController::uploadClipboardText(const Row& item)
+{
+    if (!item.upload || item.state != State::complete || !item.shared.url) return {};
+    const auto bytes = item.shared.url->bytes();
+    if (bytes.empty()) return {};
+    const auto url = QString::fromUtf8(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size()));
+    return item.summary ? clipboardLine(*item.summary, item.fileName, url) : url;
+}
+
 void TransferController::copyUploaded(std::optional<int> row)
 {
     if (shuttingDown_) return;
@@ -3001,10 +3010,8 @@ void TransferController::copyUploaded(std::optional<int> row)
     for (auto i = row.value_or(0); i < end; ++i) {
         const auto& item = rows_[i];
         if (!item.upload || (!row && item.reportCleared) || item.state != State::complete || !item.shared.url) continue;
-        const auto bytes = item.shared.url->bytes();
-        if (bytes.empty()) continue;
-        const auto url = QString::fromUtf8(reinterpret_cast<const char*>(bytes.data()), bytes.size());
-        links.append(item.summary ? clipboardLine(*item.summary, item.fileName, url) : url);
+        const auto text = uploadClipboardText(item);
+        if (!text.isEmpty()) links.append(text);
     }
     links.sort(Qt::CaseSensitive);
     if (links.empty()) emit uploadLinkNotice(tr("No links available"));
@@ -3128,8 +3135,7 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
                     auto link = uploaded.value(id);
                     const int index = resultRow(entry.transferId);
                     if (index >= 0 && rows_.at(index).shared.url && rows_.at(index).state == State::complete) {
-                        const auto bytes = rows_.at(index).shared.url->bytes();
-                        link = QString::fromUtf8(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size()));
+                        link = uploadClipboardText(rows_.at(index));
                     }
                     sources.push_back({entry.transferId, {}, link, true});
                     continue;
@@ -3161,8 +3167,8 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
         bool incomplete = false;
         const auto appendLink = [&](QString text) {
             if (text.isEmpty()) incomplete = true;
-            else if (!seen.contains(text)) {
-                seen.insert(text);
+            else if (batch || !seen.contains(text)) {
+                if (!batch) seen.insert(text);
                 links.append(std::move(text));
             }
         };
@@ -3179,7 +3185,7 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
         QMetaObject::invokeMethod(this, [this, fromHistory, incomplete, batch, links = std::move(links)] {
             --storageTasks_;
             if (!shuttingDown_) {
-                if (batch && !links.isEmpty()) AppClipboard::copyPublicLinks(links.join(u'\n'),links.size());
+                if (batch && !links.isEmpty()) AppClipboard::copyPublicLinks(links.join(QStringLiteral("\n\n")), links.size());
                 else if (!links.isEmpty()) AppClipboard::copy(links.join(u'\n'),
                     incomplete ? tr("Some links could not be copied.") : links.size() == 1 ? tr("Original link copied.") : tr("Download links copied."));
                 const auto error = links.isEmpty() ? (batch ? tr("No links available") : tr("The original link is unavailable.")) :

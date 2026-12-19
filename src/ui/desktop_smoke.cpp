@@ -3429,6 +3429,32 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
         persistence::TransferStore store{testDb};
         DesktopPreferences prefs(directory.filePath("report-settings.ini"));
         const std::string_view publicUrl = "https://mega.nz/file/mockABCD#mock-link-key";
+        if (QGuiApplication::platformName() == "offscreen") {
+            TransferController model{fs::path{directory.filePath("batch-copy.sqlite").toStdU16String()}};
+            model.setPreferences(prefs);
+            if (!waitForIdle(model)) return failReport(__LINE__);
+            for (const auto* name : {"one.bin", "two.bin"})
+                model.recordUpload(name, 123, true, false, 4, {},
+                    {7, 103, std::make_shared<platform::Secret>(std::as_bytes(std::span(publicUrl)))}, {},
+                    {QStringLiteral("D:/") + name, "/Destino", "local@example.test", "abcDEF02"});
+            if (!waitForIdle(model)) return failReport(__LINE__);
+            const auto ids = model.selectableHistoryIds();
+            if (ids.size() != 2) return failReport(__LINE__);
+            QStringList expected;
+            for (const auto& id : ids) {
+                if (!model.copyResultLink(id)) return failReport(__LINE__);
+                expected.append(QGuiApplication::clipboard()->text());
+            }
+            QString notice;
+            const auto connection = QObject::connect(&prefs, &DesktopPreferences::copied, &model,
+                [&](const QString& message) { notice = message; });
+            model.copyHistorySelection(ids, nullptr, {});
+            const bool idle = waitForIdle(model);
+            QObject::disconnect(connection);
+            if (!idle || !notice.endsWith(" / 2") ||
+                QGuiApplication::clipboard()->text() != expected.join(QStringLiteral("\n\n")))
+                return failReport(__LINE__);
+        }
         const QString error = "Folder verification failed";
         const video::Metadata savedMedia{{"2160p", "HDR10"}, QStringLiteral("[General]\ntitle = Vídeo privado\n"), {}};
         QString failed, cancelledRetry;
@@ -3563,8 +3589,18 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             if (QGuiApplication::platformName() == "offscreen") {
                 const auto ids = model.selectableHistoryIds();
                 if (ids.size() != 1) return failReport(__LINE__);
+                if (!model.copyResultLink(ids.front())) return failReport(__LINE__);
+                const auto single = QGuiApplication::clipboard()->text();
+                if (!single.contains("done.bin") || !single.contains("local@example.test") ||
+                    !single.contains(QString::fromLatin1(publicUrl.data(), static_cast<qsizetype>(publicUrl.size())))) return failReport(__LINE__);
+                QGuiApplication::clipboard()->setText("unchanged");
+                int notices = 0;
+                const auto listener = QObject::connect(&AppClipboard::instance(), &AppClipboard::copied,
+                    &model, [&](const QString& feedback) { if (!feedback.isEmpty()) ++notices; });
                 model.copyHistorySelection(shown,nullptr,{});
-                if (!waitForIdle(model) || QGuiApplication::clipboard()->text().toStdString() != publicUrl)
+                const bool idle = waitForIdle(model);
+                QObject::disconnect(listener);
+                if (!idle || notices != 1 || QGuiApplication::clipboard()->text() != single)
                     return failReport(__LINE__);
             }
             const auto storedReportKey = store.uploadVault(Data::report).keyId;

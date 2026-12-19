@@ -408,6 +408,7 @@ private:
     void recordHistory(std::vector<persistence::HistoryEntry> entries, UploadRecord retry = {},
                        std::shared_ptr<const UploadSummary> report = {}, std::shared_ptr<UploadCommit> handoff = {});
     void historyDone(std::vector<persistence::HistoryEntry> entries, bool success);
+    static QString uploadClipboardText(const Row& item);
     void copyUploaded(std::optional<int> row);
     void copySources(std::optional<int> row, bool fromHistory = false,
                      const QSet<QString>& selected = {}, const QHash<QString,QString>& uploaded = {});
