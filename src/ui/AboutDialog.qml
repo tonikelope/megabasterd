@@ -10,6 +10,20 @@ Dialog {
     property var updater: null
     property bool canRestart: false
     signal restart()
+    property bool restartPending: false
+    onPhaseChanged: {
+        if (phase === "idle" || phase === "error" || phase === "current" || phase === "installing")
+            restartPending = false
+    }
+    Timer {
+        interval: 250
+        running: dialog.restartPending && dialog.canRestart && dialog.phase === "ready"
+        onTriggered: {
+            if (!dialog.restartPending || !dialog.canRestart || dialog.phase !== "ready") return
+            dialog.restartPending = false
+            dialog.updater.install()
+        }
+    }
     readonly property string phase: updater ? updater.state : ""
     readonly property bool hasUpdate: !!updater && !!updater.version
     Connections {
@@ -124,21 +138,29 @@ Dialog {
                 colors: dialog.colors
                 font.pixelSize: Math.round(14 * dialog.zoom)
                 visible: dialog.phase !== "testing" && dialog.phase !== "installing"
-                enabled: dialog.phase !== "ready" || dialog.canRestart
+                objectName: "updateAction"
                 primary: dialog.phase === "ready" || dialog.phase === "available"
                 text: {
                     switch (dialog.phase) {
                     case "checking": case "downloading": return qsTranslate("Main", "Cancel")
-                    case "available": return dialog.updater.automatic ? qsTr("Download update") : qsTr("Open release")
-                    case "ready": return qsTr("Install and restart")
+                    case "available": return dialog.updater.automatic ? qsTr("Install and restart") : qsTr("Open release")
+                    case "ready": return dialog.restartPending ? qsTranslate("Main", "Cancel") : qsTr("Install and restart")
                     default: return qsTr("Check for updates")
                     }
                 }
                 onClicked: {
                     switch (dialog.phase) {
-                    case "checking": case "downloading": dialog.updater.cancel(); break
-                    case "available": if (dialog.updater.automatic) dialog.updater.download(); else dialog.updater.openRelease(); break
-                    case "ready": if (dialog.canRestart) dialog.updater.install(); break
+                    case "checking": case "downloading":
+                        dialog.restartPending = false
+                        dialog.updater.cancel()
+                        break
+                    case "available":
+                        if (dialog.updater.automatic) {
+                            dialog.restartPending = true
+                            dialog.updater.download()
+                        } else dialog.updater.openRelease()
+                        break
+                    case "ready": dialog.restartPending = !dialog.restartPending; break
                     default: dialog.updater.check()
                     }
                 }

@@ -1827,6 +1827,7 @@ ApplicationWindow {
         id: aboutDialog
         updater: window.releaseUpdate
         canRestart: window.idleAfterChecks() && !accountBook.checks.busy && !accountBook.checks.cleaning
+                    && !window.systemShutdown && !window.confirmingExit && !(window.streaming && window.streaming.active)
         onRestart: {
             aboutDialog.close()
             window.stopAndClose()

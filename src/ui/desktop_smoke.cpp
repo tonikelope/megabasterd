@@ -7519,6 +7519,54 @@ int main(int argc, char* argv[])
             return fail("The About dialog did not display the author credit");
         }
         if (spanish) {
+            QQmlComponent updateFixture(&engine);
+            updateFixture.setData(R"(
+                import QtQuick
+                QtObject {
+                    property string state: "available"
+                    property string version: "2.0.0"
+                    property bool automatic: true
+                    property int progress: 0
+                    property int installs: 0
+                    signal restartRequested()
+                    function download() { state = "downloading" }
+                    function install() { ++installs; state = "installing" }
+                }
+            )", QUrl());
+            std::unique_ptr<QObject> simulated(updateFixture.create());
+            auto* action = window->findChild<QObject*>("updateAction");
+            if (!simulated || !action || !about->setProperty("canRestart", false))
+                return fail("Missing update action");
+            window->setProperty("releaseUpdate", QVariant::fromValue(simulated.get()));
+            const auto click = [&] { return QMetaObject::invokeMethod(action, "clicked"); };
+            const auto settle = [] {
+                QEventLoop loop;
+                QTimer::singleShot(450, &loop, &QEventLoop::quit);
+                loop.exec();
+            };
+            if (aboutButton->property("symbol").toString() != "bell" ||
+                !QMetaObject::invokeMethod(aboutButton, "clicked") || !click() ||
+                simulated->property("state").toString() != "downloading" ||
+                !QMetaObject::invokeMethod(about, "close")) return fail("One-click update did not start");
+            simulated->setProperty("state", "ready");
+            settle();
+            if (simulated->property("installs").toInt() || !about->property("restartPending").toBool())
+                return fail("Closing About lost the pending update or restarted while busy");
+            if (!click()) return fail("Could not cancel pending restart");
+            about->setProperty("canRestart", true);
+            settle();
+            if (simulated->property("installs").toInt()) return fail("Cancelled update restarted");
+            simulated->setProperty("state", "available");
+            about->setProperty("canRestart", false);
+            if (!click()) return fail("Second update attempt failed");
+            simulated->setProperty("state", "ready");
+            about->setProperty("canRestart", true);
+            settle();
+            if (simulated->property("installs").toInt() != 1) return fail("Expected one automatic installation");
+            window->setProperty("releaseUpdate", QVariant::fromValue(static_cast<QObject*>(nullptr)));
+            if (aboutButton->property("symbol").toString() != "info") return fail("Update bell did not clear");
+        }
+        if (spanish) {
             auto* routeLabel = window->findChild<QQuickItem*>("transfersTitleProxyBadge");
             auto* directions = window->findChild<QObject*>("transferTabs");
             if (!routeLabel || !directions || !routeLabel->isVisible()) return fail("Missing download proxy routeLabel");

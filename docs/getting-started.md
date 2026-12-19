@@ -24,11 +24,13 @@ Download the matching package from [GitHub Releases](https://github.com/tonikelo
 
 ### Updates
 
-MegaBasterd2 checks [GitHub Releases](https://github.com/tonikelope/megabasterd/releases) in the background on startup. A yellow **About** button indicates a new stable MegaBasterd2 release. Open **About** to check manually or download the update.
+MegaBasterd2 checks [GitHub Releases](https://github.com/tonikelope/megabasterd/releases) in the background on startup. A yellow **About** button with a bell indicates a new stable release. Supported system trays also show one notification per session. If the GitHub API quota is exhausted, the updater checks the official release page, asset digest and download size. Open **About** to check manually or download the update.
+
+Choose **Install and restart** once to download, verify and apply the update. You can close **About** while it runs. The app waits for pending tasks to finish and streaming to stop before restarting. Reopen **About** and choose **Cancel** to stop a pending restart. Exiting before installation discards the temporary update.
 
 The installed Windows edition downloads the matching setup program to **Downloads** and runs it after confirmation. The updater checks the file size and SHA-256 against GitHub release metadata. If only a ZIP is available, the installed edition waits for the matching setup program.
 
-The Windows x64 portable launcher and extracted Linux x64 desktop package can install updates in a writable location. Keep the original launcher name on Windows and the package directory name on Linux. Windows uses the system tar utility and Linux requires `unzip`. The app checks the ZIP size and SHA-256 against GitHub's release metadata and tests startup with a temporary profile. Finish pending tasks, then choose **Install and restart**. The previous executable or Linux directory stays alongside the installation with a `.previous-<version>` suffix. Keep personal files outside the Linux package directory.
+The Windows x64 portable launcher and extracted Linux x64 desktop package can install updates in a writable location. Keep the original launcher name on Windows and the package directory name on Linux. Windows uses the system tar utility and Linux requires `unzip`. The app checks the ZIP size and SHA-256 against GitHub's release metadata and tests startup with a temporary profile. The previous executable or Linux directory stays alongside the installation with a `.previous-<version>` suffix. Keep personal files outside the Linux package directory.
 
 On macOS and source builds, **Open release** takes you to GitHub. For containers, [rebuild the Docker image](docker.md) with the matching package.
 
