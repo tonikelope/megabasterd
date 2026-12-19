@@ -6598,7 +6598,7 @@ int verifyTransferSchedule(const QTemporaryDir& directory)
     }
     if (!waitForIdle(reopened) || !reopened.hasDownloadLinks()) return fail("Missing queue links");
     reopened.copyDownloadLinks();
-    if (!waitForIdle(reopened) || QGuiApplication::clipboard()->text() != first + u'\n' + second)
+    if (!waitForIdle(reopened) || QGuiApplication::clipboard()->text() != first + QStringLiteral("\n\n") + second)
         return fail("Queue copy included a past attempt or changed the first-seen URL order");
     reopened.cancelDownloads();
     if (!waitForIdle(reopened) || reopened.activeCount() || reopened.queuedCount() || !store.downloads().empty() ||
@@ -11145,7 +11145,7 @@ int main(int argc, char* argv[])
             auto* linkDialog = window->findChild<QObject*>(QStringLiteral("linkConfirmation"));
             const auto folderUrl = QStringLiteral("https://mega.app/folder/ABCDEFGH#AAAAAAAAAAAAAAAAAAAAAA");
             const auto fileUrl = QStringLiteral("https://mega.nz/file/AbCdEfgh#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
-            const auto linksText = folderUrl + u'\n' + fileUrl;
+            const auto linksText = folderUrl + QStringLiteral("\n\n") + fileUrl;
             auto* clip = QGuiApplication::clipboard();
             const auto beforeSharing = account.folderRevision();
             preferences.setClipboardEnabled(true);

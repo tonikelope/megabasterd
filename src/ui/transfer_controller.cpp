@@ -3186,7 +3186,7 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
             --storageTasks_;
             if (!shuttingDown_) {
                 if (batch && !links.isEmpty()) AppClipboard::copyPublicLinks(links.join(QStringLiteral("\n\n")), links.size());
-                else if (!links.isEmpty()) AppClipboard::copy(links.join(u'\n'),
+                else if (!links.isEmpty()) AppClipboard::copy(links.join(QStringLiteral("\n\n")),
                     incomplete ? tr("Some links could not be copied.") : links.size() == 1 ? tr("Original link copied.") : tr("Download links copied."));
                 const auto error = links.isEmpty() ? (batch ? tr("No links available") : tr("The original link is unavailable.")) :
                     incomplete ? tr("Some links could not be copied.") : QString{};

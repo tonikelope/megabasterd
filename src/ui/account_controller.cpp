@@ -1881,7 +1881,7 @@ void AccountController::finish(Action action, Result result, QByteArray credenti
                 message_ = copied ? QString{} :
                     tr("Links created") + QStringLiteral(" / ") + QString::number(outcome.completed);
             } else {
-                AppClipboard::copyPublicLinks(text.join(u'\n'), text.size());
+                AppClipboard::copyPublicLinks(text.join(QStringLiteral("\n\n")), text.size());
                 message_.clear();
             }
         } else {
