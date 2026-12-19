@@ -31,7 +31,7 @@ case "$(docker info --format '{{.Architecture}}')" in
   aarch64|arm64) arch=arm64 ;;
   *) echo "Unsupported Docker architecture"; exit 1 ;;
 esac
-cp "$HOME/Downloads/MegaBasterd2-1.0.19-Linux-$arch.zip" app.zip || exit 1
+cp "$HOME/Downloads/MegaBasterd2-1.0.20-Linux-$arch.zip" app.zip || exit 1
 mkdir -p downloads uploads
 umask 077
 test -s web_password || openssl rand -hex 16 > web_password || exit 1
@@ -62,7 +62,7 @@ Closing the browser leaves the app running. The browser desktop is a preview. Li
 Use a Git clone checked out at the target release tag. The script uses `git archive HEAD`, so a downloaded source ZIP alone is insufficient. On a Linux x86-64 workstation with Git, Bash, tar and Docker Engine, run the following from the repository root. Build the matching x64 ZIP first using the [Linux desktop build instructions](desktop-build.md#build-on-linux) or use the verified release ZIP. The cross-build uses its Qt file list and license notices. All executable files come from the ARM64 build, Qt kit and FFmpeg archive. The script builds the committed source at HEAD in a disposable Ubuntu container. Set `JOBS` to limit compiler parallelism.
 
 ```bash
-JOBS=6 bash docker/build-arm64.sh "$HOME/Downloads/MegaBasterd2-1.0.19-Linux-x64.zip"
+JOBS=6 bash docker/build-arm64.sh "$HOME/Downloads/MegaBasterd2-1.0.20-Linux-x64.zip"
 sha256sum docker/dist/*-Linux-arm64.zip
 ```
 
