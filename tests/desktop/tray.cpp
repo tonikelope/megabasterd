@@ -91,6 +91,7 @@ struct TrayTest {
             if (!card || !card->isVisible() || !bounds.contains(card->geometry()) ||
                 !card->windowFlags().testFlag(Qt::WindowDoesNotAcceptFocus) ||
                 !card->windowFlags().testFlag(Qt::WindowTransparentForInput) ||
+                !card->accessibleName().startsWith("MegaBasterd2 (by tonikelope) - ") ||
                 !card->accessibleName().contains("3  /  11 MiB/s") ||
                 !card->accessibleName().contains("2  /  7 MiB/s")) return fail(__LINE__);
             if (!path.isEmpty() && !card->grab().save(QDir(path).filePath(dark ? "tray-dark.png" : "tray-light.png")))
@@ -177,7 +178,7 @@ struct TrayTest {
 int checkDesktopTray(int argc, char** argv)
 {
     QApplication app(argc, argv);
-    app.setApplicationVersion(QStringLiteral("2.0.15"));
+    app.setApplicationVersion(QStringLiteral(MB2_APPLICATION_VERSION));
     const auto path = app.arguments().at(2);
     QIcon icon(path);
     if (icon.availableSizes().isEmpty())

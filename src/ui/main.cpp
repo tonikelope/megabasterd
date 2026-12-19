@@ -74,8 +74,9 @@ int main(int argc, char* argv[])
     QApplication application{argc, argv};
     // Keep the existing Qt profile identifier for settings and lock files.
     application.setApplicationName(QStringLiteral("MegaBasterd 2"));
-    application.setApplicationDisplayName(QStringLiteral("MegaBasterd2"));
     application.setApplicationVersion(QStringLiteral(MB2_APPLICATION_VERSION));
+    // Windows appends the display name to a different window title.
+    application.setApplicationDisplayName(QStringLiteral("MegaBasterd2 (by tonikelope) - ") + application.applicationVersion());
     application.setOrganizationName(QStringLiteral("MegaBasterd"));
     application.setDesktopFileName(QStringLiteral("io.github.tonikelope.megabasterd2"));
     QTranslator translator;
@@ -94,7 +95,7 @@ int main(int argc, char* argv[])
             const auto code = mb2::desktop::DesktopPreferences::matchLanguage(QLocale::system().uiLanguages());
             if (translator.load(QStringLiteral(":/i18n/megabasterd2_") + code + QStringLiteral(".qm")))
                 application.installTranslator(&translator);
-            QMessageBox::information(nullptr, application.applicationDisplayName() + " / " + application.applicationVersion(),
+            QMessageBox::information(nullptr, application.applicationDisplayName(),
                 QCoreApplication::translate("Main", "Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again."));
             return EXIT_FAILURE;
         }
@@ -280,8 +281,16 @@ int main(int argc, char* argv[])
 #endif
             if (!QSslSocket::supportsSsl()) return EXIT_FAILURE;
             auto* root = qobject_cast<QQuickWindow*>(engine.rootObjects().constFirst());
-            if (!root || application.windowIcon().isNull() || !root->title().contains(application.applicationVersion()))
+            if (!root || application.windowIcon().isNull() || root->title() != application.applicationDisplayName())
                 return EXIT_FAILURE;
+#ifdef Q_OS_WIN
+            wchar_t caption[256]{};
+            GetWindowTextW(reinterpret_cast<HWND>(root->winId()), caption, 256);
+            if (QString::fromWCharArray(caption) != root->title()) {
+                qCritical() << "Unexpected native window title" << QString::fromWCharArray(caption);
+                return EXIT_FAILURE;
+            }
+#endif
             auto* nav = root->findChild<QObject*>(QStringLiteral("megaDoctorNav"));
             auto* icon = root->findChild<QObject*>(QStringLiteral("megaDoctorIcon"));
             auto* importer = root->findChild<QObject*>(QStringLiteral("doctorMode"));

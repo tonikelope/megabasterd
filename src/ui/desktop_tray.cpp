@@ -67,8 +67,11 @@ private:
             p.drawText(box, align | Qt::AlignVCenter, p.fontMetrics().elidedText(text, Qt::ElideRight, box.width()));
         };
         QGuiApplication::windowIcon().paint(&p, QRect(18, 12, 26, 26));
-        label({53, 8, 193, 34}, QStringLiteral("MegaBasterd2"), 16, QFont::Bold, ink);
-        label({245, 8, 107, 34}, QGuiApplication::applicationVersion(), 13, QFont::Medium, muted, Qt::AlignRight);
+        const auto name = QStringLiteral("MegaBasterd2");
+        label({53, 8, 224, 34}, name, 16, QFont::Bold, ink);
+        const int byline = 59 + p.fontMetrics().horizontalAdvance(name);
+        label({byline, 9, 285 - byline, 34}, QStringLiteral("(by tonikelope)"), 13, QFont::Medium, muted);
+        label({289, 8, 63, 34}, QGuiApplication::applicationVersion(), 13, QFont::Medium, muted, Qt::AlignRight);
         p.setPen(line);
         p.drawLine(18, 49, 354, 49);
         for (int i = 0; i < 2; ++i) {
@@ -173,7 +176,7 @@ void DesktopTray::setEnabled(bool enabled)
 
 void DesktopTray::updateActivity(int downloads, const QString& downSpeed, int uploads, const QString& upSpeed)
 {
-    const auto text = QStringLiteral("MegaBasterd2 / %1\n↓ %2  %3  /  %4\n↑ %5  %6  /  %7")
+    const auto text = QStringLiteral("MegaBasterd2 (by tonikelope) - %1\n↓ %2  %3  /  %4\n↑ %5  %6  /  %7")
         .arg(QGuiApplication::applicationVersion(), QCoreApplication::translate("QueueView", "Downloads"),
              QString::number(downloads), downSpeed, QCoreApplication::translate("QueueView", "Uploads"),
              QString::number(uploads), upSpeed);

@@ -210,7 +210,7 @@ ApplicationWindow {
                  : interfaceFont.status === FontLoader.Ready ? interfaceFont.name : Qt.application.font.family
     font.pixelSize: 16
     color: theme.windowBackground
-    title: qsTr("MegaBasterd2") + " / " + Qt.application.version
+    title: Qt.application.displayName
     visibility: startupCheck ? Window.Hidden : startMaximized ? Window.Maximized : Window.Windowed
 
     palette.window: theme.windowBackground
