@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Original MegaBasterd (Java) issue archive
+    url: https://github.com/tonikelope/megabasterd/issues?q=is%3Aissue%20label%3Alegacy-v1
+    about: Browse historical reports under legacy-v1. New issues are for MegaBasterd2 only.

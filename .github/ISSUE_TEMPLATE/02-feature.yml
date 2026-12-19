@@ -1,0 +1,51 @@
+name: Feature request
+description: Suggest an improvement to MegaBasterd2.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This tracker is for MegaBasterd2 only.** Issues from the original Java application are preserved under [legacy-v1](https://github.com/tonikelope/megabasterd/labels/legacy-v1).
+        If an old issue still applies, describe it here using the current version and link to the original report.
+
+        **Everything you post is public.** Remove credentials, passwords, tokens, cookies, account details, private links, decryption keys and personal information from text, logs and screenshots.
+  - type: input
+    id: version
+    attributes:
+      label: MegaBasterd2 version
+      placeholder: "e.g. 1.0.20"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      description: For Docker, include the host OS and image tag.
+      placeholder: "e.g. Windows 11, macOS 15 or Ubuntu 24.04"
+    validations:
+      required: true
+  - type: input
+    id: architecture
+    attributes:
+      label: CPU architecture
+      placeholder: "e.g. x86_64 or arm64"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Current behavior
+      description: What are you trying to do? Describe the limitation and the steps that illustrate it, if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: How should MegaBasterd2 work in this situation? Give a concrete example.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and context
+      description: Describe any workarounds or alternatives you have considered. Remove sensitive details.
