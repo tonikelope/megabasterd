@@ -1782,6 +1782,10 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <source>Saved sources will refill the list on refresh.</source>
             <translation>A mentett források frissítéskor újra feltöltik a listát.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Kvóta · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Néhány nemrégiben történt áthelyezés nem menthető vissza a történelembe.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>A forrás mentése sikertelen. Újraindítás után adja hozzá ugyanazt a fájlt azonos céllal és ideiglenes mappával az ellenőrzött blokkok visszaállításához.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>Az állapot mentése sikertelen. Ellenőrizze a helyi tárhelyet, és próbálja újra.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Tevékenység rögzítése · Hibakeresési napló</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>Nincs MEGA- vagy MegaCrypter-hivatkozás.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Ellenőrizze a hivatkozásokat és a portot.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>A SmartProxy nem érhető el.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>A port nem érhető el.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>A(z) %1 hivatkozás nem nyitható meg.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Ellenőrizze a részek nevét és számozását.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Frissítse a letöltési fiókot a MegaDoctorban.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Olvasási hiba. Nyissa meg újra a hivatkozást.</translation>
         </message>
     </context>
 </TS>

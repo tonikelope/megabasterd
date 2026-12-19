@@ -1782,6 +1782,10 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <source>Saved sources will refill the list on refresh.</source>
             <translation>Les sources enregistrées rempliront la liste à la prochaine actualisation.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Quota · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Certains transferts récents n'ont pas pu être enregistrés dans l'histoire.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>Source non enregistrée. Après redémarrage, ajoutez le même fichier avec la même destination et le même dossier temporaire pour reprendre les blocs vérifiés.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>Progression non enregistrée. Vérifiez le stockage local et réessayez.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Enregistrer l’activité · Journal de débogage</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>Aucun lien MEGA ou MegaCrypter trouvé.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Vérifiez les liens et le port.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy indisponible.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>Port indisponible.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>Impossible d’ouvrir le lien %1.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Vérifiez les noms et la numérotation des parties.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Actualisez le compte de téléchargement dans MegaDoctor.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Erreur de lecture. Rouvrez le lien.</translation>
         </message>
     </context>
 </TS>

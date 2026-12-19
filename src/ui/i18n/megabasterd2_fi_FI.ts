@@ -1782,6 +1782,10 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <source>Saved sources will refill the list on refresh.</source>
             <translation>Tallennetut lähteet täyttävät luettelon päivityksen yhteydessä.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Kiintiö · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Joitakin viimeaikaisia siirtoja ei voitu tallentaa historiaan.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>Lähdettä ei tallennettu. Lisää käynnistyksen jälkeen sama tiedosto samalla kohteella ja väliaikaiskansiolla käyttääksesi tarkistettuja lohkoja uudelleen.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>Edistymistä ei tallennettu. Tarkista paikallinen tallennustila ja yritä uudelleen.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Tallenna toiminta · Virheenkorjausloki</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>MEGA- tai MegaCrypter-linkkejä ei löytynyt.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Tarkista linkit ja portti.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy ei ole käytettävissä.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>Portti ei ole käytettävissä.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>Linkkiä %1 ei voi avata.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Tarkista osien nimet ja numerointi.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Päivitä lataustili MegaDoctorissa.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Lukuvirhe. Avaa linkki uudelleen.</translation>
         </message>
     </context>
 </TS>

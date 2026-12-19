@@ -1782,6 +1782,10 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <source>Saved sources will refill the list on refresh.</source>
             <translation>Yenilemede kayıtlı kaynaklar listeyi tekrar doldurur.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Kota · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Son zamanlarda yapılan bazı taşımaklar tarihin içine kaydedilmemiştir.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>Kaynak kaydedilemedi. Doğrulanan blokları kurtarmak için yeniden başlattıktan sonra aynı dosyayı aynı hedef ve geçici klasörle ekleyin.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>İlerleme kaydedilemedi. Yerel depolamayı kontrol edip tekrar deneyin.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Etkinliği kaydet · Hata ayıklama günlüğü</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>MEGA veya MegaCrypter bağlantısı bulunamadı.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Bağlantıları ve bağlantı noktasını kontrol edin.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy kullanılamıyor.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>Bağlantı noktası kullanılamıyor.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>%1 bağlantısı açılamıyor.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Parça adlarını ve numaralarını kontrol edin.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>MegaDoctor indirme hesabını yenileyin.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Okuma hatası. Bağlantıyı yeniden açın.</translation>
         </message>
     </context>
 </TS>

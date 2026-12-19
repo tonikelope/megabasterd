@@ -1782,6 +1782,10 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <source>Saved sources will refill the list on refresh.</source>
             <translation>Bij het vernieuwen vullen de opgeslagen bronnen de lijst opnieuw.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Quotum · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Sommige recente overdrachten konden niet in de geschiedenis worden opgeslagen.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>Bron niet opgeslagen. Voeg na de herstart hetzelfde bestand toe met dezelfde bestemming en tijdelijke map om geverifieerde blokken te herstellen.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>Voortgang niet opgeslagen. Controleer de lokale opslag en probeer het opnieuw.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Activiteit vastleggen · Foutopsporingslogboek</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>Geen MEGA- of MegaCrypter-links gevonden.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Controleer de links en poort.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy niet beschikbaar.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>Poort niet beschikbaar.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>Kan link %1 niet openen.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Controleer de namen en nummering van de delen.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Vernieuw het downloadaccount in MegaDoctor.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Leesfout. Open de link opnieuw.</translation>
         </message>
     </context>
 </TS>

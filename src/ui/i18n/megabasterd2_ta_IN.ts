@@ -1782,6 +1782,10 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <source>Saved sources will refill the list on refresh.</source>
             <translation>புதுப்பிக்கும்போது சேமித்த மூலங்கள் பட்டியலை மீண்டும் நிரப்பும்.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>ஒதுக்கீடு · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <source>Some recent transfers could not be saved to history.</source>
             <translation>சமீபத்திய சில இடமாற்றங்கள் வரலாற்றில் சேமிக்கப்படவில்லை.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>மூலத்தைச் சேமிக்க முடியவில்லை. சரிபார்த்த தொகுதிகளை மீட்க மறுதொடக்கத்திற்குப் பின் அதே கோப்பை அதே இலக்கு மற்றும் தற்காலிகக் கோப்புறையுடன் சேர்க்கவும்.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>முன்னேற்றத்தைச் சேமிக்க முடியவில்லை. உள்ளகச் சேமிப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>செயல்பாட்டைப் பதிவுசெய் · பிழைத்திருத்தப் பதிவு</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>MEGA அல்லது MegaCrypter இணைப்புகள் இல்லை.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>இணைப்புகளையும் போர்ட்டையும் சரிபார்க்கவும்.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy கிடைக்கவில்லை.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>போர்ட் கிடைக்கவில்லை.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>%1 இணைப்பைத் திறக்க முடியவில்லை.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>பகுதிகளின் பெயர்களையும் எண்களையும் சரிபார்க்கவும்.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>MegaDoctor இல் பதிவிறக்கக் கணக்கைப் புதுப்பிக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>வாசிப்புப் பிழை. இணைப்பை மீண்டும் திறக்கவும்.</translation>
         </message>
     </context>
 </TS>

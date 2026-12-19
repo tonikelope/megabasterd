@@ -1782,6 +1782,10 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <source>Saved sources will refill the list on refresh.</source>
             <translation>Lìonaidh na tùsan glèidhte an liosta às ùr air ùrachadh.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Cuòta · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Cha b 'urrainn cuid de ghluasad o chionn ghoirid a shàbhaladh gu eachdraidh.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>Cha deach an tùs a shàbhaladh. Às dèidh ath-thòiseachadh, cuir an aon fhaidhle ris leis an aon cheann-uidhe is pasgan sealach gus blocaichean dearbhte fhaighinn air ais.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>Cha deach an t-adhartas a shàbhaladh. Thoir sùil air an stòras ionadail is feuch ris a-rithist.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Clàraich gnìomhachd · Log dì-bhugachaidh</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>Cha deach ceanglaichean MEGA no MegaCrypter a lorg.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Thoir sùil air na ceanglaichean agus am port.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>Chan eil SmartProxy ri fhaighinn.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>Chan eil am port ri fhaighinn.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>Cha ghabh ceangal %1 fhosgladh.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Thoir sùil air ainmean is àireamhan nam pàirtean.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Ùraich an cunntas luchdaidh a-nuas ann am MegaDoctor.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Mearachd leughaidh. Fosgail an ceangal a-rithist.</translation>
         </message>
     </context>
 </TS>

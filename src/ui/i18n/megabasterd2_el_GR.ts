@@ -1782,6 +1782,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <source>Saved sources will refill the list on refresh.</source>
             <translation>Οι αποθηκευμένες πηγές θα συμπληρώσουν τη λίστα στην ανανέωση.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Όριο · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Ορισμένες πρόσφατες μεταβιβάσεις δεν μπορούσαν να αποθηκευτούν στην ιστορία.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>Η πηγή δεν αποθηκεύτηκε. Μετά την επανεκκίνηση προσθέστε το ίδιο αρχείο με τον ίδιο προορισμό και προσωρινό φάκελο για ανάκτηση των επαληθευμένων μπλοκ.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>Η πρόοδος δεν αποθηκεύτηκε. Ελέγξτε τον τοπικό δίσκο και δοκιμάστε ξανά.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Καταγραφή δραστηριότητας · Αρχείο καταγραφής εντοπισμού σφαλμάτων</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>Δεν βρέθηκαν σύνδεσμοι MEGA ή MegaCrypter.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Ελέγξτε τους συνδέσμους και τη θύρα.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>Το SmartProxy δεν είναι διαθέσιμο.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>Μη διαθέσιμη θύρα.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>Αδυναμία ανοίγματος του συνδέσμου %1.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Ελέγξτε τα ονόματα και την αρίθμηση των μερών.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Ανανεώστε τον λογαριασμό λήψης στο MegaDoctor.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Σφάλμα ανάγνωσης. Ανοίξτε ξανά τον σύνδεσμο.</translation>
         </message>
     </context>
 </TS>

@@ -1782,6 +1782,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <source>Saved sources will refill the list on refresh.</source>
             <translation>刷新时将通过已保存的来源重新填充列表。</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>配额 · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>一些最近的转移无法被历史记录.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>无法保存来源。重启后，请使用相同的目标目录和临时文件夹添加同一文件，以恢复已验证的数据块。</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>无法保存下载进度。请检查本地存储后重试。</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>记录活动 · 调试日志</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>未找到 MEGA 或 MegaCrypter 链接。</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>请检查链接和端口。</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy 不可用。</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>端口不可用。</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>无法打开链接 %1。</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>请检查分卷名称和编号。</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>请在 MegaDoctor 中刷新下载账户。</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>读取失败。请重新打开链接。</translation>
         </message>
     </context>
 </TS>

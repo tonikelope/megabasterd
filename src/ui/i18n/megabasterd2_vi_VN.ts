@@ -1782,6 +1782,10 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <source>Saved sources will refill the list on refresh.</source>
             <translation>Các nguồn đã lưu sẽ điền lại danh sách khi làm mới.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Hạn mức · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Một số chuyển nhượng gần đây không thể được lưu lại trong lịch sử.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>Không lưu được nguồn. Sau khi khởi động lại, hãy thêm cùng tệp với cùng đích và thư mục tạm để khôi phục các khối đã xác minh.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>Không lưu được tiến độ. Kiểm tra bộ nhớ cục bộ và thử lại.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Ghi hoạt động · Nhật ký gỡ lỗi</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>Không tìm thấy liên kết MEGA hoặc MegaCrypter.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Kiểm tra liên kết và cổng.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy không khả dụng.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>Cổng không khả dụng.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>Không mở được liên kết %1.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Kiểm tra tên và số thứ tự các phần.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Làm mới tài khoản tải xuống trong MegaDoctor.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Lỗi đọc. Hãy mở lại liên kết.</translation>
         </message>
     </context>
 </TS>

@@ -1782,6 +1782,10 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <source>Saved sources will refill the list on refresh.</source>
             <translation>Atnaujinant sąrašas bus užpildytas iš įrašytų šaltinių.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Kvota · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Kai kurie neseniai atlikti pervedimai negalėjo būti įrašyti į istoriją.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>Šaltinis neišsaugotas. Paleidę iš naujo pridėkite tą patį failą su ta pačia paskirties vieta ir laikinuoju aplanku, kad atkurtumėte patikrintus blokus.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>Eiga neišsaugota. Patikrinkite vietinę saugyklą ir bandykite dar kartą.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Registruoti veiklą · Derinimo žurnalas</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>Nerasta MEGA ar MegaCrypter nuorodų.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Patikrinkite nuorodas ir prievadą.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy nepasiekiamas.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>Prievadas nepasiekiamas.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>Nepavyko atverti nuorodos %1.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Patikrinkite dalių pavadinimus ir numeraciją.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Atnaujinkite atsisiuntimo paskyrą programoje MegaDoctor.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Skaitymo klaida. Vėl atverkite nuorodą.</translation>
         </message>
     </context>
 </TS>

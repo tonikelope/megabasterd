@@ -1782,6 +1782,10 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <source>Saved sources will refill the list on refresh.</source>
             <translation>Pri obnovení uložené zdroje znova naplnia zoznam.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Kvóta · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Niektoré nedávne transfery nemohli byť uložené do dejín.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>Zdroj sa neuložil. Po reštarte pridajte rovnaký súbor s rovnakým cieľom a dočasným priečinkom na obnovenie overených blokov.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>Priebeh sa neuložil. Skontrolujte miestne úložisko a skúste to znova.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Zaznamenávať aktivitu · Denník ladenia</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>Nenašli sa odkazy MEGA ani MegaCrypter.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Skontrolujte odkazy a port.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy nie je dostupný.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>Port nie je dostupný.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>Nedá sa otvoriť odkaz %1.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Skontrolujte názvy a číslovanie častí.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Obnovte účet na sťahovanie v MegaDoctor.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Chyba čítania. Znova otvorte odkaz.</translation>
         </message>
     </context>
 </TS>

@@ -1782,6 +1782,10 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <source>Saved sources will refill the list on refresh.</source>
             <translation>Les fonts desades tornaran a omplir la llista en actualitzar-la.</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>Quota · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Algunes transferències recents no s'han pogut guardar a la història.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>No s’ha desat l’origen. Després de reiniciar, afegeix el mateix fitxer amb la mateixa destinació i carpeta temporal per recuperar els blocs verificats.</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>No s’ha desat el progrés. Comprova l’emmagatzematge local i torna-ho a provar.</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>Registra l’activitat · Registre de depuració</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>No s’ha trobat cap enllaç de MEGA o MegaCrypter.</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>Comprova els enllaços i el port.</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy no disponible.</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>Port no disponible.</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>No es pot obrir l’enllaç %1.</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>Comprova els noms i la numeració de les parts.</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>Actualitza el compte de baixades a MegaDoctor.</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>Error de lectura. Torna a obrir l’enllaç.</translation>
         </message>
     </context>
 </TS>

@@ -1782,6 +1782,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <source>Saved sources will refill the list on refresh.</source>
             <translation>更新時に保存済みのソースからリストが再作成されます。</translation>
         </message>
+        <message>
+            <source>Quota · HTTP 509</source>
+            <translation>割り当て量 · HTTP 509</translation>
+        </message>
     </context>
     <context>
         <name>PublicFolderPage</name>
@@ -3328,6 +3332,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>最近の移転の一部は 歴史に保存できない.</translation>
         </message>
+        <message>
+            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <translation>取得元を保存できませんでした。確認済みブロックを復元するには、再起動後に同じファイルを同じ保存先と一時フォルダーで追加してください。</translation>
+        </message>
+        <message>
+            <source>Could not save download progress. Check local storage and retry.</source>
+            <translation>進捗を保存できませんでした。ローカルストレージを確認して再試行してください。</translation>
+        </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
@@ -3492,6 +3504,41 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
             <translation>アクティビティを記録 · デバッグログ</translation>
+        </message>
+    </context>
+    <context>
+        <name>mb2::desktop::Streaming</name>
+        <message>
+            <source>No MEGA or MegaCrypter file links found.</source>
+            <translation>MEGA または MegaCrypter のリンクが見つかりません。</translation>
+        </message>
+        <message>
+            <source>Check the links and port.</source>
+            <translation>リンクとポートを確認してください。</translation>
+        </message>
+        <message>
+            <source>SmartProxy is unavailable.</source>
+            <translation>SmartProxy を利用できません。</translation>
+        </message>
+        <message>
+            <source>Port unavailable.</source>
+            <translation>ポートを利用できません。</translation>
+        </message>
+        <message>
+            <source>Cannot open file link %1.</source>
+            <translation>リンク %1 を開けません。</translation>
+        </message>
+        <message>
+            <source>Check the names and numbering of the parts.</source>
+            <translation>各パートの名前と番号を確認してください。</translation>
+        </message>
+        <message>
+            <source>Refresh the download account in MegaDoctor.</source>
+            <translation>MegaDoctor でダウンロード用アカウントを更新してください。</translation>
+        </message>
+        <message>
+            <source>Streaming read failed. Reopen the link to retry.</source>
+            <translation>読み取りエラーです。リンクを開き直してください。</translation>
         </message>
     </context>
 </TS>
