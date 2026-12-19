@@ -42,7 +42,29 @@ struct ReleaseUpdateTest {
         return !updater.active_ && !updater.child_ && !updater.zip_.isOpen();
     }
 
+    static bool notices() {
+        for (int run = 0; run < 2; ++run) {
+            QStringList notifications;
+            ReleaseUpdate updater;
+            QObject::connect(&updater, &ReleaseUpdate::updateAvailable, &updater,
+                [&](const QString& version) { notifications.append(version); });
+            updater.setState("current");
+            updater.setState("error");
+            updater.setState("available");
+            if (!notifications.isEmpty()) return false;
+            updater.package_.version = "2.0.0";
+            updater.setState("available");
+            updater.setState("downloading");
+            updater.setState("available");
+            updater.setState("checking");
+            updater.package_.version = "2.0.1";
+            updater.setState("available");
+            if (notifications != QStringList{"2.0.0"}) return false;
+        }
+        return true;
+    }
     static bool simulate() {
+        if (!notices()) return false;
 #if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
         QTemporaryDir root;
         if (!root.isValid()) return false;

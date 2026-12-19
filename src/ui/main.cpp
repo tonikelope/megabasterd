@@ -408,6 +408,8 @@ int main(int argc, char* argv[])
             return nullptr;
         }};
         mb2::desktop::DesktopTray tray{window};
+        QObject::connect(&updater, &mb2::desktop::ReleaseUpdate::updateAvailable,
+                         &tray, &mb2::desktop::DesktopTray::notifyUpdate);
         QObject::connect(&tray, &mb2::desktop::DesktopTray::maximizedChanged,
                          &preferences, &mb2::desktop::DesktopPreferences::setWindowMaximized);
         QTimer trayUpdate;

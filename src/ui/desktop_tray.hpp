@@ -26,6 +26,7 @@ public:
 
     void updateActivity(int downloads, const QString& downSpeed, int uploads, const QString& upSpeed, int readers = -1);
     void showWindow();
+    void notifyUpdate(const QString& version);
     void requestExit();
     void transfersFinished(bool quit, bool downloads, bool uploads);
 

@@ -37,6 +37,7 @@ public:
 signals:
     void changed();
     void restartRequested();
+    void updateAvailable(const QString& version);
 private:
     friend struct ReleaseUpdateTest;
     void setState(QString state);
@@ -46,6 +47,7 @@ private:
     QString platform_, target_, staged_, state_ = "idle";
     int progress_ = 0;
     ReleasePackage package_;
+    bool updateAnnounced_ = false;
     std::unique_ptr<QTemporaryDir> work_;
     QFile zip_;
     QCryptographicHash hash_{QCryptographicHash::Sha256};

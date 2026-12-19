@@ -332,6 +332,13 @@ bool DesktopTray::eventFilter(QObject* watched, QEvent* event)
     return QObject::eventFilter(watched, event);
 }
 
+void DesktopTray::notifyUpdate(const QString& version)
+{
+    if (!window_ || quitting_ || window_->property("closingAfterWork").toBool() ||
+        !tray_ || !tray_->isVisible() || !available() || !QSystemTrayIcon::supportsMessages()) return;
+    tray_->showMessage(tr("MegaBasterd2"), QCoreApplication::translate("AboutDialog", "New version %1").arg(version));
+}
+
 void DesktopTray::transfersFinished(bool quit, bool downloads, bool uploads)
 {
     if (!window_ || quitting_ || window_->property("closingAfterWork").toBool()) return;

@@ -92,6 +92,10 @@ ReleaseUpdate::~ReleaseUpdate()
 void ReleaseUpdate::setState(QString state)
 {
     state_ = state;
+    if (!updateAnnounced_ && state_ == "available" && !package_.version.isEmpty()) {
+        updateAnnounced_ = true;
+        emit updateAvailable(package_.version);
+    }
     emit changed();
 }
 
