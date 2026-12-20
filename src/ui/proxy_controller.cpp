@@ -658,10 +658,10 @@ using Probe = smartproxy::RouteOutcome;
 
 int stopProbe(void* context, curl_off_t, curl_off_t, curl_off_t, curl_off_t)
 {
-    return static_cast<const std::stop_token*>(context)->stop_requested() ? 1 : 0;
+    return static_cast<const core::StopToken*>(context)->stop_requested() ? 1 : 0;
 }
 
-Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, std::stop_token stop, QString& reason)
+Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, core::StopToken stop, QString& reason)
 {
     if (!entry.supportsRouting() || stop.stop_requested()) return Probe::cancelled;
     const auto auth = smartproxy::loadProxyCredentials(entry);
@@ -673,7 +673,7 @@ Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, std::stop_to
 } // namespace
 
 Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view username,
-                std::string_view password, int seconds, std::stop_token stop, QString& reason)
+                std::string_view password, int seconds, core::StopToken stop, QString& reason)
 {
     static const auto initialized = curl_global_init(CURL_GLOBAL_DEFAULT);
     if (initialized != CURLE_OK) return Probe::cancelled;

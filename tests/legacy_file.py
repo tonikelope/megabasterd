@@ -9,6 +9,10 @@ import tempfile
 import threading
 from urllib.parse import parse_qs, urlsplit
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "transport"))
+from loopback_http import LoopbackServer
+
+
 # Fixed MEGA test vectors using the same format as mega/megacrypter_fixture.py.
 content = b"MegaBasterd2 test file"
 encrypted = bytes.fromhex("d0a7e45694b2c7ca5d7fb31fae28a4d66439a1e8ec30")
@@ -50,7 +54,7 @@ class Fixture(http.server.BaseHTTPRequestHandler):
 
 def scenario(available):
     requests.clear()
-    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fixture) as server, tempfile.TemporaryDirectory() as tmp:
+    with LoopbackServer(("127.0.0.1", 0), Fixture) as server, tempfile.TemporaryDirectory() as tmp:
         server.available = available
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:

@@ -17,13 +17,12 @@
 #include <functional>
 #include <memory>
 #include <vector>
-#include <stop_token>
 #include <string_view>
 
 namespace mb2::desktop {
 
 smartproxy::RouteOutcome probeMega(const smartproxy::ProxyEndpoint&, std::string_view user,
-                                   std::string_view password, int seconds, std::stop_token, QString& reason);
+                                   std::string_view password, int seconds, core::StopToken, QString& reason);
 
 class ProxyController final : public QAbstractListModel {
     Q_OBJECT
@@ -165,7 +164,7 @@ private:
     int routesInUse_ = 0;
     core::StopSource stop_;
     void startNextTest();
-    std::stop_source testStop_;
+    core::StopSource testStop_;
     QThreadPool probes_;
     QTimer testRefresh_;
     int blockedCount_ = 0;

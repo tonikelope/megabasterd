@@ -1,4 +1,5 @@
 #pragma once
+#include "core/cancellation.hpp"
 #include "proxy_controller.hpp"
 #include "mega/private_download.hpp"
 #include "diagnostic_log.hpp"
@@ -91,7 +92,7 @@ private:
     DiagnosticLog& log_;
     bool test_;
     bool probing_ = false;
-    std::stop_source probeStop_;
+    core::StopSource probeStop_;
     QThreadPool probePool_;
     QTcpServer server_;
     QThreadPool pool_;

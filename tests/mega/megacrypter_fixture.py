@@ -19,9 +19,12 @@ from Crypto.Util.Padding import pad
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "transport"))
 from socks4_fixture import socks4_proxy
 
+from loopback_http import LoopbackServer
+
+
 # The concurrent test waves can exceed Python 3.12's five-connection backlog.
 if sys.platform == "darwin":
-    http.server.ThreadingHTTPServer.request_queue_size = 128
+    LoopbackServer.request_queue_size = 128
 
 b64 = lambda b: base64.b64encode(b).decode("ascii")
 data = bytes(range(251)) * 38127 + b"odd"
@@ -466,20 +469,20 @@ class Tunnel(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(part)
 
-with tempfile.TemporaryDirectory() as work, http.server.ThreadingHTTPServer(("127.0.0.1", 0), Server) as server, \
-        http.server.ThreadingHTTPServer(("127.0.0.1", 0), Tunnel) as first, \
-        http.server.ThreadingHTTPServer(("127.0.0.1", 0), Tunnel) as second, \
-        http.server.ThreadingHTTPServer(("127.0.0.1", 0), Tunnel) as spare, socks4_proxy(server.server_port) as four:
+with tempfile.TemporaryDirectory() as work, LoopbackServer(("127.0.0.1", 0), Server) as server, \
+        LoopbackServer(("127.0.0.1", 0), Tunnel) as first, \
+        LoopbackServer(("127.0.0.1", 0), Tunnel) as second, \
+        LoopbackServer(("127.0.0.1", 0), Tunnel) as spare, socks4_proxy(server.server_port) as four:
     broken_offsets = []
     scale_wave = threading.Barrier(23, timeout=7)
     scale_requests = []
-    extra = [http.server.ThreadingHTTPServer(("127.0.0.1", 0), Tunnel) for _ in range(22)]
+    extra = [LoopbackServer(("127.0.0.1", 0), Tunnel) for _ in range(22)]
     for p in extra:
         p.auth, p.checked = [], 0
         threading.Thread(target=p.serve_forever, args=(.03,), daemon=True).start()
     offline = []
     for status in (509, 407, 403, 429):
-        bad = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Tunnel)
+        bad = LoopbackServer(("127.0.0.1", 0), Tunnel)
         bad.reject, bad.checked = status, 0
         offline.append(bad)
         threading.Thread(target=bad.serve_forever, args=(.03,), daemon=True).start()
@@ -518,7 +521,7 @@ with tempfile.TemporaryDirectory() as work, http.server.ThreadingHTTPServer(("12
                     self.wfile.write(result)
                     conn.close()
                 do_GET = do_POST
-            proxy = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Forward)
+            proxy = LoopbackServer(("127.0.0.1", 0), Forward)
             threading.Thread(target=proxy.serve_forever, daemon=True).start()
             for route, general in [(0, 0), (spare.server_port, 0), (0, proxy.server_port), (spare.server_port, proxy.server_port)]:
                 spare.checked = 0
