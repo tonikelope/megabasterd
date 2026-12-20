@@ -1130,6 +1130,10 @@
             <translation>Voer het wachtwoord opnieuw in om het profiel te bewerken</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Proxy testen...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Algemene proxy</translation>
         </message>

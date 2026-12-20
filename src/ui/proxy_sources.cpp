@@ -6,8 +6,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QNetworkAccessManager>
-#include <QNetworkProxy>
+#include "misc_network.hpp"
 #include <QNetworkReply>
 #include <QSaveFile>
 #include <QTimer>
@@ -131,12 +130,11 @@ void ProxySources::save(const QString& path) const
 int ProxySources::refresh(core::StopToken stop)
 {
     if (feeds.isEmpty()) return 0;
-    QNetworkAccessManager network;
-    network.setProxy(QNetworkProxy::applicationProxy());
+    MiscNetwork network;
     return refresh(stop, network);
 }
 
-int ProxySources::refresh(core::StopToken stop, QNetworkAccessManager& network)
+int ProxySources::refresh(core::StopToken stop, MiscNetwork& network)
 {
     if (feeds.isEmpty() || stop.stop_requested()) return static_cast<int>(feeds.size());
     QEventLoop loop;

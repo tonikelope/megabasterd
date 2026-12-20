@@ -1130,6 +1130,10 @@
             <translation>Vuelve a escribir la contraseña al editar</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Testeando proxy...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Proxy general</translation>
         </message>

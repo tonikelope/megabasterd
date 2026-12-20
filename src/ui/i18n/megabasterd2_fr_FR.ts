@@ -1130,6 +1130,10 @@
             <translation>Entrez à nouveau le mot de passe pour modifier le profil</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Test du proxy en cours...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Proxy général</translation>
         </message>

@@ -1,0 +1,96 @@
+"""Verify the actual handshake, authentication and route of each general proxy."""
+import asyncio
+import os
+from pathlib import Path
+import sys
+import tempfile
+from contextlib import AsyncExitStack
+from collections import Counter
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "transport"))
+from loopback import HOST, close, port, tls_context, tunnel
+
+
+async def run(folder):
+    tls, ca = tls_context(sys.argv[2], folder, san="DNS:mega.nz,IP:127.0.0.1")
+    counts = Counter()
+
+    async def origin(reader, writer):
+        try:
+            request = await reader.readuntil(b"\r\n\r\n")
+            assert b"proxy-authorization:" not in request.lower()
+            method, path, _ = request.split(b" ", 2)
+            if method == b"POST":
+                assert await reader.readexactly(4) == b"demo"
+            counts[method] += 1
+            if path == b"/redirect":
+                writer.write(b"HTTP/1.1 302 Found\r\nLocation: /ok\r\nContent-Length: 0\r\n\r\n")
+            else:
+                writer.write(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\n")
+                if method != b"HEAD":
+                    writer.write(b"ok")
+            await writer.drain()
+        finally:
+            await close(writer)
+
+    async def serve(kind, reader, writer):
+        upstream = None
+        read = reader.readexactly
+        try:
+            if kind in ("https", "http"):
+                headers = await reader.readuntil(b"\r\n\r\n")
+                assert headers.startswith(b"CONNECT mega.nz:443 HTTP/")
+                if b"proxy-authorization: basic dxnlcjpwyxnz" not in headers.lower():
+                    writer.write(b"HTTP/1.1 407 Proxy Authentication Required\r\nContent-Length: 0\r\n\r\n")
+                    await writer.drain()
+                    return
+                writer.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
+            elif kind == "socks5h":
+                assert await read(1) == b"\x05"
+                assert 2 in await read((await read(1))[0])
+                writer.write(b"\x05\x02")
+                assert await read(11) == b"\x01\x04user\x04pass"
+                writer.write(b"\x01\x00")
+                assert await read(14) == b"\x05\x01\x00\x03\x07mega.nz\x01\xbb"
+                writer.write(b"\x05\x00\x00\x01\x7f\x00\x00\x01\x01\xbb")
+            else:
+                assert await read(4) == b"\x04\x01\x01\xbb"
+                address = await read(4)
+                assert address[:3] == b"\0\0\0" and address[3]
+                assert await reader.readuntil(b"\0") == b"user\0"
+                assert await reader.readuntil(b"\0") == b"mega.nz\0"
+                writer.write(b"\0\x5a" + bytes(6))
+            counts[kind] += 1
+            incoming, upstream = await asyncio.open_connection(HOST, port(target))
+            await tunnel(reader, writer, incoming, upstream)
+        except (ConnectionError, asyncio.IncompleteReadError):
+            pass
+        finally:
+            if upstream:
+                await close(upstream)
+            await close(writer)
+
+    async with AsyncExitStack() as stack:
+        target = await stack.enter_async_context(await asyncio.start_server(origin, HOST, 0, ssl=tls))
+        ports = [str(port(target))]
+        kinds = ["http", "socks5h", "https", "socks4a"]
+        for kind in kinds:
+            server = await stack.enter_async_context(await asyncio.start_server(
+                lambda r, w, k=kind: serve(k, r, w), HOST, 0, ssl=tls if kind == "https" else None))
+            ports.append(str(port(server)))
+        process = await asyncio.create_subprocess_exec(
+            sys.argv[1], "--general-proxy", *ports,
+            env=dict(os.environ, MB2_TEST_PROXY_CA=str(ca), NO_PROXY="*", no_proxy="*"))
+        try:
+            result = await asyncio.wait_for(process.wait(), 35)
+        finally:
+            if process.returncode is None:
+                process.kill()
+                await process.wait()
+        assert result == 0, (result, counts)
+        assert all(counts[kind] == 2 for kind in kinds), counts
+        assert counts[b"HEAD"] == 4 and counts[b"POST"] == 4 and counts[b"GET"] == 3, counts
+
+
+with tempfile.TemporaryDirectory() as temp:
+    asyncio.run(run(Path(temp)))

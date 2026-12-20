@@ -15,6 +15,7 @@ endfunction()
 mb2_crypter_library(mb2_megacrypter)
 
 set(desktop_controllers
+    misc_network.hpp misc_network.cpp
     account_web.cpp account_web.hpp profile_reset.hpp
     automation.cpp automation.hpp
     desktop_instance.cpp
@@ -326,11 +327,11 @@ qt_generate_deploy_qml_app_script(
 install(SCRIPT "${deployment_script}")
 
 if(BUILD_TESTING)
-    add_executable(mb2_release_test ../../tests/release_update_test.cpp release_update.hpp release_update.cpp)
+    add_executable(mb2_release_test misc_network.cpp ../../tests/release_update_test.cpp release_update.hpp release_update.cpp)
     mb2_application_target(mb2_release_test)
     set_target_properties(mb2_release_test PROPERTIES AUTOMOC ON)
     target_include_directories(mb2_release_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
-    target_link_libraries(mb2_release_test PRIVATE Qt6::Gui Qt6::Network)
+    target_link_libraries(mb2_release_test PRIVATE Qt6::Gui Qt6::Network mb2_account CURL::libcurl)
     add_test(NAME desktop.release COMMAND mb2_release_test)
     set(crypter_test_library mb2_megacrypter)
     if(MB2_TEST_MEGACRYPTER)
@@ -361,7 +362,10 @@ if(BUILD_TESTING)
             add_test(NAME desktop.proxy_list COMMAND Python3::Interpreter -B
                 "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/proxy_list.py"
                 "$<TARGET_FILE:mb2_desktop_smoke>" "${MB2_TEST_OPENSSL}")
-            list(APPEND desktop_tests desktop.proxy_list)
+            add_test(NAME desktop.general_proxy COMMAND Python3::Interpreter -B
+                "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/general_proxy.py"
+                "$<TARGET_FILE:mb2_desktop_smoke>" "${MB2_TEST_OPENSSL}")
+            list(APPEND desktop_tests desktop.proxy_list desktop.general_proxy)
         endif()
         add_test(NAME desktop.catalogs COMMAND Python3::Interpreter -B
                  "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/catalogs.py")

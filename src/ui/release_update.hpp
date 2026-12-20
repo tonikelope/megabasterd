@@ -1,5 +1,5 @@
 #pragma once
-#include <QNetworkAccessManager>
+#include "misc_network.hpp"
 #include <QTemporaryDir>
 #include <QProcess>
 #include <QFile>
@@ -56,7 +56,7 @@ private:
     std::unique_ptr<QTemporaryDir> work_;
     QFile zip_;
     QCryptographicHash hash_{QCryptographicHash::Sha256};
-    QNetworkAccessManager network_;
+    MiscNetwork network_;
     QNetworkReply* active_ = nullptr;
     QProcess* child_ = nullptr;
 };

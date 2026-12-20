@@ -1130,6 +1130,10 @@
             <translation>Ange lösenordet igen för att redigera profilen</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Testar proxy...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Allmän proxy</translation>
         </message>

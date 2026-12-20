@@ -28,6 +28,7 @@ SDK_PATCHES = (
     "0009-reconnect-cloudraid-ranges",
     "0010-renew-cloudraid-urls",
     "0011-routed-data-timeouts",
+    "0012-general-proxy-protocols",
 )
 
 

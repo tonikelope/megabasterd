@@ -26,6 +26,7 @@ public:
     Streaming(ProxyController&, DiagnosticLog&, bool test);
     ~Streaming() override;
     static bool configure();
+    static bool configure(QSettings& config);
     QString url() const;
     QString message() const { return error_; }
     bool active() const { return session_ != nullptr; }
@@ -39,7 +40,9 @@ public:
     int mask() const { return config_.value("mask", selected() < 0 || all() ? 0 : 15).toInt(); }
     bool all() const { return config_.value("all").toBool(); }
     Q_INVOKABLE QVariantMap profile(int index) const;
-    Q_INVOKABLE bool save(int index, QString name, QString host, int port, bool socks, QString user, QString password);
+    Q_INVOKABLE bool save(int index, QString name, QString host, int port, QString protocol, QString user, QString password);
+    Q_INVOKABLE bool testProxy(int index, QString host, int port, QString protocol, QString user, QString password);
+    Q_INVOKABLE void cancelProxyTest() { probeStop_.request_stop(); }
     Q_INVOKABLE bool choose(int index, bool everything, int mask);
     Q_INVOKABLE void remove(int index);
     void setRegistry(std::shared_ptr<mega_service::DriveDownloads> value) { registry_ = std::move(value); }
@@ -54,6 +57,7 @@ signals:
     void changed();
     void permissionsChanged();
     void profilesChanged();
+    void proxyTestFinished(QString result);
     void videosChanged();
 private:
     struct Part { std::string link; qint64 size; int number; bool authenticated; };
@@ -86,6 +90,9 @@ private:
     ProxyController& proxies_;
     DiagnosticLog& log_;
     bool test_;
+    bool probing_ = false;
+    std::stop_source probeStop_;
+    QThreadPool probePool_;
     QTcpServer server_;
     QThreadPool pool_;
     std::shared_ptr<Session> session_;

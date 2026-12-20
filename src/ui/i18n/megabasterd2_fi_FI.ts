@@ -1130,6 +1130,10 @@
             <translation>Kirjoita salasana uudelleen profiilin muokkaamiseksi</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Testataan välityspalvelinta...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Yleinen välityspalvelin</translation>
         </message>

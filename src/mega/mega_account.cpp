@@ -376,11 +376,12 @@ bool AccountProxy::valid() const {
     const auto bytes = password.bytes();
     const auto control = [](unsigned char ch) { return ch < 32 || ch == 127; };
     if (!endpoint.port() || endpoint.credential() ||
-        (type != smartproxy::ProxyProtocol::httpConnect && type != smartproxy::ProxyProtocol::socks5RemoteDns) ||
+        type == smartproxy::ProxyProtocol::socks5 ||
         (username.empty() && !bytes.empty()) || username.size() > 1024 || bytes.size() > 1024 ||
         std::ranges::any_of(username, control) ||
         std::ranges::any_of(bytes, [control](std::byte b) { return control(std::to_integer<unsigned char>(b)); }))
         return false;
+    if (type == smartproxy::ProxyProtocol::socks4RemoteDns) return bytes.empty() && username.size() <= 255;
     return type != smartproxy::ProxyProtocol::socks5RemoteDns || username.empty() ||
            (username.size() <= 255 && !bytes.empty() && bytes.size() <= 255);
 }

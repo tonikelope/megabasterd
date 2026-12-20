@@ -1130,6 +1130,10 @@
             <translation>Cuir am facal-faire a-steach a-rithist gus am pròifil a dheasachadh</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>A’ dèanamh deuchainn air a’ phrogsaidh...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Progsaidh coitcheann</translation>
         </message>

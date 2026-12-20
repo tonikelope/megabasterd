@@ -1130,6 +1130,10 @@
             <translation>Indtaster adgangskoden igen for at redigere profilen</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Tester proxy...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Generel proxy</translation>
         </message>

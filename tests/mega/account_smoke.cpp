@@ -1218,7 +1218,12 @@ int main() {
     if (proxy("http://127.0.0.1:80", "", "unexpected")->valid() ||
         proxy("socks5h://localhost:9001", "name", "")->valid() ||
         proxy("socks5h://localhost:9001", "name", std::string(256, 'x'))->valid() ||
-        proxy("https://127.0.0.1:443", "", "")->valid() ||
+        !proxy("https://127.0.0.1:443", "", "")->valid() ||
+        !proxy("socks4a://localhost:9001", "fixture", "")->valid() ||
+        proxy("socks4a://localhost:9001", "fixture", "unexpected")->valid() ||
+        proxy("socks5://localhost:9001", "", "")->valid() ||
+        !handlesOfflineNativeRejection(proxy("https://localhost:9001", "fixture", "dummy")) ||
+        !handlesOfflineNativeRejection(proxy("socks4a://localhost:9001", "fixture", "")) ||
         proxy("http://localhost:8080", "a\nb", "")->valid() ||
         !handlesOfflineNativeRejection() ||
         !handlesOfflineNativeRejection(proxy("http://127.0.0.1:9001", "", "")) ||

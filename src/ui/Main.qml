@@ -3176,7 +3176,7 @@ ApplicationWindow {
                                             pname.text = p.name || ""
                                             phost.text = p.host || ""
                                             pport.text = String(p.port || 8080)
-                                            ptype.currentIndex = p.socks ? 1 : 0
+                                            ptype.currentIndex = Math.max(0, ptype.schemes.indexOf(p.protocol || "http"))
                                             puser.text = p.user || ""
                                             ppass.text = ""
                                             pstatus.text = p.auth ? qsTr("Re-enter the password to edit") : ""
@@ -3193,6 +3193,10 @@ ApplicationWindow {
                                             // Qt resets currentIndex when replacing a string-list model.
                                             // Reapply the intended profile after the model has settled.
                                             onModelChanged: Qt.callLater(restoreSelection)
+                                            Component.onCompleted: {
+                                                if (wanted > 0 && window.streaming && window.streaming.profile)
+                                                    generalProxy.loadProfile(wanted - 1)
+                                            }
                                             function restoreSelection() {
                                                 if (wanted >= 0 && wanted < count) currentIndex = wanted
                                             }
@@ -3255,28 +3259,97 @@ ApplicationWindow {
                                         }
                                         RowLayout {
                                             AppTextField { id: pname; colors: theme; Layout.fillWidth: true; placeholderText: qsTr("Profile name") }
-                                            AppComboBox { id: ptype; colors: theme; zoom: window.interfaceScale; model: ["HTTP", "SOCKS5"]; Layout.preferredWidth: 120 }
+                                            AppComboBox {
+                                                id: ptype
+                                                objectName: "generalProxyType"
+                                                colors: theme
+                                                zoom: window.interfaceScale
+                                                readonly property var schemes: ["http", "socks5h", "https", "socks4a"]
+                                                readonly property string protocol: schemes[currentIndex] || ""
+                                                model: ["HTTP", "SOCKS5", "HTTPS", "SOCKS4a"]
+                                                Layout.preferredWidth: 128
+                                                onActivated: ppass.text = ""
+                                            }
                                         }
                                         RowLayout {
-                                            AppTextField { id: phost; colors: theme; Layout.fillWidth: true; placeholderText: qsTr("Server / IP") }
-                                            AppTextField { id: pport; colors: theme; Layout.preferredWidth: 90; text: "8080"; validator: IntValidator { bottom: 1; top: 65535 } }
+                                            AppTextField { id: phost; objectName: "generalProxyHost"; colors: theme; Layout.fillWidth: true; placeholderText: qsTr("Server / IP") }
+                                            AppTextField { id: pport; objectName: "generalProxyPort"; colors: theme; Layout.preferredWidth: 90; text: "8080"; validator: IntValidator { bottom: 1; top: 65535 } }
                                         }
                                         RowLayout {
                                             AppTextField { id: puser; colors: theme; Layout.fillWidth: true; Layout.preferredWidth: 100; placeholderText: qsTr("User (optional)") }
-                                            AppTextField { id: ppass; colors: theme; Layout.fillWidth: true; Layout.preferredWidth: 100; placeholderText: qsTr("Password"); echoMode: TextInput.Password }
+                                            AppTextField { id: ppass; enabled: ptype.protocol !== "socks4a"; colors: theme; Layout.fillWidth: true; Layout.preferredWidth: 100; placeholderText: qsTr("Password"); echoMode: TextInput.Password }
                                         }
-                                        AppButton {
-                                            colors: theme; text: qsTr("Save profile")
-                                            onClicked: {
-                                                if (window.streaming.save(generalProxy.editing,pname.text,phost.text,Number(pport.text),ptype.currentIndex === 1,puser.text,ppass.text)) {
-                                                    profileList.wanted = window.streaming.profiles.indexOf(pname.text.trim()) + 1
-                                                    profileList.restoreSelection()
-                                                    generalProxy.loadProfile(profileList.currentIndex - 1)
-                                                    pstatus.text = qsTr("Saved. Apply to switch profiles.")
-                                                } else pstatus.text = window.netError
+                                        RowLayout {
+                                            AppButton {
+                                                objectName: "testGeneralProxy"
+                                                colors: theme
+                                                text: qsTranslate("AutomationPage", "Test")
+                                                enabled: !generalTest.pending && phost.text.trim().length > 0 && pport.acceptableInput
+                                                onClicked: {
+                                                    generalTest.cancelled = false
+                                                    generalTest.pending = window.streaming.testProxy(generalProxy.editing, phost.text,
+                                                        Number(pport.text), ptype.protocol, puser.text, ppass.text)
+                                                    pstatus.text = generalTest.pending ? "" : window.netError
+                                                    if (generalTest.pending) generalTest.open()
+                                                }
+                                            }
+                                            AppButton {
+                                                colors: theme; text: qsTr("Save profile")
+                                                onClicked: {
+                                                    if (window.streaming.save(generalProxy.editing,pname.text,phost.text,Number(pport.text),ptype.protocol,puser.text,ppass.text)) {
+                                                        profileList.wanted = window.streaming.profiles.indexOf(pname.text.trim()) + 1
+                                                        profileList.restoreSelection()
+                                                        generalProxy.loadProfile(profileList.currentIndex - 1)
+                                                        pstatus.text = qsTr("Saved. Apply to switch profiles.")
+                                                    } else pstatus.text = window.netError
+                                                }
                                             }
                                         }
-                                        Label { id: pstatus; color: theme.accent; Layout.fillWidth: true; visible: text.length > 0; wrapMode: Text.Wrap }
+                                        Dialog {
+                                            id: generalTest
+                                            objectName: "generalProxyTestDialog"
+                                            property bool pending: false
+                                            property bool cancelled: false
+                                            parent: Overlay.overlay
+                                            anchors.centerIn: parent
+                                            modal: true
+                                            focus: true
+                                            width: Math.min(390, parent.width - 32)
+                                            padding: 20
+                                            closePolicy: Popup.CloseOnEscape
+                                            onRejected: {
+                                                cancelled = true
+                                                window.streaming.cancelProxyTest()
+                                            }
+                                            background: Rectangle { radius: 14; color: theme.surface; border.color: theme.line }
+                                            contentItem: ColumnLayout {
+                                                spacing: 14
+                                                Label {
+                                                    objectName: "generalProxyTestTitle"
+                                                    text: qsTr("Testing proxy...")
+                                                    color: theme.text
+                                                    font.bold: true
+                                                    wrapMode: Text.Wrap
+                                                    Layout.fillWidth: true
+                                                }
+                                                ProgressBar { objectName: "generalProxyBar"; Layout.fillWidth: true; indeterminate: generalTest.visible }
+                                                AppButton {
+                                                    colors: theme
+                                                    text: qsTr("Cancel")
+                                                    Layout.alignment: Qt.AlignRight
+                                                    onClicked: generalTest.reject()
+                                                }
+                                            }
+                                            Connections {
+                                                target: window.streaming && window.streaming.testProxy ? window.streaming : null
+                                                function onProxyTestFinished(result) {
+                                                    generalTest.pending = false
+                                                    generalTest.close()
+                                                    if (!generalTest.cancelled) pstatus.text = result || window.netError
+                                                }
+                                            }
+                                        }
+                                        Label { id: pstatus; color: text.startsWith("✓") ? theme.success : theme.accent; Layout.fillWidth: true; visible: text.length > 0; wrapMode: Text.Wrap }
                                         Label { Layout.fillWidth: true; color: theme.muted; wrapMode: Text.Wrap; text: qsTr("SmartProxy takes priority for download and streaming data when enabled.") }
                                     }
 

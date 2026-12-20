@@ -1130,6 +1130,10 @@
             <translation>Gee die wagwoord weer om die profiel te wysig</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Toets tans instaanbediener...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Algemene instaanbediener</translation>
         </message>

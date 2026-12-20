@@ -1130,6 +1130,10 @@
             <translation>Digite a senha novamente para editar o perfil</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Testando proxy...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Proxy geral</translation>
         </message>

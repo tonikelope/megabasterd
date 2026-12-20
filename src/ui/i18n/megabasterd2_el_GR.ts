@@ -1130,6 +1130,10 @@
             <translation>Εισάγετε ξανά το κωδικό πρόσβασης για την επεξεργασία του προφίλ</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Δοκιμή διακομιστή μεσολάβησης...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Γενικός διακομιστής μεσολάβησης</translation>
         </message>

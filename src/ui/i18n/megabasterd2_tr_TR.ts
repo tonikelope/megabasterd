@@ -1130,6 +1130,10 @@
             <translation>Profili düzenlemek için parolayı tekrar girin</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Proxy test ediliyor...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Genel proxy</translation>
         </message>

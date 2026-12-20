@@ -18,7 +18,7 @@ Start with the [Windows prerequisites and clone instructions](desktop-build.md#b
 | :--- | :--- |
 | Python tools | A private virtual environment in `venv` uses PyCryptodome 3.23.0 for the local MegaCrypter fixture and aqtinstall 3.3.0 for the default Qt download. |
 | Qt 6.10.1 | The MSVC 2022 x64 kit goes in `qt\6.10.1\msvc2022_64`. It contains qtbase, qtdeclarative, qtsvg, qttools and qttranslations. |
-| MEGA SDK | [FetchDependencies.cmake](../cmake/FetchDependencies.cmake) checks out the pinned revision in `sdk`. The script applies desktop patches 0002 through 0011 in order and recognizes already applied patches. Patch 0001 belongs to the separate loopback experiment. |
+| MEGA SDK | [FetchDependencies.cmake](../cmake/FetchDependencies.cmake) checks out the pinned revision in `sdk`. The script applies desktop patches 0002 through 0012 in order and recognizes already applied patches. Patch 0001 belongs to the separate loopback experiment. |
 | vcpkg | The pinned checkout in `vcpkg` bootstraps the package manager. CMake resolves [the manifest](../vcpkg.json) for x64-windows and applies the Crypto++ compatibility overlay. |
 | Build | The Release preset uses Ninja in `build`. CMake 3.25 or newer is required. The desktop, external Qt kit, SDK route provider, native credential tests and local MegaCrypter tests are enabled. |
 
@@ -73,7 +73,7 @@ The script writes its tools and build products under `out/linux` by default. Cha
 | :--- | :--- |
 | `venv` | Python environment for CMake, Ninja, aqtinstall and the local MegaCrypter fixture |
 | `qt/6.10.1/gcc_64` | Qt, ICU, QML, translations, SVG and the graphics plugins |
-| `sdk` and `vcpkg` | Pinned Git checkouts. Desktop SDK patches 0002–0011 are checked before application. |
+| `sdk` and `vcpkg` | Pinned Git checkouts. Desktop SDK patches 0002–0012 are checked before application. |
 | `build/vcpkg_installed/x64-linux-dynamic` | Libraries for the SDK and the desktop client, including libsecret |
 | `build/src/ui` | Development executable `megabasterd2` and desktop test binary |
 | `build/Testing/Temporary` | CTest logs. The machine-readable report is `build/tests.xml`. |

@@ -1030,7 +1030,7 @@ struct AccountTest {
         self.closeSelection();
         paths.clear();
         self.open("test@example.test", "demo");
-        if (box.network_.proxy().type() != QNetworkProxy::NoProxy) return false;
+        if (box.network_.proxied()) return false;
         if (!self.busy() || paths != QStringList{"/token"}) return false;
         box.received(Request::login, 200, R"({"token":"abc.def"})");
         if (!self.authenticated() || paths.last() != "/messages?page=1") return false;
@@ -1055,7 +1055,7 @@ struct AccountTest {
         if (self.error().isEmpty() || !self.authenticated()) return false;
         self.list(1);
         box.received(Request::listing, 401, {});
-        if (box.network_.proxy().type() != QNetworkProxy::NoProxy) return false;
+        if (box.network_.proxied()) return false;
         if (self.authenticated() || self.error().isEmpty() || !self.messages().isEmpty()) return false;
         self.clear();
         box.fixture_ = {};
@@ -6662,6 +6662,104 @@ int main(int argc, char* argv[])
         return dlc_test::verify() ? EXIT_SUCCESS : EXIT_FAILURE;
     }
     const QGuiApplication application{argc, argv};
+    if (argc == 7 && application.arguments().at(1) == "--general-proxy") {
+        using namespace mb2::desktop;
+        namespace service = mb2::mega_service;
+        QTemporaryDir directory;
+        if (!directory.isValid()) return EXIT_FAILURE;
+        ProxyController proxies{std::filesystem::path{directory.path().toStdU16String()} / "general.sqlite"};
+        if (!waitForIdle(proxies)) return EXIT_FAILURE;
+        DiagnosticLog log;
+        Streaming settings(proxies, log, true);
+        MiscNetwork network;
+        const auto args = application.arguments();
+        const auto local = QStringLiteral("127.0.0.1");
+        QSettings legacy(directory.filePath("legacy.ini"), QSettings::IniFormat);
+        legacy.setValue("selected", "fixture");
+        legacy.setValue("all", true);
+        for (const bool socks : {false, true}) {
+            legacy.setValue("fixture", QVariantMap{{"host", local}, {"port", 1234}, {"socks", socks}});
+            if (!Streaming::configure(legacy) || !network.proxied()) return fail("Legacy proxy disabled");
+            const auto prior = service::detail::proxyFor(service::detail::Traffic::misc);
+            if (!prior || prior->endpoint.uri() != (socks ? "socks5h://127.0.0.1:1234" : "http://127.0.0.1:1234"))
+                return fail("Legacy proxy changed protocol");
+        }
+        legacy.setValue("fixture", QVariantMap{{"host", local}, {"port", 1234}, {"protocol", "unknown"}});
+        if (Streaming::configure(legacy) || !network.proxied()) return fail("Invalid profile silently went direct");
+        if (!settings.choose(-1, false, 0) || network.proxied()) return fail("Direct profile not restored");
+        const auto base = QStringLiteral("https://127.0.0.1:") + args.at(2);
+        const auto request = [&](const QString& address, bool post, bool follow) {
+            QNetworkRequest req{QUrl(address)};
+            req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::UserVerifiedRedirectPolicy);
+            req.setMaximumRedirectsAllowed(2);
+            auto* reply = post ? network.post(req, "demo") : network.get(req);
+            QEventLoop loop;
+            QObject::connect(reply, &QNetworkReply::redirected, reply, [=](const QUrl& target) {
+                if (follow && target.toString() == base + "/ok") reply->redirectAllowed();
+                else reply->abort();
+            });
+            QObject::connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+            QTimer::singleShot(5000, reply, &QNetworkReply::abort);
+            loop.exec();
+            const auto ok = reply->error() == QNetworkReply::NoError && reply->readAll() == "ok";
+            reply->deleteLater();
+            return ok;
+        };
+        if (request(QStringLiteral("https://localhost:") + args.at(2) + "/ok", false, false))
+            return fail("Wrong TLS hostname accepted");
+        if (network.proxied() || !request(base + "/redirect", false, true) ||
+            request(base + "/redirect", false, false)) return fail("Direct HTTPS redirect policy failed");
+        const auto test = [&](QString protocol, int port, QString pass, bool cancel) {
+            QEventLoop loop;
+            QString result;
+            QObject::connect(&settings, &Streaming::proxyTestFinished, &loop, [&](QString message) {
+                result = message;
+                loop.quit();
+            });
+            if (!settings.testProxy(-1, local, port, protocol, "user", pass)) return QString{};
+            if (cancel) settings.cancelProxyTest();
+            QTimer::singleShot(5000, &loop, &QEventLoop::quit);
+            loop.exec();
+            return result;
+        };
+        int n = 3;
+        for (const auto& protocol : QStringList{"http","socks5h","https","socks4a"}) {
+            const auto port = args.at(n++).toInt();
+            const QString pass = protocol == "socks4a" ? "" : "pass";
+            if (!settings.save(-1, protocol, local, port, protocol, "", "") ||
+                settings.profile(n - 4).value("protocol") != protocol) return fail("Profile transport not saved");
+            if (!settings.choose(n - 4, false, 1) || network.proxied() ||
+                !service::detail::dataProxy() || !service::detail::dataProxy()->endpoint.uri().starts_with(protocol.toStdString() + "://") ||
+                !settings.choose(n - 4, true, 0) || !network.proxied() || !settings.choose(-1, false, 0))
+                return fail("General proxy scope or protocol lost");
+            const auto result = test(protocol, port, pass, false);
+            if (!result.startsWith("✓") || settings.selected() != -1 || network.proxied()) {
+                std::cerr << protocol.toStdString() << " probe: " << result.toStdString() << '\n';
+                return EXIT_FAILURE;
+            }
+            const auto endpoint = mb2::smartproxy::ProxyEndpoint::parse(
+                (protocol + "://" + local + ":" + QString::number(port)).toStdString());
+            const auto secret = pass.toUtf8();
+            auto route = std::make_shared<service::AccountProxy>(service::AccountProxy{
+                *endpoint, "user", mb2::platform::Secret(std::as_bytes(std::span(secret.constData(), static_cast<size_t>(secret.size()))))});
+            service::detail::publishProxy(route, 16);
+            if (!network.proxied() || !request("https://mega.nz/", true, false))
+                return fail("Misc HTTPS did not use the authenticated proxy");
+            service::detail::publishProxy({}, 0);
+        }
+        if (!test("http", args.at(3).toInt(), "wrong", false).contains("407"))
+            return fail("General proxy authentication rejection lost");
+        QTcpServer stalled;
+        if (!stalled.listen(QHostAddress::LocalHost)) return EXIT_FAILURE;
+        if (!test("http", stalled.serverPort(), "pass", true).isEmpty()) return fail("Cancelled test returned a result");
+        const auto unavailable = mb2::smartproxy::ProxyEndpoint::parse("http://127.0.0.1:" + std::to_string(stalled.serverPort()));
+        stalled.close();
+        auto failed = std::make_shared<service::AccountProxy>(service::AccountProxy{*unavailable, {}, {}});
+        service::detail::publishProxy(failed, 16);
+        if (request(base + "/ok", false, false)) return fail("Unavailable proxy fell back to direct");
+        service::detail::publishProxy({}, 0);
+        return EXIT_SUCCESS;
+    }
     if (argc == 4 && application.arguments().at(1) == "--proxy-list-test") {
         QTemporaryDir directory;
         if (!directory.isValid()) return EXIT_FAILURE;
@@ -7753,6 +7851,37 @@ int main(int argc, char* argv[])
                     window->setProperty("streaming",profileData);
                     QCoreApplication::processEvents();
                     if (!master->isEnabled()) return fail("Profile refresh lost the selected proxy");
+                    mb2::desktop::DiagnosticLog testLog;
+                    mb2::desktop::Streaming testProfiles(proxies, testLog, true);
+                    window->setProperty("streaming", QVariant::fromValue(&testProfiles));
+                    QTcpServer silentProxy;
+                    if (!silentProxy.listen(QHostAddress::LocalHost)) return fail("Cannot start silent proxy");
+                    auto* protocolBox = window->findChild<QObject*>("generalProxyType");
+                    auto* hostField = window->findChild<QObject*>("generalProxyHost");
+                    auto* portField = window->findChild<QObject*>("generalProxyPort");
+                    auto* probeButton = window->findChild<QObject*>("testGeneralProxy");
+                    auto* probeDialog = window->findChild<QObject*>("generalProxyTestDialog");
+                    if (!protocolBox || protocolBox->property("count").toInt() != 4 ||
+                        !hostField || !portField || !probeButton || !probeDialog)
+                        return fail("Incomplete general proxy form");
+                    hostField->setProperty("text", "127.0.0.1");
+                    portField->setProperty("text", QString::number(silentProxy.serverPort()));
+                    QCoreApplication::processEvents();
+                    if (!QMetaObject::invokeMethod(probeButton, "click") || !probeDialog->property("pending").toBool())
+                        return fail("General proxy test did not start");
+                    QCoreApplication::processEvents();
+                    auto* probeTitle = probeDialog->findChild<QObject*>("generalProxyTestTitle");
+                    auto* probeBar = probeDialog->findChild<QObject*>("generalProxyBar");
+                    if (!probeTitle || probeTitle->property("text").toString() != QStringLiteral("Testeando proxy...") ||
+                        !probeBar || !probeBar->property("indeterminate").toBool() ||
+                        !QMetaObject::invokeMethod(probeDialog, "reject"))
+                        return fail("Missing translated general proxy test progress or cancel");
+                    QElapsedTimer probeTimer;
+                    probeTimer.start();
+                    while (probeDialog->property("pending").toBool() && probeTimer.elapsed() < 4000)
+                        QCoreApplication::processEvents(QEventLoop::AllEvents, 25);
+                    if (probeDialog->property("pending").toBool() || !testProfiles.profiles().isEmpty())
+                        return fail("Cancelling a draft proxy test did not release its form");
                     window->setProperty("streaming",QVariant::fromValue(static_cast<QObject*>(nullptr)));
                 }
                 {
@@ -11619,9 +11748,9 @@ int main(int argc, char* argv[])
                 return n;
             }
         };
-        struct Lists final : QNetworkAccessManager {
+        struct Lists final : mb2::desktop::MiscNetwork {
             int active = 0, peak = 0, requests = 0;
-            QNetworkReply* createRequest(Operation, const QNetworkRequest&, QIODevice*) override {
+            QNetworkReply* get(const QNetworkRequest&) override {
                 peak = std::max(peak, ++active);
                 return new ListResponse(this, active, ++requests == 9);
             }

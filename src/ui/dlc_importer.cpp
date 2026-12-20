@@ -8,7 +8,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QHash>
-#include <QNetworkAccessManager>
+#include "misc_network.hpp"
 #include <QNetworkReply>
 #include <QRegularExpression>
 #include <QSet>
@@ -28,7 +28,7 @@ const QRegularExpression inlineDlc{QStringLiteral(R"((?<!\S)dlc://(\S*))"), QReg
 QByteArray fetch(const QNetworkRequest& request, const QByteArray& body, mb2::core::StopToken stop)
 {
     if (stop.stop_requested()) return {};
-    QNetworkAccessManager manager;
+    MiscNetwork manager;
     auto* reply = manager.post(request, body);
     mb2::audit::monitor(reply, mb2::audit::Service::dlc);
     reply->setReadBufferSize(maxReply + 1);

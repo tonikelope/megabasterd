@@ -1130,6 +1130,10 @@
             <translation>プロフィールを編集するにはパスワードを再び入力します</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>プロキシをテスト中...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>全般プロキシ</translation>
         </message>

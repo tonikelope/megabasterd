@@ -1130,6 +1130,10 @@
             <translation>Wprowadź ponownie hasło do edycji profilu</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Testowanie proxy...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Ogólny serwer proxy</translation>
         </message>

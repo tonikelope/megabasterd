@@ -1130,6 +1130,10 @@
             <translation>Zase zadávejte heslo k úpravě profilu</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Testování proxy...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Globální proxy</translation>
         </message>

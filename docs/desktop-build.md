@@ -141,7 +141,7 @@ cd megabasterd &&
 bash build-linux.sh
 ```
 
-If you already have the source, run **`bash build-linux.sh`** at its root. The [Linux build script](../build-linux.sh) creates an isolated Python environment and installs CMake 3.31.6, Ninja 1.13.2, aqtinstall 3.3.0 and PyCryptodome 3.23.0. It downloads the Qt 6.10.1 GCC kit with ICU, X11 and Wayland plugins, checks out the [pinned SDK and vcpkg](../cmake/DependencyRevisions.cmake), applies SDK patches 0002–0011, builds Release, runs local tests and creates a ZIP. It checks every language and reads video metadata from the extracted package. No MEGA account or transfer quota is required. Allow extra time and disk space on the first run.
+If you already have the source, run **`bash build-linux.sh`** at its root. The [Linux build script](../build-linux.sh) creates an isolated Python environment and installs CMake 3.31.6, Ninja 1.13.2, aqtinstall 3.3.0 and PyCryptodome 3.23.0. It downloads the Qt 6.10.1 GCC kit with ICU, X11 and Wayland plugins, checks out the [pinned SDK and vcpkg](../cmake/DependencyRevisions.cmake), applies SDK patches 0002–0012, builds Release, runs local tests and creates a ZIP. It checks every language and reads video metadata from the extracted package. No MEGA account or transfer quota is required. Allow extra time and disk space on the first run.
 
 ### 3. Run the Linux desktop app
 

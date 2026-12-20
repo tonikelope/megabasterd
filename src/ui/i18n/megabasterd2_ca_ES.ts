@@ -1130,6 +1130,10 @@
             <translation>Introdueix la contrasenya de nou per editar el perfil</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>S'està provant el servidor intermediari...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Servidor intermediari general</translation>
         </message>

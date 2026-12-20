@@ -1130,6 +1130,10 @@
             <translation>Въведете паролата отново, за да редактирате профила</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Тестване на проксито...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Общ прокси</translation>
         </message>

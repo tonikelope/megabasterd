@@ -4,7 +4,7 @@
 #include <QUrl>
 #include <QHash>
 #include <QSet>
-#include <QNetworkAccessManager>
+#include "misc_network.hpp"
 #include <QPointer>
 #include <QNetworkProxy>
 #include <QVariantList>
@@ -79,7 +79,7 @@ private:
     bool domainsReady_ = false, domainsFailed_ = false;
     void send(Request type, const QString& path, QByteArray data = {});
     void received(Request type, int status, QByteArray data);
-    QNetworkAccessManager network_;
+    MiscNetwork network_;
     QPointer<QNetworkReply> reply_;
     QByteArray token_;
     QString error_, body_;

@@ -1130,6 +1130,10 @@
             <translation>Įveskite slaptažodį, kad galite iš dalies pakeisti profilį</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Tikrinamas įgaliotasis serveris...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Bendras tarpinis serveris</translation>
         </message>

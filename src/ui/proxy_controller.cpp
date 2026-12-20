@@ -583,6 +583,14 @@ Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, std::stop_to
     const auto auth = smartproxy::loadProxyCredentials(entry);
     if (!auth.credentials && auth.status != smartproxy::ProxyCredentialStatus::notRequired)
         return Probe::cancelled;
+    return probeMega(entry.endpoint, auth.credentials ? auth.credentials->username() : std::string_view{},
+        auth.credentials ? auth.credentials->password() : std::string_view{}, seconds, stop, reason);
+}
+} // namespace
+
+Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view username,
+                std::string_view password, int seconds, std::stop_token stop, QString& reason)
+{
     static const auto initialized = curl_global_init(CURL_GLOBAL_DEFAULT);
     if (initialized != CURLE_OK) return Probe::cancelled;
     std::unique_ptr<CURL, decltype(&curl_easy_cleanup)> handle(curl_easy_init(), curl_easy_cleanup);
@@ -591,7 +599,7 @@ Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, std::stop_to
         return curl_easy_setopt(handle.get(), option, value) == CURLE_OK;
     };
     // Never inherit a NO_PROXY exception or send MEGA session data to a test route.
-    const auto uri = entry.endpoint.uri();
+    const auto uri = endpoint.uri();
     if (uri.empty() || !set(CURLOPT_PROXY, uri.c_str()) || !set(CURLOPT_NOPROXY, "") ||
         !set(CURLOPT_URL, "https://mega.nz/") || !set(CURLOPT_NOBODY, 1L) ||
         !set(CURLOPT_NOSIGNAL, 1L) || !set(CURLOPT_TIMEOUT, static_cast<long>(seconds)) ||
@@ -600,12 +608,10 @@ Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, std::stop_to
 #ifdef MB2_DESKTOP_TEST
     // Trust the temporary fixture certificate only in the isolated test executable.
     const auto testCA = qgetenv("MB2_TEST_PROXY_CA");
-    if (!testCA.isEmpty() && !set(CURLOPT_CAINFO, testCA.constData())) return Probe::cancelled;
+    if (!testCA.isEmpty() && (!set(CURLOPT_CAINFO, testCA.constData()) || !set(CURLOPT_PROXY_CAINFO, testCA.constData()))) return Probe::cancelled;
 #endif
-    if (auth.credentials) {
-        const auto username = auth.credentials->username();
+    if (!username.empty()) {
         QByteArray user(username.data(), static_cast<qsizetype>(username.size()));
-        const auto password = auth.credentials->password();
         QByteArray secret(password.data(), static_cast<qsizetype>(password.size()));
         const bool ok = set(CURLOPT_PROXYUSERNAME, user.constData()) &&
                         set(CURLOPT_PROXYPASSWORD, secret.constData());
@@ -653,7 +659,6 @@ Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, std::stop_to
     }
     return smartproxy::proxyFailure(tunnel, result);
 }
-} // namespace
 
 QString ProxyController::testSummary() const
 {

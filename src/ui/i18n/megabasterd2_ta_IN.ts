@@ -1130,6 +1130,10 @@
             <translation>சுயவிவரத்தை திருத்த கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>பதிலி சோதிக்கப்படுகிறது...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>பொது ப்ராக்ஸி</translation>
         </message>

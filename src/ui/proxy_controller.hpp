@@ -18,8 +18,12 @@
 #include <memory>
 #include <vector>
 #include <stop_token>
+#include <string_view>
 
 namespace mb2::desktop {
+
+smartproxy::RouteOutcome probeMega(const smartproxy::ProxyEndpoint&, std::string_view user,
+                                   std::string_view password, int seconds, std::stop_token, QString& reason);
 
 class ProxyController final : public QAbstractListModel {
     Q_OBJECT

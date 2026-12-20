@@ -1,0 +1,25 @@
+--- a/src/posix/net.cpp
++++ b/src/posix/net.cpp
+@@ -1330,4 +1330,4 @@
+             {
+-                LOG_debug << "Using HTTP proxy";
+-                curl_easy_setopt(curl, CURLOPT_PROXYTYPE, CURLPROXY_HTTP);
++                curl_easy_setopt(curl, CURLOPT_PROXYTYPE, httpio->proxyschema == "https" ?
++                    CURLPROXY_HTTPS : CURLPROXY_HTTP);
+             }
+@@ -1335,4 +1335,4 @@
+             {
+-                LOG_debug << "Using SOCKS proxy";
+-                curl_easy_setopt(curl, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS5_HOSTNAME);
++                curl_easy_setopt(curl, CURLOPT_PROXYTYPE, httpio->proxyschema == "socks4a" ?
++                    CURLPROXY_SOCKS4A : CURLPROXY_SOCKS5_HOSTNAME);
+             }
+@@ -2882,3 +2882,7 @@
+     {
+-        if (!cfg.proxyschema.size() || !cfg.proxyschema.compare(0, 4, "http"))
++        if (cfg.proxyschema == "https")
++            curl_easy_setopt(easy, CURLOPT_PROXYTYPE, CURLPROXY_HTTPS);
++        else if (cfg.proxyschema == "socks4a")
++            curl_easy_setopt(easy, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS4A);
++        else if (!cfg.proxyschema.size() || !cfg.proxyschema.compare(0, 4, "http"))
+             curl_easy_setopt(easy, CURLOPT_PROXYTYPE, CURLPROXY_HTTP);

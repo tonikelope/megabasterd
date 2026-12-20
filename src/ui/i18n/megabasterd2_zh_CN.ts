@@ -1130,6 +1130,10 @@
             <translation>再次输入密码来编辑个人资料</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>正在测试代理...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>通用代理</translation>
         </message>

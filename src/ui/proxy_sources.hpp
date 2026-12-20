@@ -6,9 +6,8 @@
 #include <QSet>
 #include <QStringList>
 
-class QNetworkAccessManager;
-
 namespace mb2::desktop {
+class MiscNetwork;
 
 // Only source URLs and anonymous endpoints go into the cache. Local credentials
 // stay in the native credential store managed by ProxyCatalog.
@@ -31,7 +30,7 @@ struct ProxySources {
     void save(const QString& path) const;
     static QStringList urls(std::string_view text);
     int refresh(core::StopToken stop);
-    int refresh(core::StopToken stop, QNetworkAccessManager& network);
+    int refresh(core::StopToken stop, MiscNetwork& network);
     void appendTo(std::vector<smartproxy::CatalogEntry>& entries) const;
 };
 

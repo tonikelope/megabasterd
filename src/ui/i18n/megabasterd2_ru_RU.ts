@@ -1130,6 +1130,10 @@
             <translation>Введите пароль для редактирования профиля</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Проверка прокси...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Общий прокси</translation>
         </message>

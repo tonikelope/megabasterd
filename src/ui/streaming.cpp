@@ -1,4 +1,5 @@
 #include <QDir>
+#include <QElapsedTimer>
 #include "mega/public_link.hpp"
 #include "streaming.hpp"
 #include "account_controller.hpp"
@@ -24,11 +25,17 @@ QString settingsFile() {
 }
 QString token() { return QUuid::createUuid().toString(QUuid::Id128); }
 using namespace platform;
+QString scheme(const QVariantMap& profile) {
+    // Older network.ini files stored only a SOCKS5 flag.
+    return profile.value("protocol", profile.value("socks").toBool() ? "socks5h" : "http").toString();
+}
 mega_service::AccountRoute makeRoute(const QVariantMap& m, const QByteArray& pass) {
+    const auto protocol = scheme(m);
+    if (protocol != "http" && protocol != "socks5h" && protocol != "https" && protocol != "socks4a") return {};
     auto host = m.value("host").toString().trimmed();
     if (host.contains(':') && !host.startsWith('[')) host = "[" + host + "]";
     auto ep = smartproxy::ProxyEndpoint::parse(
-        ((m.value("socks").toBool() ? "socks5h://" : "http://") + host + ":" + m.value("port").toString()).toStdString());
+        (protocol + "://" + host + ":" + m.value("port").toString()).toStdString());
     if (!ep) return {};
     auto route = std::make_shared<mega_service::AccountProxy>(mega_service::AccountProxy{
         *ep, m.value("user").toString().toStdString(),
@@ -39,9 +46,12 @@ mega_service::AccountRoute makeRoute(const QVariantMap& m, const QByteArray& pas
 
 bool Streaming::configure() {
     QSettings config(settingsFile(), QSettings::IniFormat);
+    return configure(config);
+}
+
+bool Streaming::configure(QSettings& config) {
     auto id = config.value("selected").toString();
     if (config.status() != QSettings::NoError) return false;
-    QNetworkProxy qt(QNetworkProxy::NoProxy);
     const int mask = id.isEmpty() ? 0 : config.value("all").toBool() ? 31 :
         config.value("mask",15).toInt();
     if (mask < 0 || mask > 31) return false;
@@ -56,17 +66,12 @@ bool Streaming::configure() {
             password = QByteArray(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size()));
         }
         auto route = makeRoute(m, password);
+        password.fill(0);
         if (!route) return false;
         selected = route;
-        if (mask & 16) {
-            qt = QNetworkProxy(m.value("socks").toBool() ? QNetworkProxy::Socks5Proxy : QNetworkProxy::HttpProxy,
-                QString::fromStdString(std::string(route->endpoint.host())), route->endpoint.port(),
-                m.value("user").toString(), QString::fromUtf8(password));
-        }
-        password.fill(0);
     }
     mega_service::detail::publishProxy(std::move(selected),static_cast<unsigned>(mask));
-    QNetworkProxy::setApplicationProxy(qt);
+    QNetworkProxy::setApplicationProxy(QNetworkProxy::NoProxy);
     return true;
 }
 
@@ -81,20 +86,23 @@ QStringList Streaming::profiles() const {
     return names;
 }
 QVariantMap Streaming::profile(int index) const {
-    return index < 0 ? QVariantMap{} : config_.value(ids().value(index)).toMap();
+    if (index < 0 || index >= ids().size()) return {};
+    auto result = config_.value(ids().at(index)).toMap();
+    result.insert("protocol", scheme(result));
+    return result;
 }
-bool Streaming::save(int index, QString name, QString host, int portNumber, bool socks, QString user, QString password) {
+bool Streaming::save(int index, QString name, QString host, int portNumber, QString protocol, QString user, QString password) {
     auto keys = ids();
     name = name.trimmed();
     if (name.isEmpty() || index >= keys.size() || index < -1) return false;
     const auto duplicate = profiles().indexOf(name);
     if (duplicate >= 0 && duplicate != index) return false;
     auto id = index < 0 ? token() : keys.at(index);
-    QVariantMap m{{"name",name},{"host",host.trimmed()},{"port",portNumber},{"socks",socks},{"user",user},{"auth",!password.isEmpty()}};
+    QVariantMap m{{"name",name},{"host",host.trimmed()},{"port",portNumber},{"protocol",protocol},{"user",user},{"auth",!password.isEmpty()}};
     // Never silently erase a saved password or send it to an edited endpoint.
     if (password.isEmpty() && !user.isEmpty() && profile(index).value("auth").toBool()) return false;
     auto pass = password.toUtf8();
-    if (!makeRoute(m, pass)) return false;
+    if (!makeRoute(m, pass)) { pass.fill(0); return false; }
     if (!pass.isEmpty()) {
         auto status = platform::writeCredential({platform::CredentialKind::serviceProxy,id.toStdString()},
             std::as_bytes(std::span(pass.constData(),static_cast<size_t>(pass.size()))));
@@ -111,13 +119,69 @@ bool Streaming::save(int index, QString name, QString host, int portNumber, bool
     emit profilesChanged();
     return ok;
 }
+bool Streaming::testProxy(int index, QString host, int portNumber, QString protocol, QString user, QString password) {
+    if (probing_ || index < -1 || index >= ids().size()) return false;
+    const auto previous = profile(index);
+    const QVariantMap fields{{"host", host.trimmed()}, {"port", portNumber}, {"protocol", protocol}, {"user", user}};
+    QString credential;
+    if (password.isEmpty() && !user.isEmpty() && previous.value("auth").toBool()) {
+        // Never forward a stored secret to an edited host, user, port or transport.
+        for (auto it = fields.cbegin(); it != fields.cend(); ++it)
+            if (previous.value(it.key()) != it.value()) return false;
+        credential = ids().at(index);
+    }
+    probing_ = true;
+    probeStop_ = {};
+    probePool_.start([this, fields, credential, pass = password.toUtf8(), seconds = proxies_.timeout(),
+                      stopToken = probeStop_.get_token()]() mutable {
+        QElapsedTimer elapsed;
+        elapsed.start();
+        QString reason;
+        auto outcome = smartproxy::RouteOutcome::cancelled;
+        try {
+            if (!credential.isEmpty()) {
+                auto stored = platform::readCredential({platform::CredentialKind::serviceProxy, credential.toStdString()});
+                if (stored.status == platform::CredentialStatus::success) {
+                    const auto bytes = stored.secret.bytes();
+                    pass = QByteArray(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size()));
+                }
+            }
+            if (!stopToken.stop_requested() && (credential.isEmpty() || !pass.isEmpty())) {
+                if (const auto route = makeRoute(fields, pass))
+                    outcome = probeMega(route->endpoint, route->username,
+                        std::string_view(pass.constData(), static_cast<size_t>(pass.size())), seconds, stopToken, reason);
+            }
+        } catch (const std::exception&) {
+            // Never report secrets or arbitrary exception text in the UI.
+        }
+        pass.fill(0);
+        const auto result = outcome == smartproxy::RouteOutcome::completed ?
+            QStringLiteral("✓ mega.nz  %1 ms").arg(elapsed.elapsed()) :
+            reason.isEmpty() ? QString{} : QStringLiteral("✗ %1  %2 ms").arg(reason).arg(elapsed.elapsed());
+        QMetaObject::invokeMethod(this, [this, result] {
+            probing_ = false;
+            emit proxyTestFinished(result);
+        }, Qt::QueuedConnection);
+    });
+    return true;
+}
+
 bool Streaming::choose(int index, bool everything, int mask) {
     if (index < -1 || index >= ids().size() || mask < 0 || mask > 31) return false;
+    const auto previousMask = config_.value("mask", 15);
+    const auto previousId = config_.value("selected").toString();
+    const auto previousAll = all();
     config_.setValue("mask", index < 0 ? 0 : mask);
     config_.setValue("selected",ids().value(index));
     config_.setValue("all",index >= 0 && everything);
     config_.sync();
-    const bool ok = config_.status() == QSettings::NoError && (test_ || configure());
+    const bool ok = config_.status() == QSettings::NoError && configure(config_);
+    if (!ok) {
+        config_.setValue("mask", previousMask);
+        config_.setValue("selected", previousId);
+        config_.setValue("all", previousAll);
+        config_.sync();
+    }
     emit profilesChanged();
     return ok;
 }
@@ -169,6 +233,8 @@ Streaming::Streaming(ProxyController& proxies, DiagnosticLog& journal, bool test
     };
 }
 Streaming::~Streaming() {
+    cancelProxyTest();
+    probePool_.waitForDone();
     { std::lock_guard lock(audit::guard); audit::sink = {}; }
     stop();
     pool_.waitForDone();

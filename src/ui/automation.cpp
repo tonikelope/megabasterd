@@ -4,7 +4,7 @@
 
 #include <QDir>
 #include <QFileInfo>
-#include <QNetworkAccessManager>
+#include "misc_network.hpp"
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QProcess>
@@ -202,7 +202,7 @@ void Automation::launch(int event, const QString& text, bool manual)
         return;
     }
     // One isolated GET, no account data, redirects, cookies or automatic retries.
-    auto* manager = new QNetworkAccessManager(this);
+    auto* manager = new MiscNetwork(this);
     QNetworkRequest request{QUrl(text, QUrl::StrictMode)};
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
     request.setAttribute(QNetworkRequest::CookieLoadControlAttribute, QNetworkRequest::Manual);

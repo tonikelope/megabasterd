@@ -1130,6 +1130,10 @@
             <translation>Introduza a contrasinal para editar o perfil</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Probando o proxy...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Proxy xeral</translation>
         </message>

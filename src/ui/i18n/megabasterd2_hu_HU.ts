@@ -1130,6 +1130,10 @@
             <translation>Ismét adja be a jelszót a profil szerkesztéséhez</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Proxy tesztelése...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Általános proxy</translation>
         </message>

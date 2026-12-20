@@ -25,7 +25,7 @@ struct ReleaseUpdateTest {
                 client->disconnectFromHost();
             });
         });
-        updater.network_.setProxy(QNetworkProxy::NoProxy);
+        if (updater.network_.proxied()) return false;
         updater.work_ = std::make_unique<QTemporaryDir>();
         if (!updater.work_->isValid()) return false;
         updater.zip_.setFileName(updater.work_->filePath("download.zip"));

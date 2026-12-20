@@ -1130,6 +1130,10 @@
             <translation>Nhập mật khẩu lại để chỉnh sửa hồ sơ</translation>
         </message>
         <message>
+            <source>Testing proxy...</source>
+            <translation>Đang kiểm tra proxy...</translation>
+        </message>
+        <message>
             <source>General proxy</source>
             <translation>Proxy chung</translation>
         </message>
