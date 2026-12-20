@@ -94,7 +94,7 @@ sudo apt install -y unzip ca-certificates fonts-dejavu-core libfontconfig1 libas
   libwayland-cursor0 libwayland-egl1
 ```
 
-Install `gnome-keyring` if your desktop lacks a Secret Service provider. The optional embedded browser uses `libwebkit2gtk-4.1-0`. Verify and extract the [Linux ZIP](desktop-build.md#3-run-the-linux-desktop-app) without elevated privileges. Run `bin/megabasterd2` inside the extracted folder. The executable locates its own libraries relative to its directory.
+Install `gnome-keyring` if your desktop lacks a Secret Service provider. The optional embedded browser uses `libwebkit2gtk-4.1-0`. Verify and extract the [Linux ZIP](desktop-build.md#2-run-the-linux-desktop-app) without elevated privileges. Run `bin/megabasterd2` inside the extracted folder. The executable locates its own libraries relative to its directory.
 
 ### Validation
 

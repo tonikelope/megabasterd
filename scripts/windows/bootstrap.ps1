@@ -66,11 +66,25 @@ if ($buildArgs -contains '--help' -or $buildArgs -contains '-h') {
     Write-Host 'build-windows.cmd [--installer] [--jobs N] [--work-dir PATH] [--qt PATH]'
     exit 0
 }
-if (!(Get-Command git.exe -ErrorAction SilentlyContinue)) {
-    if (!(Test-Path "$env:ProgramFiles\Git\cmd\git.exe") -and !(Test-Path "$env:LOCALAPPDATA\Programs\Git\cmd\git.exe")) { Install-BuildPackage 'Git.Git' }
-    $env:PATH = "$env:ProgramFiles\Git\cmd;$env:LOCALAPPDATA\Programs\Git\cmd;$env:PATH"
-    if (!(Get-Command git.exe -ErrorAction SilentlyContinue)) { throw 'Git unavailable. Restart the terminal and retry.' }
+function Find-BuildGit {
+    $paths = @((Get-Command git.exe -All -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source))
+    $paths += @("$env:ProgramFiles\Git\cmd\git.exe", "$env:LOCALAPPDATA\Programs\Git\cmd\git.exe")
+    foreach ($path in $paths) {
+        if (Test-Path -LiteralPath $path) {
+            $dir = Split-Path $path
+            if ((Test-Path "$dir\..\usr\bin\openssl.exe") -or (Get-Command openssl.exe -ErrorAction SilentlyContinue)) {
+                return $dir
+            }
+        }
+    }
 }
+$gitDir = Find-BuildGit
+if (!$gitDir) {
+    Install-BuildPackage 'Git.Git'
+    $gitDir = Find-BuildGit
+    if (!$gitDir) { throw 'Git with OpenSSL unavailable. Restart the terminal and retry.' }
+}
+$env:PATH = "$gitDir;$env:PATH"
 if (!$python) {
     Install-BuildPackage 'Python.Python.3.12'
     $python = Find-BuildPython

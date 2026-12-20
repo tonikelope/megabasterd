@@ -10,7 +10,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -94,7 +93,12 @@ def compile_and_test(work, jobs, python, qt):
     build = work / "build"
     os.environ.update(PATH=str(qt / "bin") + os.pathsep + os.environ["PATH"],
                       VCPKG_MAX_CONCURRENCY=str(jobs), VCPKG_BUILD_TYPE="release")
+    git = Path(shutil.which("git")).resolve()
+    bundled = git.parents[1] / "usr/bin/openssl.exe"
+    openssl = bundled if bundled.is_file() else shutil.which("openssl.exe")
+    require(openssl, "Proxy tests require OpenSSL. Install the full Git for Windows distribution.")
     run("cmake", "--preset", "release", "-B", build,
+        "-DBUILD_TESTING=ON", f"-DMB2_TEST_OPENSSL={Path(openssl).as_posix()}",
         f"-DMB2_SDK_SOURCE={work.as_posix()}/sdk", f"-DVCPKG_ROOT={work.as_posix()}/vcpkg",
         f"-DCMAKE_PREFIX_PATH={qt.as_posix()}", f"-DPython3_EXECUTABLE={python.as_posix()}",
         "-DVCPKG_TARGET_TRIPLET=x64-windows", "-DMB2_BUILD_DESKTOP=ON", "-DMB2_EXTERNAL_QT=ON",
@@ -108,13 +112,7 @@ def compile_and_test(work, jobs, python, qt):
     with tempfile.TemporaryDirectory(dir=work, prefix="ui-check-") as captures:
         env["MB2_DESKTOP_CAPTURE_DIR"] = captures
         run(*ctest, "--output-junit", report, env=env)
-    suite = ET.parse(report)
-    passed = {case.get("name") for case in suite.iter("testcase") if case.get("status") == "run"}
-    mandatory = {"core.slot_budget", "desktop.smoke", "desktop.catalogs", "smartproxy.sdk_bridge",
-                 "platform.credentials.native", "desktop.automation", "desktop.queue.native", "desktop.download.waits",
-                 "desktop.profile_backup", "desktop.legacy_file", "megacrypter.protocol"}
-    require(not mandatory - passed, f"Missing or skipped tests: {sorted(mandatory - passed)}")
-    require(not list(suite.iter("skipped")), "A test was skipped. Check tests.xml before packaging.")
+    run(python, "-I", "-B", ROOT / "scripts/verify_desktop_tests.py", report, "ON")
     return build
 
 

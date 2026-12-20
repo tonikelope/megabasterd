@@ -49,7 +49,7 @@ if ! xcrun --sdk macosx --show-sdk-path >/dev/null 2>&1 || ! xcrun --find clang+
         exit 1
     fi
 fi
-formulas=(pkgconf autoconf automake autoconf-archive libtool nasm)
+formulas=(pkgconf autoconf automake autoconf-archive libtool nasm openssl@3)
 if ! python3 -c 'import sys, venv; sys.exit(sys.version_info[:2] != (3, 12))' 2>/dev/null; then
     formulas+=(python@3.12)
     export PATH="$prefix/opt/python@3.12/libexec/bin:$PATH"
@@ -59,8 +59,9 @@ for formula in "${formulas[@]}"; do
     "$brew" list --versions "$formula" >/dev/null || missing+=("$formula")
 done
 if (( ${#missing[@]} )); then "$brew" install "${missing[@]}"; fi
+export PATH="$prefix/opt/openssl@3/bin:$PATH"
 hash -r
-for tool in git python3 pkg-config autoconf automake glibtoolize nasm xcrun codesign ditto sips iconutil shasum; do
+for tool in git python3 pkg-config autoconf automake glibtoolize nasm openssl xcrun codesign ditto sips iconutil shasum; do
     command -v "$tool" >/dev/null || { echo "Missing $tool after setup. See docs/build.md." >&2; exit 1; }
 done
 export SDKROOT=$(xcrun --sdk macosx --show-sdk-path)
@@ -100,7 +101,7 @@ build="$work/build"
 deps="$build/vcpkg_installed/$triplet"
 export PKG_CONFIG_PATH="$deps/lib/pkgconfig:$deps/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 cmake --preset release -B "$build" -DVCPKG_ROOT="$VCPKG_ROOT" -DMB2_SDK_SOURCE="$work/sdk" \
-    -DVCPKG_TARGET_TRIPLET="$triplet" -DCMAKE_OSX_ARCHITECTURES="$arch" -DMB2_BUILD_DESKTOP=ON \
+    -DVCPKG_TARGET_TRIPLET="$triplet" -DCMAKE_OSX_ARCHITECTURES="$arch" -DMB2_BUILD_DESKTOP=ON -DBUILD_TESTING=ON -DMB2_TEST_OPENSSL="$prefix/opt/openssl@3/bin/openssl" \
     -DMB2_EXTERNAL_QT=ON -DCMAKE_PREFIX_PATH="$qt" \
     -DMB2_ENABLE_SDK_ROUTE_PROVIDER=ON -DMB2_TEST_MEGACRYPTER=ON \
     -DMB2_LOGIN_KEYCHAIN="${MB2_LOGIN_KEYCHAIN:-OFF}" -DMB2_TEST_NATIVE_CREDENTIAL_VAULT=OFF -DPython3_EXECUTABLE="$work/venv/bin/python"
@@ -108,6 +109,8 @@ cmake --build "$build" --parallel "$jobs"
 export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QML_IMPORT_PATH="$qt/qml"
 echo "Testing $arch (MB2_NO_TEST_TIMEOUTS=${MB2_NO_TEST_TIMEOUTS:-OFF})"
 PYTHONUNBUFFERED=1 ctest --test-dir "$build" --output-on-failure --no-tests=error --output-junit "$build/tests.xml"
+
+python -I -B "$root/scripts/verify_desktop_tests.py" "$build/tests.xml" OFF
 
 # Use a fresh staging directory so incremental builds never ship obsolete files.
 stage=$(mktemp -d "$work/package.XXXXXXXX")

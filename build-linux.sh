@@ -23,7 +23,7 @@ if [[ -r /etc/os-release ]]; then
             libxcb-render-util0 libxi-dev libxrender-dev libxext-dev libx11-dev
             libwayland-client0 libwayland-cursor0 libwayland-egl1 libdbus-1-3
             libssl-dev libgl1 libglx0 libgtk-3-0t64 libgssapi-krb5-2 libx11-xcb1 libxcb-randr0 libxcb-shm0 libxcb-sync1
-            libxcb-xfixes0 libxcb-render0 fonts-dejavu-core libasound2t64 libpulse0 libva-drm2 nasm
+            libxcb-xfixes0 libxcb-render0 fonts-dejavu-core libasound2t64 libpulse0 libva-drm2 nasm openssl
         )
         missing=()
         for package in "${packages[@]}"; do
@@ -40,7 +40,7 @@ if [[ -r /etc/os-release ]]; then
         fi
     fi
 fi
-for tool in git python3 g++ pkg-config autoconf automake libtoolize curl unzip zip readelf ldd nasm; do
+for tool in git python3 g++ pkg-config autoconf automake libtoolize curl unzip zip readelf ldd nasm openssl; do
     command -v "$tool" >/dev/null || { echo "Missing $tool. See docs/build.md." >&2; exit 1; }
 done
 mkdir -p "$work"
@@ -76,7 +76,7 @@ build="$work/build"
 deps="$build/vcpkg_installed/x64-linux-dynamic"
 export PKG_CONFIG_PATH="$deps/lib/pkgconfig:$deps/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 cmake --preset release -B "$build" -DVCPKG_ROOT="$VCPKG_ROOT" -DMB2_SDK_SOURCE="$work/sdk" \
-    -DVCPKG_TARGET_TRIPLET=x64-linux-dynamic -DMB2_BUILD_DESKTOP=ON \
+    -DVCPKG_TARGET_TRIPLET=x64-linux-dynamic -DMB2_BUILD_DESKTOP=ON -DBUILD_TESTING=ON -DMB2_TEST_OPENSSL="$(command -v openssl)" \
     -DMB2_EXTERNAL_QT=ON -DCMAKE_PREFIX_PATH="$qt" \
     -DMB2_ENABLE_SDK_ROUTE_PROVIDER=ON -DMB2_TEST_MEGACRYPTER=ON \
     -DMB2_TEST_NATIVE_CREDENTIAL_VAULT="$vault" -DPython3_EXECUTABLE="$work/venv/bin/python"
@@ -89,7 +89,6 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
 
 report = Path(sys.argv[1])
 env = os.environ.copy()
@@ -99,12 +98,6 @@ with tempfile.TemporaryDirectory(dir=report.parent, prefix="ui-check-") as captu
         env["MB2_DESKTOP_CAPTURE_DIR"] = captures
     subprocess.run(["ctest", "--test-dir", report.parent, "--output-on-failure",
                     "--no-tests=error", "--output-junit", report], env=env, check=True)
-suite = ET.parse(report)
-expected = {"desktop.profile_backup", "desktop.legacy_file", "desktop.smoke", "desktop.i18n.es", "desktop.catalogs", "desktop.download.waits", "megacrypter.protocol"}
-if sys.argv[2] == "ON":
-    expected.update({"desktop.queue.native", "platform.credentials.native"})
-missing = expected.difference(t.get("name") for t in suite.iter("testcase") if t.get("status") == "run")
-if missing or list(suite.iter("skipped")):
-    raise SystemExit(f"Missing or skipped tests {sorted(missing)}. See {sys.argv[1]}")
 PY
+python -I -B "$root/scripts/verify_desktop_tests.py" "$build/tests.xml" "$vault"
 python -I -B "$root/scripts/package_linux.py" "$work" "$system_libs"
