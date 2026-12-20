@@ -70,7 +70,7 @@ To distribute a folder across accounts, enable **Automatic allocation** and **Sp
 
 ## Downloads and folders
 
-- Paste saved MegaBasterd 8.x file references (`#N!node!fileKey###n=folder`) in **New download**. The original folder must still be shared and contain that file. This starts a new download and does not migrate partial Java downloads.
+- Paste saved MegaBasterd 8.x file references (`#N!node!fileKey###n=folder`) in **New download**. The original folder must still be shared and contain that file. When a batch fails, consecutive positions with the same error are grouped. MEGA error -9 means the requested resource was not found. A shared folder can still exist after individual files have been removed or replaced. This starts a new download and does not migrate partial Java downloads.
 - **Sharing scope:** Copying an original folder URL can give the recipient access to the whole shared folder, even when the URL selects one file or subfolder. To share only a file you own, create a public link for that file in MegaDoctor. A Java `#N!` reference carries the file key only. Keep both types private.
 
 - Choose **+ New download** or press **Ctrl+L** to open a multiline draft without taking space from the queue. Drag the dialog edges or corners to resize the editor. Long lists scroll within the text area.
