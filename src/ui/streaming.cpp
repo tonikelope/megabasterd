@@ -301,7 +301,7 @@ void Streaming::start(QString links, int number, bool smart, int mib, QString ke
     auto list = DesktopPreferences::extractLinks(links);
     list.removeIf([](const QString& value) {
         const auto link = value.toStdString();
-        return !megacrypter::accepts(link) && !mega_service::isPublicFileLink(link);
+        return !megacrypter::accepts(link) && !mega_service::isDownloadFileLink(link);
     });
     if (list.isEmpty()) {
         error_ = tr("No MEGA or MegaCrypter file links found.");

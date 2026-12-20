@@ -58,7 +58,7 @@ QString megaPath(QString path)
     if (path.startsWith('#')) path.remove(0, 1);
     if (path.startsWith('/')) path.remove(0, 1);
     if (path.startsWith("f!")) path[0] = 'F';
-    if (path.startsWith("!") || path.startsWith("F!") || path.startsWith("F*")) path.prepend('#');
+    if (path.startsWith("!") || path.startsWith("F!") || path.startsWith("F*") || path.startsWith("N!")) path.prepend('#');
     return QStringLiteral("https://mega.nz/") + path;
 }
 
@@ -81,6 +81,12 @@ QString canonical(QString text, bool direct)
         direct = false;
     }
 
+    // QUrl rejects the extra fragment separators used by Java downloads.
+    if (text.contains("/#N!")) {
+        if (text.startsWith("http://", insensitive)) text.insert(4, 's');
+        if (!mega_service::isLegacyFolderFileLink(text.toStdString())) return {};
+        return QStringLiteral("https://mega.nz") + text.mid(text.indexOf("/#N!")).replace("=###n=", "###n=");
+    }
     QUrl url(text, QUrl::StrictMode);
     if (!url.isValid() || url.hasQuery() || !url.userInfo().isEmpty() || url.host().isEmpty()) return {};
     const bool mega = mega_service::isMegaLinkHost(url.host().toStdString());

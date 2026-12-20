@@ -57,4 +57,21 @@ inline bool isPublicFileLink(std::string_view link) noexcept {
     return hasPublicNodeKey(link, false);
 }
 
+// A saved Java download can authorize one foreign node without a folder key.
+inline bool isLegacyFolderFileLink(std::string_view link) noexcept {
+    auto path = publicLinkPath(link);
+    if (!path.starts_with("#N!")) return false;
+    path.remove_prefix(3);
+    if (path.size() != 65 && path.size() != 66) return false;
+    auto key = path.substr(9, path.size() - 22);
+    if (key.ends_with('=')) key.remove_suffix(1);
+    return path[8] == '!' && validBase64UrlField(path.substr(0, 8), 8) &&
+           validBase64UrlField(key, 43) && path.substr(path.size() - 13, 5) == "###n=" &&
+           validBase64UrlField(path.substr(path.size() - 8), 8);
+}
+
+inline bool isDownloadFileLink(std::string_view link) noexcept {
+    return isPublicFileLink(link) || isLegacyFolderFileLink(link);
+}
+
 } // namespace mb2::mega_service

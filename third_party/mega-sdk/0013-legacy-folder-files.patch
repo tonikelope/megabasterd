@@ -1,0 +1,73 @@
+--- a/include/mega/command.h
++++ b/include/mega/command.h
+@@ -1029,7 +1029,7 @@
+ public:
+     bool procresult(Result, JSON&) override;
+ 
+-    CommandGetPH(MegaClient*, handle, const byte*, int);
++    CommandGetPH(MegaClient*, handle, const byte*, int, const char* folderAuth = nullptr);
+ };
+ 
+ class MEGA_API CommandPurchaseAddItem : public Command
+--- a/src/commands.cpp
++++ b/src/commands.cpp
+@@ -6927,10 +6927,15 @@
+     return false;
+ }
+ 
+-CommandGetPH::CommandGetPH(MegaClient* client, handle cph, const byte* ckey, int cop)
++CommandGetPH::CommandGetPH(MegaClient* client, handle cph, const byte* ckey, int cop,
++                           const char* folderAuth)
+ {
+     cmd("g");
+-    arg("p", (byte*)&cph, MegaClient::NODEHANDLE);
++    arg(folderAuth ? "n" : "p", (byte*)&cph, MegaClient::NODEHANDLE);
++    if (folderAuth)
++    {
++        arg("en", folderAuth);
++    }
+ 
+     ph = cph;
+     havekey = ckey ? true : false;
+--- a/src/megaapi_impl.cpp
++++ b/src/megaapi_impl.cpp
+@@ -23176,6 +23176,27 @@
+ 
+             handle ph = UNDEF;
+             byte key[FILENODEKEYLENGTH];
++            // MegaBasterd 8.x saved the file key and public folder handle separately.
++            static constexpr char prefix[] = "https://mega.nz/#N!";
++            if (!strncmp(megaFileLink, prefix, sizeof(prefix) - 1))
++            {
++                const string fields(megaFileLink + sizeof(prefix) - 1);
++                const auto valid = [](const string& field) {
++                    return field.find_first_not_of(
++                        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_") == string::npos;
++                };
++                if (request->getType() != MegaRequest::TYPE_GET_PUBLIC_NODE ||
++                    fields.size() != 65 || fields[8] != '!' || fields.compare(52, 5, "###n=") ||
++                    !valid(fields.substr(0, 8)) || !valid(fields.substr(9, 43)) ||
++                    !valid(fields.substr(57)) ||
++                    client->parsepubliclink(fields.substr(0, 52).c_str(), ph, key, TypeOfLink::FILE) != API_OK)
++                {
++                    return API_EARGS;
++                }
++                request->setText(fields.c_str() + 57);
++                client->queueCommand(new CommandGetPH(client, ph, key, 1, request->getText()));
++                return API_OK;
++            }
+             error e = client->parsepubliclink(megaFileLink, ph, key, TypeOfLink::FILE);
+             if (e == API_OK)
+             {
+--- a/src/megaapi_impl.cpp
++++ b/src/megaapi_impl.cpp
+@@ -17261,7 +17261,8 @@
+         MegaNodePrivate *megaNodePrivate = new MegaNodePrivate(fileName.c_str(), FILENODE, size, 0, mtime, ph, &keystring,
+                                                            fa, fingerprint.size() ? fingerprint.c_str() : NULL,
+                                                            originalfingerprint.size() ? originalfingerprint.c_str() : NULL, INVALID_HANDLE, INVALID_HANDLE,
+-                                                               nullptr, nullptr, true, false, nullptr, isNodeKeyDecrypted);
++                                                               nullptr, request->getText(), !request->getText(),
++                                                               request->getText() != nullptr, nullptr, isNodeKeyDecrypted);
+         request->setPublicNode(megaNodePrivate);
+         delete megaNodePrivate;
+         fireOnRequestFinish(request, std::make_unique<MegaErrorPrivate>(MegaError::API_OK));

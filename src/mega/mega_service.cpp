@@ -270,7 +270,13 @@ FileResult runSdkFile(std::string_view appKey, std::string_view link,
             if (api.getMyUserHandleBinary() != account->identity || !account->validFor(false))
                 return {Status::sdkError, mega::MegaError::API_ESID};
         }
-        api.getPublicNode(std::string(link).c_str(), &publicNode);
+        std::string source(link);
+        if (isLegacyFolderFileLink(link)) {
+            source = "https://mega.nz/" + std::string(publicLinkPath(link));
+            if (source[source.size() - 14] == '=')
+                source.erase(source.size() - 14, 1);
+        }
+        api.getPublicNode(source.c_str(), &publicNode);
         auto resolved = publicNode.result.wait(deadline, stop);
         if (!resolved) return stopped(stop);
         if (resolved->error != mega::MegaError::API_OK) return {Status::sdkError, resolved->error};
@@ -468,7 +474,7 @@ FileResult playPublicFile(std::string_view appKey, std::string_view link, core::
         if (!prepared.provider) return {prepared.status};
         provider = std::move(prepared.provider);
     }
-    if (!isPublicFileLink(link) || !play) return {Status::invalidInput};
+    if (!isDownloadFileLink(link) || !play) return {Status::invalidInput};
     TransferControl control;
     control.account = account;
     return runFile(appKey, link, nullptr, stop, std::chrono::seconds{30}, {}, provider, control, 1,

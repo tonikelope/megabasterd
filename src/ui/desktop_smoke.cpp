@@ -7713,6 +7713,15 @@ int main(int argc, char* argv[])
             const auto alternate = QString(single).replace("mega.nz", "mega.app");
             const auto legacy = QString(folder).replace("mega.nz", "mega.app");
             const auto sub = QStringLiteral("https://mega.nz/#F!AAAAAAAA@CCCCCCCC!AAAAAAAAAAAAAAAAAAAAAA");
+            const auto savedNode = QStringLiteral("https://mega.nz/#N!AbCdEf12!") + QString(43, 'A') +
+                                   QStringLiteral("###n=ZyXwVu98");
+            const auto aliasNode = QString(savedNode).replace("mega.nz", "mega.co.nz").replace("###", "=###");
+            if (preferences.linksIn(savedNode + " " + aliasNode) != QStringList{savedNode} ||
+                !controller.validateLink(savedNode) || publicFolder.acceptsLink(savedNode) ||
+                !preferences.linksIn(savedNode.chopped(1) + " " + savedNode + "&x=1 " +
+                    QString(savedNode).replace("mega.nz", "mega.nz.example.org") + " " +
+                    QString(savedNode).replace("###n=", "##n=")).isEmpty())
+                return fail("Java folder file scope or validation failed");
             if (preferences.linksIn("Test " + sub) != QStringList{sub} || !publicFolder.acceptsLink(sub))
                 return fail("Legacy selected folder lost its scope in the link box");
             if (preferences.linksIn(alternate + " " + legacy) != QStringList{alternate, legacy} ||

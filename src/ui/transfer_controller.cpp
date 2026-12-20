@@ -461,7 +461,7 @@ static void identifyOrigins(std::vector<persistence::HistoryEntry>& history)
             if (value.starts_with(DownloadScope::unresolved)) value.remove_prefix(DownloadScope::unresolved.size());
             if (megacrypter::accepts(value)) entry.origin = Source::crypter;
             else if (value.starts_with(folderTag)) entry.origin = Source::selection;
-            else if (value.starts_with(PrivateDownloadItem::tag) || mega_service::isPublicFileLink(value))
+            else if (value.starts_with(PrivateDownloadItem::tag) || mega_service::isDownloadFileLink(value))
                 entry.origin = Source::mega;
         } catch (const std::exception&) {}
     }
@@ -875,7 +875,7 @@ bool TransferController::isMegaCrypter(const QString& link) const
 bool TransferController::validateLink(const QString& link)
 {
     const auto trimmed = link.trimmed();
-    const bool valid = isMegaCrypter(trimmed) || mega_service::isPublicFileLink(bytesOf(trimmed.toUtf8()));
+    const bool valid = isMegaCrypter(trimmed) || mega_service::isDownloadFileLink(bytesOf(trimmed.toUtf8()));
 
     setMessage(valid ? QString{} : tr("Enter a complete HTTPS link for MEGA or MegaCrypter."), !valid);
     return valid;
@@ -1030,7 +1030,7 @@ bool TransferController::queueFiles(const QUrl& directory, const QVector<FolderI
         if (!account.identity) return false;
         auto source = bytesOf(file.source);
         if (source.starts_with(DownloadScope::unresolved)) source.remove_prefix(DownloadScope::unresolved.size());
-        return mega_service::isPublicFileLink(source) || mega_service::isPublicFolderLink(source) ||
+        return mega_service::isDownloadFileLink(source) || mega_service::isPublicFolderLink(source) ||
                megacrypter::sidAllowed(source);
     };
     proxy = proxy && !privateNode && !std::ranges::all_of(files, usesAccount);
@@ -1905,7 +1905,7 @@ void TransferController::startNext()
                 link.remove_prefix(DownloadScope::unresolved.size());
                 if (!megacrypter::accepts(link)) throw std::invalid_argument("Invalid pending download");
             }
-            if (bound && !link.starts_with(folderTag) && !mega_service::isPublicFileLink(link) &&
+            if (bound && !link.starts_with(folderTag) && !mega_service::isDownloadFileLink(link) &&
                 !megacrypter::accepts(link)) throw std::invalid_argument("Invalid account source");
             const bool restored = scope.storage.isEmpty();
             if (restored) {

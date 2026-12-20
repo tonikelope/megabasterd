@@ -1,0 +1,29 @@
+#include <megaapi.h>
+#include <memory>
+#include <string>
+
+int main(int argc, char** argv)
+{
+    if (argc != 2 || std::string(argv[1]).find_first_not_of("0123456789") != std::string::npos) return 1;
+    mega::MegaApi api("test", static_cast<const char*>(nullptr), "LegacyFileTest");
+    api.changeApiUrl(("http://127.0.0.1:" + std::string(argv[1]) + "/").c_str());
+    for (bool scoped : {true, false}) {
+        const auto link = std::string("https://mega.nz/") + (scoped ? "#N!" : "#!") +
+                          "AbCdEf12!" + std::string(43, 'A') + (scoped ? "###n=ZyXwVu98" : "");
+        mega::SynchronousRequestListener request;
+        api.getPublicNode(link.c_str(), &request);
+        request.wait();
+        if (request.getError()->getErrorCode() != mega::MegaError::API_OK) return 2;
+        std::unique_ptr<mega::MegaNode> file(request.getRequest()->getPublicMegaNode());
+        if (!file || file->isForeign() != scoped || file->isPublic() == scoped ||
+            !file->getName() || std::string(file->getName()) != "fixture.bin") return 3;
+        if (scoped) {
+            mega::SynchronousTransferListener transfer;
+            api.startDownload(file.get(), "fixture.bin", nullptr, nullptr, false, nullptr,
+                              mega::MegaTransfer::COLLISION_CHECK_ALWAYSERROR,
+                              mega::MegaTransfer::COLLISION_RESOLUTION_NEW_WITH_N, false, &transfer);
+            transfer.wait();
+            if (transfer.getError()->getErrorCode() != mega::MegaError::API_ENOENT) return 4;
+        }
+    }
+}
