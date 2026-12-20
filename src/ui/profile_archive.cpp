@@ -1,4 +1,8 @@
 #include "profile_archive.hpp"
+#ifdef _WIN32
+#include "account_email.hpp"
+#include "doctor_store.hpp"
+#endif
 #include "platform/credential_store_backend.hpp"
 #include "persistence/sqlite_support.hpp"
 #include "sealed_file.hpp"
@@ -13,6 +17,7 @@
 #include <QTemporaryDir>
 #include <QtEndian>
 #include <sodium.h>
+#include <algorithm>
 #include <stdexcept>
 #include <utility>
 
@@ -191,17 +196,82 @@ void snapshotFiles(const QDir& root, QSettings& settings, Snapshot& snapshot) {
     require(settings.status() == QSettings::NoError);
 }
 
-void snapshotVault(Snapshot& snapshot) {
-    std::vector<std::string> names;
-    require(platform::detail::profileItemNames(names));
-    for (const auto& id : names) {
-        const auto name = QString::fromStdString(id);
-        if (!knownSecret(name)) continue;
-        const auto item = platform::detail::readNativeCredential(id);
+void snapshotVault(Snapshot& snapshot, const QDir& root, const std::vector<std::string>& names,
+                   [[maybe_unused]] bool exporting) {
+    const auto capture = [&](const QString& name, bool optional) {
+        if (!knownSecret(name) || snapshot.secrets.contains(name)) return;
+        const auto item = platform::detail::readNativeCredential(name.toStdString());
+        if (optional && item.status == platform::CredentialStatus::notFound) return;
         require(item.status == platform::CredentialStatus::success);
         const auto bytes = item.secret.bytes();
         snapshot.secrets.insert(name, QByteArray(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size())));
+    };
+    for (const auto& id : names) capture(QString::fromStdString(id), false);
+#ifdef _WIN32
+    // Older desktop versions used per-item Credential Manager records. Resolve only
+    // identifiers referenced by this local profile, never names from an incoming backup.
+    const auto referenced = [&](const QString& prefix, const QByteArray& id) {
+        if (sealed::valid(id)) capture(prefix + QString::fromLatin1(id), true);
+    };
+    if (snapshot.files.contains("accounts.ids")) {
+        doctor::Store book;
+        QList<QByteArray> ids;
+        // An unreadable current index must not prevent recovery from a good backup.
+        if (!book.load(root.filePath("accounts.ids"), ids)) {
+            require(!exporting);
+            ids.clear();
+        }
+        referenced("account:", book.keyId);
+        for (const auto& id : ids) {
+            QString email;
+            const auto imported = book.records.constFind(id);
+            if (imported != book.records.cend()) email = imported->email;
+            else {
+                referenced("account:", id);
+                const auto record = snapshot.secrets.constFind("account:" + QString::fromLatin1(id));
+                if (record == snapshot.secrets.cend()) continue;
+                const auto end = record->indexOf('\n');
+                if (end <= 0) continue;
+                email = QString::fromUtf8(record->constData(), end);
+            }
+            if (!email.isEmpty()) referenced("session:", sessionKey(accountKey(email)));
+        }
     }
+    for (const auto& file : snapshot.files.keys())
+        if (file.startsWith("account-cache/")) referenced("cache:", QFileInfo(file).baseName().toLatin1());
+    const auto work = snapshot.files.value("file-work.dat");
+    if (work.startsWith("MB2WORK1")) referenced("action:", work.mid(8, 32));
+    for (auto it = snapshot.preferences.begin(); it != snapshot.preferences.end(); ++it)
+        if (it.key().startsWith("automation/"))
+            referenced("action:", QByteArray::fromBase64(it.value().toObject().value("bytes").toString().toLatin1()));
+    if (snapshot.files.contains("network.ini")) {
+        QSettings routes(root.filePath("network.ini"), QSettings::IniFormat);
+        for (const auto& id : routes.value("ids").toStringList())
+            if (routes.value(id).toMap().value("auth").toBool()) referenced("routes:", id.toLatin1());
+        require(routes.status() == QSettings::NoError);
+    }
+    const auto rows = [&](const QString& file, const char* table, const char* query, const QString& prefix) {
+        if (!snapshot.files.contains(file)) return;
+        auto db = sql::open(QFileInfo(root.filePath(file)).filesystemFilePath());
+        auto exists = sql::prepare(db.get(), "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?");
+        sql::bindText(exists.get(), 1, table);
+        const int found = sqlite3_step(exists.get());
+        if (found == SQLITE_DONE) return; // Table introduced in a later schema.
+        require(found == SQLITE_ROW);
+        auto items = sql::prepare(db.get(), query);
+        int step;
+        while ((step = sqlite3_step(items.get())) == SQLITE_ROW)
+            referenced(prefix, QByteArray::fromStdString(sql::readText(items.get(), 0)));
+        require(step == SQLITE_DONE);
+    };
+    rows("smartproxy.sqlite3", "proxies", "SELECT vault_id FROM proxies WHERE vault_id IS NOT NULL", "proxy:");
+    rows("uploads.sqlite3", "vault", "SELECT key_id FROM vault", "uploads:");
+    rows("transfer-history.sqlite3", "upload_retry_vault", "SELECT key_id FROM upload_retry_vault", "retry:");
+    rows("transfer-history.sqlite3", "queued_download", "SELECT transfer_id FROM queued_download", "transfer:");
+    rows("transfer-history.sqlite3", "result_link", "SELECT transfer_id FROM result_link", "transfer:");
+#else
+    (void)root;
+#endif
 }
 
 QByteArray readFile(const QString& path) {
@@ -405,7 +475,9 @@ bool run(const Request& request, const QString& root, QSettings& settings) {
         [[maybe_unused]] platform::CredentialBatch batch;
         Snapshot current;
         snapshotFiles(QDir(root), settings, current);
-        snapshotVault(current);
+        std::vector<std::string> names;
+        require(platform::detail::profileItemNames(names));
+        snapshotVault(current, QDir(root), names, request.saving);
         current.files.insert("smartproxy.sqlite3.results.json", request.results);
         if (request.saving) saveArchive(request, current);
         else restore(request, QDir(root), settings, current, true);
@@ -414,6 +486,23 @@ bool run(const Request& request, const QString& root, QSettings& settings) {
         return false;
     }
 }
+
+#if defined(_WIN32) && defined(MB2_DESKTOP_TEST)
+bool legacyReferences(const QString& root, QSettings& settings) {
+    try {
+        Snapshot snapshot;
+        snapshotFiles(QDir(root), settings, snapshot);
+        // Simulate records absent from the new DPAPI index using only the test vault.
+        snapshotVault(snapshot, QDir(root), {}, true);
+        for (const auto& prefix : {"account:", "cache:", "uploads:"}) {
+            if (std::none_of(snapshot.secrets.keyBegin(), snapshot.secrets.keyEnd(),
+                             [prefix](const QString& name) { return name.startsWith(prefix); }))
+                return false;
+        }
+        return true;
+    } catch (...) { return false; }
+}
+#endif
 
 // Exercise the same archive and merge logic without opening the real profile or vault.
 bool selfTest(const QString& fixtures) {

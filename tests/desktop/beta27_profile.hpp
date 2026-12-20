@@ -68,6 +68,8 @@ inline bool loadBeta27(const QString& fixture)
     // Use only the temporary Windows vault populated by seed() above.
     {
         QSettings prefs(settings, QSettings::IniFormat);
+        if (!mb2::desktop::profile::legacyReferences(folder.path(), prefs))
+            return fail("legacy profile credential references");
         const QByteArray passphrase("synthetic round trip");
         mb2::desktop::profile::Request backup{folder.filePath("legacy.mb2backup"), true,
             platform::Secret(std::as_bytes(std::span(passphrase.constData(), size_t(passphrase.size())))), {}};
