@@ -587,7 +587,7 @@
         <name>DoctorNodeDialog</name>
         <message>
             <source>This selection is no longer available. Refresh the account.</source>
-            <translation>Questa selezione non è più disponibile.</translation>
+            <translation>Questa selezione non è più disponibile. Aggiorna l’account.</translation>
         </message>
         <message>
             <source>Destination account</source>
@@ -1323,7 +1323,7 @@
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>Utilizzare 0 per velocità illimitata.</translation>
+            <translation>Imposta 0 per non limitare la velocità. Ogni limite è condiviso tra i trasferimenti attivi.</translation>
         </message>
         <message>
             <source>1 link</source>
@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Include le preferenze desktop e SmartProxy feed.</translation>
+            <translation>Include le preferenze dell’applicazione e le fonti di SmartProxy. Le credenziali sono escluse.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1531,7 +1531,7 @@
         </message>
         <message>
             <source>Incorrect password. Try again.</source>
-            <translation>Password sbagliato, riprova.</translation>
+            <translation>Password errata. Riprova.</translation>
         </message>
         <message>
             <source>Link password</source>
@@ -1836,7 +1836,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         <name>ProxyPage</name>
         <message>
             <source>Test SmartProxy list</source>
-            <translation>Prova elenco SmartProxy</translation>
+            <translation>Verifica l’elenco SmartProxy</translation>
         </message>
         <message>
             <source>Parallel tests (1–100)</source>
@@ -1860,11 +1860,11 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>Editare fonti pubbliche #https:// o incollare nuovi proxy, uno per riga.</translation>
+            <translation>Modifica le fonti pubbliche #https:// o incolla i nuovi proxy, uno per riga. I proxy locali salvati restano nel catalogo.</translation>
         </message>
         <message>
             <source>Refresh every (min, 0 to disable)</source>
-            <translation>Raggiornare ogni (min, 0 a disabilitare)</translation>
+            <translation>Aggiorna ogni (min, 0 per disattivare)</translation>
         </message>
         <message>
             <source>Refresh interval</source>
@@ -1892,7 +1892,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Rotate after each successful block</source>
-            <translation>Ruotare dopo ogni blocco di successo</translation>
+            <translation>Cambia proxy dopo ogni blocco completato</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1900,7 +1900,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Save and refresh</source>
-            <translation>Salvare e aggiornare</translation>
+            <translation>Salva e aggiorna</translation>
         </message>
         <message>
             <source>Export proxies</source>
@@ -1916,7 +1916,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
+            <translation>%1 proxy</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -1928,11 +1928,11 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>Selezionare SmartProxy quando si aggiunge un file di download pubblico. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a e SOCKS5 con remoto DNS sono ammissibili.</translation>
+            <translation>Seleziona SmartProxy quando aggiungi un download pubblico. Sono supportati HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a e SOCKS5 con DNS remoto.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
-            <translation>Questa costruzione utilizza la connessione predefinita MEGA per i trasferimenti.</translation>
+            <translation>Questa versione usa la connessione predefinita di MEGA per i trasferimenti.</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -1940,7 +1940,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Working proxies</source>
-            <translation>Proxy di lavoro</translation>
+            <translation>Proxy funzionanti</translation>
         </message>
         <message>
             <source>Routing</source>
@@ -1952,7 +1952,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Test blocked proxies</source>
-            <translation>Prova quelli bloccati</translation>
+            <translation>Includi i proxy bloccati</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2126,7 +2126,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>%1 slots</source>
-            <translation>%1 slots</translation>
+            <translation>%1 slot</translation>
         </message>
         <message>
             <source>Cancel uploads</source>
@@ -2142,7 +2142,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>La destinazione precedente è sconosciuta.</translation>
+            <translation>La destinazione precedente è sconosciuta. Usare la cartella di download attuale?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Il caricamento inizierà dall'inizio.</translation>
+            <translation>Il caricamento ripartirà da capo. I file e le cartelle esistenti verranno conservati.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -2496,7 +2496,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>The folder is incomplete, encrypted, or unreadable. No accounts were imported.</source>
-            <translation>La cartella è incompleta, crittografata o illeggibile.</translation>
+            <translation>La cartella è incompleta, cifrata o illeggibile. Nessun account importato.</translation>
         </message>
         <message>
             <source>No new accounts found.</source>
@@ -2536,7 +2536,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Could not save the accounts. Check the system credential store.</source>
-            <translation>Non sono riusciti a salvare gli account.</translation>
+            <translation>Impossibile salvare gli account. Controlla l’archivio delle credenziali di sistema.</translation>
         </message>
         <message>
             <source>Some saved accounts are unavailable.</source>
@@ -2646,11 +2646,11 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>This session expired. Sign in with your password to continue.</source>
-            <translation>Questa sessione è scaduta.</translation>
+            <translation>Sessione scaduta. Accedi con la password per continuare.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time. Try again.</source>
-            <translation>MEGA non ha risposto in tempo.</translation>
+            <translation>MEGA non ha risposto in tempo. Riprova.</translation>
         </message>
         <message>
             <source>The account request was cancelled.</source>
@@ -2774,7 +2774,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>The account contents have changed. Refresh and try again.</source>
-            <translation>Il contenuto dell'account e' cambiato.</translation>
+            <translation>Il contenuto dell’account è cambiato. Aggiorna e riprova.</translation>
         </message>
         <message>
             <source>The account could not be emptied.</source>
@@ -2814,11 +2814,11 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Could not complete the move. Check both folders before retrying.</source>
-            <translation>Non ho potuto completare la mossa, controlla entrambe le cartelle prima di riprovare.</translation>
+            <translation>Impossibile completare lo spostamento. Controlla entrambe le cartelle prima di riprovare.</translation>
         </message>
         <message>
             <source>Could not complete the copy. Check the destination before retrying.</source>
-            <translation>Non riuscivo a completare la copia.</translation>
+            <translation>Impossibile completare la copia. Controlla la destinazione prima di riprovare.</translation>
         </message>
         <message>
             <source>Creating public links…</source>
@@ -2870,7 +2870,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>The selected item has changed. Refresh and try again.</source>
-            <translation>L'oggetto selezionato è cambiato.</translation>
+            <translation>L’elemento selezionato è cambiato. Aggiorna e riprova.</translation>
         </message>
         <message>
             <source>%1 of %2</source>
@@ -2878,7 +2878,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Some changes may already be visible. Refresh before trying again.</source>
-            <translation>Alcuni cambiamenti potrebbero essere già visibili.</translation>
+            <translation>Alcune modifiche potrebbero essere già visibili. Aggiorna prima di riprovare.</translation>
         </message>
         <message>
             <source>Session saved in the system credential store.</source>
@@ -2898,11 +2898,11 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>The upload was redirected. Check the MEGA Rubbish Bin for %1 before retrying.</source>
-            <translation>MEGA / Controlla la spazzatura prima di riprovare. / %1</translation>
+            <translation>Il caricamento è stato reindirizzato. Cerca %1 nel cestino di MEGA prima di riprovare.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Refresh before retrying.</source>
-            <translation>MEGA non ha confermato il caricamento.</translation>
+            <translation>MEGA non ha confermato il caricamento. Aggiorna prima di riprovare.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Check this folder for %1 before retrying.</source>
@@ -3037,7 +3037,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
-            <translation>Troppe richieste, riprova dopo.</translation>
+            <translation>Troppe richieste. Riprova più tardi.</translation>
         </message>
         <message>
             <source>The message is too large to display.</source>
@@ -3072,7 +3072,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 liste non disponibili.</translation>
+            <translation>%1 elenchi non disponibili. Sono state mantenute le ultime voci valide.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3080,7 +3080,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Could not update the proxy lists.</source>
-            <translation>Non ho potuto aggiornare le liste dei proxy.</translation>
+            <translation>Impossibile aggiornare gli elenchi dei proxy.</translation>
         </message>
         <message>
             <source>%1 sources / %2 added / %3 skipped</source>
@@ -3088,7 +3088,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Awaiting vault recovery</source>
-            <translation>In attesa del recupero della cassaforte</translation>
+            <translation>In attesa del ripristino dell’archivio credenziali</translation>
         </message>
         <message>
             <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
@@ -3104,7 +3104,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Successful requests</source>
-            <translation>Richieste di successo</translation>
+            <translation>Richieste riuscite</translation>
         </message>
         <message>
             <source>Proxy errors</source>
@@ -3124,7 +3124,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Credential saved</source>
-            <translation>Credenziale salvato</translation>
+            <translation>Credenziali salvate</translation>
         </message>
         <message>
             <source>No working proxies to export.</source>
@@ -3132,7 +3132,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Could not save the proxy list.</source>
-            <translation>Non sono riusciti a salvare la lista dei proxy.</translation>
+            <translation>Impossibile salvare l’elenco dei proxy.</translation>
         </message>
         <message>
             <source>Proxy list exported.</source>
@@ -3144,7 +3144,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>Il catalogo proxy non e' stato bloccato.</translation>
+            <translation>Impossibile ottenere l’accesso esclusivo al catalogo dei proxy.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
@@ -3164,7 +3164,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Proxy removed. Its credential will be removed when the vault is available.</source>
-            <translation>Le sue credenziali saranno rimosse quando il caveau sarà disponibile.</translation>
+            <translation>Proxy rimosso. Le credenziali verranno eliminate quando l’archivio sarà disponibile.</translation>
         </message>
         <message>
             <source>The proxy could not be removed.</source>
@@ -3183,7 +3183,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
-            <translation>Troppi link, dividete la lista in lotti più piccoli.</translation>
+            <translation>Troppi link. Dividi l’elenco in gruppi più piccoli.</translation>
         </message>
         <message>
             <source>This folder contains no files.</source>
@@ -3402,7 +3402,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>The link could not be saved. This download stays in this session.</source>
-            <translation>Non è stato possibile salvare il link.</translation>
+            <translation>Impossibile salvare il link. Il download sarà disponibile solo in questa sessione.</translation>
         </message>
         <message>
             <source>This download requires an authorized SmartProxy route.</source>
@@ -3549,7 +3549,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Non riuscivo a controllare lo spazio disponibile.</translation>
+            <translation>Impossibile verificare lo spazio disponibile. Controlla gli account in MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>
@@ -3565,7 +3565,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>The upload list could not be restored. Your saved data has been preserved.</source>
-            <translation>Non è stato possibile ripristinare l'elenco di carica.</translation>
+            <translation>Impossibile ripristinare l’elenco dei caricamenti. I dati salvati sono stati conservati.</translation>
         </message>
         <message>
             <source>Changes to the upload list could not be saved.</source>
@@ -3611,11 +3611,11 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Esci quando tutti i trasferimenti sono riusciti</translation>
+            <translation>Chiude l’applicazione quando tutti i trasferimenti sono riusciti. Se uno fallisce, rimane aperta.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Cartella temporanea per i nuovi download / Scegli una cartella locale scrivibile.</translation>
+            <translation>Salva qui i download incompleti. Scegli un disco locale con spazio libero sufficiente.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3671,7 +3671,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Registra attività / Registro di debug</translation>
+            <translation>Registra gli eventi di diagnostica. La vista in tempo reale conserva le ultime 2000 righe.</translation>
         </message>
     </context>
     <context>

@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>டெஸ்க்டாப் விருப்பத்தேர்வுகள் மற்றும் SmartProxy ஊட்டங்களை உள்ளடக்கியது.</translation>
+            <translation>பயன்பாட்டு அமைப்புகளும் SmartProxy மூலங்களும் அடங்கும். உள்நுழைவு விவரங்கள் சேர்க்கப்படாது.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>முந்தைய இலக்கு தெரியவில்லை. தற்போதைய பதிவிறக்க கோப்புறையை பயன்படுத்த?</translation>
+            <translation>முந்தைய இலக்கு தெரியவில்லை. தற்போதைய பதிவிறக்கக் கோப்புறையைப் பயன்படுத்தவா?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>பதிவேற்றம் ஆரம்பத்தில் இருந்து தொடங்குகிறது. தற்போதுள்ள கோப்புகள் மற்றும் கோப்புறைகள் பாதுகாக்கப்படும்.</translation>
+            <translation>பதிவேற்றம் மீண்டும் தொடக்கத்திலிருந்து தொடங்கும். ஏற்கெனவே உள்ள கோப்புகளும் கோப்புறைகளும் பாதுகாக்கப்படும்.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 கிடைக்காத பட்டியல்கள். கடைசி செல்லுபடியாகும் உள்ளீடுகள் வைத்து.</translation>
+            <translation>%1 பட்டியல்கள் கிடைக்கவில்லை. கடைசியாகச் செல்லுபடியான பதிவுகள் தக்கவைக்கப்பட்டன.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>அனைத்துப் பரிமாற்றங்களும் வெற்றிகரமாக முடிந்ததும் வெளியேறு</translation>
+            <translation>எல்லாப் பரிமாற்றங்களும் வெற்றியடைந்ததும் பயன்பாடு மூடப்படும். ஏதேனும் தோல்வியடைந்தால் திறந்தே இருக்கும்.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>செயல்பாட்டைப் பதிவுசெய் / பிழைத்திருத்தப் பதிவு</translation>
+            <translation>சிக்கல்களைக் கண்டறிய நிகழ்வுகளைப் பதிவு செய்கிறது. நேரலைக் காட்சி கடைசி 2000 வரிகளை வைத்திருக்கும்.</translation>
         </message>
     </context>
     <context>

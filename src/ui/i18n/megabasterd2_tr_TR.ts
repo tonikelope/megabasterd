@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Masaüstü tercihleri ve SmartProxy besleme içerir.</translation>
+            <translation>Uygulama tercihlerini ve SmartProxy kaynaklarını içerir. Oturum açma bilgileri hariç tutulur.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Önceki hedef bilinmiyor. Şu anki indirme klasörünü kullanıyor musun?</translation>
+            <translation>Önceki hedef bilinmiyor. Geçerli indirme klasörü kullanılsın mı?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Yükleme başlangıçtan başlayıp mevcut dosyalar ve klasörler korunacak.</translation>
+            <translation>Yükleme baştan başlayacak. Mevcut dosyalar ve klasörler korunacak.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 listesi mevcut değil. Son geçerli girişleri sakladım.</translation>
+            <translation>%1 listeye erişilemiyor. Son geçerli girdiler korundu.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Tüm aktarımlar başarıyla tamamlandığında çık</translation>
+            <translation>Tüm aktarımlar başarılı olunca uygulamayı kapatır. Biri başarısız olursa uygulama açık kalır.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Etkinliği kaydet / Hata ayıklama günlüğü</translation>
+            <translation>Sorun giderme için tanılama olaylarını kaydeder. Canlı görünüm son 2000 satırı tutar.</translation>
         </message>
     </context>
     <context>

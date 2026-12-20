@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Включає преференції для настільного комп'ютера і SmartProxy подачі.</translation>
+            <translation>Містить налаштування програми та джерела SmartProxy. Дані для входу не включено.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Попереднє місцезнаходження невідомо.</translation>
+            <translation>Попередня папка невідома. Використати поточну папку завантажень?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Завантаження почнеться з самого початку. Існуючі файли і папки будуть збережені.</translation>
+            <translation>Вивантаження почнеться спочатку. Наявні файли й папки буде збережено.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 недоступні списки.</translation>
+            <translation>Недоступних списків: %1. Останні дійсні записи збережено.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Вийти після успішного завершення всіх передач</translation>
+            <translation>Закриває програму після успішного завершення всіх передавань. У разі помилки вона залишається відкритою.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Записувати дії / Журнал налагодження</translation>
+            <translation>Записує діагностичні події. У режимі реального часу зберігаються останні 2000 рядків.</translation>
         </message>
     </context>
     <context>

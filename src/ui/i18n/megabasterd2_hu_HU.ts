@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Tartalmazik a számítógépes preferenciákat és a SmartProxy-es adatot.</translation>
+            <translation>Az alkalmazás beállításait és a SmartProxy forrásait tartalmazza. A bejelentkezési adatok kimaradnak.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>A korábbi célpont nem ismert. Használja a jelenlegi letöltő mappát?</translation>
+            <translation>Az előző cél ismeretlen. Használja a jelenlegi letöltési mappát?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>A feltöltés a kezdetektől kezdődik, a meglévő fájlok és mappák megőrülnek.</translation>
+            <translation>A feltöltés elölről indul. A meglévő fájlok és mappák megmaradnak.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 nem elérhető listát.</translation>
+            <translation>%1 lista nem érhető el. A legutóbbi érvényes bejegyzések megmaradtak.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Kilépés az összes átvitel sikeres befejezésekor</translation>
+            <translation>Az összes sikeres átvitel után bezárja az alkalmazást. Ha bármelyik sikertelen, az alkalmazás nyitva marad.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Tevékenység rögzítése / Hibakeresési napló</translation>
+            <translation>Diagnosztikai eseményeket naplóz. Az élő nézet az utolsó 2000 sort őrzi meg.</translation>
         </message>
     </context>
     <context>

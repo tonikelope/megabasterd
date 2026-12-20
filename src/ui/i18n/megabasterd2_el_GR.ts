@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Περιλαμβάνει προτιμήσεις γραφείου και SmartProxy τροφοδοσίες.</translation>
+            <translation>Περιλαμβάνει τις ρυθμίσεις της εφαρμογής και τις πηγές SmartProxy. Εξαιρούνται τα διαπιστευτήρια.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Ο προηγούμενος προορισμός είναι άγνωστος.</translation>
+            <translation>Ο προηγούμενος προορισμός είναι άγνωστος. Να χρησιμοποιηθεί ο τρέχων φάκελος λήψεων;</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Η ανάρτηση θα ξεκινήσει από την αρχή.</translation>
+            <translation>Η μεταφόρτωση θα ξεκινήσει από την αρχή. Τα υπάρχοντα αρχεία και οι φάκελοι θα διατηρηθούν.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 μη διαθέσιμες λίστες.</translation>
+            <translation>Μη διαθέσιμες λίστες: %1. Διατηρήθηκαν οι τελευταίες έγκυρες εγγραφές.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Έξοδος όταν ολοκληρωθούν με επιτυχία όλες οι μεταφορές</translation>
+            <translation>Κλείνει την εφαρμογή όταν ολοκληρωθούν επιτυχώς όλες οι μεταφορές. Αν κάποια αποτύχει, παραμένει ανοιχτή.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Καταγραφή δραστηριότητας / Αρχείο καταγραφής εντοπισμού σφαλμάτων</translation>
+            <translation>Καταγράφει διαγνωστικά συμβάντα. Η ζωντανή προβολή διατηρεί τις τελευταίες 2000 γραμμές.</translation>
         </message>
     </context>
     <context>

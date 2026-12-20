@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Inclúe preferencias de escritorio e SmartProxy feeds.</translation>
+            <translation>Inclúe as preferencias da aplicación e as fontes de SmartProxy. Exclúense as credenciais.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>O destino anterior é descoñecido.</translation>
+            <translation>Descoñécese o destino anterior. Usar o cartafol de descargas actual?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>O cargamento comezará desde o principio.</translation>
+            <translation>A subida comezará de novo. Conservaranse os ficheiros e cartafoles existentes.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 listas non dispoñibles.</translation>
+            <translation>%1 listas non dispoñibles. Conserváronse as últimas entradas válidas.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Saír cando todas as transferencias rematen correctamente</translation>
+            <translation>Pecha a aplicación cando todas as transferencias rematen ben. Se falla algunha, queda aberta.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Rexistrar actividade / Rexistro de depuración</translation>
+            <translation>Rexistra eventos de diagnóstico. A vista en directo conserva as últimas 2000 liñas.</translation>
         </message>
     </context>
     <context>

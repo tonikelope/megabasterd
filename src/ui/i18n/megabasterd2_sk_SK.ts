@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Zahŕňa preferencie počítača a SmartProxy zásob.</translation>
+            <translation>Obsahuje nastavenia aplikácie a zdroje SmartProxy. Prihlasovacie údaje sú vynechané.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Predchádzajúci cieľ nie je známy.</translation>
+            <translation>Predchádzajúci cieľ je neznámy. Použiť aktuálny priečinok na sťahovanie?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Nabitie sa začne od začiatku, existujúce súbory a priečinky budú zachované.</translation>
+            <translation>Nahrávanie sa začne odznova. Existujúce súbory a priečinky zostanú zachované.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 nedostupných zoznamov. Zachoval som posledné platné záznamy.</translation>
+            <translation>Nedostupné zoznamy: %1. Posledné platné záznamy sa zachovali.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Ukončiť po úspešnom dokončení všetkých prenosov</translation>
+            <translation>Zavrie aplikáciu po úspešnom dokončení všetkých prenosov. Pri zlyhaní zostane otvorená.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Zaznamenávať aktivitu / Denník ladenia</translation>
+            <translation>Zaznamenáva diagnostické udalosti. Živé zobrazenie uchováva posledných 2000 riadkov.</translation>
         </message>
     </context>
     <context>

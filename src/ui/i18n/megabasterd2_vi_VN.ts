@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Bao gồm sở thích máy tính để bàn và SmartProxy nguồn cấp dữ liệu.</translation>
+            <translation>Bao gồm tùy chọn ứng dụng và các nguồn SmartProxy. Không bao gồm thông tin đăng nhập.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Điểm đến trước đó là không rõ. Sử dụng thư mục tải xuống hiện tại?</translation>
+            <translation>Không rõ đích trước đó. Dùng thư mục tải xuống hiện tại?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Việc tải lên sẽ bắt đầu từ đầu.</translation>
+            <translation>Quá trình tải lên sẽ bắt đầu lại từ đầu. Các tệp và thư mục hiện có sẽ được giữ nguyên.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 danh sách không có sẵn.</translation>
+            <translation>Không truy cập được %1 danh sách. Đã giữ lại các mục hợp lệ gần nhất.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Thoát khi tất cả các lượt truyền đều thành công</translation>
+            <translation>Đóng ứng dụng khi tất cả lượt truyền đều thành công. Nếu có lỗi, ứng dụng vẫn mở.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Ghi hoạt động / Nhật ký gỡ lỗi</translation>
+            <translation>Ghi các sự kiện chẩn đoán để khắc phục sự cố. Chế độ xem trực tiếp giữ lại 2000 dòng gần nhất.</translation>
         </message>
     </context>
     <context>

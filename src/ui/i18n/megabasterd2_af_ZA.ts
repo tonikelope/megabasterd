@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Sluit die lessenaar voorkeure en SmartProxy feeds.</translation>
+            <translation>Sluit programinstellings en SmartProxy-bronne in. Aanmeldbesonderhede word uitgesluit.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Die vorige bestemming is onbekend. Gebruik die huidige aflaai gids?</translation>
+            <translation>Die vorige bestemming is onbekend. Gebruik die huidige aflaaivouer?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Die oplaai sal vanaf die begin begin. Bestaande lêers en vouers sal behou word.</translation>
+            <translation>Die oplaai begin van voor af. Bestaande lêers en vouers bly behoue.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 nie-beskikbare lyste.</translation>
+            <translation>%1 lyste is nie beskikbaar nie. Die laaste geldige inskrywings is behou.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Sluit af wanneer alle oordragte suksesvol voltooi is</translation>
+            <translation>Sluit die program na alle suksesvolle oordragte. As een misluk, bly dit oop.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Teken aktiwiteit aan / Ontfoutingslog</translation>
+            <translation>Teken diagnostiese gebeure aan. Die regstreekse aansig behou die laaste 2000 reëls.</translation>
         </message>
     </context>
     <context>

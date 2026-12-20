@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>A 'toirt a-steach roghainnean deasg agus SmartProxy beathachadh.</translation>
+            <translation>Tha roghainnean na h-aplacaid agus tùsan SmartProxy ann. Chan eil dàta logaidh a-steach ann.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Tha an ceann-uidhe roimhe neo-aithnichte. A bheil thu a 'cleachdadh a' chlàr luchdachadh a-nuas a-nis?</translation>
+            <translation>Chan eil fhios dè an ceann-uidhe a bh’ ann. An cleachd sinn am pasgan luchdaidh a-nuas làithreach?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Bidh an luchdachadh a-nuas a 'tòiseachadh bhon toiseach. Bidh faidhlichean agus clàran a tha ann a-nis air an glèidheadh.</translation>
+            <translation>Tòisichidh an luchdadh suas às ùr. Thèid na faidhlichean is na pasganan a th’ ann a ghleidheadh.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 liostaichean gun fhaotainn.</translation>
+            <translation>Chan eil %1 liosta ri fhaighinn. Chaidh na h-innteartan dligheach mu dheireadh a chumail.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Fàg an aplacaid nuair a bhios gach tar-chur soirbheachail</translation>
+            <translation>Dùin an aplacaid nuair a shoirbhicheas gach tar-chur. Ma dh’fhàilligeas gin dhiubh, fuirichidh i fosgailte.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Clàraich gnìomhachd / Log dì-bhugachaidh</translation>
+            <translation>Clàraich tachartasan airson breithneachadh. Cumaidh an sealladh beò na 2000 loidhne mu dheireadh.</translation>
         </message>
     </context>
     <context>

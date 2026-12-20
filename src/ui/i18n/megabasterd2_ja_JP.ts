@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>デスクトップの好みとSmartProxyのフィードが含まれます. 認証は除外されています.</translation>
+            <translation>アプリの設定とSmartProxyの配信元が含まれます。認証情報は含まれません。</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>前の目的地は不明.現在のダウンロードフォルダを使用しますか?</translation>
+            <translation>以前の保存先が不明です。現在のダウンロードフォルダーを使用しますか？</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>アップロードは最初から始まります.既存のファイルとフォルダは保存されます.</translation>
+            <translation>アップロードを最初からやり直します。既存のファイルとフォルダーは保持されます。</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 リストが利用できない 最後の有効なエントリを保存しました</translation>
+            <translation>%1 件のリストを取得できません。直近の有効な項目を保持しました。</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>すべての転送が正常に完了したら終了する</translation>
+            <translation>すべての転送が成功するとアプリを終了します。失敗した転送がある場合は開いたままになります。</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>アクティビティを記録 / デバッグログ</translation>
+            <translation>問題の調査用に診断イベントを記録します。リアルタイム表示では最新の2000行を保持します。</translation>
         </message>
     </context>
     <context>

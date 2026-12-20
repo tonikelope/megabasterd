@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>包含桌面偏好设置和 SmartProxy 订阅源，不包含登录凭据。</translation>
+            <translation>包含应用偏好设置和 SmartProxy 来源。不包含登录凭据。</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>之前的目的地是未知的.</translation>
+            <translation>之前的保存位置未知。是否使用当前下载文件夹？</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -3072,7 +3072,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1个不存在的列表. 保存了最后的有效条目.</translation>
+            <translation>有 %1 个列表不可用。已保留最近的有效条目。</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>所有传输成功完成后退出</translation>
+            <translation>所有传输成功后关闭应用。如果有传输失败，应用会保持打开。</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>记录活动 / 调试日志</translation>
+            <translation>记录诊断事件以排查问题。实时视图保留最近的 2000 行。</translation>
         </message>
     </context>
     <context>

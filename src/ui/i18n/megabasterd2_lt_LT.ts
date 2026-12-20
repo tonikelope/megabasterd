@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Įtraukiama darbininkystės preferencija ir SmartProxy maitinimai.</translation>
+            <translation>Įtraukiamos programos nuostatos ir „SmartProxy“ šaltiniai. Prisijungimo duomenys neįtraukiami.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Ankstesnė paskirties vieta nežinoma.</translation>
+            <translation>Ankstesnė paskirties vieta nežinoma. Naudoti dabartinį atsisiuntimų aplanką?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Atsisiunčiamas nuo pat pradžių, bus išsaugoti esami failai ir lapai.</translation>
+            <translation>Įkėlimas bus pradėtas iš naujo. Esami failai ir aplankai bus išsaugoti.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 neatskiriami sąrašai.</translation>
+            <translation>Nepasiekiamų sąrašų skaičius – %1. Paskutiniai galiojantys įrašai išsaugoti.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Išeiti sėkmingai baigus visus perkėlimus</translation>
+            <translation>Užveria programą sėkmingai baigus visus siuntimus. Jei kuris nors nepavyksta, programa lieka atverta.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Registruoti veiklą / Derinimo žurnalas</translation>
+            <translation>Įrašo diagnostikos įvykius. Tiesioginiame rodinyje išsaugoma 2000 paskutinių eilučių.</translation>
         </message>
     </context>
     <context>

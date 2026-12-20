@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Sisältää työpöydän mieltymykset ja SmartProxy ruokkaa.</translation>
+            <translation>Sisältää sovelluksen asetukset ja SmartProxy-lähteet. Kirjautumistietoja ei sisällytetä.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Aiempi määräpaikka on tuntematon.</translation>
+            <translation>Edellinen kohde on tuntematon. Käytetäänkö nykyistä latauskansiota?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Lähetys alkaa alusta, ja olemassa olevat tiedostot ja kansiot säilyvät.</translation>
+            <translation>Lähetys alkaa alusta. Nykyiset tiedostot ja kansiot säilyvät.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 luetteloa ei ole käytettävissä.</translation>
+            <translation>%1 luetteloa ei ole käytettävissä. Viimeiset kelvolliset merkinnät säilytettiin.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Lopeta, kun kaikki siirrot ovat onnistuneet</translation>
+            <translation>Sulkee sovelluksen, kun kaikki siirrot ovat onnistuneet. Jos siirto epäonnistuu, sovellus jää auki.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Tallenna toiminta / Virheenkorjausloki</translation>
+            <translation>Kirjaa diagnostiikkatapahtumat. Reaaliaikainen näkymä säilyttää viimeiset 2000 riviä.</translation>
         </message>
     </context>
     <context>

@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Inclusief desktopvoorkeuren en SmartProxy feeds.</translation>
+            <translation>Bevat de appvoorkeuren en SmartProxy-bronnen. Aanmeldgegevens worden uitgesloten.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -2142,7 +2142,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>De vorige bestemming is onbekend.</translation>
+            <translation>De vorige bestemming is onbekend. De huidige downloadmap gebruiken?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
@@ -2166,7 +2166,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
-            <translation>Het uploaden begint vanaf het begin.</translation>
+            <translation>De upload begint opnieuw. Bestaande bestanden en mappen blijven behouden.</translation>
         </message>
         <message>
             <source>Restart upload</source>
@@ -3072,7 +3072,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>%1 unavailable lists. Kept the last valid entries.</source>
-            <translation>%1 niet beschikbare lijsten.</translation>
+            <translation>%1 lijsten niet beschikbaar. De laatste geldige items zijn behouden.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3611,7 +3611,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Afsluiten zodra alle overdrachten zijn geslaagd</translation>
+            <translation>Sluit de app zodra alle overdrachten zijn geslaagd. Als er een mislukt, blijft de app open.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3671,7 +3671,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Activiteit vastleggen / Foutopsporingslogboek</translation>
+            <translation>Registreert diagnostische gebeurtenissen. De liveweergave bewaart de laatste 2000 regels.</translation>
         </message>
     </context>
     <context>
