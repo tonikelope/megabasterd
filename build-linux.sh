@@ -5,6 +5,8 @@ set -euo pipefail
 [[ $(uname -s)/$(uname -m) == Linux/x86_64 ]] || { echo "Expected Linux x86_64." >&2; exit 1; }
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 cd "$root"
+source "$root/scripts/desktop_build.sh"
+prepare_desktop_environment linux
 work=${MB2_WORK_DIR:-"$root/out/linux"}
 jobs=${MB2_JOBS:-4}
 vault=${MB2_TEST_NATIVE_CREDENTIAL_VAULT:-OFF}
@@ -45,14 +47,12 @@ for tool in git python3 g++ pkg-config autoconf automake libtoolize curl unzip z
 done
 mkdir -p "$work"
 work=$(cd "$work" && pwd -P)
-[[ -x "$work/venv/bin/python" ]] || python3 -m venv "$work/venv"
-export PATH="$work/venv/bin:$PATH"
-export PIP_DISABLE_PIP_VERSION_CHECK=1
-python -m pip install --disable-pip-version-check --quiet cmake==3.31.6 ninja==1.13.2 aqtinstall==3.3.0 pycryptodome==3.23.0
+prepare_desktop_python "$work"
 
 qt="$work/qt/6.10.1/gcc_64"
 if [[ ! -x "$qt/bin/qmake" || ! -f "$qt/lib/libicui18n.so.73" ||
-      ! -x "$qt/bin/lrelease" || ! -d "$qt/qml/QtQuick/Controls" ||
+      ! -x "$qt/bin/lrelease" || ! -f "$qt/qml/QtQuick/Controls/qmldir" ||
+      ! -f "$qt/plugins/platforms/libqoffscreen.so" || ! -f "$qt/plugins/platforms/libqxcb.so" ||
       ! -f "$qt/plugins/platforms/libqwayland.so" || ! -f "$qt/plugins/imageformats/libqsvg.so" ]]; then
     (cd "$work" && python -m aqt install-qt linux desktop 6.10.1 linux_gcc_64 -O "$work/qt" \
         --archives icu qtbase qtdeclarative qtsvg qttools qttranslations qtwayland)

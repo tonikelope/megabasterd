@@ -22,7 +22,7 @@
 
 The native scripts install missing host tools on the supported systems, then fetch Qt, the patched MEGA SDK and [FFmpeg and FFprobe](../scripts/prepare_video.py). Stay nearby for package manager, license and administrator prompts on the first run. Installed system packages remain available after the build. Keep the output directory to reuse downloaded dependencies. No Java installation is required.
 
-Before packaging, all three desktop scripts [check the CTest report](../scripts/verify_desktop_tests.py). Failed, skipped or missing required tests stop the build. The local proxy fixtures use OpenSSL from Git for Windows, Ubuntu or Homebrew. Tests that need a native credential store run on Windows and are optional on Linux. The macOS build leaves those tests disabled.
+Before packaging, all three desktop scripts [check the CTest report](../scripts/verify_desktop_tests.py). Failed, skipped or missing required tests stop the build. The local proxy fixtures use OpenSSL from Git for Windows, Ubuntu or Homebrew. Tests that need a native credential store run on Windows and are optional on Linux. The macOS build leaves those tests disabled. Unset `MB2_TEST_*` environment variables before building, except for the documented Linux keyring option.
 
 ## Build on Windows
 
@@ -174,7 +174,7 @@ On a smaller Mac, use `MB2_JOBS=2 bash build-macos.sh`.
 
 If a slow Mac hits a test deadline, use `MB2_NO_TEST_TIMEOUTS=ON bash build-macos.sh` for one run. All tests still run. [Diagnose a stalled build](build.md#test-timeouts-and-local-servers) before leaving it unattended.
 
-Wait for the final `Verified` line. The first run downloads Qt and builds SDK dependencies. The script runs local tests with the native credential tests disabled, packages Qt and the media tools, signs the app locally, extracts the archive and checks the app signature, FFmpeg, FFprobe and offscreen startup in English and Spanish. This does not exercise a visible Mac window or account persistence.
+Wait for the final `Verified` line. The first run downloads Qt and builds SDK dependencies. The script runs local tests with the native credential tests disabled, packages Qt and the media tools, signs the app locally, extracts the archive and checks the app signature, FFmpeg, FFprobe and offscreen startup in English and every translated language. This does not exercise a visible Mac window or account persistence.
 
 If the build stops, keep the work directory. Check the first error and [Mac troubleshooting](build.md#build-the-desktop-on-your-own-mac), then rerun `bash build-macos.sh` from the same directory.
 

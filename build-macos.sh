@@ -17,6 +17,8 @@ case "$arch" in
 esac
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 cd "$root"
+source "$root/scripts/desktop_build.sh"
+prepare_desktop_environment macos
 work=${MB2_WORK_DIR:-"$root/out/macos-$arch"}
 jobs=${MB2_JOBS:-4}
 case "${MB2_LOGIN_KEYCHAIN:-OFF}" in
@@ -71,16 +73,12 @@ export MACOSX_DEPLOYMENT_TARGET=14.0
 export TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)/"
 mkdir -p "$work"
 work=$(cd "$work" && pwd -P)
-if ! "$work/venv/bin/python" -c 'import sys; sys.exit(sys.version_info[:2] != (3, 12))' 2>/dev/null; then
-    python3 -m venv "$work/venv"
-fi
-export PATH="$work/venv/bin:$PATH"
-export PIP_DISABLE_PIP_VERSION_CHECK=1
-python -m pip install --disable-pip-version-check --quiet cmake==3.31.6 ninja==1.13.2 aqtinstall==3.3.0 pycryptodome==3.23.0
+prepare_desktop_python "$work"
 
 qt="$work/qt/6.10.1/macos"
 if [[ ! -x "$qt/bin/qmake" || ! -x "$qt/bin/macdeployqt" || ! -x "$qt/bin/lrelease" ||
-      ! -f "$qt/plugins/platforms/libqcocoa.dylib" || ! -d "$qt/qml/QtQuick/Controls" ]]; then
+      ! -f "$qt/plugins/platforms/libqcocoa.dylib" || ! -f "$qt/plugins/platforms/libqoffscreen.dylib" ||
+      ! -f "$qt/qml/QtQuick/Controls/qmldir" ]]; then
     (cd "$work" && python -m aqt install-qt mac desktop 6.10.1 clang_64 -O "$work/qt" \
         --archives qtbase qtdeclarative qtsvg qttools qttranslations)
 fi
@@ -150,8 +148,13 @@ codesign --verify --deep --strict "$stage/verify/MegaBasterd2.app"
     unset QML_IMPORT_PATH QML2_IMPORT_PATH QT_PLUGIN_PATH QT_QPA_PLATFORM_PLUGIN_PATH DYLD_LIBRARY_PATH DYLD_FRAMEWORK_PATH
     "$bundle/Resources/media/ffmpeg" -version >/dev/null
     "$bundle/Resources/media/ffprobe" -version >/dev/null
+    export HOME="$stage/profile"
+    mkdir -p "$HOME"
     "$bundle/MacOS/megabasterd2" --check-startup en
-    "$bundle/MacOS/megabasterd2" --check-startup es
+    for translation in "$root"/src/ui/i18n/megabasterd2_*.ts; do
+        language=${translation##*/megabasterd2_}
+        "$bundle/MacOS/megabasterd2" --check-startup "${language%.ts}"
+    done
 )
 (cd "$stage" && shasum -a 256 "$name" > "$name.sha256")
 mv -f "$stage/$name" "$stage/$name.sha256" "$work/"
