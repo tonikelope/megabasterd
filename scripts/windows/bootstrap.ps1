@@ -118,7 +118,11 @@ $env:MB2_VS = $studio
 $environment = & cmd.exe /d /c 'call "%MB2_VS%\Common7\Tools\VsDevCmd.bat" -no_logo -arch=x64 -host_arch=x64 && set'
 if ($LASTEXITCODE) { throw "VsDevCmd failed: $environment" }
 foreach ($line in $environment) {
-    if ($line -match '^([^=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process') }
+    # Windows PowerShell deletes variables when assigning an empty string.
+    # Preserve inherited empty values such as Git's GIT_CONFIG_VALUE_0.
+    if ($line -match '^([^=]+)=(.+)$' -and [Environment]::GetEnvironmentVariable($Matches[1]) -cne $Matches[2]) {
+        [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
+    }
 }
 $env:VSLANG = '1033'
 $tools = "$studio\Common7\IDE\CommonExtensions\Microsoft\CMake"
