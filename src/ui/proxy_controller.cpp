@@ -476,7 +476,7 @@ bool ProxyController::saveSources(const QString& text, bool replace)
 bool ProxyController::addAddresses(const QString& text, const QString& scheme, const QString& user,
                                    const QString& password, int port)
 {
-    if (!canEdit() || (scheme != "http" && scheme != "https" && scheme != "socks5h" && scheme != "socks4a") ||
+    if (!canEdit() || (!(port == 0 && scheme == "auto") && scheme != "http" && scheme != "https" && scheme != "socks5h" && scheme != "socks4a") ||
         (user.isEmpty() && !password.isEmpty()) || (scheme == "socks4a" && !password.isEmpty()) ||
         port < 0 || port > 65535 || text.size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;
     QString input;
@@ -498,7 +498,7 @@ bool ProxyController::addAddresses(const QString& text, const QString& scheme, c
         for (const auto& raw : text.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
             auto line = raw.trimmed();
             if (line.isEmpty()) continue;
-            if (!line.contains("://") && !line.startsWith('*') && !line.startsWith('#'))
+            if (scheme != "auto" && !line.contains("://") && !line.startsWith('*') && !line.startsWith('#'))
                 line.prepend(scheme + "://");
             input += line + QLatin1Char('\n');
         }

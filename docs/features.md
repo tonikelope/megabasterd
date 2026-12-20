@@ -125,7 +125,7 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 **Add proxies** opens a blank form. Choose what to add. Existing entries are kept.
 
 - **Single proxy** lets you select HTTP, HTTPS, SOCKS5 (remote DNS) or SOCKS4a. Enter the server and port. Type optional credentials directly. SOCKS4a accepts only a user ID.
-- **Paste proxies** accepts one address per line. Choose a protocol for bare `host:port` entries. An explicit scheme takes precedence.
+- **Paste proxies** accepts one address per line. AUTO reads each line independently. For example, https:// selects HTTPS and socks:// selects SOCKS5 with remote DNS. Bare host:port entries default to HTTP. Turn AUTO off to choose another default. Explicit schemes still take precedence.
 - **Import TXT…** reads a file in the [list format](#proxy-list-format).
 - **Remote lists** accepts one public HTTPS URL per line. **Save and refresh** adds the lists and downloads their contents.
 

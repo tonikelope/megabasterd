@@ -35,6 +35,7 @@ ColumnLayout {
         onAboutToShow: {
             mode.currentIndex = 0
             protocol.currentIndex = 0
+            detectProtocol.checked = true
             feeds.text = editingSources ? page.proxies.sources.replace(/^#/gm, "") : ""
             invalidSource.visible = false
         }
@@ -64,7 +65,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 colors: page.colors
                 zoom: 1
-                model: [qsTr("Single proxy"), qsTr("Paste proxies"), qsTr("Remote lists") + " (HTTPS)", qsTranslate("Main", "Import TXT…")]
+                model: [qsTr("Single proxy"), qsTr("Paste proxies"), qsTr("Remote lists"), qsTranslate("Main", "Import TXT…")]
                 onActivated: {
                     invalidSource.visible = false
                     password.clear()
@@ -73,9 +74,25 @@ ColumnLayout {
             RowLayout {
                 visible: !setup.remote
                 Layout.fillWidth: true
+                AppSwitch {
+                    id: detectProtocol
+                    objectName: "proxyAutoProtocol"
+                    visible: mode.currentIndex === 1
+                    colors: page.colors
+                    checked: true
+                    text: "AUTO"
+                    helpText: "https:// → HTTPS\nsocks:// → SOCKS5\nhost:port → HTTP"
+                }
+                Label {
+                    visible: mode.currentIndex === 1 && detectProtocol.checked
+                    Layout.fillWidth: true
+                    wrapMode: Text.Wrap
+                    color: page.colors.muted
+                    text: "https:// → HTTPS    socks:// → SOCKS5    host:port → HTTP"
+                }
                 AppComboBox {
                     id: protocol
-                    visible: !setup.fileModeSelected
+                    visible: setup.single || (mode.currentIndex === 1 && !detectProtocol.checked)
                     objectName: "proxyProtocol"
                     colors: page.colors
                     zoom: 1
@@ -154,7 +171,8 @@ ColumnLayout {
                     objectName: "smartProxySources"
                     colors: page.colors
                     font.pixelSize: 14
-                    placeholderText: "127.0.0.1:8080\n192.0.2.1:1080"
+                    placeholderText: detectProtocol.checked ? "https://192.0.2.1:443\nsocks5h://192.0.2.2:1080\n192.0.2.3:8080"
+                                                          : "192.0.2.1:8080\n192.0.2.2:1080"
                 }
             }
             ScrollView {
@@ -198,7 +216,7 @@ ColumnLayout {
                     onClicked: {
                         const ok = setup.remote ? page.proxies.saveSources(feeds.text, setup.editingSources)
                             : setup.single ? page.proxies.addAddresses(host.text, protocol.scheme, username.text, password.text, Number(port.text))
-                            : page.proxies.addAddresses(addresses.text, protocol.scheme, "", "", 0)
+                            : page.proxies.addAddresses(addresses.text, detectProtocol.checked ? "auto" : protocol.scheme, "", "", 0)
                         if (ok) setup.close()
                         else invalidSource.visible = true
                     }
@@ -621,6 +639,7 @@ ColumnLayout {
 
         GridLayout {
             id: actions
+            Layout.fillHeight: proxyTools.columns === 2
             Layout.fillWidth: true
             Layout.preferredWidth: available
             Layout.minimumWidth: 0
@@ -636,6 +655,7 @@ ColumnLayout {
 
             AppButton {
                 id: editLists
+                Layout.fillHeight: proxyTools.columns === 2
                 Layout.fillWidth: true
                 centerIcon: true
                 Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
@@ -649,6 +669,7 @@ ColumnLayout {
             }
             AppButton {
                 id: exportButton
+                Layout.fillHeight: proxyTools.columns === 2
                 Layout.fillWidth: true
                 centerIcon: true
                 objectName: "exportAllProxies"
@@ -663,6 +684,7 @@ ColumnLayout {
             }
             AppButton {
                 id: editFeeds
+                Layout.fillHeight: proxyTools.columns === 2
                 helpText: qsTr("Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.")
                 objectName: "editProxySources"
                 Layout.fillWidth: true
@@ -676,6 +698,7 @@ ColumnLayout {
             }
             AppButton {
                 id: exportVerified
+                Layout.fillHeight: proxyTools.columns === 2
                 objectName: "exportWorking"
                 Layout.fillWidth: true
                 Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
@@ -683,13 +706,14 @@ ColumnLayout {
                 colors: page.colors
                 centerIcon: true
                 symbol: "upload"
-                text: qsTr("Export working proxies")
+                text: qsTr("Export working proxies") + " (" + page.proxies.verifiedCount + ")"
                 helpText: qsTr("Export working proxies without credentials.")
                 enabled: page.proxies.verifiedCount > 0 && page.proxies.canExport
                 onClicked: exportDialog.choose("working")
             }
             AppButton {
                 id: resetRanking
+                Layout.fillHeight: proxyTools.columns === 2
                 helpText: qsTr("Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.")
                 objectName: "resetProxyRanking"
                 Layout.fillWidth: true
@@ -704,6 +728,7 @@ ColumnLayout {
             }
             AppButton {
                 id: removeAll
+                Layout.fillHeight: proxyTools.columns === 2
                 helpText: qsTr("Saved sources will refill the list on refresh.")
                 Layout.fillWidth: true
                 centerIcon: true
@@ -720,6 +745,7 @@ ColumnLayout {
 
         Pane {
             id: testPanel
+            Layout.fillHeight: proxyTools.columns === 2
             objectName: "proxyTestPanel"
             readonly property real preferred: Math.max(320, runTest.implicitWidth + 36, exportPassed.implicitWidth + 36)
             Layout.alignment: Qt.AlignTop | Qt.AlignRight

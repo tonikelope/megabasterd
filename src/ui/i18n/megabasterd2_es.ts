@@ -1872,11 +1872,11 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Remote lists</source>
-            <translation>Listas remotas</translation>
+            <translation>Listas</translation>
         </message>
         <message>
             <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Listas HTTPS guardadas, una URL por línea. Borra la línea de una lista para dejar de recibir sus actualizaciones.</translation>
+            <translation>Listas guardadas, una URL por línea. Borra la línea de una lista para dejar de recibir sus actualizaciones.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

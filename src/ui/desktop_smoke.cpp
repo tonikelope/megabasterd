@@ -6787,7 +6787,21 @@ int main(int argc, char* argv[])
     if (argc == 4 && application.arguments().at(1) == "--proxy-list-test") {
         QTemporaryDir directory;
         if (!directory.isValid()) return EXIT_FAILURE;
-        mb2::desktop::ProxyController probes{std::filesystem::path(directory.filePath("test.sqlite3").toStdU16String())};
+        using Controller = mb2::desktop::ProxyController;
+        const auto catalogPath = QFileInfo(directory.filePath("test.sqlite3")).filesystemFilePath();
+        {
+            Controller mixed(QFileInfo(directory.filePath("mixed.sqlite3")).filesystemFilePath());
+            if (!waitForIdle(mixed) || !mixed.addAddresses("https://localhost:443\nsocks://localhost:1080\nlocalhost:80\nsocks4a://localhost:1081", "auto", {}, {}, 0)
+                || !waitForIdle(mixed) || mixed.rowCount() != 4) return fail("AUTO rejected mixed protocols");
+            QFile output(directory.filePath("mixed.txt"));
+            mixed.exportAll(QUrl::fromLocalFile(output.fileName()));
+            if (!waitForIdle(mixed) || !output.open(QIODevice::ReadOnly)) return EXIT_FAILURE;
+            const auto lines = output.readAll().split('\n');
+            for (const auto* expected : {"https://localhost:443", "socks5h://localhost:1080", "http://localhost:80", "socks4a://localhost:1081"})
+                if (!lines.contains(QByteArray(expected))) return fail("AUTO changed a protocol");
+        }
+        {
+        Controller probes(catalogPath);
         if (!waitForIdle(probes) || !probes.canEdit()) return EXIT_FAILURE;
         if (probes.saveSources("https://example.org/list.txt\ninvalid", true) || probes.busy())
             return fail("Malformed source edit accepted");
@@ -6858,7 +6872,17 @@ int main(int argc, char* argv[])
             return fail("Could not export partial results");
         stalled.close();
         probes.testList(2);
-        return waitForIdle(probes) && probes.testPassed() == 1 && probes.blockedCount() == 1 ? EXIT_SUCCESS : EXIT_FAILURE;
+        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.blockedCount() != 1) return EXIT_FAILURE;
+        }
+        Controller reopened(catalogPath);
+        if (!waitForIdle(reopened) || reopened.verifiedCount() != 1 || !reopened.canExport())
+            return fail("Previous session lost its verified proxy");
+        QFile prior(directory.filePath("previous.txt"));
+        reopened.exportWorking(QUrl::fromLocalFile(prior.fileName()), false);
+        if (!waitForIdle(reopened) || !prior.open(QIODevice::ReadOnly) ||
+            prior.readAll().trimmed() != ("http://127.0.0.1:" + application.arguments().at(2)).toUtf8())
+            return fail("Could not export a previous session's verified proxy");
+        return EXIT_SUCCESS;
     }
     if (argc == 2 && application.arguments().at(1) == "--stress-cuts") {
         QTemporaryDir profile;
@@ -10027,6 +10051,10 @@ int main(int argc, char* argv[])
                 auto* feedEditor = window->findChild<QQuickItem*>("editProxySources");
                 if (!feedEditor || testPanel->mapToScene({}).x() <= feedEditor->mapToScene({}).x() + feedEditor->width())
                     return fail("Proxy test panel is not to the right of the list controls");
+                auto* lastButton = window->findChild<QQuickItem*>("removeAllProxies");
+                if (!lastButton || qAbs(testPanel->mapToScene({0, testPanel->height()}).y() -
+                                       lastButton->mapToScene({0, lastButton->height()}).y()) > 1)
+                    return fail("Test panel bottom does not align with actions");
                 quickWindow->resize(proxySize);
                 for (int zoom : {100, 125, 150}) {
                     preferences.setZoomPercent(zoom);
