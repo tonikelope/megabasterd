@@ -13,6 +13,11 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 cd "$root"
 work=${MB2_WORK_DIR:-"$root/out/macos-$arch"}
 jobs=${MB2_JOBS:-4}
+case "${MB2_LOGIN_KEYCHAIN:-OFF}" in
+    ON) variant="-login-keychain" ;;
+    OFF) variant="" ;;
+    *) echo "MB2_LOGIN_KEYCHAIN must be ON or OFF." >&2; exit 1 ;;
+esac
 [[ $jobs =~ ^[1-9][0-9]*$ ]] || { echo "Invalid job count." >&2; exit 1; }
 for tool in git python3 pkg-config autoconf automake glibtoolize xcrun codesign ditto; do
     command -v "$tool" >/dev/null || { echo "Missing $tool. See README.md." >&2; exit 1; }
@@ -86,7 +91,7 @@ for tool in "$resources"/media/*; do
 done
 codesign --force --deep --sign - --timestamp=none "$app"
 version=$(python -c 'import json; print(json.load(open("vcpkg.json"))["version-string"])')
-name="MegaBasterd2-$version-macOS-$arch.zip"
+name="MegaBasterd2-$version-macOS-$arch$variant.zip"
 mv "$app" "$stage/MegaBasterd2.app"
 ditto -c -k --sequesterRsrc --keepParent "$stage/MegaBasterd2.app" "$stage/$name"
 ditto -x -k "$stage/$name" "$stage/verify"

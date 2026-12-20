@@ -1,6 +1,11 @@
 name: Build macOS
 on:
   workflow_dispatch:
+    inputs:
+      login_keychain:
+        description: Use the login Keychain for an ad hoc build
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,6 +20,7 @@ jobs:
     timeout-minutes: 90
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
+      MB2_LOGIN_KEYCHAIN: ${{ inputs.login_keychain && 'ON' || 'OFF' }}
       MB2_WORK_DIR: ${{ github.workspace }}/out/macos
       VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/out/vcpkg-cache
     steps:
@@ -40,7 +46,7 @@ jobs:
         run: bash build-macos.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: MegaBasterd2-macOS-${{ runner.arch }}
+          name: MegaBasterd2-macOS-${{ runner.arch }}${{ inputs.login_keychain && '-login-keychain' || '' }}
           path: |
             ${{ env.MB2_WORK_DIR }}/*.zip
             ${{ env.MB2_WORK_DIR }}/*.zip.sha256

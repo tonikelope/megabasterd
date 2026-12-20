@@ -238,6 +238,8 @@ In Finder, double-click the ZIP you just built (ending in `-macOS-arm64.zip` or 
 
 The default uses the Data Protection Keychain. An ad hoc signature may lack the access group needed to save credentials. For a local build using the traditional login Keychain, run `MB2_LOGIN_KEYCHAIN=ON bash build-macos.sh`. This uses different access controls and omits the Data Protection device-only accessibility attribute. Each build reads and resets only its selected store. Switching does not migrate or erase existing credentials. Run the normal command again to return to the default.
 
+The manual **Build macOS** workflow offers the same option, off by default. The alternative ZIP and its checksum include `-login-keychain` so both variants can coexist. The workflow uploads build artifacts only. It does not publish releases.
+
 The app has an ad hoc signature and no Apple notarization. Build locally on each target Mac. If macOS refuses to open the app, check the exact warning and [Apple’s distribution guide](https://developer.apple.com/macos/distribution/). Keep system security protections enabled.
 
 <details>
