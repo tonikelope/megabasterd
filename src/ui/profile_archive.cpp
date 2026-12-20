@@ -213,6 +213,13 @@ QByteArray readFile(const QString& path) {
 }
 
 void mergeProxies(const Snapshot& current, Snapshot& incoming, const QDir& stage) {
+    // Never install a password for a discarded entry. Local secrets are restored below.
+    const auto discardPassword = [&](const QString& name) {
+        auto it = incoming.secrets.find(name);
+        if (it == incoming.secrets.end()) return;
+        it.value().fill(0);
+        incoming.secrets.erase(it);
+    };
     const QString dbName = "smartproxy.sqlite3", feedName = dbName + ".sources.json";
     const auto target = stage.filePath(dbName);
     const auto from = stage.filePath("incoming.sqlite3");
@@ -230,6 +237,17 @@ void mergeProxies(const Snapshot& current, Snapshot& incoming, const QDir& stage
             require(sqlite3_step(attach.get()) == SQLITE_DONE);
             attach.reset();
             sql::Transaction transaction(db.get());
+            {
+                auto skipped = sql::prepare(db.get(), R"sql(
+                    SELECT r.vault_id FROM restored.proxies AS r
+                    WHERE r.vault_id IS NOT NULL AND
+                          (r.state != 1 OR EXISTS (SELECT 1 FROM main.proxies AS p WHERE p.uri=r.uri))
+                )sql");
+                int step;
+                while ((step = sqlite3_step(skipped.get())) == SQLITE_ROW)
+                    discardPassword("proxy:" + QString::fromStdString(sql::readText(skipped.get(), 0)));
+                require(step == SQLITE_DONE);
+            }
             sql::execute(db.get(), R"sql(
                 INSERT INTO main.proxies(uri,vault_id,state)
                 SELECT uri,vault_id,state FROM restored.proxies WHERE state=1
@@ -283,10 +301,14 @@ void mergeProxies(const Snapshot& current, Snapshot& incoming, const QDir& stage
             names.append(existing.value(id).toMap().value("name").toString());
         }
         for (const auto& id : combined.value("ids").toStringList()) {
-            if (ids.contains(id)) continue;
+            if (ids.contains(id)) {
+                discardPassword("routes:" + id);
+                continue;
+            }
             const auto name = combined.value(id).toMap().value("name").toString();
             if (names.contains(name)) {
                 if (combined.value("selected").toString() == id) combined.setValue("selected", ids.at(names.indexOf(name)));
+                discardPassword("routes:" + id);
                 combined.remove(id);
             } else {
                 ids.append(id);
@@ -443,6 +465,48 @@ bool selfTest(const QString& fixtures) {
         Snapshot roundTrip;
         loadArchive(request, roundTrip);
         require(roundTrip.secrets == source.secrets);
+        // A shared URI and a shared profile name must not import discarded passwords.
+        {
+            QTemporaryDir directory;
+            require(directory.isValid());
+            QDir stage(directory.path());
+            Snapshot existing, imported;
+            existing.files = local.files;
+            imported.files = source.files;
+            const QString duplicate(32, 'b'), fresh(32, 'c'), retained(32, 'd');
+            const auto database = stage.filePath("fixture.sqlite3");
+            require(sealed::commit(database, imported.files.value("smartproxy.sqlite3")));
+            {
+                auto db = sql::open(QFileInfo(database).filesystemFilePath());
+                sql::execute(db.get(), R"sql(
+                    UPDATE proxies SET vault_id=CASE WHEN uri LIKE '%:1002'
+                        THEN 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+                        ELSE 'cccccccccccccccccccccccccccccccc' END;
+                )sql");
+            }
+            checkDatabase(database);
+            imported.files.insert("smartproxy.sqlite3", readFile(database));
+            const auto profiles = [&](const QString& file, const QStringList& ids) {
+                QSettings config(stage.filePath(file), QSettings::IniFormat);
+                config.setValue("ids", ids);
+                for (const auto& id : ids)
+                    config.setValue(id, QVariantMap{{"name", id == fresh ? "new" : "same"}, {"auth", true}});
+                config.sync();
+                return readFile(config.fileName());
+            };
+            existing.files.insert("network.ini", profiles("local.ini", {retained}));
+            imported.files.insert("network.ini", profiles("saved.ini", {duplicate, fresh}));
+            for (const auto& prefix : {QStringLiteral("proxy:"), QStringLiteral("routes:")}) {
+                existing.secrets.insert(prefix + retained, "local");
+                imported.secrets.insert(prefix + duplicate, "discard");
+                imported.secrets.insert(prefix + fresh, "new");
+            }
+            mergeProxies(existing, imported, stage);
+            for (const auto& prefix : {QStringLiteral("proxy:"), QStringLiteral("routes:")})
+                require(!imported.secrets.contains(prefix + duplicate) &&
+                        imported.secrets.value(prefix + retained) == "local" &&
+                        imported.secrets.value(prefix + fresh) == "new");
+        }
         restore(request, root, prefs, local, false);
         require(readFile(root.filePath("accounts.ids")) == "synthetic-profile" &&
                 prefs.value("desktop/zoom").toInt() == 125 && smartproxy::ProxyCatalog(path).entries().size() == 3);
