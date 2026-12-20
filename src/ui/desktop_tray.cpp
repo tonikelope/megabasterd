@@ -14,6 +14,9 @@
 #include <algorithm>
 #include <QSystemTrayIcon>
 #include <QWindow>
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+#endif
 
 namespace mb2::desktop {
 namespace {
@@ -178,8 +181,7 @@ void DesktopTray::setEnabled(bool enabled)
     }
     tray_->show();
 #ifdef Q_OS_WIN
-    // Windows does not forward tooltip events to QSystemTrayIcon.
-    hover_->start();
+    qGuiApp->installNativeEventFilter(this);
 #endif
 }
 
@@ -253,6 +255,27 @@ void DesktopTray::inspectHover(const QPoint& cursor, const QRect& icon)
     }
 }
 
+#ifdef Q_OS_WIN
+bool DesktopTray::nativeEventFilter(const QByteArray&, void* message, qintptr*)
+{
+    // Qt 6.10 qwindowssystemtrayicon.cpp registers WM_APP + 101 for its tray window.
+    // Explorer can report the overflow arrow as the rectangle of a hidden icon.
+    // Only a shell mouse notification for our Qt tray window can start a hover.
+    const auto& msg = *static_cast<MSG*>(message);
+    if (msg.message != WM_APP + 101 || LOWORD(msg.lParam) != WM_MOUSEMOVE ||
+        !tray_ || !tray_->isVisible()) return false;
+    wchar_t name[256]{};
+    if (!GetClassNameW(msg.hwnd, name, 256) ||
+        !QString::fromWCharArray(name).contains(QStringLiteral("TrayIconMessageWindowClass"))) return false;
+    const auto icon = tray_->geometry();
+    if (icon.contains(QCursor::pos())) {
+        notifiedIcon_ = icon;
+        if (!hover_->isActive()) hover_->start();
+    }
+    return false;
+}
+#endif
+
 void DesktopTray::createTray()
 {
     hover_ = new QTimer(this);
@@ -260,7 +283,16 @@ void DesktopTray::createTray()
     connect(hover_, &QTimer::timeout, this, [this] {
         if (!tray_ || !tray_->isVisible() || !window_) return;
         const auto cursor = QCursor::pos();
-        inspectHover(cursor, tray_->geometry());
+        const auto icon = tray_->geometry();
+#ifdef Q_OS_WIN
+        if (icon != notifiedIcon_ || !icon.contains(cursor)) {
+            hover_->stop();
+            notifiedIcon_ = {};
+            inspectHover(cursor, {});
+            return;
+        }
+#endif
+        inspectHover(cursor, icon);
     });
     menu_ = std::make_unique<QMenu>();
     QAction* show = menu_->addAction(tr("Show"));
