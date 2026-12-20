@@ -411,7 +411,7 @@ if(BUILD_TESTING)
     else()
         set_tests_properties(desktop.tray PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     endif()
-    list(APPEND desktop_tests desktop.tray)
+    list(APPEND desktop_tests desktop.tray desktop.profile_backup)
     if(TARGET Qt6::QOffscreenIntegrationPlugin)
         set_property(TEST ${desktop_tests} APPEND PROPERTY ENVIRONMENT
             "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt6::QOffscreenIntegrationPlugin>")

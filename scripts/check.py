@@ -18,9 +18,10 @@ LAYERS = {
     "full": (),
 }
 PATTERNS = {
-    "ui": r"desktop\.(smoke|i18n\.es|tray|catalogs)",
+    "ui": r"desktop\.(smoke|i18n\.es|tray|catalogs|profile_backup)",
     "uploads": r"desktop\.queue\.native|core\.slot_budget|sdk\.account|persistence\.history",
-    "network": r"(smartproxy|sdk|core|megacrypter)\..*|desktop\.download\.waits",
+    "network": (r"(smartproxy|sdk|core|megacrypter)\..*|"
+                r"desktop\.(download\.waits|proxy_list|general_proxy|legacy_file|streaming|dlc|automation|release)"),
     "stress": r"desktop\.split\.stress|core\.slot_budget|smartproxy\.policy|persistence\.history",
     "full": ".*",
 }
@@ -107,9 +108,9 @@ def main():
     if "uploads" in selected:
         required.update(PATTERNS["uploads"].replace("\\", "").split("|"))
     if "ui" in selected:
-        required.update(("desktop.smoke", "desktop.i18n.es", "desktop.tray", "desktop.catalogs"))
+        required.update(("desktop.smoke", "desktop.i18n.es", "desktop.tray", "desktop.catalogs", "desktop.profile_backup"))
     if "network" in selected:
-        required.update(("smartproxy.policy", "sdk.download_ranges", "megacrypter.protocol"))
+        required.update(("smartproxy.policy", "sdk.download_ranges", "megacrypter.protocol", "desktop.legacy_file"))
     if required - names:
         parser.error("Missing configured tests: " + ", ".join(sorted(required - names)))
     env = os.environ.copy()

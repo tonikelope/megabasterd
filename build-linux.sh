@@ -69,7 +69,7 @@ with tempfile.TemporaryDirectory(dir=report.parent, prefix="ui-check-") as captu
     subprocess.run(["ctest", "--test-dir", report.parent, "--output-on-failure",
                     "--no-tests=error", "--output-junit", report], env=env, check=True)
 suite = ET.parse(report)
-expected = {"desktop.smoke", "desktop.i18n.es", "desktop.catalogs", "desktop.download.waits", "megacrypter.protocol"}
+expected = {"desktop.profile_backup", "desktop.legacy_file", "desktop.smoke", "desktop.i18n.es", "desktop.catalogs", "desktop.download.waits", "megacrypter.protocol"}
 if sys.argv[2] == "ON":
     expected.update({"desktop.queue.native", "platform.credentials.native"})
 missing = expected.difference(t.get("name") for t in suite.iter("testcase") if t.get("status") == "run")

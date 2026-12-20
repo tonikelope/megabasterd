@@ -112,7 +112,7 @@ def compile_and_test(work, jobs, python, qt):
     passed = {case.get("name") for case in suite.iter("testcase") if case.get("status") == "run"}
     mandatory = {"core.slot_budget", "desktop.smoke", "desktop.catalogs", "smartproxy.sdk_bridge",
                  "platform.credentials.native", "desktop.automation", "desktop.queue.native", "desktop.download.waits",
-                 "megacrypter.protocol"}
+                 "desktop.profile_backup", "desktop.legacy_file", "megacrypter.protocol"}
     require(not mandatory - passed, f"Missing or skipped tests: {sorted(mandatory - passed)}")
     require(not list(suite.iter("skipped")), "A test was skipped. Check tests.xml before packaging.")
     return build
