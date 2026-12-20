@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Sự lựa chọn rõ ràng</translation>
+            <translation>Bỏ chọn</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Cài đặt được áp dụng. Chuyển chuyển hoạt động giữ kết nối hiện tại của họ.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Kiểm tra hồ sơ, thông tin và cửa hàng thông tin.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Trang web này sẽ nhận được thẻ nhận dạng phiên (SID) của bất kỳ tài khoản MEGA nào bạn chọn để tải xuống hoặc phát trực tuyến. Nó có thể sử dụng phiên và hạn chế của bạn. Chỉ cho phép một trang web mà bạn tin tưởng. Giấy phép kéo dài cho đến khi bị hủy bỏ. Việc hủy bỏ sự cho phép không thể vô hiệu hóa một SID đã gửi.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Cho phép SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Được sử dụng để tải xuống và phát trực tuyến từ MEGA và các tên miền được ủy quyền của MegaCrypter.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Bỏ chọn</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Chọn chuyển giao đã hoàn thành trong lịch sử tải</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Sao chép</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Sao chép các liên kết công cộng có sẵn. Dữ liệu riêng tư vẫn là riêng tư.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Nhập mật khẩu lại để chỉnh sửa hồ sơ</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Proxy chung</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Kết nối trực tiếp</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Tất cả</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Tải xuống</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, danh sách đại diện và các dịch vụ khác</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Sử dụng</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Mới</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Đổi chỉnh</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Xoá</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Tên hồ sơ</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Máy chủ / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Người dùng (tùy chọn)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Mật khẩu</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Lưu hồ sơ</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Hồ sơ được lưu lại. Nhấp vào ứng dụng để chuyển đổi hồ sơ.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Khi được bật, SmartProxy có ưu tiên cho tải xuống và phát trực tuyến.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Giấy phép · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Việc tải xuống và phát trực tuyến chỉ sử dụng tài khoản được chọn cho MEGA và các tên miền được ủy quyền. Các liên kết khác của MegaCrypter vẫn ẩn danh.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Xem lại…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Tôi không thể giữ lại giấy phép này.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Thu hồi</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Nhập văn bản có chứa các liên kết MEGA hoặc MegaCrypter. Mỗi video đều có liên kết người chơi. Các tập tin .part có số được kết nối tự động.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Cổng</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Bộ đệm (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Chỉ có ẩn danh)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Dừng phát trực tuyến</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Bắt đầu phát trực tuyến</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Đang kiểm tra liên kết…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Sao chép liên kết</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Bộ đệm</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Phát trực tuyến</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Khác</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Xóa tệp tạm</translation>
         </message>
@@ -1650,6 +1818,14 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>Kiểm tra danh sách SmartProxy</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Số lượt kiểm tra đồng thời (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Tiếp tục sau khi hết hạn mức</translation>
@@ -3511,6 +3687,13 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Lỗi đọc. Hãy mở lại liên kết.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Không thể tải thông tin ủy quyền. Mở khóa cửa hàng chứng chỉ hệ thống và thử lại.</translation>
         </message>
     </context>
 </TS>

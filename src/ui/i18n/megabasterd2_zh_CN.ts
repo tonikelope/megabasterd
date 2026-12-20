@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>清晰的选择</translation>
+            <translation>清除选择</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>设置应用. 活跃的转移保持了当前的连接.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>查看个人资料,凭证和凭证商店.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>本网站将收到您选择下载或流媒体的任何MEGA帐户的会话识别符 (SID). 它可以用你的会议和配额. 只有一个你信任的网站. 许可可延续到撤销. 撤销许可不能废除已发送的SID.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>授权 SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>用于从MEGA和授权MegaCrypter域下载和流媒体.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>清除选择</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>在加载历史中选择已完成的转移</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>复制</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>复制可用的公共链接. 隐私档案仍然是隐私的.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>再次输入密码来编辑个人资料</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>通用代理</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>直接连接</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>全部</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>下载</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub、mail.tm、代理列表和其他服务</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>应用</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>新建</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>编辑</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>配置名称</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>服务器 / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>用户（可选）</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>密码</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>保存配置</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>保存了个人资料. 单击申请,以切换个人资料.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>当启用时,SmartProxy优先考虑下载和流媒体.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>许可证 · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>仅使用MEGA和授权域名的选定的帐户进行下载和流媒体. 其他MegaCrypter链接仍然匿名.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>查看…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>我不能保留这个许可.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>撤销</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>粘贴包含MEGA或MegaCrypter链接的文本. 每个视频都得到一个播放器链接. 编号的 .part文件是自动连接的.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>端口</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>缓冲区 (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (仅匿名)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>停止串流</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>开始串流</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>正在检查链接…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>复制链接</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>缓冲区</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>串流</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>其他</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>清理临时文件</translation>
         </message>
@@ -1650,6 +1818,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>测试 SmartProxy 列表</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>并行测试数 (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>用尽配额后恢复</translation>
@@ -3511,6 +3687,13 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>读取失败。请重新打开链接。</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>无法加载代理身份证. 解锁系统证书存储器,再试一次.</translation>
         </message>
     </context>
 </TS>

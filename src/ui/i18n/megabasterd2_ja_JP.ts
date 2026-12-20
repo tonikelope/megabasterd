@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>明確な選択</translation>
+            <translation>選択を解除</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>設定が適用される アクティブ転送は 現在の接続を維持します</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>プロフィール,証明書,証明書店をチェック</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>このサイトはダウンロードまたはストリーミングのために選択したMEGAアカウントのセッション識別子 (SID) を受信します. あなたのセッションと配当が 役に立つかもしれない 信頼するサイトにのみ許可する 許可は撤回されるまで有効です 許可を取り消すことは,既に送信された SID を無効にすることはできません.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>許可 SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>MEGAおよび許可された MegaCrypter ドメインからダウンロードおよびストリーミングに使用されます.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>選択を解除</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>読み込み履歴で完了した転送を選択する</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>コピー</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>公開リンクをコピーする プライベートファイルはプライベートのままです</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>プロフィールを編集するにはパスワードを再び入力します</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>全般プロキシ</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>直接接続</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>すべて</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>ダウンロード</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub,mail.tm,プロキシリストその他のサービス</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>適用する</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>新規</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>編集する</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>プロファイル名</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>サーバー / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>ユーザー名（任意）</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>パスワード</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>プロファイルを保存</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>プロフィール保存 プロフィール交換するには,応募をクリックしてください.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>有効な場合、ダウンロードとストリーミングには SmartProxy が優先されます。</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>許可 · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>ダウンロードおよびストリーミングは,MEGAおよび許可されたドメインのみに選択されたアカウントを使用します. 他のMegaCrypterリンクは匿名のままです</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>確認…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>この許可を保存できなかった</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>取り消す</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>MEGA または MegaCrypter リンクを含むテキストをペーストする. 各ビデオにはプレイヤーのリンクがあります 番号付きの .part ファイルは自動的に接続されます.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>ポート</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>バッファ (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (匿名のみ)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>ストリーミングを停止</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>ストリーミングを開始</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>リンクを確認中…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>リンクをコピー</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>バッファ</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>ストリーミング</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>その他</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>一時ファイルを削除</translation>
         </message>
@@ -1650,6 +1818,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>SmartProxy リストをテスト</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>同時テスト数 (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>転送量の上限到達後の再開</translation>
@@ -3511,6 +3687,13 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>読み取りエラーです。リンクを開き直してください。</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>代理の認証は 読み込めない システム認証を開封して 再試してください</translation>
         </message>
     </context>
 </TS>

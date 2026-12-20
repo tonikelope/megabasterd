@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Klar valg</translation>
+            <translation>Fjern markering</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Innstillinger som er brukt. Aktive overføringer opprettholder sin nåværende tilkobling.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Sjekk profilen, legitimasjonene og legitimasjonsbutikken.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Dette nettstedet vil motta sesjonsidentifikatoren (SID) for enhver MEGA-konto du velger for nedlasting eller streaming. Det kan bruke din sesjon og kvot. Kun godkjenne et nettsted du stoler på. Tillatelse varer til tilbakekalt. Å tilbakekalle tillatelse kan ikke gjøre en allerede sendt SID ugyldig.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Tillat SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Brukes for nedlasting og streaming fra MEGA og autoriserte MegaCrypter domener.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Fjern markering</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Velg fullførte overførsler i lastet historie</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopier</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Kopier tilgjengelige offentlige lenker. Private filer forblir private.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Skriv inn passordet igjen for å redigere profilen</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Generell proxy</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Direkte tilkobling</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Alle</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Nedlastinger</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, proxylister og andre tjenester</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Anvendelse</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Ny</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Redigere</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Fjern</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Profilnavn</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Server / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Bruker (valgfritt)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Passord</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Lagre profil</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Profil lagret. Klikk Påfør for å skifte profiler.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Når SmartProxy er aktivert, har det prioritet for nedlasting og streaming.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Tillatelser · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Nedlastinger og streaming bruker kun den valgte kontoen for MEGA og autoriserte domener. Andre MegaCrypters lenker forblir anonyme.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Se gjennom…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Kan ikke spare denne tillatelsen.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Trekk tilbake</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Legg inn tekst som inneholder MEGA- eller MegaCrypter- lenker. Hver video får en link til spilleren. Nummerte .part-filer blir automatisk koblet sammen.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Port</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Buffer (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Bare anonymt)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Stopp strømming</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Start strømming</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Kontrollerer lenker…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Kopier lenke</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Buffer</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Strømming</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Annet</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Slett midlertidige filer</translation>
         </message>
@@ -1650,6 +1818,14 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>Test SmartProxy-listen</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Samtidige tester (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Fortsett når kvoten er brukt opp</translation>
@@ -3511,6 +3687,13 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Lesefeil. Åpne lenken på nytt.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Jeg kan ikke laste inn proxy-opplysninger. Å låse opp systemopplysningsbutikken og prøve igjen.</translation>
         </message>
     </context>
 </TS>

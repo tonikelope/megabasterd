@@ -34,4 +34,11 @@ for code, path in paths.items():
         reference = set(translations)
     assert reference == translations.keys(), (code, reference.symmetric_difference(translations.keys()))
     assert translations["QueueView", "Downloads"] != translations["QueueView", "Uploads"]
+main = (ui / "Main.qml").read_text(encoding="utf-8")
+assert "netText(" not in main
+for source in re.findall(r'qsTr\("([^"\\\\]+)"', main):
+    assert ("Main", source) in reference, source
+for key in (("ProxyPage", "Test SmartProxy list"), ("ProxyPage", "Parallel tests (1–100)"),
+            ("QObject", "Cannot load proxy credentials. Unlock the system credential store and retry.")):
+    assert key in reference, key
 print(f"{len(codes)} languages, {len(reference)} messages per translation, all placeholders preserved")

@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Nyilvános kiválasztás</translation>
+            <translation>Kijelölés törlése</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>A beállítások alkalmazása. Az aktív átvitel fenntartja a jelenlegi kapcsolatot.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Ellenőrizze a profilot, a hitelesítő adatait és a hitelesítési raktárt.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Ez a webhely megkapja a letöltésekhez vagy streaminghez kiválasztott bármely MEGA fiók ülés azonosítóját (SID-jét). Szükséges lenne a találkozóra és a kvótára. Csak egy megbízható oldalt engedélyezz. Az engedély visszavonásra tart. Az engedély visszavonása nem érvényteleníti a már elküldött SID-t.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Engedélyezés SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Letöltéshez és streameléshez a MEGA és az engedélyezett MegaCrypter domainek esetén.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Kijelölés törlése</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Válassza ki a betöltött adatforgalmat</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Másolás</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Képzeld a nyilvános linkeket. A privát akták továbbra is privátak.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Ismét adja be a jelszót a profil szerkesztéséhez</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Általános proxy</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Közvetlen kapcsolat</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Mind</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Letöltések</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, proxy listák és egyéb szolgáltatások</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Be kell alkalmazni</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Új</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Szerkesztés</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Eltávolítás</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Profilnév</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Kiszolgáló / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Felhasználó (opcionális)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Jelszó</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Profil mentése</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>A profil mentett. Kattintson A profilok átváltására a Felkeresésre.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Ha engedélyezett, a SmartProxy elsőbbséget kap a letöltésekhez és a streaminghez.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Az engedélyek · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>A letöltések és a streaming csak a kiválasztott MEGA és az engedélyezett domain-ok fiókját használja. A többi MegaCrypter link névtelen marad.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Áttekintés…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Nem menthettem meg ezt a engedélyt.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Visszavonás</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>A MEGA vagy a MegaCrypter hivatkozásokat tartalmazó szöveget tekints. Minden videónak van egy lejátszó linkje. A .part fájlokat automatikusan csatlakoztatják.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Port</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Puffer (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Csak névtelen)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Streamelés leállítása</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Streamelés indítása</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Hivatkozások ellenőrzése…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Hivatkozás másolása</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Puffer</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Streamelés</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Egyéb</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Ideiglenes fájlok törlése</translation>
         </message>
@@ -1650,6 +1818,14 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>SmartProxy-lista tesztelése</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Párhuzamos tesztek (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Folytatás a kvóta kimerülése után</translation>
@@ -3511,6 +3687,13 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Olvasási hiba. Nyissa meg újra a hivatkozást.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Nem tölthetem be a megbízó hitelesítő adatait. Nyissa le a rendszer hitelesítési raktárát, és próbáld meg újra.</translation>
         </message>
     </context>
 </TS>

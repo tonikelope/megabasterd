@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Seleção clara</translation>
+            <translation>Limpar seleção</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Configurações aplicadas. As transferências ativas mantêm a sua conexão atual.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Verifique o perfil, as credenciais e a loja de credenciais.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Este site receberá o identificador de sessão (SID) de qualquer conta MEGA que você selecione para downloads ou streaming. Podia servir a sua sessão e a sua quota. Apenas autorize um site em que confia. A permissão dura até ser revogada. A revogação da autorização não pode invalidar um SID já enviado.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Autorizar SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Usado para downloads e streaming a partir de MEGA e domínios autorizados MegaCrypter.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Limpar seleção</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Selecionar transferências concluídas no histórico de carregamento</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copiar</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Copiar os links públicos disponíveis. Os ficheiros privados permanecem privados.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Digite a senha novamente para editar o perfil</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Proxy geral</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Conexão direta</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Todos</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Downloads</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, listas de proxy e outros serviços</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Aplicar</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Novo</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Edição</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Remover</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Nome do perfil</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Servidor / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Usuário (opcional)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Senha</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Salvar perfil</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Perfil guardado. Clique em Aplicar para alterar perfis.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Quando habilitado, o SmartProxy tem prioridade para downloads e streaming.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Permissões · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Downloads e streaming usam a conta selecionada para MEGA e domínios autorizados apenas. Outros links do MegaCrypter permanecem anônimos.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Revisar…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Não podia guardar esta permissão.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Revogar</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Colocar texto contendo links MEGA ou MegaCrypter. Cada vídeo recebe um link para o reproductor. Os arquivos .part numerados são conectados automaticamente.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Porta</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Buffer (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Só anônimo .)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Parar transmissão</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Iniciar transmissão</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Verificando links…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Copiar link</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Buffer</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Transmissão</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Outros</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Limpar arquivos temporários</translation>
         </message>
@@ -1650,6 +1818,14 @@ Para usar o MegaBasterd2, você deve cumprir os Termos de Serviço do MEGA.</tra
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>Testar lista do SmartProxy</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Testes simultâneos (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Retomada após esgotar a cota</translation>
@@ -3511,6 +3687,13 @@ Para usar o MegaBasterd2, você deve cumprir os Termos de Serviço do MEGA.</tra
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Erro de leitura. Abra o link novamente.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Não consigo carregar as credenciais do proxy. Desbloqueie a loja de credenciais do sistema e tente novamente.</translation>
         </message>
     </context>
 </TS>

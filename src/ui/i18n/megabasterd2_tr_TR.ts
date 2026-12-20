@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Açık seçim</translation>
+            <translation>Seçimi temizle</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Ayarlar uygulanmış. Aktif transferler mevcut bağlantısını koruyor.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Profili, kimliklerini ve kimliklerini kontrol et.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Bu site, indirme veya akış için seçtiğiniz herhangi bir MEGA hesabının oturum kimliğini (SID) alacaktır. Sessiyonunuzu ve kvotalarınızı kullanabilirsiniz. Sadece güvendiğin bir siteyi onayla. İzin, iptal edilene kadar geçerlidir. İzin iptal edilmesi zaten gönderilen bir SID'yi geçersiz kılamaz.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>İzin ver SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>MEGA ve yetkili MegaCrypter alanlarından indirme ve akış için kullanılır.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Seçimi temizle</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Yüklenmiş geçmişte tamamlanmış transferleri seçin</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopyala</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Kullanılabilir kamu bağlantılarını kopyalayın. Özel dosyalar gizli kalır.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Profili düzenlemek için parolayı tekrar girin</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Genel proxy</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Doğrudan bağlantı</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Tümü</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>İndirmeler</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, proxy listeleri ve diğer hizmetler</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Uygulama</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Yeni</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Düzenle</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Kaldır</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Profil adı</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Sunucu / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Kullanıcı (isteğe bağlı)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Parola</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Profili kaydet</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Profil kaydedildi. Profil değiştirmek için başvuruya tıklayın.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Bu etkinleştirildiğinde, SmartProxy, indirme ve akış için öncelik verir.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>İzinler · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>İndirmeler ve akış yalnızca MEGA ve yetkili alanlar için seçilen hesabı kullanır. Diğer MegaCrypter bağlantıları anonim kalır.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>İncele…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Bu iznimi saklayamadım.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>İzni iptal et</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>MEGA veya MegaCrypter bağlantıları içeren metni yapıştır. Her videoda bir oyuncu bağlantısı var. Numaralı .part dosyaları otomatik olarak eklenir.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Bağlantı noktası</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Arabellek (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Sadece anonim)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Akışı durdur</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Akışı başlat</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Bağlantılar kontrol ediliyor…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Bağlantıyı kopyala</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Arabellek</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Akış</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Diğer</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Geçici dosyaları sil</translation>
         </message>
@@ -1650,6 +1818,14 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>SmartProxy listesini test et</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Eşzamanlı testler (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Kota dolduktan sonra devam etme</translation>
@@ -3511,6 +3687,13 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Okuma hatası. Bağlantıyı yeniden açın.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Vekil kimliklerini yükleyemiyorum. Sistem kimliklerini aç ve tekrar dene.</translation>
         </message>
     </context>
 </TS>

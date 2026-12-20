@@ -40,7 +40,7 @@ public:
         dark_ = dark;
         streaming_ = readers >= 0;
         resize(372, streaming_ ? 218 : 168);
-        rows_[2] = {QStringLiteral("Streaming"), QString::number(readers), QStringLiteral("ON"),
+        rows_[2] = {QCoreApplication::translate("Main", "Streaming"), QString::number(readers), QStringLiteral("✓"),
                     QColor(dark ? "#ffb56a" : "#a65300")};
         rows_[0] = {QCoreApplication::translate("QueueView", "Downloads"), QString::number(downloads), downSpeed,
                     QColor(dark ? "#51d9c2" : "#00756c")};
@@ -180,9 +180,6 @@ void DesktopTray::setEnabled(bool enabled)
         createTray();
     }
     tray_->show();
-#ifdef Q_OS_WIN
-    qGuiApp->installNativeEventFilter(this);
-#endif
 }
 
 void DesktopTray::updateActivity(int downloads, const QString& downSpeed, int uploads, const QString& upSpeed, int readers)
@@ -191,7 +188,7 @@ void DesktopTray::updateActivity(int downloads, const QString& downSpeed, int up
         .arg(QGuiApplication::applicationVersion(), QCoreApplication::translate("QueueView", "Downloads"),
              QString::number(downloads), downSpeed, QCoreApplication::translate("QueueView", "Uploads"),
              QString::number(uploads), upSpeed);
-    if (readers >= 0) text += QStringLiteral("\n▶ Streaming  %1  /  ON").arg(readers);
+    if (readers >= 0) text += QStringLiteral("\n▶ %1  %2  /  ✓").arg(QCoreApplication::translate("Main", "Streaming")).arg(readers);
     readers_ = readers;
     if (text == tooltip_) return;
     tooltip_ = text;
@@ -278,6 +275,9 @@ bool DesktopTray::nativeEventFilter(const QByteArray&, void* message, qintptr*)
 
 void DesktopTray::createTray()
 {
+#ifdef Q_OS_WIN
+    qGuiApp->installNativeEventFilter(this);
+#endif
     hover_ = new QTimer(this);
     hover_->setInterval(240);
     connect(hover_, &QTimer::timeout, this, [this] {

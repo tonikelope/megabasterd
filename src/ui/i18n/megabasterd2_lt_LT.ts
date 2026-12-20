@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Atranka</translation>
+            <translation>Atšaukti pasirinkimą</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Įgyvendinti nustatymus. Aktyvūs transliacijos išlaiko dabartinį ryšį.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Patikrinkite profilį, tapatybę ir tapatybės saugyklą.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Ši svetainė gaus sesijos identifikatorią (SID) bet kokio MEGA paskyros, kurį pasirinkėte atsisiųsti ar transliuoti. Jis galėtų pasinaudoti tavo sesija ir kvotu. Galite leisti tik tik tikėdamiesi tinklalapyje. Leidimas galioja iki panaikinimo. Atšaukimas leidimo negali panaikinti jau išsiųstą SID.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Leisti SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Naudojama atsisiuntimui ir transliacijai iš MEGA ir leidžiamų MegaCrypter domenų.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Atšaukti pasirinkimą</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Pasirinkti užpildytus pervedimus užkrovimo istorijoje</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopijuoti</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Kopiruokite prieinamą viešą nuorodą. Privati dokumentai lieka privati.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Įveskite slaptažodį, kad galite iš dalies pakeisti profilį</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Bendras tarpinis serveris</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Tiesioginis ryšys</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Visi</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Atsisiuntimai</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, proxy sąrašai ir kitos paslaugos</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Paskambinti</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Naujas</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Paskaityti</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Pašalinti</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Profilio pavadinimas</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Serveris / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Naudotojas (nebūtina)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Slaptažodis</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Išsaugoti profilį</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Paslėpta profilas. Paspauskite Paslaikyti, kad keitytumėte profilius.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Kai įjungtas, "SmartProxy" turi pirmenybę atsisiųsti ir transliuoti.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Leidimai · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Atsisiųsti ir srautas naudoja pasirinktą MEGA ir įgaliotų domenų paskyrą. Kiti "MegaCrypter" ryšiai lieka anonimiški.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Peržiūrėti…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Negaliu išsaugoti šio leidimo.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Atšaukti</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Įdėkite tekstą, kuriame yra "MEGA" arba "MegaCrypter" nuorodos. Kiekvienam vaizdo įrašui pateikiamas žaidėjo nuorodas. Numeruoti .part failai automatiškai jungti.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Prievadas</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Buferis (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Tik anonimiški)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Stabdyti transliaciją</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Pradėti transliaciją</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Tikrinamos nuorodos…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Kopijuoti nuorodą</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Buferis</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Transliacija</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Kita</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Pašalinti laikinuosius failus</translation>
         </message>
@@ -1650,6 +1818,14 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>Tikrinti SmartProxy sąrašą</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Lygiagretūs testai (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Tęsimas išnaudojus kvotą</translation>
@@ -3511,6 +3687,13 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Skaitymo klaida. Vėl atverkite nuorodą.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Negaliu įkrauti proxy duomenų. Atsiskiltink sistemos akreditacijos saugyklą ir bandyk dar kartą.</translation>
         </message>
     </context>
 </TS>

@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Taghadh soilleir</translation>
+            <translation>Glan an taghadh</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Sgrìobhainnean air an cur an gnìomh. Bidh gluasad gnìomhach a 'cumail an ceangal gnàthach aca.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Thoir sùil air am pròifil, teisteanasan agus stòr teisteanasan.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Gheibh an làrach seo aithneachadh seisean (SID) de cunntas MEGA sam bith a thagh thu airson luchdachadh sìos no sruthadh. Dh'fhaodadh e do seisean agus do chuóta a chleachdadh. Dìreach ceadaich làrach a tha thu a 'creidsinn. Tha cead a 'cumail fad gus an tèid a tharraing dheth. Chan urrainn dha cead a thoirt air falbh a bhith a 'cur às do SID a chaidh a chuir seachad.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Ceadaich SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Air a chleachdadh airson luchdachadh a-nuas agus sruthadh bho MEGA agus ùghdarraichte MegaCrypter raointean.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Glan an taghadh</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Tagh air ais air a chrìochnachadh ann an eachdraidh luchdachadh</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Dèan lethbhreac</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Clàraich ceanglaichean poblach rim faighinn. Bidh faidhlichean prìobhaideach a 'fuireach prìobhaideach.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Cuir am facal-faire a-steach a-rithist gus am pròifil a dheasachadh</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Progsaidh coitcheann</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Ceangal dìreach</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Na h-uile</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Luchdaidhean a-nuas</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, liostaichean proxy agus seirbheisean eile</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Cuir a-steach</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Ùr</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Dèan deasachadh</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Thoir air falbh</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Ainm na pròifil</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Frithealaiche / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Cleachdaiche (roghainneil)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Facal-faire</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Sàbhail a’ phròifil</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Profile air a shàbhaladh. Cliog air Cuir a-steach gus pròifilean atharrachadh.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Nuair a tha e air a ghnìomhachadh, bidh SmartProxy a 'gabhail prìomhachas airson luchdachadh a-nuas agus sruthadh.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Ceadan · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Bidh luchdachadh a-nuas agus sruthadh a 'cleachdadh an cunntas a chaidh a thaghadh airson MEGA agus roinnean ùghdarraichte a-mhàin. Tha ceanglaichean eile MegaCrypter fhathast neo-aithnichte.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Lèirmheas…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Cha b' urrainn dhomh an cead seo a shàbhaladh.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Cùl-ghairm</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Cuir teacsa a tha a 'toirt a-steach ceanglaichean MEGA no MegaCrypter. Tha ceangal cluicheadair aig gach bhidio. Bidh faidhlichean .part air an àireamh a cheangal gu fèin-ghluasadach.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Port</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Bufair (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (A-mhàin neo-aithnichte)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Cuir stad air sruthadh</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Tòisich air sruthadh</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>A’ sgrùdadh cheanglaichean…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Dèan lethbhreac dhen cheangal</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Bufair</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Sruthadh</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Eile</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Sguab às na faidhlichean sealach</translation>
         </message>
@@ -1650,6 +1818,14 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>Feuch liosta SmartProxy</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Deuchainnean aig an aon àm (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Leantainn nuair a bhios an cuota air a chaitheamh</translation>
@@ -3511,6 +3687,13 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Mearachd leughaidh. Fosgail an ceangal a-rithist.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Chan urrainn a luchdachadh a-steach proxy credentials. Fosgail an stòr credential siostam agus ath-feuchainn.</translation>
         </message>
     </context>
 </TS>

@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>தெளிவான தேர்வு</translation>
+            <translation>தேர்வை நீக்கு</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>அமைப்புகள் பயன்படுத்தப்பட்டன. செயலில் உள்ள பரிமாற்றங்கள் தற்போதைய இணைப்பை வைத்திருக்கின்றன.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>சுயவிவரம், சான்றிதழ்கள் மற்றும் சான்றிதழ் கடையை சரிபார்க்கவும்.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>பதிவிறக்கம் அல்லது ஸ்ட்ரீமிங்கிற்காக நீங்கள் தேர்ந்தெடுத்த எந்த MEGA கணக்கின் அமர்வு அடையாளங்காட்டியை (SID) இந்த தளம் பெறுகிறது. அது உங்கள் அமர்வு மற்றும் ஒதுக்கீடு பயன்படுத்த முடியும். நீங்கள் நம்பும் ஒரு தளத்திற்கு மட்டுமே அங்கீகாரம் கொடுங்கள். அனுமதி திரும்பப் பெறப்படும் வரை நீடிக்கும். அனுமதியை திரும்பப் பெறுவது ஏற்கனவே அனுப்பப்பட்ட SID ஐ செல்லாது.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>அனுமதி SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>MEGA மற்றும் அங்கீகரிக்கப்பட்ட MegaCrypter தளங்களிலிருந்து பதிவிறக்கவும் ஸ்ட்ரீமிங் செய்யவும் பயன்படுகிறது.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>தேர்வை நீக்கு</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>ஏற்றுதல் வரலாற்றில் நிறைவு செய்யப்பட்ட இடமாற்றங்களைத் தேர்ந்தெடுக்கவும்</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>நகலெடுக்கவும்</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>கிடைக்கக்கூடிய பொது இணைப்புகளை நகலெடுக்கவும். தனியார் ஆவணங்கள் தனியார்.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>சுயவிவரத்தை திருத்த கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>பொது ப்ராக்ஸி</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>நேரடி இணைப்பு</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>அனைத்தும்</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>பதிவிறக்கங்கள்</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, ப்ராக்ஸி பட்டியல்கள் மற்றும் பிற சேவைகள்</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>விண்ணப்பிக்கவும்</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>புதியது</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>திருத்தவும்</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>அகற்று</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>சுயவிவரப் பெயர்</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>சேவையகம் / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>பயனர் (விருப்பம்)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>கடவுச்சொல்</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>சுயவிவரத்தைச் சேமி</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>சுயவிவரம் சேமிக்கப்பட்டது. சுயவிவரங்களை மாற்றுவதற்கு விண்ணப்பம் என்பதை கிளிக் செய்க.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>இயக்கப்பட்டால், பதிவிறக்கங்களுக்கும் ஸ்ட்ரீமிங்கிற்கும் SmartProxy முன்னுரிமை பெறும்.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>அனுமதிகள் · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>பதிவிறக்கங்களும் ஸ்ட்ரீமிங்கும் MEGA மற்றும் அங்கீகரிக்கப்பட்ட தளங்களுக்கு மட்டுமே தேர்ந்தெடுத்த கணக்கைப் பயன்படுத்தும். பிற MegaCrypter இணைப்புகள் அநாமதேயமாக இருக்கும்.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>மதிப்பாய்வு…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>இந்த அனுமதி காப்பாற்ற முடியவில்லை.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>MEGA அல்லது MegaCrypter இணைப்புகளைக் கொண்ட உரையை ஒட்டவும். ஒவ்வொரு வீடியோவும் ஒரு பிளேயர் இணைப்பைப் பெறுகிறது. எண் கொண்ட .part கோப்புகள் தானாகவே இணைக்கப்படும்.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>துறை</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>இடையகம் (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (அநாமதேய மட்டும்)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>ஸ்ட்ரீமிங்கை நிறுத்து</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>ஸ்ட்ரீமிங்கைத் தொடங்கு</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>இணைப்புகளைச் சரிபார்க்கிறது…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>இணைப்பை நகலெடு</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>இடையகம்</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>ஸ்ட்ரீமிங்</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>மற்றவை</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>தற்காலிகக் கோப்புகளை நீக்கு</translation>
         </message>
@@ -1650,6 +1818,14 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>SmartProxy பட்டியலைச் சோதி</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>ஒரே நேரத்தில் சோதனைகள் (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>ஒதுக்கீடு தீர்ந்த பின் தொடர்தல்</translation>
@@ -3511,6 +3687,13 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>வாசிப்புப் பிழை. இணைப்பை மீண்டும் திறக்கவும்.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>ப்ராக்ஸி சான்றிதழ்களை ஏற்ற முடியாது. கணினி சான்றிதழ்கள் கடை திறந்து மீண்டும் முயற்சி.</translation>
         </message>
     </context>
 </TS>

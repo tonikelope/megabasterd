@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Διαφανής επιλογή</translation>
+            <translation>Αποεπιλογή όλων</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Εφαρμόζονται οι ρυθμίσεις. Οι ενεργές μεταφορές διατηρούν την τρέχουσα σύνδεσή τους.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Ελέγξτε το προφίλ, τα πιστοποιητικά και το κατάστημα πιστοποιητικών.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Αυτός ο ιστότοπος θα λάβει τον αναγνωριστικό συνεδρίασης (SID) κάθε λογαριασμού MEGA που επιλέγετε για λήψη ή ροή. Θα μπορούσε να χρησιμοποιήσει τη συνεδρίαση και την ποσόστωση σας. Απαγορεύστε μόνο μια ιστοσελίδα που εμπιστεύεστε. Η άδεια ισχύει μέχρι την ανάκληση. Η ανάκληση της άδειας δεν μπορεί να ακυρώσει το SID που έχει ήδη αποσταλεί.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Έγκριση SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Χρησιμοποιείται για λήψεις και ρεύμα από MEGA και εξουσιοδοτημένα MegaCrypter τομέα.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Αποεπιλογή όλων</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Επιλέξτε ολοκληρωμένες μεταφορές στο ιστορικό φόρτωσης</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Αντιγραφή</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Αντιγράψτε τις διαθέσιμες δημόσιες συνδέσεις. Τα ιδιωτικά αρχεία παραμένουν ιδιωτικά.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Εισάγετε ξανά το κωδικό πρόσβασης για την επεξεργασία του προφίλ</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Γενικός διακομιστής μεσολάβησης</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Άμεση σύνδεση</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Όλα</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Λήψεις</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, λίστες αντιπροσωπευτικών και άλλες υπηρεσίες</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Εφαρμογή</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Νέο</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Τροποποίηση</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Αφαίρεση</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Όνομα προφίλ</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Διακομιστής / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Χρήστης (προαιρετικά)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Κωδικός πρόσβασης</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Αποθήκευση προφίλ</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Προφίλ αποθηκευμένο. Κάντε κλικ στην αίτηση για να αλλάξετε προφίλ.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Όταν είναι ενεργοποιημένο, το SmartProxy λαμβάνει προτεραιότητα για τις λήψεις και το streaming.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Άδειες · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Οι λήψεις και η ροή χρησιμοποιούν το επιλεγμένο λογαριασμό μόνο για τα MEGA και τα εξουσιοδοτημένα τομέα. Άλλοι σύνδεσμοι MegaCrypter παραμένουν ανώνυμοι.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Έλεγχος…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Δεν μπορούσα να αποθηκεύσω αυτή την άδεια.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Ανάκληση</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Παρέστε κείμενο που περιέχει συνδέσμους MEGA ή MegaCrypter. Κάθε βίντεο έχει σύνδεση με τον παίκτη. Τα αρχεία .part με αριθμούς συνδέονται αυτόματα.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Θύρα</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Μνήμη buffer (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Ανώνυμα μόνο)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Διακοπή ροής</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Έναρξη ροής</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Έλεγχος συνδέσμων…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Αντιγραφή συνδέσμου</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Μνήμη buffer</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Ροή</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Άλλα</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Διαγραφή προσωρινών αρχείων</translation>
         </message>
@@ -1650,6 +1818,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>Έλεγχος λίστας SmartProxy</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Παράλληλες δοκιμές (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Συνέχιση μετά την εξάντληση του ορίου</translation>
@@ -3511,6 +3687,13 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Σφάλμα ανάγνωσης. Ανοίξτε ξανά τον σύνδεσμο.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Δεν μπορώ να φορτώσω ταυτότητες. Ανοίξτε την αποθήκη πιστοποιήσεων του συστήματος και δοκιμάστε ξανά.</translation>
         </message>
     </context>
 </TS>

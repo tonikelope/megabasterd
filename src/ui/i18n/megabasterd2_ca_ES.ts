@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Selecció clara</translation>
+            <translation>Neteja la selecció</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Aplicació de les configuracions. Les transferències actius mantenen la seva connexió actual.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Vegeu el perfil, les credencials i la botiga de credencials.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Aquest lloc rebrà l'identificador de sessió (SID) de qualsevol compte MEGA que seleccioneu per descarregar o transmetre. Pot servir la teva sessió i quota. Només autoritza un lloc en el que confiis. El permís dura fins a la revocació. Revocar el permís no pot invalidar un SID ja enviat.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Autoritza SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>S'utilitza per descarregar i transmetre des de MEGA i dominis MegaCrypter autoritzats.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Neteja la selecció</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Seleccioneu transferències completades en l'historial de càrrega</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copia</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Copia de enllaços públics disponibles. Els arxius privats segueixen sent privats.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Introdueix la contrasenya de nou per editar el perfil</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Servidor intermediari general</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Connexió directa</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Tots</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Baixades</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, llistes de proxy i altres serveis</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Aplicar</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Nou</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Edició</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Elimina</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Nom del perfil</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Servidor / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Usuari (opcional)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Contrasenya</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Desa el perfil</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>El perfil guardat. Clica en Aplicar per canviar de perfils.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Quan està activat, SmartProxy té prioritat per a les descargues i streaming.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Permis · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Les descargues i streaming utilitzen el compte seleccionat només per a MEGA i dominis autoritzats. Altres enllaços de MegaCrypter segueixen sent anònims.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Revisa…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>No podia guardar aquest permís.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Revoca</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Collar text que contenga enllaços MEGA o MegaCrypter. Cada vídeo té un enllaç de reproductor. Els arxius .part numerats s'uneixen automàticament.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Port</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Memòria intermèdia (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Només anònim)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Atura la reproducció</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Inicia la reproducció</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Comprovant els enllaços…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Copia l’enllaç</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Memòria intermèdia</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Reproducció en continu</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Altres</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Neteja els fitxers temporals</translation>
         </message>
@@ -1650,6 +1818,14 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>Prova la llista de SmartProxy</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Proves simultànies (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Recuperació de quota</translation>
@@ -3511,6 +3687,13 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Error de lectura. Torna a obrir l’enllaç.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>No puc carregar les credencials de proxy. Desbloqueja la botiga de credencials del sistema i torna a intentar-ho.</translation>
         </message>
     </context>
 </TS>

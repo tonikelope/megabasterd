@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Selvä valinta</translation>
+            <translation>Poista valinta</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Käytetty asetus. Aktiiviset siirrot säilyttävät nykyisen yhteyden.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Tarkista profiili, luottoluokit ja luottoluokan.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Tämä sivusto saa kokouksen tunnisteen (SID) kaikista latauksille tai suoratoistoon valitsemasi MEGA-tilin. Se voisi käyttää istuntoasi ja kiintiötäsi. Hyväksy vain luotettava sivusto. Lupa jatkuu peruuttamiseen asti. Luvan peruuttaminen ei voi mitätöidä jo lähettämää SID:tä.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Salli SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Käytetään latauksiin ja suoratoistoon MEGA:sta ja valtuutettuista MegaCrypter-domaineista.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Poista valinta</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Valitse suoritetut siirrot latautuneessa historiassa</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopioi</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Kopioikaa saatavilla olevia julkisia linkkejä. Yksityiset tiedostot pysyvät yksityisiksi.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Kirjoita salasana uudelleen profiilin muokkaamiseksi</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Yleinen välityspalvelin</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Suora yhteys</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Kaikki</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Lataukset</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, proxy-luettelot ja muut palvelut</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Käytettävä</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Uusi</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Editoin</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Poista</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Profiilin nimi</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Palvelin / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Käyttäjä (valinnainen)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Salasana</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Tallenna profiili</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Profiili on tallennettu. Klikkaa Apply vaihtamaan profiileja.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Kun SmartProxy on aktivoitu, se on ensisijainen latauksille ja streamingille.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Luvat · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Ladata ja virtaa käyttävät vain valittua tiliä MEGA:lle ja valtuutettuille verkkotunnuksille. Muut MegaCrypter-linkit pysyvät nimettömin.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Tarkista…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>En voinut säästää lupaa.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Peru lupa</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Liitä teksti, joka sisältää MEGA- tai MegaCrypter-linkkejä. Jokaisella videolla on pelaajan linkki. Numeroituja .part-tiedostoja liitetään automaattisesti.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Portti</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Puskuri (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Vain nimettömyys)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Lopeta suoratoisto</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Aloita suoratoisto</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Tarkistetaan linkkejä…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Kopioi linkki</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Puskuri</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Suoratoisto</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Muut</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Poista väliaikaistiedostot</translation>
         </message>
@@ -1650,6 +1818,14 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>Testaa SmartProxy-luettelo</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Samanaikaiset testit (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Jatkaminen kiintiön täytyttyä</translation>
@@ -3511,6 +3687,13 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Lukuvirhe. Avaa linkki uudelleen.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>- En voi ladata edustaja-luetteloita. Avaa järjestelmäluokitusvarasto ja yritä uudelleen.</translation>
         </message>
     </context>
 </TS>

@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Een duidelijke selectie</translation>
+            <translation>Selectie wissen</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>De instellingen zijn toegepast. Actieve overdrachten houden hun huidige verbinding.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Controleer het profiel, de referenties en de referenties.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Deze site ontvangt de sessie-identificatie (SID) van elk MEGA-account dat u selecteert voor downloads of streaming. Het zou je sessie en quota kunnen gebruiken. Geef alleen toestemming aan een site die je vertrouwt. De vergunning is geldig tot intrekking. Het intrekken van toestemming kan een reeds verzonden SID niet ongeldig maken.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Toestaan SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Gebruikt voor downloads en streaming van MEGA en geautoriseerde MegaCrypter domeinen.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Selectie wissen</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Selecteer voltooide overdrachten in de geladen geschiedenis</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopiëren</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Kopieer beschikbare publieke links. Privé bestanden blijven privé.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Voer het wachtwoord opnieuw in om het profiel te bewerken</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Algemene proxy</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Directe verbinding</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Alles</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Downloads</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, proxylijsten en andere diensten</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Toepassing</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Nieuw</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Bewerken</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Verwijderen</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Profielnaam</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Server / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Gebruiker (optioneel)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Wachtwoord</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Profiel opslaan</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Profiel opgeslagen. Klik op Toepassen om profielen te schakelen.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Wanneer SmartProxy is ingeschakeld, heeft het voorrang op downloads en streaming.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Vergunningen · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Downloads en streaming gebruiken alleen het geselecteerde account voor MEGA en geautoriseerde domeinen. Andere MegaCrypter-links blijven anoniem.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Bekijken…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Ik kon deze toestemming niet bewaren.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Intrekken</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Kleef tekst met links naar MEGA of MegaCrypter. Elke video krijgt een speler link. De gecodeerde .part-bestanden worden automatisch aangesloten.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Poort</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Buffer (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Alleen anoniem .)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Streaming stoppen</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Streaming starten</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Links controleren…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Link kopiëren</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Buffer</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Streaming</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Overige</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Tijdelijke bestanden verwijderen</translation>
         </message>
@@ -1650,6 +1818,14 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>SmartProxy-lijst testen</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Gelijktijdige tests (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Hervatten na het bereiken van de limiet</translation>
@@ -3511,6 +3687,13 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Leesfout. Open de link opnieuw.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Ik kan de proxy-gegevens niet laden. Ontsluit het systeem en probeer het opnieuw.</translation>
         </message>
     </context>
 </TS>

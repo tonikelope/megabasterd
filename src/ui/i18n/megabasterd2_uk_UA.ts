@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Чистий вибір</translation>
+            <translation>Зняти виділення</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Наклади застосовані. Активні передачі зберігають поточне зв'язок.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Перевірте профіль, довірені дані та магазин довірень.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Цей сайт отримає ідентифікатор сесії (SID) будь-якого акаунту MEGA, який ви виберете для завантаження або стрімінгу. Це може допомогти твоєму сеансу і квоті. Авторизуйте тільки сайт, якому довіряєте. Дозвіл триває до скасування. Відмова дозволу не може недійснити вже надісланий SID.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Дозволити SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Використовується для завантажень і стрімінгу з MEGA та авторизованих доменів MegaCrypter.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Зняти виділення</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Виберіть завершені переведення в завантаженій історії</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копіювати</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Копіювати доступні публічні посилання. Приватні файли залишаються приватними.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Знову введіть пароль для редагування профілю</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Загальний проксі</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Пряме підключення</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Усі</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Завантаження</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, списки прокси та інші послуги</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Зараховувати</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Новий</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Редагуйте</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Видалити</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Назва профілю</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Сервер / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Користувач (необов’язково)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Пароль</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Зберегти профіль</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Профіль збережений. Націсніть Заяву, щоб змінити профілі.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>При включенні SmartProxy має пріоритет для завантаження та стрімінгу.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Дозволи · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Завантаження та стрімінг використовують вибраний рахунок тільки для MEGA та авторизованих доменів. Інші посилання на MegaCrypter залишаються анонімними.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Переглянути…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Я не міг зберегти цю дозволу.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Відкликати</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Вставте текст, що містить посилання MEGA або MegaCrypter. Кожен відео отримує посилання. Номеризовані файли .part автоматично приєднаються.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Порт</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Буфер (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Анонімі тільки)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Зупинити трансляцію</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Почати трансляцію</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Перевірка посилань…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Копіювати посилання</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Буфер</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Трансляція</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Інше</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Видалити тимчасові файли</translation>
         </message>
@@ -1650,6 +1818,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>Перевірити список SmartProxy</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Паралельні перевірки (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Відновлення після вичерпання квоти</translation>
@@ -3511,6 +3687,13 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Помилка читання. Відкрийте посилання знову.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Я не можу завантажити довідники прокси. Відключіть систему зберігання довірень і спробуйте знову.</translation>
         </message>
     </context>
 </TS>

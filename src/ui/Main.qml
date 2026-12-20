@@ -12,10 +12,9 @@ ApplicationWindow {
     objectName: "desktopWindow"
 
     property var streaming: null
-    function netText(en, es) { return Qt.uiLanguage.toLowerCase().startsWith("es") ? es : en }
-    readonly property string appliedNotice: netText("Applied. Active transfers keep their route.", "Aplicado. Las transferencias en curso mantienen su conexión.")
+    readonly property string appliedNotice: qsTr("Applied. Active transfers keep their route.")
     readonly property int activeProxyMask: streaming && streaming.effectiveMask ? streaming.effectiveMask : 0
-    readonly property string netError: netText("Check the profile, credentials and credential store.", "Revisa el perfil, las credenciales y el almac�n de contrase�as.")
+    readonly property string netError: qsTr("Check the profile, credentials and credential store.")
     property var releaseUpdate: null
     required property var transferController
     required property var accountController
@@ -124,14 +123,13 @@ ApplicationWindow {
             }
             Label {
                 Layout.fillWidth: true; color: theme.text; wrapMode: Text.Wrap
-                text: window.netText("This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.",
-                    "Este sitio recibirá el SID de cualquier cuenta de MEGA que elijas para descargar o reproducir. Podría usar tu sesión y consumir tu cuota. Autoriza solo sitios de confianza. El permiso se guarda hasta que lo revoques. Revocarlo no invalida un SID ya enviado.")
+                text: qsTr("This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.")
             }
             RowLayout {
                 Layout.alignment: Qt.AlignRight
-                AppButton { colors: theme; text: window.netText("Cancel", "Cancelar"); onClicked: sidWarning.reject() }
+                AppButton { colors: theme; text: qsTr("Cancel"); onClicked: sidWarning.reject() }
                 AppButton {
-                    colors: theme; text: window.netText("Authorize SID", "Autorizar SID")
+                    colors: theme; text: qsTr("Authorize SID")
                     onClicked: {
                         sidError.visible = !window.streaming.permit(sidWarning.domain, true)
                         if (!sidError.visible) sidHost.clear()
@@ -1671,7 +1669,7 @@ ApplicationWindow {
         readonly property string key: batch ? window.batchAccountKey : window.preferences.downloadAccount
         readonly property int match: key.length ? window.downloadAccounts.findIndex(item => item.key === key) : -1
         readonly property bool missing: key.length > 0 && match < 0
-        readonly property string hint: window.netText("Used for MEGA and authorized MegaCrypter domains in downloads and streaming.", "Se usa en descargas y streaming para MEGA y los dominios de MegaCrypter autorizados.")
+        readonly property string hint: qsTr("Used for MEGA and authorized MegaCrypter domains in downloads and streaming.")
         Layout.fillWidth: true
         spacing: 12
         Label {
@@ -2056,7 +2054,7 @@ ApplicationWindow {
                     font.pixelSize: window.layoutWidth < 880 ? 13 : 15
                     selected: window.page === 9
                     symbol: "play"
-                    text: "Streaming"
+                    text: qsTr("Streaming")
                     onClicked: window.page = 9
                 }
 
@@ -2509,8 +2507,8 @@ ApplicationWindow {
                         colors: theme
                         enabled: historyList.count > 0
                         checked: historyList.selectedIds.length > 0
-                        helpText: checked ? window.netText("Clear selection", "Quitar selección") :
-                            window.netText("Select completed transfers in the loaded history", "Seleccionar transferencias completadas del historial cargado")
+                        helpText: checked ? qsTr("Clear selection") :
+                            qsTr("Select completed transfers in the loaded history")
                         Accessible.name: helpText
                         onClicked: historyList.selectedIds = historyList.selectedIds.length ? [] : window.transferController.selectableHistoryIds()
                     }
@@ -2519,8 +2517,8 @@ ApplicationWindow {
                         objectName: "copySelectedHistoryLinks"
                         symbol: "link"
                         visible: historyList.selectedIds.length > 0
-                        text: window.netText("Copy", "Copiar") + " (" + historyList.selectedIds.length + ")"
-                        helpText: window.netText("Copy available public links. Private files stay private.", "Copiar los enlaces públicos disponibles. Los archivos privados seguirán siendo privados.")
+                        text: qsTr("Copy") + " (" + historyList.selectedIds.length + ")"
+                        helpText: qsTr("Copy available public links. Private files stay private.")
                         onClicked: window.transferController.copyHistorySelection(historyList.selectedIds, window.accountBook, window.sessions)
                     }
                     AppButton {
@@ -3181,14 +3179,14 @@ ApplicationWindow {
                                             ptype.currentIndex = p.socks ? 1 : 0
                                             puser.text = p.user || ""
                                             ppass.text = ""
-                                            pstatus.text = p.auth ? window.netText("Re-enter the password to edit", "Vuelve a escribir la contraseña al editar") : ""
+                                            pstatus.text = p.auth ? qsTr("Re-enter the password to edit") : ""
                                         }
-                                        Label { text: window.netText("General proxy", "Proxy general"); color: theme.text; font.bold: true }
+                                        Label { text: qsTr("General proxy"); color: theme.text; font.bold: true }
                                         AppComboBox {
                                             id: profileList
                                             colors: theme; zoom: window.interfaceScale
                                             Layout.fillWidth: true
-                                            model: [window.netText("Direct connection", "Conexión directa")].concat(window.streaming ? Array.from(window.streaming.profiles) : [])
+                                            model: [qsTr("Direct connection")].concat(window.streaming ? Array.from(window.streaming.profiles) : [])
                                             property int wanted: window.streaming ? window.streaming.selected + 1 : 0
                                             currentIndex: wanted
                                             // Qt resets currentIndex when replacing a string-list model.
@@ -3208,7 +3206,7 @@ ApplicationWindow {
                                         AppSwitch {
                                             objectName: "generalProxyAll"
                                             colors: theme
-                                            text: window.netText("ALL", "TODO")
+                                            text: qsTr("ALL")
                                             enabled: generalProxy.configured
                                             checked: enabled && generalProxy.every
                                             onToggled: generalProxy.every = checked
@@ -3219,7 +3217,7 @@ ApplicationWindow {
                                             columnSpacing: 12
                                             rowSpacing: 4
                                             Repeater {
-                                                model: [window.netText("Downloads", "Descargas"), window.netText("Uploads", "Subidas"), "MegaDoctor", "Streaming", "Misc"]
+                                                model: [qsTr("Downloads"), qsTr("Uploads"), "MegaDoctor", qsTr("Streaming"), qsTr("Misc")]
                                                 delegate: AppSwitch {
                                                     required property int index
                                                     required property string modelData
@@ -3232,19 +3230,19 @@ ApplicationWindow {
                                                     enabled: generalProxy.configured && !generalProxy.every
                                                     checked: generalProxy.configured && (generalProxy.every || (generalProxy.choices & bit) !== 0)
                                                     onToggled: generalProxy.choices = checked ? generalProxy.choices | bit : generalProxy.choices & ~bit
-                                                    helpText: index === 4 ? window.netText("GitHub, mail.tm, proxy feeds and other services", "GitHub, mail.tm, listas de proxies y otros servicios") : ""
+                                                    helpText: index === 4 ? qsTr("GitHub, mail.tm, proxy feeds and other services") : ""
                                                 }
                                             }
                                         }
                                         RowLayout {
                                             AppButton {
-                                                colors: theme; text: window.netText("Apply", "Aplicar")
+                                                colors: theme; text: qsTr("Apply")
                                                 onClicked: pstatus.text = window.streaming.choose(profileList.currentIndex - 1,generalProxy.every,generalProxy.choices) ? window.appliedNotice : window.netError
                                             }
-                                            AppButton { colors: theme; text: window.netText("New", "Nuevo"); onClicked: generalProxy.loadProfile(-1) }
-                                            AppButton { colors: theme; text: window.netText("Edit", "Editar"); enabled: profileList.currentIndex > 0; onClicked: generalProxy.loadProfile(profileList.currentIndex - 1) }
+                                            AppButton { colors: theme; text: qsTr("New"); onClicked: generalProxy.loadProfile(-1) }
+                                            AppButton { colors: theme; text: qsTr("Edit"); enabled: profileList.currentIndex > 0; onClicked: generalProxy.loadProfile(profileList.currentIndex - 1) }
                                             AppButton {
-                                                colors: theme; text: window.netText("Remove", "Eliminar"); enabled: profileList.currentIndex > 0
+                                                colors: theme; text: qsTr("Remove"); enabled: profileList.currentIndex > 0
                                                 onClicked: {
                                                     window.streaming.remove(profileList.currentIndex - 1)
                                                     generalProxy.loadProfile(-1)
@@ -3255,30 +3253,30 @@ ApplicationWindow {
                                             }
                                         }
                                         RowLayout {
-                                            AppTextField { id: pname; colors: theme; Layout.fillWidth: true; placeholderText: window.netText("Profile name", "Nombre del perfil") }
+                                            AppTextField { id: pname; colors: theme; Layout.fillWidth: true; placeholderText: qsTr("Profile name") }
                                             AppComboBox { id: ptype; colors: theme; zoom: window.interfaceScale; model: ["HTTP", "SOCKS5"]; Layout.preferredWidth: 120 }
                                         }
                                         RowLayout {
-                                            AppTextField { id: phost; colors: theme; Layout.fillWidth: true; placeholderText: window.netText("Server / IP", "Servidor / IP") }
+                                            AppTextField { id: phost; colors: theme; Layout.fillWidth: true; placeholderText: qsTr("Server / IP") }
                                             AppTextField { id: pport; colors: theme; Layout.preferredWidth: 90; text: "8080"; validator: IntValidator { bottom: 1; top: 65535 } }
                                         }
                                         RowLayout {
-                                            AppTextField { id: puser; colors: theme; Layout.fillWidth: true; Layout.preferredWidth: 100; placeholderText: window.netText("User (optional)", "Usuario (opcional)") }
-                                            AppTextField { id: ppass; colors: theme; Layout.fillWidth: true; Layout.preferredWidth: 100; placeholderText: window.netText("Password", "Contraseña"); echoMode: TextInput.Password }
+                                            AppTextField { id: puser; colors: theme; Layout.fillWidth: true; Layout.preferredWidth: 100; placeholderText: qsTr("User (optional)") }
+                                            AppTextField { id: ppass; colors: theme; Layout.fillWidth: true; Layout.preferredWidth: 100; placeholderText: qsTr("Password"); echoMode: TextInput.Password }
                                         }
                                         AppButton {
-                                            colors: theme; text: window.netText("Save profile", "Guardar perfil")
+                                            colors: theme; text: qsTr("Save profile")
                                             onClicked: {
                                                 if (window.streaming.save(generalProxy.editing,pname.text,phost.text,Number(pport.text),ptype.currentIndex === 1,puser.text,ppass.text)) {
                                                     profileList.wanted = window.streaming.profiles.indexOf(pname.text.trim()) + 1
                                                     profileList.restoreSelection()
                                                     generalProxy.loadProfile(profileList.currentIndex - 1)
-                                                    pstatus.text = window.netText("Saved. Apply to switch profiles.", "Guardado. Pulsa Aplicar para cambiar de perfil.")
+                                                    pstatus.text = qsTr("Saved. Apply to switch profiles.")
                                                 } else pstatus.text = window.netError
                                             }
                                         }
                                         Label { id: pstatus; color: theme.accent; Layout.fillWidth: true; visible: text.length > 0; wrapMode: Text.Wrap }
-                                        Label { Layout.fillWidth: true; color: theme.muted; wrapMode: Text.Wrap; text: window.netText("SmartProxy takes priority for download and streaming data when enabled.", "SmartProxy tiene prioridad para los datos de descarga y streaming cuando se activa.") }
+                                        Label { Layout.fillWidth: true; color: theme.muted; wrapMode: Text.Wrap; text: qsTr("SmartProxy takes priority for download and streaming data when enabled.") }
                                     }
 
                                     SettingsLine {}
@@ -3697,7 +3695,7 @@ ApplicationWindow {
                                 colors: theme
                                 checkable: true
                                 Layout.alignment: Qt.AlignLeft
-                                text: (checked ? "▾  " : "▸  ") + window.netText("MegaCrypter permissions (SID)", "Permisos de MegaCrypter (SID)")
+                                text: (checked ? "▾  " : "▸  ") + qsTr("MegaCrypter permissions (SID)")
                             }
                             ColumnLayout {
                                 Layout.fillWidth: true
@@ -3706,8 +3704,7 @@ ApplicationWindow {
                                 visible: sidDisclosure.checked
                                 Label {
                                     Layout.fillWidth: true; wrapMode: Text.Wrap; color: theme.muted
-                                    text: window.netText("Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.",
-                                                         "Descargas y streaming usan la cuenta elegida para MEGA y los dominios autorizados. Los demás enlaces de MegaCrypter se usan sin cuenta.")
+                                    text: qsTr("Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.")
                                 }
                                 RowLayout {
                                     Layout.fillWidth: true
@@ -3724,7 +3721,7 @@ ApplicationWindow {
                                     AppButton {
                                         colors: theme
                                         objectName: "sidReview"
-                                        text: window.netText("Review…", "Revisar…")
+                                        text: qsTr("Review…")
                                         enabled: sidHost.domain.length > 0 && !!window.streaming && window.streaming.validDomain(sidHost.domain)
                                                  && !window.streaming.sidDomains.includes(sidHost.domain)
                                         onClicked: {
@@ -3737,7 +3734,7 @@ ApplicationWindow {
                                     id: sidError
                                     Layout.fillWidth: true; wrapMode: Text.Wrap; color: theme.accent
                                     visible: false
-                                    text: window.netText("Could not save this permission.", "No se pudo guardar el permiso.")
+                                    text: qsTr("Could not save this permission.")
                                 }
                                 Repeater {
                                     model: window.streaming && window.streaming.sidDomains || []
@@ -3749,7 +3746,7 @@ ApplicationWindow {
                                             wrapMode: Text.WrapAnywhere; text: modelData; color: theme.text
                                         }
                                         AppButton {
-                                            colors: theme; text: window.netText("Revoke", "Revocar")
+                                            colors: theme; text: qsTr("Revoke")
                                             onClicked: sidError.visible = !window.streaming.permit(modelData, false)
                                         }
                                     }
@@ -3941,10 +3938,10 @@ ApplicationWindow {
                 readonly property bool running: backend ? backend.active : false
                 readonly property real level: backend ? backend.buffered / 1048576 : 0
                 readonly property int capacity: Number(bufferSize.currentText) || 64
-                SectionTitle { proxyScope: 4; symbol: "play"; text: "Streaming"; color: theme.text; Layout.fillWidth: true }
+                SectionTitle { proxyScope: 4; symbol: "play"; text: qsTr("Streaming"); color: theme.text; Layout.fillWidth: true }
                 Label {
                     Layout.fillWidth: true; color: theme.muted; wrapMode: Text.Wrap
-                    text: window.netText("Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.", "Pega cualquier texto con enlaces de MEGA o MegaCrypter. Cada vídeo tendrá su enlace de reproducción. Las partes .part se agrupan y ordenan automáticamente.")
+                    text: qsTr("Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.")
                 }
                 ScrollView {
                     Layout.fillWidth: true
@@ -3969,25 +3966,25 @@ ApplicationWindow {
                 }
                 RowLayout {
                     enabled: !playbackPage.running
-                    Label { text: window.netText("Port", "Puerto"); color: theme.text }
+                    Label { text: qsTr("Port"); color: theme.text }
                     AppTextField {
                         id: videoPort; colors: theme; Layout.preferredWidth: 88
                         text: window.streaming ? String(window.streaming.port) : "8181"
                         validator: IntValidator { bottom: 1; top: 65535 }
                     }
-                    Label { text: window.netText("Buffer (MiB)", "Búfer (MiB)"); color: theme.text }
+                    Label { text: qsTr("Buffer (MiB)"); color: theme.text }
                     AppComboBox {
                         id: bufferSize; colors: theme; zoom: window.interfaceScale; Layout.preferredWidth: 108
                         model: ["16","32","64","128","256","512"]
                         currentIndex: window.streaming ? Math.max(0,model.indexOf(String(window.streaming.capacity))) : 2
                     }
-                    CheckBox { id: smartStream; text: window.preferences.downloadAccount.length ? window.netText("SmartProxy (anonymous only)", "SmartProxy (solo sin cuenta)") : "SmartProxy"; palette.windowText: theme.text }
+                    CheckBox { id: smartStream; text: window.preferences.downloadAccount.length ? qsTr("SmartProxy (anonymous only)") : "SmartProxy"; palette.windowText: theme.text }
                     Item { Layout.fillWidth: true }
                 }
                 RowLayout {
                     AppButton {
                         colors: theme; symbol: playbackPage.running ? "stop" : "play"
-                        text: playbackPage.running ? window.netText("Stop streaming", "Desactivar streaming") : window.netText("Start streaming", "Activar streaming")
+                        text: playbackPage.running ? qsTr("Stop streaming") : qsTr("Start streaming")
                         enabled: playbackPage.running || (videoLinks.text.trim().length > 0 && videoPort.acceptableInput)
                         onClicked: {
                             if (playbackPage.running) window.streaming.stop()
@@ -4001,7 +3998,7 @@ ApplicationWindow {
                     }
                     Label {
                         Layout.fillWidth: true; color: theme.muted; wrapMode: Text.Wrap
-                        text: !window.streaming ? "" : window.streaming.message || (playbackPage.running && !window.streaming.url ? window.netText("Checking links…", "Comprobando enlaces…") : "")
+                        text: !window.streaming ? "" : window.streaming.message || (playbackPage.running && !window.streaming.url ? qsTr("Checking links…") : "")
                     }
                 }
                 ListView {
@@ -4040,7 +4037,7 @@ ApplicationWindow {
                             }
                             AppButton {
                                 colors: theme
-                                text: window.netText("Copy link", "Copiar enlace")
+                                text: qsTr("Copy link")
                                 onClicked: window.streaming.copy(videoRow.index)
                             }
                         }
@@ -4049,7 +4046,7 @@ ApplicationWindow {
                 RowLayout {
                     visible: playerLinks.count > 0
                     Layout.fillWidth: true
-                    Label { text: window.netText("Buffer", "Búfer"); color: theme.text }
+                    Label { text: qsTr("Buffer"); color: theme.text }
                     Rectangle {
                         Layout.fillWidth: true; implicitHeight: 12; radius: 6; color: theme.surfaceRaised
                         Rectangle { height: parent.height; radius: 6; color: theme.accent; width: parent.width * Math.min(1,playbackPage.level / playbackPage.capacity) }

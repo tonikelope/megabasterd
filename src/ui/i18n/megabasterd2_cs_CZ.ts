@@ -312,7 +312,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Jasný výběr</translation>
+            <translation>Zrušit výběr</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -1086,6 +1086,174 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Applied. Active transfers keep their route.</source>
+            <translation>Použití nastavení. Aktivní přenosy udržují současné spojení.</translation>
+        </message>
+        <message>
+            <source>Check the profile, credentials and credential store.</source>
+            <translation>Zkontrolujte profil, údaje a obchod s informacemi.</translation>
+        </message>
+        <message>
+            <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
+            <translation>Tato stránka bude obdržet identifikátor sezení (SID) každého účtu MEGA, který vyberete pro stahování nebo streamování. Mohl by to využít vaše sezení a kvótu. Pověřte pouze stránku, které důvěřujete. Povolení trvá až do zrušení. Odvolání povolení nemůže zrušit již zaslanou SID.</translation>
+        </message>
+        <message>
+            <source>Authorize SID</source>
+            <translation>Povolit SID</translation>
+        </message>
+        <message>
+            <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
+            <translation>Používá se pro stahování a streamování z MEGA a povolených domén MegaCrypter.</translation>
+        </message>
+        <message>
+            <source>Clear selection</source>
+            <translation>Zrušit výběr</translation>
+        </message>
+        <message>
+            <source>Select completed transfers in the loaded history</source>
+            <translation>Vyberte dokončené převody v historii načítání</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopírovat</translation>
+        </message>
+        <message>
+            <source>Copy available public links. Private files stay private.</source>
+            <translation>Kopírovat dostupné veřejné odkazy. Soukromé složky zůstávají soukromé.</translation>
+        </message>
+        <message>
+            <source>Re-enter the password to edit</source>
+            <translation>Zase zadávejte heslo k úpravě profilu</translation>
+        </message>
+        <message>
+            <source>General proxy</source>
+            <translation>Globální proxy</translation>
+        </message>
+        <message>
+            <source>Direct connection</source>
+            <translation>Přímé připojení</translation>
+        </message>
+        <message>
+            <source>ALL</source>
+            <translation>Vše</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Stahování</translation>
+        </message>
+        <message>
+            <source>GitHub, mail.tm, proxy feeds and other services</source>
+            <translation>GitHub, mail.tm, proxy seznamy a další služby</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Použití</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Nový</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Vyměnit</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Odstranit</translation>
+        </message>
+        <message>
+            <source>Profile name</source>
+            <translation>Název profilu</translation>
+        </message>
+        <message>
+            <source>Server / IP</source>
+            <translation>Server / IP</translation>
+        </message>
+        <message>
+            <source>User (optional)</source>
+            <translation>Uživatel (volitelné)</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Heslo</translation>
+        </message>
+        <message>
+            <source>Save profile</source>
+            <translation>Uložit profil</translation>
+        </message>
+        <message>
+            <source>Saved. Apply to switch profiles.</source>
+            <translation>Profil uložen. Klikněte na položku Aplikujte, abyste změnili profily.</translation>
+        </message>
+        <message>
+            <source>SmartProxy takes priority for download and streaming data when enabled.</source>
+            <translation>Pokud je SmartProxy aktivován, má přednost pro stahování a streamování.</translation>
+        </message>
+        <message>
+            <source>MegaCrypter permissions (SID)</source>
+            <translation>Povolení · MegaCrypter (SID)</translation>
+        </message>
+        <message>
+            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <translation>Stažení a streamování využívají vybraný účet pouze pro MEGA a autorizované domény. Ostatní odkazy MegaCrypter zůstávají anonymní.</translation>
+        </message>
+        <message>
+            <source>Review…</source>
+            <translation>Zkontrolovat…</translation>
+        </message>
+        <message>
+            <source>Could not save this permission.</source>
+            <translation>Nemohl jsem si ušetřit toto povolení.</translation>
+        </message>
+        <message>
+            <source>Revoke</source>
+            <translation>Odvolat</translation>
+        </message>
+        <message>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <translation>Přilepněte text obsahující odkazy MEGA nebo MegaCrypter. Každé video má přihlášku. Číselné soubory .part se automaticky připojují.</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Port</translation>
+        </message>
+        <message>
+            <source>Buffer (MiB)</source>
+            <translation>Vyrovnávací paměť (MiB)</translation>
+        </message>
+        <message>
+            <source>SmartProxy (anonymous only)</source>
+            <translation>SmartProxy (Pouze anonymní)</translation>
+        </message>
+        <message>
+            <source>Stop streaming</source>
+            <translation>Zastavit streamování</translation>
+        </message>
+        <message>
+            <source>Start streaming</source>
+            <translation>Spustit streamování</translation>
+        </message>
+        <message>
+            <source>Checking links…</source>
+            <translation>Kontrola odkazů…</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Kopírovat odkaz</translation>
+        </message>
+        <message>
+            <source>Buffer</source>
+            <translation>Vyrovnávací paměť</translation>
+        </message>
+        <message>
+            <source>Streaming</source>
+            <translation>Streamování</translation>
+        </message>
+        <message>
+            <source>Misc</source>
+            <translation>Ostatní</translation>
+        </message>
+        <message>
             <source>Clear temporary files</source>
             <translation>Odstranit dočasné soubory</translation>
         </message>
@@ -1650,6 +1818,14 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
     </context>
     <context>
         <name>ProxyPage</name>
+        <message>
+            <source>Test SmartProxy list</source>
+            <translation>Otestovat seznam SmartProxy</translation>
+        </message>
+        <message>
+            <source>Parallel tests (1–100)</source>
+            <translation>Souběžné testy (1–100)</translation>
+        </message>
         <message>
             <source>Quota recovery</source>
             <translation>Obnovení po vyčerpání kvóty</translation>
@@ -3511,6 +3687,13 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
             <translation>Chyba čtení. Znovu otevřete odkaz.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
+            <translation>Nemůžu načítat proxy údaje. Odemkněte systémový úvěrový zásobník a zkuste to znovu.</translation>
         </message>
     </context>
 </TS>
