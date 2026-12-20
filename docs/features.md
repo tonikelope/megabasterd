@@ -112,7 +112,7 @@ In **Settings → General**, save a named HTTP, HTTPS, SOCKS5 or SOCKS4a endpoin
 
 Choose **New** or **Edit**, then **Test** to check HTTPS access to mega.nz with the current form values. You can cancel the check without applying the profile. The test uses the same timeout and request as SmartProxy and leaves its ranking unchanged. To reuse a saved password, leave the server, port, user and protocol unchanged. SOCKS5 uses remote DNS. SOCKS4a accepts a user ID without a password.
 
-Expand **General proxy** in General settings to view or edit the connection. Collapsing the section leaves routing unchanged. New profiles start with routing disabled. Choose **Downloads**, **Uploads**, **MegaDoctor**, **Streaming** and **Misc** independently. **ALL** locks all five switches on until you switch it off, then restores your individual choices. Misc uses libcurl with or without a proxy for updates, mail.tm, automation HTTP requests, DLC requests and remote proxy lists. Account sign-in and browsing follow MegaDoctor. When uploads need a different route, each job opens a separate SDK session using the signed-in account.
+The **General proxy** section starts collapsed. Expand it in General settings to view or edit the connection. Collapsing the section leaves routing unchanged. New profiles start with routing disabled. Choose **Downloads**, **Uploads**, **MegaDoctor**, **Streaming** and **Misc** independently. **ALL** locks all five switches on until you switch it off, then restores your individual choices. Misc uses libcurl with or without a proxy for updates, mail.tm, automation HTTP requests, DLC requests and remote proxy lists. Account sign-in and browsing follow MegaDoctor. When uploads need a different route, each job opens a separate SDK session using the signed-in account.
 
 For eligible anonymous download and streaming data, [SmartProxy](#smartproxy) takes priority when enabled.
 
@@ -125,7 +125,7 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 **Add proxies** opens a blank form. Choose what to add. Existing entries are kept.
 
 - **Single proxy** lets you select HTTP, HTTPS, SOCKS5 (remote DNS) or SOCKS4a. Enter the server and port. Type optional credentials directly. SOCKS4a accepts only a user ID.
-- **Paste proxies** accepts one address per line. AUTO reads each line independently. For example, https:// selects HTTPS and socks:// selects SOCKS5 with remote DNS. Bare host:port entries default to HTTP. Turn AUTO off to choose another default. Explicit schemes still take precedence.
+- **Paste proxies** accepts one address per line. AUTO reads each line independently. For example, `https://` selects HTTPS and `socks://` selects SOCKS5 with remote DNS. Bare `host:port` entries default to HTTP. Turn AUTO off to choose another default. Explicit schemes still take precedence.
 - **Import TXT…** reads a file in the [list format](#proxy-list-format).
 - **Remote lists** accepts one public HTTP or HTTPS URL per line. Prefer HTTPS because plain HTTP lists can be modified in transit. **Save and refresh** adds the lists and downloads their contents.
 
@@ -133,7 +133,7 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 
 ### Proxy list format
 
-- Bare `host:port` selects HTTP CONNECT. Use `https://` for TLS to the proxy and `socks5://`, `socks5h://`, `socks://` or `*` for SOCKS5 with remote DNS. Both `socks4://` and `socks4a://` use SOCKS4 for IPv4 destinations and SOCKS4a for host names. An optional SOCKS4 user ID is written as `@base64user:` with an empty password. A nonempty password is rejected because SOCKS4 has no password field. For an authenticated proxy, append `@base64user:base64password` to the address. Base64 is reversible, so protect the original file. Credentials in remote feeds are ignored.
+- Bare `host:port` selects HTTP CONNECT. Use `https://` for TLS to the proxy and `socks5://`, `socks5h://`, `socks://` or `*` for SOCKS5 with remote DNS. SmartProxy normalizes all three SOCKS5 prefixes to `socks5h://`, including saved addresses and cached lists. Duplicate addresses are shown once. Both `socks4://` and `socks4a://` use SOCKS4 for IPv4 destinations and SOCKS4a for host names. An optional SOCKS4 user ID is written as `@base64user:` with an empty password. A nonempty password is rejected because SOCKS4 has no password field. For an authenticated proxy, append `@base64user:base64password` to the address. Base64 is reversible, so protect the original file. Credentials in remote feeds are ignored.
 - In **Advanced settings**, set the refresh interval (default 60 minutes, 0 disables automatic refresh), connection timeout (3–30 seconds, default 8) and maximum block duration (1–3,600 seconds, default 300). Choose random or ordered selection among equally ranked proxies.
 
 ### Test and export proxies
@@ -154,8 +154,8 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 Each export produces a TXT file containing the protocol, host and port, without credentials.
 
 - **Export all proxies** includes every loaded address, even untested or blocked entries.
-- **Export working proxies** includes currently verified, unblocked entries.
-- **Export passing proxies** in the test panel includes working entries that passed the latest test. Export partial results during a test or after cancelling. Starting another test or resetting the ranking clears the previous test results.
+- **Export working proxies** shows the number of verified, unblocked entries and includes eligible proxies from previous sessions.
+- **Export passing proxies** below the test panel includes working entries that passed the latest test. Export partial results during a test or after cancelling. Starting another test or resetting the ranking clears the previous test results.
 
 ### Ranking and recovery
 
@@ -277,8 +277,10 @@ The two removal actions require an idle app and confirmation by typing `MegaBast
 
 ### Preferences and diagnostics
 
-- Under General, **Export settings** saves a password-encrypted `.mb2backup` file (up to 512 MiB). Choose the file name and location first. After clicking **Save**, enter and confirm the backup password, then click **Export settings**. The backup includes preferences, MegaDoctor accounts, saved credentials and sessions, history, queues, pending work, automation, proxy lists, rankings, blocks and test results. Keep the password safe. It cannot be recovered.
-- **Import settings** restores the profile on restart. Only restore trusted backups because saved automation can execute commands. Existing proxies are kept when lists are merged. Sessions may expire. Uploaded originals, downloaded files and partial transfer data stay outside the backup. Keep them at the saved paths to resume transfers.
+- Multi-line editors show a vertical scrollbar whenever the text overflows. It stays visible when idle and disappears once the text fits.
+
+- Under General, **Export settings** saves a password-encrypted `.mb2backup` file (up to 512 MiB). Choose the file name and location first. After clicking **Save**, enter and confirm the backup password, then click **Export settings**. The eye button shows both fields until you click it again or close the dialog. MegaBasterd2 finishes saving the profile, exports it and restarts. The backup includes preferences, MegaDoctor accounts, saved credentials and sessions, history, queues, pending work, automation, proxy lists, rankings, blocks and test results. Keep the password safe. It cannot be recovered.
+- **Import settings** restores the profile on restart. Only restore trusted backups because saved automation can execute commands. Existing proxy profiles, addresses and subscriptions are kept when lists are merged. Local entries take precedence over duplicates. Other profile data is replaced, so make a backup of the current profile first. Sessions may expire. Uploaded originals, downloaded files and partial transfer data stay outside the backup. Keep them at the saved paths to resume transfers.
 - Older settings ZIP and JSON files remain importable. They restore only the settings and list URLs those formats stored. Importing keeps existing list subscriptions and their cached proxies.
 - Windows protects new desktop credentials and queued links with user-scoped DPAPI in the local profile. Large queues can retain their links without creating a Windows Credential Manager entry per file. Existing entries remain in Credential Manager. Keep the profile with its original Windows user. Linux uses the system secret service. macOS builds use the Data Protection Keychain by default. The [login Keychain build](desktop-build.md#build-on-macos) uses a separate store and does not migrate saved credentials.
 - Open **Settings → Debug log** to record, filter, copy or save up to 2,000 recent events. Recording starts off. Only the preference survives a restart. Events omit account names, proxy addresses, credentials, file paths and URLs. Saved text files are readable by anyone with access to them.
