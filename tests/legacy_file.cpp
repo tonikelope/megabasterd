@@ -1,3 +1,4 @@
+#include "mega/mega_service.hpp"
 #include <megaapi.h>
 #include <memory>
 #include <string>
@@ -10,6 +11,17 @@ int main(int argc, char** argv)
     for (bool scoped : {true, false}) {
         const auto link = std::string("https://mega.nz/") + (scoped ? "#N!" : "#!") +
                           "AbCdEf12!" + "AAAAAAAAAAA7qsLxZMvdFAABAgMEBQYHM6PI-mjG0xs" + (scoped ? "###n=ZyXwVu98" : "");
+        if (scoped) {
+            // Exercise the same per-file metadata path as New download.
+            const int count = std::string(argv[2]) == "available" ? 53 : 1;
+            for (int i = 0; i < count; ++i) {
+                auto source = link;
+                source.replace(source.find("AbCdEf12"), 8, "Test" + std::to_string(1000 + i));
+                const auto info = mb2::mega_service::inspectPublicFile("test", source, {}, std::chrono::seconds(5));
+                if (info.status != mb2::mega_service::Status::success || info.displayName != "fixture.bin" ||
+                    info.bytes != 22) return 5;
+            }
+        }
         mega::SynchronousRequestListener request;
         api.getPublicNode(link.c_str(), &request);
         request.wait();

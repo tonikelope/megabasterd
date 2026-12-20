@@ -23,6 +23,7 @@
 #include <filesystem>
 #include <string_view>
 #include <utility>
+#include <utility>
 
 namespace mb2::desktop {
 namespace {
@@ -346,12 +347,15 @@ void PublicFolderController::startLinks(QStringList links, Policy policy)
             tree[0].source = -1;
         }
         QSet<QString> names;
-        QStringList failed;
+        // Preserve the actual error without logging URLs, file keys or names.
+        struct Failure { int first, last; QString reason; };
+        QList<Failure> failed;
         PublicFolderStatus status = PublicFolderStatus::sdkError;
         for (int i = 0; i < links.size() && !stop.stop_requested(); ++i) {
             const auto encoded = links[i].toUtf8();
             const auto link = bytes(encoded);
             bool pendingName = false;
+            int sdkError = 0;
             Tree part;
             status = PublicFolderStatus::sdkError;
             const bool folder = isPublicFolderLink(link);
@@ -370,6 +374,7 @@ void PublicFolderController::startLinks(QStringList links, Policy policy)
                         const auto grant = identity && registry ? registry->publicLink(identity, true) : PublicLinkGrant{};
                         const auto opened = session.open(link, stop, std::chrono::seconds{60}, identity ? &grant : nullptr);
                         status = opened.result.status;
+                        sdkError = opened.result.sdkError;
                         if (status == PublicFolderStatus::success && opened.root) {
                             status = readTree(part, opened.requestedNode ? *opened.requestedNode : *opened.root,
                                 [&](auto handle, auto offset) { return session.listChildren(handle, offset, 512, stop); }, stop);
@@ -396,6 +401,8 @@ void PublicFolderController::startLinks(QStringList links, Policy policy)
                         const auto grant = identity && registry ? registry->publicLink(identity, false) : PublicLinkGrant{};
                         result.file = inspectPublicFile(applicationKeyFromEnvironment(), link, stop, std::chrono::seconds{30},
                                                         identity ? &grant : nullptr);
+                        sdkError = result.file.sdkError;
+                        if (result.file.status == Status::timedOut) status = PublicFolderStatus::timedOut;
                     }
                     const bool locked = pendingName || result.failure == megacrypter::Failure::passwordRequired;
                     if (locked || (result.file.status == Status::success && !result.file.displayName.empty())) {
@@ -409,7 +416,12 @@ void PublicFolderController::startLinks(QStringList links, Policy policy)
             if (status != PublicFolderStatus::success || part.isEmpty() ||
                 (batch && (tree.size() + part.size() > maxNodes ||
                  tree[0].size > std::numeric_limits<qint64>::max() - part.front().size))) {
-                failed.append(QString::number(i + 1));
+                const auto reason = sdkError ? TransferController::tr("MEGA error %1").arg(sdkError) :
+                    status == PublicFolderStatus::timedOut ? displayFailure(status) : QString{};
+                if (!failed.isEmpty() && failed.last().last == i && failed.last().reason == reason)
+                    failed.last().last = i + 1;
+                else
+                    failed.append(Failure{i + 1, i + 1, reason});
                 continue;
             }
             if (folder && cache && !saved) cache->write(link, part, stop);
@@ -439,8 +451,18 @@ void PublicFolderController::startLinks(QStringList links, Policy policy)
             tree[0].end = static_cast<int>(tree.size());
         }
         QString message;
-        if (!batch && !failed.empty()) message = displayFailure(status);
-        else if (!failed.empty()) message = tr("Could not read links at positions %1.").arg(failed.join(", "));
+        if (!batch && !failed.empty()) {
+            message = failed.first().reason.isEmpty() ? displayFailure(status) : failed.first().reason;
+        } else if (!failed.empty()) {
+            QStringList ranges;
+            for (const auto& failure : std::as_const(failed)) {
+                auto range = QString::number(failure.first);
+                if (failure.last != failure.first) range += "-" + QString::number(failure.last);
+                if (!failure.reason.isEmpty()) range += " (" + failure.reason + ")";
+                ranges.append(range);
+            }
+            message = tr("Could not read links at positions %1.").arg(ranges.join(", "));
+        }
         else if (!tree.empty() && !tree.front().files) message = tr("This folder contains no files.");
         QMetaObject::invokeMethod(this, [this, tree = std::move(tree), sources = std::move(sources), message]() mutable {
             busy_ = false;

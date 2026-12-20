@@ -18,7 +18,7 @@ Start with the [Windows prerequisites and clone instructions](desktop-build.md#b
 | :--- | :--- |
 | Python tools | A private virtual environment in `venv` uses PyCryptodome 3.23.0 for the local MegaCrypter fixture and aqtinstall 3.3.0 for the default Qt download. |
 | Qt 6.10.1 | The MSVC 2022 x64 kit goes in `qt\6.10.1\msvc2022_64`. It contains qtbase, qtdeclarative, qtsvg, qttools and qttranslations. |
-| MEGA SDK | [FetchDependencies.cmake](../cmake/FetchDependencies.cmake) checks out the pinned revision in `sdk`. The script applies desktop patches 0002 through 0013 in order and recognizes already applied patches. Patch 0001 belongs to the separate loopback experiment. |
+| MEGA SDK | [FetchDependencies.cmake](../cmake/FetchDependencies.cmake) checks out the pinned revision in `sdk`. The script applies desktop patches 0002 through 0013 in order and recognizes already applied patches. If you built 1.0.25 with the original 0013 patch, use a fresh SDK checkout for the revised patch. Keep the Qt and vcpkg caches. Patch 0001 belongs to the separate loopback experiment. |
 | vcpkg | The pinned checkout in `vcpkg` bootstraps the package manager. CMake resolves [the manifest](../vcpkg.json) for x64-windows and applies the Crypto++ compatibility overlay. |
 | Build | The Release preset uses Ninja in `build`. CMake 3.25 or newer is required. The desktop, external Qt kit, SDK route provider, native credential tests and local MegaCrypter tests are enabled. |
 

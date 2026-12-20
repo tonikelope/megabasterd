@@ -1,17 +1,28 @@
 --- a/include/mega/command.h
 +++ b/include/mega/command.h
-@@ -1029,7 +1029,7 @@
+@@ -1029,7 +1029,8 @@
  public:
      bool procresult(Result, JSON&) override;
  
 -    CommandGetPH(MegaClient*, handle, const byte*, int);
++    string folderContext;
 +    CommandGetPH(MegaClient*, handle, const byte*, int, const char* folderAuth = nullptr);
  };
  
  class MEGA_API CommandPurchaseAddItem : public Command
+--- a/include/mega/request.h
++++ b/include/mega/request.h
+@@ -95,6 +95,7 @@
+ 
+ public:
+     RequestDispatcher(PrnGen&);
++    string folderQuery();
+ 
+     // Queue a command to be send to MEGA. Some commands must go in their own batch (in case other commands fail the whole batch), determined by the Command's `batchSeparately` field.
+     void add(common::Badge<MegaClient> badge, Command*);
 --- a/src/commands.cpp
 +++ b/src/commands.cpp
-@@ -6927,10 +6927,15 @@
+@@ -6927,10 +6927,19 @@
      return false;
  }
  
@@ -24,14 +35,28 @@
 +    arg(folderAuth ? "n" : "p", (byte*)&cph, MegaClient::NODEHANDLE);
 +    if (folderAuth)
 +    {
-+        arg("en", folderAuth);
++        // Java metadata requests use a node in a folder-scoped API request.
++        // Never attach that scope to other commands sharing the dispatcher.
++        batchSeparately = true;
++        folderContext = folderAuth;
++        arg("g", 1);
 +    }
  
      ph = cph;
      havekey = ckey ? true : false;
 --- a/src/megaapi_impl.cpp
 +++ b/src/megaapi_impl.cpp
-@@ -23176,6 +23176,27 @@
+@@ -17261,7 +17261,8 @@
+         MegaNodePrivate *megaNodePrivate = new MegaNodePrivate(fileName.c_str(), FILENODE, size, 0, mtime, ph, &keystring,
+                                                            fa, fingerprint.size() ? fingerprint.c_str() : NULL,
+                                                            originalfingerprint.size() ? originalfingerprint.c_str() : NULL, INVALID_HANDLE, INVALID_HANDLE,
+-                                                               nullptr, nullptr, true, false, nullptr, isNodeKeyDecrypted);
++                                                               nullptr, request->getText(), !request->getText(),
++                                                               request->getText() != nullptr, nullptr, isNodeKeyDecrypted);
+         request->setPublicNode(megaNodePrivate);
+         delete megaNodePrivate;
+         fireOnRequestFinish(request, std::make_unique<MegaErrorPrivate>(MegaError::API_OK));
+@@ -23176,6 +23177,27 @@
  
              handle ph = UNDEF;
              byte key[FILENODEKEYLENGTH];
@@ -59,15 +84,43 @@
              error e = client->parsepubliclink(megaFileLink, ph, key, TypeOfLink::FILE);
              if (e == API_OK)
              {
---- a/src/megaapi_impl.cpp
-+++ b/src/megaapi_impl.cpp
-@@ -17261,7 +17261,8 @@
-         MegaNodePrivate *megaNodePrivate = new MegaNodePrivate(fileName.c_str(), FILENODE, size, 0, mtime, ph, &keystring,
-                                                            fa, fingerprint.size() ? fingerprint.c_str() : NULL,
-                                                            originalfingerprint.size() ? originalfingerprint.c_str() : NULL, INVALID_HANDLE, INVALID_HANDLE,
--                                                               nullptr, nullptr, true, false, nullptr, isNodeKeyDecrypted);
-+                                                               nullptr, request->getText(), !request->getText(),
-+                                                               request->getText() != nullptr, nullptr, isNodeKeyDecrypted);
-         request->setPublicNode(megaNodePrivate);
-         delete megaNodePrivate;
-         fireOnRequestFinish(request, std::make_unique<MegaErrorPrivate>(MegaError::API_OK));
+--- a/src/megaclient.cpp
++++ b/src/megaclient.cpp
+@@ -3065,6 +3065,7 @@
+                     pendingcs->posturl.append("cs?id=");
+                     pendingcs->posturl.append(idempotenceId);
+                     pendingcs->posturl.append(getAuthURI());
++                    pendingcs->posturl.append(reqs.folderQuery());
+                     pendingcs->posturl.append("&v=3");
+                     pendingcs->posturl.append("&h=1"); // request server heartbeats (HTTP 103)
+ 
+@@ -3284,6 +3285,7 @@
+                     mPendingLocklessCS->posturl.append("cs?id=");
+                     mPendingLocklessCS->posturl.append(idempotenceId);
+                     mPendingLocklessCS->posturl.append(getAuthURI());
++                    mPendingLocklessCS->posturl.append(mReqsLockless.folderQuery());
+                     mPendingLocklessCS->posturl.append("&v=3");
+                     mPendingLocklessCS->posturl.append("&h=1"); // heartbeats (HTTP 103)
+ 
+--- a/src/request.cpp
++++ b/src/request.cpp
+@@ -440,6 +440,19 @@
+     }
+ }
+ 
++string RequestDispatcher::folderQuery()
++{
++    if (inflightreq.size() == 1)
++    {
++        auto* cmd = dynamic_cast<CommandGetPH*>(inflightreq.getCurrentCommand());
++        if (cmd && !cmd->folderContext.empty())
++        {
++            return "&n=" + cmd->folderContext;
++        }
++    }
++    return {};
++}
++
+ bool RequestDispatcher::readyToSend() const
+ {
+     if (!inflightreq.empty())

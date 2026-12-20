@@ -319,7 +319,7 @@ if(BUILD_TESTING)
         if(MB2_BUILD_DESKTOP)
             find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
             add_executable(mb2_legacy_file_smoke tests/legacy_file.cpp)
-            target_link_libraries(mb2_legacy_file_smoke PRIVATE MEGA::SDKlib)
+            target_link_libraries(mb2_legacy_file_smoke PRIVATE mb2_mega MEGA::SDKlib)
             mb2_application_target(mb2_legacy_file_smoke)
             add_test(NAME desktop.legacy_file COMMAND "${Python3_EXECUTABLE}" -B
                      "${CMAKE_CURRENT_SOURCE_DIR}/tests/legacy_file.py" "$<TARGET_FILE:mb2_legacy_file_smoke>")

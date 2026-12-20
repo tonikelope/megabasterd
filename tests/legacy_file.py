@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+from urllib.parse import parse_qs, urlsplit
 
 # Fixed MEGA test vectors using the same format as mega/megacrypter_fixture.py.
 content = b"MegaBasterd2 test file"
@@ -27,10 +28,15 @@ class Fixture(http.server.BaseHTTPRequestHandler):
             if cmd["a"] != "g":
                 replies.append(-2)
                 continue
-            requests.append((cmd.get("p"), cmd.get("n"), cmd.get("en"), bool(cmd.get("g"))))
+            folder = parse_qs(urlsplit(self.path).query).get("n")
+            requests.append((cmd.get("p"), cmd.get("n"), cmd.get("en"), folder, bool(cmd.get("g"))))
+            # Refuse metadata without the folder context used by Java 8.x.
+            if cmd.get("n") and not cmd.get("en") and (folder != ["ZyXwVu98"] or not cmd.get("g")):
+                replies.append(-2)
+                continue
             reply = {"s": len(content), "at": "ziHCcIgVF8IvKsuk217bvnxm5e8R-lYd1QlNPUoE68Q"}
             if cmd.get("g"):
-                if self.server.available:
+                if folder or self.server.available:
                     reply["g"] = f"http://127.0.0.1:{self.server.server_port}/data"
                 else:
                     reply = -9
@@ -54,9 +60,12 @@ def scenario(available):
             server.shutdown()
             print(requests, flush=True)
         result.check_returncode()
-        assert requests == [(None, "AbCdEf12", "ZyXwVu98", False),
-                            (None, "AbCdEf12", "ZyXwVu98", True),
-                            ("AbCdEf12", None, None, False)]
+        metadata = (None, "AbCdEf12", None, ["ZyXwVu98"], True)
+        batch = [(None, f"Test{1000 + i}", None, ["ZyXwVu98"], True)
+                 for i in range(53 if available else 1)]
+        assert requests == batch + [metadata,
+                            (None, "AbCdEf12", "ZyXwVu98", None, True),
+                            ("AbCdEf12", None, None, None, False)]
 
         file = Path(tmp, "fixture.bin")
         if available:
