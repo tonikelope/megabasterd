@@ -1603,6 +1603,7 @@ ApplicationWindow {
 
     FileDialog {
         id: settingsFile
+        objectName: "settingsFileDialog"
         property bool saving: false
         title: saving ? qsTr("Export settings") : qsTr("Import settings")
         fileMode: saving ? FileDialog.SaveFile : FileDialog.OpenFile
@@ -1662,6 +1663,7 @@ ApplicationWindow {
             }
             AppTextField {
                 id: confirmPass
+                objectName: "profilePasswordConfirmation"
                 Layout.fillWidth: true
                 visible: profilePrompt.saving
                 colors: theme

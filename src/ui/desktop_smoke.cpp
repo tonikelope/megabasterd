@@ -6791,7 +6791,7 @@ int main(int argc, char* argv[])
         const auto catalogPath = QFileInfo(directory.filePath("test.sqlite3")).filesystemFilePath();
         {
             Controller mixed(QFileInfo(directory.filePath("mixed.sqlite3")).filesystemFilePath());
-            if (!waitForIdle(mixed) || !mixed.addAddresses("https://localhost:443\nsocks://localhost:1080\nsocks5://localhost:1080\nsocks5h://localhost:1080\nlocalhost:80\nsocks4a://localhost:1081", "auto", {}, {}, 0)
+            if (!waitForIdle(mixed) || !mixed.addAddresses("https://localhost:443\nsocks://localhost:1080\nsocks5://localhost:1080\nsocks5h://localhost:1080\nlocalhost:80\nsocks4://localhost:1081\nsocks4a://localhost:1081", "auto", {}, {}, 0)
                 || !waitForIdle(mixed) || mixed.rowCount() != 4) return fail("AUTO rejected mixed protocols");
             QFile output(directory.filePath("mixed.txt"));
             mixed.exportAll(QUrl::fromLocalFile(output.fileName()));
@@ -7900,6 +7900,23 @@ int main(int argc, char* argv[])
             };
             const auto capturePath = qEnvironmentVariable("MB2_DESKTOP_CAPTURE_DIR");
             const QDir output{capturePath};
+            {
+                auto* chooser = window->findChild<QObject*>("settingsFileDialog");
+                auto* prompt = window->findChild<QObject*>("profileBackupPrompt");
+                auto* password = window->findChild<QQuickItem*>("profilePassword");
+                auto* confirmation = window->findChild<QQuickItem*>("profilePasswordConfirmation");
+                if (!chooser || !prompt || !password || !confirmation || !chooser->setProperty("saving", true) ||
+                    !QMetaObject::invokeMethod(chooser, "accepted")) return fail("Missing settings backup dialog");
+                QCoreApplication::processEvents();
+                quickWindow->grabWindow();
+                if (!prompt->property("visible").toBool() || !password->isVisible() || !confirmation->isVisible() ||
+                    !password->property("text").toString().isEmpty() || !confirmation->property("text").toString().isEmpty())
+                    return fail("Export settings must request and confirm a password after file selection");
+                if (!capturePath.isEmpty()) quickWindow->grabWindow().save(output.filePath("backup-password.png"));
+                QMetaObject::invokeMethod(prompt, "close");
+                chooser->setProperty("saving", false);
+                QCoreApplication::processEvents();
+            }
             {
                 const auto previousSize = quickWindow->size();
                 quickWindow->resize(1920, 1080);

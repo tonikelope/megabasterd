@@ -89,7 +89,7 @@ ColumnLayout {
                     wrapMode: Text.Wrap
                     color: page.colors.muted
                     id: autoLegend
-                    text: "host:port → HTTP    https:// → HTTPS\nsocks5://, socks5h://, socks:// → SOCKS5"
+                    text: "host:port, http:// → HTTP    https:// → HTTPS\nsocks4://, socks4a:// → SOCKS4a\nsocks5://, socks5h://, socks:// → SOCKS5"
                 }
                 AppComboBox {
                     id: protocol
