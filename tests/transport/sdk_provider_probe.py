@@ -10,6 +10,7 @@ import socket
 import subprocess
 import tempfile
 
+from process_budget import process_timeout
 from socks4_fixture import socks4_proxy
 from loopback import HOST, LOOPBACK_NAME, Origin, Proxy, Socks5Proxy, port, tls_context
 
@@ -20,7 +21,7 @@ async def native_requests(probe: Path, *fixture_args: int | Path) -> None:
     env.update({"no_proxy": bypass, "NO_PROXY": bypass})
     result = await asyncio.to_thread(
         subprocess.run, [str(probe.resolve()), *(str(arg) for arg in fixture_args)],
-        env=env, capture_output=True, timeout=45,
+        env=env, capture_output=True, timeout=process_timeout(45),
     )
     if result.returncode:
         raise RuntimeError(

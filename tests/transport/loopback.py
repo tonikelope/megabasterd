@@ -11,6 +11,8 @@ from pathlib import Path
 import ssl
 import subprocess
 
+from process_budget import process_timeout
+
 
 HOST = "127.0.0.1"
 LOOPBACK_NAME = "localhost"
@@ -32,7 +34,7 @@ def tls_context(openssl: str, folder: Path, *, name: str = "origin",
         env={k: v for k, v in os.environ.items() if k != 'LD_LIBRARY_PATH'},
         check=True,
         capture_output=True,
-        timeout=15,
+        timeout=process_timeout(15),
     )
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.minimum_version = ssl.TLSVersion.TLSv1_2

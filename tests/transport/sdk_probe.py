@@ -8,6 +8,7 @@ from pathlib import Path
 import socket
 import tempfile
 
+from process_budget import process_timeout
 from loopback import HOST, Origin, Proxy, port, tls_context
 
 
@@ -60,7 +61,7 @@ async def native_requests(probe: Path, origin: int, first: int, second: int, dea
         env=env, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
     )
     try:
-        stdout, stderr = await asyncio.wait_for(child.communicate(), 45)
+        stdout, stderr = await asyncio.wait_for(child.communicate(), process_timeout(45))
     finally:
         if child.returncode is None:
             child.kill()

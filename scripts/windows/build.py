@@ -225,6 +225,8 @@ def main():
     require(os.environ.get("VCToolsRedistDir"), "Install the MSVC x64 redistributable files in Visual Studio.")
     require(not any(k.startswith("MB2_TEST_") for k in os.environ), "Unset MB2_TEST_* live test overrides.")
     for key in list(os.environ):
+        if key == "MB2_NO_TEST_TIMEOUTS":
+            continue
         if key.startswith(("QT_", "QML_", "QML2_", "QSG_", "MB2_", "CTEST_")):
             del os.environ[key]
     tag = hashlib.sha256(str(ROOT).casefold().encode()).hexdigest()[:10]

@@ -9,6 +9,7 @@ from contextlib import AsyncExitStack, closing
 from collections import Counter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "transport"))
+from process_budget import process_timeout
 from loopback import HOST, close, port, tls_context, tunnel
 
 
@@ -82,7 +83,7 @@ async def run(folder):
         # Keep child management independent of the socket loop. A Windows
         # selector loop handles sockets but does not support subprocess pipes.
         process = await asyncio.to_thread(
-            subprocess.run, [sys.argv[1], "--general-proxy", *ports], timeout=35,
+            subprocess.run, [sys.argv[1], "--general-proxy", *ports], timeout=process_timeout(35),
             env=dict(os.environ, MB2_TEST_PROXY_CA=str(ca), NO_PROXY="*", no_proxy="*"))
         assert process.returncode == 0, (process.returncode, counts)
         assert all(counts[kind] == 2 for kind in kinds), counts

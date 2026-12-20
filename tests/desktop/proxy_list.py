@@ -9,7 +9,9 @@ import threading
 from contextlib import ExitStack
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "transport"))
+from process_budget import process_timeout
 from loopback import HOST, tls_context
+from loopback_http import LoopbackServer
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -38,12 +40,12 @@ with tempfile.TemporaryDirectory() as temporary, ExitStack() as stack:
     context, ca = tls_context(sys.argv[2], Path(temporary), san="DNS:mega.nz")
     servers = []
     for status in (b"200 OK", b"509 Bandwidth Limit Exceeded"):
-        server = stack.enter_context(http.server.ThreadingHTTPServer((HOST, 0), Handler))
+        server = stack.enter_context(LoopbackServer((HOST, 0), Handler))
         server.status = status
         server.checked = False
         servers.append(server)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         stack.callback(server.shutdown)
     subprocess.run([sys.argv[1], "--proxy-list-test", *(str(s.server_port) for s in servers)],
-                   env=dict(os.environ, MB2_TEST_PROXY_CA=str(ca)), timeout=20, check=True)
+                   env=dict(os.environ, MB2_TEST_PROXY_CA=str(ca)), timeout=process_timeout(20), check=True)
     assert all(s.checked for s in servers)

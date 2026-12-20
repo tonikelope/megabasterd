@@ -220,6 +220,8 @@ bash build-macos.sh
 
 Already have the source? Run `bash build-macos.sh` in the folder containing `vcpkg.json`. On a smaller Mac, use `MB2_JOBS=2 bash build-macos.sh`.
 
+If a slow Mac hits a test deadline, use `MB2_NO_TEST_TIMEOUTS=ON bash build-macos.sh` for one run. All tests still run. [Diagnose a stalled build](build.md#test-timeouts-and-local-servers) before leaving it unattended.
+
 Wait for the final `Verified` line. The first run downloads Qt and builds SDK dependencies. The script runs local tests with the native credential tests disabled, packages Qt and the media tools, signs the app locally, extracts the archive and checks the app signature, FFmpeg, FFprobe and offscreen startup in English and Spanish. This does not exercise a visible Mac window or account persistence.
 
 If the build stops, keep the work directory. Check the first error and [Mac troubleshooting](build.md#build-the-desktop-on-your-own-mac), then rerun `bash build-macos.sh` from the same directory.
@@ -262,7 +264,7 @@ This optional build runs on a [GitHub-hosted Mac](https://docs.github.com/en/act
 1. Sign in to GitHub. Open [tonikelope/megabasterd](https://github.com/tonikelope/megabasterd) and choose **Fork → Create fork**. If you already have a fork, use **Sync fork → Update branch** and review any conflicts before continuing. Maintainers can also run the workflow in the original repository.
 2. Open **your fork** and check its default branch contains [the workflow](../.github/workflows/macos.yml). In **Actions**, enable workflows if asked. Select **Build macOS → Run workflow**. Choose the branch to build, normally `master`. Make sure the branch has the version of the script you want.
 3. Choose `arm64` for Apple Silicon or `x86_64` for Intel. Check **Apple menu → About This Mac** on the target Mac if unsure. Leave **Use the login Keychain** unchecked for the default Data Protection Keychain. For the ad hoc alternative, see [Keychain for local builds](#keychain-for-local-builds).
-4. Choose **Run workflow**. Open the new run and check its repository, commit, architecture and Keychain variant. Only a manual run starts a build. Nothing is published to GitHub Releases.
+4. Optionally select **Disable test process timeouts** for diagnosis. The 150-minute job limit still applies. Choose **Run workflow**. Open the new run and check its repository, commit, architecture and Keychain variant. Only a manual run starts a build. Nothing is published to GitHub Releases.
 5. On the successful run’s **Summary** page, download the **Artifacts** entry ending in `-bundle` within seven days. Extract this outer archive once. Keep the inner app ZIP beside its `.zip.sha256` file. In Terminal, change to that folder and run the following command.
 
 ```bash

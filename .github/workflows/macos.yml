@@ -11,6 +11,10 @@ on:
         options:
           - arm64
           - x86_64
+      no_test_timeouts:
+        description: Disable test process timeouts (the job deadline still applies)
+        type: boolean
+        default: false
       login_keychain:
         description: Use the login Keychain for an ad hoc build
         type: boolean
@@ -28,6 +32,7 @@ jobs:
     runs-on: ${{ inputs.architecture == 'x86_64' && 'macos-15-intel' || 'macos-15' }}
     timeout-minutes: 150
     env:
+      MB2_NO_TEST_TIMEOUTS: ${{ inputs.no_test_timeouts && 'ON' || 'OFF' }}
       MB2_TARGET_ARCH: ${{ inputs.architecture }}
       MB2_JOBS: '2'
       HOMEBREW_NO_AUTO_UPDATE: '1'
@@ -59,6 +64,16 @@ jobs:
           key: macos15-${{ runner.arch }}-${{ hashFiles('vcpkg.json', 'cmake/DependencyRevisions.cmake', 'cmake/PrepareCryptoPpPort.cmake') }}
       - name: Build, test and check the extracted app
         run: bash build-macos.sh
+      - name: Retain test diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: macos-test-diagnostics
+          path: |
+            ${{ env.MB2_WORK_DIR }}/build/tests.xml
+            ${{ env.MB2_WORK_DIR }}/build/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Verify the exact archive and checksum
         id: package
         shell: bash

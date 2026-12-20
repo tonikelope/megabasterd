@@ -63,7 +63,8 @@ cmake --preset release -B "$build" -DVCPKG_ROOT="$VCPKG_ROOT" -DMB2_SDK_SOURCE="
     -DMB2_LOGIN_KEYCHAIN="${MB2_LOGIN_KEYCHAIN:-OFF}" -DMB2_TEST_NATIVE_CREDENTIAL_VAULT=OFF -DPython3_EXECUTABLE="$work/venv/bin/python"
 cmake --build "$build" --parallel "$jobs"
 export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QML_IMPORT_PATH="$qt/qml"
-ctest --test-dir "$build" --output-on-failure --no-tests=error --output-junit "$build/tests.xml"
+echo "Testing $arch (MB2_NO_TEST_TIMEOUTS=${MB2_NO_TEST_TIMEOUTS:-OFF})"
+PYTHONUNBUFFERED=1 ctest --test-dir "$build" --output-on-failure --no-tests=error --output-junit "$build/tests.xml"
 
 # Use a fresh staging directory so incremental builds never ship obsolete files.
 stage=$(mktemp -d "$work/package.XXXXXXXX")

@@ -10,6 +10,7 @@ import threading
 from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "transport"))
+from process_budget import process_timeout
 from loopback_http import LoopbackServer
 
 
@@ -59,7 +60,7 @@ def scenario(available):
         server.available = available
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
-            result = subprocess.run([sys.argv[1], str(server.server_port), "available" if available else "revoked"], cwd=tmp, timeout=14,
+            result = subprocess.run([sys.argv[1], str(server.server_port), "available" if available else "revoked"], cwd=tmp, timeout=process_timeout(14),
                                     env=dict(os.environ, NO_PROXY="*", no_proxy="*"))
         finally:
             server.shutdown()

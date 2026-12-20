@@ -17,9 +17,9 @@ from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "transport"))
-from socks4_fixture import socks4_proxy
-
+from process_budget import process_timeout
 from loopback_http import LoopbackServer
+from socks4_fixture import socks4_proxy
 
 
 # The concurrent test waves can exceed Python 3.12's five-connection backlog.
@@ -539,12 +539,17 @@ with tempfile.TemporaryDirectory() as work, LoopbackServer(("127.0.0.1", 0), Ser
                     sock.bind(("127.0.0.1", 0))
                     port = sock.getsockname()[1]
                 flag = pathlib.Path(work, "url")
+                print("Streaming: proxy route", bool(route), "general proxy", bool(general), flush=True)
                 proc = subprocess.Popen([sys.argv[2], "--stream", origin, str(port), str(route), str(flag), str(general)])
                 try:
-                    for _ in range(500):
+                    startup = process_timeout(12.5)
+                    started = time.monotonic()
+                    while True:
                         if flag.exists() and flag.stat().st_size:
                             break
                         assert proc.poll() is None, proc.returncode
+                        if startup is not None and time.monotonic() - started >= startup:
+                            raise TimeoutError("Streaming process did not publish its URLs")
                         time.sleep(.025)
                     url, other = map(urllib.parse.urlsplit,flag.read_text().splitlines())
                     assert other.path != url.path and other.port == url.port
@@ -585,7 +590,13 @@ with tempfile.TemporaryDirectory() as work, LoopbackServer(("127.0.0.1", 0), Ser
                     assert ("GET" in Forward.counts) == bool(general and not route)
                 finally:
                     flag.unlink(missing_ok=True)
-                    assert proc.wait(timeout=12) == 0
+                    try:
+                        result = proc.wait(timeout=process_timeout(12))
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        proc.wait()
+                        raise
+                    assert result == 0
             sys.exit(0)
         if sys.argv[1] == "--queue":
             for mode in ("stop", "crash"):
@@ -593,11 +604,12 @@ with tempfile.TemporaryDirectory() as work, LoopbackServer(("127.0.0.1", 0), Ser
                 folder.mkdir()
                 cmd = [sys.argv[2], "--local-recovery", origin, str(folder)]
                 server.interrupt = True
-                stopped = subprocess.run(cmd + [mode], timeout=12)
+                print("Recovery:", mode, flush=True)
+                stopped = subprocess.run(cmd + [mode], timeout=process_timeout(12))
                 assert stopped.returncode == (42 if mode == "crash" else 0), (mode, stopped.returncode)
                 server.interrupt = False
                 ranges["localresume"] = []
-                subprocess.run(cmd + ["resume"], timeout=12, check=True)
+                subprocess.run(cmd + ["resume"], timeout=process_timeout(12), check=True)
                 starts = [int(span.partition("-")[0]) for span in ranges["localresume"]]
                 assert starts and min(starts) == 393216, (mode, starts)
                 assert (folder / "local.bin").read_bytes() == data and not list(folder.glob("*.mctemp"))
@@ -605,7 +617,7 @@ with tempfile.TemporaryDirectory() as work, LoopbackServer(("127.0.0.1", 0), Ser
             stage = pathlib.Path(work, "queue")
             stage.mkdir()
             result = subprocess.run([sys.argv[2], "--wait-links", origin, str(stage), str(spare.server_port), str(extra[0].server_port)],
-                                    timeout=33, stdout=subprocess.PIPE, env=dict(os.environ, NO_PROXY="*", no_proxy="*"))
+                                    timeout=process_timeout(33), stdout=subprocess.PIPE, env=dict(os.environ, NO_PROXY="*", no_proxy="*"))
             if result.returncode:
                 raise RuntimeError(f"queue exit {result.returncode}, metadata {batch_info}, data {batch_data}, "
                                    f"resolutions {calls}, requests {ranges}, clip {clipped.is_set()}, retry {retried}")
@@ -637,14 +649,15 @@ with tempfile.TemporaryDirectory() as work, LoopbackServer(("127.0.0.1", 0), Ser
             sys.exit(0)
         check = subprocess.run([sys.argv[1], origin, str(path), str(first.server_port), str(second.server_port), str(spare.server_port),
                                 *(str(p.server_port) for p in offline + extra), str(four.server_address[1])],
-                               timeout=60, stdout=subprocess.PIPE,
+                               timeout=process_timeout(60), stdout=subprocess.PIPE,
                                env=dict(os.environ, NO_PROXY="*", no_proxy="*"))
         print(check.stdout.decode().strip(), flush=True)
         check.check_returncode()
         # Fresh OS processes, private destinations and an independently encrypted file.
         def step(folder, kind, mode, expected=0):
+            print("Checkpoint:", kind, mode, flush=True)
             p = subprocess.run([sys.argv[1], "--checkpoint", origin, str(folder), kind, mode],
-                               timeout=10, stdout=subprocess.PIPE, env=dict(os.environ, NO_PROXY="*", no_proxy="*"))
+                               timeout=process_timeout(10), stdout=subprocess.PIPE, env=dict(os.environ, NO_PROXY="*", no_proxy="*"))
             assert p.returncode == expected, (kind, mode, p.returncode, ranges.get(kind))
             return int(p.stdout.strip()) if p.stdout.strip() else 0
 

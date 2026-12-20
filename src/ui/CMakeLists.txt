@@ -395,17 +395,17 @@ if(BUILD_TESTING)
     endif()
     set_tests_properties(${desktop_tests} PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;LANG=${test_locale};LC_ALL=${test_locale}"
-        TIMEOUT 40)
+        TIMEOUT 120)
     # This scenario also waits for real pointer, keyboard tooltip and animation
     # delays. A Release run already takes 58 s on Windows. Leave room for
     # software rendering on slower hosts without extending individual waits.
-    set_tests_properties(desktop.i18n.es PROPERTIES TIMEOUT 120)
+    set_tests_properties(desktop.i18n.es PROPERTIES TIMEOUT 360)
     add_test(NAME desktop.profile_backup COMMAND mb2_desktop_smoke --profile-backup
         "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/backups")
     set_tests_properties(desktop.profile_backup PROPERTIES
-        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software" TIMEOUT 45)
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software" TIMEOUT 135)
     add_test(NAME desktop.tray COMMAND mb2_desktop_smoke --tray "${CMAKE_CURRENT_SOURCE_DIR}/assets/app-spade.ico")
-    set_tests_properties(desktop.tray PROPERTIES TIMEOUT 20)
+    set_tests_properties(desktop.tray PROPERTIES TIMEOUT 60)
     if(WIN32)
         set_tests_properties(desktop.tray PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=windows")
     else()
@@ -446,9 +446,11 @@ if(BUILD_TESTING AND MB2_TEST_MEGACRYPTER)
     mb2_application_target(mb2_mc_smoke)
     add_test(NAME megacrypter.protocol COMMAND Python3::Interpreter
         "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/mega/megacrypter_fixture.py" $<TARGET_FILE:mb2_mc_smoke>)
-    set_tests_properties(megacrypter.protocol PROPERTIES TIMEOUT 75)
+    set_tests_properties(megacrypter.protocol PROPERTIES TIMEOUT 225)
     if(WIN32)
         set_property(TEST megacrypter.protocol APPEND PROPERTY ENVIRONMENT_MODIFICATION
             "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
     endif()
 endif()
+
+mb2_apply_test_policy()

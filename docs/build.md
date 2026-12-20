@@ -120,10 +120,26 @@ The tests use synthetic entries. No MEGA login is needed. The script fails on sk
 | WSL build is slow | Work inside the Linux filesystem and check that build tools come from Linux paths. |
 | A test fails | Read `out/linux/build/Testing/Temporary/LastTest.log` and `out/linux/build/tests.xml` for the failing scenario. |
 
+## Test timeouts and local servers
+
+CTest limits how long a test process may run. These limits do not control real downloads. A timeout ends the test and blocks packaging. The current limits for `desktop.legacy_file`, `desktop.streaming`, `desktop.download.waits` and `megacrypter.protocol` are 60, 120, 120 and 225 seconds respectively.
+
+To diagnose a slow machine, configure with `-DMB2_NO_TEST_TIMEOUTS=ON` or set the environment variable `MB2_NO_TEST_TIMEOUTS=ON` before running the build script. Reconfigure with the option off and the variable unset to restore deadlines. This removes CTest and child process watchdogs. Network simulations and assertions retain their own timing. Stop a stalled run with Ctrl+C. The manual Mac workflow also offers this switch and retains its separate job deadline.
+
+From the work directory, rerun the affected tests with their output visible. Use the same Qt environment as the build script.
+
+```bash
+ctest --test-dir build -V -R 'desktop[.](legacy_file|proxy_list|streaming|download[.]waits)|megacrypter[.]protocol'
+```
+
+The Python fixtures bind to 127.0.0.1 on ephemeral ports and avoid reverse DNS during server setup. No MEGA account is required. Check the last server, route or checkpoint message and the first exception. A bind error can indicate local network restrictions. An assertion or a child process crash requires investigation even if a longer run passes. Record the test name and elapsed time. Remove private data before sharing logs.
+
 ## Build the desktop on your own Mac
 
 Follow [Build on macOS](desktop-build.md#build-on-macos). Use `MB2_JOBS=2 bash build-macos.sh` to reduce peak memory. A dedicated work path set with `export MB2_WORK_DIR="$HOME/mb2-$(uname -m)"` keeps dependency checkouts and compiler output outside the source directory. Use a fresh path after changing architecture or updating a pinned SDK revision.
 
+- If Apple Clang reports missing `std::stop_token` or `std::stop_source` in proxy or streaming headers, check that you have the updated source including `core/cancellation.hpp` and both desktop components. The project selects its portable implementation when libc++ lacks these types. Rebuild from the same commit throughout.
+- If compilation finishes but no ZIP appears, check CTest first. See [test timeouts](#test-timeouts-and-local-servers). A failed manual run can include the `macos-test-diagnostics` artifact. After tests pass, check Qt deployment, the extracted bundle signature and both startup checks in order. A previous ZIP in the work directory may belong to another run.
 - If `xcrun` cannot find the SDK, choose Xcode under **Xcode → Settings → Locations → Command Line Tools**.
 - If the build stops during configuration, check the first failed port under `vcpkg/buildtrees` inside the work directory and the log path printed by vcpkg. Keep the work directory for the next run.
 - For test failures, inspect `build/tests.xml` and `build/Testing/Temporary/LastTest.log` inside the work directory. To report a problem, include the commit, `uname -m`, `sw_vers`, `xcodebuild -version` and the first error. Omit account data, private links and credentials.
