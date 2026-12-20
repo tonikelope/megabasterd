@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/getting-started.md">Installation and updates</a> &nbsp; / &nbsp;
-  <a href="docs/features.md">User guide</a> &nbsp; / &nbsp;
+  <a href="docs/getting-started.md">Installation</a> &nbsp; / &nbsp;
+  <a href="docs/features.md">Features</a> &nbsp; / &nbsp;
   <a href="docs/docker.md">Docker for NAS and VPS</a>
 </p>
 
