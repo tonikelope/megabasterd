@@ -6,7 +6,7 @@
 
 - [Windows](#build-on-windows)
 - [Linux](#build-on-linux)
-- [macOS](#build-on-macos)
+- [macOS](#build-on-macos) or [a hosted Mac in your fork](#build-macos-in-a-fork-with-github-actions)
 - [Troubleshooting and development builds](build.md)
 
 **Build locally on your own computer.** No fork or GitHub Actions setup is required. Choose your host below for prerequisites, build steps and package verification. Run the command from the repository root. The native scripts build Release, run local tests with synthetic data and package the app with its runtime dependencies. The ARM64 cross-build produces a Docker package. See the [Docker build and startup check](docker.md#build-the-arm64-docker-package-from-source). The first run needs internet access. You do not need a MEGA account to build.
@@ -189,7 +189,7 @@ Build on the Mac where you want to run the app. The local script creates a stand
 | Apple Silicon | `arm64` | `out/macos-arm64/` |
 | Intel | `x86_64` | `out/macos-x86_64/` |
 
-### Option 1 — Build locally on your Mac (recommended)
+### Build locally on your Mac (recommended)
 
 #### 1. Prepare the Mac
 
@@ -232,7 +232,7 @@ Open the output folder from the repository root in the same Terminal session.
 open "${MB2_WORK_DIR:-out/macos-$(uname -m)}"
 ```
 
-In Finder, double-click the ZIP you just built (ending in `-macOS-arm64.zip` or `-macOS-x86_64.zip`), then open the extracted **MegaBasterd2.app**. Keep the app bundle intact. You can move it to your Applications folder. The adjacent `.sha256` file is a text checksum.
+In Finder, double-click the ZIP you just built (with `arm64` or `x86_64` in the filename), then open the extracted **MegaBasterd2.app**. Keep the app bundle intact. You can move it to your Applications folder. The adjacent `.sha256` file is a text checksum.
 
 ### Keychain for local builds
 
@@ -245,7 +245,7 @@ The app has an ad hoc signature and no Apple notarization. Build locally on each
 <details>
 <summary>Optional check after copying or storing the ZIP</summary>
 
-Keep the ZIP and its original checksum together. Place the ZIP and its checksum together in a new folder. From that folder, run the following command.
+Place the ZIP and its original checksum together in a new folder. From that folder, run the following command.
 
 ```bash
 shasum -a 256 -c MegaBasterd2-*-macOS-*.zip.sha256
@@ -255,20 +255,22 @@ Expect `OK`. On failure, check the version and architecture, then copy both file
 
 </details>
 
-### Option 2 — Use GitHub Actions (optional)
+### Build macOS in a fork with GitHub Actions
 
-<details>
-<summary>Build on a hosted Mac from the original repository or a fork</summary>
+This optional build runs on a [GitHub-hosted Mac](https://docs.github.com/en/actions/reference/runners/github-hosted-runners). You can start it from any computer. It uses the fork’s Actions allowance and requires no MEGA account, Apple signing certificate or repository secrets. Check your [Actions billing settings](https://docs.github.com/en/billing/concepts/product-billing/github-actions) before starting a hosted job.
 
-A maintainer can run the workflow in the original repository. You can also run it from your own fork.
+1. Sign in to GitHub. Open [tonikelope/megabasterd](https://github.com/tonikelope/megabasterd) and choose **Fork → Create fork**. If you already have a fork, use **Sync fork → Update branch** and review any conflicts before continuing. Maintainers can also run the workflow in the original repository.
+2. Open **your fork** and check its default branch contains [the workflow](../.github/workflows/macos.yml). In **Actions**, enable workflows if asked. Select **Build macOS → Run workflow**. Choose the branch to build, normally `master`. Make sure the branch has the version of the script you want.
+3. Choose `arm64` for Apple Silicon or `x86_64` for Intel. Check **Apple menu → About This Mac** on the target Mac if unsure. Leave **Use the login Keychain** unchecked for the default Data Protection Keychain. For the ad hoc alternative, see [Keychain for local builds](#keychain-for-local-builds).
+4. Choose **Run workflow**. Open the new run and check its repository, commit, architecture and Keychain variant. Only a manual run starts a build. Nothing is published to GitHub Releases.
+5. On the successful run’s **Summary** page, download the **Artifacts** entry ending in `-bundle` within seven days. Extract this outer archive once. Keep the inner app ZIP beside its `.zip.sha256` file. In Terminal, change to that folder and run the following command.
 
+```bash
+shasum -a 256 -c MegaBasterd2-*-macOS-*.zip.sha256
+```
 
-1. Open the repository that should run the build. If you use a fork, sync its `master` branch first and open **Actions** in the fork. Enable Actions there if necessary.
-2. Select [Build macOS](../.github/workflows/macos.yml) in the Actions sidebar. Choose **Run workflow**, select `master` and start the job. You need write access to that repository.
-3. Check that the run points to the intended commit. The job uses a hosted Apple Silicon Mac and consumes [Actions minutes](https://docs.github.com/en/billing/concepts/product-billing/github-actions) for the repository running it. Only manual runs are enabled.
+Check for `OK` and compare the checksum with the one in the run summary. Extract the inner ZIP on the Mac and move **MegaBasterd2.app** to Applications. This is a self-built, ad hoc signed preview without notarization. Keep macOS security protections enabled.
 
-Download the artifact from the successful run within seven days. Extract the outer artifact to find the app ZIP and its checksum. No GitHub Release is published. If GitHub declines to start a runner, use the local Mac instructions above. For failure logs and rebuilds, see [macOS troubleshooting](build.md#build-the-desktop-on-your-own-mac).
-
-</details>
+**Missing Run workflow button?** Check that you are in your fork, have write access and have enabled Actions. GitHub requires [the manual workflow on the default branch](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow), even if you select another branch for the run. If a runner is unavailable or the build fails, check [macOS troubleshooting](build.md#build-the-desktop-on-your-own-mac).
 
 </div>

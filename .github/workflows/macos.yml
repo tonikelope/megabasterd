@@ -1,7 +1,16 @@
 name: Build macOS
+run-name: Build macOS ${{ inputs.architecture }} / ${{ inputs.login_keychain && 'login Keychain' || 'Data Protection Keychain' }}
 on:
   workflow_dispatch:
     inputs:
+      architecture:
+        description: Target Mac (arm64 for Apple Silicon, x86_64 for Intel)
+        type: choice
+        required: true
+        default: arm64
+        options:
+          - arm64
+          - x86_64
       login_keychain:
         description: Use the login Keychain for an ad hoc build
         type: boolean
@@ -11,14 +20,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: macos-${{ github.ref }}
+  group: macos-${{ github.ref }}-${{ inputs.architecture }}-${{ inputs.login_keychain }}
   cancel-in-progress: false
 
 jobs:
   package:
-    runs-on: macos-15
-    timeout-minutes: 90
+    runs-on: ${{ inputs.architecture == 'x86_64' && 'macos-15-intel' || 'macos-15' }}
+    timeout-minutes: 150
     env:
+      MB2_TARGET_ARCH: ${{ inputs.architecture }}
+      MB2_JOBS: '2'
       HOMEBREW_NO_AUTO_UPDATE: '1'
       MB2_LOGIN_KEYCHAIN: ${{ inputs.login_keychain && 'ON' || 'OFF' }}
       MB2_WORK_DIR: ${{ github.workspace }}/out/macos
@@ -32,7 +43,11 @@ jobs:
           python-version: '3.12'
       - name: Check host and install build tools
         run: |
-          uname -m
+          test "$(uname -m)" = "$MB2_TARGET_ARCH" || {
+            echo "::error::Requested $MB2_TARGET_ARCH but received $(uname -m)"
+            exit 1
+          }
+          sw_vers
           xcodebuild -version
           for formula in pkgconf autoconf automake autoconf-archive libtool nasm; do
             brew list --versions "$formula" >/dev/null || brew install "$formula"
@@ -44,12 +59,34 @@ jobs:
           key: macos15-${{ runner.arch }}-${{ hashFiles('vcpkg.json', 'cmake/DependencyRevisions.cmake', 'cmake/PrepareCryptoPpPort.cmake') }}
       - name: Build, test and check the extracted app
         run: bash build-macos.sh
+      - name: Verify the exact archive and checksum
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(python -c 'import json; print(json.load(open("vcpkg.json"))["version-string"])')
+          suffix=""
+          if [[ "$MB2_LOGIN_KEYCHAIN" == ON ]]; then suffix="-login-keychain"; fi
+          name="MegaBasterd2-$version-macOS-$MB2_TARGET_ARCH$suffix"
+          cd "$MB2_WORK_DIR"
+          test -s "$name.zip"
+          test -s "$name.zip.sha256"
+          shasum -a 256 -c "$name.zip.sha256"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          {
+            echo "### $name"
+            echo "Built from $GITHUB_REPOSITORY@$GITHUB_SHA."
+            echo "Extract the Actions artifact once. Verify the inner ZIP before opening the app."
+            echo '~~~'
+            cat "$name.zip.sha256"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: MegaBasterd2-macOS-${{ runner.arch }}${{ inputs.login_keychain && '-login-keychain' || '' }}
+          name: ${{ steps.package.outputs.name }}-bundle
           path: |
-            ${{ env.MB2_WORK_DIR }}/*.zip
-            ${{ env.MB2_WORK_DIR }}/*.zip.sha256
+            ${{ env.MB2_WORK_DIR }}/${{ steps.package.outputs.name }}.zip
+            ${{ env.MB2_WORK_DIR }}/${{ steps.package.outputs.name }}.zip.sha256
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
