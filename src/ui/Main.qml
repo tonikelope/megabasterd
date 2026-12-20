@@ -3181,9 +3181,10 @@ ApplicationWindow {
                                             ppass.text = ""
                                             pstatus.text = p.auth ? qsTr("Re-enter the password to edit") : ""
                                         }
-                                        Label { text: qsTr("General proxy"); color: theme.text; font.bold: true }
+                                        Label { objectName: "generalProxyTitle"; text: qsTr("General proxy"); color: theme.text; font.bold: true }
                                         AppComboBox {
                                             id: profileList
+                                            objectName: "generalProxyList"
                                             colors: theme; zoom: window.interfaceScale
                                             Layout.fillWidth: true
                                             model: [qsTr("Direct connection")].concat(window.streaming ? Array.from(window.streaming.profiles) : [])

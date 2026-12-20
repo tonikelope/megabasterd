@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Impossible de charger le fichier de traduction.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Paramètres appliqués. Les transferts en cours conservent leur connexion.</translation>
         </message>

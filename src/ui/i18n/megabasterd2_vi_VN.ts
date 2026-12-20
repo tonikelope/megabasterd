@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Không thể tải tệp bản dịch.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Cài đặt được áp dụng. Chuyển chuyển hoạt động giữ kết nối hiện tại của họ.</translation>
         </message>

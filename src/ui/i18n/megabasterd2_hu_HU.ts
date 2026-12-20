@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>A fordítási fájl nem tölthető be.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>A beállítások alkalmazása. Az aktív átvitel fenntartja a jelenlegi kapcsolatot.</translation>
         </message>

@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Çeviri dosyası yüklenemedi.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Ayarlar uygulanmış. Aktif transferler mevcut bağlantısını koruyor.</translation>
         </message>

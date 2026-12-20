@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Файлът с превода не може да бъде зареден.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Настройки, приложими. Активните трансфери запазват текущата си връзка.</translation>
         </message>

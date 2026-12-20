@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Nepavyko įkelti vertimo failo.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Įgyvendinti nustatymus. Aktyvūs transliacijos išlaiko dabartinį ryšį.</translation>
         </message>

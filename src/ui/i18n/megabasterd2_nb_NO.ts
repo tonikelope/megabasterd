@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Kunne ikke laste inn oversettelsesfilen.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Innstillinger som er brukt. Aktive overføringer opprettholder sin nåværende tilkobling.</translation>
         </message>

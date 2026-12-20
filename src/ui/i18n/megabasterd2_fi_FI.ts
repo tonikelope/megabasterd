@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Käännöstiedostoa ei voitu ladata.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Käytetty asetus. Aktiiviset siirrot säilyttävät nykyisen yhteyden.</translation>
         </message>

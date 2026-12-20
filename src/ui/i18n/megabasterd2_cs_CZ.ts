@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Soubor s překladem nelze načíst.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Použití nastavení. Aktivní přenosy udržují současné spojení.</translation>
         </message>

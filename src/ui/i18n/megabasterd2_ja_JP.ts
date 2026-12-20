@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>翻訳ファイルを読み込めません。</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>設定が適用される アクティブ転送は 現在の接続を維持します</translation>
         </message>

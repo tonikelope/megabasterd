@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>No s’ha pogut carregar el fitxer de traducció.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Aplicació de les configuracions. Les transferències actius mantenen la seva connexió actual.</translation>
         </message>

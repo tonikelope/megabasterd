@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>மொழிபெயர்ப்புக் கோப்பை ஏற்ற முடியவில்லை.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>அமைப்புகள் பயன்படுத்தப்பட்டன. செயலில் உள்ள பரிமாற்றங்கள் தற்போதைய இணைப்பை வைத்திருக்கின்றன.</translation>
         </message>

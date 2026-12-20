@@ -34,7 +34,7 @@
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QTranslator>
-#include <QFile>
+#include <QSettings>
 #include <QTemporaryDir>
 #include <QVariant>
 #include <QWindow>
@@ -86,6 +86,17 @@ int main(int argc, char* argv[])
     QByteArray previewData;
     QTranslator previewTranslator;
     const auto args = application.arguments();
+    const auto installStartupLanguage = [&] {
+        using Languages = mb2::desktop::DesktopPreferences;
+        auto code = QSettings{}.value(QStringLiteral("desktop/language")).toString();
+        if (code.isEmpty()) code = Languages::matchLanguage(QLocale::system().uiLanguages());
+        for (int i = 1; i < Languages::languageNames().size(); ++i) {
+            if (Languages::languageCode(i) != code) continue;
+            if (translator.load(QStringLiteral(":/i18n/megabasterd2_") + code + QStringLiteral(".qm")))
+                application.installTranslator(&translator);
+            break;
+        }
+    };
     const auto previewIndex = args.indexOf(QStringLiteral("--translation"));
     if (previewIndex > 0) {
         QFile file(args.value(previewIndex + 1));
@@ -96,6 +107,17 @@ int main(int argc, char* argv[])
             !previewTranslator.load(reinterpret_cast<const uchar*>(previewData.constData()), static_cast<int>(previewData.size())) ||
             previewTranslator.isEmpty()) {
             qCritical() << "Cannot load translation catalog" << file.fileName();
+            if (!args.contains(QStringLiteral("--check-startup"))) {
+#ifdef Q_OS_WIN
+                signalPortableReady();
+#endif
+                installStartupLanguage();
+                QMessageBox error(QMessageBox::Critical, application.applicationDisplayName(),
+                    QCoreApplication::translate("Main", "Cannot load the translation file."), QMessageBox::Ok);
+                error.setTextFormat(Qt::PlainText);
+                error.setInformativeText(file.fileName());
+                error.exec();
+            }
             return EXIT_FAILURE;
         }
     }
@@ -111,9 +133,7 @@ int main(int argc, char* argv[])
         if (result != Result::primary) signalPortableReady();
 #endif
         if (result == Result::differentVersion) {
-            const auto code = mb2::desktop::DesktopPreferences::matchLanguage(QLocale::system().uiLanguages());
-            if (translator.load(QStringLiteral(":/i18n/megabasterd2_") + code + QStringLiteral(".qm")))
-                application.installTranslator(&translator);
+            installStartupLanguage();
             QMessageBox::information(nullptr, application.applicationDisplayName(),
                 QCoreApplication::translate("Main", "Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again."));
             return EXIT_FAILURE;
@@ -196,9 +216,7 @@ int main(int argc, char* argv[])
     mb2::platform::useWindowsProfile(std::filesystem::path{credentialDirectory.toStdU16String()});
 #endif
     if (!startupCheck && !mb2::desktop::Streaming::configure()) {
-        const auto code = mb2::desktop::DesktopPreferences::matchLanguage(QLocale::system().uiLanguages());
-        if (translator.load(QStringLiteral(":/i18n/megabasterd2_") + code + QStringLiteral(".qm")))
-            application.installTranslator(&translator);
+        installStartupLanguage();
         if (!previewTranslator.isEmpty()) application.installTranslator(&previewTranslator);
         QMessageBox::critical(nullptr, "MegaBasterd2", QObject::tr("Cannot load proxy credentials. Unlock the system credential store and retry."));
         return EXIT_FAILURE;
@@ -356,6 +374,16 @@ int main(int argc, char* argv[])
             auto* createDownload = root->findChild<QObject*>(QStringLiteral("newDownload"));
             if (!createDownload) return EXIT_FAILURE;
             const auto initialText = createDownload->property("text").toString();
+            const auto proxyLabelsMatch = [root] {
+                auto* title = root->findChild<QObject*>(QStringLiteral("generalProxyTitle"));
+                auto* all = root->findChild<QObject*>(QStringLiteral("generalProxyAll"));
+                auto* list = root->findChild<QObject*>(QStringLiteral("generalProxyList"));
+                return title && all && list &&
+                    title->property("text").toString() == QCoreApplication::translate("Main", "General proxy") &&
+                    all->property("text").toString() == QCoreApplication::translate("Main", "ALL") &&
+                    list->property("currentText").toString() == QCoreApplication::translate("Main", "Direct connection");
+            };
+            if (!proxyLabelsMatch()) return EXIT_FAILURE;
             const auto externalLabel = previewTranslator.translate("Main", "New download");
             if (!externalLabel.isEmpty() && !initialText.contains(externalLabel)) return EXIT_FAILURE;
             const auto localizedValuesMatch = [&] {
@@ -375,7 +403,7 @@ int main(int argc, char* argv[])
             for (int i = 1; i < Languages::languageNames().size(); ++i)
                 if (Languages::languageCode(i) == switchTo) preferences.setLanguageIndex(i);
             const auto expected = switchTo == "es" ? QStringLiteral("Nueva descarga") : QStringLiteral("New download");
-            if (!localizedValuesMatch() || !createDownload->property("text").toString().contains(expected)
+            if (!proxyLabelsMatch() || !localizedValuesMatch() || !createDownload->property("text").toString().contains(expected)
                 || root->property("page").toInt() != 2)
                 return EXIT_FAILURE;
             preferences.setLanguageIndex(initialIndex);
@@ -383,7 +411,7 @@ int main(int argc, char* argv[])
             const auto restoredText = createDownload->property("text").toString();
             const auto expectedLabel = translator.translate("Main", "New download");
             const auto restoredLabel = code == "en" ? QStringLiteral("New download") : expectedLabel;
-            if (!localizedValuesMatch() || (previewTranslator.isEmpty() ? restoredText != initialText
+            if (!proxyLabelsMatch() || !localizedValuesMatch() || (previewTranslator.isEmpty() ? restoredText != initialText
                 : restoredLabel.isEmpty() || !restoredText.contains(restoredLabel))
                 || root != engine.rootObjects().constFirst())
                 return EXIT_FAILURE;

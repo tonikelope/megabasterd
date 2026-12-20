@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Kan nie die vertaallêer laai nie.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Instellings toegepas. Aktiewe oordragte hou hulle huidige verbinding.</translation>
         </message>

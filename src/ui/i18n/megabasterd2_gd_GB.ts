@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Cha b’ urrainn dhuinn faidhle an eadar-theangachaidh a luchdadh.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Sgrìobhainnean air an cur an gnìomh. Bidh gluasad gnìomhach a 'cumail an ceangal gnàthach aca.</translation>
         </message>

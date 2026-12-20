@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>Δεν είναι δυνατή η φόρτωση του αρχείου μετάφρασης.</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>Εφαρμόζονται οι ρυθμίσεις. Οι ενεργές μεταφορές διατηρούν την τρέχουσα σύνδεσή τους.</translation>
         </message>

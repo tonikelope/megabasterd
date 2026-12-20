@@ -1086,6 +1086,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Cannot load the translation file.</source>
+            <translation>无法加载翻译文件。</translation>
+        </message>
+        <message>
             <source>Applied. Active transfers keep their route.</source>
             <translation>设置应用. 活跃的转移保持了当前的连接.</translation>
         </message>
