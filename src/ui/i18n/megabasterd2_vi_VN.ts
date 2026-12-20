@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Giấy phép · MegaCrypter (SID)</translation>
+            <translation>Giấy phép / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Các nguồn đã lưu sẽ điền lại danh sách khi làm mới.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Hạn mức · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Hạn mức (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Ngôn ngữ · Mặc định hệ thống</translation>
+            <translation>Ngôn ngữ / Mặc định hệ thống</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Hệ thống · Ánh sáng · Đen tối</translation>
+            <translation>Hệ thống / Ánh sáng / Đen tối</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>hiển thị biểu tượng trong tray hệ thống · Truyền tệp</translation>
+            <translation>hiển thị biểu tượng trong tray hệ thống / Truyền tệp</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Hiện xác nhận khi sao chép · Đã sao chép vào bộ nhớ tạm</translation>
+            <translation>Hiện xác nhận khi sao chép / Đã sao chép vào bộ nhớ tạm</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Thư mục tạm cho lượt tải xuống mới · Chọn một thư mục địa phương có thể viết.</translation>
+            <translation>Thư mục tạm cho lượt tải xuống mới / Chọn một thư mục địa phương có thể viết.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Giữ các khối đã tải xuống khi hủy · Tải xuống / Tiếp tục</translation>
+            <translation>Giữ các khối đã tải xuống khi hủy / Tải xuống / Tiếp tục</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Khám phá các liên kết trên clipboard · Thêm liên kết</translation>
+            <translation>Khám phá các liên kết trên clipboard / Thêm liên kết</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Tải siêu dữ liệu lên dưới dạng TXT · Siêu dữ liệu video</translation>
+            <translation>Tải siêu dữ liệu lên dưới dạng TXT / Siêu dữ liệu video</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Dùng hạn mức trực tiếp của MEGA trước · SmartProxy</translation>
+            <translation>Dùng hạn mức trực tiếp của MEGA trước / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Làm mới · SmartProxy</translation>
+            <translation>Làm mới / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Ghi hoạt động · Nhật ký gỡ lỗi</translation>
+            <translation>Ghi hoạt động / Nhật ký gỡ lỗi</translation>
         </message>
     </context>
     <context>

@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Дозволи · MegaCrypter (SID)</translation>
+            <translation>Дозволи / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Під час оновлення збережені джерела знову заповнять список.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Квота · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Квота (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Мова · Система за умовчанням</translation>
+            <translation>Мова / Система за умовчанням</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>система · Світло · Темно</translation>
+            <translation>система / Світло / Темно</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Покажіть іконку в системовому тарілку · Передачі</translation>
+            <translation>Покажіть іконку в системовому тарілку / Передачі</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Показувати підтвердження копіювання · Скопійовано до буфера обміну</translation>
+            <translation>Показувати підтвердження копіювання / Скопійовано до буфера обміну</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Тимчасова тека для нових завантажень · Виберіть локальну папку, яку можна написати.</translation>
+            <translation>Тимчасова тека для нових завантажень / Виберіть локальну папку, яку можна написати.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Зберігати завантажені блоки під час скасування · Завантаження / Продовжити</translation>
+            <translation>Зберігати завантажені блоки під час скасування / Завантаження / Продовжити</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Виявлення зв'язків на кліпбордах · Введіть посилання</translation>
+            <translation>Виявлення зв'язків на кліпбордах / Введіть посилання</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Завантажити метадані у форматі TXT · Метадані відео</translation>
+            <translation>Завантажити метадані у форматі TXT / Метадані відео</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Спочатку використати пряму квоту MEGA · SmartProxy</translation>
+            <translation>Спочатку використати пряму квоту MEGA / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Оновити · SmartProxy</translation>
+            <translation>Оновити / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Записувати дії · Журнал налагодження</translation>
+            <translation>Записувати дії / Журнал налагодження</translation>
         </message>
     </context>
     <context>

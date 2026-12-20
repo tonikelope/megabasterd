@@ -1971,8 +1971,8 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Le fonti salvate ripopoleranno l’elenco al prossimo aggiornamento.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Quota · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Quota (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Lingua · Predefinito del sistema</translation>
+            <translation>Lingua / Predefinito del sistema</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Sistema · Luce · Oscuro</translation>
+            <translation>Sistema / Luce / Oscuro</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Visualizza l' icona nel vassoio del sistema · Trasferimenti</translation>
+            <translation>Visualizza l' icona nel vassoio del sistema / Trasferimenti</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Mostra una conferma dopo la copia · Copiato negli appunti</translation>
+            <translation>Mostra una conferma dopo la copia / Copiato negli appunti</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Cartella temporanea per i nuovi download · Scegli una cartella locale scrivibile.</translation>
+            <translation>Cartella temporanea per i nuovi download / Scegli una cartella locale scrivibile.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Conserva i blocchi scaricati in caso di annullamento · Download / Riprendi</translation>
+            <translation>Conserva i blocchi scaricati in caso di annullamento / Download / Riprendi</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Rilevare i collegamenti sul clipboard · Inserire collegamenti</translation>
+            <translation>Rilevare i collegamenti sul clipboard / Inserire collegamenti</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Carica metadati in formato TXT · Metadati del video</translation>
+            <translation>Carica metadati in formato TXT / Metadati del video</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Usa prima la quota diretta di MEGA · SmartProxy</translation>
+            <translation>Usa prima la quota diretta di MEGA / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Aggiorna · SmartProxy</translation>
+            <translation>Aggiorna / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Registra attività · Registro di debug</translation>
+            <translation>Registra attività / Registro di debug</translation>
         </message>
     </context>
     <context>

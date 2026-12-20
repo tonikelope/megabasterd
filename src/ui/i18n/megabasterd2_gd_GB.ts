@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Ceadan · MegaCrypter (SID)</translation>
+            <translation>Ceadan / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Lìonaidh na tùsan glèidhte an liosta às ùr air ùrachadh.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Cuòta · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Cuòta (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Cànan · Ro-shealladh siostam</translation>
+            <translation>Cànan / Ro-shealladh siostam</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Siostam · Solas · Dubh</translation>
+            <translation>Siostam / Solas / Dubh</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Taisbeanadh ìomhaigh ann an siostam tray · Tar-chuir</translation>
+            <translation>Taisbeanadh ìomhaigh ann an siostam tray / Tar-chuir</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Seall dearbhadh às dèidh lethbhreac a dhèanamh · Chaidh lethbhreac a chur air an stòr-bhòrd</translation>
+            <translation>Seall dearbhadh às dèidh lethbhreac a dhèanamh / Chaidh lethbhreac a chur air an stòr-bhòrd</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Pasgan sealach airson luchdadh a-nuas ùr · Tagh clàr ionadail sgrìobhte.</translation>
+            <translation>Pasgan sealach airson luchdadh a-nuas ùr / Tagh clàr ionadail sgrìobhte.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Glèidh na blocaichean a chaidh a luchdadh a-nuas nuair a sguireas tu dheth · Luchdaidhean a-nuas / Lean air adhart</translation>
+            <translation>Glèidh na blocaichean a chaidh a luchdadh a-nuas nuair a sguireas tu dheth / Luchdaidhean a-nuas / Lean air adhart</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Faigh ceanglaichean air a ' chlàr-cruthachaidh · Cuir ceangal a-steach</translation>
+            <translation>Faigh ceanglaichean air a ' chlàr-cruthachaidh / Cuir ceangal a-steach</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Luchdaich suas meata-dàta mar TXT · Meata-dàta a’ bhidio</translation>
+            <translation>Luchdaich suas meata-dàta mar TXT / Meata-dàta a’ bhidio</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Cleachd cuota dìreach MEGA an toiseach · SmartProxy</translation>
+            <translation>Cleachd cuota dìreach MEGA an toiseach / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Ath-nuadhaich · SmartProxy</translation>
+            <translation>Ath-nuadhaich / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Clàraich gnìomhachd · Log dì-bhugachaidh</translation>
+            <translation>Clàraich gnìomhachd / Log dì-bhugachaidh</translation>
         </message>
     </context>
     <context>

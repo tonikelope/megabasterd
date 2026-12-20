@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Tillatelser · MegaCrypter (SID)</translation>
+            <translation>Tillatelser / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Lagrede kilder fyller listen på nytt ved oppdatering.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Kvote · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Kvote (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Språk · Systemstandard</translation>
+            <translation>Språk / Systemstandard</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>System · Lys · Mørk</translation>
+            <translation>System / Lys / Mørk</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Visa ikon i systembakken · Overføringer</translation>
+            <translation>Visa ikon i systembakken / Overføringer</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Vis bekreftelse ved kopiering · Kopiert til utklippstavlen</translation>
+            <translation>Vis bekreftelse ved kopiering / Kopiert til utklippstavlen</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Midlertidig mappe for nye nedlastinger · Velg en skrivbar lokal mappe.</translation>
+            <translation>Midlertidig mappe for nye nedlastinger / Velg en skrivbar lokal mappe.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Behold nedlastede blokker ved avbrudd · Nedlastinger / Fortsett</translation>
+            <translation>Behold nedlastede blokker ved avbrudd / Nedlastinger / Fortsett</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Oppdage lenker på klippbrettet · Innsette lenker</translation>
+            <translation>Oppdage lenker på klippbrettet / Innsette lenker</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Last opp metadata som TXT · Videometadata</translation>
+            <translation>Last opp metadata som TXT / Videometadata</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Bruk den direkte MEGA-kvoten først · SmartProxy</translation>
+            <translation>Bruk den direkte MEGA-kvoten først / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Oppdater · SmartProxy</translation>
+            <translation>Oppdater / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Logg aktivitet · Feilsøkingslogg</translation>
+            <translation>Logg aktivitet / Feilsøkingslogg</translation>
         </message>
     </context>
     <context>

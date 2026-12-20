@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Άδειες · MegaCrypter (SID)</translation>
+            <translation>Άδειες / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Οι αποθηκευμένες πηγές θα συμπληρώσουν τη λίστα στην ανανέωση.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Όριο · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Όριο (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Γλώσσα · Προεπιλογή συστήματος</translation>
+            <translation>Γλώσσα / Προεπιλογή συστήματος</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Σύστημα · Φως · Σκοτεινό</translation>
+            <translation>Σύστημα / Φως / Σκοτεινό</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Δείξτε το εικονίδιο στο συστημικό συρτάρι · Μεταφορές</translation>
+            <translation>Δείξτε το εικονίδιο στο συστημικό συρτάρι / Μεταφορές</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Εμφάνιση επιβεβαίωσης κατά την αντιγραφή · Αντιγράφηκε στο πρόχειρο</translation>
+            <translation>Εμφάνιση επιβεβαίωσης κατά την αντιγραφή / Αντιγράφηκε στο πρόχειρο</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Προσωρινός φάκελος για νέες λήψεις · Επιλέξτε ένα γραπτό τοπικό φάκελο.</translation>
+            <translation>Προσωρινός φάκελος για νέες λήψεις / Επιλέξτε ένα γραπτό τοπικό φάκελο.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Διατήρηση των ληφθέντων μπλοκ κατά την ακύρωση · Λήψεις / Συνέχιση</translation>
+            <translation>Διατήρηση των ληφθέντων μπλοκ κατά την ακύρωση / Λήψεις / Συνέχιση</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Ανιχνεύστε συνδέσμους στην πινακίδα · Εισαγωγή συνδέσμων</translation>
+            <translation>Ανιχνεύστε συνδέσμους στην πινακίδα / Εισαγωγή συνδέσμων</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Μεταφόρτωση μεταδεδομένων ως TXT · Μεταδεδομένα βίντεο</translation>
+            <translation>Μεταφόρτωση μεταδεδομένων ως TXT / Μεταδεδομένα βίντεο</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Χρήση πρώτα του άμεσου ορίου MEGA · SmartProxy</translation>
+            <translation>Χρήση πρώτα του άμεσου ορίου MEGA / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Ανανέωση · SmartProxy</translation>
+            <translation>Ανανέωση / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Καταγραφή δραστηριότητας · Αρχείο καταγραφής εντοπισμού σφαλμάτων</translation>
+            <translation>Καταγραφή δραστηριότητας / Αρχείο καταγραφής εντοπισμού σφαλμάτων</translation>
         </message>
     </context>
     <context>

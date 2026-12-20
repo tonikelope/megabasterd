@@ -45,7 +45,7 @@
         </message>
         <message>
             <source>Install and restart</source>
-            <translation>Instal·la i reinicia</translation>
+            <translation>Aplica l’actualització i reinicia</translation>
         </message>
         <message>
             <source>Check for updates</source>
@@ -817,7 +817,7 @@
         </message>
         <message>
             <source>Paste accounts</source>
-            <translation>Conta de col·lecció</translation>
+            <translation>Enganxa els comptes</translation>
         </message>
         <message>
             <source>Import from MegaDoctor</source>
@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Permis · MegaCrypter (SID)</translation>
+            <translation>Permis / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1793,7 +1793,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Keep downloaded blocks when cancelling</source>
-            <translation>Conserva els blocs baixats en cancel·lar</translation>
+            <translation>Conserva els blocs baixats en aturar la baixada</translation>
         </message>
         <message>
             <source>Create image and video thumbnails on upload</source>
@@ -1817,7 +1817,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
-            <translation>Les completades, fallides i cancel·lades es mostren fins que netegis la llista. Es conserven a l’historial.</translation>
+            <translation>Les transferències completades, fallides o interrompudes es mostren fins que netegis la llista. Es conserven a l’historial.</translation>
         </message>
     </context>
     <context>
@@ -1971,8 +1971,8 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Les fonts desades tornaran a omplir la llista en actualitzar-la.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Quota · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Quota (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -2326,7 +2326,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Cancel all</source>
-            <translation>Cancel·la-ho tot</translation>
+            <translation>Atura-ho tot</translation>
         </message>
         <message>
             <source>Back</source>
@@ -2480,7 +2480,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>The folder is incomplete, encrypted, or unreadable. No accounts were imported.</source>
-            <translation>La carpeta és incompleta, encriptada o il·legible.</translation>
+            <translation>La carpeta és incompleta, està xifrada o no es pot llegir. No s’ha importat cap compte.</translation>
         </message>
         <message>
             <source>No new accounts found.</source>
@@ -3021,7 +3021,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
-            <translation>Tantes sol·licituds.</translation>
+            <translation>Massa peticions. Torna-ho a provar més tard.</translation>
         </message>
         <message>
             <source>The message is too large to display.</source>
@@ -3210,11 +3210,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Download cancelled</source>
-            <translation>Descàrrega cancel·lada</translation>
+            <translation>Baixada interrompuda</translation>
         </message>
         <message>
             <source>Upload cancelled</source>
-            <translation>Pujada cancel·lada</translation>
+            <translation>Pujada interrompuda</translation>
         </message>
         <message>
             <source>Download failed</source>
@@ -3278,7 +3278,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Too many requests. Retry at %1.</source>
-            <translation>Massa sol·licituds. Nou intent a les %1.</translation>
+            <translation>Massa peticions. Nou intent a les %1.</translation>
         </message>
         <message>
             <source>Transfer quota reached. Retry later.</source>
@@ -3575,19 +3575,19 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Idioma · Sistema predeterminat</translation>
+            <translation>Idioma / Sistema predeterminat</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Sistema · Llum · Escura</translation>
+            <translation>Sistema / Llum / Escura</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Mostra icones en la bandeja del sistema · Transferències</translation>
+            <translation>Mostra icones en la bandeja del sistema / Transferències</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Mostra una confirmació en copiar · Copiat al porta-retalls</translation>
+            <translation>Mostra una confirmació en copiar / Copiat al porta-retalls</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Carpeta temporal per a les descàrregues noves · Seleccioneu una carpeta local escritible.</translation>
+            <translation>Carpeta temporal per a les descàrregues noves / Seleccioneu una carpeta local escritible.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Conserva els blocs baixats en cancel·lar · Baixades / Reprèn</translation>
+            <translation>Conserva les dades parcials per poder reprendre una baixada interrompuda.</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Detectar enllaços en el tablil · Insertar enllaços</translation>
+            <translation>Detectar enllaços en el tablil / Insertar enllaços</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Puja les metadades en TXT · Metadades del vídeo</translation>
+            <translation>Puja les metadades en TXT / Metadades del vídeo</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Utilitza primer la quota directa de MEGA · SmartProxy</translation>
+            <translation>Utilitza primer la quota directa de MEGA / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Actualitza · SmartProxy</translation>
+            <translation>Actualitza / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Registra l’activitat · Registre de depuració</translation>
+            <translation>Registra l’activitat / Registre de depuració</translation>
         </message>
     </context>
     <context>

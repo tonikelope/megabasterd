@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>İzinler · MegaCrypter (SID)</translation>
+            <translation>İzinler / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Yenilemede kayıtlı kaynaklar listeyi tekrar doldurur.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Kota · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Kota (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Dil · Sistem varsayılanı</translation>
+            <translation>Dil / Sistem varsayılanı</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Sistem · Işık · Karanlık</translation>
+            <translation>Sistem / Işık / Karanlık</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Sistem tablosunda simgeyi göster · Aktarımlar</translation>
+            <translation>Sistem tablosunda simgeyi göster / Aktarımlar</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Kopyalandığında onay göster · Panoya kopyalandı</translation>
+            <translation>Kopyalandığında onay göster / Panoya kopyalandı</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Yeni indirmeler için geçici klasör · Yazılabilir bir yerel klasör seçin.</translation>
+            <translation>Yeni indirmeler için geçici klasör / Yazılabilir bir yerel klasör seçin.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>İptal edildiğinde indirilen blokları sakla · İndirmeler / Sürdür</translation>
+            <translation>İptal edildiğinde indirilen blokları sakla / İndirmeler / Sürdür</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Klipbordaki bağlantıları tespit edin · Bağlantıları ekle</translation>
+            <translation>Klipbordaki bağlantıları tespit edin / Bağlantıları ekle</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Üst verileri TXT olarak yükle · Video üst verileri</translation>
+            <translation>Üst verileri TXT olarak yükle / Video üst verileri</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Önce doğrudan MEGA kotasını kullan · SmartProxy</translation>
+            <translation>Önce doğrudan MEGA kotasını kullan / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Yenile · SmartProxy</translation>
+            <translation>Yenile / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Etkinliği kaydet · Hata ayıklama günlüğü</translation>
+            <translation>Etkinliği kaydet / Hata ayıklama günlüğü</translation>
         </message>
     </context>
     <context>

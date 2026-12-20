@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>許可 · MegaCrypter (SID)</translation>
+            <translation>許可 / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>更新時に保存済みのソースからリストが再作成されます。</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>割り当て量 · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>割り当て量 (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>言語 · システムのデフォルト</translation>
+            <translation>言語 / システムのデフォルト</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>システム · ライト · 暗闇</translation>
+            <translation>システム / ライト / 暗闇</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>システムトレイでアイコンを表示する · 転送</translation>
+            <translation>システムトレイでアイコンを表示する / 転送</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>コピー時に確認メッセージを表示 · クリップボードにコピーしました</translation>
+            <translation>コピー時に確認メッセージを表示 / クリップボードにコピーしました</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>新規ダウンロード用の一時フォルダー · 書き込み可能なローカルフォルダーを選択します.</translation>
+            <translation>新規ダウンロード用の一時フォルダー / 書き込み可能なローカルフォルダーを選択します.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>キャンセル時にダウンロード済みのブロックを保持する · ダウンロード / 再開</translation>
+            <translation>キャンセル時にダウンロード済みのブロックを保持する / ダウンロード / 再開</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>クリップボードのリンクを検出する · リンクを追加する</translation>
+            <translation>クリップボードのリンクを検出する / リンクを追加する</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>メタデータを TXT 形式でアップロード · 動画のメタデータ</translation>
+            <translation>メタデータを TXT 形式でアップロード / 動画のメタデータ</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>先に MEGA の直接通信枠を使用 · SmartProxy</translation>
+            <translation>先に MEGA の直接通信枠を使用 / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>更新 · SmartProxy</translation>
+            <translation>更新 / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>アクティビティを記録 · デバッグログ</translation>
+            <translation>アクティビティを記録 / デバッグログ</translation>
         </message>
     </context>
     <context>

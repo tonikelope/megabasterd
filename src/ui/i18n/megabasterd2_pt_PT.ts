@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Permissões · MegaCrypter (SID)</translation>
+            <translation>Permissões / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
             <translation>As fontes guardadas voltarão a preencher a lista ao atualizar.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Quota · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Quota (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Idioma · Predefinição do sistema</translation>
+            <translation>Idioma / Predefinição do sistema</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Sistema · Luz · Escuro</translation>
+            <translation>Sistema / Luz / Escuro</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Exibir ícone na bandeja do sistema · Transferências</translation>
+            <translation>Exibir ícone na bandeja do sistema / Transferências</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Mostrar confirmação ao copiar · Copiado para a área de transferência</translation>
+            <translation>Mostrar confirmação ao copiar / Copiado para a área de transferência</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Pasta temporária para novas transferências · Escolha uma pasta local escritível.</translation>
+            <translation>Pasta temporária para novas transferências / Escolha uma pasta local escritível.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Manter os blocos transferidos ao cancelar · Transferências / Retomar</translation>
+            <translation>Manter os blocos transferidos ao cancelar / Transferências / Retomar</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Detectar links no clipboard · Insira links</translation>
+            <translation>Detectar links no clipboard / Insira links</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Carregar metadados em TXT · Metadados do vídeo</translation>
+            <translation>Carregar metadados em TXT / Metadados do vídeo</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Usar primeiro a quota direta do MEGA · SmartProxy</translation>
+            <translation>Usar primeiro a quota direta do MEGA / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Atualizar · SmartProxy</translation>
+            <translation>Atualizar / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Registar atividade · Registo de depuração</translation>
+            <translation>Registar atividade / Registo de depuração</translation>
         </message>
     </context>
     <context>

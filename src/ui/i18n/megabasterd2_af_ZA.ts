@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Toestemmings · MegaCrypter (SID)</translation>
+            <translation>Toestemmings / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Gestoorde bronne sal die lys weer vul wanneer dit verfris word.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Kwota · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Kwota (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Taal · Stelsel verstek</translation>
+            <translation>Taal / Stelsel verstek</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Stelsel · Lig · Donker</translation>
+            <translation>Stelsel / Lig / Donker</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Wys ikoon in die stelselbak · Oordragte</translation>
+            <translation>Wys ikoon in die stelselbak / Oordragte</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Wys bevestiging wanneer jy kopieer · Na die knipbord gekopieer</translation>
+            <translation>Wys bevestiging wanneer jy kopieer / Na die knipbord gekopieer</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Tydelike vouer vir nuwe aflaaie · Kies 'n skryfbare plaaslike gids.</translation>
+            <translation>Tydelike vouer vir nuwe aflaaie / Kies 'n skryfbare plaaslike gids.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Behou afgelaaide blokke wanneer jy kanselleer · Aflaaie / Hervat</translation>
+            <translation>Behou afgelaaide blokke wanneer jy kanselleer / Aflaaie / Hervat</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Identifiseer skakels op die clipboard · Voeg skakels in</translation>
+            <translation>Identifiseer skakels op die clipboard / Voeg skakels in</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Laai metadata as TXT op · Videometadata</translation>
+            <translation>Laai metadata as TXT op / Videometadata</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Gebruik eers die direkte MEGA-kwota · SmartProxy</translation>
+            <translation>Gebruik eers die direkte MEGA-kwota / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Verfris · SmartProxy</translation>
+            <translation>Verfris / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Teken aktiwiteit aan · Ontfoutingslog</translation>
+            <translation>Teken aktiwiteit aan / Ontfoutingslog</translation>
         </message>
     </context>
     <context>

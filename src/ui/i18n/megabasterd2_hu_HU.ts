@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Az engedélyek · MegaCrypter (SID)</translation>
+            <translation>Az engedélyek / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>A mentett források frissítéskor újra feltöltik a listát.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Kvóta · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Kvóta (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Nyelv · Rendszer alapértelmezett</translation>
+            <translation>Nyelv / Rendszer alapértelmezett</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Rendszer · Fény · Sötét</translation>
+            <translation>Rendszer / Fény / Sötét</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>A rendszer táblázatban megjelenítendő jelképet · Átvitelek</translation>
+            <translation>A rendszer táblázatban megjelenítendő jelképet / Átvitelek</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Visszajelzés másoláskor · Vágólapra másolva</translation>
+            <translation>Visszajelzés másoláskor / Vágólapra másolva</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Új letöltések ideiglenes mappája · Válassza ki egy írható helyi mappát.</translation>
+            <translation>Új letöltések ideiglenes mappája / Válassza ki egy írható helyi mappát.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Letöltött blokkok megtartása megszakításkor · Letöltések / Folytatás</translation>
+            <translation>Letöltött blokkok megtartása megszakításkor / Letöltések / Folytatás</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Az írólapon található kapcsolatok észlelése · Követelések beillesztése</translation>
+            <translation>Az írólapon található kapcsolatok észlelése / Követelések beillesztése</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Metaadatok feltöltése TXT-fájlként · Videó metaadatai</translation>
+            <translation>Metaadatok feltöltése TXT-fájlként / Videó metaadatai</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Először a közvetlen MEGA-keret használata · SmartProxy</translation>
+            <translation>Először a közvetlen MEGA-keret használata / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Frissítés · SmartProxy</translation>
+            <translation>Frissítés / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Tevékenység rögzítése · Hibakeresési napló</translation>
+            <translation>Tevékenység rögzítése / Hibakeresési napló</translation>
         </message>
     </context>
     <context>

@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Povolenia · MegaCrypter (SID)</translation>
+            <translation>Povolenia / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Pri obnovení uložené zdroje znova naplnia zoznam.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Kvóta · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Kvóta (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Jazyk · Predvolené nastavenie systému</translation>
+            <translation>Jazyk / Predvolené nastavenie systému</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Systém · Svetlo · Temné</translation>
+            <translation>Systém / Svetlo / Temné</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>zobraziť ikonu v systéme zásuvky · Prenosy</translation>
+            <translation>zobraziť ikonu v systéme zásuvky / Prenosy</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Zobraziť potvrdenie pri kopírovaní · Skopírované do schránky</translation>
+            <translation>Zobraziť potvrdenie pri kopírovaní / Skopírované do schránky</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Dočasný priečinok pre nové sťahovania · Vyberte písomný lokálny priebeh.</translation>
+            <translation>Dočasný priečinok pre nové sťahovania / Vyberte písomný lokálny priebeh.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Pri zrušení ponechať stiahnuté bloky · Sťahovanie / Pokračovať</translation>
+            <translation>Pri zrušení ponechať stiahnuté bloky / Sťahovanie / Pokračovať</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Odhaliť prepojenia na klipu · Vložte prepojenia</translation>
+            <translation>Odhaliť prepojenia na klipu / Vložte prepojenia</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Nahrať metadáta ako TXT · Metadáta videa</translation>
+            <translation>Nahrať metadáta ako TXT / Metadáta videa</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Najprv použiť priamu kvótu MEGA · SmartProxy</translation>
+            <translation>Najprv použiť priamu kvótu MEGA / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Obnoviť · SmartProxy</translation>
+            <translation>Obnoviť / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Zaznamenávať aktivitu · Denník ladenia</translation>
+            <translation>Zaznamenávať aktivitu / Denník ladenia</translation>
         </message>
     </context>
     <context>

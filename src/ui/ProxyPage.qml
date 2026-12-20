@@ -589,7 +589,7 @@ ColumnLayout {
             objectName: "testProxyList"
             colors: page.colors
             enabled: page.proxies.testing || (page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput)
-            text: page.proxies.testing ? qsTr("Cancel") : qsTranslate("AutomationPage", "Test") + " · mega.nz"
+            text: page.proxies.testing ? qsTr("Cancel") : qsTranslate("AutomationPage", "Test") + " mega.nz"
             helpText: qsTr("Test SmartProxy list")
             onClicked: page.proxies.testing ? page.proxies.cancelTest() : page.proxies.testList(Number(parallelTests.text))
         }
@@ -772,7 +772,7 @@ ColumnLayout {
 
                     Label {
                         Layout.fillWidth: true
-                        text: (row.testResult ? row.testResult + "  " : "") + (row.quotaBlocked && row.secondsLeft ? qsTr("Quota · HTTP 509") + "  " : "") +
+                        text: (row.testResult ? row.testResult + "  " : "") + (row.quotaBlocked && row.secondsLeft ? qsTr("Quota (HTTP 509)") + "  " : "") +
                             (row.secondsLeft ? Math.floor(row.secondsLeft / 60) + ":" +
                             String(row.secondsLeft % 60).padStart(2, "0") + "  /  " : "") + row.routeHealth
                         textFormat: Text.PlainText

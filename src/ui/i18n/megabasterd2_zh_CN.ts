@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>许可证 · MegaCrypter (SID)</translation>
+            <translation>许可证 / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>刷新时将通过已保存的来源重新填充列表。</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>配额 · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>配额 (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>语言 · 系统默认</translation>
+            <translation>语言 / 系统默认</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>系统 · 灯光 · 黑暗</translation>
+            <translation>系统 / 灯光 / 黑暗</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>在系统托盘中显示图标 · 传输</translation>
+            <translation>在系统托盘中显示图标 / 传输</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>复制时显示确认提示 · 已复制到剪贴板</translation>
+            <translation>复制时显示确认提示 / 已复制到剪贴板</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>新下载的临时文件夹 · 请选择有写入权限的本地文件夹。</translation>
+            <translation>新下载的临时文件夹 / 请选择有写入权限的本地文件夹。</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>取消时保留已下载的数据块 · 下载 / 继续</translation>
+            <translation>取消时保留已下载的数据块 / 下载 / 继续</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>在剪辑板上检测链接 · 插入链接</translation>
+            <translation>在剪辑板上检测链接 / 插入链接</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>以 TXT 格式上传元数据 · 视频元数据</translation>
+            <translation>以 TXT 格式上传元数据 / 视频元数据</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>先使用 MEGA 直连配额 · SmartProxy</translation>
+            <translation>先使用 MEGA 直连配额 / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>刷新 · SmartProxy</translation>
+            <translation>刷新 / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>记录活动 · 调试日志</translation>
+            <translation>记录活动 / 调试日志</translation>
         </message>
     </context>
     <context>

@@ -166,7 +166,7 @@ ColumnLayout {
         modal: true
         padding: 18
         function showFiles(name, files) {
-            folderTitle.text = name + " · " + files.length
+            folderTitle.text = name + " / " + files.length
             fileList.model = files
             open()
             fileList.positionViewAtBeginning()
@@ -1201,7 +1201,7 @@ ColumnLayout {
                     ToolTip.text: group.section
                 }
                 Label {
-                    text: qsTranslate("mb2::desktop::AccountController", "Files") + " · " + group.members
+                    text: qsTranslate("mb2::desktop::AccountController", "Files") + " / " + group.members
                     visible: group.width > 520
                     color: view.colors.muted
                     font.pixelSize: 13

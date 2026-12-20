@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Leidimai · MegaCrypter (SID)</translation>
+            <translation>Leidimai / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Atnaujinant sąrašas bus užpildytas iš įrašytų šaltinių.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Kvota · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Kvota (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Kalba · Numatytasis sistemos</translation>
+            <translation>Kalba / Numatytasis sistemos</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Sistema · Šviesa · Tamsa</translation>
+            <translation>Sistema / Šviesa / Tamsa</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Sistemos lentelėje rodomas atvaizdas · Perdavimai</translation>
+            <translation>Sistemos lentelėje rodomas atvaizdas / Perdavimai</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Rodyti patvirtinimą nukopijavus · Nukopijuota į iškarpinę</translation>
+            <translation>Rodyti patvirtinimą nukopijavus / Nukopijuota į iškarpinę</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Laikinasis naujų atsisiuntimų aplankas · Pasirinkite užrašomą vietinį lentelę.</translation>
+            <translation>Laikinasis naujų atsisiuntimų aplankas / Pasirinkite užrašomą vietinį lentelę.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Atšaukus išsaugoti atsisiųstus blokus · Atsisiuntimai / Tęsti</translation>
+            <translation>Atšaukus išsaugoti atsisiųstus blokus / Atsisiuntimai / Tęsti</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Atpažinti ryšius ant klipo plokštelės · Įveskite nuorodas</translation>
+            <translation>Atpažinti ryšius ant klipo plokštelės / Įveskite nuorodas</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Įkelti metaduomenis TXT formatu · Vaizdo įrašo metaduomenys</translation>
+            <translation>Įkelti metaduomenis TXT formatu / Vaizdo įrašo metaduomenys</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Pirmiausia naudoti tiesioginę MEGA kvotą · SmartProxy</translation>
+            <translation>Pirmiausia naudoti tiesioginę MEGA kvotą / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Atnaujinti · SmartProxy</translation>
+            <translation>Atnaujinti / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Registruoti veiklą · Derinimo žurnalas</translation>
+            <translation>Registruoti veiklą / Derinimo žurnalas</translation>
         </message>
     </context>
     <context>

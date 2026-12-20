@@ -1831,8 +1831,8 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <translation>Pruebas simultáneas (1–100)</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>Cuota · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>Cuota (HTTP 509)</translation>
         </message>
         <message>
             <source>Quota recovery</source>

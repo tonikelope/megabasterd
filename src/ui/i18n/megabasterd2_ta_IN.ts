@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>அனுமதிகள் · MegaCrypter (SID)</translation>
+            <translation>அனுமதிகள் / MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
@@ -1971,8 +1971,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>புதுப்பிக்கும்போது சேமித்த மூலங்கள் பட்டியலை மீண்டும் நிரப்பும்.</translation>
         </message>
         <message>
-            <source>Quota · HTTP 509</source>
-            <translation>ஒதுக்கீடு · HTTP 509</translation>
+            <source>Quota (HTTP 509)</source>
+            <translation>ஒதுக்கீடு (HTTP 509)</translation>
         </message>
     </context>
     <context>
@@ -3575,19 +3575,19 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>மொழி · கணினி இயல்புநிலை</translation>
+            <translation>மொழி / கணினி இயல்புநிலை</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>அமைப்பு · ஒளி · இருண்ட</translation>
+            <translation>அமைப்பு / ஒளி / இருண்ட</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>கணினி தட்டுவில் ஐகான் காண்பி · பரிமாற்றங்கள்</translation>
+            <translation>கணினி தட்டுவில் ஐகான் காண்பி / பரிமாற்றங்கள்</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>நகலெடுக்கும்போது உறுதிப்படுத்தலைக் காட்டு · கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</translation>
+            <translation>நகலெடுக்கும்போது உறுதிப்படுத்தலைக் காட்டு / கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
@@ -3599,7 +3599,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>புதிய பதிவிறக்கங்களுக்கான தற்காலிகக் கோப்புறை · எழுதக்கூடிய உள்ளூர் கோப்புறையைத் தேர்ந்தெடுக்கவும்.</translation>
+            <translation>புதிய பதிவிறக்கங்களுக்கான தற்காலிகக் கோப்புறை / எழுதக்கூடிய உள்ளூர் கோப்புறையைத் தேர்ந்தெடுக்கவும்.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
@@ -3619,11 +3619,11 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>ரத்து செய்யும்போது பதிவிறக்கிய தொகுதிகளை வைத்திரு · பதிவிறக்கங்கள் / தொடர்</translation>
+            <translation>ரத்து செய்யும்போது பதிவிறக்கிய தொகுதிகளை வைத்திரு / பதிவிறக்கங்கள் / தொடர்</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>கிளிப்போர்டில் இணைப்புகளைக் கண்டறியவும் · இணைப்புகளை சேர்க்கவும்</translation>
+            <translation>கிளிப்போர்டில் இணைப்புகளைக் கண்டறியவும் / இணைப்புகளை சேர்க்கவும்</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
@@ -3631,7 +3631,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>மெட்டாதரவை TXT ஆகப் பதிவேற்று · காணொளி மெட்டாதரவு</translation>
+            <translation>மெட்டாதரவை TXT ஆகப் பதிவேற்று / காணொளி மெட்டாதரவு</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
@@ -3639,7 +3639,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>முதலில் நேரடி MEGA ஒதுக்கீட்டைப் பயன்படுத்து · SmartProxy</translation>
+            <translation>முதலில் நேரடி MEGA ஒதுக்கீட்டைப் பயன்படுத்து / SmartProxy</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
@@ -3651,11 +3651,11 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>புதுப்பி · SmartProxy</translation>
+            <translation>புதுப்பி / SmartProxy</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>செயல்பாட்டைப் பதிவுசெய் · பிழைத்திருத்தப் பதிவு</translation>
+            <translation>செயல்பாட்டைப் பதிவுசெய் / பிழைத்திருத்தப் பதிவு</translation>
         </message>
     </context>
     <context>

@@ -12,6 +12,12 @@ reserved = re.compile(r"%\d+|SmartProxy|MegaCrypter|MegaBasterd2|MEGA|BASTERD|Ct
 paths = {p.stem.removeprefix("megabasterd2_"): p for p in (ui / "i18n").glob("megabasterd2_*.ts")}
 assert paths.keys() == codes - {"en"}, "Unexpected set of desktop catalogs"
 cmake = (ui / "CMakeLists.txt").read_text(encoding="utf-8")
+# Keep the interface and documentation free of middle dots.
+for folder in (ui.parent, ui.parents[1] / "docs"):
+    for file in folder.rglob("*"):
+        if file.suffix in {".qml", ".ts", ".cpp", ".hpp", ".mm", ".md", ".html", ".js"}:
+            assert chr(183) not in file.read_text(encoding="utf-8"), file
+assert chr(183) not in (ui.parents[1] / "README.md").read_text(encoding="utf-8")
 reference = None
 for code, path in paths.items():
     assert "i18n/" + path.name in cmake
