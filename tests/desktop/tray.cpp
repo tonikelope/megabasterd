@@ -14,6 +14,10 @@
 #include <QSystemTrayIcon>
 #include <QThread>
 #include <QWindow>
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+#include <QCursor>
+#endif
 
 #include <cstdlib>
 #include <iostream>
@@ -78,6 +82,31 @@ struct TrayTest {
         if (!waitVisible(host, true) || remembered) return fail(__LINE__);
         const bool native = tray.available();
         if (!native) tray.createTray();
+#ifdef Q_OS_WIN
+        if (native) {
+            for (int pass = 0; pass < 2; ++pass) {
+                if (pass) {
+                    tray.setEnabled(false);
+                    tray.setEnabled(true);
+                }
+                const auto hwnd = static_cast<HWND>(tray.trayHandle());
+                if (!hwnd) return fail(__LINE__);
+                const auto cursor = QCursor::pos();
+                const QRect arrow(cursor - QPoint(10, 10), QSize(20, 20));
+                tray.pollWindowsHover(cursor, arrow);
+                tray.pollWindowsHover(cursor, arrow);
+                if (tray.hover_->isActive() || tray.hovering_) return fail(__LINE__);
+                SendMessageW(hwnd, WM_APP + 101, 0, WM_MOUSEMOVE);
+                if (!tray.hover_->isActive() || tray.notifiedIcon_.isEmpty()) return fail(__LINE__);
+                QMetaObject::invokeMethod(tray.hover_, "timeout");
+                QMetaObject::invokeMethod(tray.hover_, "timeout");
+                if (!tray.card_ || !tray.card_->isVisible()) return fail(__LINE__);
+                tray.pollWindowsHover(cursor + QPoint(100, 100), arrow);
+                if (tray.card_->isVisible() || tray.hover_->isActive()) return fail(__LINE__);
+            }
+            std::cout << "Tray HWND: arrow rejected, sent mouse event, card, departure and re-enable passed.\n";
+        }
+#endif
         const auto bounds = QGuiApplication::primaryScreen()->availableGeometry();
         const auto path = qEnvironmentVariable("MB2_DESKTOP_CAPTURE_DIR");
         for (const bool dark : {false, true}) {

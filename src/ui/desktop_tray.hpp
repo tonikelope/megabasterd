@@ -2,7 +2,6 @@
 
 #include <QObject>
 #ifdef Q_OS_WIN
-#include <QAbstractNativeEventFilter>
 #include <QRect>
 #endif
 #include <QPointer>
@@ -18,9 +17,6 @@ class QWidget;
 namespace mb2::desktop {
 
 class DesktopTray final : public QObject
-#ifdef Q_OS_WIN
-    , private QAbstractNativeEventFilter
-#endif
 {
     Q_OBJECT
 
@@ -45,7 +41,11 @@ private:
     friend struct TrayTest;
 #endif
 #ifdef Q_OS_WIN
-    bool nativeEventFilter(const QByteArray&, void*, qintptr*) override;
+    struct WindowsHover;
+    std::unique_ptr<WindowsHover> nativeHover_;
+    void pollWindowsHover(const QPoint& cursor, const QRect& icon);
+    void* trayHandle() const;
+    bool anchoredAtCursor_ = false;
     QRect notifiedIcon_;
 #endif
     void createTray();

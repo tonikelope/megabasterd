@@ -103,7 +103,7 @@ target_compile_definitions(megabasterd2 PRIVATE MB2_APPLICATION_VERSION="${MB2_V
 target_link_libraries(megabasterd2 PRIVATE CURL::libcurl ZLIB::ZLIB mb2_account unofficial::sqlite3::sqlite3 unofficial-sodium::sodium mb2_credentials mb2_megacrypter OpenSSL::Crypto mb2_mega mb2_persistence mb2_smartproxy Qt6::Gui Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Widgets)
 
 if(WIN32)
-    target_link_libraries(megabasterd2 PRIVATE mb2_webview gdi32 user32)
+    target_link_libraries(megabasterd2 PRIVATE mb2_webview gdi32 user32 comctl32)
     enable_language(RC)
     configure_file(assets/app-icon.rc.in app-icon.rc @ONLY)
     set_source_files_properties("${CMAKE_CURRENT_BINARY_DIR}/app-icon.rc" PROPERTIES
@@ -345,7 +345,7 @@ if(BUILD_TESTING)
     target_compile_definitions(mb2_desktop_smoke PRIVATE MB2_APPLICATION_VERSION="${MB2_VERSION}")
     target_link_libraries(mb2_desktop_smoke PRIVATE CURL::libcurl ZLIB::ZLIB mb2_account MEGA::SDKlib unofficial::sqlite3::sqlite3 unofficial-sodium::sodium mb2_credentials ${crypter_test_library} OpenSSL::Crypto mb2_mega mb2_persistence mb2_smartproxy Qt6::Gui Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Widgets)
     if(WIN32)
-        target_link_libraries(mb2_desktop_smoke PRIVATE mb2_webview)
+        target_link_libraries(mb2_desktop_smoke PRIVATE mb2_webview user32 comctl32)
     endif()
     add_dependencies(mb2_desktop_smoke megabasterd2)
     add_test(NAME desktop.dlc COMMAND mb2_desktop_smoke --dlc)

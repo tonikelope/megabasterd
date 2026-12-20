@@ -16,6 +16,7 @@
 #include <QWindow>
 #ifdef Q_OS_WIN
 #include <qt_windows.h>
+#include <commctrl.h>
 #endif
 
 namespace mb2::desktop {
@@ -113,6 +114,76 @@ private:
 } // namespace
 
 
+#ifdef Q_OS_WIN
+// Explorer sends callbacks directly to Qt's hidden tray HWND. Sent messages
+// bypass the application filter for queued messages.
+struct DesktopTray::WindowsHover {
+    HWND handle = nullptr;
+    DesktopTray& owner;
+
+    explicit WindowsHover(DesktopTray& tray) : owner(tray) {}
+    ~WindowsHover() {
+        if (handle) RemoveWindowSubclass(handle, callback, 1);
+    }
+
+    static BOOL CALLBACK findWindow(HWND hwnd, LPARAM data) {
+        wchar_t title[64]{};
+        if (!GetWindowTextW(hwnd, title, 64) || wcscmp(title, L"QTrayIconMessageWindow") != 0)
+            return TRUE;
+        auto& self = *reinterpret_cast<WindowsHover*>(data);
+        if (!SetWindowSubclass(hwnd, callback, 1, reinterpret_cast<DWORD_PTR>(&self))) return TRUE;
+        self.handle = hwnd;
+        return FALSE;
+    }
+
+    void attach() {
+        if (!handle) EnumThreadWindows(GetCurrentThreadId(), findWindow, reinterpret_cast<LPARAM>(this));
+    }
+
+    static LRESULT CALLBACK callback(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR id, DWORD_PTR data) {
+        auto& self = *reinterpret_cast<WindowsHover*>(data);
+        auto& tray = self.owner;
+        if (msg == WM_NCDESTROY) {
+            RemoveWindowSubclass(hwnd, callback, id);
+            self.handle = nullptr;
+        } else if (msg == WM_APP + 101 && tray.tray_ && tray.tray_->isVisible()) {
+            // QWindowsSystemTrayIcon uses NOTIFYICON_VERSION_4 with icon ID zero.
+            const auto event = LOWORD(lp);
+            if (event == WM_MOUSEMOVE || event == NIN_POPUPOPEN) {
+                if (!tray.menuOpen_ && !tray.quitting_) {
+                    const auto cursor = QCursor::pos();
+                    const auto icon = tray.tray_->geometry();
+                    // In the overflow flyout Qt can return an empty rectangle
+                    // or the arrow. Anchor only on an actual icon notification.
+                    tray.anchoredAtCursor_ = !icon.contains(cursor);
+                    tray.notifiedIcon_ = tray.anchoredAtCursor_
+                        ? QRect(cursor - QPoint(5, 5), QSize(11, 11)) : icon;
+                    if (!tray.hover_->isActive()) {
+                        tray.suppressed_ = false;
+                        tray.hover_->start(150);
+                    }
+                }
+            } else if (event == NIN_POPUPCLOSE || event == WM_CONTEXTMENU) {
+                tray.dismissCard();
+            }
+        }
+        return DefSubclassProc(hwnd, msg, wp, lp);
+    }
+};
+
+void* DesktopTray::trayHandle() const { return nativeHover_->handle; }
+
+void DesktopTray::pollWindowsHover(const QPoint& cursor, const QRect& icon)
+{
+    if (!notifiedIcon_.contains(cursor) || (!anchoredAtCursor_ && icon != notifiedIcon_)) {
+        dismissCard();
+        suppressed_ = false;
+        return;
+    }
+    inspectHover(cursor, notifiedIcon_);
+}
+#endif
+
 DesktopTray::DesktopTray(QWindow* window, QObject* parent)
     : QObject(parent), window_(window)
 {
@@ -180,6 +251,9 @@ void DesktopTray::setEnabled(bool enabled)
         createTray();
     }
     tray_->show();
+#ifdef Q_OS_WIN
+    nativeHover_->attach();
+#endif
 }
 
 void DesktopTray::updateActivity(int downloads, const QString& downSpeed, int uploads, const QString& upSpeed, int readers)
@@ -213,8 +287,9 @@ void DesktopTray::dismissCard()
     hovering_ = false;
     if (hover_) {
         hover_->setInterval(240);
-#ifndef Q_OS_WIN
         hover_->stop();
+#ifdef Q_OS_WIN
+        notifiedIcon_ = {};
 #endif
     }
 }
@@ -252,31 +327,10 @@ void DesktopTray::inspectHover(const QPoint& cursor, const QRect& icon)
     }
 }
 
-#ifdef Q_OS_WIN
-bool DesktopTray::nativeEventFilter(const QByteArray&, void* message, qintptr*)
-{
-    // Qt 6.10 qwindowssystemtrayicon.cpp registers WM_APP + 101 for its tray window.
-    // Explorer can report the overflow arrow as the rectangle of a hidden icon.
-    // Only a shell mouse notification for our Qt tray window can start a hover.
-    const auto& msg = *static_cast<MSG*>(message);
-    if (msg.message != WM_APP + 101 || LOWORD(msg.lParam) != WM_MOUSEMOVE ||
-        !tray_ || !tray_->isVisible()) return false;
-    wchar_t name[256]{};
-    if (!GetClassNameW(msg.hwnd, name, 256) ||
-        !QString::fromWCharArray(name).contains(QStringLiteral("TrayIconMessageWindowClass"))) return false;
-    const auto icon = tray_->geometry();
-    if (icon.contains(QCursor::pos())) {
-        notifiedIcon_ = icon;
-        if (!hover_->isActive()) hover_->start();
-    }
-    return false;
-}
-#endif
-
 void DesktopTray::createTray()
 {
 #ifdef Q_OS_WIN
-    qGuiApp->installNativeEventFilter(this);
+    nativeHover_ = std::make_unique<WindowsHover>(*this);
 #endif
     hover_ = new QTimer(this);
     hover_->setInterval(240);
@@ -285,14 +339,10 @@ void DesktopTray::createTray()
         const auto cursor = QCursor::pos();
         const auto icon = tray_->geometry();
 #ifdef Q_OS_WIN
-        if (icon != notifiedIcon_ || !icon.contains(cursor)) {
-            hover_->stop();
-            notifiedIcon_ = {};
-            inspectHover(cursor, {});
-            return;
-        }
-#endif
+        pollWindowsHover(cursor, icon);
+#else
         inspectHover(cursor, icon);
+#endif
     });
     menu_ = std::make_unique<QMenu>();
     QAction* show = menu_->addAction(tr("Show"));
