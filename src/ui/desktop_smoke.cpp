@@ -1324,8 +1324,11 @@ struct AccountTest {
         }
         if (number == 1 && enabled)
             account.accountName_ = QStringLiteral("user001.a.very.long.synthetic.mailbox.with.different.width@example.test");
-        if (enabled) account.cloudRoot_ = account.currentFolder_ = 1;
-        else account.currentFolder_.reset();
+        if (enabled) {
+            account.cloudRoot_ = account.currentFolder_ = 1;
+        } else {
+            account.currentFolder_.reset();
+        }
         emit account.stateChanged();
     }
 };
@@ -6798,7 +6801,9 @@ int main(int argc, char* argv[])
         player.stop();
         if (ports.size() > 1) {
             log.search("SmartProxy exit quota");
-            if (!log.rowCount()) return fail("Streaming quota switch missing from diagnostics");
+            // DiagnosticLog publishes pending lines on a 160 ms timer.
+            if (!until([&] { return log.rowCount() > 0; }))
+                return fail("Streaming quota switch missing from diagnostics");
         }
         return player.url().isEmpty() && !player.active() ? 0 : 7;
     }

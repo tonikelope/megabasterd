@@ -721,11 +721,11 @@ void FileTools::run(const QList<QUrl>& sources, const QUrl& folder, int sizeMiB,
                     progress_ = value;
                     emit changed();
                 }, Qt::QueuedConnection);
-            }, [this] {
+            }, [&] {
 #ifdef MB2_DESKTOP_TEST
                 if (beforeVerification) beforeVerification();
 #endif
-            }, [this] {
+            }, [&] {
 #ifdef MB2_DESKTOP_TEST
                 if (beforeRemoval) beforeRemoval();
 #endif

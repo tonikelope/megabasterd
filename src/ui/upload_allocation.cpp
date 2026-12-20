@@ -325,7 +325,7 @@ void UploadQueue::allocate(const QList<QUrl>& files, const QVariantList& session
                     onlyPart, remotePath = std::move(remotePath), preview, includeMetadata, checksum, folderCap]() mutable {
         UploadPlan plan{PlanError::unreadable};
         try {
-            if (savedRequest.valid()) savedRequest.get();
+            if (savedRequest.valid()) static_cast<void>(savedRequest.get());
             const auto stop = run->stop.get_token();
             if (!inspected) inspected = inspectUploads(paths, stop);
             // Materialise the immutable file/part manifests once. Resolve accounts lazily on the GUI thread.
@@ -595,7 +595,7 @@ void UploadQueue::advanceAllocation()
             mega_service::UploadPlan plan{mega_service::PlanError::none, std::move(items)};
             cleanup::Pending pending;
             try {
-                if (saved.valid()) saved.get();
+                if (saved.valid()) static_cast<void>(saved.get());
                 pending = cleanup::prepare(plan, true, run->removeOriginal, run->removeUploaded, run->stop.get_token(), run->progress, run->keep, ready);
             } catch (const std::exception&) { plan.error = mega_service::PlanError::unreadable; }
             QMetaObject::invokeMethod(this, [this, run, plan = std::move(plan), pending = std::move(pending)]() mutable {

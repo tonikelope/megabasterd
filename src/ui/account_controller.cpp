@@ -957,7 +957,7 @@ void AccountController::prepareBatch(const QList<QUrl>& files, bool shareAfterUp
         planner = std::move(planner), paths = std::move(paths), inspected = std::move(inspected),
         directory = std::move(directory), preview, includeMetadata, stop = planningStop_.get_token()]() mutable {
         try {
-            if (savedRequest.valid()) savedRequest.get();
+            if (savedRequest.valid()) static_cast<void>(savedRequest.get());
             if (!inspected) inspected = inspectUploads(paths, stop);
             batch->plan = planner(std::move(*inspected), stop, directory, batch->progress);
             video::addReports(batch->plan, preview, stop, includeMetadata);
@@ -1011,7 +1011,7 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
                                           batch->removeOriginal, batch->removeUploaded, ready, &batch->target);
         queue_->cutter_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, token, saved, ready, keep = keepParts_] {
             try {
-                if (saved.valid()) saved.get();
+                if (saved.valid()) static_cast<void>(saved.get());
                 batch->pending = cleanup::prepare(batch->plan, true, batch->removeOriginal, batch->removeUploaded, token, batch->progress, keep, ready);
             } catch (const std::exception&) { batch->plan = {PlanError::unreadable}; }
             batch->split = false;
@@ -1840,7 +1840,7 @@ void AccountController::finish(Action action, Result result, QByteArray credenti
             pool_.start([this, current, token, saved = std::move(cleanupSaved_),
                          result = std::move(result), id = std::move(credentialId)]() mutable {
                 try {
-                    if (saved.valid()) saved.get();
+                    if (saved.valid()) static_cast<void>(saved.get());
                     result.localFileKept = !cleanup::removePublished(current->file, true, token);
                 } catch (const std::exception&) { result.journalFailed = true; }
                 QMetaObject::invokeMethod(this, [this, result = std::move(result), id = std::move(id)]() mutable {

@@ -1704,8 +1704,11 @@ QString TransferController::publicQuotaTime() const
 void TransferController::updateWaits()
 {
     const int interval = waits_.nextInterval(QDateTime::currentMSecsSinceEpoch());
-    if (interval > 0) waitTimer_.start(interval);
-    else waitTimer_.stop();
+    if (interval > 0) {
+        waitTimer_.start(interval);
+    } else {
+        waitTimer_.stop();
+    }
     emit serviceWaitsChanged();
     // Refresh on a deadline change, never on every progress sample.
     if (rowCount()) emit dataChanged(index(0), index(rowCount() - 1), {TransferStatus, CanReconnect});

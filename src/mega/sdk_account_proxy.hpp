@@ -2,6 +2,8 @@
 
 #include "mega/mega_account.hpp"
 #include <atomic>
+#include <memory>
+#include <utility>
 
 namespace mega {
 class MegaApi;
@@ -15,7 +17,18 @@ struct ProxySettings {
     unsigned mask = 0;
 };
 using ProxySnapshot = std::shared_ptr<const ProxySettings>;
+#if defined(__cpp_lib_atomic_shared_ptr)
 inline std::atomic<ProxySnapshot> activeProxy{nullptr};
+#else
+// Apple libc++ still provides the shared_ptr atomic free functions.
+class AtomicProxySnapshot {
+    ProxySnapshot value;
+public:
+    ProxySnapshot load() const { return std::atomic_load(&value); }
+    void store(ProxySnapshot next) { std::atomic_store(&value, std::move(next)); }
+};
+inline AtomicProxySnapshot activeProxy;
+#endif
 inline thread_local ProxySnapshot pinnedProxy;
 inline thread_local Traffic dataTraffic = Traffic::download;
 inline ProxySnapshot snapshot() {

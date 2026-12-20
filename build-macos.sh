@@ -20,6 +20,8 @@ done
 export SDKROOT=$(xcrun --sdk macosx --show-sdk-path)
 [[ -d $SDKROOT ]] || { echo "Select Xcode with xcode-select first." >&2; exit 1; }
 export MACOSX_DEPLOYMENT_TARGET=14.0
+# The protocol test compares its temporary path with a canonical output path.
+export TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)/"
 mkdir -p "$work"
 work=$(cd "$work" && pwd -P)
 [[ -x "$work/venv/bin/python" ]] || python3 -m venv "$work/venv"
@@ -53,7 +55,7 @@ cmake --preset release -B "$build" -DVCPKG_ROOT="$VCPKG_ROOT" -DMB2_SDK_SOURCE="
     -DVCPKG_TARGET_TRIPLET="$triplet" -DCMAKE_OSX_ARCHITECTURES="$arch" -DMB2_BUILD_DESKTOP=ON \
     -DMB2_EXTERNAL_QT=ON -DCMAKE_PREFIX_PATH="$qt" \
     -DMB2_ENABLE_SDK_ROUTE_PROVIDER=ON -DMB2_TEST_MEGACRYPTER=ON \
-    -DMB2_TEST_NATIVE_CREDENTIAL_VAULT=OFF -DPython3_EXECUTABLE="$work/venv/bin/python"
+    -DMB2_LOGIN_KEYCHAIN="${MB2_LOGIN_KEYCHAIN:-OFF}" -DMB2_TEST_NATIVE_CREDENTIAL_VAULT=OFF -DPython3_EXECUTABLE="$work/venv/bin/python"
 cmake --build "$build" --parallel "$jobs"
 export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QML_IMPORT_PATH="$qt/qml"
 ctest --test-dir "$build" --output-on-failure --no-tests=error --output-junit "$build/tests.xml"
@@ -66,6 +68,10 @@ app="$stage/megabasterd2.app"
 resources="$app/Contents/Resources"
 cp -R "$stage/share/licenses/megabasterd2" "$resources/licenses"
 test -f "$app/Contents/PlugIns/platforms/libqcocoa.dylib"
+# macdeployqt ships the Cocoa backend only. Include the matching test plugin.
+if [[ ! -f "$app/Contents/PlugIns/platforms/libqoffscreen.dylib" ]]; then
+    cp "$qt/plugins/platforms/libqoffscreen.dylib" "$app/Contents/PlugIns/platforms/"
+fi
 test -f "$app/Contents/PlugIns/platforms/libqoffscreen.dylib"
 icons="$stage/MegaBasterd2.iconset"
 mkdir "$icons"

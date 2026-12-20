@@ -6,6 +6,10 @@ if(WIN32)
     target_sources(mb2_credentials PRIVATE credential_store_windows.cpp)
     target_link_libraries(mb2_credentials PRIVATE Advapi32 Crypt32 unofficial::sqlite3::sqlite3 unofficial-sodium::sodium)
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    option(MB2_LOGIN_KEYCHAIN "Use login Keychain for local ad hoc builds" OFF)
+    if(MB2_LOGIN_KEYCHAIN)
+        target_compile_definitions(mb2_credentials PRIVATE MB2_LOGIN_KEYCHAIN)
+    endif()
     target_sources(mb2_credentials PRIVATE credential_store_macos.mm)
     set_target_properties(mb2_credentials PROPERTIES
         OBJCXX_STANDARD 23

@@ -19,6 +19,10 @@ from Crypto.Util.Padding import pad
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "transport"))
 from socks4_fixture import socks4_proxy
 
+# The concurrent test waves can exceed Python 3.12's five-connection backlog.
+if sys.platform == "darwin":
+    http.server.ThreadingHTTPServer.request_queue_size = 128
+
 b64 = lambda b: base64.b64encode(b).decode("ascii")
 data = bytes(range(251)) * 38127 + b"odd"
 key, nonce, salt, iv = bytes(range(16)), bytes(range(8)), bytes(range(16, 32)), bytes(range(32, 48))
