@@ -1875,8 +1875,8 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Nuotoliniai sąrašai</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Išsaugoti HTTPS sąrašai, po vieną URL eilutėje. Pašalinkite eilutę, kad atsisakytumėte prenumeratos.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Išsaugoti HTTP/HTTPS sąrašai, po vieną URL eilutėje. Pašalinkite eilutę, kad atsisakytumėte prenumeratos.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

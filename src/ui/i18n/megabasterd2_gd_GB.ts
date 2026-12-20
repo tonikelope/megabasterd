@@ -1875,8 +1875,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Liostaichean cèine</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Liostaichean HTTPS sàbhailte, aon URL gach loidhne. Thoir loidhne air falbh gus crìoch a chur air an fho-sgrìobhadh.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Liostaichean HTTP/HTTPS sàbhailte, aon URL gach loidhne. Thoir loidhne air falbh gus crìoch a chur air an fho-sgrìobhadh.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

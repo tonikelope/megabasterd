@@ -3359,19 +3359,21 @@ ApplicationWindow {
                                         property int choices: window.streaming ? window.streaming.mask : 0
                                         property bool every: window.streaming ? window.streaming.all : false
                                         readonly property bool configured: profileList.currentIndex > 0
-                                        AppSwitch {
-                                            objectName: "generalProxyAll"
-                                            colors: theme
-                                            text: qsTr("ALL")
-                                            enabled: generalProxy.configured
-                                            checked: enabled && generalProxy.every
-                                            onToggled: generalProxy.every = checked
-                                        }
                                         GridLayout {
                                             Layout.fillWidth: true
                                             columns: width < 330 ? 1 : 2
                                             columnSpacing: 12
                                             rowSpacing: 4
+                                            AppSwitch {
+                                                objectName: "generalProxyAll"
+                                                Layout.fillWidth: true
+                                                Layout.minimumWidth: 0
+                                                colors: theme
+                                                text: qsTr("ALL")
+                                                enabled: generalProxy.configured
+                                                checked: enabled && generalProxy.every
+                                                onToggled: generalProxy.every = checked
+                                            }
                                             Repeater {
                                                 model: [qsTr("Downloads"), qsTr("Uploads"), "MegaDoctor", qsTr("Streaming"), qsTr("Misc")]
                                                 delegate: AppSwitch {

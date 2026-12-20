@@ -7899,10 +7899,18 @@ int main(int argc, char* argv[])
                         return fail("General proxy must start disabled");
                     const auto controls = master->parentItem()->childItems();
                     QList<QQuickItem*> switches;
-                    for (auto* group : controls)
-                        for (auto* child : group->childItems())
-                            if (child->objectName().startsWith("generalProxyScope")) switches.append(child);
+                    for (auto* child : controls)
+                        if (child->objectName().startsWith("generalProxyScope")) switches.append(child);
                     if (switches.size() != 5) return fail("Missing individual proxy controls");
+                    if (master->parentItem()->width() >= 330) {
+                        auto grid = switches;
+                        grid.prepend(master);
+                        for (int i = 0; i < 6; ++i)
+                            if (qAbs(grid[i]->x() - grid[i % 2]->x()) > 1 ||
+                                qAbs(grid[i]->y() - grid[i - i % 2]->y()) > 1 ||
+                                (i >= 2 && grid[i]->y() <= grid[i - 2]->y()))
+                                return fail("Proxy scopes are not in two aligned columns of three");
+                    }
                     for (auto* item : switches)
                         if (!item->isEnabled() || item->property("checked").toBool()) return fail("Unexpected proxy default");
                     QMetaObject::invokeMethod(switches[3],"click");
@@ -10052,7 +10060,7 @@ int main(int argc, char* argv[])
                 if (!feedEditor || testPanel->mapToScene({}).x() <= feedEditor->mapToScene({}).x() + feedEditor->width())
                     return fail("Proxy test panel is not to the right of the list controls");
                 auto* lastButton = window->findChild<QQuickItem*>("removeAllProxies");
-                if (!lastButton || qAbs(testPanel->mapToScene({0, testPanel->height()}).y() -
+                if (!lastButton || lastButton->height() > lastButton->implicitHeight() + 6 || qAbs(testPanel->mapToScene({0, testPanel->height()}).y() -
                                        lastButton->mapToScene({0, lastButton->height()}).y()) > 1)
                     return fail("Test panel bottom does not align with actions");
                 quickWindow->resize(proxySize);
@@ -11811,13 +11819,18 @@ int main(int argc, char* argv[])
         QMetaObject::invokeMethod(advancedPanel, "close");
         const auto sources = mb2::desktop::ProxySources::urls(
             "# https://example.test/one.txt\n#https://example.test/one.txt\n# comment\n"
-            "#http://example.test/unsafe\n#https://user:pass@example.test/private\n#https://example.test/two.txt");
+            "#ftp://example.test/unsafe\n#https://user:pass@example.test/private\n#https://example.test/two.txt");
         if (sources.size() != 2) return fail("Legacy source selection or URL filtering failed");
         const auto mixed = mb2::desktop::ProxySources::urls(
             "\xef\xbb\xbf# https://example.test/one.txt\r\nHTTPS://example.test/two.txt\n"
             "#https://proxy.example.test:8443/@VGhpcw==:YWI/\n"
             "https://example.test/prefix/%40VGhpcw%3D%3D%3AYWI/\n"
             "https://proxy.example.test:8443/@VGhpcw==:YWI/\n");
+        const auto plain = mb2::desktop::ProxySources::urls(
+            "#http://example.test:8080/list.txt\nHTTP://example.test/list.txt\nhttp://localhost:3128\n"
+            "#http://user:pass@example.test/private\n#file:///tmp/list.txt");
+        if (plain != QStringList{"http://example.test:8080/list.txt", "http://example.test/list.txt"})
+            return fail("Invalid HTTP feed selection");
         if (mixed != sources) return fail("BOM or credential-like proxy list source was handled incorrectly");
         struct ListResponse final : QNetworkReply {
             QByteArray content{"http://proxy.test:8080\n"};
@@ -11849,7 +11862,7 @@ int main(int argc, char* argv[])
         } simulated;
         mb2::desktop::ProxySources many;
         std::string inputs;
-        for (int i = 0; i < 21; ++i) inputs += "#https://lists.example.test/" + std::to_string(i) + "\n";
+        for (int i = 0; i < 21; ++i) inputs += std::string(i % 2 ? "#http://lists.example.test/" : "#https://lists.example.test/") + std::to_string(i) + "\n";
         for (const auto& url : mb2::desktop::ProxySources::urls(inputs))
             many.feeds.insert(url, {QStringLiteral("http://old.test:8080")});
         if (many.feeds.size() != 21 || many.refresh({}, simulated) != 1 || simulated.peak != 8 ||

@@ -1875,8 +1875,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>远程列表</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>已保存的 HTTPS 列表，每行一个网址。删除对应行可取消订阅。</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>已保存的 HTTP/HTTPS 列表，每行一个网址。删除对应行可取消订阅。</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

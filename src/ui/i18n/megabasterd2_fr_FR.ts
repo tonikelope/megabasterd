@@ -1875,8 +1875,8 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Listes distantes</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Listes HTTPS enregistrées, une URL par ligne. Supprimez la ligne pour vous désabonner.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Listes HTTP/HTTPS enregistrées, une URL par ligne. Supprimez la ligne pour vous désabonner.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

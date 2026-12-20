@@ -1875,8 +1875,8 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Etälistat</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Tallennetut HTTPS-listat, yksi URL rivillä. Lopeta tilaus poistamalla rivi.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Tallennetut HTTP/HTTPS-listat, yksi URL rivillä. Lopeta tilaus poistamalla rivi.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

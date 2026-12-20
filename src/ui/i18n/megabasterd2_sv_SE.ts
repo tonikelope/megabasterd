@@ -1875,8 +1875,8 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Fjärrlistor</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Sparade HTTPS-listor, en URL per rad. Ta bort raden för att avsluta prenumerationen.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Sparade HTTP/HTTPS-listor, en URL per rad. Ta bort raden för att avsluta prenumerationen.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

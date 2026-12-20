@@ -1875,8 +1875,8 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Vzdálené seznamy</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Uložené seznamy HTTPS, jedna URL na řádek. Odstraněním řádku odběr ukončíte.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Uložené seznamy HTTP/HTTPS, jedna URL na řádek. Odstraněním řádku odběr ukončíte.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

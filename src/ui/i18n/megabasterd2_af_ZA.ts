@@ -1875,8 +1875,8 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Afgeleë lyste</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Gestoorde HTTPS-lyste, een URL per reël. Verwyder die reël om uit te teken.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Gestoorde HTTP/HTTPS-lyste, een URL per reël. Verwyder die reël om uit te teken.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

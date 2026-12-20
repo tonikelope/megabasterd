@@ -1875,8 +1875,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Eksterne lister</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Gemte HTTPS-lister, én URL pr. linje. Fjern en linje for at afmelde listen.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Gemte HTTP/HTTPS-lister, én URL pr. linje. Fjern en linje for at afmelde listen.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

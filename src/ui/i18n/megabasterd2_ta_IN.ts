@@ -1875,8 +1875,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>தொலை பட்டியல்கள்</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>சேமித்த HTTPS பட்டியல்கள், வரிக்கு ஒரு URL. சந்தாவை நீக்க அந்த வரியை நீக்கவும்.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>சேமித்த HTTP/HTTPS பட்டியல்கள், வரிக்கு ஒரு URL. சந்தாவை நீக்க அந்த வரியை நீக்கவும்.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

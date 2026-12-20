@@ -1875,8 +1875,8 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Uzak listeler</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Kayıtlı HTTPS listeleri, her satıra bir URL. Aboneliği sonlandırmak için satırı silin.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Kayıtlı HTTP/HTTPS listeleri, her satıra bir URL. Aboneliği sonlandırmak için satırı silin.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

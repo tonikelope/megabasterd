@@ -81,14 +81,16 @@ ColumnLayout {
                     colors: page.colors
                     checked: true
                     text: "AUTO"
-                    helpText: "https:// → HTTPS\nsocks:// → SOCKS5\nhost:port → HTTP"
+                    helpText: autoLegend.text
                 }
                 Label {
                     visible: mode.currentIndex === 1 && detectProtocol.checked
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
                     color: page.colors.muted
-                    text: "https:// → HTTPS    socks:// → SOCKS5    host:port → HTTP"
+                    id: autoLegend
+                    text: "host:port → HTTP    https:// → HTTPS    socks5h:// = socks:// → SOCKS5\n"
+                          + "socks5:// — " + qsTranslate("mb2::desktop::ProxyController", "Local DNS unavailable. Use socks5h:// for remote DNS.")
                 }
                 AppComboBox {
                     id: protocol
@@ -158,7 +160,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
                 color: page.colors.muted
-                text: setup.editingSources ? qsTr("Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.")
+                text: setup.editingSources ? qsTr("Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.")
                     : qsTr("New entries only, one per line. Existing proxies and lists are kept.")
             }
             ScrollView {
@@ -185,7 +187,7 @@ ColumnLayout {
                     objectName: "smartProxyFeedUrls"
                     colors: page.colors
                     font.pixelSize: 14
-                    placeholderText: "https://example.org/proxies.txt"
+                    placeholderText: "https://example.org/proxies.txt\nhttp://example.org/list.txt"
                     onTextChanged: invalidSource.visible = false
                 }
             }
@@ -195,7 +197,7 @@ ColumnLayout {
                 wrapMode: Text.Wrap
                 visible: false
                 color: page.colors.attention
-                text: setup.remote ? qsTranslate("mb2::desktop::ProxyController", "Could not update the proxy lists.") + " / https://example.org/proxies.txt"
+                text: setup.remote ? qsTranslate("mb2::desktop::ProxyController", "Could not update the proxy lists.") + " / HTTP, HTTPS"
                                    : qsTranslate("Main", "Check the profile, credentials and credential store.")
             }
             RowLayout {
@@ -631,6 +633,8 @@ ColumnLayout {
 
     GridLayout {
         id: proxyTools
+        Layout.fillHeight: false
+        Layout.maximumHeight: implicitHeight
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         columnSpacing: 16
@@ -685,7 +689,7 @@ ColumnLayout {
             AppButton {
                 id: editFeeds
                 Layout.fillHeight: proxyTools.columns === 2
-                helpText: qsTr("Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.")
+                helpText: qsTr("Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.")
                 objectName: "editProxySources"
                 Layout.fillWidth: true
                 centerIcon: true
@@ -753,10 +757,10 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.preferredWidth: preferred
             Layout.maximumWidth: proxyTools.columns === 2 ? preferred : page.width
-            padding: 12
+            padding: 8
             background: Rectangle { radius: 13; color: page.colors.surface; border.color: page.colors.line }
             contentItem: ColumnLayout {
-                spacing: 8
+                spacing: 6
                 RowLayout {
                     Layout.fillWidth: true
                     Label {
@@ -805,27 +809,32 @@ ColumnLayout {
                     helpText: page.proxies.testing ? text : qsTr("Test SmartProxy list") + " / https://mega.nz"
                     onClicked: page.proxies.testing ? page.proxies.cancelTest() : page.proxies.testList(Number(parallelTests.text))
                 }
-                Label {
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    visible: text.length > 0
-                    wrapMode: Text.Wrap
-                    text: page.proxies.testSummary
-                    color: page.colors.muted
-                }
-                AppButton {
-                    id: exportPassed
-                    objectName: "exportPassedProxies"
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    colors: page.colors
-                    visible: page.proxies.testPassed > 0
-                    enabled: page.proxies.canExport
-                    text: qsTr("Export passing proxies")
-                    helpText: qsTr("Export working proxies without credentials.")
-                    onClicked: exportDialog.choose("passed")
-                }
             }
+        }
+    }
+
+    GridLayout {
+        Layout.fillWidth: true
+        visible: page.proxies.testSummary.length > 0 || page.proxies.testPassed > 0
+        columns: page.width >= 580 ? 2 : 1
+        Label {
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
+            visible: text.length > 0
+            wrapMode: Text.Wrap
+            text: page.proxies.testSummary
+            color: page.colors.muted
+        }
+        AppButton {
+            id: exportPassed
+            objectName: "exportPassedProxies"
+            Layout.alignment: Qt.AlignRight
+            colors: page.colors
+            visible: page.proxies.testPassed > 0
+            enabled: page.proxies.canExport
+            text: qsTr("Export passing proxies")
+            helpText: qsTr("Export working proxies without credentials.")
+            onClicked: exportDialog.choose("passed")
         }
     }
 

@@ -30,7 +30,7 @@ bool validUrl(const QUrl& url)
     const auto path = url.path(QUrl::FullyDecoded);
     const auto marker = path.indexOf(u'@');
     if (marker >= 0 && path.indexOf(u':', marker + 1) >= 0) return false;
-    return url.isValid() && url.scheme() == QStringLiteral("https") && !url.host().isEmpty()
+    return url.isValid() && (url.scheme() == QStringLiteral("https") || url.scheme() == QStringLiteral("http")) && !url.host().isEmpty()
         && url.userInfo().isEmpty() && !url.hasFragment() && !url.hasQuery()
         && url.toEncoded().size() <= 2048;
 }
@@ -65,7 +65,6 @@ QStringList ProxySources::urls(std::string_view text)
         auto raw = QByteArrayView(line.data(), static_cast<qsizetype>(line.size())).trimmed();
         const bool explicitSource = raw.startsWith('#');
         if (explicitSource) raw = raw.sliced(1).trimmed();
-        else if (raw.size() < 8 || raw.first(8).compare("https://", Qt::CaseInsensitive) != 0) continue;
         const auto url = QUrl::fromEncoded(raw.toByteArray(), QUrl::StrictMode);
         if (!explicitSource && (url.path().size() < 2 || url.port() != -1)) continue;
         if (!validUrl(url)) continue;

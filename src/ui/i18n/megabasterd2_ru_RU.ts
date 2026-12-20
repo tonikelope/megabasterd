@@ -1875,8 +1875,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Удалённые списки</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Сохранённые списки HTTPS, один URL на строку. Удалите строку, чтобы отписаться.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Сохранённые списки HTTP/HTTPS, один URL на строку. Удалите строку, чтобы отписаться.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

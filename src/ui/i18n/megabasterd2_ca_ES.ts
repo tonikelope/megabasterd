@@ -1875,8 +1875,8 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Llistes remotes</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Llistes HTTPS desades, un URL per línia. Suprimiu una línia per donar-vos de baixa.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Llistes HTTP/HTTPS desades, un URL per línia. Suprimiu una línia per donar-vos de baixa.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

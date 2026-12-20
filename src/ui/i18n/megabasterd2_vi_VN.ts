@@ -1875,8 +1875,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Danh sách từ xa</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Danh sách HTTPS đã lưu, mỗi dòng một URL. Xóa dòng để hủy đăng ký.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Danh sách HTTP/HTTPS đã lưu, mỗi dòng một URL. Xóa dòng để hủy đăng ký.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

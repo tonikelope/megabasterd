@@ -1875,8 +1875,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>リモートリスト</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>保存済みの HTTPS リストです。1 行に 1 つの URL を入力し、購読を解除するにはその行を削除します。</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>保存済みの HTTP/HTTPS リストです。1 行に 1 つの URL を入力し、購読を解除するにはその行を削除します。</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

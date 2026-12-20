@@ -1875,8 +1875,8 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
             <translation>Zdalne listy</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Zapisane listy HTTPS, jeden URL w wierszu. Usuń wiersz, aby anulować subskrypcję.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Zapisane listy HTTP/HTTPS, jeden URL w wierszu. Usuń wiersz, aby anulować subskrypcję.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

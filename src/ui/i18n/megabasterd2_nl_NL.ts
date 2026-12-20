@@ -1875,8 +1875,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Externe lijsten</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Opgeslagen HTTPS-lijsten, één URL per regel. Verwijder de regel om u af te melden.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Opgeslagen HTTP/HTTPS-lijsten, één URL per regel. Verwijder de regel om u af te melden.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

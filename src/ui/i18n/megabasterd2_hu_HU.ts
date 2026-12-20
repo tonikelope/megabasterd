@@ -1875,8 +1875,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Távoli listák</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Mentett HTTPS-listák, soronként egy URL. A leiratkozáshoz törölje a sort.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Mentett HTTP/HTTPS-listák, soronként egy URL. A leiratkozáshoz törölje a sort.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>

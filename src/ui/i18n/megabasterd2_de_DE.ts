@@ -1875,8 +1875,8 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Externe Listen</translation>
         </message>
         <message>
-            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Gespeicherte HTTPS-Listen, eine URL pro Zeile. Zum Abbestellen die Zeile löschen.</translation>
+            <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Gespeicherte HTTP/HTTPS-Listen, eine URL pro Zeile. Zum Abbestellen die Zeile löschen.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>
