@@ -174,6 +174,10 @@ The command prints the new preview directory. Move the entire extracted applicat
 
 For keyring, display and dependency problems, see [Linux build and troubleshooting](build.md#linux-x64-desktop).
 
+## Preview a translation
+
+Close MegaBasterd2 completely, including its tray icon. Compile your edited Qt Linguist catalog with `lrelease megabasterd2_it_IT.ts -qm preview.qm`. Launch the desktop executable from a terminal with `megabasterd2 --translation "/absolute/path/preview.qm"` (on Windows use `bin\megabasterd2.exe` in the installed folder). Use only trusted QM files. The preview overrides matching strings for this run. Missing messages use the selected language. Changing language or restarting normally ends the preview. Invalid files cause startup to fail.
+
 ## Build on macOS
 
 Build on the Mac where you want to run the app. The local script creates a standalone `MegaBasterd2.app` inside a ZIP. You do not need a GitHub Actions runner. This preview still needs validation on Mac hardware.
