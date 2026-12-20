@@ -1935,8 +1935,12 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Định hướng</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Chỉ có địa chỉ đã vượt qua yêu cầu dữ liệu trong phiên này được xuất khẩu.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Xuất proxy đang hoạt động mà không kèm thông tin đăng nhập.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Kiểm tra proxy bị chặn</translation>
         </message>
         <message>
             <source>Remove</source>

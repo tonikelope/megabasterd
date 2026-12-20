@@ -1935,8 +1935,12 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>வழிகாட்டுதல்</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>இந்த அமர்வுகளில் தரவு கோரிக்கையை நிறைவேற்றிய முகவரிகள் மட்டுமே ஏற்றுமதி செய்யப்படுகின்றன.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>உள்நுழைவு விவரங்கள் இல்லாமல் இயங்கும் ப்ராக்ஸிகளை ஏற்றுமதி செய்.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>தடுக்கப்பட்டவற்றைச் சோதி</translation>
         </message>
         <message>
             <source>Remove</source>

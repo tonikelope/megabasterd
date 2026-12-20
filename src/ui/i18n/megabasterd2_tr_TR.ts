@@ -1935,8 +1935,12 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Yönlendirme</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Sadece bu oturumda veri isteklerini kabul eden adresler ihraç edilir.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Çalışan proxy’leri kimlik bilgileri olmadan dışa aktar.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Engellenenleri test et</translation>
         </message>
         <message>
             <source>Remove</source>

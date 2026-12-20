@@ -1935,8 +1935,12 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Routage</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Seules les adresses ayant passé une demande de données lors de cette session sont exportées.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Exporter les proxys opérationnels sans les identifiants.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Tester les bloqués</translation>
         </message>
         <message>
             <source>Remove</source>

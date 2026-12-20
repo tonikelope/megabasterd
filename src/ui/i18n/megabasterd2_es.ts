@@ -1939,8 +1939,12 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <translation>Descargas con proxy</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Solo se exportan direcciones que hayan transferido datos en esta sesión. Las credenciales quedan excluidas.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Exporta los proxies que funcionan sin incluir las credenciales.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Incluir proxies bloqueados</translation>
         </message>
         <message>
             <source>Remove</source>

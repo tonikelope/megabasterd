@@ -1935,8 +1935,12 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Ohjeet</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Ainoastaan osoitteet, jotka ovat hyväksyneet tietopyynnön tässä istunnossa, viedään.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Vie toimivat välityspalvelimet ilman kirjautumistietoja.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Testaa estetyt</translation>
         </message>
         <message>
             <source>Remove</source>

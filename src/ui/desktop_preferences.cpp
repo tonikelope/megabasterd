@@ -655,6 +655,7 @@ bool DesktopPreferences::exportSettings(const QUrl& target, QObject* proxyContro
                                {"tray", trayEnabled_}, {"clipboard", clipboardEnabled_}}},
         {"smartProxy", QJsonObject{{"feeds", proxy->sources()}, {"interval", proxy->interval()},
                                   {"testConcurrency", proxy->testConcurrency()},
+                                  {"testBlocked", proxy->testBlocked()},
                                   {"timeout", proxy->timeout()}, {"cooldown", proxy->cooldown()},
                                   {"rotateAfterSuccess", proxy->rotateAfterSuccess()},
                                   {"random", proxy->randomOrder()}, {"required", proxy->requiredByDefault()},
@@ -694,6 +695,7 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     const int zoom = ui.value("zoom").toInt(-1);
     ProxySources options;
     options.refreshMinutes = net.value("interval").toInt(-1);
+    options.testBlocked = net.value("testBlocked").toBool(proxy->testBlocked());
     options.testConcurrency = net.contains("testConcurrency") ? net.value("testConcurrency").toInt(-1)
                                                                : proxy->testConcurrency();
     options.connectSeconds = net.value("timeout").toInt(-1);
@@ -701,6 +703,7 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     if (root.value("format").toString() != QStringLiteral("MegaBasterd2") || root.value("version").toInt() != 1 ||
         appearance < 0 || appearance > 2 || zoom < minimumZoom() || zoom > maximumZoom() ||
         !ui.value("tray").isBool() || !ui.value("clipboard").isBool() ||
+        (net.contains("testBlocked") && !net.value("testBlocked").isBool()) ||
         (net.contains("directFirst") && !net.value("directFirst").isBool()) ||
         (net.contains("rotateAfterSuccess") && !net.value("rotateAfterSuccess").isBool()) ||
         !net.value("random").isBool() || !net.value("required").isBool() || !net.value("feeds").isString() ||

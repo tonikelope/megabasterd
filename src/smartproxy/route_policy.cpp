@@ -24,6 +24,7 @@ AddressView addressOf(const ProxyEndpoint& endpoint) noexcept
 bool needsProxyCooldown(RouteOutcome outcome) noexcept
 {
     return outcome == RouteOutcome::proxyConnectionFailed ||
+           outcome == RouteOutcome::proxyUnavailable ||
            outcome == RouteOutcome::proxyAuthenticationRejected;
 }
 
@@ -185,7 +186,7 @@ std::optional<RoutePolicy::Lease> RoutePolicy::acquire(RouteMode mode, TimePoint
         const auto index = (start + inspected) % size;
         const auto& candidate = mState->configured[index];
         if (!worker) mState->next = (mState->next + 1) % size;
-        if (candidate->availableAt > now || (candidate->session && !candidate->session->available(now))) {
+        if (candidate->session ? !candidate->session->available(now) : candidate->availableAt > now) {
             cooling = true;
             continue;
         }

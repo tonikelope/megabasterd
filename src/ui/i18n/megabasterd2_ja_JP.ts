@@ -1935,8 +1935,12 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>ルーティング</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>このセッションでデータ要求を通過したアドレスのみが輸出されます. 認証は除外されます.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>認証情報を含めずに動作するプロキシをエクスポートします。</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>ブロック中のプロキシをテスト</translation>
         </message>
         <message>
             <source>Remove</source>

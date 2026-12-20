@@ -1935,8 +1935,12 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Routering</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Alleen de adressen die tijdens deze sessie een verzoek om gegevens hebben goedgekeurd, worden geëxporteerd.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Exporteer werkende proxy’s zonder aanmeldgegevens.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Geblokkeerde testen</translation>
         </message>
         <message>
             <source>Remove</source>

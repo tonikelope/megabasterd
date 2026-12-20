@@ -1935,8 +1935,12 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Weiterleitung</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Nur Adressen, die eine Datenanfrage in dieser Sitzung abgegeben haben, werden exportiert.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Funktionierende Proxys ohne Zugangsdaten exportieren.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Gesperrte testen</translation>
         </message>
         <message>
             <source>Remove</source>

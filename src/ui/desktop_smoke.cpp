@@ -6672,18 +6672,51 @@ int main(int argc, char* argv[])
         probes.configure(first + "\n" + second, 0, 5, 30, false, false);
         if (!waitForIdle(probes) || probes.rowCount() != 2) return EXIT_FAILURE;
         probes.testList(2);
-        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.verifiedCount() != 0) {
+        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.verifiedCount() != 1) {
             for (int i = 0; i < probes.rowCount(); ++i)
                 std::cerr << probes.data(probes.index(i), probes.roleNames().key("testResult")).toString().toStdString() << '\n';
             return EXIT_FAILURE;
         }
+        auto* display = probes.displayList();
+        const auto role = [&](const char* name) { return probes.roleNames().key(name); };
+        if (display->index(0, 0).data(role("proxyAddress")).toString() != first ||
+            display->index(0, 0).data(role("routeScore")).toInt() != 61 ||
+            display->index(0, 0).data(role("routeRank")).toInt() != 0 ||
+            !display->index(1, 0).data(role("quotaBlocked")).toBool() || probes.blockedCount())
+            return fail("HTTPS test did not update route score, sort and quota wait");
         QFile file(directory.filePath("working.txt"));
         probes.exportWorking(QUrl::fromLocalFile(file.fileName()), true);
         if (!waitForIdle(probes) || !file.open(QIODevice::ReadOnly) || file.readAll().trimmed() != first.toUtf8())
             return EXIT_FAILURE;
+        file.close();
+        if (probes.testBlocked() || !probes.setTestBlocked(true)) return EXIT_FAILURE;
         probes.reload();
-        return waitForIdle(probes) && probes.testPassed() == 0 && probes.testSummary().isEmpty() &&
-               probes.testConcurrency() == 2 ? EXIT_SUCCESS : EXIT_FAILURE;
+        if (!waitForIdle(probes) || !probes.testBlocked() || probes.testPassed() ||
+            !probes.testSummary().isEmpty() || probes.testConcurrency() != 2) return EXIT_FAILURE;
+        probes.testList(2);
+        if (!waitForIdle(probes) || probes.testPassed() != 1 ||
+            display->index(1, 0).data(role("testResult")).toString() != QStringLiteral("—"))
+            return fail("Opt-in test failed to respect the quota wait");
+        probes.removeDisplayed(1);
+        if (!waitForIdle(probes) || probes.rowCount() != 1) return EXIT_FAILURE;
+        QTcpServer stalled;
+        if (!stalled.listen(QHostAddress::LocalHost)) return EXIT_FAILURE;
+        probes.configure(QStringLiteral("http://127.0.0.1:%1").arg(stalled.serverPort()), 0, 5, 30, false, false);
+        if (!waitForIdle(probes) || probes.rowCount() != 2) return EXIT_FAILURE;
+        const auto stopAfterPass = QObject::connect(&probes, &mb2::desktop::ProxyController::testProgress, &probes, [&] {
+            if (probes.testPassed()) probes.cancelTest();
+        });
+        probes.testList(2);
+        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.blockedCount() || probes.verifiedCount() != 1 ||
+            !probes.testSummary().contains("1/2")) return fail("Cancellation lost completed probes or penalized a pending route");
+        QObject::disconnect(stopAfterPass);
+        file.setFileName(directory.filePath("partial.txt"));
+        probes.exportWorking(QUrl::fromLocalFile(file.fileName()), true);
+        if (!waitForIdle(probes) || !file.open(QIODevice::ReadOnly) || file.readAll().trimmed() != first.toUtf8())
+            return fail("Could not export partial results");
+        stalled.close();
+        probes.testList(2);
+        return waitForIdle(probes) && probes.testPassed() == 1 && probes.blockedCount() == 1 ? EXIT_SUCCESS : EXIT_FAILURE;
     }
     if (argc == 2 && application.arguments().at(1) == "--stress-cuts") {
         QTemporaryDir profile;
@@ -11809,6 +11842,12 @@ int main(int argc, char* argv[])
             jsonBackup.close();
             return true;
         };
+        if (!net.value("testBlocked").isBool() || net.value("testBlocked").toBool() || proxies.testBlocked())
+            return fail("Blocked proxies must be excluded by default");
+        net["testBlocked"] = "yes";
+        if (!replaceSettings() || preferences.importSettings(backup, &proxies))
+            return fail("Invalid blocked proxy setting accepted");
+        net["testBlocked"] = true;
         if (net.value("testConcurrency").toInt() != proxies.testConcurrency())
             return fail("Proxy test concurrency missing from settings export");
         net["testConcurrency"] = 101;
@@ -11817,9 +11856,12 @@ int main(int argc, char* argv[])
         net["testConcurrency"] = 7;
         if (!replaceSettings() || !preferences.importSettings(backup, &proxies) || !waitForIdle(proxies) ||
             proxies.testConcurrency() != 7) return fail("Proxy test concurrency did not import");
+        if (!proxies.testBlocked()) return fail("Blocked proxy setting lost on import");
+        net.remove("testBlocked");
         net.remove("testConcurrency");
         if (!replaceSettings() || !preferences.importSettings(backup, &proxies) || !waitForIdle(proxies) ||
             proxies.testConcurrency() != 7) return fail("Legacy settings reset proxy test concurrency");
+        if (!proxies.testBlocked() || !proxies.setTestBlocked(false)) return fail("Legacy backup changed test filter");
         auto desktop = data.value("desktop").toObject();
         desktop["autoMerge"] = "yes";
         data["desktop"] = desktop;
@@ -11980,12 +12022,9 @@ int main(int argc, char* argv[])
                 .contains(QStringLiteral("socks5h://")))
             return fail("A local-DNS proxy appeared eligible or lacked remote DNS guidance");
         proxies.testList();
-        if (!proxies.testing() || proxies.canEdit() || !waitForIdle(proxies) ||
+        if (proxies.testing() || !proxies.canEdit() || !waitForIdle(proxies) ||
             proxies.data(proxies.index(0), proxies.roleNames().key("testResult")).toString() != QStringLiteral("—") ||
             proxies.verifiedCount()) return fail("SmartProxy test did not skip an unsupported route");
-        proxies.testList();
-        proxies.cancelTest();
-        if (!waitForIdle(proxies) || !proxies.canEdit()) return fail("Proxy test did not cancel");
         proxies.remove(0);
         if (!waitForIdle(proxies) || proxies.rowCount()) return fail("Could not remove local-DNS proxy");
         {
@@ -12004,9 +12043,53 @@ int main(int argc, char* argv[])
             proxies.configure(QStringLiteral("http://127.0.0.1:%1").arg(local.serverPort()), 0, 3, 45, false, false);
             if (!waitForIdle(proxies) || proxies.rowCount() != 1) return fail("Local test proxy missing");
             proxies.testList(2);
+            if (!proxies.testing() || proxies.canEdit()) return fail("Probe did not reserve the catalog");
+            proxies.cancelTest();
+            if (!waitForIdle(proxies) || !proxies.canEdit() || proxies.blockedCount())
+                return fail("Cancelled probe affected ranking");
+            proxies.testList(2);
             if (!waitForIdle(proxies) || !connected || proxies.testPassed() || proxies.verifiedCount() ||
                 !proxies.data(proxies.index(0), proxies.roleNames().key("testResult")).toString().contains("407"))
                 return fail("A TCP connection alone passed the MEGA proxy test");
+            const auto idx = proxies.index(0);
+            const auto role = [&](const char* name) { return proxies.roleNames().key(name); };
+            if (proxies.blockedCount() != 1 || idx.data(role("routeRank")).toInt() != 2 ||
+                idx.data(role("blockedUntil")).toLongLong() <= QDateTime::currentMSecsSinceEpoch())
+                return fail("HTTP 407 did not enter the failed route group");
+            connected = false;
+            proxies.testList(2);
+            if (proxies.testing() || connected || !idx.data(role("testResult")).toString().contains("—"))
+                return fail("Blocked proxy occupied a normal test worker");
+            if (!proxies.setTestBlocked(true)) return fail("Cannot enable blocked proxy tests");
+            proxies.testList(2);
+            if (!waitForIdle(proxies) || !connected || !idx.data(role("routeHealth")).toString().contains("∞") ||
+                proxies.coolingUntil() != mb2::smartproxy::RoutePolicy::TimePoint::max())
+                return fail("Repeated independent HTTP 407 did not suspend the proxy");
+            if (!proxies.setTestBlocked(false)) return fail("Cannot disable blocked proxy tests");
+            proxies.testList(2);
+            if (proxies.testing()) return fail("Suspended proxy entered automatic testing");
+            {
+                const auto snapshot = proxies.beginRoutedDownload();
+                if (!snapshot) return fail("Suspended catalog missing");
+                auto copy = *snapshot;
+                proxies.endRoutedDownload();
+                mb2::smartproxy::ProxyCatalog store(database.parent_path() / "suspension.sqlite");
+                store.saveRanking(copy);
+                copy.front().statistics = std::make_shared<mb2::smartproxy::RouteStatistics>();
+                store.restoreRanking(copy);
+                const auto restoredRoute = copy.front().statistics->sample();
+                if (!restoredRoute.suspended() || restoredRoute.quotaBlocked)
+                    return fail("Authentication suspension lost or mistaken for quota after restart");
+            }
+            proxies.resetRanking();
+            if (proxies.blockedCount() || !proxies.testSummary().isEmpty())
+                return fail("Ranking reset left the authentication hold active");
+            local.close();
+            proxies.testList(2);
+            if (!waitForIdle(proxies) || proxies.blockedCount() != 1 ||
+                !idx.data(role("testResult")).toString().contains("TCP") ||
+                idx.data(role("blockedUntil")).toLongLong() < QDateTime::currentMSecsSinceEpoch() + 40000)
+                return fail("Refused connection did not trigger the full proxy cooldown");
             proxies.remove(0);
             if (!waitForIdle(proxies) || proxies.rowCount() || proxies.testConcurrency() != 2)
                 return fail("Proxy test settings lost");

@@ -1935,8 +1935,12 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Ruten</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Endast adresser som har godkänt en begäran om uppgifter i denna session exporteras.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Exportera fungerande proxyservrar utan inloggningsuppgifter.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Testa blockerade</translation>
         </message>
         <message>
             <source>Remove</source>

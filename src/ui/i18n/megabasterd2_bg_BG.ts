@@ -1935,8 +1935,12 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Пътуване</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Изнася се само адресите, които са приели искане за данни в тази сесия.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Експортиране на работещите проксита без данни за вход.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Тествай блокираните</translation>
         </message>
         <message>
             <source>Remove</source>

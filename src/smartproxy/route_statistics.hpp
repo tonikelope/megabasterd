@@ -23,6 +23,10 @@ public:
         std::uint64_t quotaLimits = 0;
         std::uint64_t elapsedMs = 0;
         bool verified = false;
+        bool authenticationRejected = false;
+        bool suspended() const noexcept {
+            return authenticationRejected && blockedUntil == RoutePolicy::TimePoint::max();
+        }
         std::uint64_t bytesPerSecond = 0;
         RoutePolicy::TimePoint measuredAt = RoutePolicy::TimePoint::min();
         bool quotaBlocked = false;
@@ -50,7 +54,7 @@ public:
     void resetRanking() {
         std::lock_guard lock(mutex_);
         const auto active = values_.active;
-        const auto until = values_.blockedUntil;
+        const auto until = values_.suspended() ? RoutePolicy::TimePoint::min() : values_.blockedUntil;
         const auto quota = values_.quotaBlocked;
         values_ = {};
         values_.active = active;
@@ -62,7 +66,6 @@ public:
     void restoreRanking(Sample saved) {
         saved.active = 0;
         values_ = saved;
-        authenticationBlocked_ = saved.authenticationErrors && !saved.verified;
         if (!saved.verified) failures_ = std::min(9u, saved.observations - static_cast<unsigned>(std::bit_width(unsigned(saved.recent))));
     }
     // Quota is local to this exit. Preserve successful tunnel health and
@@ -87,12 +90,40 @@ public:
         std::lock_guard lock(mutex_);
         if (!values_.active) return values_.blockedUntil;
         --values_.active;
+        return record(outcome, duration, now, maximum, bytes);
+    }
+    // Probes share transport health but never consume a download reservation or
+    // manufacture throughput. A late reply cannot clear a newer incident.
+    bool probe(RouteOutcome outcome, std::chrono::milliseconds duration, RoutePolicy::TimePoint now,
+               RoutePolicy::Clock::duration maximum, RoutePolicy::TimePoint expectedBlock) {
+        std::lock_guard lock(mutex_);
+        if (values_.blockedUntil != expectedBlock || (values_.quotaBlocked && now < expectedBlock) ||
+            outcome == RouteOutcome::cancelled) return false;
+        if (outcome == RouteOutcome::completed) {
+            values_.blockedUntil = RoutePolicy::TimePoint::min();
+            values_.quotaBlocked = false;
+        } else if (outcome == RouteOutcome::originQuotaExceeded && !values_.suspended()) {
+            values_.quotaBlocked = true;
+            values_.blockedUntil = std::max(values_.blockedUntil, now + maximum);
+        }
+        record(outcome, duration, now, maximum, 0, true);
+        return true;
+    }
+    Sample sample() const {
+        std::lock_guard lock(mutex_);
+        return values_;
+    }
+private:
+    RoutePolicy::TimePoint record(RouteOutcome outcome, std::chrono::milliseconds duration,
+                                  RoutePolicy::TimePoint now, RoutePolicy::Clock::duration maximum,
+                                  std::uint64_t bytes, bool manual = false) {
         switch (outcome) {
         case RouteOutcome::completed:
             ++values_.success;
             if (now >= values_.blockedUntil) {
                 values_.observe(true);
                 values_.verified = true;
+                values_.authenticationRejected = false;
                 failures_ = 0;
                 // Use whole, uncapped ranges only. Small tails mostly measure setup latency.
                 if (bytes >= 64 * 1024 && duration.count() > 0 && now >= values_.measuredAt) {
@@ -105,6 +136,7 @@ public:
             }
             if (duration.count() > 0) values_.elapsedMs += static_cast<std::uint64_t>(duration.count());
             break;
+        case RouteOutcome::proxyUnavailable:
         case RouteOutcome::proxyConnectionFailed:
         case RouteOutcome::proxyAuthenticationRejected:
             ++values_.proxyErrors;
@@ -113,22 +145,30 @@ public:
             if (outcome == RouteOutcome::proxyAuthenticationRejected) ++values_.authenticationErrors;
             // Do not count parallel failures of the same tunnel as consecutive
             // incidents. A previously good route gets a shorter first timeout.
-            if (now >= values_.blockedUntil) {
+            if (values_.suspended()) break;
+            if (now >= values_.blockedUntil || manual) {
                 values_.quotaBlocked = false;
                 values_.observe(false);
-                authenticationBlocked_ = outcome == RouteOutcome::proxyAuthenticationRejected;
+                // Only two independent credential rejections suspend a route.
+                // Simultaneous failures from a single wave count once.
+                const bool rejected = outcome == RouteOutcome::proxyAuthenticationRejected;
+                if (rejected && values_.authenticationRejected) {
+                    values_.blockedUntil = RoutePolicy::TimePoint::max();
+                    break;
+                }
+                values_.authenticationRejected = rejected;
                 auto delay = maximum;
-                if (values_.success && outcome == RouteOutcome::proxyConnectionFailed) {
-                    const RoutePolicy::Clock::duration backoff = std::chrono::seconds{10LL << failures_};
+                if (outcome == RouteOutcome::proxyConnectionFailed) {
+                    const RoutePolicy::Clock::duration backoff = std::chrono::seconds{(values_.success ? 10LL : 30LL) << failures_};
                     delay = std::min(maximum, backoff);
                 }
                 failures_ = std::min(failures_ + 1, 9u);
-                values_.blockedUntil = now >= RoutePolicy::TimePoint::max() - delay ?
-                    RoutePolicy::TimePoint::max() : now + delay;
-            } else if (outcome == RouteOutcome::proxyAuthenticationRejected && !authenticationBlocked_) {
+                values_.blockedUntil = std::max(values_.blockedUntil, now >= RoutePolicy::TimePoint::max() - delay ?
+                    RoutePolicy::TimePoint::max() : now + delay);
+            } else if (outcome == RouteOutcome::proxyAuthenticationRejected && !values_.authenticationRejected) {
                 // Upgrade a short connection backoff once, never shorten a
                 // longer deadline already recorded by another download.
-                authenticationBlocked_ = true;
+                values_.authenticationRejected = true;
                 const auto until = now >= RoutePolicy::TimePoint::max() - maximum ?
                     RoutePolicy::TimePoint::max() : now + maximum;
                 if (until > values_.blockedUntil) values_.quotaBlocked = false;
@@ -145,14 +185,8 @@ public:
         }
         return values_.blockedUntil;
     }
-    Sample sample() const {
-        std::lock_guard lock(mutex_);
-        return values_;
-    }
-private:
     mutable std::mutex mutex_;
     unsigned failures_ = 0;
-    bool authenticationBlocked_ = false;
     Sample values_;
 };
 } // namespace mb2::smartproxy

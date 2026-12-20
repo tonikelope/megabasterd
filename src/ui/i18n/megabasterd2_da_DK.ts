@@ -1935,8 +1935,12 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Rutering</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Kun adresser, der har bestået en dataanmodning i denne session, eksporteres.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Eksportér fungerende proxyer uden loginoplysninger.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Test blokerede</translation>
         </message>
         <message>
             <source>Remove</source>

@@ -531,7 +531,7 @@ ColumnLayout {
             Layout.fillWidth: true
             centerIcon: true
             objectName: "exportWorking"
-            helpText: qsTr("Only addresses that passed a data request in this session are exported. Credentials are excluded.").replace(/\. /g, ".\n")
+            helpText: qsTr("Export working proxies without credentials.").replace(/\. /g, ".\n")
             Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
             Layout.maximumWidth: page.width
             symbol: "upload"
@@ -610,6 +610,20 @@ ColumnLayout {
             enabled: !page.proxies.busy
             text: qsTr("Export proxies") + " ✓"
             onClicked: { exportDialog.tests = true; exportDialog.open() }
+        }
+    }
+    AppSwitch {
+        objectName: "testBlockedProxies"
+        colors: page.colors
+        Layout.fillWidth: true
+        wrapLabel: true
+        enabled: page.proxies.canEdit
+        text: qsTr("Test blocked proxies") + " (" + page.proxies.blockedCount + ")"
+        helpText: qsTr("Test blocked proxies") + " / mega.nz (HTTP 509 ✗)"
+        checked: page.proxies.testBlocked
+        onToggled: {
+            if (!page.proxies.setTestBlocked(checked))
+                checked = Qt.binding(() => page.proxies.testBlocked)
         }
     }
     Label {
@@ -778,7 +792,7 @@ ColumnLayout {
                         textFormat: Text.PlainText
                         font.pixelSize: 13
                         elide: Text.ElideRight
-                        color: row.stateColor
+                        color: row.testResult.startsWith("✗") && !row.quotaBlocked ? page.colors.accent : row.stateColor
                         HoverHandler { id: metricsHover }
                         ToolTip.visible: truncated && metricsHover.hovered
                         ToolTip.text: text

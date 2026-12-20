@@ -1935,8 +1935,12 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Roetering</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Slegs adresse wat 'n data-versoek in hierdie sessie aanvaar het, word uitgevoer.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Voer werkende instaanbedieners sonder aanmeldbesonderhede uit.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Toets geblokkeerdes</translation>
         </message>
         <message>
             <source>Remove</source>

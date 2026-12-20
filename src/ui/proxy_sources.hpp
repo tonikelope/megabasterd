@@ -19,6 +19,7 @@ struct ProxySources {
     QSet<QString> excluded;
     int refreshMinutes = 60;
     int testConcurrency = 20;
+    bool testBlocked = false;
     int connectSeconds = 8;
     int cooldownSeconds = 300;
     bool random = true;

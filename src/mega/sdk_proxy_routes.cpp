@@ -127,10 +127,11 @@ RouteOutcome routeOutcome(mega::MegaDownloadRouteOutcome outcome) noexcept
     // Never redirect origin errors or service waits to another route.
     if (!outcome.originHttpStatus && outcome.result != NativeResult::cancelled) {
         const auto tunnel = outcome.proxyConnectStatus;
-        if (tunnel == 407) return RouteOutcome::proxyAuthenticationRejected;
-        if ((tunnel && tunnel != 200) || (!tunnel && outcome.curlCode == 28) ||
+        if (tunnel && tunnel != 200)
+            return smartproxy::proxyFailure(tunnel, outcome.curlCode);
+        if ((!tunnel && outcome.curlCode == 28) ||
             (outcome.result == NativeResult::proxyConnectionFailed && outcome.curlCode != 7))
-            return RouteOutcome::proxyConnectionFailed;
+            return smartproxy::proxyFailure(tunnel, outcome.curlCode);
     }
     if (outcome.result == NativeResult::proxyConnectionFailed &&
         (outcome.originHttpStatus == 200 || outcome.originHttpStatus == 206))
@@ -143,7 +144,7 @@ RouteOutcome routeOutcome(mega::MegaDownloadRouteOutcome outcome) noexcept
         return RouteOutcome::cancelled;
     case NativeResult::proxyConnectionFailed:
         return outcome.originHttpStatus == 0 && outcome.proxyConnectStatus == 0
-                   ? RouteOutcome::proxyConnectionFailed
+                   ? smartproxy::proxyFailure(0, outcome.curlCode)
                    : RouteOutcome::originRequestFailed;
     case NativeResult::proxyAuthenticationRejected:
         return outcome.originHttpStatus == 0 && outcome.proxyConnectStatus == 407
@@ -224,9 +225,10 @@ public:
         event_.tunnel = outcome.proxyConnectStatus;
         event_.curl = outcome.curlCode;
         event_.elapsedMs = std::chrono::duration_cast<std::chrono::milliseconds>(now - start_).count();
-        if (until > now && (quota || result == RouteOutcome::proxyConnectionFailed ||
+        if (until > now && (quota || result == RouteOutcome::proxyUnavailable || result == RouteOutcome::proxyConnectionFailed ||
                             result == RouteOutcome::proxyAuthenticationRejected))
-            event_.blockedMs = std::chrono::ceil<std::chrono::milliseconds>(until - now).count();
+            event_.blockedMs = until == decltype(until)::max() ? -1 :
+                std::chrono::ceil<std::chrono::milliseconds>(until - now).count();
         mEndpoint->trace(event_);
     }
 

@@ -1935,8 +1935,12 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>路由</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>只有在本会议中通过数据请求的地址才能出口.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>导出可用代理，不包含登录凭据。</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>测试已阻止的代理</translation>
         </message>
         <message>
             <source>Remove</source>

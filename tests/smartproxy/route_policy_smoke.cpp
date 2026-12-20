@@ -391,6 +391,18 @@ void sessionCooldown()
     rejected->complete(RouteOutcome::proxyAuthenticationRejected, at + 342s);
     require(shared->sample().blockedUntil == at + 642s,
             "A connection failure masked a simultaneous authentication rejection");
+    take(one, at + 642s, RouteOutcome::proxyAuthenticationRejected);
+    require(shared->sample().suspended() && !two.acquire(RouteMode::requiredProxy, at + 24h),
+            "Repeated independent HTTP 407 did not suspend the proxy");
+    require(shared->probe(RouteOutcome::completed, 25ms, at + 643s, 300s, RoutePolicy::TimePoint::max()) &&
+            shared->sample().verified && !shared->sample().bytesPerSecond, "Successful probe did not recover authentication");
+    take(one, at + 644s, RouteOutcome::proxyUnavailable);
+    require(shared->sample().blockedUntil == at + 944s, "Confirmed outage used short retry");
+    shared->probe(RouteOutcome::completed, 10ms, at + 645s, 300s, at + 944s);
+    take(one, at + 646s, RouteOutcome::completed);
+    shared->deferQuota(at + 900s);
+    require(!shared->probe(RouteOutcome::completed, 10ms, at + 647s, 300s, at + 900s) &&
+            !shared->available(at + 648s), "A probe cleared a quota block");
 }
 
 void concurrentAdmission()

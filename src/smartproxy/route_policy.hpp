@@ -22,6 +22,7 @@ enum class RouteOutcome {
     completed,
     cancelled,
     proxyConnectionFailed,
+    proxyUnavailable,
     proxyAuthenticationRejected,
     originRateLimited,
     originQuotaExceeded,
@@ -29,6 +30,17 @@ enum class RouteOutcome {
     originIntegrityFailed,
     originRequestFailed,
 };
+
+// CONNECT errors belong to the proxy, even if the same HTTP status from
+// the origin would mean a service wait. curl codes are stable across SDKs.
+inline RouteOutcome proxyFailure(long tunnel, long curlCode) noexcept
+{
+    if (tunnel == 407) return RouteOutcome::proxyAuthenticationRejected;
+    if ((tunnel >= 400 && tunnel < 500 && tunnel != 408 && tunnel != 429) ||
+        (!tunnel && (curlCode == 5 || curlCode == 7 || curlCode == 97)))
+        return RouteOutcome::proxyUnavailable;
+    return RouteOutcome::proxyConnectionFailed;
+}
 
 class RoutePolicy {
     struct Entry;

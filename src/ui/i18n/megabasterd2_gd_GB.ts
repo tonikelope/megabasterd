@@ -1935,8 +1935,12 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Rùtadh</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Chan tèid ach seòladh a chaidh seachad air iarrtas dàta anns a' seisean seo a thoirt a-mach.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Às-phortaich na progsaidhean a tha ag obair às aonais fiosrachadh logaidh a-steach.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Feuch an fheadhainn bhacte</translation>
         </message>
         <message>
             <source>Remove</source>

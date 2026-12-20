@@ -94,7 +94,8 @@ void DiagnosticLog::network(unsigned task, mega_service::DownloadEvent e) {
     if (e.request) line += QStringLiteral(" request=%1").arg(e.request);
     if (e.start >= 0 && e.size)
         line += QStringLiteral(" offset=%1 bytes=%2").arg(e.start).arg(e.size);
-    if (e.blockedMs > 0) line += QStringLiteral(" proxy blocked=%1ms").arg(e.blockedMs);
+    if (e.blockedMs == -1) line += QStringLiteral(" proxy suspended (HTTP 407)");
+    else if (e.blockedMs > 0) line += QStringLiteral(" proxy blocked=%1ms").arg(e.blockedMs);
     append(line);
 }
 

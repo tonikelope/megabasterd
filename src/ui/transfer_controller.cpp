@@ -734,6 +734,7 @@ QVariant TransferController::data(const QModelIndex& index, int role) const
             if (const auto* wait = serviceWait(index.row())) return waitMessage(*wait, row.scope.api);
             if (row.state == State::waiting && job != pending_.cend()) {
                 const auto until = proxyRetryTime(*job, QDateTime::currentMSecsSinceEpoch());
+                if (until == std::numeric_limits<qint64>::max()) return QStringLiteral("SmartProxy / HTTP 407 / ∞");
                 if (until) return QStringLiteral("SmartProxy / ") + tr("Waiting for retry") + " " + retryTime(until);
             }
         } else if (const auto* wait = serviceWait(index.row())) return waitMessage(*wait, row.scope.api);
@@ -1764,7 +1765,8 @@ qint64 TransferController::proxyRetryTime(const Job& job, qint64 now) const
     const auto until = proxyController_->coolingUntil();
     const auto clock = smartproxy::RoutePolicy::Clock::now();
     if (until <= clock) return 0;
-    const qint64 retry = now + std::chrono::ceil<std::chrono::milliseconds>(until - clock).count();
+    const qint64 retry = until == smartproxy::RoutePolicy::TimePoint::max() ? std::numeric_limits<qint64>::max()
+        : now + std::chrono::ceil<std::chrono::milliseconds>(until - clock).count();
     return proxyController_->directFirst() && job.directAfterMs > now ? std::min(retry, job.directAfterMs) : retry;
 }
 

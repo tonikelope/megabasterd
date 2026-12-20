@@ -1935,8 +1935,12 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Rotació</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Només s'exporten adreces que han passat una sol/licitud de dades en aquesta sessió.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Exporta els servidors intermediaris que funcionen sense les credencials.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Prova els bloquejats</translation>
         </message>
         <message>
             <source>Remove</source>

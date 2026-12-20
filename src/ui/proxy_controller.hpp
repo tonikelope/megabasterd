@@ -32,7 +32,9 @@ class ProxyController final : public QAbstractListModel {
     Q_PROPERTY(bool rotateAfterSuccess READ rotateAfterSuccess NOTIFY busyChanged)
     Q_PROPERTY(bool directFirst READ directFirst NOTIFY busyChanged)
     Q_PROPERTY(bool requiredByDefault READ requiredByDefault NOTIFY busyChanged)
+    Q_PROPERTY(bool testBlocked READ testBlocked NOTIFY busyChanged)
     Q_PROPERTY(int testConcurrency READ testConcurrency NOTIFY busyChanged)
+    Q_PROPERTY(int blockedCount READ blockedCount NOTIFY statisticsChanged)
     Q_PROPERTY(int testPassed READ testPassed NOTIFY testProgress)
     Q_PROPERTY(bool testing READ testing NOTIFY busyChanged)
     Q_PROPERTY(QString testSummary READ testSummary NOTIFY testProgress)
@@ -60,6 +62,9 @@ public:
     QString testSummary() const;
     int testConcurrency() const { return options_.testConcurrency; }
     int testPassed() const { return passed_; }
+    int blockedCount() const { return blockedCount_; }
+    bool testBlocked() const { return options_.testBlocked; }
+    Q_INVOKABLE bool setTestBlocked(bool enabled) { return saveSwitch(&ProxySources::testBlocked, enabled); }
     Q_INVOKABLE void testList(int concurrency = 20);
     Q_INVOKABLE void cancelTest() { testStop_.request_stop(); }
     // A transfer owns its immutable snapshot. Only a catalog operation or
@@ -149,6 +154,8 @@ private:
     void startNextTest();
     std::stop_source testStop_;
     QThreadPool probes_;
+    QTimer testRefresh_;
+    int blockedCount_ = 0;
     int nextTest_ = 0, pendingTests_ = 0, passed_ = 0, failed_ = 0, skipped_ = 0;
     std::vector<QString> results_;
     std::vector<bool> passedRows_;

@@ -1935,8 +1935,12 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Smerovanie</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Exportujú sa len adresy, ktoré pri tejto sezóne prešli požiadavkou na údaje.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Exportovať funkčné proxy servery bez prihlasovacích údajov.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Otestovať blokované</translation>
         </message>
         <message>
             <source>Remove</source>

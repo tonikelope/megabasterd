@@ -1935,8 +1935,12 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Ruterinis maršrutas</translation>
         </message>
         <message>
-            <source>Only addresses that passed a data request in this session are exported. Credentials are excluded.</source>
-            <translation>Eksportuojami tik tie adresai, kurie per šią sesiją perdavė prašymą pateikti duomenis.</translation>
+            <source>Export working proxies without credentials.</source>
+            <translation>Eksportuoti veikiančius tarpinius serverius be prisijungimo duomenų.</translation>
+        </message>
+        <message>
+            <source>Test blocked proxies</source>
+            <translation>Tikrinti užblokuotus</translation>
         </message>
         <message>
             <source>Remove</source>
