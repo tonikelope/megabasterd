@@ -73,14 +73,10 @@ Dialog {
             color: dialog.colors.muted
             text: qsTranslate("ImportAccountsDialog", "One account per line") + "  /  user@example.com"
         }
-        ScrollView {
-            ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+        AppTextScroll {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumHeight: 0
-            contentWidth: availableWidth
-            clip: true
-            ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
             AppTextArea {
                 id: editor
                 objectName: "addressListEditor"

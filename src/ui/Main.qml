@@ -1117,11 +1117,9 @@ ApplicationWindow {
         }
         contentItem: ColumnLayout {
             spacing: 12
-            ScrollView {
-                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+            AppTextScroll {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.min(168, Math.max(92, originalLink.contentHeight + 20))
-                clip: true
                 AppTextArea {
                     id: originalLink
                     objectName: "historyOriginalLink"
@@ -1316,11 +1314,10 @@ ApplicationWindow {
                     onClicked: dlcPicker.open()
                 }
             }
-            ScrollView {
+            AppTextScroll {
                 id: linkScroll
                 Layout.fillWidth: true
                 objectName: "linkViewport"
-                ScrollBar.vertical.policy: contentHeight > availableHeight + 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 ScrollBar.vertical.topPadding: 6
                 ScrollBar.vertical.bottomPadding: 6
                 ScrollBar.vertical.rightPadding: 4
@@ -1332,9 +1329,6 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 Layout.preferredHeight: 20 + Math.ceil(Math.max(rows * lineMetrics.lineSpacing,
                     Math.min(maxRows * lineMetrics.lineSpacing, linkField.contentHeight)))
-                clip: true
-                contentWidth: availableWidth
-                ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
                 background: Rectangle {
                     radius: 9
                     color: theme.input
@@ -3332,13 +3326,26 @@ ApplicationWindow {
                                 }
                                 SettingsDivider {}
                                 SettingsLane {
+                                    AppButton {
+                                        id: generalProxyToggle
+                                        objectName: "generalProxyTitle"
+                                        colors: theme
+                                        Layout.fillWidth: true
+                                        Layout.maximumWidth: theme.settingsLaneWidth
+                                        Layout.alignment: Qt.AlignLeft
+                                        visible: !!window.streaming
+                                        checkable: true
+                                        checked: false
+                                        text: qsTr("General proxy")
+                                        symbol: checked ? "up" : "chevron"
+                                    }
                                     ColumnLayout {
                                         id: generalProxy
                                         Layout.maximumWidth: theme.settingsLaneWidth
                                         Layout.alignment: Qt.AlignLeft
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0
-                                        visible: !!window.streaming
+                                        visible: generalProxyToggle.checked && !!window.streaming
                                         spacing: 8
                                         property int editing: -1
                                         function loadProfile(index) {
@@ -3352,7 +3359,6 @@ ApplicationWindow {
                                             ppass.text = ""
                                             pstatus.text = p.auth ? qsTr("Re-enter the password to edit") : ""
                                         }
-                                        Label { objectName: "generalProxyTitle"; text: qsTr("General proxy"); color: theme.text; font.bold: true }
                                         AppComboBox {
                                             id: profileList
                                             objectName: "generalProxyList"
@@ -4190,13 +4196,11 @@ ApplicationWindow {
                     Layout.fillWidth: true; color: theme.muted; wrapMode: Text.Wrap
                     text: qsTr("Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.")
                 }
-                ScrollView {
+                AppTextScroll {
+                    objectName: "streamingLinkScroll"
                     Layout.fillWidth: true
                     Layout.minimumHeight: 58
                     Layout.preferredHeight: Math.min(290, window.height / window.interfaceScale * (playerLinks.count ? 0.20 : 0.32))
-                    ScrollBar.vertical.policy: ScrollBar.AsNeeded
-                    ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-                    clip: true
                     AppTextArea {
                         id: videoLinks
                         objectName: "streamingLinks"
@@ -4258,7 +4262,7 @@ ApplicationWindow {
                     spacing: 10
                     boundsBehavior: Flickable.StopAtBounds
                     model: window.streaming && window.streaming.videos ? window.streaming.videos : []
-                    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                    ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
                     delegate: ColumnLayout {
                         id: videoRow
                         required property int index

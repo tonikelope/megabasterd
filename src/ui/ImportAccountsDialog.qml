@@ -156,14 +156,10 @@ Dialog {
             wrapMode: Text.Wrap
             text: qsTr("One account per line") + "   /   user@example.com#" + qsTranslate("AccountPage", "Password").toLowerCase()
         }
-        ScrollView {
-            ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+        AppTextScroll {
             visible: !dialog.fromDoctor
             Layout.fillWidth: true
             Layout.fillHeight: true
-            clip: true
-            contentWidth: availableWidth
-            ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
             AppTextArea {
                 id: editor
                 objectName: "accountLines"

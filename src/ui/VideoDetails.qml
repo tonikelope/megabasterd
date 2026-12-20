@@ -77,12 +77,9 @@ RowLayout {
                 color: details.colors.muted
                 wrapMode: Text.Wrap
             }
-            ScrollView {
-                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+            AppTextScroll {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                clip: true
-                ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
                 AppTextArea {
                     id: report
                     objectName: "videoDetailsText"

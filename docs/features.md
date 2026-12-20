@@ -112,7 +112,7 @@ In **Settings → General**, save a named HTTP, HTTPS, SOCKS5 or SOCKS4a endpoin
 
 Choose **New** or **Edit**, then **Test** to check HTTPS access to mega.nz with the current form values. You can cancel the check without applying the profile. The test uses the same timeout and request as SmartProxy and leaves its ranking unchanged. To reuse a saved password, leave the server, port, user and protocol unchanged. SOCKS5 uses remote DNS. SOCKS4a accepts a user ID without a password.
 
-New profiles start with routing disabled. Choose **Downloads**, **Uploads**, **MegaDoctor**, **Streaming** and **Misc** independently. **ALL** locks all five switches on until you switch it off, then restores your individual choices. Misc uses libcurl with or without a proxy for updates, mail.tm, automation HTTP requests, DLC requests and remote proxy lists. Account sign-in and browsing follow MegaDoctor. When uploads need a different route, each job opens a separate SDK session using the signed-in account.
+Expand **General proxy** in General settings to view or edit the connection. Collapsing the section leaves routing unchanged. New profiles start with routing disabled. Choose **Downloads**, **Uploads**, **MegaDoctor**, **Streaming** and **Misc** independently. **ALL** locks all five switches on until you switch it off, then restores your individual choices. Misc uses libcurl with or without a proxy for updates, mail.tm, automation HTTP requests, DLC requests and remote proxy lists. Account sign-in and browsing follow MegaDoctor. When uploads need a different route, each job opens a separate SDK session using the signed-in account.
 
 For eligible anonymous download and streaming data, [SmartProxy](#smartproxy) takes priority when enabled.
 

@@ -162,11 +162,11 @@ ColumnLayout {
                 text: setup.editingSources ? qsTr("Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.")
                     : qsTr("New entries only, one per line. Existing proxies and lists are kept.")
             }
-            ScrollView {
+            AppTextScroll {
+                objectName: "proxyPasteScroll"
                 visible: !setup.single && !setup.remote && !setup.fileModeSelected
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 350))
-                clip: true
                 AppTextArea {
                     id: addresses
                     objectName: "smartProxySources"
@@ -176,11 +176,11 @@ ColumnLayout {
                                                           : "192.0.2.1:8080\n192.0.2.2:1080"
                 }
             }
-            ScrollView {
+            AppTextScroll {
+                objectName: "proxyFeedScroll"
                 visible: setup.remote
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 320))
-                clip: true
                 AppTextArea {
                     id: feeds
                     objectName: "smartProxyFeedUrls"

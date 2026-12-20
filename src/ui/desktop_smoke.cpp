@@ -7945,7 +7945,12 @@ int main(int argc, char* argv[])
                 {
                     QCoreApplication::processEvents();
                     auto* master = window->findChild<QQuickItem*>("generalProxyAll");
-                    if (!master || !master->isEnabled() || master->property("checked").toBool())
+                    auto* fold = window->findChild<QQuickItem*>("generalProxyTitle");
+                    if (!fold || !master || master->isVisible() || fold->property("checked").toBool() ||
+                        !QMetaObject::invokeMethod(fold, "click")) return fail("General proxy must start collapsed");
+                    QCoreApplication::processEvents();
+                    quickWindow->grabWindow();
+                    if (!master->isVisible() || !master->isEnabled() || master->property("checked").toBool())
                         return fail("General proxy must start disabled");
                     const auto controls = master->parentItem()->childItems();
                     QList<QQuickItem*> switches;
@@ -7971,6 +7976,10 @@ int main(int argc, char* argv[])
                     for (auto* item : switches)
                         if (!item->isEnabled() || item->property("checked").toBool() != (item == switches[3]))
                             return fail("All lost the individual proxy choice");
+                    if (!QMetaObject::invokeMethod(fold, "click") || master->isVisible() ||
+                        !QMetaObject::invokeMethod(fold, "click") || !master->isVisible() ||
+                        !switches[3]->property("checked").toBool())
+                        return fail("Collapsing general proxy changed the selection");
                     const auto profileData = window->property("streaming");
                     window->setProperty("streaming",QVariant::fromValue(static_cast<QObject*>(nullptr)));
                     QCoreApplication::processEvents();
@@ -10078,7 +10087,31 @@ int main(int argc, char* argv[])
                 if (!clickItem(window->findChild<QQuickItem*>(QStringLiteral("streamingButton"))))
                     return fail("Streaming navigation missing");
                 settle();
+                const auto checkOverflow = [&](QQuickItem* field, const QString& name) {
+                    auto* bar = window->findChild<QQuickItem*>(name + "Bar");
+                    if (!field || !bar || !field->isVisible()) return false;
+                    auto* thumb = bar->property("contentItem").value<QQuickItem*>();
+                    if (!thumb) return false;
+                    const auto previous = field->property("text").toString();
+                    field->setProperty("text", QStringLiteral("192.0.2.1:8080\n").repeated(80));
+                    // Basic fades transient scrollbars after 450 + 200 ms.
+                    QEventLoop idle;
+                    QTimer::singleShot(900, &idle, &QEventLoop::quit);
+                    idle.exec();
+                    const bool shown = bar->isVisible() && bar->width() > 0 && bar->height() > 0 &&
+                        bar->property("size").toReal() < 1 && thumb->opacity() > 0;
+                    if (shown && name == "proxyPasteScroll")
+                        quickWindow->grabWindow().save(output.filePath("proxy-overflow.png"));
+                    field->setProperty("text", QString{});
+                    settle();
+                    const bool hidden = !bar->isVisible() && bar->property("size").toReal() >= 1;
+                    field->setProperty("text", previous);
+                    if (!shown || !hidden) std::cerr << name.toStdString() << " overflow " << shown << " cleared " << hidden << '\n';
+                    return shown && hidden;
+                };
                 auto* streamField = window->findChild<QQuickItem*>(QStringLiteral("streamingLinks"));
+                if (!checkOverflow(streamField, "streamingLinkScroll"))
+                    return fail("Streaming text overflow did not control its scrollbar");
                 const auto streamPasteText = QStringLiteral("Title 1 x 01.mkv [857.19 MB] https://megacrypter.example.org/!abcdefghijklmnop!93abf3d4");
                 QGuiApplication::clipboard()->setText(streamPasteText);
                 if (!verifyEditor(window, streamField, true) || streamField->property("text").toString() != streamPasteText ||
@@ -10142,10 +10175,15 @@ int main(int argc, char* argv[])
                 if (!inputMode || !proxyHost || !proxyHost->isVisible() || !proxyHost->property("text").toString().isEmpty() ||
                     !urlsField || !inputMode->setProperty("currentIndex", 2)) return fail("Proxy form did not open empty");
                 settle();
+                if (!checkOverflow(urlsField, "proxyFeedScroll"))
+                    return fail("Remote lists overflow did not control its scrollbar");
                 if (!urlsField->isVisible() || !urlsField->property("text").toString().isEmpty() ||
                     !inputMode->setProperty("currentIndex", 1)) return fail("New remote list form did not open empty");
                 settle();
-                if (!verifyEditor(window, window->findChild<QQuickItem*>(QStringLiteral("smartProxySources")), false))
+                auto* pasteField = window->findChild<QQuickItem*>(QStringLiteral("smartProxySources"));
+                if (!checkOverflow(pasteField, "proxyPasteScroll"))
+                    return fail("Pasted proxies overflow did not control its scrollbar");
+                if (!verifyEditor(window, pasteField, false))
                     return fail("No SmartProxy list edit menu");
                 if (!quickWindow->grabWindow().save(output.filePath(QStringLiteral("proxy-spanish.png"))))
                     return fail("Could not capture Spanish proxy settings");

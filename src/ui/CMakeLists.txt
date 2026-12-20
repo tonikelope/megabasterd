@@ -146,6 +146,7 @@ qt_add_qml_module(megabasterd2
         AppComboBox.qml
         AppTextField.qml
         AppTextArea.qml
+        AppTextScroll.qml
         AppTheme.qml
         EditMenu.qml
         FileToolsPage.qml

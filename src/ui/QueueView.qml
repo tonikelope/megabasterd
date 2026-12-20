@@ -1398,7 +1398,7 @@ ColumnLayout {
             Layout.fillHeight: true
             clip: true
             model: view.finishedRows
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
             delegate: RowLayout {
                 id: terminalItem
                 required property string fileName
