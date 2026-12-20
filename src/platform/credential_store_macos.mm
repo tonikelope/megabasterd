@@ -96,7 +96,7 @@ CredentialStatus eraseNativeCredential(const std::string &key) {
 } // namespace mb2::platform::detail
 
 namespace mb2::platform {
-bool resetDesktopCredentials(bool all) {
+static bool visitDesktopItems(bool all, std::vector<std::string>* names) {
     @autoreleasepool {
         // Enumerate only our service's metadata. Never fetch passwords for a reset.
         auto *query = detail::queryFor("");
@@ -116,6 +116,7 @@ bool resetDesktopCredentials(bool all) {
             const auto colon = key.find(':');
             if (colon == std::string::npos || key.size() != colon + 33 ||
                 key.find_first_not_of("0123456789abcdef", colon + 1) != std::string::npos) continue;
+            if (names) { names->emplace_back(key); continue; }
             if (!all && !key.starts_with("session:") && !key.starts_with("account:") &&
                 !key.starts_with("cache:")) continue;
             const auto erased = detail::eraseNativeCredential(key);
@@ -123,5 +124,12 @@ bool resetDesktopCredentials(bool all) {
         }
         return true;
     }
+}
+bool detail::profileItemNames(std::vector<std::string>& names) {
+    return visitDesktopItems(true, &names);
+}
+
+bool resetDesktopCredentials(bool all) {
+    return visitDesktopItems(all, nullptr);
 }
 } // namespace mb2::platform

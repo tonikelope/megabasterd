@@ -168,6 +168,17 @@ CredentialRead readProtected(sqlite3* db, const std::string& key) {
 }
 } // namespace
 
+bool profileItemNames(std::vector<std::string>& names) {
+    std::lock_guard lock(vaultMutex);
+    if (profile.empty()) return false;
+    auto db = openProfile();
+    auto query = sql::prepare(db.get(), "SELECT name FROM protected_item");
+    int step;
+    while ((step = sqlite3_step(query.get())) == SQLITE_ROW)
+        names.emplace_back(sql::readText(query.get(), 0));
+    return step == SQLITE_DONE;
+}
+
 CredentialRead readNativeCredential(const std::string& key) {
     std::lock_guard lock(vaultMutex);
     if (profile.empty()) return readLegacy(key);

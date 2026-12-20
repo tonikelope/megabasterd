@@ -174,7 +174,7 @@ CredentialStatus eraseNativeCredential(const std::string &key) {
 } // namespace mb2::platform::detail
 
 namespace mb2::platform {
-bool resetDesktopCredentials(bool all) {
+static bool visitDesktopItems(bool all, std::vector<std::string>* names) {
     // Limit the lookup to the application's Secret Service schema. Never load secret values.
     const auto vault = detail::openVault();
     if (vault->status != CredentialStatus::success) return false;
@@ -192,6 +192,7 @@ bool resetDesktopCredentials(bool all) {
         const auto* service = static_cast<const char*>(g_hash_table_lookup(attributes.get(), "xdg:schema"));
         if (!service || std::string_view(service) != detail::credentialService || !key) continue;
         const std::string_view name(key);
+        if (names) { names->emplace_back(name); continue; }
         if (!all && !name.starts_with("session:") && !name.starts_with("account:") && !name.starts_with("cache:")) continue;
         if (!secret_item_delete_sync(SECRET_ITEM(item->data), nullptr, &error)) {
             if (error) g_error_free(error);
@@ -204,5 +205,12 @@ bool resetDesktopCredentials(bool all) {
 CredentialBatch::CredentialBatch() noexcept { ++detail::batchDepth; }
 CredentialBatch::~CredentialBatch() {
     if (--detail::batchDepth == 0) detail::batchVault.reset();
+}
+bool detail::profileItemNames(std::vector<std::string>& names) {
+    return visitDesktopItems(true, &names);
+}
+
+bool resetDesktopCredentials(bool all) {
+    return visitDesktopItems(all, nullptr);
 }
 } // namespace mb2::platform
