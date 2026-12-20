@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Įkelti vertimą</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Naudokite patikimą vertimo failą tik šiam seansui.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>Nepavyko įkelti vertimo failo.</translation>
         </message>

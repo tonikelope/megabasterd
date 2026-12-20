@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>மொழிபெயர்ப்பை ஏற்று</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>இந்த அமர்வுக்கு மட்டும் நம்பகமான மொழிபெயர்ப்புக் கோப்பைப் பயன்படுத்தவும்.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>மொழிபெயர்ப்புக் கோப்பை ஏற்ற முடியவில்லை.</translation>
         </message>

@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Зареждане на превод</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Използвайте доверен файл с превод само за тази сесия.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>Файлът с превода не може да бъде зареден.</translation>
         </message>

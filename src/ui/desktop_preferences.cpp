@@ -912,9 +912,46 @@ QString DesktopPreferences::matchLanguage(const QStringList& locales)
     return QStringLiteral("en");
 }
 
+std::unique_ptr<TranslationPreview> TranslationPreview::read(const QString& path)
+{
+    constexpr qint64 limit = 16 * 1024 * 1024;
+    QFile file(path);
+    const QFileInfo info(file);
+    if (!path.endsWith(".qm", Qt::CaseInsensitive) || !info.isFile() ||
+        !file.open(QIODevice::ReadOnly) || file.size() <= 0 || file.size() > limit) return {};
+    auto preview = std::make_unique<TranslationPreview>();
+    preview->data = file.read(limit + 1);
+    if (preview->data.size() > limit || preview->data.size() != file.size() ||
+        !preview->translator.load(reinterpret_cast<const uchar*>(preview->data.constData()),
+                                  static_cast<int>(preview->data.size())) || preview->translator.isEmpty()) return {};
+    preview->name = info.fileName();
+    return preview;
+}
+
+bool DesktopPreferences::loadTranslation(const QUrl& file)
+{
+    if (!file.isLocalFile()) return false;
+    auto next = TranslationPreview::read(file.toLocalFile());
+    if (!next) return false;
+    setPreview(std::move(next));
+    return true;
+}
+
+void DesktopPreferences::setPreview(std::unique_ptr<TranslationPreview> next)
+{
+    if (preview_) QCoreApplication::removeTranslator(&preview_->translator);
+    preview_ = std::move(next);
+    emit languageChanged();
+}
+
 void DesktopPreferences::setLanguageIndex(int value)
 {
-    if (value < 0 || static_cast<std::size_t>(value) >= std::size(languages) || value == languageIndex_) return;
+    if (value < 0 || static_cast<std::size_t>(value) >= std::size(languages)) return;
+    if (value == languageIndex_) { clearTranslation(); return; }
+    if (preview_) {
+        QCoreApplication::removeTranslator(&preview_->translator);
+        preview_.reset();
+    }
     languageIndex_ = value;
     diagnostics_.language(value);
     save(QStringLiteral("desktop/language"), languageCode(value));

@@ -83,8 +83,7 @@ int main(int argc, char* argv[])
     application.setOrganizationName(QStringLiteral("MegaBasterd"));
     application.setDesktopFileName(QStringLiteral("io.github.tonikelope.megabasterd2"));
     QTranslator translator;
-    QByteArray previewData;
-    QTranslator previewTranslator;
+    std::unique_ptr<mb2::desktop::TranslationPreview> startupTranslation;
     const auto args = application.arguments();
     const auto installStartupLanguage = [&] {
         using Languages = mb2::desktop::DesktopPreferences;
@@ -99,14 +98,10 @@ int main(int argc, char* argv[])
     };
     const auto previewIndex = args.indexOf(QStringLiteral("--translation"));
     if (previewIndex > 0) {
-        QFile file(args.value(previewIndex + 1));
-        // Load exactly this catalog, without Qt's filename fallback or persistent settings.
-        if (!file.fileName().endsWith(".qm", Qt::CaseInsensitive) || !file.open(QIODevice::ReadOnly) ||
-            file.size() <= 0 || file.size() > 16 * 1024 * 1024 ||
-            (previewData = file.readAll()).size() != file.size() ||
-            !previewTranslator.load(reinterpret_cast<const uchar*>(previewData.constData()), static_cast<int>(previewData.size())) ||
-            previewTranslator.isEmpty()) {
-            qCritical() << "Cannot load translation catalog" << file.fileName();
+        const auto path = args.value(previewIndex + 1);
+        startupTranslation = mb2::desktop::TranslationPreview::read(path);
+        if (!startupTranslation) {
+            qCritical() << "Cannot load translation catalog" << path;
             if (!args.contains(QStringLiteral("--check-startup"))) {
 #ifdef Q_OS_WIN
                 signalPortableReady();
@@ -115,7 +110,7 @@ int main(int argc, char* argv[])
                 QMessageBox error(QMessageBox::Critical, application.applicationDisplayName(),
                     QCoreApplication::translate("Main", "Cannot load the translation file."), QMessageBox::Ok);
                 error.setTextFormat(Qt::PlainText);
-                error.setInformativeText(file.fileName());
+                error.setInformativeText(path);
                 error.exec();
             }
             return EXIT_FAILURE;
@@ -217,7 +212,7 @@ int main(int argc, char* argv[])
 #endif
     if (!startupCheck && !mb2::desktop::Streaming::configure()) {
         installStartupLanguage();
-        if (!previewTranslator.isEmpty()) application.installTranslator(&previewTranslator);
+        if (startupTranslation) application.installTranslator(&startupTranslation->translator);
         QMessageBox::critical(nullptr, "MegaBasterd2", QObject::tr("Cannot load proxy credentials. Unlock the system credential store and retry."));
         return EXIT_FAILURE;
     }
@@ -245,7 +240,10 @@ int main(int argc, char* argv[])
                 application.installTranslator(&translator);
             } else if (startupCheck) return EXIT_FAILURE;
         }
-        if (!previewTranslator.isEmpty()) application.installTranslator(&previewTranslator);
+        if (startupTranslation) {
+            preferences.setPreview(std::move(startupTranslation));
+            application.installTranslator(preferences.previewTranslator());
+        }
         transfers.setProxyController(proxies);
         mb2::desktop::AccountController account;
         transfers.setPreferences(preferences);
@@ -269,7 +267,8 @@ int main(int argc, char* argv[])
         engine.setInitialProperties({{QStringLiteral("streaming"), QVariant::fromValue(&streaming)},{QStringLiteral("releaseUpdate"), QVariant::fromValue(&updater)},
                                      {QStringLiteral("startupCheck"), startupCheck},
                                      {QStringLiteral("startMaximized"), preferences.windowMaximized()},
-                                     {QStringLiteral("tamilInterface"), code == QStringLiteral("ta_IN") && tamil >= 0},
+                                     {QStringLiteral("tamilInterface"), tamil >= 0 && (code == QStringLiteral("ta_IN") ||
+                                         (preferences.previewTranslator() && preferences.previewTranslator()->language().startsWith("ta")))},
                                      {QStringLiteral("transferController"), QVariant::fromValue(&transfers)},
                                      {QStringLiteral("accountController"), QVariant::fromValue(&account)},
                                      {QStringLiteral("accountBook"), QVariant::fromValue(&accountBook)},
@@ -290,13 +289,15 @@ int main(int argc, char* argv[])
             QLocale::setDefault(system ? QLocale::system() : QLocale{selected});
             // Installing a translator can trigger QML bindings immediately. Keep the
             // Tamil typeface active until all outgoing Tamil text has been replaced.
-            const bool useTamil = selected == QStringLiteral("ta_IN") && tamil >= 0;
+            auto* external = preferences.previewTranslator();
+            const bool useTamil = tamil >= 0 && (selected == QStringLiteral("ta_IN") ||
+                                                 (external && external->language().startsWith("ta")));
             if (useTamil) ui->setProperty("tamilInterface", true);
-            if (!previewTranslator.isEmpty()) application.removeTranslator(&previewTranslator);
             application.removeTranslator(&translator);
             if (selected != QStringLiteral("en") &&
                 translator.load(QStringLiteral(":/i18n/megabasterd2_") + selected + QStringLiteral(".qm")))
                 application.installTranslator(&translator);
+            if (external) application.installTranslator(external);
             engine.setUiLanguage(selected);
             engine.retranslate();
             // The delegates also read strings formatted in C++ models. Preserve indexes,
@@ -384,7 +385,8 @@ int main(int argc, char* argv[])
                     list->property("currentText").toString() == QCoreApplication::translate("Main", "Direct connection");
             };
             if (!proxyLabelsMatch()) return EXIT_FAILURE;
-            const auto externalLabel = previewTranslator.translate("Main", "New download");
+            const bool hadPreview = preferences.previewTranslator() != nullptr;
+            const auto externalLabel = hadPreview ? preferences.previewTranslator()->translate("Main", "New download") : QString{};
             if (!externalLabel.isEmpty() && !initialText.contains(externalLabel)) return EXIT_FAILURE;
             const auto localizedValuesMatch = [&] {
                 const auto matches = [root](const QString& name, const QString& value) {
@@ -411,10 +413,26 @@ int main(int argc, char* argv[])
             const auto restoredText = createDownload->property("text").toString();
             const auto expectedLabel = translator.translate("Main", "New download");
             const auto restoredLabel = code == "en" ? QStringLiteral("New download") : expectedLabel;
-            if (!proxyLabelsMatch() || !localizedValuesMatch() || (previewTranslator.isEmpty() ? restoredText != initialText
+            if (!proxyLabelsMatch() || !localizedValuesMatch() || (!hadPreview ? restoredText != initialText
                 : restoredLabel.isEmpty() || !restoredText.contains(restoredLabel))
                 || root != engine.rootObjects().constFirst())
                 return EXIT_FAILURE;
+            // Exercise the same live replacement path as the file picker in the packaged binary.
+            const auto catalogPath = temporary->filePath(QStringLiteral("Prueba ñ.qm"));
+            const auto catalog = QUrl::fromLocalFile(catalogPath);
+            const auto labelBefore = createDownload->property("text").toString();
+            if (!root->findChild<QObject*>("loadTranslation") ||
+                !QFile::copy(QStringLiteral(":/i18n/megabasterd2_es.qm"), catalogPath) ||
+                !preferences.loadTranslation(catalog) || preferences.languageIndex() != initialIndex ||
+                !createDownload->property("text").toString().contains(QStringLiteral("Nueva descarga")) ||
+                preferences.loadTranslation(QUrl::fromLocalFile(catalogPath + ".missing.qm")) ||
+                preferences.translationFile() != catalog.fileName() || !proxyLabelsMatch() ||
+                !createDownload->property("text").toString().contains(QStringLiteral("Nueva descarga")))
+                return EXIT_FAILURE;
+            auto* resetTranslation = root->findChild<QObject*>("clearTranslation");
+            if (!resetTranslation || !QMetaObject::invokeMethod(resetTranslation, "clicked")) return EXIT_FAILURE;
+            if (preferences.previewTranslator() || createDownload->property("text").toString() != labelBefore ||
+                root->property("page").toInt() != 2 || !localizedValuesMatch()) return EXIT_FAILURE;
             const QImage original(QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/megadoctor-frame.png"));
             auto* titleIcon = root->findChild<QObject*>(QStringLiteral("doctorTitleIcon"));
             auto* title = root->findChild<QObject*>(QStringLiteral("doctorTitle"));

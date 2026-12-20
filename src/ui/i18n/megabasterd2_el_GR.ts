@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Φόρτωση μετάφρασης</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Χρησιμοποιήστε ένα αξιόπιστο αρχείο μετάφρασης μόνο για αυτήν την περίοδο λειτουργίας.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>Δεν είναι δυνατή η φόρτωση του αρχείου μετάφρασης.</translation>
         </message>

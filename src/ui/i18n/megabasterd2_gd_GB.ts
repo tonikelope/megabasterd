@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Luchdaich eadar-theangachadh</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Cleachd faidhle eadar-theangachaidh earbsach airson an t-seisein seo a-mhàin.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>Cha b’ urrainn dhuinn faidhle an eadar-theangachaidh a luchdadh.</translation>
         </message>

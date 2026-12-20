@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Lataa käännös</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Käytä luotettua käännöstiedostoa vain tämän istunnon ajan.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>Käännöstiedostoa ei voitu ladata.</translation>
         </message>

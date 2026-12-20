@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Fordítás betöltése</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Megbízható fordítási fájl használata csak erre a munkamenetre.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>A fordítási fájl nem tölthető be.</translation>
         </message>

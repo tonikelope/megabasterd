@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Načítať preklad</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Použite dôveryhodný súbor prekladu len pre túto reláciu.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>Súbor s prekladom sa nepodarilo načítať.</translation>
         </message>

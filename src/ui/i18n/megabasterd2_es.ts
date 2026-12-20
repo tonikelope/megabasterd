@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Cargar traducción</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Usa un archivo de traducción de confianza. Solo se aplicará durante esta sesión.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>No se ha podido cargar el archivo de traducción.</translation>
         </message>

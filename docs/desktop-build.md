@@ -176,7 +176,9 @@ For keyring, display and dependency problems, see [Linux build and troubleshooti
 
 ## Preview a translation
 
-Close MegaBasterd2 completely, including its tray icon. Compile your edited Qt Linguist catalog with `lrelease megabasterd2_it_IT.ts -qm preview.qm`. Launch the desktop executable from a terminal with `megabasterd2 --translation "/absolute/path/preview.qm"` (on Windows use `bin\megabasterd2.exe` in the installed folder). Use only trusted QM files. The preview overrides matching strings for this run. Missing messages use the selected language. Changing language or restarting normally ends the preview. Invalid files cause startup to fail.
+Open **Settings → General → Load translation** and choose a trusted Qt `.qm` file. The interface updates immediately. **Reset** restores the selected language and leaves the file untouched. An invalid file leaves the current translation in place. The preview lasts for this session only and never changes the saved language.
+
+For an editable Qt Linguist catalog, compile it with `lrelease megabasterd2_it_IT.ts -qm preview.qm`. To start with a translation from the command line, close MegaBasterd2 completely, including its tray icon. Launch the desktop executable from a terminal with `megabasterd2 --translation "/absolute/path/preview.qm"` (on Windows use `bin\megabasterd2.exe` in the installed folder). Use only trusted QM files. The preview overrides matching strings for this run. Missing messages use the selected language. Changing language or restarting normally ends the preview. Invalid files supplied on the command line cause startup to fail.
 
 ## Build on macOS
 

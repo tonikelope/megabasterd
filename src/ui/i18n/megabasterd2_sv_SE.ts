@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Läs in översättning</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Använd en betrodd översättningsfil endast under den här sessionen.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>Det gick inte att läsa in översättningsfilen.</translation>
         </message>

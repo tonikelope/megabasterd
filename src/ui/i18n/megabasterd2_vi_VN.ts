@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Tải bản dịch</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Chỉ sử dụng tệp bản dịch đáng tin cậy cho phiên này.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>Không thể tải tệp bản dịch.</translation>
         </message>

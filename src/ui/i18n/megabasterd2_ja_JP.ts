@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>翻訳を読み込む</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>信頼できる翻訳ファイルをこのセッションでのみ使用します。</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>翻訳ファイルを読み込めません。</translation>
         </message>

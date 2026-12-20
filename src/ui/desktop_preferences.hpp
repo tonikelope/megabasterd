@@ -11,8 +11,18 @@
 #include <QThreadPool>
 #include <QVariant>
 #include <QUrl>
+#include <QTranslator>
+#include <memory>
 
 namespace mb2::desktop {
+
+// QTranslator borrows its buffer. Keep the data alive through translator destruction.
+struct TranslationPreview {
+    QByteArray data;
+    QTranslator translator;
+    QString name;
+    static std::unique_ptr<TranslationPreview> read(const QString& path);
+};
 
 class DesktopPreferences final : public QObject
 {
@@ -24,6 +34,7 @@ class DesktopPreferences final : public QObject
     Q_PROPERTY(QStringList mailProviderNames READ mailProviderNames CONSTANT)
     Q_PROPERTY(int mailProviderIndex READ mailProviderIndex WRITE setMailProviderIndex NOTIFY mailProviderChanged)
     Q_PROPERTY(QStringList languageNames READ languageNames NOTIFY languageChanged)
+    Q_PROPERTY(QString translationFile READ translationFile NOTIFY languageChanged)
     Q_PROPERTY(int languageIndex READ languageIndex WRITE setLanguageIndex NOTIFY languageChanged)
     Q_PROPERTY(int downloadLimit READ downloadLimit WRITE setDownloadLimit NOTIFY limitsChanged)
     Q_PROPERTY(bool recoverDownloads READ recoverDownloads WRITE setRecoverDownloads NOTIFY limitsChanged)
@@ -160,6 +171,11 @@ public:
     static QString matchLanguage(const QStringList& locales);
     int languageIndex() const { return languageIndex_; }
     void setLanguageIndex(int index);
+    QString translationFile() const { return preview_ ? preview_->name : QString{}; }
+    QTranslator* previewTranslator() const { return preview_ ? &preview_->translator : nullptr; }
+    void setPreview(std::unique_ptr<TranslationPreview> next);
+    Q_INVOKABLE bool loadTranslation(const QUrl& file);
+    Q_INVOKABLE void clearTranslation() { if (preview_) setPreview(nullptr); }
     int downloadLimit() const { return static_cast<int>(downloads_->bytesPerSecond.load() / 1024); }
     int uploadLimit() const { return static_cast<int>(uploads_->bytesPerSecond.load() / 1024); }
     core::Bandwidth downloadPool() const { return downloads_; }
@@ -299,6 +315,7 @@ private:
     int globalDownloadSlots_ = core::SlotBudget::initial;
     QString destination_;
     QString temporaryFolder_;
+    std::unique_ptr<TranslationPreview> preview_;
     int languageIndex_ = 0;
     int appearance_ = 0;
     int zoomPercent_ = 100;

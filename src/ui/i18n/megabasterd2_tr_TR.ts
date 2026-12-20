@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Çeviri yükle</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Yalnızca bu oturum için güvenilir bir çeviri dosyası kullanın.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>Çeviri dosyası yüklenemedi.</translation>
         </message>

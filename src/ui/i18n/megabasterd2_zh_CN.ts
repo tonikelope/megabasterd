@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>加载翻译</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>仅在本次会话中使用可信的翻译文件。</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>无法加载翻译文件。</translation>
         </message>

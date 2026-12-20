@@ -1486,6 +1486,15 @@ ApplicationWindow {
     }
 
     FileDialog {
+        id: translationPicker
+        objectName: "translationPicker"
+        title: qsTr("Load translation")
+        fileMode: FileDialog.OpenFile
+        nameFilters: ["Qt (*.qm *.QM)"]
+        onAccepted: translationRow.failed = !window.preferences.loadTranslation(selectedFile)
+    }
+
+    FileDialog {
         id: dlcPicker
         title: qsTr("Open DLC")
         fileMode: FileDialog.OpenFiles
@@ -3012,7 +3021,54 @@ ApplicationWindow {
                                             model: window.preferences.languageNames
                                             currentIndex: window.preferences.languageIndex
                                             Accessible.name: qsTr("Language")
-                                            onActivated: window.preferences.languageIndex = currentIndex
+                                            onActivated: {
+                                                translationRow.failed = false
+                                                window.preferences.languageIndex = currentIndex
+                                            }
+                                        }
+                                    }
+                                    ColumnLayout {
+                                        id: translationRow
+                                        property bool failed: false
+                                        Layout.fillWidth: true
+                                        Layout.maximumWidth: theme.settingsLaneWidth
+                                        Layout.alignment: Qt.AlignLeft
+                                        spacing: 5
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            AppButton {
+                                                objectName: "loadTranslation"
+                                                colors: theme
+                                                text: qsTr("Load translation") + " (.qm)"
+                                                helpText: qsTr("Use a trusted translation file for this session only.")
+                                                onClicked: translationPicker.open()
+                                            }
+                                            Label {
+                                                Layout.fillWidth: true
+                                                Layout.minimumWidth: 0
+                                                text: window.preferences.translationFile
+                                                textFormat: Text.PlainText
+                                                elide: Text.ElideMiddle
+                                                color: theme.text
+                                            }
+                                            AppButton {
+                                                objectName: "clearTranslation"
+                                                visible: window.preferences.translationFile.length > 0
+                                                colors: theme
+                                                text: qsTr("Reset")
+                                                onClicked: {
+                                                    translationRow.failed = false
+                                                    window.preferences.clearTranslation()
+                                                }
+                                            }
+                                        }
+                                        Label {
+                                            Layout.fillWidth: true
+                                            visible: translationRow.failed || window.preferences.translationFile.length > 0
+                                            wrapMode: Text.Wrap
+                                            color: translationRow.failed ? theme.accent : theme.muted
+                                            text: translationRow.failed ? qsTr("Cannot load the translation file.") :
+                                                  qsTr("Use a trusted translation file for this session only.")
                                         }
                                     }
                                     RowLayout {

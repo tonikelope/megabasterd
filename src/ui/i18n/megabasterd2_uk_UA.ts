@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Завантажити переклад</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Використовуйте довірений файл перекладу лише для цього сеансу.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>Не вдалося завантажити файл перекладу.</translation>
         </message>

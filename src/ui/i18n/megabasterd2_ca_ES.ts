@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Load translation</source>
+            <translation>Carrega una traducció</translation>
+        </message>
+        <message>
+            <source>Use a trusted translation file for this session only.</source>
+            <translation>Utilitza un fitxer de traducció de confiança només per a aquesta sessió.</translation>
+        </message>
+        <message>
             <source>Cannot load the translation file.</source>
             <translation>No s’ha pogut carregar el fitxer de traducció.</translation>
         </message>

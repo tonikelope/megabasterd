@@ -23,7 +23,7 @@
 - In SmartProxy, use **Test mega.nz** to check HTTPS access through saved proxies. Set 1–100 simultaneous checks (default 20). Results show elapsed time, HTTP or cURL errors and skipped routes (—). Cancel at any time and keep completed results for ranking and export. Interrupted checks do not penalize proxies. **Export proxies ✓** saves passing endpoints without passwords or changes to your list. Checks update the same reliability score and cooldowns used by downloads. Only real transfers contribute bandwidth measurements. A successful check does not guarantee available quota.
 - **Test mega.nz** skips blocked routes before assigning workers by default. Turn on **Test blocked proxies** to include failed and suspended routes in the same run. This preference is saved. HTTP 509 quota waits are always respected. Green indicates a working route, red a proxy failure and amber a quota wait. HTTP 429 and server errors are reported separately.
 - Timeouts and interrupted connections back off exponentially from 10 seconds for previously working routes or 30 seconds for new ones, capped at the configured block duration. DNS failures, refused connections, access denials and HTTP 407 use the full duration. Two independent HTTP 407 rejections suspend automatic retries (∞). Correct the credentials, run a successful manual check or reset the ranking to clear a suspension.
-- [Preview an external Qt translation](docs/desktop-build.md#preview-a-translation) for one session with `--translation`.
+- [Preview an external Qt translation](docs/desktop-build.md#preview-a-translation) for one session in **Settings → General → Load translation** or with `--translation`.
 
 ## Build from source
 
