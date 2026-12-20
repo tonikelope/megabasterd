@@ -1636,6 +1636,7 @@ ApplicationWindow {
         focus: true
         background: Rectangle { radius: 15; color: theme.surface; border.color: theme.line }
         onOpened: { failed = false; archivePass.forceActiveFocus() }
+        onAboutToHide: archiveEye.checked = false
         onClosed: { archivePass.clear(); confirmPass.clear(); target = "" }
         contentItem: ColumnLayout {
             spacing: 10
@@ -1658,8 +1659,25 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 colors: theme
                 maximumLength: 1024
-                echoMode: TextInput.Password
+                echoMode: archiveEye.checked ? TextInput.Normal : TextInput.Password
                 placeholderText: qsTranslate("AccountBackupDialog", "Backup password")
+                rightPadding: archiveEye.width + 12
+                AppButton {
+                    id: archiveEye
+                    objectName: "profilePasswordEye"
+                    anchors.right: parent.right
+                    anchors.rightMargin: 5
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 36
+                    height: 32
+                    colors: theme
+                    symbol: "eye"
+                    checkable: true
+                    primary: checked
+                    Accessible.name: checked ? qsTranslate("AccountList", "Hide password")
+                                             : qsTranslate("AccountList", "Show password")
+                    helpText: Accessible.name
+                }
             }
             AppTextField {
                 id: confirmPass
@@ -1668,7 +1686,7 @@ ApplicationWindow {
                 visible: profilePrompt.saving
                 colors: theme
                 maximumLength: 1024
-                echoMode: TextInput.Password
+                echoMode: archivePass.echoMode
                 placeholderText: qsTranslate("AccountBackupDialog", "Confirm password")
             }
             Label {

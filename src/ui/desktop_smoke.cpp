@@ -7913,7 +7913,20 @@ int main(int argc, char* argv[])
                     !password->property("text").toString().isEmpty() || !confirmation->property("text").toString().isEmpty())
                     return fail("Export settings must request and confirm a password after file selection");
                 if (!capturePath.isEmpty()) quickWindow->grabWindow().save(output.filePath("backup-password.png"));
+                auto* eye = window->findChild<QQuickItem*>("profilePasswordEye");
+                if (!eye || !eye->isVisible()) return fail("Missing profile password toggle");
+                const auto masked = password->property("echoMode").toInt();
+                if (!masked || eye->property("checked").toBool()) return fail("Profile password visible by default");
+                for (const bool reveal : {true, false, true}) {
+                    if (!QMetaObject::invokeMethod(eye, "click")) return EXIT_FAILURE;
+                    QCoreApplication::processEvents();
+                    if (eye->property("checked").toBool() != reveal ||
+                        password->property("echoMode").toInt() != (reveal ? 0 : masked) ||
+                        confirmation->property("echoMode").toInt() != (reveal ? 0 : masked))
+                        return fail("Profile password toggle failed");
+                }
                 QMetaObject::invokeMethod(prompt, "close");
+                if (eye->property("checked").toBool()) return fail("Profile password visibility persisted");
                 chooser->setProperty("saving", false);
                 QCoreApplication::processEvents();
             }
