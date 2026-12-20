@@ -55,6 +55,7 @@ class Fixture(http.server.BaseHTTPRequestHandler):
 def scenario(available):
     requests.clear()
     with LoopbackServer(("127.0.0.1", 0), Fixture) as server, tempfile.TemporaryDirectory() as tmp:
+        print("Legacy loopback server ready, available:", available, flush=True)
         server.available = available
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:

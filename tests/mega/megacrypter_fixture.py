@@ -476,12 +476,13 @@ with tempfile.TemporaryDirectory() as work, LoopbackServer(("127.0.0.1", 0), Ser
     broken_offsets = []
     scale_wave = threading.Barrier(23, timeout=7)
     scale_requests = []
-    extra = [LoopbackServer(("127.0.0.1", 0), Tunnel) for _ in range(22)]
+    desktop = sys.argv[1] in ("--stream", "--queue")
+    extra = [LoopbackServer(("127.0.0.1", 0), Tunnel) for _ in range(1 if desktop else 22)]
     for p in extra:
         p.auth, p.checked = [], 0
         threading.Thread(target=p.serve_forever, args=(.03,), daemon=True).start()
     offline = []
-    for status in (509, 407, 403, 429):
+    for status in (() if desktop else (509, 407, 403, 429)):
         bad = LoopbackServer(("127.0.0.1", 0), Tunnel)
         bad.reject, bad.checked = status, 0
         offline.append(bad)
@@ -498,6 +499,7 @@ with tempfile.TemporaryDirectory() as work, LoopbackServer(("127.0.0.1", 0), Ser
         proxy.transferred = 0
         threading.Thread(target=proxy.serve_forever, daemon=True).start()
     try:
+        print("Loopback servers ready:", sys.argv[1] if desktop else "protocol", flush=True)
         if sys.argv[1] == "--stream":
             import socket
             import urllib.parse
