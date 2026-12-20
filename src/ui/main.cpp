@@ -84,7 +84,7 @@ int main(int argc, char* argv[])
     application.setDesktopFileName(QStringLiteral("io.github.tonikelope.megabasterd2"));
     QTranslator translator;
     QByteArray previewData;
-    QTranslator preview;
+    QTranslator previewTranslator;
     const auto args = application.arguments();
     const auto previewIndex = args.indexOf(QStringLiteral("--translation"));
     if (previewIndex > 0) {
@@ -93,8 +93,8 @@ int main(int argc, char* argv[])
         if (!file.fileName().endsWith(".qm", Qt::CaseInsensitive) || !file.open(QIODevice::ReadOnly) ||
             file.size() <= 0 || file.size() > 16 * 1024 * 1024 ||
             (previewData = file.readAll()).size() != file.size() ||
-            !preview.load(reinterpret_cast<const uchar*>(previewData.constData()), static_cast<int>(previewData.size())) ||
-            preview.isEmpty()) {
+            !previewTranslator.load(reinterpret_cast<const uchar*>(previewData.constData()), static_cast<int>(previewData.size())) ||
+            previewTranslator.isEmpty()) {
             qCritical() << "Cannot load translation catalog" << file.fileName();
             return EXIT_FAILURE;
         }
@@ -199,7 +199,7 @@ int main(int argc, char* argv[])
         const auto code = mb2::desktop::DesktopPreferences::matchLanguage(QLocale::system().uiLanguages());
         if (translator.load(QStringLiteral(":/i18n/megabasterd2_") + code + QStringLiteral(".qm")))
             application.installTranslator(&translator);
-        if (!preview.isEmpty()) application.installTranslator(&preview);
+        if (!previewTranslator.isEmpty()) application.installTranslator(&previewTranslator);
         QMessageBox::critical(nullptr, "MegaBasterd2", QObject::tr("Cannot load proxy credentials. Unlock the system credential store and retry."));
         return EXIT_FAILURE;
     }
@@ -227,7 +227,7 @@ int main(int argc, char* argv[])
                 application.installTranslator(&translator);
             } else if (startupCheck) return EXIT_FAILURE;
         }
-        if (!preview.isEmpty()) application.installTranslator(&preview);
+        if (!previewTranslator.isEmpty()) application.installTranslator(&previewTranslator);
         transfers.setProxyController(proxies);
         mb2::desktop::AccountController account;
         transfers.setPreferences(preferences);
@@ -274,7 +274,7 @@ int main(int argc, char* argv[])
             // Tamil typeface active until all outgoing Tamil text has been replaced.
             const bool useTamil = selected == QStringLiteral("ta_IN") && tamil >= 0;
             if (useTamil) ui->setProperty("tamilInterface", true);
-            if (!preview.isEmpty()) application.removeTranslator(&preview);
+            if (!previewTranslator.isEmpty()) application.removeTranslator(&previewTranslator);
             application.removeTranslator(&translator);
             if (selected != QStringLiteral("en") &&
                 translator.load(QStringLiteral(":/i18n/megabasterd2_") + selected + QStringLiteral(".qm")))
