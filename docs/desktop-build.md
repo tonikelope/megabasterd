@@ -22,7 +22,7 @@
 
 The native scripts install missing host tools on the supported systems, then fetch Qt, the patched MEGA SDK and [FFmpeg and FFprobe](../scripts/prepare_video.py). Stay nearby for package manager, license and administrator prompts on the first run. Installed system packages remain available after the build. Keep the output directory to reuse downloaded dependencies. No Java installation is required.
 
-Before packaging, all three desktop scripts [check the CTest report](../scripts/verify_desktop_tests.py). Failed, skipped or missing required tests stop the build. The local proxy fixtures use OpenSSL from Git for Windows, Ubuntu or Homebrew. Tests that need a native credential store run on Windows and are optional on Linux. The macOS build leaves those tests disabled. Unset `MB2_TEST_*` environment variables before building, except for the documented Linux keyring option.
+Before packaging, all three desktop scripts [check the CTest report](../scripts/verify_desktop_tests.py). Failed, skipped or missing required tests stop the build. The local proxy fixtures use OpenSSL from Git for Windows, Ubuntu or Homebrew. The [test requirements and recovery instructions](build.md#native-desktop-builds) cover all three systems. Tests that need a native credential store run on Windows and are optional on Linux. The macOS build leaves those tests disabled. Unset `MB2_TEST_*` environment variables before building, except for the documented Linux keyring option.
 
 ## Build on Windows
 

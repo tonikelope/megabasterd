@@ -45,8 +45,11 @@ def require(condition, message):
 def setup_tools(work, supplied_qt):
     """Use a private Python environment, including the interpreter used by CTest."""
     python = work / "venv/Scripts/python.exe"
-    if not python.is_file():
+    probe = "import pip, sys; sys.exit(sys.prefix == sys.base_prefix or sys.version_info[:2] != (3, 12))"
+    if not python.is_file() or subprocess.run(
+            [python, "-I", "-c", probe], stderr=subprocess.DEVNULL).returncode:
         run(sys.executable, "-I", "-m", "venv", work / "venv")
+        run(python, "-I", "-c", probe)
     packages = {"pycryptodome": "3.23.0"}
     if not supplied_qt:
         packages["aqtinstall"] = "3.3.0"
@@ -58,19 +61,30 @@ def setup_tools(work, supplied_qt):
                 f"{package}=={version}", cwd=work)
     run(python, "-I", "-c", "from Crypto.Cipher import AES")
     qt = supplied_qt or work / "qt" / QT / KIT
-    if not supplied_qt and not qt.exists():
+    required = ("bin/qmake.exe", "bin/windeployqt.exe", "bin/lrelease.exe",
+                "bin/Qt6Svg.dll", "qml/QtQuick/Controls/qmldir", "plugins/platforms/qwindows.dll",
+                "plugins/platforms/qoffscreen.dll", "translations/qtbase_es.qm", "lib/Qt6Core.lib")
+
+    def validate_kit(path):
+        for name in required:
+            require((path / name).is_file(), f"Incomplete Qt kit, missing {path / name}")
+        version = subprocess.check_output([path / "bin/qmake.exe", "-query", "QT_VERSION"], text=True).strip()
+        require(version == QT, f"Expected Qt {QT} MSVC x64, found {version}")
+
+    if not supplied_qt and any(not (qt / name).is_file() for name in required):
         # A failed download should never become the kit used by the next build.
         with tempfile.TemporaryDirectory(dir=work) as temporary:
             run(python, "-I", "-m", "aqt", "install-qt", "windows", "desktop", QT,
                 "win64_" + KIT, "-O", temporary, "--archives", *ARCHIVES, cwd=work)
+            candidate = Path(temporary) / QT / KIT
+            validate_kit(candidate)
             qt.parent.mkdir(parents=True, exist_ok=True)
-            (Path(temporary) / QT / KIT).rename(qt)
-    for name in ("bin/qmake.exe", "bin/windeployqt.exe", "bin/lrelease.exe",
-                 "bin/Qt6Svg.dll", "qml/QtQuick/Controls/qmldir", "plugins/platforms/qwindows.dll",
-                 "translations/qtbase_es.qm", "lib/Qt6Core.lib"):
-        require((qt / name).is_file(), f"Incomplete Qt kit, missing {qt / name}")
-    version = subprocess.check_output([qt / "bin/qmake.exe", "-query", "QT_VERSION"], text=True).strip()
-    require(version == QT, f"Expected Qt {QT} MSVC x64, found {version}")
+            if qt.exists():
+                backup = Path(tempfile.mkdtemp(prefix="incomplete-", dir=qt.parent)) / KIT
+                qt.rename(backup)
+                print(f"Saved incomplete Qt kit at {backup}", flush=True)
+            candidate.rename(qt)
+    validate_kit(qt)
     return python, qt
 
 
@@ -214,7 +228,7 @@ def main():
             Path(os.environ["LOCALAPPDATA"]) / "Programs", Path(os.environ["ProgramFiles(x86)"]))
             if (path := base / "Inno Setup 6" / "ISCC.exe").is_file()), None)
         require(installer, "Install Inno Setup 6.7 or later to use --installer.")
-    require(sys.platform == "win32" and sys.maxsize > 2**32 and sys.version_info >= (3, 10),
+    require(sys.platform == "win32" and sys.maxsize > 2**32 and sys.version_info[:2] == (3, 12),
             "Use 64-bit Python 3.12 on Windows x64.")
     require(args.jobs > 0, "Choose at least one compile job.")
     for tool in ("git", "cl", "rc", "cmake", "ctest", "ninja"):

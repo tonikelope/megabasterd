@@ -2,6 +2,14 @@
 
 <div align="justify">
 
+## Native desktop builds
+
+Start with the [one-command guide](desktop-build.md). Use a regular terminal in the extracted source tree or clone. Allow network access for the host package manager, GitHub, PyPI, Qt mirrors, Maven Central, NuGet on Windows and dependency downloads by vcpkg. Only system installers need elevated privileges. Keep the work directory between runs.
+
+The [report checker](../scripts/verify_desktop_tests.py) requires 28 common CTest cases. Windows also requires the three native credential and UI cases and the Windows profile test. Linux adds the three native cases when `MB2_TEST_NATIVE_CREDENTIAL_VAULT=ON`. macOS uses the common suite. Every reported case must run successfully, including any extra tests. Missing cases, duplicates, skips or inconsistent totals stop packaging. Run `python3 -I -B tests/desktop_build_report.py` or `py -3.12 -I -B tests/desktop_build_report.py` to exercise the report checker independently.
+
+After an interrupted setup, rerun the same command. The launchers check for pip inside the private Python environment. If the build fails, check the first error and the date of the test report. Packages from a previous successful run can still exist. A changed SDK revision or a moved source directory may require a new work directory.
+
 ## Windows x64 portable build
 
 Start with the [Windows build guide](desktop-build.md#build-on-windows). Run the following in a regular PowerShell window at the repository root. This command produces the portable Windows release. For the per-user setup executable, follow [Optional Windows installer](desktop-build.md#optional-windows-installer).
@@ -22,7 +30,7 @@ Start with the [Windows build guide](desktop-build.md#build-on-windows). Run the
 | vcpkg | The pinned checkout in `vcpkg` bootstraps the package manager. CMake resolves [the manifest](../vcpkg.json) for x64-windows and applies the Crypto++ compatibility overlay. |
 | Build | The Release preset uses Ninja in `build`. CMake 3.25 or newer is required. The desktop, external Qt kit, SDK route provider, native credential tests and local MegaCrypter tests are enabled. |
 
-The script prints the working directory at startup. By default it is under `%LOCALAPPDATA%\mb2\`, with a separate subdirectory for each checkout path. Keep it between builds. vcpkg may also reuse its normal binary cache. Allow several GB of space for sources, libraries, temporary builds and packaging. First builds need access to GitHub, PyPI, Qt mirrors and the upstream download locations used by vcpkg. Test traffic stays local.
+The script prints the working directory at startup. By default it is under `%LOCALAPPDATA%\mb2\`, with a separate subdirectory for each checkout path. Keep it between builds. vcpkg may also reuse its normal binary cache. Allow several GB of space for sources, libraries, temporary builds and packaging. The default Qt download is verified before it replaces an incomplete kit. In that case the previous directory is saved under `qt\6.10.1\incomplete-*`. A kit supplied with `--qt` is checked in place and never replaced.
 
 ### Options
 
@@ -103,7 +111,7 @@ The default build exercises the SDK, SmartProxy, persistence, the local MegaCryp
 The optional native tests exercise synthetic credentials and queues. To run them, start a session with an unlocked Secret Service collection and use the following command.
 
 ```bash
-MB2_TEST_NATIVE_CREDENTIAL_VAULT=ON ./build-linux.sh
+MB2_TEST_NATIVE_CREDENTIAL_VAULT=ON bash build-linux.sh
 ```
 
 The tests use synthetic entries. No MEGA login is needed. The script fails on skipped tests. Without a usable keyring, manually queued links may only be available in the current session. Re-entering the same source with the same destination and temporary folder lets the client reuse verified blocks. A watched TXT stays in place if its links cannot be saved securely.
@@ -112,7 +120,7 @@ The tests use synthetic entries. No MEGA login is needed. The script fails on sk
 
 | Symptom | Action |
 | :--- | :--- |
-| Qt cannot find ICU or a platform plugin | Install the packages from the README and rerun the script. Check `ldd out/linux/qt/6.10.1/gcc_64/plugins/platforms/libqxcb.so` for missing libraries. |
+| Qt cannot find ICU or a platform plugin | Rerun `bash build-linux.sh` to check the Ubuntu packages and Qt kit. Check `ldd out/linux/qt/6.10.1/gcc_64/plugins/platforms/libqxcb.so` for missing libraries. |
 | The app exits with a display error | Launch it from a graphical session with X11 or Wayland. The build only sets offscreen rendering inside the test process. |
 | The keyring is unavailable | Check that your desktop starts a Secret Service provider on the session D-Bus. Unlock the default collection. Run the native tests as that user. |
 | Dependency revision or patch mismatch | Use a fresh `MB2_WORK_DIR` so edits in the earlier dependency checkouts are preserved. |
