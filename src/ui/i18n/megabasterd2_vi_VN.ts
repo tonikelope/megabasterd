@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>Hồ sơ mã hóa gồm tài khoản, mật khẩu, proxy, hàng đợi, lịch sử và tự động hóa. Không gồm tệp. Ứng dụng sẽ khởi động lại.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>Chỉ khôi phục bản sao lưu đáng tin cậy. Hồ sơ sẽ bị thay thế, các proxy sẽ được hợp nhất và ứng dụng khởi động lại. Lệnh được khôi phục có thể chạy.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>Tải bản dịch</translation>
         </message>

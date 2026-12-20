@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>Kryptert profil med kontoer, passord, proxyer, køer, historikk og automatisering. Filer er utelatt. Appen starter på nytt.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>Gjenopprett bare pålitelige kopier. Profilen erstattes, proxyer slås sammen og appen starter på nytt. Gjenopprettede kommandoer kan kjøres.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>Last inn oversettelse</translation>
         </message>

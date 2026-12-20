@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>Зашифрований профіль з обліковими записами, паролями, проксі, чергами, історією й автоматизацією. Без файлів. Програма перезапуститься.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>Відновлюйте лише надійні копії. Профіль буде замінено, проксі об’єднано, програму перезапущено. Відновлені команди можуть виконуватися.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>Завантажити переклад</translation>
         </message>

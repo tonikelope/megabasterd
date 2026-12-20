@@ -1606,14 +1606,109 @@ ApplicationWindow {
         property bool saving: false
         title: saving ? qsTr("Export settings") : qsTr("Import settings")
         fileMode: saving ? FileDialog.SaveFile : FileDialog.OpenFile
-        nameFilters: saving ? ["MegaBasterd2 (*.zip)"] :
-                              ["MegaBasterd2 (*.zip *.json)", qsTr("MegaBasterd2 settings (*.json)")]
-        defaultSuffix: "zip"
+        nameFilters: saving ? ["MegaBasterd2 (*.mb2backup)"] :
+                              ["MegaBasterd2 (*.mb2backup *.zip *.json)", qsTr("MegaBasterd2 settings (*.json)")]
+        defaultSuffix: "mb2backup"
         onAccepted: {
-            const ok = saving ? window.preferences.exportSettings(selectedFile, window.proxyController)
-                              : window.preferences.importSettings(selectedFile, window.proxyController)
-            backupResult.text = ok ? (saving ? qsTr("Settings exported.") : qsTr("Settings imported."))
-                                   : qsTr("Could not read or write these settings.")
+            if (saving || selectedFile.toString().toLowerCase().endsWith(".mb2backup")) {
+                profilePrompt.target = selectedFile
+                profilePrompt.open()
+                return
+            }
+            const ok = window.preferences.importSettings(selectedFile, window.proxyController)
+            backupResult.text = ok ? qsTr("Settings imported.") : qsTr("Could not read or write these settings.")
+        }
+    }
+
+    Dialog {
+        id: profilePrompt
+        objectName: "profileBackupPrompt"
+        property url target
+        readonly property bool saving: settingsFile.saving
+        readonly property bool mismatch: saving && confirmPass.length > 0 && confirmPass.text !== archivePass.text
+        property bool failed: false
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(610, parent.width - 30)
+        padding: 18
+        modal: true
+        focus: true
+        background: Rectangle { radius: 15; color: theme.surface; border.color: theme.line }
+        onOpened: { failed = false; archivePass.forceActiveFocus() }
+        onClosed: { archivePass.clear(); confirmPass.clear(); target = "" }
+        contentItem: ColumnLayout {
+            spacing: 10
+            Label {
+                text: profilePrompt.saving ? qsTr("Export settings") : qsTr("Import settings")
+                color: theme.text
+                font.pixelSize: 20
+                font.weight: Font.DemiBold
+            }
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                color: theme.text
+                text: profilePrompt.saving ? qsTr("Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.")
+                    : qsTr("Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.")
+            }
+            AppTextField {
+                id: archivePass
+                objectName: "profilePassword"
+                Layout.fillWidth: true
+                colors: theme
+                maximumLength: 1024
+                echoMode: TextInput.Password
+                placeholderText: qsTranslate("AccountBackupDialog", "Backup password")
+            }
+            AppTextField {
+                id: confirmPass
+                Layout.fillWidth: true
+                visible: profilePrompt.saving
+                colors: theme
+                maximumLength: 1024
+                echoMode: TextInput.Password
+                placeholderText: qsTranslate("AccountBackupDialog", "Confirm password")
+            }
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                visible: text.length > 0
+                color: theme.attention
+                text: profilePrompt.mismatch ? qsTranslate("AccountBackupDialog", "Passwords do not match.")
+                    : profilePrompt.failed ? qsTr("Could not read or write these settings.")
+                    : !confirmArchive.safe ? qsTranslate("AboutDialog", "Finish pending tasks before restarting.") : ""
+            }
+            RowLayout {
+                Layout.alignment: Qt.AlignRight
+                AppButton {
+                    colors: theme
+                    text: qsTr("Cancel")
+                    onClicked: profilePrompt.close()
+                }
+                AppButton {
+                    id: confirmArchive
+                    colors: theme
+                    primary: true
+                    readonly property bool safe: !window.closingAfterWork && window.proxyController.canEdit &&
+                        !window.accountBook.checks.busy && !window.accountBook.busy && !window.fileTools.busy &&
+                        !window.accountController.uploadQueue.allocating && !window.accountController.uploadQueue.restoring &&
+                        !window.accountController.uploadQueue.inspecting && !window.publicFolderController.busy &&
+                        (!window.releaseUpdate || window.releaseUpdate.state !== "installing")
+                    enabled: safe && archivePass.length > 0 && (!profilePrompt.saving || archivePass.text === confirmPass.text)
+                    text: profilePrompt.saving ? qsTr("Export settings") : qsTr("Import settings")
+                    onClicked: {
+                        if (window.transferController.savingSources() || window.transferController.unsavedWork() ||
+                            window.accountController.uploadQueue.unsavedWork() ||
+                            !window.preferences.requestArchive(profilePrompt.target, profilePrompt.saving,
+                                archivePass.text, window.proxyController)) {
+                            profilePrompt.failed = true
+                            return
+                        }
+                        profilePrompt.close()
+                        window.stopAndClose()
+                    }
+                }
+            }
         }
     }
 
@@ -3424,7 +3519,7 @@ ApplicationWindow {
                                             Layout.preferredWidth: 1
                                             colors: theme
                                             text: qsTr("Export settings")
-                                            helpText: qsTr("Includes desktop preferences and SmartProxy feeds. Credentials are excluded.").replace(/\. /g, ".\n")
+                                            helpText: qsTr("Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.").replace(/\. /g, ".\n")
                                             onClicked: { settingsFile.saving = true; settingsFile.open() }
                                         }
                                         AppButton {
@@ -3434,7 +3529,7 @@ ApplicationWindow {
                                             Layout.preferredWidth: 1
                                             colors: theme
                                             text: qsTr("Import settings")
-                                            helpText: qsTr("Includes desktop preferences and SmartProxy feeds. Credentials are excluded.").replace(/\. /g, ".\n")
+                                            helpText: qsTr("Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.").replace(/\. /g, ".\n")
                                             onClicked: { settingsFile.saving = false; settingsFile.open() }
                                         }
                                     }
@@ -3444,7 +3539,7 @@ ApplicationWindow {
                                         color: theme.muted
                                         font.pixelSize: 13
                                         wrapMode: Text.Wrap
-                                        text: qsTr("Includes desktop preferences and SmartProxy feeds. Credentials are excluded.")
+                                        text: qsTr("Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.")
                                     }
                                     SettingsLine {}
                                     AppButton {

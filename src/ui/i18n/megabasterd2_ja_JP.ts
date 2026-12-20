@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>アカウント、パスワード、プロキシ、キュー、履歴、自動化を含む暗号化プロファイルです。ファイルは含まれません。アプリが再起動します。</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>信頼できるバックアップのみ復元してください。プロファイルが置き換わり、プロキシが統合され、アプリが再起動します。復元したコマンドが実行されることがあります。</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>翻訳を読み込む</translation>
         </message>

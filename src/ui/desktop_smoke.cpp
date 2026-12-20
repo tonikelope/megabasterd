@@ -1,5 +1,7 @@
 #include "mega/sdk_account_proxy.hpp"
 #include "streaming.hpp"
+#include "profile_archive.hpp"
+#include <QStandardPaths>
 #include "mega/megacrypter_request.hpp"
 #include <QSaveFile>
 #include <QStorageInfo>
@@ -6647,6 +6649,28 @@ int checkDesktopTray(int argc, char** argv);
 
 int main(int argc, char* argv[])
 {
+    if (argc == 3 && std::string_view(argv[1]) == "--profile-backup") {
+        QGuiApplication app(argc, argv);
+        QStandardPaths::setTestModeEnabled(true);
+        const QDir fixtures(app.arguments().at(2));
+        if (!mb2::desktop::profile::selfTest(fixtures.path())) return fail("Profile compatibility or integrity failed");
+        QTemporaryDir directory;
+        if (!directory.isValid()) return EXIT_FAILURE;
+        mb2::desktop::DesktopPreferences prefs(directory.filePath("legacy.ini"));
+        mb2::desktop::ProxyController proxy(QFileInfo(directory.filePath("legacy.sqlite3")).filesystemFilePath());
+        if (!waitForIdle(proxy) || !prefs.importSettings(QUrl::fromLocalFile(fixtures.filePath("settings-v1.json")), &proxy)
+            || !waitForIdle(proxy) || prefs.parallelDownloads() != 4 || !prefs.freezeDownloads() ||
+            !prefs.freezeUploads() || proxy.timeout() != 7) return fail("Legacy JSON fixture failed");
+        QFile encoded(fixtures.filePath("settings-v1.zip.b64"));
+        QFile zip(directory.filePath("settings.zip"));
+        if (!encoded.open(QIODevice::ReadOnly) || !zip.open(QIODevice::WriteOnly) ||
+            zip.write(QByteArray::fromBase64(encoded.readAll())) <= 0) return EXIT_FAILURE;
+        zip.close();
+        if (!prefs.importSettings(QUrl::fromLocalFile(zip.fileName()), &proxy) || !waitForIdle(proxy) ||
+            !prefs.keepFinishedUploads() || !proxy.testBlocked() || proxy.testConcurrency() != 9)
+            return fail("Legacy ZIP fixture failed");
+        return EXIT_SUCCESS;
+    }
     if (argc == 3 && std::string_view(argv[1]) == "--tray")
         return mb2::desktop::checkDesktopTray(argc, argv);
     if (argc == 4 && std::string_view(argv[1]) == "--automation-probe") {

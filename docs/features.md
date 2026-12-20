@@ -277,7 +277,9 @@ The two removal actions require an idle app and confirmation by typing `MegaBast
 
 ### Preferences and diagnostics
 
-- Export desktop and SmartProxy preferences to a single ZIP under General. Import an original ZIP or a legacy JSON file. The archive includes folder paths, feed URLs and SmartProxy test settings. Review it before sharing. Account databases, local proxy credentials, diagnostic records, download links and sessions are excluded.
+- Under General, **Export settings** saves a password-encrypted `.mb2backup` file (up to 512 MiB). It includes preferences, MegaDoctor accounts, saved credentials and sessions, history, queues, pending work, automation, proxy lists, rankings, blocks and test results. Keep the password safe. It cannot be recovered.
+- **Import settings** restores the profile on restart. Only restore trusted backups because saved automation can execute commands. Existing proxies are kept when lists are merged. Sessions may expire. Uploaded originals, downloaded files and partial transfer data stay outside the backup. Keep them at the saved paths to resume transfers.
+- Older settings ZIP and JSON files remain importable. They restore only the settings and list URLs those formats stored.
 - Windows protects new desktop credentials and queued links with user-scoped DPAPI in the local profile. Large queues can retain their links without creating a Windows Credential Manager entry per file. Existing entries remain in Credential Manager. Keep the profile with its original Windows user. Linux uses the system secret service. macOS builds use the Data Protection Keychain by default. The [login Keychain build](desktop-build.md#build-on-macos) uses a separate store and does not migrate saved credentials.
 - Open **Settings → Debug log** to record, filter, copy or save up to 2,000 recent events. Recording starts off. Only the preference survives a restart. Events omit account names, proxy addresses, credentials, file paths and URLs. Saved text files are readable by anyone with access to them.
 
@@ -319,7 +321,7 @@ Two eligible proxies are needed for two separate routes. Short direct MegaCrypte
 
 Commands run in the current user's session. The application adds no arguments, passes no downloaded text to a shell and reports process startup only. Each automatic command has its own two-minute cooldown. A download quota response (509) and a rate limit (429) are handled separately. Only the former runs the quota command. A queue must finish at least one successful item to run its completion command.
 
-The transfer webhook requires both queues to be idle and a clean batch. Account checks and file searches have separate completion hooks. Each sends one GET to the entered URL with no appended account or file data. Redirects are rejected. The request times out after 15 seconds. Use HTTPS for remote endpoints. Automatic exit waits for dispatch. The tray notification preference is independent. Command lines and webhook URLs stay in the local credential store and are excluded from settings ZIPs.
+The transfer webhook requires both queues to be idle and a clean batch. Account checks and file searches have separate completion hooks. Each sends one GET to the entered URL with no appended account or file data. Redirects are rejected. The request times out after 15 seconds. Use HTTPS for remote endpoints. Automatic exit waits for dispatch. The tray notification preference is independent. Command lines and webhook URLs are protected locally and included in encrypted profile backups.
 
 ## Common questions
 

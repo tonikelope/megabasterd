@@ -609,6 +609,21 @@ bool DesktopPreferences::restoreSmartProxyDefaults(QObject* proxyController)
     return true;
 }
 
+bool DesktopPreferences::requestArchive(const QUrl& file, bool saving, const QString& password, QObject* controller)
+{
+    auto* proxy = qobject_cast<ProxyController*>(controller);
+    if (!iniFile_.isEmpty() || !archive_.file.isEmpty() || resetScope_ || !proxy || !proxy->canEdit() ||
+        !file.isLocalFile() || !file.toLocalFile().endsWith(".mb2backup", Qt::CaseInsensitive) ||
+        password.isEmpty() || password.size() > 1024) return false;
+    auto bytes = password.toUtf8();
+    archive_.password = platform::Secret(std::as_bytes(std::span(bytes.constData(), static_cast<std::size_t>(bytes.size()))));
+    bytes.fill(0);
+    archive_.file = file.toLocalFile();
+    archive_.saving = saving;
+    archive_.results = proxy->testSnapshot();
+    return true;
+}
+
 bool DesktopPreferences::exportSettings(const QUrl& target, QObject* proxyController) const
 {
     const auto* proxy = qobject_cast<ProxyController*>(proxyController);

@@ -120,6 +120,7 @@ public:
     int routedCount() const { return routesInUse_; }
     int verifiedCount() const { return verifiedCount_; }
     [[nodiscard]] bool canExport() const noexcept { return !busy_ && !closing_; }
+    QByteArray testSnapshot() const;
     Q_INVOKABLE void exportAll(const QUrl& file);
     Q_INVOKABLE void exportWorking(const QUrl& file, bool testOnly = false);
 

@@ -38,6 +38,8 @@ set(desktop_controllers
     upload_queue.hpp
     sealed_file.cpp
     sealed_file.hpp
+    profile_archive.cpp
+    profile_archive.hpp
     account_backup.cpp
     account_backup.hpp
     doctor_store.cpp
@@ -397,6 +399,10 @@ if(BUILD_TESTING)
     # delays. A Release run already takes 58 s on Windows. Leave room for
     # software rendering on slower hosts without extending individual waits.
     set_tests_properties(desktop.i18n.es PROPERTIES TIMEOUT 120)
+    add_test(NAME desktop.profile_backup COMMAND mb2_desktop_smoke --profile-backup
+        "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/backups")
+    set_tests_properties(desktop.profile_backup PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software" TIMEOUT 45)
     add_test(NAME desktop.tray COMMAND mb2_desktop_smoke --tray "${CMAKE_CURRENT_SOURCE_DIR}/assets/app-spade.ico")
     set_tests_properties(desktop.tray PROPERTIES TIMEOUT 20)
     if(WIN32)

@@ -2,6 +2,10 @@
 #include "account_controller.hpp"
 #include "video_metadata.hpp"
 #include <QFile>
+#include <QProcess>
+#include <QProgressDialog>
+#include <QEventLoop>
+#include <QThreadPool>
 #include "account_book.hpp"
 #include "profile_reset.hpp"
 #include "file_tools.hpp"
@@ -576,6 +580,7 @@ int main(int argc, char* argv[])
         mb2::desktop::TransferController transfers{base / "queue.sqlite3"};
         return runDesktop(preferences, proxies, transfers);
     }
+    mb2::desktop::profile::Request archive;
     int reset = 0;
     {
         mb2::desktop::DesktopPreferences preferences;
@@ -583,8 +588,42 @@ int main(int argc, char* argv[])
         mb2::desktop::TransferController transfers;
         const int result = runDesktop(preferences, proxies, transfers);
         if (result != EXIT_SUCCESS) return result;
-        if (!preferences.resetScope() && updater.state() != "installing") return result;
+        archive = preferences.takeArchive();
+        if (archive.file.isEmpty() && !preferences.resetScope() && updater.state() != "installing") return result;
         reset = preferences.resetScope();
+    }
+    if (!archive.file.isEmpty()) {
+        application.setQuitOnLastWindowClosed(false);
+        const auto root = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+        const auto message = [](const char* text) { return QCoreApplication::translate("Main", text); };
+        QProgressDialog progress(archive.saving ? message("Export settings") : message("Import settings"),
+                                 QString{}, 0, 0);
+        progress.setWindowFlag(Qt::WindowCloseButtonHint, false);
+        progress.setMinimumDuration(0);
+        progress.setCancelButton(nullptr);
+        progress.show();
+        bool ok = false;
+        QEventLoop loop;
+        QThreadPool pool;
+        pool.start([&] {
+            QSettings settings;
+            ok = mb2::desktop::profile::run(archive, root, settings);
+            QMetaObject::invokeMethod(&loop, "quit", Qt::QueuedConnection);
+        });
+        loop.exec();
+        pool.waitForDone();
+        progress.hide();
+        if (!ok) {
+            QMessageBox::warning(nullptr, application.applicationDisplayName(),
+                message("Could not read or write these settings."));
+            return EXIT_FAILURE;
+        }
+        QMessageBox::information(nullptr, application.applicationDisplayName(),
+            archive.saving ? message("Settings exported.") : message("Settings imported."));
+        auto launcher = qEnvironmentVariable("MB2_PORTABLE_PATH");
+        if (launcher.isEmpty()) launcher = application.applicationFilePath();
+        instance.reset();
+        return QProcess::startDetached(launcher, {}) ? EXIT_SUCCESS : EXIT_FAILURE;
     }
     if (!reset) {
         instance.reset();

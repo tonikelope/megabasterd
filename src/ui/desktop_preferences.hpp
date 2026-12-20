@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/bandwidth.hpp"
+#include "profile_archive.hpp"
 #include "diagnostic_log.hpp"
 #include "dlc_importer.hpp"
 #include "automation.hpp"
@@ -164,7 +165,9 @@ public:
     Q_INVOKABLE QString takeDetected();
     Q_INVOKABLE void restoreGeneralDefaults();
     Q_INVOKABLE bool restoreSmartProxyDefaults(QObject* proxyController);
-    Q_INVOKABLE bool exportSettings(const QUrl& target, QObject* proxyController) const;
+    Q_INVOKABLE bool requestArchive(const QUrl& file, bool saving, const QString& password, QObject* proxies);
+    profile::Request takeArchive() { return std::move(archive_); }
+    bool exportSettings(const QUrl& target, QObject* proxyController) const;
     Q_INVOKABLE bool importSettings(const QUrl& source, QObject* proxyController);
     static QStringList languageNames();
     static QString languageCode(int index);
@@ -299,6 +302,7 @@ private:
     const QString iniFile_;
     Automation automation_;
     AccountWeb accountWeb_;
+    profile::Request archive_;
     int resetScope_ = 0;
     QThreadPool storage_;
     core::Bandwidth downloads_ = std::make_shared<core::BandwidthPool>();

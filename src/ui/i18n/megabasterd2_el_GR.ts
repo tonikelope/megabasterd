@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>Κρυπτογραφημένο προφίλ με λογαριασμούς, κωδικούς, proxy, ουρές, ιστορικό και αυτοματισμούς. Χωρίς αρχεία. Η εφαρμογή θα επανεκκινηθεί.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>Επαναφέρετε μόνο αξιόπιστα αντίγραφα. Το προφίλ αντικαθίσταται, οι proxy συγχωνεύονται και η εφαρμογή επανεκκινείται. Ενδέχεται να εκτελεστούν επαναφερμένες εντολές.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>Φόρτωση μετάφρασης</translation>
         </message>

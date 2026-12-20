@@ -1,0 +1,25 @@
+{
+  "format": "MegaBasterd2",
+  "version": 1,
+  "desktop": {
+    "appearance": 1,
+    "zoom": 110,
+    "parallelDownloads": 4,
+    "downloadSlots": 7,
+    "proxySlots": 7,
+    "crypterSlots": 7,
+    "uploadSlots": 5,
+    "downloadFolder": "/downloads",
+    "tray": true,
+    "clipboard": false,
+    "freezeNew": true
+  },
+  "smartProxy": {
+    "feeds": "",
+    "interval": 0,
+    "timeout": 7,
+    "cooldown": 125,
+    "random": false,
+    "required": false
+  }
+}

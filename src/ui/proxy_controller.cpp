@@ -7,11 +7,16 @@
 #include "mega/mega_service.hpp"
 
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QCryptographicHash>
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QSaveFile>
 #include <unordered_map>
 #include <QFileInfo>
+#include <QDir>
 #include <QMetaObject>
 #include <QRunnable>
 #include <QStandardPaths>
@@ -27,6 +32,17 @@ namespace mb2::desktop {
 namespace {
 
 enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, TestResult };
+
+QString resultFile(const std::filesystem::path& path)
+{
+    return QString::fromStdU16String(path.u16string()) + ".results.json";
+}
+
+QString resultKey(const smartproxy::CatalogEntry& entry)
+{
+    return QString::fromLatin1(QCryptographicHash::hash(QByteArray::fromStdString(entry.vaultId + "|" + entry.endpoint.uri()),
+                                                       QCryptographicHash::Sha256).toHex());
+}
 
 QString sourceFile(const std::filesystem::path& path)
 {
@@ -728,6 +744,19 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
     return smartproxy::proxyFailure(tunnel, result);
 }
 
+QByteArray ProxyController::testSnapshot() const
+{
+    QJsonObject data;
+    if (entries_ && entries_->size() == results_.size()) {
+        for (std::size_t i = 0; i < results_.size(); ++i) {
+            const auto& item = results_[i];
+            if (item.state != ProbeState::untested)
+                data.insert(resultKey(entries_->at(i)), QJsonArray{static_cast<int>(item.state), item.label});
+        }
+    }
+    return QJsonDocument(data).toJson(QJsonDocument::Compact);
+}
+
 QString ProxyController::testSummary() const
 {
     if (results_.empty()) return {};
@@ -870,9 +899,24 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
                 const auto oldCount = previous.size();
                 std::size_t retained = 0;
                 std::vector<ProbeResult> restored;
-                if (!results_.empty()) restored.resize(result->entries.size());
+                QJsonObject imported;
+                if (!entries_ && lock_) {
+                    QFile pending(resultFile(path_));
+                    if (pending.open(QIODevice::ReadOnly) && pending.size() <= 16 * 1024 * 1024) {
+                        imported = QJsonDocument::fromJson(pending.readAll()).object();
+                        pending.close();
+                        pending.remove();
+                    }
+                }
+                if (!results_.empty() || !imported.isEmpty()) restored.resize(result->entries.size());
                 for (std::size_t i = 0; i < result->entries.size(); ++i) {
                     auto& entry = result->entries[i];
+                    if (!imported.isEmpty()) {
+                        const auto pair = imported.value(resultKey(entry)).toArray();
+                        if (pair.size() == 2 && pair.at(0).toInt() >= 1 && pair.at(0).toInt() <= 3 &&
+                            pair.at(1).isString() && pair.at(1).toString().size() <= 256)
+                            restored[i] = {static_cast<ProbeState>(pair.at(0).toInt()), pair.at(1).toString()};
+                    }
                     const auto old = previous.find(entry.endpoint.uri());
                     if (old != previous.end() && entries_->at(old->second).vaultId == entry.vaultId && entry.ready) {
                         entry.statistics = entries_->at(old->second).statistics;

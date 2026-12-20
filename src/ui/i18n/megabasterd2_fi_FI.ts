@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>Salattu profiili sisältää tilit, salasanat, välityspalvelimet, jonot, historian ja automaatiot. Ei tiedostoja. Sovellus käynnistyy uudelleen.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>Palauta vain luotettavia varmuuskopioita. Profiili korvataan, välityspalvelimet yhdistetään ja sovellus käynnistyy uudelleen. Palautettuja komentoja voidaan suorittaa.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>Lataa käännös</translation>
         </message>

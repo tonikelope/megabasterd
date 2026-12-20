@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>加密配置包含账户、密码、代理、队列、历史记录和自动化设置。不包含文件。应用将重启。</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>只恢复可信的备份。此操作会替换配置、合并代理并重启应用。恢复的命令可能会执行。</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>加载翻译</translation>
         </message>

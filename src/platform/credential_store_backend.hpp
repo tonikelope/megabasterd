@@ -3,10 +3,14 @@
 #include "platform/credential_store.hpp"
 
 #include <string>
+#include <vector>
 
 namespace mb2::platform::detail {
 
 inline constexpr char credentialService[] = "com.tonikelope.megabasterd2.credentials";
+
+// Only metadata from the active MegaBasterd2 service or profile.
+bool profileItemNames(std::vector<std::string>& names);
 
 CredentialRead readNativeCredential(const std::string &key);
 CredentialStatus writeNativeCredential(const std::string &key, std::span<const std::byte> bytes);

@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>Titkosított profil fiókokkal, jelszavakkal, proxykkal, várólistákkal, előzményekkel és automatizálással. Fájlok nélkül. Az alkalmazás újraindul.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>Csak megbízható mentést állítson vissza. A profil lecserélődik, a proxyk egyesülnek és az alkalmazás újraindul. A visszaállított parancsok lefuthatnak.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>Fordítás betöltése</translation>
         </message>

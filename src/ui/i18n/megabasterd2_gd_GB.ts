@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>Pròifil chrioptaichte le cunntasan, faclan-faire, progsaidhean, ciudhaichean, eachdraidh is fèin-obrachadh. Chan eil faidhlichean ann. Tòisichidh an aplacaid às ùr.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>Na aisig ach lethbhreacan earbsach. Thèid a’ phròifil a chur na h-àite, na progsaidhean a cho-aonadh is an aplacaid ath-thòiseachadh. Dh’fhaoidte gun ruith àitheantan a chaidh aiseag.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>Luchdaich eadar-theangachadh</translation>
         </message>

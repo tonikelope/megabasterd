@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>Geënkripteerde profiel met rekeninge, wagwoorde, instaanbedieners, rye, geskiedenis en outomatisering. Geen lêers nie. Die toepassing sal herbegin.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>Herstel net vertroude rugsteune. Die profiel word vervang, instaanbedieners saamgevoeg en die toepassing herbegin. Herstelde opdragte kan loop.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>Laai vertaling</translation>
         </message>

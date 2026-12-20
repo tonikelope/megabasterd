@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>Perfil xifrat amb comptes, contrasenyes, servidors intermediaris, cues, historial i automatitzacions. No inclou fitxers. L’aplicació es reiniciarà.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>Restaureu només còpies de confiança. Se substituirà el perfil, es combinaran els servidors intermediaris i es reiniciarà l’aplicació. Les ordres restaurades es poden executar.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>Carrega una traducció</translation>
         </message>

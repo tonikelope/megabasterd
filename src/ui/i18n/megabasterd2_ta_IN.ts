@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>கணக்குகள், கடவுச்சொற்கள், ப்ராக்ஸிகள், வரிசைகள், வரலாறு மற்றும் தானியக்கத்துடன் மறையாக்கப்பட்ட சுயவிவரம். கோப்புகள் சேர்க்கப்படாது. பயன்பாடு மீண்டும் தொடங்கும்.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>நம்பகமான காப்புகளை மட்டும் மீட்டெடுக்கவும். சுயவிவரம் மாற்றப்படும், ப்ராக்ஸிகள் இணைக்கப்படும், பயன்பாடு மீண்டும் தொடங்கும். மீட்டெடுத்த கட்டளைகள் இயங்கலாம்.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>மொழிபெயர்ப்பை ஏற்று</translation>
         </message>

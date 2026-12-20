@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
+            <translation>Hesaplar, parolalar, proxyler, kuyruklar, geçmiş ve otomasyon içeren şifreli profil. Dosyalar dahil değildir. Uygulama yeniden başlar.</translation>
+        </message>
+        <message>
+            <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
+            <translation>Yalnızca güvenilir yedekleri geri yükleyin. Profil değiştirilir, proxyler birleştirilir ve uygulama yeniden başlar. Geri yüklenen komutlar çalışabilir.</translation>
+        </message>
+        <message>
             <source>Load translation</source>
             <translation>Çeviri yükle</translation>
         </message>
