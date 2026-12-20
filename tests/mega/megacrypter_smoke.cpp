@@ -54,6 +54,24 @@ static bool checkRecoveryPermissions()
     if (!directory.isValid()) return false;
     const auto parent = fs::canonical(fs::path(directory.path().toStdU16String()));
     const auto destination = parent / "output";
+#ifdef __linux__
+    const auto oldCache = qgetenv("XDG_CACHE_HOME");
+    const auto cache = parent / "megabasterd2";
+    if (!qputenv("XDG_CACHE_HOME", directory.path().toUtf8()) || !fs::create_directory(cache)) return false;
+    {
+        const std::string id(32, 'c');
+        Checkpoint cached;
+        const auto folder = cached.open(cache, id);
+        if (folder.empty()) return false;
+        cached.close();
+        Checkpoint competing;
+        if (::chmod(folder.c_str(), 0770) || discardPartial(destination, id) ||
+            !competing.open(parent, id).empty() || !fs::exists(folder / "chunks")) return false;
+        if (::chmod(folder.c_str(), 0700) || !discardPartial(destination, id) || fs::exists(folder)) return false;
+    }
+    if (oldCache.isNull()) qunsetenv("XDG_CACHE_HOME");
+    else qputenv("XDG_CACHE_HOME", oldCache);
+#endif
     for (bool sdk : {false, true}) {
         const std::string id(32, sdk ? 'a' : 'b');
         Checkpoint ledger;

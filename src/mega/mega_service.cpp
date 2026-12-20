@@ -3,6 +3,7 @@
 #include "mega/public_link.hpp"
 #include "mega/sdk_playback.hpp"
 #include "core/temporary_folder.hpp"
+#include "core/recovery_permissions.hpp"
 #include "mega/private_download.hpp"
 #include "mega/sdk_account_proxy.hpp"
 #include "mega/transfer_wait.hpp"
@@ -361,6 +362,11 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
     if (stage.empty() || stage.parent_path() != parent || stage == destination) {
         return {Status::unsafeDestination};
     }
+#ifndef _WIN32
+    // A non-resumable transfer also contains plaintext. mkdtemp can inherit
+    // broader ACLs just like a persistent checkpoint on a mounted dataset.
+    if (!resume && !core::recoveryEntryAllowed(stage, true)) return {Status::temporaryUnavailable};
+#endif
     auto result = download(stage);
     if (result.status != Status::success) {
         return result;

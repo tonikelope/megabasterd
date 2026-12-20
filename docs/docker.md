@@ -64,6 +64,16 @@ New profiles default to `/downloads` when the mount is writable. For an existing
 
 In Firefox, click the link box in **New download** and press **Ctrl+V** to paste local text directly. Clipboard Up and Clipboard Seamless are enabled by default. Firefox forwards text on paste without polling your clipboard.
 
+## Troubleshooting partial downloads on a NAS
+
+If a new download works with a different temporary folder, inspect the recovery directory as the **container user**. A writable destination alone does not establish that the app can safely reopen decrypted data.
+
+1. Pause transfers. Check the user and destination inside the container with `docker compose exec megabasterd2 sh -c 'id && ls -ldn /downloads'`. This Compose setup uses UID 1000 and `/downloads`. Other images may use `/output`, another UID or a different service name. Substitute the actual paths and user. Check the host ACL as well. A bind mount uses the host filesystem's permission rules.
+2. Use `ls -ldn` on the affected hidden `.megabasterd2-*.mctemp` directory if it exists. An inherited ACL can turn a requested `0700` into `0770`. The app can remove a newly rejected empty directory immediately. Check inherited permissions on the dataset even if there is no directory left.
+3. Prefer a private persistent temporary directory. If every group with access to your download and temporary locations is trusted, you can enable **Settings → Downloads → Allow group access to decrypted partial downloads**. This applies to every recovery folder, including existing jobs. Group members may be able to read, modify or delete partial data. The app still requires the correct owner and rejects permissions for others, symbolic links and multiply linked recovery files. Do not grant `0777` or run as root to bypass an ownership error. Check group membership after a container or host migration.
+4. Retry the original queued download after correcting permissions. A new temporary folder affects new jobs. Existing jobs keep their saved paths. Keep the same profile and volume mappings when recreating the container. A temporary folder in `/tmp` is lost on recreation. For a separate persistent volume, mount it at a stable path such as `/partials`, give the app user access and select it inside the app. Cross-volume publication needs free space on both volumes.
+5. On SMB/CIFS, also check the local profile cache described above. Keep its parent directory private and writable by the app user. If storage is offline or access was revoked, restore the original mount and permissions before retrying cleanup. Avoid manually removing the receipt file or moving individual partial files.
+
 ## Stop or upgrade
 
 Closing the browser leaves the app running. The browser desktop is a preview. Live transfers during a container restart have not been tested. Pause transfers before stopping the container with `docker compose stop`. Resume with `docker compose start`. To upgrade, run `docker compose stop`, replace `app.zip` with the verified ZIP for the same architecture and run `docker compose up -d --build` from the same directory. Check `docker compose ps` and `docker compose logs --tail=50`. Keep the profile volume and both password files backed up securely. Do not use `docker compose down -v` unless you intend to delete the profile.

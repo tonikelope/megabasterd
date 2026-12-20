@@ -90,7 +90,10 @@ fs::path Checkpoint::open(const fs::path& parent, std::string_view id, bool sdk)
     if (!cache.empty() && cache != parent) {
         std::error_code ec;
         const auto previous = location(cache, id);
-        if (previous != folder && fs::is_directory(previous, ec) && !fs::equivalent(cache, parent, ec)) return {};
+        // A symlink or an inaccessible entry is not evidence that the old
+        // checkpoint vanished. Never create a competing copy under a mount.
+        if (previous != folder && fs::symlink_status(previous, ec).type() != fs::file_type::not_found &&
+            !fs::equivalent(cache, parent, ec)) return {};
     }
 #endif
     const auto path = folder / "chunks";
@@ -163,8 +166,12 @@ Workspace lookup(const fs::path& destination, std::string_view id, const fs::pat
     const auto cache = mega_service::linux_io::cachePath();
     if (!cache.empty()) {
         folder = location(cache, id);
-        if (owned(folder, id)) return Workspace::owned;
-        if (owned(folder, id, true)) return Workspace::sdk;
+        if (fs::symlink_status(folder, ec).type() != fs::file_type::not_found) {
+            if (owned(folder, id)) return Workspace::owned;
+            // Do not forget the cached job if an offline mount looks empty
+            // and its local recovery permissions have changed.
+            return owned(folder, id, true) ? Workspace::sdk : Workspace::unavailable;
+        }
     }
 #endif
     const auto parent = fs::canonical(custom ? temporaryFolder : destination.parent_path(), ec);
