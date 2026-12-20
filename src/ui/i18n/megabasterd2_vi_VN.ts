@@ -1654,6 +1654,10 @@
             <translation>Tiếp tục</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Cho phép nhóm truy cập các phần tải xuống đã giải mã (chỉ nhóm đáng tin cậy)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Giống thư mục tải xuống</translation>
         </message>

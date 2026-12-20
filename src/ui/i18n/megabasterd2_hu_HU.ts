@@ -1654,6 +1654,10 @@
             <translation>Folytassa</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Csoportos hozzáférés engedélyezése a visszafejtett részleges letöltésekhez (csak megbízható csoportoknak)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Megegyezik a letöltési mappával</translation>
         </message>

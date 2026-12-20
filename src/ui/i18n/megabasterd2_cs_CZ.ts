@@ -1654,6 +1654,10 @@
             <translation>Pokračovat</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Povolit skupinový přístup k dešifrovaným částem stahovaných souborů (jen důvěryhodné skupiny)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Stejná jako složka pro stahování</translation>
         </message>

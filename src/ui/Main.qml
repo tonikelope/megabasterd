@@ -3714,6 +3714,17 @@ ApplicationWindow {
                                         text: qsTr("Choose a writable local folder.")
                                         color: theme.accent
                                     }
+                                    AppSwitch {
+                                        objectName: "trustRecoveryGroup"
+                                        colors: theme
+                                        visible: Qt.platform.os !== "windows"
+                                        wrapLabel: true
+                                        Layout.fillWidth: true
+                                        Layout.minimumWidth: 0
+                                        text: qsTr("Allow group access to decrypted partial downloads (trusted groups only)")
+                                        checked: window.preferences.trustRecoveryGroup
+                                        onToggled: window.preferences.trustRecoveryGroup = checked
+                                    }
                                     DownloadAccountPicker {
                                         batch: false
                                         Layout.maximumWidth: theme.settingsLaneWidth

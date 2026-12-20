@@ -1654,6 +1654,10 @@
             <translation>Tęsite</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Leisti grupei pasiekti iššifruotus nebaigtus atsisiuntimus (tik patikimoms grupėms)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Tas pats kaip atsisiuntimų aplankas</translation>
         </message>

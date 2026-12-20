@@ -1654,6 +1654,10 @@
             <translation>Продължавай.</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Разрешаване на групов достъп до дешифрираните частични изтегляния (само доверени групи)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Същата като папката за изтегляния</translation>
         </message>

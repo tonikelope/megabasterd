@@ -1654,6 +1654,10 @@
             <translation>Doorgaan</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Groepstoegang tot ontsleutelde gedeeltelijke downloads toestaan (alleen vertrouwde groepen)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Dezelfde als de downloadmap</translation>
         </message>

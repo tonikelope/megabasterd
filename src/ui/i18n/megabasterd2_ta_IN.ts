@@ -1654,6 +1654,10 @@
             <translation>தொடருங்கள்</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>மறைவிலக்கப்பட்ட பகுதி பதிவிறக்கங்களுக்குக் குழு அணுகலை அனுமதி (நம்பகமான குழுக்கள் மட்டும்)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>பதிவிறக்கக் கோப்புறையே</translation>
         </message>

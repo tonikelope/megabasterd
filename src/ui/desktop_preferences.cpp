@@ -2,6 +2,7 @@
 #include "settings_zip.hpp"
 #include "smartproxy/proxy_list_import.hpp"
 #include "core/temporary_folder.hpp"
+#include "core/recovery_permissions.hpp"
 #include "mail_provider.hpp"
 #include "account_email.hpp"
 #include "link_clipboard.hpp"
@@ -87,6 +88,9 @@ DesktopPreferences::DesktopPreferences(QString iniFile, QObject* parent)
     destination_ = settings->value(QStringLiteral("desktop/downloadFolder"),
         QStandardPaths::writableLocation(QStandardPaths::DownloadLocation)).toString();
     if (destination_.isEmpty()) destination_ = QDir::homePath();
+#ifndef _WIN32
+    core::trustRecoveryGroup = settings->value(QStringLiteral("desktop/trustRecoveryGroup"), false).toBool();
+#endif
     const auto folder = settings->value(QStringLiteral("desktop/temporaryFolder")).toString();
     if (core::validTemporaryFolder(std::filesystem::path{folder.toStdU16String()})) temporaryFolder_ = folder;
     const auto code = settings->value(QStringLiteral("desktop/language")).toString();
@@ -238,6 +242,15 @@ bool DesktopPreferences::setWatchFolder(const QUrl& folder)
     save(QStringLiteral("desktop/watchPath"), watchPath_);
     emit watchChanged();
     return true;
+}
+
+bool DesktopPreferences::trustRecoveryGroup() const { return core::trustRecoveryGroup.load(); }
+
+void DesktopPreferences::setTrustRecoveryGroup(bool enabled)
+{
+    if (core::trustRecoveryGroup.exchange(enabled) == enabled) return;
+    save(QStringLiteral("desktop/trustRecoveryGroup"), enabled);
+    emit trustRecoveryGroupChanged();
 }
 
 void DesktopPreferences::setClipboardEnabled(bool enabled)
@@ -559,6 +572,7 @@ void DesktopPreferences::restoreGeneralDefaults()
     setTransferNotifications(true);
     setTrayEnabled(true);
     setDownloadAccount({});
+    setTrustRecoveryGroup(false);
     resetTemporaryFolder();
     auto folder = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
     if (folder.isEmpty()) folder = QDir::homePath();
@@ -831,6 +845,7 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     setExitAfterTransfers(ui.value("exitAfterTransfers").toBool(false));
     setKeepCrypterParts(ui.value("keepCrypterParts").toBool(true));
     setUploadMetadata(ui.value("uploadMetadata").toBool(false));
+    setTrustRecoveryGroup(false);
     // A profile copied from another machine can name a directory that is absent here.
     if (temporary.isEmpty()) resetTemporaryFolder();
     else setTemporaryFolder(QUrl::fromLocalFile(temporary));

@@ -1654,6 +1654,10 @@
             <translation>Devam et .</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Şifresi çözülmüş kısmi indirmelere grup erişimine izin ver (yalnızca güvenilir gruplar)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>İndirme klasörüyle aynı</translation>
         </message>

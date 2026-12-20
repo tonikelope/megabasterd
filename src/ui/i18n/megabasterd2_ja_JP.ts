@@ -1654,6 +1654,10 @@
             <translation>継続する</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>復号済みのダウンロード途中のファイルへのグループアクセスを許可する（信頼できるグループのみ）</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>ダウンロードフォルダーと同じ</translation>
         </message>

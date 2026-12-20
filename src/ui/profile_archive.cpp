@@ -135,6 +135,8 @@ void loadArchive(const Request& request, Snapshot& dest) {
             auto parsed = QJsonDocument::fromJson(data);
             require(parsed.isObject());
             dest.preferences = parsed.object();
+            // The groups on the importing machine may have different members.
+            dest.preferences.remove(QStringLiteral("desktop/trustRecoveryGroup"));
             return;
         }
         require(tag == crypto_secretstream_xchacha20poly1305_TAG_MESSAGE);
@@ -533,6 +535,7 @@ bool selfTest(const QString& fixtures) {
         loadArchive(request, frozen);
         require(frozen.preferences.value("desktop/zoom").toInt() == 125 &&
                 frozen.files.value("accounts.ids") == "synthetic-profile" && frozen.secrets == source.secrets);
+        source.preferences.insert("desktop/trustRecoveryGroup", true);
         saveArchive(request, source);
         auto encrypted = readFile(request.file);
         require(!encrypted.contains("synthetic") && !encrypted.contains("localhost"));
@@ -553,7 +556,7 @@ bool selfTest(const QString& fixtures) {
         request.password = secret(pass);
         Snapshot roundTrip;
         loadArchive(request, roundTrip);
-        require(roundTrip.secrets == source.secrets);
+        require(roundTrip.secrets == source.secrets && !roundTrip.preferences.contains("desktop/trustRecoveryGroup"));
         // A shared URI and a shared profile name must not import discarded passwords.
         {
             QTemporaryDir directory;

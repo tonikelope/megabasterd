@@ -1654,6 +1654,10 @@
             <translation>Συνεχίστε</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Να επιτρέπεται η ομαδική πρόσβαση σε αποκρυπτογραφημένες μερικές λήψεις (μόνο έμπιστες ομάδες)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Ίδιος με τον φάκελο λήψεων</translation>
         </message>

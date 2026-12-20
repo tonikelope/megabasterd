@@ -1654,6 +1654,10 @@
             <translation>继续</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>允许群组访问已解密的未完成下载（仅限受信任的群组）</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>与下载文件夹相同</translation>
         </message>

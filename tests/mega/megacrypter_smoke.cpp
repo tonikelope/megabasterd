@@ -1,5 +1,6 @@
 #include "mega/megacrypter.hpp"
 #include "mega/mc_checkpoint.hpp"
+#include "core/recovery_permissions.hpp"
 #include "mega/sdk_playback.hpp"
 #include "mega/private_download.hpp"
 #include "mega/download_transport.hpp"
@@ -44,8 +45,41 @@ CredentialStatus eraseNativeCredential(const std::string& key)
 } // namespace mb2::platform::detail
 #endif
 
+static bool checkRecoveryPermissions()
+{
+#ifndef _WIN32
+    using namespace mb2::megacrypter;
+    namespace fs = std::filesystem;
+    QTemporaryDir directory;
+    if (!directory.isValid()) return false;
+    const auto parent = fs::canonical(fs::path(directory.path().toStdU16String()));
+    const auto destination = parent / "output";
+    for (bool sdk : {false, true}) {
+        const std::string id(32, sdk ? 'a' : 'b');
+        Checkpoint ledger;
+        const auto folder = ledger.open(parent, id, sdk);
+        if (folder.empty()) return false;
+        ledger.close();
+        QFile data(folder / (sdk ? "sdk.part" : "download"));
+        if (!data.open(QIODevice::NewOnly | QIODevice::WriteOnly)) return false;
+        data.close();
+        if (::chmod(folder.c_str(), 0770) || !ledger.open(parent, id, sdk).empty() ||
+            Checkpoint::hasData(destination, id, {}) || discardPartial(destination, id, {})) return false;
+        mb2::core::trustRecoveryGroup = true;
+        if (ledger.open(parent, id, sdk) != folder || !Checkpoint::hasData(destination, id, {})) return false;
+        ledger.close();
+        if (::chmod(folder.c_str(), 0771) || !ledger.open(parent, id, sdk).empty() ||
+            discardPartial(destination, id, {})) return false;
+        if (::chmod(folder.c_str(), 0770) || !discardPartial(destination, id, {}) || fs::exists(folder)) return false;
+        mb2::core::trustRecoveryGroup = false;
+    }
+#endif
+    return true;
+}
+
 static bool checkSparseLedger()
 {
+    if (!checkRecoveryPermissions()) return false;
     QTemporaryDir directory;
     mb2::megacrypter::Checkpoint ledger;
     if (!directory.isValid() || ledger.open(directory.path().toStdU16String(), std::string(32, 'f')).empty())

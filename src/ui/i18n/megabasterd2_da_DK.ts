@@ -1654,6 +1654,10 @@
             <translation>Fortsæt</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Tillad gruppeadgang til dekrypterede delvise downloads (kun betroede grupper)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Samme som downloadmappen</translation>
         </message>

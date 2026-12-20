@@ -1654,6 +1654,10 @@
             <translation>Continuar</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Permitir acesso do grupo aos downloads parciais descriptografados (apenas grupos confiáveis)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>A mesma dos downloads</translation>
         </message>

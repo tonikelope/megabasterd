@@ -1654,6 +1654,10 @@
             <translation>Jatkakaa</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Salli ryhmän pääsy salauksesta purettuihin keskeneräisiin latauksiin (vain luotetut ryhmät)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Sama kuin latauskansio</translation>
         </message>

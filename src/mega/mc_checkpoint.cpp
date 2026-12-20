@@ -1,5 +1,6 @@
 #include "mega/mc_checkpoint.hpp"
 #include "core/temporary_folder.hpp"
+#include "core/recovery_permissions.hpp"
 #include "mega/megacrypter.hpp"
 #include "mega/download_transport.hpp"
 
@@ -17,8 +18,6 @@
 #ifdef __linux__
 #include "mega/linux_staging.hpp"
 #endif
-#include <sys/stat.h>
-#include <unistd.h>
 #endif
 
 namespace mb2::megacrypter {
@@ -46,18 +45,16 @@ fs::path location(const fs::path& parent, std::string_view id)
 
 bool normalEntry(const fs::path& path, bool directory)
 {
+#ifdef _WIN32
     std::error_code ec;
     if (fs::symlink_status(path, ec).type() != (directory ? fs::file_type::directory : fs::file_type::regular) || ec)
         return false;
-#ifdef _WIN32
     const auto flags = GetFileAttributesW(path.c_str());
     if (flags == INVALID_FILE_ATTRIBUTES || (flags & FILE_ATTRIBUTE_REPARSE_POINT)) return false;
-#else
-    struct stat status{};
-    if (::lstat(path.c_str(), &status) || status.st_uid != ::geteuid() ||
-        (directory && (status.st_mode & 0077))) return false;
-#endif
     return directory || (fs::hard_link_count(path, ec) == 1 && !ec);
+#else
+    return core::recoveryEntryAllowed(path, directory);
+#endif
 }
 
 // MEGA uses 128 KiB, 256 KiB, ... 1 MiB, then 1 MiB per chunk.
@@ -99,7 +96,8 @@ fs::path Checkpoint::open(const fs::path& parent, std::string_view id, bool sdk)
     const auto path = folder / "chunks";
     ledger_.setFileName(path);
     if (mega_service::detail::createPrivateDirectory(folder)) {
-        if (!ledger_.open(QIODevice::ReadWrite | QIODevice::NewOnly | QIODevice::Unbuffered)) {
+        if (!normalEntry(folder, true) ||
+            !ledger_.open(QIODevice::ReadWrite | QIODevice::NewOnly | QIODevice::Unbuffered)) {
             std::error_code ec;
             fs::remove(folder, ec);
             return {};

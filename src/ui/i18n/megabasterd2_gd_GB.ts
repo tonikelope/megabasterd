@@ -1654,6 +1654,10 @@
             <translation>Lean air adhart</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Leig le buidhnean cothrom fhaighinn air luchdadh a-nuas pàirteach dì-chrioptaichte (buidhnean earbsach a-mhàin)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>An aon phasgan ris a’ phasgan luchdaidh a-nuas</translation>
         </message>

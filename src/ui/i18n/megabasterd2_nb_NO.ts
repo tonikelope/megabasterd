@@ -1654,6 +1654,10 @@
             <translation>Fortsett</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Tillat gruppetilgang til dekrypterte delvise nedlastinger (kun betrodde grupper)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Samme som nedlastingsmappen</translation>
         </message>

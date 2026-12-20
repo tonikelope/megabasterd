@@ -10925,6 +10925,17 @@ int main(int argc, char* argv[])
                 preferences.temporaryFolderUrl().toLocalFile() != preferences.temporaryFolder() ||
                 !resetFolder->isVisible() || !clickItem(resetFolder) || !preferences.temporaryFolder().isEmpty() ||
                 resetFolder->isVisible()) return fail("Could not return to same-folder downloads");
+            auto* groupAccess = window->findChild<QQuickItem*>("trustRecoveryGroup");
+            if (!groupAccess || preferences.trustRecoveryGroup() || groupAccess->property("checked").toBool())
+                return fail("Group access must be off by default");
+#ifdef _WIN32
+            if (groupAccess->isVisible()) return fail("POSIX permissions shown on Windows");
+#else
+            revealSetting(groupAccess);
+            if (!clickItem(groupAccess) || !preferences.trustRecoveryGroup() ||
+                !clickItem(groupAccess) || preferences.trustRecoveryGroup())
+                return fail("Cannot toggle group access to partial downloads");
+#endif
             auto* recovery = window->findChild<QQuickItem*>("recoverDownloads");
             auto* timeout = window->findChild<QQuickItem*>("downloadIdleMinutesControl");
             revealSetting(recovery);

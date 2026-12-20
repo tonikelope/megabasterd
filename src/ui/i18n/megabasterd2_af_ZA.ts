@@ -1654,6 +1654,10 @@
             <translation>Gaan voort</translation>
         </message>
         <message>
+            <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
+            <translation>Gee groeptoegang tot gedekripteerde gedeeltelike aflaaie (slegs vertroude groepe)</translation>
+        </message>
+        <message>
             <source>Same as download folder</source>
             <translation>Dieselfde as die aflaaivouer</translation>
         </message>
