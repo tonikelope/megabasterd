@@ -18,6 +18,7 @@ struct ProxySources {
     QMap<QString, QStringList> feeds;
     QSet<QString> excluded;
     int refreshMinutes = 60;
+    int testConcurrency = 20;
     int connectSeconds = 8;
     int cooldownSeconds = 300;
     bool random = true;

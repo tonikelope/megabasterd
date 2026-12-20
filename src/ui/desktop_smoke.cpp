@@ -69,6 +69,8 @@
 #include <thread>
 #include <QTimer>
 #include <QNetworkReply>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QSemaphore>
 #include <QElapsedTimer>
 #include <QThread>
@@ -9790,7 +9792,7 @@ int main(int argc, char* argv[])
                     preferences.setZoomPercent(zoom);
                     if (zoom != 100) quickWindow->resize(quickWindow->minimumSize());
                     settle();
-                    for (auto name : {"editProxyLists", "exportWorking", "refreshProxySources", "resetProxyRanking",
+                    for (auto name : {"editProxyLists", "exportWorking", "testProxyList", "refreshProxySources", "resetProxyRanking",
                                       "removeAllProxies", "restoreProxyDefaults", "advancedProxySettings"}) {
                         auto* action = window->findChild<QQuickItem*>(QString::fromLatin1(name));
                         auto* label = action ? action->property("contentItem").value<QQuickItem*>() : nullptr;
@@ -11943,8 +11945,38 @@ int main(int argc, char* argv[])
             !proxies.data(proxies.index(0), proxies.roleNames().key("routeHealth")).toString()
                 .contains(QStringLiteral("socks5h://")))
             return fail("A local-DNS proxy appeared eligible or lacked remote DNS guidance");
+        proxies.testList();
+        if (!proxies.testing() || proxies.canEdit() || !waitForIdle(proxies) ||
+            proxies.data(proxies.index(0), proxies.roleNames().key("testResult")).toString() != QStringLiteral("—") ||
+            proxies.verifiedCount()) return fail("SmartProxy test did not skip an unsupported route");
+        proxies.testList();
+        proxies.cancelTest();
+        if (!waitForIdle(proxies) || !proxies.canEdit()) return fail("Proxy test did not cancel");
         proxies.remove(0);
         if (!waitForIdle(proxies) || proxies.rowCount()) return fail("Could not remove local-DNS proxy");
+        {
+            QTcpServer local;
+            if (!local.listen(QHostAddress::LocalHost)) return fail("Cannot start local test proxy");
+            bool connected = false;
+            QObject::connect(&local, &QTcpServer::newConnection, &local, [&] {
+                auto* socket = local.nextPendingConnection();
+                QObject::connect(socket, &QTcpSocket::readyRead, &local, [&, socket] {
+                    if (!socket->canReadLine()) return;
+                    connected = socket->readLine().startsWith("CONNECT mega.nz:443 ");
+                    socket->write("HTTP/1.1 407 Proxy Authentication Required\r\nContent-Length: 0\r\n\r\n");
+                    socket->disconnectFromHost();
+                });
+            });
+            proxies.configure(QStringLiteral("http://127.0.0.1:%1").arg(local.serverPort()), 0, 3, 45, false, false);
+            if (!waitForIdle(proxies) || proxies.rowCount() != 1) return fail("Local test proxy missing");
+            proxies.testList(2);
+            if (!waitForIdle(proxies) || !connected || proxies.testPassed() || proxies.verifiedCount() ||
+                !proxies.data(proxies.index(0), proxies.roleNames().key("testResult")).toString().contains("407"))
+                return fail("A TCP connection alone passed the MEGA proxy test");
+            proxies.remove(0);
+            if (!waitForIdle(proxies) || proxies.rowCount() || proxies.testConcurrency() != 2)
+                return fail("Proxy test settings lost");
+        }
         const QByteArray proxyFixture{"HTTPS://Example.TEST:8080\nhttps://example.test:8080\n"};
         if (!list.open(QIODevice::WriteOnly) || list.write(proxyFixture) != proxyFixture.size()) {
             return fail("Could not write the synthetic proxy list");

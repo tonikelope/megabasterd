@@ -99,6 +99,7 @@ ProxySources ProxySources::load(const QString& path)
     }
     for (const auto& address : json.value("excluded").toArray()) settings.excluded.insert(address.toString());
     settings.refreshMinutes = std::clamp(json.value("interval").toInt(60), 0, 1440);
+    settings.testConcurrency = std::clamp(json.value("testConcurrency").toInt(20), 1, 100);
     settings.connectSeconds = std::clamp(json.value("timeout").toInt(settings.connectSeconds), 3, 30);
     settings.cooldownSeconds = std::clamp(json.value("cooldown").toInt(300), 1, 3600);
     settings.random = json.value("random").toBool(true);
@@ -119,7 +120,7 @@ void ProxySources::save(const QString& path) const
     }
     const auto bytes = QJsonDocument(QJsonObject{
         {"sources", sources}, {"excluded", QJsonArray::fromStringList(excluded.values())},
-        {"interval", refreshMinutes}, {"timeout", connectSeconds}, {"cooldown", cooldownSeconds},
+        {"testConcurrency", testConcurrency}, {"interval", refreshMinutes}, {"timeout", connectSeconds}, {"cooldown", cooldownSeconds},
         {"random", random}, {"rotateAfterSuccess", rotateAfterSuccess}, {"required", required}, {"directFirst", directFirst}}).toJson(QJsonDocument::Compact);
     QSaveFile file(path);
     if (bytes.size() > limit * 2 || !file.open(QIODevice::WriteOnly)

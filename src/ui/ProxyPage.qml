@@ -343,7 +343,8 @@ ColumnLayout {
         fileMode: FileDialog.SaveFile
         defaultSuffix: "txt"
         nameFilters: ["TXT (*.txt)"]
-        onAccepted: page.proxies.exportWorking(selectedFile)
+        property bool tests: false
+        onAccepted: page.proxies.exportWorking(selectedFile, tests)
     }
 
     GridLayout {
@@ -537,7 +538,7 @@ ColumnLayout {
             colors: page.colors
             enabled: page.proxies.verifiedCount > 0 && !page.proxies.busy
             text: qsTr("Export proxies")
-            onClicked: exportDialog.open()
+            onClicked: { exportDialog.tests = false; exportDialog.open() }
         }
         AppButton {
             id: refresh
@@ -580,6 +581,43 @@ ColumnLayout {
             enabled: page.proxies.canEdit && entries.count > 0
             onClicked: confirmClear.confirm(false)
         }
+    }
+
+    RowLayout {
+        Layout.fillWidth: true
+        AppButton {
+            objectName: "testProxyList"
+            colors: page.colors
+            enabled: page.proxies.testing || (page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput)
+            text: page.proxies.testing ? qsTr("Cancel") : qsTranslate("AutomationPage", "Test") + " · mega.nz"
+            helpText: qsTr("Test SmartProxy list")
+            onClicked: page.proxies.testing ? page.proxies.cancelTest() : page.proxies.testList(Number(parallelTests.text))
+        }
+        AppTextField {
+            id: parallelTests
+            colors: page.colors
+            enabled: !page.proxies.busy
+            text: String(page.proxies.testConcurrency)
+            Layout.preferredWidth: 72
+            maximumLength: 3
+            validator: IntValidator { bottom: 1; top: 100 }
+            helpText: qsTr("Parallel tests (1–100)")
+            Accessible.name: helpText
+        }
+        AppButton {
+            colors: page.colors
+            visible: page.proxies.testPassed > 0
+            enabled: !page.proxies.busy
+            text: qsTr("Export proxies") + " ✓"
+            onClicked: { exportDialog.tests = true; exportDialog.open() }
+        }
+    }
+    Label {
+        Layout.fillWidth: true
+        visible: text.length > 0
+        wrapMode: Text.Wrap
+        text: page.proxies.testSummary
+        color: page.colors.muted
     }
 
     Label {
@@ -676,6 +714,7 @@ ColumnLayout {
                 required property int index
                 required property string proxyAddress
                 required property string credentialState
+                required property string testResult
                 required property string routeHealth
                 required property int routeRank
                 required property int routeScore
@@ -733,7 +772,7 @@ ColumnLayout {
 
                     Label {
                         Layout.fillWidth: true
-                        text: (row.quotaBlocked && row.secondsLeft ? qsTr("Quota · HTTP 509") + "  " : "") +
+                        text: (row.testResult ? row.testResult + "  " : "") + (row.quotaBlocked && row.secondsLeft ? qsTr("Quota · HTTP 509") + "  " : "") +
                             (row.secondsLeft ? Math.floor(row.secondsLeft / 60) + ":" +
                             String(row.secondsLeft % 60).padStart(2, "0") + "  /  " : "") + row.routeHealth
                         textFormat: Text.PlainText

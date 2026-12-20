@@ -17,6 +17,7 @@
 #include <functional>
 #include <memory>
 #include <vector>
+#include <stop_token>
 
 namespace mb2::desktop {
 
@@ -31,6 +32,10 @@ class ProxyController final : public QAbstractListModel {
     Q_PROPERTY(bool rotateAfterSuccess READ rotateAfterSuccess NOTIFY busyChanged)
     Q_PROPERTY(bool directFirst READ directFirst NOTIFY busyChanged)
     Q_PROPERTY(bool requiredByDefault READ requiredByDefault NOTIFY busyChanged)
+    Q_PROPERTY(int testConcurrency READ testConcurrency NOTIFY busyChanged)
+    Q_PROPERTY(int testPassed READ testPassed NOTIFY testProgress)
+    Q_PROPERTY(bool testing READ testing NOTIFY busyChanged)
+    Q_PROPERTY(QString testSummary READ testSummary NOTIFY testProgress)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
     Q_PROPERTY(bool canEdit READ canEdit NOTIFY busyChanged)
     Q_PROPERTY(bool canReload READ canReload NOTIFY busyChanged)
@@ -50,10 +55,16 @@ public:
     [[nodiscard]] int rowCount(const QModelIndex& parent = {}) const override;
     [[nodiscard]] QVariant data(const QModelIndex& index, int role) const override;
     [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
-    [[nodiscard]] bool busy() const noexcept { return busy_; }
+    [[nodiscard]] bool busy() const noexcept { return busy_ || testing(); }
+    bool testing() const noexcept { return pendingTests_ > 0; }
+    QString testSummary() const;
+    int testConcurrency() const { return options_.testConcurrency; }
+    int testPassed() const { return passed_; }
+    Q_INVOKABLE void testList(int concurrency = 20);
+    Q_INVOKABLE void cancelTest() { testStop_.request_stop(); }
     // A transfer owns its immutable snapshot. Only a catalog operation or
     // shutdown prevents publishing a replacement for future attempts.
-    [[nodiscard]] bool canReload() const noexcept { return !busy_ && !closing_; }
+    [[nodiscard]] bool canReload() const noexcept { return !busy() && !closing_; }
     [[nodiscard]] bool canEdit() const noexcept { return lock_ && canReload(); }
     [[nodiscard]] bool routingSupported() const noexcept;
     [[nodiscard]] bool routingAvailable() const;
@@ -95,9 +106,10 @@ public:
     void endRoutedDownload();
     int routedCount() const { return routesInUse_; }
     int verifiedCount() const { return verifiedCount_; }
-    Q_INVOKABLE void exportWorking(const QUrl& file);
+    Q_INVOKABLE void exportWorking(const QUrl& file, bool testOnly = false);
 
 signals:
+    void testProgress();
     void busyChanged();
     void messageChanged();
     void statisticsChanged();
@@ -134,6 +146,12 @@ private:
     int verifiedCount_ = 0;
     int routesInUse_ = 0;
     core::StopSource stop_;
+    void startNextTest();
+    std::stop_source testStop_;
+    QThreadPool probes_;
+    int nextTest_ = 0, pendingTests_ = 0, passed_ = 0, failed_ = 0, skipped_ = 0;
+    std::vector<QString> results_;
+    std::vector<bool> passedRows_;
     QThreadPool storage_;
 };
 

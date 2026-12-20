@@ -1,4 +1,9 @@
 #include "proxy_controller.hpp"
+#include "smartproxy/proxy_credentials.hpp"
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <curl/curl.h>
 #include "mega/mega_service.hpp"
 
 #include <QFile>
@@ -21,7 +26,7 @@
 namespace mb2::desktop {
 namespace {
 
-enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked };
+enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, TestResult };
 
 QString sourceFile(const std::filesystem::path& path)
 {
@@ -90,7 +95,9 @@ ProxyController::ProxyController(std::filesystem::path catalogPath, QObject* par
 ProxyController::~ProxyController()
 {
     stop_.request_stop();
+    cancelTest();
     if (rankingTimer_.isActive() || routesInUse_ || (lock_ && entries_ && !entries_->empty())) saveRanking();
+    probes_.waitForDone();
     storage_.waitForDone();
 }
 
@@ -109,6 +116,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
     case Qt::DisplayRole:
     case Address:
         return QString::fromStdString(entry.endpoint.uri());
+    case TestResult: return results_.empty() ? QString{} : results_[index.row()];
     case Score: return scores_[index.row()];
     case Priority: return data(index, Rank).toInt() * 101 - scores_[index.row()];
     case Rank: {
@@ -168,7 +176,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
 
 QHash<int, QByteArray> ProxyController::roleNames() const
 {
-    return {{Address, "proxyAddress"}, {CredentialState, "credentialState"},
+    return {{TestResult, "testResult"}, {Address, "proxyAddress"}, {CredentialState, "credentialState"},
             {Health, "routeHealth"}, {Verified, "verifiedRoute"}, {Rank, "routeRank"}, {BlockedUntil, "blockedUntil"}, {QuotaBlocked, "quotaBlocked"},
             {Score, "routeScore"}, {Priority, "routePriority"}};
 }
@@ -253,11 +261,11 @@ void ProxyController::refreshStatistics(bool resetting)
     emit statisticsChanged();
 }
 
-void ProxyController::exportWorking(const QUrl& file)
+void ProxyController::exportWorking(const QUrl& file, bool testOnly)
 {
-    if (!entries_ || busy_ || closing_ || !file.isLocalFile()) return;
+    if (!entries_ || !canReload() || !file.isLocalFile()) return;
     refreshStatistics();
-    if (!verifiedCount_) {
+    if (testOnly ? !passed_ : !verifiedCount_) {
         setMessage(tr("No working proxies to export."));
         return;
     }
@@ -267,14 +275,17 @@ void ProxyController::exportWorking(const QUrl& file)
         return;
     }
     const auto entries = entries_;
-    auto samples = samples_;
+    std::vector<bool> selected;
+    if (testOnly) selected = passedRows_;
+    else for (const auto& sample : samples_)
+        selected.push_back(sample.verified && sample.blockedUntil == smartproxy::RoutePolicy::TimePoint::min());
     busy_ = true;
     emit busyChanged();
-    storage_.start([this, entries, samples = std::move(samples), path] {
+    storage_.start([this, entries, selected = std::move(selected), path] {
         QSaveFile out(path);
         bool ok = out.open(QIODevice::WriteOnly);
-        for (std::size_t i = 0; ok && i < samples.size(); ++i) {
-            if (!samples[i].verified || samples[i].blockedUntil != smartproxy::RoutePolicy::TimePoint::min()) continue;
+        for (std::size_t i = 0; ok && i < selected.size(); ++i) {
+            if (!selected[i]) continue;
             // URI contains only the scheme, host and port. Never read the vault for exports.
             const auto uri = entries->at(i).endpoint.uri() + "\n";
             const auto length = static_cast<qint64>(uri.size());
@@ -541,16 +552,140 @@ void ProxyController::remove(int row)
     }, tr("The proxy could not be removed."));
 }
 
+namespace {
+enum class Probe { passed, failed, skipped };
+
+int stopProbe(void* context, curl_off_t, curl_off_t, curl_off_t, curl_off_t)
+{
+    return static_cast<const std::stop_token*>(context)->stop_requested() ? 1 : 0;
+}
+
+Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, std::stop_token stop, QString& reason)
+{
+    if (!entry.supportsRouting() || stop.stop_requested()) return Probe::skipped;
+    const auto auth = smartproxy::loadProxyCredentials(entry);
+    if (!auth.credentials && auth.status != smartproxy::ProxyCredentialStatus::notRequired)
+        return Probe::skipped;
+    static const auto initialized = curl_global_init(CURL_GLOBAL_DEFAULT);
+    if (initialized != CURLE_OK) return Probe::failed;
+    std::unique_ptr<CURL, decltype(&curl_easy_cleanup)> handle(curl_easy_init(), curl_easy_cleanup);
+    if (!handle) return Probe::failed;
+    const auto set = [&](CURLoption option, auto value) {
+        return curl_easy_setopt(handle.get(), option, value) == CURLE_OK;
+    };
+    // Never inherit a NO_PROXY exception or send MEGA session data to a test route.
+    const auto uri = entry.endpoint.uri();
+    if (uri.empty() || !set(CURLOPT_PROXY, uri.c_str()) || !set(CURLOPT_NOPROXY, "") ||
+        !set(CURLOPT_URL, "https://mega.nz/") || !set(CURLOPT_NOBODY, 1L) ||
+        !set(CURLOPT_NOSIGNAL, 1L) || !set(CURLOPT_TIMEOUT, static_cast<long>(seconds)) ||
+        !set(CURLOPT_XFERINFOFUNCTION, &stopProbe) || !set(CURLOPT_XFERINFODATA, &stop) ||
+        !set(CURLOPT_NOPROGRESS, 0L)) return Probe::failed;
+    if (auth.credentials) {
+        const auto username = auth.credentials->username();
+        QByteArray user(username.data(), static_cast<qsizetype>(username.size()));
+        const auto password = auth.credentials->password();
+        QByteArray secret(password.data(), static_cast<qsizetype>(password.size()));
+        const bool ok = set(CURLOPT_PROXYUSERNAME, user.constData()) &&
+                        set(CURLOPT_PROXYPASSWORD, secret.constData());
+        secret.fill(0);
+        user.fill(0);
+        if (!ok) return Probe::failed;
+    }
+    long status = 0;
+    if (stop.stop_requested()) return Probe::skipped;
+    const auto result = curl_easy_perform(handle.get());
+    curl_easy_getinfo(handle.get(), CURLINFO_RESPONSE_CODE, &status);
+    if (result == CURLE_OK && status >= 200 && status < 400) return Probe::passed;
+    if (!status) curl_easy_getinfo(handle.get(), CURLINFO_HTTP_CONNECTCODE, &status);
+    reason = status >= 400 ? QStringLiteral("HTTP %1").arg(status)
+                           : QStringLiteral("cURL %1").arg(static_cast<int>(result));
+    return Probe::failed;
+}
+} // namespace
+
+QString ProxyController::testSummary() const
+{
+    if (results_.empty()) return {};
+    return QStringLiteral("mega.nz  %1/%2   ✓ %3   ✗ %4   — %5")
+        .arg(passed_ + failed_ + skipped_).arg(rowCount()).arg(passed_).arg(failed_).arg(skipped_);
+}
+
+void ProxyController::testList(int concurrency)
+{
+    if (!canEdit() || !rowCount()) return;
+    concurrency = std::clamp(concurrency, 1, 100);
+    if (concurrency != options_.testConcurrency) {
+        auto updated = options_;
+        updated.testConcurrency = concurrency;
+        try {
+            updated.save(sourceFile(path_));
+            options_ = std::move(updated);
+        } catch (const std::exception&) {
+            setMessage(tr("Could not save the proxy list."));
+            return;
+        }
+    }
+    probes_.setMaxThreadCount(concurrency);
+    passedRows_.assign(entries_->size(), false);
+    testStop_ = {};
+    results_.assign(entries_->size(), {});
+    nextTest_ = passed_ = failed_ = skipped_ = 0;
+    for (int i = 0; i < probes_.maxThreadCount(); ++i) startNextTest();
+    emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
+    emit busyChanged();
+    emit testProgress();
+}
+
+void ProxyController::startNextTest()
+{
+    if (nextTest_ >= rowCount() || testStop_.stop_requested()) return;
+    ++pendingTests_;
+    probes_.start([this, entries = entries_, row = nextTest_++, seconds = timeout(), token = testStop_.get_token()] {
+        const auto started = std::chrono::steady_clock::now();
+        QString reason;
+        auto result = Probe::failed;
+        try {
+            result = checkMega(entries->at(row), seconds, token, reason);
+        } catch (const std::exception&) {
+            // Keep individual route failures isolated and never log credentials.
+        }
+        const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::steady_clock::now() - started).count();
+        QMetaObject::invokeMethod(this, [this, row, result, reason, elapsed] {
+            --pendingTests_;
+            if (!testStop_.stop_requested()) {
+                switch (result) {
+                case Probe::passed:
+                    results_[row] = QStringLiteral("✓ %1 ms").arg(elapsed);
+                    passedRows_[row] = true;
+                    ++passed_;
+                    break;
+                case Probe::failed:
+                    results_[row] = QStringLiteral("✗ %1 %2 ms").arg(reason).arg(elapsed);
+                    ++failed_;
+                    break;
+                case Probe::skipped: results_[row] = QStringLiteral("—"); ++skipped_; break;
+                }
+                startNextTest();
+                emit dataChanged(index(row), index(row), {TestResult});
+            }
+            emit testProgress();
+            if (!testing()) emit busyChanged();
+        }, Qt::QueuedConnection);
+    });
+}
+
 void ProxyController::requestShutdown()
 {
     autoRefresh_.stop();
     closing_ = true;
     stop_.request_stop();
+    cancelTest();
 }
 
 void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QString errorMessage)
 {
-    if (busy_ || closing_) {
+    if (!canReload()) {
         return;
     }
     busy_ = true;
@@ -589,6 +724,10 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
                     } else if (!entry.statistics) entry.statistics = std::make_shared<smartproxy::RouteStatistics>();
                 }
                 beginResetModel();
+                results_.clear();
+                passedRows_.clear();
+                passed_ = failed_ = skipped_ = 0;
+                emit testProgress();
                 entries_ = std::make_shared<const std::vector<smartproxy::CatalogEntry>>(std::move(result->entries));
                 samples_.assign(entries_->size(), {});
                 scores_.assign(entries_->size(), 0);
