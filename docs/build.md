@@ -4,13 +4,13 @@
 
 ## Windows x64 portable build
 
-Start with the [Windows prerequisites and clone instructions](desktop-build.md#build-on-windows). Run the following in a **new PowerShell window** at the repository root. This command produces the portable Windows release. For the per-user setup executable, follow [Optional Windows installer](desktop-build.md#optional-windows-installer).
+Start with the [Windows build guide](desktop-build.md#build-on-windows). Run the following in a regular PowerShell window at the repository root. This command produces the portable Windows release. For the per-user setup executable, follow [Optional Windows installer](desktop-build.md#optional-windows-installer).
 
 ```powershell
 .\build-windows.cmd
 ```
 
-[build-windows.cmd](../build-windows.cmd) finds the x64 Visual Studio developer environment with vswhere. It selects the bundled CMake and Ninja, and runs [build.py](../scripts/windows/build.py). It only changes the environment of the build process. You can run it from a normal terminal without an administrator shell or a PowerShell execution policy change.
+[build-windows.cmd](../build-windows.cmd) finds the x64 Visual Studio developer environment with vswhere. It selects the bundled CMake and Ninja, and runs [build.py](../scripts/windows/build.py). The [PowerShell bootstrap](../scripts/windows/bootstrap.ps1) installs missing tools via WinGet and can complete an existing Build Tools workload. Installers may request elevation. The launcher sets the execution policy and compiler environment for this process only.
 
 ### What gets installed
 
@@ -63,7 +63,7 @@ Treat any nonzero exit as a failure. Files from an earlier successful build can 
 
 ## Linux x64 desktop
 
-Start with the [Ubuntu desktop build prerequisites and commands](desktop-build.md#build-on-linux). Run [build-linux.sh](../build-linux.sh) at the repository root as an unprivileged user. The script uses a native x86-64 compiler, the Release CMake preset and the x64-linux-dynamic vcpkg triplet. Keep the checkout and working directory at stable paths. Git, CMake, Qt and vcpkg store absolute paths in their build trees.
+Start with the [Ubuntu desktop build guide](desktop-build.md#build-on-linux). Run [build-linux.sh](../build-linux.sh) at the repository root as an unprivileged user. On Ubuntu 24.04 the script checks dpkg and uses sudo for APT only when dependencies are missing. The script uses a native x86-64 compiler, the Release CMake preset and the x64-linux-dynamic vcpkg triplet. Keep the checkout and working directory at stable paths. Git, CMake, Qt and vcpkg store absolute paths in their build trees.
 
 ### What gets installed
 

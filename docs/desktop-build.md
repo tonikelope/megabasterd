@@ -18,43 +18,29 @@
 | [ARM64 Docker package on Linux x64](docker.md#build-the-arm64-docker-package-from-source) | `bash docker/build-arm64.sh /absolute/path/to/Linux-x64.zip` | `docker/dist/` |
 | [macOS on Apple Silicon or Intel](#build-on-macos) | `bash build-macos.sh` | `out/macos-arm64/` or `out/macos-x86_64/` |
 
-The examples build the default branch. To reproduce a release, add `--branch <tag>` after `git clone`, replacing `<tag>` with the exact release tag. In an existing clone, check `git status` and `git rev-parse HEAD` before building. For a desktop source ZIP, extract it and start in the directory containing `vcpkg.json`. Skip the clone and directory change. The ARM64 Docker build requires a Git clone.
+[Download the source ZIP](https://github.com/tonikelope/megabasterd/archive/refs/heads/master.zip), extract it and open a terminal in the folder containing `vcpkg.json`. An existing clone works too. To reproduce a release, use its source archive or check out its exact tag. The separate ARM64 Docker build requires a Git clone.
 
-The scripts fetch Qt, the patched MEGA SDK and [FFmpeg and FFprobe](../scripts/prepare_video.py). Git is required even with a source ZIP. Keep the build directory to reuse dependencies. No Java installation is required.
+The native scripts install missing host tools on the supported systems, then fetch Qt, the patched MEGA SDK and [FFmpeg and FFprobe](../scripts/prepare_video.py). Stay nearby for package manager, license and administrator prompts on the first run. Installed system packages remain available after the build. Keep the output directory to reuse downloaded dependencies. No Java installation is required.
 
 ## Build on Windows
 
-The same local command builds the desktop app, runs the test suite, checks the portable executable in each language and produces the ZIP. Use a regular Windows x64 desktop session with internet access for the first build. The tests use local fixtures and temporary profiles. They require no MEGA account or transfer quota.
+### 1. Build and test
 
-### 1. Install the tools once
-
-| Install | Choose in the installer |
-| :--- | :--- |
-| [Git for Windows](https://gitforwindows.org/) | Install the x64 edition. Allow Git from the command line. Sign in with an account that can clone this repository when prompted. |
-| [Python for Windows](https://www.python.org/downloads/windows/) | Use **Python 3.12 x64** with **pip**, **venv** and the **Python launcher**. Enable **Add python.exe to PATH**. |
-| [Visual Studio 2026 or Build Tools](https://visualstudio.microsoft.com/downloads/) | Select **Desktop development with C++**. Include **MSVC x64/x86 build tools**, **Windows 11 SDK** and **C++ CMake tools for Windows**. The CMake component includes Ninja. |
-
-CMake downloads the pinned WebView2 SDK from NuGet and verifies its SHA-512 digest. The EXE uses the installed WebView2 Runtime for MEGA’s web pages. If the runtime is unavailable, you can open the same page in the system browser.
-
-Open a **new PowerShell window** after installation. No separate Qt, MEGA SDK, MEGAcmd or vcpkg setup is needed.
-
-### 2. Clone and build
-
-Start in a short, writable local path. Use a new directory for the clone and close any running copy from the tray before replacing the launcher. The script requires CMake 3.25 or newer and the MSVC x64 redistributable files supplied by the C++ workload.
+Use a normal x64 Windows desktop session and a short writable source path. Close any running copy from the tray before replacing the launcher. From PowerShell run
 
 ```powershell
-git clone https://github.com/tonikelope/megabasterd.git
-if ($LASTEXITCODE -ne 0) { throw "Clone failed" }
-Set-Location -LiteralPath .\megabasterd -ErrorAction Stop
 .\build-windows.cmd
-if ($LASTEXITCODE -ne 0) { throw "Build failed. Check the first error above." }
 ```
 
-Already cloned? Run **`.\build-windows.cmd`** from the repository root. The script sets up the x64 compiler, installs the Python test tools in a private environment, downloads Qt 6.10.1 and the [pinned SDK and vcpkg revisions](../cmake/DependencyRevisions.cmake), applies the desktop patches and builds Release with Ninja. Keep the first build running while vcpkg compiles its dependencies.
+The script uses existing tools when available. It uses [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) to install missing Git, Python 3.12 x64 and Visual Studio Build Tools with the C++ workload, Windows SDK, CMake and Ninja. It can add the workload to an existing Build Tools installation. If WinGet is unavailable, install or update Microsoft App Installer. Approve installer prompts and rerun the same command after any required restart.
+
+CMake downloads the pinned WebView2 SDK from NuGet and verifies its SHA-512 digest. The app can open MEGA pages in the system browser if the WebView2 Runtime is unavailable.
+
+The script sets up the x64 compiler, installs the Python test tools in a private environment, downloads Qt 6.10.1 and the [pinned SDK and vcpkg revisions](../cmake/DependencyRevisions.cmake), applies the desktop patches and builds Release with Ninja. Keep the first build running while vcpkg compiles its dependencies.
 
 ### Optional Windows installer
 
-To build the portable files and installer together, install [Inno Setup 6.7.3](https://jrsoftware.org/isdl.php) and run the following from the repository root. The build looks for `ISCC.exe` on PATH and in the default per-user and machine-wide Inno Setup 6 directories.
+To build the portable files and installer together, run the command below. Only this option installs [Inno Setup 6](https://jrsoftware.org/isdl.php) if needed. If you supply a portable `ISCC.exe` on PATH, use version 6.7 or later.
 
 ```powershell
 .\build-windows.cmd --installer
@@ -63,7 +49,7 @@ if ($LASTEXITCODE -ne 0) { throw "Windows packaging failed" }
 
 The additional files are `out\windows\MegaBasterd2-<version>-Windows-x64-Setup.exe` and its `.exe.sha256` checksum. Setup installs the extracted runtime under `%LOCALAPPDATA%\Programs\MegaBasterd2` and registers an uninstaller. Removing the application preserves the user profile. The portable ZIP needs no installer.
 
-### 3. Run the portable Windows app
+### 2. Run the portable Windows app
 
 Open **`out\windows`**. The default portable build writes three files.
 
@@ -108,42 +94,23 @@ The work directory must be writable and dedicated to this checkout. Only use the
 
 This section builds the native **x86-64 desktop application**. For ARM64, see [the Docker cross-build](docker.md#build-the-arm64-docker-package-from-source). These commands target Ubuntu 24.04 LTS with GCC 13 and Python 3.12. The build was exercised on Ubuntu under WSL2. Graphical startup checks use Qt’s offscreen plugin. A normal desktop session is needed to use the application.
 
-### 1. Install the system packages once
+### 1. Build and test
 
-Install these packages in an Ubuntu terminal. Run the build itself as your regular user.
+Use a regular user account and a short writable path without spaces on a native Linux filesystem. In WSL, extract the source inside Ubuntu, away from the Windows mount.
 
 ```bash
-sudo apt update &&
-sudo apt install -y \
-  build-essential git curl ca-certificates zip unzip tar xz-utils python3 \
-  python3-venv pkg-config autoconf automake autoconf-archive libtool \
-  libtool-bin autopoint gettext bison flex gperf libsecret-1-dev libgl-dev \
-  libopengl-dev libegl-dev libglu1-mesa-dev libfontconfig1-dev \
-  libxkbcommon-dev libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
-  libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libxcb-image0 \
-  libxcb-render-util0 libxi-dev libxrender-dev libxext-dev libx11-dev \
-  libwayland-client0 libwayland-cursor0 libwayland-egl1 libdbus-1-3 \
-  libssl-dev libgl1 libglx0 libgtk-3-0t64 libgssapi-krb5-2 libx11-xcb1 libxcb-randr0 libxcb-shm0 libxcb-sync1 \
-  libxcb-xfixes0 libxcb-render0 fonts-dejavu-core libasound2t64 libpulse0 libva-drm2
+bash build-linux.sh
 ```
+
+On Ubuntu 24.04 x64 the script checks the [system package list](../build-linux.sh) and uses `sudo apt-get` only when packages are missing. Review the list printed before the password prompt. Compilation and tests run as your regular user. Other distributions need equivalent packages supplied separately.
+
+The [Linux build script](../build-linux.sh) creates an isolated Python environment and installs CMake 3.31.6, Ninja 1.13.2, aqtinstall 3.3.0 and PyCryptodome 3.23.0. It downloads the Qt 6.10.1 GCC kit with ICU, X11 and Wayland plugins, checks out the [pinned SDK and vcpkg](../cmake/DependencyRevisions.cmake), applies SDK patches 0002–0013, builds Release, runs local tests and creates a ZIP. It checks every language and reads video metadata from the extracted package. No MEGA account or transfer quota is required. Allow extra time and disk space on the first run.
+
+### 2. Run the Linux desktop app
 
 For embedded MEGA pages, install the optional WebKitGTK 4.1 runtime (libwebkit2gtk-4.1-0 on Ubuntu). The system browser remains available without it.
 
 For persistent accounts and queued links, use an unlocked Secret Service keyring. On a minimal Ubuntu desktop without a provider, install `gnome-keyring` and sign out and back in. The development libraries alone do not provide a running keyring. Keep your regular desktop login and keyring available when restarting the app.
-
-### 2. Clone and build
-
-Start in a new, writable directory on a native Linux filesystem. Use a short path without spaces for the build tools. In WSL, choose a directory inside the distribution to keep the compiler and dependencies off the Windows mount.
-
-```bash
-git clone https://github.com/tonikelope/megabasterd.git &&
-cd megabasterd &&
-bash build-linux.sh
-```
-
-If you already have the source, run **`bash build-linux.sh`** at its root. The [Linux build script](../build-linux.sh) creates an isolated Python environment and installs CMake 3.31.6, Ninja 1.13.2, aqtinstall 3.3.0 and PyCryptodome 3.23.0. It downloads the Qt 6.10.1 GCC kit with ICU, X11 and Wayland plugins, checks out the [pinned SDK and vcpkg](../cmake/DependencyRevisions.cmake), applies SDK patches 0002–0013, builds Release, runs local tests and creates a ZIP. It checks every language and reads video metadata from the extracted package. No MEGA account or transfer quota is required. Allow extra time and disk space on the first run.
-
-### 3. Run the Linux desktop app
 
 On a graphical desktop, extract the ZIP into a new folder and run `bin/megabasterd2` inside the extracted application folder. Keep the directory structure intact.
 

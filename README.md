@@ -20,19 +20,19 @@
 
 <div align="justify">
 
-Start with the guide for your build machine. Each desktop guide covers installing the tools, cloning the repository, building the app and checking the package. The first build downloads dependencies. You do not need a MEGA account.
+[Download the source ZIP](https://github.com/tonikelope/megabasterd/archive/refs/heads/master.zip) or use your clone. Run the command for your system from the extracted source folder. The desktop scripts install missing tools, build, run local tests and verify the package. The first build downloads dependencies. You do not need a MEGA account.
 
 ### Windows x64
 
 [Build the portable ZIP and optional installer on Windows](docs/desktop-build.md#build-on-windows)
 
-Use Git, Python 3.12 x64 and Visual Studio 2026 or Build Tools with Desktop development with C++. Install Inno Setup 6.7.3 only if you want the installer. Packages go to `out/windows/`.
+Run `.\build-windows.cmd`. Add `--installer` for the setup EXE. WinGet installs missing prerequisites and may prompt for approval. Packages go to `out/windows/`.
 
 ### Linux x64
 
-[Install the Ubuntu 24.04 dependencies, build and verify the ZIP](docs/desktop-build.md#build-on-linux)
+[Build and verify the ZIP on Ubuntu 24.04](docs/desktop-build.md#build-on-linux)
 
-Install the system packages first, then build as your regular user. The ZIP and its SHA-256 checksum go to `out/linux/`.
+Run `bash build-linux.sh` as your regular user. On Ubuntu 24.04 the script uses sudo to install missing packages. The ZIP and its SHA-256 checksum go to `out/linux/`.
 
 ### Linux ARM64 for Docker
 

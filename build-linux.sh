@@ -9,7 +9,38 @@ work=${MB2_WORK_DIR:-"$root/out/linux"}
 jobs=${MB2_JOBS:-4}
 vault=${MB2_TEST_NATIVE_CREDENTIAL_VAULT:-OFF}
 [[ $jobs =~ ^[1-9][0-9]*$ && $vault =~ ^(ON|OFF)$ ]] || { echo "Invalid job count or vault option." >&2; exit 1; }
-for tool in git python3 g++ pkg-config autoconf automake libtoolize curl unzip zip readelf ldd; do
+# Only manage system packages on the supported desktop build host.
+if [[ -r /etc/os-release ]]; then
+    . /etc/os-release
+    if [[ ${ID:-} == ubuntu && ${VERSION_ID:-} == 24.04 ]]; then
+        packages=(
+            build-essential git curl ca-certificates zip unzip tar xz-utils python3
+            python3-venv pkg-config autoconf automake autoconf-archive libtool
+            libtool-bin autopoint gettext bison flex gperf libsecret-1-dev libgl-dev
+            libopengl-dev libegl-dev libglu1-mesa-dev libfontconfig1-dev
+            libxkbcommon-dev libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4
+            libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libxcb-image0
+            libxcb-render-util0 libxi-dev libxrender-dev libxext-dev libx11-dev
+            libwayland-client0 libwayland-cursor0 libwayland-egl1 libdbus-1-3
+            libssl-dev libgl1 libglx0 libgtk-3-0t64 libgssapi-krb5-2 libx11-xcb1 libxcb-randr0 libxcb-shm0 libxcb-sync1
+            libxcb-xfixes0 libxcb-render0 fonts-dejavu-core libasound2t64 libpulse0 libva-drm2 nasm
+        )
+        missing=()
+        for package in "${packages[@]}"; do
+            [[ $(dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null) == installed ]] || missing+=("$package")
+        done
+        if (( ${#missing[@]} )); then
+            echo "Installing missing Ubuntu build dependencies: ${missing[*]}"
+            if (( EUID == 0 )); then
+                echo "Run the desktop build as a regular user with sudo access." >&2
+                exit 1
+            fi
+            sudo apt-get update
+            sudo apt-get install -y --no-remove "${missing[@]}"
+        fi
+    fi
+fi
+for tool in git python3 g++ pkg-config autoconf automake libtoolize curl unzip zip readelf ldd nasm; do
     command -v "$tool" >/dev/null || { echo "Missing $tool. See docs/build.md." >&2; exit 1; }
 done
 mkdir -p "$work"
