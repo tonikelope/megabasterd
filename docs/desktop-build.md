@@ -94,7 +94,7 @@ The work directory must be writable and dedicated to this checkout. Only use the
 
 ## Build on Linux
 
-This section builds the native **x86-64 desktop application**. For ARM64, see [the Docker cross-build](docker.md#build-the-arm64-docker-package-from-source). These commands target Ubuntu 24.04 LTS with GCC 13 and Python 3.12. The build was exercised on Ubuntu under WSL2. Graphical startup checks use Qt’s offscreen plugin. A normal desktop session is needed to use the application.
+This section builds the native **x86-64 desktop application**. For ARM64, see [the Docker cross-build](docker.md#build-the-arm64-docker-package-from-source). These commands target Ubuntu 24.04 LTS with GCC 13 and Python 3.12. The build was tested from a clean Ubuntu 24.04 container under WSL2. A minimal image needs a regular user with sudo access to APT. Docker is optional for native desktop builds. Graphical startup checks use Qt’s offscreen plugin. A normal desktop session is needed to use the application.
 
 ### 1. Build and test
 
@@ -107,6 +107,19 @@ bash build-linux.sh
 On Ubuntu 24.04 x64 the script checks the [system package list](../build-linux.sh) and uses `sudo apt-get` only when packages are missing. Review the list printed before the password prompt. Compilation and tests run as your regular user. Other distributions need equivalent packages supplied separately.
 
 The [Linux build script](../build-linux.sh) creates an isolated Python environment and installs CMake 3.31.6, Ninja 1.13.2, aqtinstall 3.3.0 and PyCryptodome 3.23.0. It downloads the Qt 6.10.1 GCC kit with ICU, X11 and Wayland plugins, checks out the [pinned SDK and vcpkg](../cmake/DependencyRevisions.cmake), applies SDK patches 0002–0013, builds Release, runs local tests and creates a ZIP. It checks every language and reads video metadata from the extracted package. No MEGA account or transfer quota is required. Allow extra time and disk space on the first run.
+
+### Compare a local Linux build with a release
+
+Use the same application version and architecture. Verify the downloaded ZIP against the SHA-256 digest on GitHub and the local ZIP against its own checksum. A rebuild can have a different hash because archive timestamps, file permissions, build paths and compiled code can vary. The checksums verify each archive independently.
+
+To compare the file lists in Bash, set `release` and `local_zip` to the two ZIP paths. The following commands check both archives before comparing the sorted paths, including duplicate entries.
+
+```bash
+unzip -tq "$release" && unzip -tq "$local_zip" &&
+  diff -u <(unzip -Z1 "$release" | LC_ALL=C sort) <(unzip -Z1 "$local_zip" | LC_ALL=C sort)
+```
+
+A successful diff with no output means the paths match. For changed binaries, extract the archives into separate directories and compare `readelf -dW` for dependencies and runtime paths and `readelf --dyn-syms -W` for imported and exported symbols. Matching lists alone cannot establish identical behavior. Check the build's CTest results and the startup checks on the extracted package too.
 
 ### 2. Run the Linux desktop app
 
