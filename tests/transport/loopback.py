@@ -6,6 +6,7 @@ from collections.abc import Callable
 from contextlib import suppress
 from dataclasses import dataclass, field
 import hmac
+import os
 from pathlib import Path
 import ssl
 import subprocess
@@ -27,6 +28,8 @@ def tls_context(openssl: str, folder: Path, *, name: str = "origin",
             "-days", "1", "-subj", "/CN=MegaBasterd 2 loopback fixture",
             "-addext", f"subjectAltName={san}", "-keyout", str(key), "-out", str(cert),
         ],
+        # Keep the system openssl CLI paired with its own libcrypto during Linux builds.
+        env={k: v for k, v in os.environ.items() if k != 'LD_LIBRARY_PATH'},
         check=True,
         capture_output=True,
         timeout=15,
