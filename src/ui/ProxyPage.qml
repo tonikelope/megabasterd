@@ -12,6 +12,7 @@ ColumnLayout {
     required property var proxies
     required property var preferences
     required property string publicQuotaTime
+    readonly property int sourceCount: proxies.sources ? proxies.sources.split("\n").length : 0
     signal requestDefaults()
     spacing: 12
 
@@ -27,28 +28,86 @@ ColumnLayout {
         font.family: page.fontFamily
         font.pixelSize: 15
         background: Rectangle { radius: 15; color: page.colors.surface; border.color: page.colors.line }
+        property bool editingSources: false
+        readonly property bool remote: editingSources || mode.currentIndex === 2
+        readonly property bool fileModeSelected: !editingSources && mode.currentIndex === 3
+        readonly property bool single: !editingSources && mode.currentIndex === 0
         onAboutToShow: {
-            addresses.text = page.proxies.sources
+            mode.currentIndex = 0
+            protocol.currentIndex = 0
+            feeds.text = editingSources ? page.proxies.sources.replace(/^#/gm, "") : ""
+            invalidSource.visible = false
         }
-        onClosed: addresses.clear()
+        onClosed: {
+            host.clear()
+            port.clear()
+            username.clear()
+            password.clear()
+            addresses.clear()
+            feeds.clear()
+        }
 
         contentItem: ColumnLayout {
             spacing: setup.parent.height < 625 ? 5 : 10
-            GridLayout {
+            Label {
                 Layout.fillWidth: true
-                columns: setup.availableWidth < 420 ? 1 : 2
-                Label {
+                text: setup.editingSources ? qsTr("Edit remote proxy lists") : qsTr("Add proxies")
+                color: page.colors.text
+                font.pixelSize: 21
+                font.weight: Font.DemiBold
+                wrapMode: Text.Wrap
+            }
+            AppComboBox {
+                id: mode
+                objectName: "proxyInputMode"
+                visible: !setup.editingSources
+                Layout.fillWidth: true
+                colors: page.colors
+                zoom: 1
+                model: [qsTr("Single proxy"), qsTr("Paste proxies"), qsTr("Remote lists") + " (HTTPS)", qsTranslate("Main", "Import TXT…")]
+                onActivated: {
+                    invalidSource.visible = false
+                    password.clear()
+                }
+            }
+            RowLayout {
+                visible: !setup.remote
+                Layout.fillWidth: true
+                AppComboBox {
+                    id: protocol
+                    visible: !setup.fileModeSelected
+                    objectName: "proxyProtocol"
+                    colors: page.colors
+                    zoom: 1
+                    model: ["HTTP", "HTTPS", "SOCKS5", "SOCKS4a"]
+                    readonly property string scheme: ["http", "https", "socks5h", "socks4a"][currentIndex] || ""
+                    Layout.preferredWidth: 130
+                    onActivated: { password.clear(); invalidSource.visible = false }
+                }
+                AppTextField {
+                    id: host
+                    objectName: "proxyHost"
+                    visible: setup.single
+                    colors: page.colors
                     Layout.fillWidth: true
-                    text: qsTr("Add proxies")
-                    color: page.colors.text
-                    font.pixelSize: 21
-                    font.weight: Font.DemiBold
-                    wrapMode: Text.Wrap
+                    Layout.minimumWidth: 0
+                    placeholderText: qsTranslate("Main", "Server / IP")
+                }
+                AppTextField {
+                    id: port
+                    objectName: "proxyPort"
+                    visible: setup.single
+                    colors: page.colors
+                    Layout.preferredWidth: 95
+                    placeholderText: qsTranslate("Main", "Port")
+                    validator: IntValidator { bottom: 1; top: 65535 }
+                    maximumLength: 5
                 }
                 AppButton {
-                    id: importList
-                    Layout.maximumWidth: setup.availableWidth
                     objectName: "importProxyList"
+                    visible: setup.fileModeSelected
+                    Layout.fillWidth: true
+                    centerIcon: true
                     colors: page.colors
                     symbol: "document"
                     enabled: page.proxies.canEdit
@@ -57,25 +116,69 @@ ColumnLayout {
                     onClicked: importDialog.open()
                 }
             }
+            RowLayout {
+                visible: setup.single
+                Layout.fillWidth: true
+                AppTextField {
+                    id: username
+                    colors: page.colors
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    placeholderText: qsTranslate("Main", "User (optional)")
+                }
+                AppTextField {
+                    id: password
+                    colors: page.colors
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    visible: protocol.scheme !== "socks4a"
+                    echoMode: TextInput.Password
+                    placeholderText: qsTranslate("Main", "Password")
+                }
+            }
             Label {
+                visible: !setup.single && !setup.fileModeSelected
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
                 color: page.colors.muted
-                font.pixelSize: 13
-                text: qsTr("Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.")
+                text: setup.editingSources ? qsTr("Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.")
+                    : qsTr("New entries only, one per line. Existing proxies and lists are kept.")
             }
             ScrollView {
-                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+                visible: !setup.single && !setup.remote && !setup.fileModeSelected
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(360, Math.max(65, setup.parent.height - 300))
+                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 350))
                 clip: true
                 AppTextArea {
                     id: addresses
                     objectName: "smartProxySources"
                     colors: page.colors
                     font.pixelSize: 14
-                    placeholderText: "#https://example.org/proxies.txt\n127.0.0.1:8080\n*127.0.0.1:1080"
+                    placeholderText: "127.0.0.1:8080\n192.0.2.1:1080"
                 }
+            }
+            ScrollView {
+                visible: setup.remote
+                Layout.fillWidth: true
+                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 320))
+                clip: true
+                AppTextArea {
+                    id: feeds
+                    objectName: "smartProxyFeedUrls"
+                    colors: page.colors
+                    font.pixelSize: 14
+                    placeholderText: "https://example.org/proxies.txt"
+                    onTextChanged: invalidSource.visible = false
+                }
+            }
+            Label {
+                id: invalidSource
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                visible: false
+                color: page.colors.attention
+                text: setup.remote ? qsTranslate("mb2::desktop::ProxyController", "Could not update the proxy lists.") + " / https://example.org/proxies.txt"
+                                   : qsTranslate("Main", "Check the profile, credentials and credential store.")
             }
             RowLayout {
                 Layout.alignment: Qt.AlignRight
@@ -87,14 +190,17 @@ ColumnLayout {
                 AppButton {
                     colors: page.colors
                     primary: true
-                    enabled: page.proxies.canEdit && addresses.length <= 8388608
+                    enabled: page.proxies.canEdit && (setup.single ? host.text.trim().length > 0 && port.acceptableInput
+                        : setup.remote ? setup.editingSources || feeds.text.trim().length > 0 : addresses.text.trim().length > 0)
                     objectName: "saveProxyList"
-                    text: qsTr("Save and refresh")
+                    visible: !setup.fileModeSelected
+                    text: setup.remote ? qsTr("Save and refresh") : qsTranslate("CommonActions", "Save")
                     onClicked: {
-                        page.proxies.configure(addresses.text, page.proxies.interval, page.proxies.timeout,
-                            page.proxies.cooldown, page.proxies.randomOrder, page.proxies.requiredByDefault,
-                            page.proxies.rotateAfterSuccess)
-                        setup.close()
+                        const ok = setup.remote ? page.proxies.saveSources(feeds.text, setup.editingSources)
+                            : setup.single ? page.proxies.addAddresses(host.text, protocol.scheme, username.text, password.text, Number(port.text))
+                            : page.proxies.addAddresses(addresses.text, protocol.scheme, "", "", 0)
+                        if (ok) setup.close()
+                        else invalidSource.visible = true
                     }
                 }
             }
@@ -334,7 +440,7 @@ ColumnLayout {
         title: qsTr("Import authorized proxy list")
         nameFilters: ["TXT (*.txt)", "* (*)"]
         fileMode: FileDialog.OpenFile
-        onAccepted: page.proxies.importFile(selectedFile)
+        onAccepted: { setup.close(); page.proxies.importFile(selectedFile) }
     }
 
     FileDialog {
@@ -343,8 +449,15 @@ ColumnLayout {
         fileMode: FileDialog.SaveFile
         defaultSuffix: "txt"
         nameFilters: ["TXT (*.txt)"]
-        property bool tests: false
-        onAccepted: page.proxies.exportWorking(selectedFile, tests)
+        property string scope: "all"
+        function choose(selection) {
+            scope = selection
+            open()
+        }
+        onAccepted: {
+            if (scope === "all") page.proxies.exportAll(selectedFile)
+            else page.proxies.exportWorking(selectedFile, scope === "passed")
+        }
     }
 
     GridLayout {
@@ -499,147 +612,217 @@ ColumnLayout {
     }
 
     GridLayout {
+        id: proxyTools
         Layout.fillWidth: true
-        readonly property int buttonWidth: Math.ceil(Math.max(editLists.implicitWidth, exportButton.implicitWidth,
-                                                               refresh.implicitWidth, resetRanking.implicitWidth,
-                                                               removeAll.implicitWidth)) + 6
-        readonly property real rowWidth: editLists.implicitWidth + exportButton.implicitWidth + refresh.implicitWidth
-                                         + resetRanking.implicitWidth + removeAll.implicitWidth + 4 * columnSpacing + 30
-        columns: page.width >= rowWidth ? 5 :
-                 page.width >= 3 * buttonWidth + 2 * columnSpacing ? 3 :
-                 page.width >= 2 * buttonWidth + columnSpacing ? 2 : 1
-        columnSpacing: 8
-        rowSpacing: 8
-        Layout.maximumWidth: buttonWidth * columns + (columns - 1) * columnSpacing
-        uniformCellWidths: columns !== 5 || page.width >= Layout.maximumWidth
+        Layout.minimumWidth: 0
+        columnSpacing: 16
+        rowSpacing: 10
+        columns: page.width >= actions.buttonWidth + testPanel.preferred + columnSpacing ? 2 : 1
 
-        AppButton {
-            id: editLists
+        GridLayout {
+            id: actions
             Layout.fillWidth: true
-            centerIcon: true
-            Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
-            Layout.maximumWidth: page.width
-            objectName: "editProxyLists"
-            helpText: qsTr("Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.").replace(/\. /g, ".\n")
-            colors: page.colors
-            enabled: page.proxies.canEdit
-            text: qsTr("Add proxies")
-            onClicked: setup.open()
+            Layout.preferredWidth: available
+            Layout.minimumWidth: 0
+            Layout.alignment: Qt.AlignTop
+            readonly property real buttonWidth: Math.max(editLists.implicitWidth, exportButton.implicitWidth,
+                exportVerified.implicitWidth, editFeeds.implicitWidth, resetRanking.implicitWidth,
+                removeAll.implicitWidth) + 6
+            readonly property real available: page.width - (proxyTools.columns === 2 ? testPanel.preferred + proxyTools.columnSpacing : 0)
+            columns: available >= 2 * buttonWidth + columnSpacing ? 2 : 1
+            uniformCellWidths: true
+            columnSpacing: 8
+            rowSpacing: 8
+
+            AppButton {
+                id: editLists
+                Layout.fillWidth: true
+                centerIcon: true
+                Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+                Layout.maximumWidth: page.width
+                objectName: "editProxyLists"
+                helpText: qsTr("New entries only, one per line. Existing proxies and lists are kept.").replace(/\. /g, ".\n")
+                colors: page.colors
+                enabled: page.proxies.canEdit
+                text: qsTr("Add proxies")
+                onClicked: { setup.editingSources = false; setup.open() }
+            }
+            AppButton {
+                id: exportButton
+                Layout.fillWidth: true
+                centerIcon: true
+                objectName: "exportAllProxies"
+                helpText: text + " / TXT (" + entries.count + ")"
+                Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+                Layout.maximumWidth: page.width
+                symbol: "upload"
+                colors: page.colors
+                enabled: entries.count > 0 && page.proxies.canExport
+                text: qsTr("Export all proxies")
+                onClicked: exportDialog.choose("all")
+            }
+            AppButton {
+                id: editFeeds
+                helpText: qsTr("Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.")
+                objectName: "editProxySources"
+                Layout.fillWidth: true
+                centerIcon: true
+                Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+                Layout.maximumWidth: page.width
+                colors: page.colors
+                enabled: page.proxies.canEdit
+                text: qsTr("Edit remote proxy lists")
+                onClicked: { setup.editingSources = true; setup.open() }
+            }
+            AppButton {
+                id: exportVerified
+                objectName: "exportWorking"
+                Layout.fillWidth: true
+                Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+                Layout.maximumWidth: page.width
+                colors: page.colors
+                centerIcon: true
+                symbol: "upload"
+                text: qsTr("Export working proxies")
+                helpText: qsTr("Export working proxies without credentials.")
+                enabled: page.proxies.verifiedCount > 0 && page.proxies.canExport
+                onClicked: exportDialog.choose("working")
+            }
+            AppButton {
+                id: resetRanking
+                helpText: qsTr("Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.")
+                objectName: "resetProxyRanking"
+                Layout.fillWidth: true
+                Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+                Layout.maximumWidth: page.width
+                centerIcon: true
+                colors: page.colors
+                symbol: "retry"
+                text: qsTr("Reset ranking")
+                enabled: page.proxies.canEdit && entries.count > 0
+                onClicked: confirmClear.confirm(true)
+            }
+            AppButton {
+                id: removeAll
+                helpText: qsTr("Saved sources will refill the list on refresh.")
+                Layout.fillWidth: true
+                centerIcon: true
+                objectName: "removeAllProxies"
+                colors: page.colors
+                symbol: "clear"
+                text: qsTr("Remove all proxies")
+                Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
+                Layout.maximumWidth: page.width
+                enabled: page.proxies.canEdit && entries.count > 0
+                onClicked: confirmClear.confirm(false)
+            }
+        }
+
+        Pane {
+            id: testPanel
+            objectName: "proxyTestPanel"
+            readonly property real preferred: Math.max(320, runTest.implicitWidth + 36, exportPassed.implicitWidth + 36)
+            Layout.alignment: Qt.AlignTop | Qt.AlignRight
+            Layout.minimumWidth: proxyTools.columns === 2 ? preferred : 0
+            Layout.fillWidth: true
+            Layout.preferredWidth: preferred
+            Layout.maximumWidth: proxyTools.columns === 2 ? preferred : page.width
+            padding: 12
+            background: Rectangle { radius: 13; color: page.colors.surface; border.color: page.colors.line }
+            contentItem: ColumnLayout {
+                spacing: 8
+                RowLayout {
+                    Layout.fillWidth: true
+                    Label {
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
+                        wrapMode: Text.Wrap
+                        text: qsTr("Parallel tests (1–100)")
+                        color: page.colors.text
+                    }
+                    AppTextField {
+                        id: parallelTests
+                        colors: page.colors
+                        enabled: !page.proxies.busy
+                        text: String(page.proxies.testConcurrency)
+                        Layout.preferredWidth: 72
+                        maximumLength: 3
+                        validator: IntValidator { bottom: 1; top: 100 }
+                        helpText: qsTr("Parallel tests (1–100)")
+                        Accessible.name: helpText
+                    }
+                }
+                AppSwitch {
+                    objectName: "testBlockedProxies"
+                    colors: page.colors
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    wrapLabel: true
+                    enabled: page.proxies.canEdit
+                    text: qsTr("Test blocked proxies") + " (" + page.proxies.blockedCount + ")"
+                    helpText: qsTr("Test blocked proxies") + " / " + qsTr("Quota (HTTP 509)") + " ✗"
+                    checked: page.proxies.testBlocked
+                    onToggled: {
+                        if (!page.proxies.setTestBlocked(checked))
+                            checked = Qt.binding(() => page.proxies.testBlocked)
+                    }
+                }
+                AppButton {
+                    id: runTest
+                    objectName: "testProxyList"
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    colors: page.colors
+                    primary: true
+                    enabled: page.proxies.testing || (page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput)
+                    text: page.proxies.testing ? qsTr("Cancel") : "TEST"
+                    helpText: page.proxies.testing ? text : qsTr("Test SmartProxy list") + " / https://mega.nz"
+                    onClicked: page.proxies.testing ? page.proxies.cancelTest() : page.proxies.testList(Number(parallelTests.text))
+                }
+                Label {
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    visible: text.length > 0
+                    wrapMode: Text.Wrap
+                    text: page.proxies.testSummary
+                    color: page.colors.muted
+                }
+                AppButton {
+                    id: exportPassed
+                    objectName: "exportPassedProxies"
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    colors: page.colors
+                    visible: page.proxies.testPassed > 0
+                    enabled: page.proxies.canExport
+                    text: qsTr("Export passing proxies")
+                    helpText: qsTr("Export working proxies without credentials.")
+                    onClicked: exportDialog.choose("passed")
+                }
+            }
+        }
+    }
+
+    GridLayout {
+        Layout.fillWidth: true
+        columns: page.width >= 580 ? 2 : 1
+        Label {
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
+            text: qsTr("Working proxies") + " " + page.proxies.verifiedCount + " / " + entries.count
+                + (page.proxies.routedCount ? "   /   " + qsTr("Routing") + " " + page.proxies.routedCount : "")
+            wrapMode: Text.Wrap
+            color: page.colors.muted
         }
         AppButton {
-            id: exportButton
-            Layout.fillWidth: true
-            centerIcon: true
-            objectName: "exportWorking"
-            helpText: qsTr("Export working proxies without credentials.").replace(/\. /g, ".\n")
-            Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
-            Layout.maximumWidth: page.width
-            symbol: "upload"
-            colors: page.colors
-            enabled: page.proxies.verifiedCount > 0 && !page.proxies.busy
-            text: qsTr("Export proxies")
-            onClicked: { exportDialog.tests = false; exportDialog.open() }
-        }
-        AppButton {
-            id: refresh
-            helpText: qsTranslate("SettingsHelp", "Reload saved SmartProxy sources now.")
             objectName: "refreshProxySources"
-            Layout.fillWidth: true
-            centerIcon: true
-            Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
-            Layout.maximumWidth: page.width
+            visible: page.sourceCount > 0
             colors: page.colors
-            enabled: page.proxies.canReload
-            text: qsTr("Refresh")
+            text: qsTr("Update remote lists") + " (" + page.sourceCount + ")"
+            helpText: qsTranslate("SettingsHelp", "Reload saved SmartProxy sources now.")
+            enabled: page.proxies.canEdit
             onClicked: page.proxies.refresh()
         }
-        AppButton {
-            id: resetRanking
-            helpText: qsTr("Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.")
-            objectName: "resetProxyRanking"
-            Layout.fillWidth: true
-            Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
-            Layout.maximumWidth: page.width
-            centerIcon: true
-            colors: page.colors
-            symbol: "retry"
-            text: qsTr("Reset ranking")
-            enabled: page.proxies.canEdit && entries.count > 0
-            onClicked: confirmClear.confirm(true)
-        }
-        AppButton {
-            id: removeAll
-            helpText: qsTr("Saved sources will refill the list on refresh.")
-            Layout.fillWidth: true
-            centerIcon: true
-            objectName: "removeAllProxies"
-            colors: page.colors
-            symbol: "clear"
-            text: qsTr("Remove all proxies")
-            Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
-            Layout.maximumWidth: page.width
-            enabled: page.proxies.canEdit && entries.count > 0
-            onClicked: confirmClear.confirm(false)
-        }
-    }
-
-    RowLayout {
-        Layout.fillWidth: true
-        AppButton {
-            objectName: "testProxyList"
-            colors: page.colors
-            enabled: page.proxies.testing || (page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput)
-            text: page.proxies.testing ? qsTr("Cancel") : qsTranslate("AutomationPage", "Test") + " mega.nz"
-            helpText: qsTr("Test SmartProxy list")
-            onClicked: page.proxies.testing ? page.proxies.cancelTest() : page.proxies.testList(Number(parallelTests.text))
-        }
-        AppTextField {
-            id: parallelTests
-            colors: page.colors
-            enabled: !page.proxies.busy
-            text: String(page.proxies.testConcurrency)
-            Layout.preferredWidth: 72
-            maximumLength: 3
-            validator: IntValidator { bottom: 1; top: 100 }
-            helpText: qsTr("Parallel tests (1–100)")
-            Accessible.name: helpText
-        }
-        AppButton {
-            colors: page.colors
-            visible: page.proxies.testPassed > 0
-            enabled: !page.proxies.busy
-            text: qsTr("Export proxies") + " ✓"
-            onClicked: { exportDialog.tests = true; exportDialog.open() }
-        }
-    }
-    AppSwitch {
-        objectName: "testBlockedProxies"
-        colors: page.colors
-        Layout.fillWidth: true
-        wrapLabel: true
-        enabled: page.proxies.canEdit
-        text: qsTr("Test blocked proxies") + " (" + page.proxies.blockedCount + ")"
-        helpText: qsTr("Test blocked proxies") + " / mega.nz (HTTP 509 ✗)"
-        checked: page.proxies.testBlocked
-        onToggled: {
-            if (!page.proxies.setTestBlocked(checked))
-                checked = Qt.binding(() => page.proxies.testBlocked)
-        }
-    }
-    Label {
-        Layout.fillWidth: true
-        visible: text.length > 0
-        wrapMode: Text.Wrap
-        text: page.proxies.testSummary
-        color: page.colors.muted
-    }
-
-    Label {
-        Layout.fillWidth: true
-        text: qsTr("Working proxies") + " " + page.proxies.verifiedCount + " / " + entries.count
-            + (page.proxies.routedCount ? "   /   " + qsTr("Routing") + " " + page.proxies.routedCount : "")
-        wrapMode: Text.Wrap
-        color: page.colors.muted
     }
 
     Dialog {

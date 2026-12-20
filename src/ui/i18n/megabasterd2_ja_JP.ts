@@ -1835,6 +1835,46 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>すべてのプロキシを出力</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>利用可能なプロキシを出力</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>テストに合格したプロキシを出力</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>リモートプロキシリストを編集</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>リモートリストを更新</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>プロキシを個別に追加</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>プロキシを貼り付け</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>リモートリスト</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>保存済みの HTTPS リストです。1 行に 1 つの URL を入力し、購読を解除するにはその行を削除します。</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>新しい項目を 1 行に 1 つずつ入力します。既存のプロキシとリストは保持されます。</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>SmartProxy リストをテスト</translation>
         </message>

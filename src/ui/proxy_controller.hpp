@@ -44,6 +44,7 @@ class ProxyController final : public QAbstractListModel {
     Q_PROPERTY(QString testSummary READ testSummary NOTIFY testProgress)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
     Q_PROPERTY(bool canEdit READ canEdit NOTIFY busyChanged)
+    Q_PROPERTY(bool canExport READ canExport NOTIFY busyChanged)
     Q_PROPERTY(bool canReload READ canReload NOTIFY busyChanged)
     Q_PROPERTY(bool routingSupported READ routingSupported CONSTANT)
     Q_PROPERTY(bool routingAvailable READ routingAvailable NOTIFY busyChanged)
@@ -96,8 +97,11 @@ public:
     Q_INVOKABLE bool setDirectFirst(bool enabled);
     Q_INVOKABLE bool setRequiredByDefault(bool enabled);
     Q_INVOKABLE bool saveAdvanced(int minutes, int seconds, int blockSeconds, bool randomize, bool rotate);
+    Q_INVOKABLE bool saveSources(const QString& text, bool replace);
+    Q_INVOKABLE bool addAddresses(const QString& text, const QString& scheme, const QString& user,
+                                  const QString& password, int port);
     Q_INVOKABLE void configure(const QString& text, int minutes, int seconds, int blockSeconds,
-                               bool randomize, bool required, bool rotate = false);
+                               bool randomize, bool required, bool rotate = false, bool append = false);
     bool restoreSettings(ProxySources options);
     bool restoreDefaults();
     bool saveSwitch(bool ProxySources::*field, bool enabled);
@@ -115,6 +119,8 @@ public:
     void endRoutedDownload();
     int routedCount() const { return routesInUse_; }
     int verifiedCount() const { return verifiedCount_; }
+    [[nodiscard]] bool canExport() const noexcept { return !busy_ && !closing_; }
+    Q_INVOKABLE void exportAll(const QUrl& file);
     Q_INVOKABLE void exportWorking(const QUrl& file, bool testOnly = false);
 
 signals:
@@ -125,6 +131,8 @@ signals:
     void cooldownChanged();
 
 private:
+    enum class ExportScope { all, working, passed };
+    void exportList(const QUrl& file, ExportScope scope);
     struct Snapshot {
         std::shared_ptr<QLockFile> lock;
         std::vector<smartproxy::CatalogEntry> entries;
@@ -161,8 +169,12 @@ private:
     QTimer testRefresh_;
     int blockedCount_ = 0;
     int nextTest_ = 0, pendingTests_ = 0, passed_ = 0, failed_ = 0, skipped_ = 0;
-    std::vector<QString> results_;
-    std::vector<bool> passedRows_;
+    enum class ProbeState { untested, passed, failed, skipped };
+    struct ProbeResult {
+        ProbeState state = ProbeState::untested;
+        QString label;
+    };
+    std::vector<ProbeResult> results_;
     QThreadPool storage_;
 };
 

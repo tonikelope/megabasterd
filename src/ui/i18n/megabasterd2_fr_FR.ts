@@ -1835,6 +1835,46 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Exporter tous les proxys</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Exporter les proxys valides</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Exporter les proxys ayant réussi le test</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Modifier les listes distantes de proxys</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Actualiser les listes distantes</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Un proxy</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Coller des proxys</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Listes distantes</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Listes HTTPS enregistrées, une URL par ligne. Supprimez la ligne pour vous désabonner.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Nouvelles entrées uniquement, une par ligne. Les proxys et listes existants sont conservés.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Tester la liste SmartProxy</translation>
         </message>

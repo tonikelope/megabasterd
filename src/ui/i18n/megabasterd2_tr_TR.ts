@@ -1835,6 +1835,46 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Tüm proxyleri dışa aktar</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Çalışanları dışa aktar</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Testi geçenleri dışa aktar</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Uzak proxy listelerini düzenle</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Uzak listeleri güncelle</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Tek proxy</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Proxyleri yapıştır</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Uzak listeler</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Kayıtlı HTTPS listeleri, her satıra bir URL. Aboneliği sonlandırmak için satırı silin.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Yalnızca yeni girdiler, her satıra bir tane. Mevcut proxyler ve listeler korunur.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>SmartProxy listesini test et</translation>
         </message>

@@ -1835,6 +1835,46 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Voer alles uit</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Voer werkende instaanbedieners uit</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Voer geslaagdes uit</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Wysig afgeleë instaanlyste</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Werk afgeleë lyste by</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Een instaanbediener</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Plak instaanbedieners</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Afgeleë lyste</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Gestoorde HTTPS-lyste, een URL per reël. Verwyder die reël om uit te teken.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Net nuwe inskrywings, een per reël. Bestaande lyste en instaanbedieners bly behoue.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Toets SmartProxy-lys</translation>
         </message>

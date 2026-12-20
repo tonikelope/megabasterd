@@ -1835,6 +1835,46 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Vie kaikki välityspalvelimet</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Vie toimivat</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Vie testin läpäisseet</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Muokkaa etävälityspalvelinlistoja</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Päivitä etälistat</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Yksi välityspalvelin</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Liitä välityspalvelimia</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Etälistat</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Tallennetut HTTPS-listat, yksi URL rivillä. Lopeta tilaus poistamalla rivi.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Vain uudet tiedot, yksi riville. Nykyiset välityspalvelimet ja listat säilyvät.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Testaa SmartProxy-luettelo</translation>
         </message>

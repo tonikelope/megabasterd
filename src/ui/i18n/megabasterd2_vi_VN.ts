@@ -1835,6 +1835,46 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Xuất tất cả proxy</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Xuất proxy đang hoạt động</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Xuất proxy vượt qua kiểm tra</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Sửa danh sách proxy từ xa</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Cập nhật danh sách từ xa</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Một proxy</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Dán proxy</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Danh sách từ xa</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Danh sách HTTPS đã lưu, mỗi dòng một URL. Xóa dòng để hủy đăng ký.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Chỉ thêm mục mới, mỗi dòng một mục. Giữ nguyên các proxy và danh sách hiện có.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Kiểm tra danh sách SmartProxy</translation>
         </message>

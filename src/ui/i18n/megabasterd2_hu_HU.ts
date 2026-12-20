@@ -1835,6 +1835,46 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Összes proxy exportálása</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Működők exportálása</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Sikeresen teszteltek exportálása</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Távoli proxylisták szerkesztése</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Távoli listák frissítése</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Egy proxy</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Proxyk beillesztése</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Távoli listák</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Mentett HTTPS-listák, soronként egy URL. A leiratkozáshoz törölje a sort.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Csak új elemek, soronként egy. A meglévő proxyk és listák megmaradnak.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>SmartProxy-lista tesztelése</translation>
         </message>

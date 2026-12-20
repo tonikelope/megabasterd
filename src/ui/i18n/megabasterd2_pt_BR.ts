@@ -1835,6 +1835,46 @@ Para usar o MegaBasterd2, você deve cumprir os Termos de Serviço do MEGA.</tra
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Exportar todos os proxies</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Exportar proxies válidos</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Exportar os aprovados no teste</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Editar listas remotas de proxies</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Atualizar listas remotas</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Um proxy</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Colar proxies</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Listas remotas</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Listas HTTPS guardadas, um URL por linha. Remova a linha para cancelar a subscrição.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Apenas novas entradas, uma por linha. Os proxies e as listas existentes serão mantidos.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Testar lista do SmartProxy</translation>
         </message>

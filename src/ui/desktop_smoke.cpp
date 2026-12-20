@@ -6765,10 +6765,25 @@ int main(int argc, char* argv[])
         if (!directory.isValid()) return EXIT_FAILURE;
         mb2::desktop::ProxyController probes{std::filesystem::path(directory.filePath("test.sqlite3").toStdU16String())};
         if (!waitForIdle(probes) || !probes.canEdit()) return EXIT_FAILURE;
+        if (probes.saveSources("https://example.org/list.txt\ninvalid", true) || probes.busy())
+            return fail("Malformed source edit accepted");
         const auto first = "http://127.0.0.1:" + application.arguments().at(2);
         const auto second = "http://127.0.0.1:" + application.arguments().at(3);
-        probes.configure(first + "\n" + second, 0, 5, 30, false, false);
+        if (probes.addAddresses("bad/path", "http", {}, {}, 8080) ||
+            probes.addAddresses("localhost", "socks4a", "name", "password", 1080) ||
+            !probes.addAddresses("127.0.0.1", "http", {}, {}, application.arguments().at(2).toInt()) ||
+            !waitForIdle(probes) || probes.rowCount() != 1 ||
+            !probes.addAddresses(second, "http", {}, {}, 0)) return fail("Proxy form validation or append failed");
         if (!waitForIdle(probes) || probes.rowCount() != 2) return EXIT_FAILURE;
+        const auto checkAll = [&] {
+            QFile list(directory.filePath("all.txt"));
+            probes.exportAll(QUrl::fromLocalFile(list.fileName()));
+            if (!waitForIdle(probes) || !list.open(QIODevice::ReadOnly)) return false;
+            const auto data = list.readAll();
+            return data == (first + "\n" + second + "\n").toUtf8() ||
+                   data == (second + "\n" + first + "\n").toUtf8();
+        };
+        if (probes.verifiedCount() || !checkAll()) return fail("Cannot export untested proxies");
         probes.testList(2);
         if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.verifiedCount() != 1) {
             for (int i = 0; i < probes.rowCount(); ++i)
@@ -6782,15 +6797,17 @@ int main(int argc, char* argv[])
             display->index(0, 0).data(role("routeRank")).toInt() != 0 ||
             !display->index(1, 0).data(role("quotaBlocked")).toBool() || probes.blockedCount())
             return fail("HTTPS test did not update route score, sort and quota wait");
+        if (!checkAll()) return fail("Full export omitted a quota-blocked proxy");
         QFile file(directory.filePath("working.txt"));
         probes.exportWorking(QUrl::fromLocalFile(file.fileName()), true);
         if (!waitForIdle(probes) || !file.open(QIODevice::ReadOnly) || file.readAll().trimmed() != first.toUtf8())
             return EXIT_FAILURE;
         file.close();
         if (probes.testBlocked() || !probes.setTestBlocked(true)) return EXIT_FAILURE;
-        probes.reload();
-        if (!waitForIdle(probes) || !probes.testBlocked() || probes.testPassed() ||
-            !probes.testSummary().isEmpty() || probes.testConcurrency() != 2) return EXIT_FAILURE;
+        probes.refresh();
+        if (!waitForIdle(probes) || !probes.testBlocked() || probes.testPassed() != 1 ||
+            !probes.testSummary().contains("2/2") || probes.testConcurrency() != 2)
+            return fail("Refreshing unchanged proxies lost their test results");
         probes.testList(2);
         if (!waitForIdle(probes) || probes.testPassed() != 1 ||
             display->index(1, 0).data(role("testResult")).toString() != QStringLiteral("—"))
@@ -6805,7 +6822,10 @@ int main(int argc, char* argv[])
             if (probes.testPassed()) probes.cancelTest();
         });
         probes.testList(2);
-        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.blockedCount() || probes.verifiedCount() != 1 ||
+        if (!probes.testing() || !probes.canExport()) return fail("Full export disabled during a test");
+        probes.exportAll(QUrl::fromLocalFile(directory.filePath("running.txt")));
+        if (!waitForIdle(probes) || !QFileInfo::exists(directory.filePath("running.txt")) ||
+            probes.testPassed() != 1 || probes.blockedCount() || probes.verifiedCount() != 1 ||
             !probes.testSummary().contains("1/2")) return fail("Cancellation lost completed probes or penalized a pending route");
         QObject::disconnect(stopAfterPass);
         file.setFileName(directory.filePath("partial.txt"));
@@ -9969,15 +9989,26 @@ int main(int argc, char* argv[])
                     QCoreApplication::processEvents();
                     QThread::msleep(8);
                 }
+                const auto proxySize = quickWindow->size();
+                quickWindow->resize(1325, 808);
+                settle();
                 if (!quickWindow->grabWindow().save(output.filePath(QStringLiteral("smartproxy-on-spanish.png"))) ||
                     !QMetaObject::invokeMethod(toggle, "click") || proxies.requiredByDefault())
                     return fail("Could not capture or reset SmartProxy");
-                const auto proxySize = quickWindow->size();
+                auto* testPanel = window->findChild<QQuickItem*>("proxyTestPanel");
+                auto* test = window->findChild<QQuickItem*>("testProxyList");
+                auto* blocked = window->findChild<QQuickItem*>("testBlockedProxies");
+                if (!testPanel || !test || !blocked || !testPanel->isAncestorOf(test) || !testPanel->isAncestorOf(blocked) ||
+                    test->property("text").toString() != "TEST") return fail("Proxy test controls are not grouped");
+                auto* feedEditor = window->findChild<QQuickItem*>("editProxySources");
+                if (!feedEditor || testPanel->mapToScene({}).x() <= feedEditor->mapToScene({}).x() + feedEditor->width())
+                    return fail("Proxy test panel is not to the right of the list controls");
+                quickWindow->resize(proxySize);
                 for (int zoom : {100, 125, 150}) {
                     preferences.setZoomPercent(zoom);
                     if (zoom != 100) quickWindow->resize(quickWindow->minimumSize());
                     settle();
-                    for (auto name : {"editProxyLists", "exportWorking", "testProxyList", "refreshProxySources", "resetProxyRanking",
+                    for (auto name : {"editProxyLists", "exportAllProxies", "exportWorking", "testProxyList", "editProxySources", "resetProxyRanking",
                                       "removeAllProxies", "restoreProxyDefaults", "advancedProxySettings"}) {
                         auto* action = window->findChild<QQuickItem*>(QString::fromLatin1(name));
                         auto* label = action ? action->property("contentItem").value<QQuickItem*>() : nullptr;
@@ -9995,6 +10026,15 @@ int main(int argc, char* argv[])
                     return fail("Could not open Spanish proxy settings");
                 }
                 QCoreApplication::processEvents();
+                auto* inputMode = window->findChild<QQuickItem*>("proxyInputMode");
+                auto* proxyHost = window->findChild<QQuickItem*>("proxyHost");
+                auto* urlsField = window->findChild<QQuickItem*>("smartProxyFeedUrls");
+                if (!inputMode || !proxyHost || !proxyHost->isVisible() || !proxyHost->property("text").toString().isEmpty() ||
+                    !urlsField || !inputMode->setProperty("currentIndex", 2)) return fail("Proxy form did not open empty");
+                settle();
+                if (!urlsField->isVisible() || !urlsField->property("text").toString().isEmpty() ||
+                    !inputMode->setProperty("currentIndex", 1)) return fail("New remote list form did not open empty");
+                settle();
                 if (!verifyEditor(window, window->findChild<QQuickItem*>(QStringLiteral("smartProxySources")), false))
                     return fail("No SmartProxy list edit menu");
                 if (!quickWindow->grabWindow().save(output.filePath(QStringLiteral("proxy-spanish.png"))))

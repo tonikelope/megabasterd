@@ -1835,6 +1835,46 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Εξαγωγή όλων</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Εξαγωγή λειτουργικών</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Εξαγωγή επιτυχημένων δοκιμών</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Επεξεργασία απομακρυσμένων λιστών proxy</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Ενημέρωση απομακρυσμένων λιστών</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Ένας proxy</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Επικόλληση proxy</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Απομακρυσμένες λίστες</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Αποθηκευμένες λίστες HTTPS, ένα URL ανά γραμμή. Διαγράψτε τη γραμμή για κατάργηση εγγραφής.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Μόνο νέες εγγραφές, μία ανά γραμμή. Οι υπάρχοντες proxy και λίστες διατηρούνται.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Έλεγχος λίστας SmartProxy</translation>
         </message>

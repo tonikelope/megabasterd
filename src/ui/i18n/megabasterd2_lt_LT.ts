@@ -1835,6 +1835,46 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Eksportuoti visus</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Eksportuoti veikiančius</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Eksportuoti išlaikiusius testą</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Keisti nuotolinius tarpinių serverių sąrašus</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Naujinti nuotolinius sąrašus</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Vienas tarpinis serveris</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Įklijuoti serverius</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Nuotoliniai sąrašai</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Išsaugoti HTTPS sąrašai, po vieną URL eilutėje. Pašalinkite eilutę, kad atsisakytumėte prenumeratos.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Tik nauji įrašai, po vieną eilutėje. Esami serveriai ir sąrašai išsaugomi.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Tikrinti SmartProxy sąrašą</translation>
         </message>

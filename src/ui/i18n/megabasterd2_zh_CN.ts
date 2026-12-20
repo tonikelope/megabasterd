@@ -1835,6 +1835,46 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>导出所有代理</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>导出可用代理</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>导出通过测试的代理</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>编辑远程代理列表</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>更新远程列表</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>单个代理</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>粘贴代理</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>远程列表</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>已保存的 HTTPS 列表，每行一个网址。删除对应行可取消订阅。</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>每行添加一条新记录。现有代理和列表将保留。</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>测试 SmartProxy 列表</translation>
         </message>

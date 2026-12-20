@@ -1835,6 +1835,46 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Exportovať všetky proxy</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Exportovať funkčné proxy</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Exportovať úspešne otestované</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Upraviť vzdialené zoznamy proxy</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Aktualizovať vzdialené zoznamy</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Jedna proxy</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Prilepiť proxy</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Vzdialené zoznamy</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Uložené zoznamy HTTPS, jedna URL na riadok. Odstránením riadka zrušíte odber.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Iba nové položky, jedna na riadok. Existujúce proxy a zoznamy sa zachovajú.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Otestovať zoznam SmartProxy</translation>
         </message>

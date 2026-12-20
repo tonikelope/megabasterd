@@ -1835,6 +1835,46 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Exportar todos los proxys</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Exportar proxys válidos</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Exportar los que pasaron el test</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Editar listas remotas de proxys</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Actualizar listas remotas</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Un proxy</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Pegar proxys</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Listas remotas</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Listas HTTPS guardadas, una URL por línea. Borra la línea de una lista para dejar de recibir sus actualizaciones.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Solo entradas nuevas, una por línea. Se conservan los proxys y las listas que ya tienes.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Probar lista de SmartProxy</translation>
         </message>
@@ -1944,7 +1984,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Working proxies</source>
-            <translation>Proxies válidos</translation>
+            <translation>Proxys válidos</translation>
         </message>
         <message>
             <source>Routing</source>
@@ -1952,11 +1992,11 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Export working proxies without credentials.</source>
-            <translation>Exporta los proxies que funcionan sin incluir las credenciales.</translation>
+            <translation>Guarda solo los proxys operativos, sin usuario ni contraseña.</translation>
         </message>
         <message>
             <source>Test blocked proxies</source>
-            <translation>Incluir proxies bloqueados</translation>
+            <translation>Incluir proxys bloqueados</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -1976,7 +2016,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Remove all proxies</source>
-            <translation>Eliminar todos los proxies</translation>
+            <translation>Eliminar todos los proxys</translation>
         </message>
         <message>
             <source>Reset ranking</source>
@@ -3667,7 +3707,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Actualiza ahora las fuentes de SmartProxy guardadas.</translation>
+            <translation>Descarga las listas guardadas de SmartProxy. No comprueba los proxys.</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>

@@ -119,7 +119,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
     case Qt::DisplayRole:
     case Address:
         return QString::fromStdString(entry.endpoint.uri());
-    case TestResult: return results_.empty() ? QString{} : results_[index.row()];
+    case TestResult: return results_.empty() ? QString{} : results_[index.row()].label;
     case Score: return scores_[index.row()];
     case Priority: return data(index, Rank).toInt() * 101 - scores_[index.row()];
     case Rank: {
@@ -272,15 +272,27 @@ void ProxyController::refreshStatistics(bool resetting)
     emit statisticsChanged();
 }
 
+void ProxyController::exportAll(const QUrl& file)
+{
+    exportList(file, ExportScope::all);
+}
+
 void ProxyController::exportWorking(const QUrl& file, bool testOnly)
 {
-    if (!entries_ || !canReload() || !file.isLocalFile()) return;
-    refreshStatistics();
-    std::vector<bool> selected(samples_.size(), false);
-    for (std::size_t i = 0; i < samples_.size(); ++i) {
+    exportList(file, testOnly ? ExportScope::passed : ExportScope::working);
+}
+
+void ProxyController::exportList(const QUrl& file, ExportScope scope)
+{
+    if (!entries_ || !canExport() || !file.isLocalFile()) return;
+    // Snapshot the selection on the UI thread, even while probes are running.
+    const bool all = scope == ExportScope::all;
+    if (!all) refreshStatistics();
+    std::vector<bool> selected(entries_->size(), all);
+    for (std::size_t i = 0; !all && i < selected.size(); ++i) {
         const auto& sample = samples_[i];
         selected[i] = sample.verified && sample.blockedUntil == smartproxy::RoutePolicy::TimePoint::min() &&
-                      (!testOnly || (i < passedRows_.size() && passedRows_[i]));
+                      (scope != ExportScope::passed || (i < results_.size() && results_[i].state == ProbeState::passed));
     }
     if (std::none_of(selected.begin(), selected.end(), [](bool value) { return value; })) {
         setMessage(tr("No working proxies to export."));
@@ -427,12 +439,66 @@ bool ProxyController::saveAdvanced(int minutes, int seconds, int blockSeconds, b
     return false;
 }
 
+bool ProxyController::saveSources(const QString& text, bool replace)
+{
+    if (!canEdit() || (!replace && text.trimmed().isEmpty()) ||
+        text.size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;
+    QString input;
+    // Validate the entire edit before replacing any existing feeds.
+    for (const auto& raw : text.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+        auto line = raw.trimmed();
+        if (line.isEmpty()) continue;
+        if (!line.startsWith(QLatin1Char('#'))) line.prepend(QLatin1Char('#'));
+        if (ProxySources::urls(line.toStdString()).size() != 1) return false;
+        input += line + QLatin1Char('\n');
+    }
+    if (input.toUtf8().size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;
+    configure(input, interval(), timeout(), cooldown(), randomOrder(), requiredByDefault(), rotateAfterSuccess(), !replace);
+    return true;
+}
+
+bool ProxyController::addAddresses(const QString& text, const QString& scheme, const QString& user,
+                                   const QString& password, int port)
+{
+    if (!canEdit() || (scheme != "http" && scheme != "https" && scheme != "socks5h" && scheme != "socks4a") ||
+        (user.isEmpty() && !password.isEmpty()) || (scheme == "socks4a" && !password.isEmpty()) ||
+        port < 0 || port > 65535 || text.size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;
+    QString input;
+    if (port) {
+        auto host = text.trimmed();
+        if (host.contains(':') && !host.startsWith('[')) host = "[" + host + "]";
+        input = scheme + "://" + host + ":" + QString::number(port);
+        if (!smartproxy::ProxyEndpoint::parse(input.toStdString())) return false;
+        if (!user.isEmpty()) {
+            input += "@" + QString::fromLatin1(user.toUtf8().toBase64()) + ":" +
+                     QString::fromLatin1(password.toUtf8().toBase64());
+        }
+        auto encoded = input.toUtf8();
+        const auto parsed = smartproxy::parseAuthorizedProxyList(
+            {encoded.constData(), static_cast<std::size_t>(encoded.size())});
+        encoded.fill(0);
+        if (parsed.records.size() != 1) { input.fill(QChar{}); return false; }
+    } else {
+        for (const auto& raw : text.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+            auto line = raw.trimmed();
+            if (line.isEmpty()) continue;
+            if (!line.contains("://") && !line.startsWith('*') && !line.startsWith('#'))
+                line.prepend(scheme + "://");
+            input += line + QLatin1Char('\n');
+        }
+    }
+    if (input.isEmpty() || input.toUtf8().size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;
+    configure(input, interval(), timeout(), cooldown(), randomOrder(), requiredByDefault(), rotateAfterSuccess(), true);
+    input.fill(QChar{});
+    return true;
+}
+
 void ProxyController::configure(const QString& text, int minutes, int seconds, int blockSeconds,
-                                bool randomize, bool required, bool rotate)
+                                bool randomize, bool required, bool rotate, bool append)
 {
     if (!canEdit() || text.size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return;
     schedule([path = path_, lock = lock_, input = text.toUtf8(), minutes, seconds, blockSeconds,
-              randomize, required, rotate](core::StopToken stop) mutable {
+              randomize, required, rotate, append](core::StopToken stop) mutable {
         struct Wipe { QByteArray& buffer; ~Wipe() { buffer.fill('\0'); } } clear{input};
         auto settings = ProxySources::load(sourceFile(path));
         settings.refreshMinutes = std::clamp(minutes, 0, 1440);
@@ -450,14 +516,17 @@ void ProxyController::configure(const QString& text, int minutes, int seconds, i
             throw std::invalid_argument("Invalid list source");
         }
         QMap<QString, QStringList> active;
+        if (append) active = settings.feeds;
         for (const auto& url : urls) active.insert(url, settings.feeds.value(url));
+        if (active.size() > static_cast<qsizetype>(smartproxy::maxProxyImportRecords))
+            return Snapshot{lock, smartproxy::ProxyCatalog(path).entries(), tr("The selected list exceeds the import limits.")};
         settings.feeds = std::move(active);
         smartproxy::ProxyCatalog catalog(path);
         const auto report = catalog.importAuthorizedList(contents, stop);
         if (report.status != smartproxy::ProxyListStatus::parsed) {
             return Snapshot{lock, catalog.entries(), tr("The selected list exceeds the import limits.")};
         }
-        const auto stale = settings.refresh(stop);
+        const auto stale = append && urls.isEmpty() ? 0 : settings.refresh(stop);
         if (!stop.stop_requested()) settings.save(sourceFile(path));
         return Snapshot{lock, catalog.entries(), stale ? tr("%1 unavailable lists. Kept the last valid entries.").arg(stale)
             : tr("%1 sources / %2 added / %3 skipped").arg(urls.size()).arg(report.saved)
@@ -524,7 +593,6 @@ void ProxyController::resetRanking()
     beginResetModel();
     for (const auto& entry : *entries_) entry.statistics->resetRanking();
     results_.clear();
-    passedRows_.clear();
     passed_ = failed_ = skipped_ = 0;
     emit testProgress();
     samples_.assign(entries_->size(), {});
@@ -683,7 +751,6 @@ void ProxyController::testList(int concurrency)
         }
     }
     probes_.setMaxThreadCount(concurrency);
-    passedRows_.assign(entries_->size(), false);
     testStop_ = {};
     results_.assign(entries_->size(), {});
     nextTest_ = passed_ = failed_ = skipped_ = 0;
@@ -708,7 +775,7 @@ void ProxyController::startNextTest()
             expected = state.blockedUntil;
             break;
         }
-        results_[nextTest_++] = QStringLiteral("—");
+        results_[nextTest_++] = {ProbeState::skipped, QStringLiteral("—")};
         ++skipped_;
     }
     if (nextTest_ >= rowCount()) return;
@@ -731,14 +798,13 @@ void ProxyController::startNextTest()
                 const bool recorded = entries_->at(row).statistics->probe(result, std::chrono::milliseconds{elapsed},
                     Policy::Clock::now(), std::chrono::seconds{cooldown()}, expected);
                 if (!recorded) {
-                    results_[row] = QStringLiteral("—");
+                    results_[row] = {ProbeState::skipped, QStringLiteral("—")};
                     ++skipped_;
                 } else if (result == Probe::completed) {
-                    results_[row] = QStringLiteral("✓ %1 ms").arg(elapsed);
-                    passedRows_[row] = true;
+                    results_[row] = {ProbeState::passed, QStringLiteral("✓ %1 ms").arg(elapsed)};
                     ++passed_;
                 } else {
-                    results_[row] = QStringLiteral("✗ %1 %2 ms").arg(reason).arg(elapsed);
+                    results_[row] = {ProbeState::failed, QStringLiteral("✗ %1 %2 ms").arg(reason).arg(elapsed)};
                     ++failed_;
                 }
                 if (recorded && !testRefresh_.isActive()) testRefresh_.start();
@@ -796,25 +862,40 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
                 autoRefresh_.stop();
                 if (lock_ && !closing_ && interval() && !options_.feeds.isEmpty())
                     autoRefresh_.start(interval() * 60000);
-                std::unordered_map<std::string, const smartproxy::CatalogEntry*> previous;
-                if (entries_) for (const auto& entry : *entries_) previous.emplace(entry.endpoint.uri(), &entry);
+                std::unordered_map<std::string, std::size_t> previous;
+                if (entries_) {
+                    for (std::size_t i = 0; i < entries_->size(); ++i)
+                        previous.emplace(entries_->at(i).endpoint.uri(), i);
+                }
                 const auto oldCount = previous.size();
                 std::size_t retained = 0;
-                for (auto& entry : result->entries) {
+                std::vector<ProbeResult> restored;
+                if (!results_.empty()) restored.resize(result->entries.size());
+                for (std::size_t i = 0; i < result->entries.size(); ++i) {
+                    auto& entry = result->entries[i];
                     const auto old = previous.find(entry.endpoint.uri());
-                    if (old != previous.end() && old->second->vaultId == entry.vaultId && entry.ready) {
-                        entry.statistics = old->second->statistics;
+                    if (old != previous.end() && entries_->at(old->second).vaultId == entry.vaultId && entry.ready) {
+                        entry.statistics = entries_->at(old->second).statistics;
+                        if (!restored.empty()) restored[i] = results_.at(old->second);
                         ++retained;
                     } else if (!entry.statistics) entry.statistics = std::make_shared<smartproxy::RouteStatistics>();
                 }
                 beginResetModel();
-                results_.clear();
-                passedRows_.clear();
+                results_ = std::move(restored);
                 passed_ = failed_ = skipped_ = 0;
-                emit testProgress();
+                for (const auto& probe : results_) {
+                    switch (probe.state) {
+                    case ProbeState::passed: ++passed_; break;
+                    case ProbeState::failed: ++failed_; break;
+                    case ProbeState::skipped: ++skipped_; break;
+                    case ProbeState::untested: break;
+                    }
+                }
+                if (!passed_ && !failed_ && !skipped_) results_.clear();
                 entries_ = std::make_shared<const std::vector<smartproxy::CatalogEntry>>(std::move(result->entries));
                 samples_.assign(entries_->size(), {});
                 scores_.assign(entries_->size(), 0);
+                emit testProgress();
                 refreshStatistics(true);
                 if (retained < oldCount) saveRanking();
                 setMessage(std::move(result->message));

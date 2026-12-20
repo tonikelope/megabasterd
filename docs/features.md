@@ -122,14 +122,24 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 
 ### Add and refresh proxies
 
-- Choose **Add proxies** to import a TXT file or paste one address per line. Prefix a feed URL with `#https://`. **Save and refresh** keeps existing local entries. Up to eight feeds refresh concurrently. A failed refresh keeps cached entries. **Remove all proxies** requires confirmation.
+**Add proxies** opens a blank form. Choose what to add. Existing entries are kept.
+
+- **Single proxy** lets you select HTTP, HTTPS, SOCKS5 (remote DNS) or SOCKS4a. Enter the server and port. Type optional credentials directly. SOCKS4a accepts only a user ID.
+- **Paste proxies** accepts one address per line. Choose a protocol for bare `host:port` entries. An explicit scheme takes precedence.
+- **Import TXT…** reads a file in the [list format](#proxy-list-format).
+- **Remote lists** accepts one public HTTPS URL per line. **Save and refresh** adds the lists and downloads their contents.
+
+**Edit remote proxy lists** shows the saved URLs. Change a URL or remove its line, then save. **Update remote lists** appears when sources are configured. It reloads up to eight sources at once and keeps cached entries if a source fails. This does not run a connectivity test. Results are retained for unchanged proxies. **Remove all proxies** clears the catalog, but saved sources can repopulate it.
+
+### Proxy list format
+
 - Bare `host:port` selects HTTP CONNECT. Use `https://` for TLS to the proxy and `socks5h://`, `socks://` or `*` for SOCKS5 with remote DNS. Both `socks4://` and `socks4a://` use SOCKS4 for IPv4 destinations and SOCKS4a for host names. An optional SOCKS4 user ID is written as `@base64user:` with an empty password. A nonempty password is rejected because SOCKS4 has no password field. Explicit `socks5://` entries keep their local DNS setting and are unavailable for file routing. For an authenticated proxy, append `@base64user:base64password` to the address. Base64 is reversible, so protect the original file. Credentials in remote feeds are ignored.
 - In **Advanced settings**, set the refresh interval (default 60 minutes, 0 disables automatic refresh), connection timeout (3–30 seconds, default 8) and maximum block duration (1–3,600 seconds, default 300). Choose random or ordered selection among equally ranked proxies.
 
 ### Test and export proxies
 
 1. Set the number of parallel checks (1–100, default 20). **Test blocked proxies** is off by default. Enable it to retry failed or suspended routes. Both settings are saved. Quota waits still apply.
-2. Select **Test mega.nz** to check HTTPS access through the saved list. Ineligible or skipped routes display a dash and take no worker slot. **Cancel** keeps completed results. Interrupted checks carry no penalty.
+2. Select **TEST** to check HTTPS access through the saved list. Ineligible or skipped routes display a dash and take no worker slot. **Cancel** keeps completed results. Interrupted checks carry no penalty.
 3. Read the elapsed time or error for each route. Results update the same ranking used by downloads. Only transfers measure speed. A successful test does not guarantee available quota.
 
 | Result | What happens next |
@@ -141,7 +151,11 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 | Amber, HTTP 509 | Wait for quota recovery. Testing blocked proxies cannot override this wait. |
 | HTTP 429 or service error | The service response is reported separately from proxy failures. |
 
-**Export proxies** saves currently verified, unblocked endpoints. **Export proxies ✓** limits that selection to the latest test’s successes. Export before starting a new test or resetting the ranking. Both files contain only the protocol, host and port.
+Each export produces a TXT file containing the protocol, host and port, without credentials.
+
+- **Export all proxies** includes every loaded address, even untested or blocked entries.
+- **Export working proxies** includes currently verified, unblocked entries.
+- **Export passing proxies** in the test panel includes working entries that passed the latest test. Export partial results during a test or after cancelling. Starting another test or resetting the ranking clears the previous test results.
 
 ### Ranking and recovery
 

@@ -1835,6 +1835,46 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Exporta tots els servidors</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Exporta els operatius</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Exporta els que passen la prova</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Edita les llistes remotes de servidors intermediaris</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Actualitza les llistes remotes</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Un servidor intermediari</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Enganxa servidors</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Llistes remotes</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Llistes HTTPS desades, un URL per línia. Suprimiu una línia per donar-vos de baixa.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Només entrades noves, una per línia. Es conserven els servidors i les llistes existents.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Prova la llista de SmartProxy</translation>
         </message>

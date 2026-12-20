@@ -1835,6 +1835,46 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Eksporter alle proxyer</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Eksporter fungerende proxyer</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Eksporter de som bestod testen</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Rediger eksterne proxylister</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Oppdater eksterne lister</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Én proxy</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Lim inn proxyer</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Eksterne lister</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Lagrede HTTPS-lister, én URL per linje. Fjern linjen for å avslutte abonnementet.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Bare nye oppføringer, én per linje. Eksisterende proxyer og lister beholdes.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Test SmartProxy-listen</translation>
         </message>

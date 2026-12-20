@@ -1835,6 +1835,46 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Exportera alla proxyservrar</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Exportera fungerande</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Exportera godkända proxyservrar</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Redigera fjärrlistor med proxyservrar</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Uppdatera fjärrlistor</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>En proxyserver</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Klistra in proxyservrar</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Fjärrlistor</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Sparade HTTPS-listor, en URL per rad. Ta bort raden för att avsluta prenumerationen.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Endast nya poster, en per rad. Befintliga proxyservrar och listor behålls.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Testa SmartProxy-listan</translation>
         </message>

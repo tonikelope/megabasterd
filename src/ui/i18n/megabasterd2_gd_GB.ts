@@ -1835,6 +1835,46 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Às-phortaich a h-uile progsaidh</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Às-phortaich feadhainn obrachail</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Às-phortaich na shoirbhich san deuchainn</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Deasaich liostaichean progsaidh cèine</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Ùraich liostaichean cèine</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Aon phrogsaidh</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Cuir progsaidhean ann</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Liostaichean cèine</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Liostaichean HTTPS sàbhailte, aon URL gach loidhne. Thoir loidhne air falbh gus crìoch a chur air an fho-sgrìobhadh.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Inntrigidhean ùra a-mhàin, aon gach loidhne. Cumar na progsaidhean is liostaichean a th’ ann.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Feuch liosta SmartProxy</translation>
         </message>

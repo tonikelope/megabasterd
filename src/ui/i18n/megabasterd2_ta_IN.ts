@@ -1835,6 +1835,46 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>அனைத்தையும் ஏற்றுமதி செய்</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>இயங்கும் ப்ராக்ஸிகளை ஏற்றுமதி செய்</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>தேர்ச்சி பெற்றவற்றை ஏற்றுமதி செய்</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>தொலை ப்ராக்ஸி பட்டியல்களைத் திருத்து</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>தொலை பட்டியல்களைப் புதுப்பி</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>ஒரு ப்ராக்ஸி</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>ப்ராக்ஸிகளை ஒட்டு</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>தொலை பட்டியல்கள்</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>சேமித்த HTTPS பட்டியல்கள், வரிக்கு ஒரு URL. சந்தாவை நீக்க அந்த வரியை நீக்கவும்.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>புதிய பதிவுகள் மட்டும், வரிக்கு ஒன்று. ஏற்கனவே உள்ள ப்ராக்ஸிகளும் பட்டியல்களும் தக்கவைக்கப்படும்.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>SmartProxy பட்டியலைச் சோதி</translation>
         </message>

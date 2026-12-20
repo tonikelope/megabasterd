@@ -1835,6 +1835,46 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>Export all proxies</source>
+            <translation>Експорт на всички</translation>
+        </message>
+        <message>
+            <source>Export working proxies</source>
+            <translation>Експорт на работещите</translation>
+        </message>
+        <message>
+            <source>Export passing proxies</source>
+            <translation>Експорт на преминалите теста</translation>
+        </message>
+        <message>
+            <source>Edit remote proxy lists</source>
+            <translation>Редакция на отдалечени прокси списъци</translation>
+        </message>
+        <message>
+            <source>Update remote lists</source>
+            <translation>Обнови отдалечените списъци</translation>
+        </message>
+        <message>
+            <source>Single proxy</source>
+            <translation>Едно прокси</translation>
+        </message>
+        <message>
+            <source>Paste proxies</source>
+            <translation>Постави проксита</translation>
+        </message>
+        <message>
+            <source>Remote lists</source>
+            <translation>Отдалечени списъци</translation>
+        </message>
+        <message>
+            <source>Saved HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
+            <translation>Запазени HTTPS списъци, по един URL на ред. Изтрийте ред, за да спрете абонамента.</translation>
+        </message>
+        <message>
+            <source>New entries only, one per line. Existing proxies and lists are kept.</source>
+            <translation>Само нови записи, по един на ред. Старите проксита и списъци се запазват.</translation>
+        </message>
+        <message>
             <source>Test SmartProxy list</source>
             <translation>Проверка на списъка SmartProxy</translation>
         </message>
