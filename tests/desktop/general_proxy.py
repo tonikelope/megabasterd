@@ -3,8 +3,9 @@ import asyncio
 import os
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
-from contextlib import AsyncExitStack
+from contextlib import AsyncExitStack, closing
 from collections import Counter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "transport"))
@@ -78,19 +79,22 @@ async def run(folder):
             server = await stack.enter_async_context(await asyncio.start_server(
                 lambda r, w, k=kind: serve(k, r, w), HOST, 0, ssl=tls if kind == "https" else None))
             ports.append(str(port(server)))
-        process = await asyncio.create_subprocess_exec(
-            sys.argv[1], "--general-proxy", *ports,
+        # Keep child management independent of the socket loop. A Windows
+        # selector loop handles sockets but does not support subprocess pipes.
+        process = await asyncio.to_thread(
+            subprocess.run, [sys.argv[1], "--general-proxy", *ports], timeout=35,
             env=dict(os.environ, MB2_TEST_PROXY_CA=str(ca), NO_PROXY="*", no_proxy="*"))
-        try:
-            result = await asyncio.wait_for(process.wait(), 35)
-        finally:
-            if process.returncode is None:
-                process.kill()
-                await process.wait()
-        assert result == 0, (result, counts)
+        assert process.returncode == 0, (process.returncode, counts)
         assert all(counts[kind] == 2 for kind in kinds), counts
         assert counts[b"HEAD"] == 4 and counts[b"POST"] == 4 and counts[b"GET"] == 3, counts
 
 
 with tempfile.TemporaryDirectory() as temp:
-    asyncio.run(run(Path(temp)))
+    if sys.platform == "win32":
+        # Proactor can leave Server.wait_closed() pending after a TLS peer
+        # resets its socket during shutdown (WinError 10054).
+        with closing(asyncio.SelectorEventLoop()) as loop:
+            loop.run_until_complete(run(Path(temp)))
+            loop.run_until_complete(loop.shutdown_default_executor())
+    else:
+        asyncio.run(run(Path(temp)))
