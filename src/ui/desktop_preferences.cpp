@@ -654,6 +654,7 @@ bool DesktopPreferences::exportSettings(const QUrl& target, QObject* proxyContro
                                {"transferNotifications", transferNotifications_},
                                {"tray", trayEnabled_}, {"clipboard", clipboardEnabled_}}},
         {"smartProxy", QJsonObject{{"feeds", proxy->sources()}, {"interval", proxy->interval()},
+                                  {"testConcurrency", proxy->testConcurrency()},
                                   {"timeout", proxy->timeout()}, {"cooldown", proxy->cooldown()},
                                   {"rotateAfterSuccess", proxy->rotateAfterSuccess()},
                                   {"random", proxy->randomOrder()}, {"required", proxy->requiredByDefault()},
@@ -693,6 +694,8 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     const int zoom = ui.value("zoom").toInt(-1);
     ProxySources options;
     options.refreshMinutes = net.value("interval").toInt(-1);
+    options.testConcurrency = net.contains("testConcurrency") ? net.value("testConcurrency").toInt(-1)
+                                                               : proxy->testConcurrency();
     options.connectSeconds = net.value("timeout").toInt(-1);
     options.cooldownSeconds = net.value("cooldown").toInt(-1);
     if (root.value("format").toString() != QStringLiteral("MegaBasterd2") || root.value("version").toInt() != 1 ||
@@ -702,6 +705,7 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
         (net.contains("rotateAfterSuccess") && !net.value("rotateAfterSuccess").isBool()) ||
         !net.value("random").isBool() || !net.value("required").isBool() || !net.value("feeds").isString() ||
         options.refreshMinutes < 0 || options.refreshMinutes > 1440 ||
+        options.testConcurrency < 1 || options.testConcurrency > 100 ||
         options.connectSeconds < 3 || options.connectSeconds > 30 ||
         options.cooldownSeconds < 1 || options.cooldownSeconds > 3600) return false;
     const int down = ui.contains("downKiB") ? ui.value("downKiB").toInt(-1) : downloadLimit();

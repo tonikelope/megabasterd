@@ -580,6 +580,11 @@ Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, std::stop_to
         !set(CURLOPT_NOSIGNAL, 1L) || !set(CURLOPT_TIMEOUT, static_cast<long>(seconds)) ||
         !set(CURLOPT_XFERINFOFUNCTION, &stopProbe) || !set(CURLOPT_XFERINFODATA, &stop) ||
         !set(CURLOPT_NOPROGRESS, 0L)) return Probe::failed;
+#ifdef MB2_DESKTOP_TEST
+    // Trust the temporary fixture certificate only in the isolated test executable.
+    const auto testCA = qgetenv("MB2_TEST_PROXY_CA");
+    if (!testCA.isEmpty() && !set(CURLOPT_CAINFO, testCA.constData())) return Probe::failed;
+#endif
     if (auth.credentials) {
         const auto username = auth.credentials->username();
         QByteArray user(username.data(), static_cast<qsizetype>(username.size()));

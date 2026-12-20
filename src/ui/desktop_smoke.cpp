@@ -6662,6 +6662,29 @@ int main(int argc, char* argv[])
         return dlc_test::verify() ? EXIT_SUCCESS : EXIT_FAILURE;
     }
     const QGuiApplication application{argc, argv};
+    if (argc == 4 && application.arguments().at(1) == "--proxy-list-test") {
+        QTemporaryDir directory;
+        if (!directory.isValid()) return EXIT_FAILURE;
+        mb2::desktop::ProxyController probes{std::filesystem::path(directory.filePath("test.sqlite3").toStdU16String())};
+        if (!waitForIdle(probes) || !probes.canEdit()) return EXIT_FAILURE;
+        const auto first = "http://127.0.0.1:" + application.arguments().at(2);
+        const auto second = "http://127.0.0.1:" + application.arguments().at(3);
+        probes.configure(first + "\n" + second, 0, 5, 30, false, false);
+        if (!waitForIdle(probes) || probes.rowCount() != 2) return EXIT_FAILURE;
+        probes.testList(2);
+        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.verifiedCount() != 0) {
+            for (int i = 0; i < probes.rowCount(); ++i)
+                std::cerr << probes.data(probes.index(i), probes.roleNames().key("testResult")).toString().toStdString() << '\n';
+            return EXIT_FAILURE;
+        }
+        QFile file(directory.filePath("working.txt"));
+        probes.exportWorking(QUrl::fromLocalFile(file.fileName()), true);
+        if (!waitForIdle(probes) || !file.open(QIODevice::ReadOnly) || file.readAll().trimmed() != first.toUtf8())
+            return EXIT_FAILURE;
+        probes.reload();
+        return waitForIdle(probes) && probes.testPassed() == 0 && probes.testSummary().isEmpty() &&
+               probes.testConcurrency() == 2 ? EXIT_SUCCESS : EXIT_FAILURE;
+    }
     if (argc == 2 && application.arguments().at(1) == "--stress-cuts") {
         QTemporaryDir profile;
         if (!profile.isValid()) return EXIT_FAILURE;
@@ -11786,6 +11809,17 @@ int main(int argc, char* argv[])
             jsonBackup.close();
             return true;
         };
+        if (net.value("testConcurrency").toInt() != proxies.testConcurrency())
+            return fail("Proxy test concurrency missing from settings export");
+        net["testConcurrency"] = 101;
+        if (!replaceSettings() || preferences.importSettings(backup, &proxies))
+            return fail("Invalid proxy test concurrency accepted");
+        net["testConcurrency"] = 7;
+        if (!replaceSettings() || !preferences.importSettings(backup, &proxies) || !waitForIdle(proxies) ||
+            proxies.testConcurrency() != 7) return fail("Proxy test concurrency did not import");
+        net.remove("testConcurrency");
+        if (!replaceSettings() || !preferences.importSettings(backup, &proxies) || !waitForIdle(proxies) ||
+            proxies.testConcurrency() != 7) return fail("Legacy settings reset proxy test concurrency");
         auto desktop = data.value("desktop").toObject();
         desktop["autoMerge"] = "yes";
         data["desktop"] = desktop;

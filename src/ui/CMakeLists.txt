@@ -356,6 +356,13 @@ if(BUILD_TESTING)
     set(desktop_tests desktop.dlc desktop.smoke desktop.i18n.es desktop.split.stress)
     find_package(Python3 QUIET COMPONENTS Interpreter)
     if(Python3_Interpreter_FOUND)
+        find_program(MB2_TEST_OPENSSL openssl HINTS "C:/Program Files/Git/usr/bin")
+        if(MB2_TEST_OPENSSL)
+            add_test(NAME desktop.proxy_list COMMAND Python3::Interpreter -B
+                "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/proxy_list.py"
+                "$<TARGET_FILE:mb2_desktop_smoke>" "${MB2_TEST_OPENSSL}")
+            list(APPEND desktop_tests desktop.proxy_list)
+        endif()
         add_test(NAME desktop.catalogs COMMAND Python3::Interpreter -B
                  "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/catalogs.py")
     endif()
