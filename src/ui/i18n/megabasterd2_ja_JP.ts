@@ -3139,10 +3139,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>貯蔵庫の回復を待っている</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>ローカル DNS は利用できません。リモート DNS には socks5h:// を使用してください。</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>検証されていない</translation>
         </message>

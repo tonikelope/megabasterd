@@ -111,6 +111,13 @@ public:
                 service INTEGER, rate_limits INTEGER, quotas INTEGER, elapsed INTEGER,
                 recent INTEGER, observations INTEGER, speed INTEGER, measured INTEGER, blocked INTEGER
             ) STRICT;
+            -- Old local-DNS entries were never eligible for routing. Keep the
+            -- working identity and its ranking when both spellings existed.
+            DELETE FROM proxies WHERE uri GLOB 'socks5://*' AND vault_id IS NULL
+                AND EXISTS (SELECT 1 FROM proxies AS canonical WHERE canonical.state=1
+                    AND canonical.uri='socks5h://' || substr(proxies.uri,10));
+            UPDATE OR IGNORE proxies SET uri='socks5h://' || substr(uri,10)
+                WHERE uri GLOB 'socks5://*' AND state<>2;
         )sql");
         initial.commit();
     }
@@ -231,7 +238,8 @@ void ProxyCatalog::restoreRanking(std::vector<CatalogEntry>& entries) const
 std::vector<CatalogEntry> ProxyCatalog::entries() const
 {
     auto row = sql::prepare(database_->database.get(), R"sql(
-        SELECT id, uri, vault_id, state FROM proxies WHERE state != 2 ORDER BY id;
+        SELECT id, uri, vault_id, state FROM proxies WHERE state != 2
+            AND uri NOT GLOB 'socks5://*' ORDER BY id;
     )sql");
     std::vector<CatalogEntry> result;
     int step;
@@ -353,7 +361,19 @@ CatalogRemoval ProxyCatalog::remove(std::int64_t id)
     }
     const auto vaultId = vaultIdOf(row.get(), 0);
     row.reset();
-    markRetired(db, id);
+    {
+        sql::Transaction retire(db);
+        // Retire any shadowed legacy spelling with the visible entry so it
+        // cannot reappear after removal. recover() handles its vault cleanup.
+        update(db, R"sql(
+            UPDATE proxies SET state=2 WHERE uri=(
+                SELECT 'socks5://' || substr(uri,11) FROM proxies
+                WHERE id=?1 AND uri GLOB 'socks5h://*'
+            );
+        )sql", id);
+        markRetired(db, id);
+        retire.commit();
+    }
     return cleanRetired(db, id, vaultId) ? CatalogRemoval::removed : CatalogRemoval::cleanupPending;
 }
 

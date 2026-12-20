@@ -3139,10 +3139,6 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Havuzun kurtarılmasını bekliyoruz.</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>Yerel DNS kullanılamıyor. Uzak DNS için socks5h:// kullanın.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Doğrulanmamış</translation>
         </message>

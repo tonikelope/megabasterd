@@ -3139,10 +3139,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>கோல்ட் மீட்பு காத்திருக்கிறது</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>உள்ளூர் DNS கிடைக்கவில்லை. தொலைநிலை DNS க்கு socks5h:// பயன்படுத்தவும்.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>சரிபார்க்கப்படாதது</translation>
         </message>

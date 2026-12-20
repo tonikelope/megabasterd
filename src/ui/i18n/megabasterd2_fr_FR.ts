@@ -3139,10 +3139,6 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>En attente de récupération de la voûte</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>DNS local indisponible. Utilisez socks5h:// pour le DNS distant.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Non vérifiée</translation>
         </message>

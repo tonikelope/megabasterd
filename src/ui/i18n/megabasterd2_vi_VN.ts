@@ -3139,10 +3139,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Chờ cho việc phục hồi kho</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>DNS cục bộ không khả dụng. Dùng socks5h:// cho DNS từ xa.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Không được xác minh</translation>
         </message>

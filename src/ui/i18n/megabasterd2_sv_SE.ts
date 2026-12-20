@@ -3139,10 +3139,6 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Väntar på att skåpet återhämtas.</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>Lokal DNS är inte tillgänglig. Använd socks5h:// för DNS via proxyn.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Overifierad</translation>
         </message>

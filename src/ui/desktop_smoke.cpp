@@ -6791,7 +6791,7 @@ int main(int argc, char* argv[])
         const auto catalogPath = QFileInfo(directory.filePath("test.sqlite3")).filesystemFilePath();
         {
             Controller mixed(QFileInfo(directory.filePath("mixed.sqlite3")).filesystemFilePath());
-            if (!waitForIdle(mixed) || !mixed.addAddresses("https://localhost:443\nsocks://localhost:1080\nlocalhost:80\nsocks4a://localhost:1081", "auto", {}, {}, 0)
+            if (!waitForIdle(mixed) || !mixed.addAddresses("https://localhost:443\nsocks://localhost:1080\nsocks5://localhost:1080\nsocks5h://localhost:1080\nlocalhost:80\nsocks4a://localhost:1081", "auto", {}, {}, 0)
                 || !waitForIdle(mixed) || mixed.rowCount() != 4) return fail("AUTO rejected mixed protocols");
             QFile output(directory.filePath("mixed.txt"));
             mixed.exportAll(QUrl::fromLocalFile(output.fileName()));
@@ -6799,6 +6799,20 @@ int main(int argc, char* argv[])
             const auto lines = output.readAll().split('\n');
             for (const auto* expected : {"https://localhost:443", "socks5h://localhost:1080", "http://localhost:80", "socks4a://localhost:1081"})
                 if (!lines.contains(QByteArray(expected))) return fail("AUTO changed a protocol");
+        }
+        {
+            const auto legacy = QFileInfo(directory.filePath("legacy-socks.sqlite3")).filesystemFilePath();
+            { mb2::smartproxy::ProxyCatalog empty(legacy); }
+            {
+                auto db = mb2::persistence::sqlite::open(legacy);
+                mb2::persistence::sqlite::execute(db.get(),
+                    "INSERT INTO proxies(uri,state) VALUES ('socks5://localhost:1080',1),"
+                    "('socks5h://localhost:1080',1),('socks5://localhost:1081',1)");
+            }
+            const auto rows = mb2::smartproxy::ProxyCatalog(legacy).entries();
+            if (rows.size() != 2 || rows[0].endpoint.uri() != "socks5h://localhost:1080" ||
+                rows[1].endpoint.uri() != "socks5h://localhost:1081")
+                return fail("Saved SOCKS5 migration or deduplication failed");
         }
         {
         Controller probes(catalogPath);
@@ -12251,16 +12265,13 @@ int main(int argc, char* argv[])
         std::cout << "Verified separate General and SmartProxy reset actions and cancellation\n";
         QFile list{directory.filePath(QStringLiteral("authorized-proxies.txt"))};
         proxies.configure(QStringLiteral("socks5://proxy.example.test:1080"), 0, 7, 45, false, false, true);
-        if (!waitForIdle(proxies) || proxies.rowCount() != 1 || proxies.routingAvailable() ||
-            !proxies.data(proxies.index(0), proxies.roleNames().key("routeHealth")).toString()
-                .contains(QStringLiteral("socks5h://")))
-            return fail("A local-DNS proxy appeared eligible or lacked remote DNS guidance");
-        proxies.testList();
-        if (proxies.testing() || !proxies.canEdit() || !waitForIdle(proxies) ||
-            proxies.data(proxies.index(0), proxies.roleNames().key("testResult")).toString() != QStringLiteral("—") ||
-            proxies.verifiedCount()) return fail("SmartProxy test did not skip an unsupported route");
+        if (!waitForIdle(proxies) || proxies.rowCount() != 1 ||
+            proxies.routingAvailable() != proxies.routingSupported() ||
+            proxies.data(proxies.index(0), proxies.roleNames().key("proxyAddress")).toString()
+                != QStringLiteral("socks5h://proxy.example.test:1080"))
+            return fail("SOCKS5 was not converted to a routable remote DNS proxy");
         proxies.remove(0);
-        if (!waitForIdle(proxies) || proxies.rowCount()) return fail("Could not remove local-DNS proxy");
+        if (!waitForIdle(proxies) || proxies.rowCount()) return fail("Could not remove normalized SOCKS5 proxy");
         {
             QTcpServer local;
             if (!local.listen(QHostAddress::LocalHost)) return fail("Cannot start local test proxy");

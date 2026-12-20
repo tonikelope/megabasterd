@@ -3139,10 +3139,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Laukiame saugyklos atkūrimo</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>Vietinis DNS nepasiekiamas. Nuotoliniam DNS naudokite socks5h://.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Nepatikrotas</translation>
         </message>

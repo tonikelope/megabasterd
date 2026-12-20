@@ -81,7 +81,8 @@ std::optional<ProxyEndpoint> parseAddress(std::string_view address, bool legacyS
     }
 
     const auto scheme = address.substr(0, separator);
-    if (std::ranges::equal(scheme, std::string_view("socks"), {}, asciiLower)) {
+    if (std::ranges::equal(scheme, std::string_view("socks"), {}, asciiLower) ||
+        std::ranges::equal(scheme, std::string_view("socks5"), {}, asciiLower)) {
         return ProxyEndpoint::parse(std::string("socks5h://").append(address.substr(separator + 3)));
     }
 

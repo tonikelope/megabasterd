@@ -86,8 +86,8 @@ inline constexpr std::size_t maxProxyImportLineBytes = 4'096;
 inline constexpr std::size_t maxProxyImportRecords = 16'384;
 
 // Parses already-authorized local text. Blank and # lines (including legacy remote list directives)
-// are ignored. Bare authorities use HTTP; * and legacy socks:// select SOCKS5 with remote DNS.
-// Explicit http://, https://, socks5:// and socks5h:// keep their protocol. URI authorities may end
+// are ignored. Bare authorities use HTTP; *, socks://, socks5:// and socks5h:// select SOCKS5
+// with remote DNS. Explicit http:// and https:// keep their protocol. URI authorities may end
 // in a single slash, including before a legacy @base64user:base64password trailer.
 // Credentials in URI userinfo, conflicting scheme markers and paths are rejected.
 // SOCKS4/4a accept an optional user ID with an empty password and use proxy DNS for names.

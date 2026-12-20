@@ -80,7 +80,7 @@ void acceptsDocumentedFormats()
     auto plain = std::move(imported.records[3]).takeUnauthenticatedEndpoint();
     require(plain && plain->protocol() == ProxyProtocol::httpConnect && !plain->credential() &&
                 imported.records[4].preview().protocol == ProxyProtocol::httpsConnect &&
-                imported.records[5].preview().protocol == ProxyProtocol::socks5 &&
+                imported.records[5].preview().protocol == ProxyProtocol::socks5RemoteDns &&
                 imported.records[6].preview().protocol == ProxyProtocol::socks5RemoteDns,
             "Explicit protocol or credential-free endpoint was altered");
     require(!std::move(imported.records[3]).takeUnauthenticatedEndpoint(),
@@ -99,6 +99,9 @@ void credentialVaultHandoff()
             imported.diagnostics.empty()
                 ? std::string("Unexpected number of authenticated import records")
                 : "Legacy authentication was rejected on line " + std::to_string(imported.diagnostics.front().line));
+    require(imported.records.back().preview().protocol == ProxyProtocol::socks5RemoteDns &&
+                imported.records.back().preview().needsCredentialVault,
+            "SOCKS5 normalization lost authentication");
     auto& authenticated = imported.records.front();
     require(authenticated.preview().needsCredentialVault &&
                 !std::move(authenticated).takeUnauthenticatedEndpoint() && fixtureVault.writes == 0,

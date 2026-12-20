@@ -156,8 +156,6 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
     case Verified: return samples_[index.row()].verified &&
                           samples_[index.row()].blockedUntil <= smartproxy::RoutePolicy::Clock::now();
     case Health: {
-        if (entry.endpoint.protocol() == smartproxy::ProxyProtocol::socks5)
-            return tr("Local DNS unavailable. Use socks5h:// for remote DNS.");
         const auto& sample = samples_.at(static_cast<std::size_t>(index.row()));
         if (!sample.active && !sample.success && !sample.proxyErrors && !sample.serviceErrors &&
             sample.blockedUntil <= smartproxy::RoutePolicy::Clock::now())

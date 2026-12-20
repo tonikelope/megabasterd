@@ -3139,10 +3139,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Ventende på at hente hullet.</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>Lokal DNS er ikke tilgængelig. Brug socks5h:// til fjern-DNS.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Uverificeret</translation>
         </message>

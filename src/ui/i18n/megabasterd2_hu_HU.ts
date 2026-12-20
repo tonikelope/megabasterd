@@ -3139,10 +3139,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Várjuk a hulladék helyreállítását.</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>A helyi DNS nem érhető el. A távoli DNS-hez használd a socks5h:// előtagot.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Nem ellenőrzött</translation>
         </message>

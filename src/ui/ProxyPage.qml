@@ -89,8 +89,7 @@ ColumnLayout {
                     wrapMode: Text.Wrap
                     color: page.colors.muted
                     id: autoLegend
-                    text: "host:port → HTTP    https:// → HTTPS    socks5h:// = socks:// → SOCKS5\n"
-                          + "socks5:// — " + qsTranslate("mb2::desktop::ProxyController", "Local DNS unavailable. Use socks5h:// for remote DNS.")
+                    text: "host:port → HTTP    https:// → HTTPS\nsocks5://, socks5h://, socks:// → SOCKS5"
                 }
                 AppComboBox {
                     id: protocol
@@ -173,7 +172,7 @@ ColumnLayout {
                     objectName: "smartProxySources"
                     colors: page.colors
                     font.pixelSize: 14
-                    placeholderText: detectProtocol.checked ? "https://192.0.2.1:443\nsocks5h://192.0.2.2:1080\n192.0.2.3:8080"
+                    placeholderText: detectProtocol.checked ? "https://192.0.2.1:443\nsocks5://192.0.2.2:1080\n192.0.2.3:8080"
                                                           : "192.0.2.1:8080\n192.0.2.2:1080"
                 }
             }

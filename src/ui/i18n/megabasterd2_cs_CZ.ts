@@ -3139,10 +3139,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Čekáme na záchranu trezoru.</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>Místní DNS není k dispozici. Pro vzdálené DNS použijte socks5h://.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Neověřené</translation>
         </message>

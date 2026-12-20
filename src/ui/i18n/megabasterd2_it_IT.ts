@@ -3139,10 +3139,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>In attesa del ripristino dell’archivio credenziali</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>DNS locale non disponibile. Usa socks5h:// per il DNS remoto.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Non verificato</translation>
         </message>

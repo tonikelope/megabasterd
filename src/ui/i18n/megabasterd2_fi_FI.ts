@@ -3139,10 +3139,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Odotamme holvin palauttamista.</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>Paikallinen DNS ei ole käytettävissä. Käytä etä-DNS:ää muodossa socks5h://.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Todistamaton</translation>
         </message>

@@ -3139,10 +3139,6 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
             <translation>Czekam na odzyskanie skarbca.</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>Lokalny DNS jest niedostępny. Użyj socks5h://, aby korzystać ze zdalnego DNS.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Nieweryfikowane</translation>
         </message>

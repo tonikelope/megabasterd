@@ -3139,10 +3139,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Wachtend op het herstel van de kluis.</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>Lokale DNS is niet beschikbaar. Gebruik socks5h:// voor DNS via de proxy.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Niet geverifieerd</translation>
         </message>

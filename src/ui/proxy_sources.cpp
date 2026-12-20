@@ -23,6 +23,13 @@ namespace {
 constexpr auto limit = static_cast<qsizetype>(smartproxy::maxProxyImportBytes);
 constexpr auto countLimit = static_cast<qsizetype>(smartproxy::maxProxyImportRecords);
 
+// Cached feed entries and exclusions predate SOCKS5 alias normalization.
+QString cachedAddress(QString address)
+{
+    if (address.startsWith("socks5://", Qt::CaseInsensitive)) address.insert(6, u'h');
+    return address;
+}
+
 bool validUrl(const QUrl& url)
 {
     // A commented-out legacy proxy must never become a list request or
@@ -92,10 +99,10 @@ ProxySources ProxySources::load(const QString& path)
         auto& urls = settings.feeds[it.key()];
         for (const auto& address : it.value().toArray()) {
             if (urls.size() == countLimit) break;
-            urls.push_back(address.toString());
+            urls.push_back(cachedAddress(address.toString()));
         }
     }
-    for (const auto& address : json.value("excluded").toArray()) settings.excluded.insert(address.toString());
+    for (const auto& address : json.value("excluded").toArray()) settings.excluded.insert(cachedAddress(address.toString()));
     settings.refreshMinutes = std::clamp(json.value("interval").toInt(60), 0, 1440);
     settings.testBlocked = json.value("testBlocked").toBool(false);
     settings.testConcurrency = std::clamp(json.value("testConcurrency").toInt(20), 1, 100);

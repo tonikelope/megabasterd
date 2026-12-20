@@ -3139,10 +3139,6 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Warte auf die Wiederherstellung des Tresors.</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>Lokales DNS nicht verfügbar. Verwende socks5h:// für DNS über den Proxy.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Nicht überprüft</translation>
         </message>

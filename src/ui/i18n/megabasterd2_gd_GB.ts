@@ -3139,10 +3139,6 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>A ' feitheamh air ath-bheothachadh treubha</translation>
         </message>
         <message>
-            <source>Local DNS unavailable. Use socks5h:// for remote DNS.</source>
-            <translation>Chan eil DNS ionadail ri làimh. Cleachd socks5h:// airson DNS cèin.</translation>
-        </message>
-        <message>
             <source>Unverified</source>
             <translation>Chan deach a dhearbhadh</translation>
         </message>
