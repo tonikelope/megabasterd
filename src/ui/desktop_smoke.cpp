@@ -6658,7 +6658,11 @@ int main(int argc, char* argv[])
         if (!directory.isValid()) return EXIT_FAILURE;
         mb2::desktop::DesktopPreferences prefs(directory.filePath("legacy.ini"));
         mb2::desktop::ProxyController proxy(QFileInfo(directory.filePath("legacy.sqlite3")).filesystemFilePath());
-        if (!waitForIdle(proxy) || !prefs.importSettings(QUrl::fromLocalFile(fixtures.filePath("settings-v1.json")), &proxy)
+        mb2::desktop::ProxySources subscriptions;
+        subscriptions.refreshMinutes = 0;
+        subscriptions.feeds.insert("https://lists.example.test/local", {"http://localhost:8888"});
+        if (!waitForIdle(proxy) || !proxy.restoreSettings(subscriptions) || !waitForIdle(proxy) ||
+            !prefs.importSettings(QUrl::fromLocalFile(fixtures.filePath("settings-v1.json")), &proxy)
             || !waitForIdle(proxy) || prefs.parallelDownloads() != 4 || !prefs.freezeDownloads() ||
             !prefs.freezeUploads() || proxy.timeout() != 7) return fail("Legacy JSON fixture failed");
         QFile encoded(fixtures.filePath("settings-v1.zip.b64"));
@@ -6669,6 +6673,8 @@ int main(int argc, char* argv[])
         if (!prefs.importSettings(QUrl::fromLocalFile(zip.fileName()), &proxy) || !waitForIdle(proxy) ||
             !prefs.keepFinishedUploads() || !proxy.testBlocked() || proxy.testConcurrency() != 9)
             return fail("Legacy ZIP fixture failed");
+        if (!proxy.sources().contains("https://lists.example.test/local") || proxy.rowCount() != 1)
+            return fail("Legacy import lost an existing subscription or its cached proxies");
         return EXIT_SUCCESS;
     }
     if (argc == 3 && std::string_view(argv[1]) == "--tray")

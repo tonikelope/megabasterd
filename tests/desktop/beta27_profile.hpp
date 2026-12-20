@@ -1,6 +1,8 @@
 #pragma once
 
 #include "../../src/ui/desktop_preferences.hpp"
+#include "../../src/ui/profile_archive.hpp"
+#include <QSettings>
 #include "../../src/ui/doctor_store.hpp"
 #include "../../src/ui/upload_journal.hpp"
 #include "persistence/transfer_store.hpp"
@@ -63,6 +65,22 @@ inline bool loadBeta27(const QString& fixture)
         !write(bookPath, index) || !write(historyPath, data("history")) ||
         !write(journalPath, data("uploads")) || !write(settings, data("settings"))) return fail("profile files");
 
+    // Use only the temporary Windows vault populated by seed() above.
+    {
+        QSettings prefs(settings, QSettings::IniFormat);
+        const QByteArray passphrase("synthetic round trip");
+        mb2::desktop::profile::Request backup{folder.filePath("legacy.mb2backup"), true,
+            platform::Secret(std::as_bytes(std::span(passphrase.constData(), size_t(passphrase.size())))), {}};
+        if (!mb2::desktop::profile::run(backup, folder.path(), prefs)) return fail("profile export");
+        prefs.clear();
+        const auto key = index.mid(8, 32);
+        if (!QFile::remove(bookPath) || !QFile::remove(historyPath) || !QFile::remove(journalPath) ||
+            !QFile::remove(location.fileName()) ||
+            platform::eraseCredential({Kind::importedAccount, key.toStdString()}) != platform::CredentialStatus::success)
+            return fail("stage empty profile");
+        backup.saving = false;
+        if (!mb2::desktop::profile::run(backup, folder.path(), prefs)) return fail("profile restore");
+    }
     // Reopen after a write to catch first-run resets as well as read failures.
     for (int pass = 0; pass < 2; ++pass) {
         doctor::Store book;

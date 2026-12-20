@@ -358,11 +358,18 @@ void restore(const Request& request, const QDir& root, QSettings& settings, Snap
         checkDatabase(check);
     }
     mergeProxies(current, incoming, work);
+    bool vaultStarted = false;
     try {
-        if (native) applyVault(current, incoming);
         applyFiles(current, incoming, root, settings);
+        if (native) {
+            vaultStarted = true;
+            applyVault(current, incoming);
+        }
     } catch (...) {
-        if (native) applyVault(incoming, current);
+        // A locked vault must not prevent restoring the original files.
+        if (vaultStarted) {
+            try { applyVault(incoming, current); } catch (...) {}
+        }
         applyFiles(incoming, current, root, settings);
         throw;
     }

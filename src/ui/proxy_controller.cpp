@@ -410,8 +410,10 @@ bool ProxyController::restoreSettings(ProxySources options)
 {
     if (!canEdit()) return false;
     // Do not fetch a newly imported feed automatically during the import.
-    for (auto it = options.feeds.begin(); it != options.feeds.end(); ++it)
-        it.value() = options_.feeds.value(it.key());
+    // Importing older settings must preserve local subscriptions and their cache.
+    for (auto it = options_.feeds.cbegin(); it != options_.feeds.cend(); ++it)
+        options.feeds.insert(it.key(), it.value());
+    if (options.feeds.size() > static_cast<qsizetype>(smartproxy::maxProxyImportRecords)) return false;
     options.excluded = options_.excluded;
     try {
         options.save(sourceFile(path_));
