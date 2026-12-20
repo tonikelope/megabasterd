@@ -3151,6 +3151,25 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             }
             if (joined != contents) return false;
         }
+        // The per-upload override skips only the second pass. Even in fast mode
+        // a replaced part must revoke permission to retire the original.
+        for (const int mode : {0, 1, 2}) {
+            const auto inputName = testSource + QString::number(mode);
+            if (!QFile::copy(testSource, inputName)) return false;
+            const auto inputPath = std::filesystem::path(inputName.toStdU16String());
+            auto plan = prepareUploadParts(inspectUploads({inputPath}), 4, 0, {}, {});
+            int checks = 0;
+            const cleanup::Progress countChecks = [&](const UploadItem&, cleanup::Phase phase, double fraction) {
+                if (phase == cleanup::Phase::checking && fraction == 0) ++checks;
+            };
+            auto result = mode == 0 ? cleanup::prepare(plan, true, true, false, {}, countChecks)
+                                    : cleanup::prepare(plan, true, true, false, {}, countChecks, {}, {}, {}, false);
+            if (!result || plan.items.size() != 3 || checks != (mode == 0 ? 3 : 0)) return false;
+            cleanup::accept(result);
+            if (mode == 2 && !std::filesystem::remove(plan.items.back().source)) return false;
+            if (!plan.items.front().retireOriginal || plan.items.front().retireOriginal() != (mode != 2) ||
+                QFile::exists(inputName) != (mode == 2)) return false;
+        }
         auto partial = prepareUploadParts(inspectUploads({testLocal}), 4, 2, {}, {});
         auto retainedPart = cleanup::prepare(partial, true, false, true, {});
         if (!retainedPart || partial.error != PlanError::none || partial.items.size() != 1 ||
@@ -3172,12 +3191,13 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             }, keepCut);
         if (interruptedCut || interruptedParts.error != PlanError::cancelled || !QFile::exists(testSource)) return false;
         auto testParts = prepareUploadParts(inspectUploads({testLocal}), 4, 0, {}, {});
-        bool rewrote = false;
+        bool rewrote = false, comparedExisting = false;
         auto prepared = cleanup::prepare(testParts, true, true, true, {},
             [&](const UploadItem& input, cleanup::Phase phase, double) {
                 if (input.part.index == 1 && phase == cleanup::Phase::cutting) rewrote = true;
-            });
-        if (rewrote) return false;
+                if (input.part.index == 1 && phase == cleanup::Phase::checking) comparedExisting = true;
+            }, {}, {}, {}, false);
+        if (rewrote || !comparedExisting) return false;
         cleanup::accept(prepared);
         if (testParts.error != PlanError::none || testParts.items.size() != 3 ||
             !testParts.items[0].retireOriginal || !QFile::exists(testSource)) return false;
@@ -3633,6 +3653,7 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         request.id = QUuid::createUuid().toRfc4122().toHex();
         request.files = {QUrl::fromLocalFile(root)};
         request.folder = 77;
+        request.verifyParts = false;
         request.destinationPath = "/test";
         request.identity = 4;
         request.selection = std::make_shared<const mega_service::UploadSelection>(selected);
@@ -3641,7 +3662,7 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
         const auto pending = journal.cuts();
         if (pending.size() != 1) return reject(__LINE__);
         const auto& restored = pending.front().request;
-        if (!restored.selection || restored.folder != 77 || restored.destinationPath != "/test" ||
+        if (restored.verifyParts || !restored.selection || restored.folder != 77 || restored.destinationPath != "/test" ||
             restored.selection->files != 1 || restored.selection->remoteRoot != "Reviewed") return reject(__LINE__);
         const auto plan = mega_service::prepareUploads(*restored.selection, false, {}, {});
         if (plan.items.size() != 1 || plan.items.front().tree.size() != 2 ||
@@ -3955,7 +3976,10 @@ bool verifyUploadRestart(const QTemporaryDir& dir)
             if (!QFile::remove(input + QString::fromStdString(job->file.part.suffix()))) return reject(__LINE__);
         }
         draft.removeOriginal = true;
+        draft.verifyParts = false;
         UploadJournal(path).saveCut(draft);
+        const auto savedCuts = UploadJournal(path).cuts();
+        if (savedCuts.size() != 1 || savedCuts.front().verifyParts) return reject(__LINE__);
         const auto local = std::filesystem::path(input.toStdU16String());
         const auto timestamp = std::filesystem::last_write_time(local);
         if (!QFile::rename(input, input + ".old") || !QFile::copy(input + ".old", input)) return reject(__LINE__);
@@ -8905,6 +8929,8 @@ int main(int argc, char* argv[])
                     batch->property("parts").toInt()!=3 || !split->property("checked").toBool() ||
                     !onePart->property("visible").toBool())
                     return fail("Automatic split threshold did not expose a single part choice");
+                auto* verifyParts = window->findChild<QObject*>("verifySplitParts");
+                if (!verifyParts || verifyParts->property("visible").toBool()) return fail("Unexpected split verification control");
                 auto* deleteInput = window->findChild<QObject*>("deleteOriginalAfterSplit");
                 auto* deletePart = window->findChild<QObject*>("deleteAfterUpload");
                 if (!deleteInput || !deletePart || !deleteInput->property("visible").toBool() ||
@@ -8916,10 +8942,13 @@ int main(int argc, char* argv[])
                 };
                 if (!noParts || !usable(deleteInput) || !usable(deletePart) || noParts->property("visible").toBool() ||
                     !QMetaObject::invokeMethod(deleteInput, "click") || !QMetaObject::invokeMethod(deletePart, "click") ||
+                    !usable(verifyParts) || !verifyParts->property("checked").toBool() ||
+                    !QMetaObject::invokeMethod(verifyParts, "click") || verifyParts->property("checked").toBool() ||
+                    !preferences.verifySplitParts() ||
                     !deleteInput->property("checked").toBool() || !deletePart->property("checked").toBool() ||
                     !size->setProperty("text", QStringLiteral("20450")) || !noParts->property("visible").toBool() ||
                     !deleteInput->property("visible").toBool() || !deletePart->property("visible").toBool() ||
-                    usable(deleteInput) || usable(deletePart) || deleteInput->property("checked").toBool() ||
+                    verifyParts->property("visible").toBool() || usable(deleteInput) || usable(deletePart) || deleteInput->property("checked").toBool() ||
                     deletePart->property("checked").toBool())
                     return fail("A file below the split threshold hid or retained cleanup permissions");
                 if (!QMetaObject::invokeMethod(split, "click") || deleteInput->property("visible").toBool() ||

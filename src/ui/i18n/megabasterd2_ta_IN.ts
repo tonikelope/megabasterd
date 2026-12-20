@@ -2482,8 +2482,12 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>பகுதிகள் உருவாக்கப்படாது. ஒவ்வொரு பகுதியின் அளவையும் குறைக்கவும்.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>பிரித்து எல்லாப் பகுதிகளையும் சரிபார்த்த பின் மூலக் கோப்பை நீக்கு</translation>
+            <source>Delete the original after splitting</source>
+            <translation>பிரித்த பிறகு அசலை நீக்கு</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>அசலை நீக்கும் முன் பகுதிகளை மீண்டும் அதனுடன் ஒப்பிடு</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

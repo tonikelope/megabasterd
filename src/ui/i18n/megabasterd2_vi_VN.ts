@@ -2482,8 +2482,12 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Sẽ không tạo phần nào. Hãy giảm kích thước mỗi phần.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Xóa bản gốc sau khi chia và xác minh tất cả các phần</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Xóa bản gốc sau khi chia</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>So sánh lại các phần với bản gốc trước khi xóa bản gốc</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

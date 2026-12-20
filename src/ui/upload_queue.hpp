@@ -205,7 +205,7 @@ private:
     QString spaceAccount_;
     void allocate(const QList<QUrl>& files, const QVariantList& sessions, int partMiB,
                   bool splitFolder, bool together, bool share, int onlyPart, std::string remotePath,
-                  bool includeMetadata, bool checksum, bool removeOriginal, bool removeUploaded, qint64 folderCap, bool createParts);
+                  bool includeMetadata, bool checksum, bool removeOriginal, bool removeUploaded, qint64 folderCap, bool createParts, bool verifyParts);
     void advanceAllocation();
     void endAllocation(QString message);
     std::optional<QHash<quint64, qint64>> reservations_;
@@ -214,7 +214,7 @@ private:
     QHash<const void*, QHash<quint64, qint64>> cuttingBytes_;
     UploadStart reserveParts(const void* batch, const std::vector<mega_service::UploadItem>& items,
                       const QList<AccountController*>& accounts, bool cloudRoot, bool share,
-                      bool removeOriginal, bool removeUploaded, cleanup::Ready& ready, const UploadTarget* target = nullptr);
+                      bool removeOriginal, bool removeUploaded, bool verifyParts, cleanup::Ready& ready, const UploadTarget* target = nullptr);
     core::StopSource inspectionStop_;
     bool inspecting_ = false;
     QString selectionText_;

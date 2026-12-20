@@ -2482,8 +2482,12 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>No es crearà cap part. Redueix la mida de les parts.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Esborra l’original després de dividir-lo i verificar totes les parts</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Suprimeix l’original després de dividir-lo</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Torna a comparar les parts amb l’original abans de suprimir-lo</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

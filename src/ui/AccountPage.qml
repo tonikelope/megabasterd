@@ -15,6 +15,7 @@ ColumnLayout {
     required property bool shareDefault
     property int splitFolderMiB: 20450
     required property bool metadataDefault
+    required property bool verifyPartsDefault
     spacing: width < 550 ? 10 : 18
     function acceptsUpload(event) {
         return !confirmUpload.visible && !confirmUpload.queue.allocating && event.hasUrls &&
@@ -887,6 +888,7 @@ ColumnLayout {
                         automatic: autoSwitch.checked
                         splitFolderMiB: page.splitFolderMiB
                         metadataDefault: page.metadataDefault
+                        verifyPartsDefault: page.verifyPartsDefault
                         fileCount: confirmUpload.queue.selectedSources
                     }
                     AppSwitch {

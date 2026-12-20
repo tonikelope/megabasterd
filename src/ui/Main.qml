@@ -2986,6 +2986,7 @@ ApplicationWindow {
                     shareDefault: window.preferences.uploadPublicLinks
                     splitFolderMiB: window.preferences.splitFolderMiB
                     metadataDefault: window.preferences.uploadMetadata
+                    verifyPartsDefault: window.preferences.verifySplitParts
                     onManageTarget: (target, files, draft) => {
                         pendingUploadDraft = draft
                         pendingSources = Array.from(files)
@@ -4128,6 +4129,16 @@ ApplicationWindow {
                                         text: qsTr("Create image and video thumbnails on upload")
                                         checked: window.preferences.uploadPreviews
                                         onToggled: window.preferences.uploadPreviews = checked
+                                    }
+                                    AppSwitch {
+                                        objectName: "verifySplitPartsDefault"
+                                        colors: theme
+                                        wrapLabel: true
+                                        Layout.fillWidth: true
+                                        Layout.minimumWidth: 0
+                                        text: qsTranslate("UploadOptions", "Double-check parts against the original before deleting it")
+                                        checked: window.preferences.verifySplitParts
+                                        onToggled: window.preferences.verifySplitParts = checked
                                     }
                                     AppSwitch {
                                         objectName: "uploadMetadataDefault"

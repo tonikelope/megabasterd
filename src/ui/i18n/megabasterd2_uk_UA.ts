@@ -2482,8 +2482,12 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Частини не буде створено. Зменште розмір частини.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Видалити оригінал після поділу й перевірки всіх частин</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Видалити оригінал після поділу</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Повторно порівняти частини з оригіналом перед його видаленням</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

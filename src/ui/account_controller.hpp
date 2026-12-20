@@ -186,7 +186,7 @@ public:
     Q_INVOKABLE void uploadBatch(const QList<QUrl>& files, const QVariantList& sessions, bool automatic, int partMiB,
                                  bool distribute = false, bool together = false, bool shareAfterUpload = false, int onlyPart = 0,
                                  const QString& remotePath = {}, bool includeMetadata = false, bool checksum = false,
-                                 bool removeOriginal = false, bool removeUploaded = false, bool createParts = false);
+                                 bool removeOriginal = false, bool removeUploaded = false, bool createParts = false, bool verifyParts = true);
     Q_INVOKABLE void upload(const QUrl& localFile);
     Q_INVOKABLE QString uploadDisplayName(const QUrl& localFile) const;
     [[nodiscard]] bool uploadPaused() const noexcept { return uploading_ && paused_.load(); }
@@ -246,7 +246,7 @@ private:
     using UploadPlanner = std::function<mega_service::UploadPlan(mega_service::UploadSelection,
                                                                core::StopToken, std::string_view, const cleanup::Progress&)>;
     void prepareBatch(const QList<QUrl>& files, bool share, const QString& remotePath, bool includeMetadata,
-                      UploadPlanner planner, bool split = false, bool removeOriginal = false, bool removeUploaded = false);
+                      UploadPlanner planner, bool split = false, bool removeOriginal = false, bool removeUploaded = false, bool verifyParts = true);
     struct BatchPlan;
     void finishPlan(const std::shared_ptr<BatchPlan>& batch);
     struct Result;

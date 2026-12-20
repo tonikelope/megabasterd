@@ -1071,7 +1071,7 @@ void AccountBook::recoverUploads()
         QScopedValueRollback restore(q->request_, r);
         if (r.simple) a->uploadToFolder(r.files, r.share, r.directory, r.distribute, r.metadata);
         else a->uploadBatch(r.files, candidates, r.automatic, r.part, r.distribute, r.together, r.share,
-                            r.only, r.directory, r.metadata, r.checksum, r.removeOriginal, r.removeUploaded, r.createParts);
+                            r.only, r.directory, r.metadata, r.checksum, r.removeOriginal, r.removeUploaded, r.createParts, r.verifyParts);
         recoveryTimer_.start(250);
         return;
     }

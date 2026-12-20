@@ -891,14 +891,14 @@ struct AccountController::BatchPlan {
     std::uint64_t identity;
     UploadTarget target;
     std::uint64_t generation;
-    bool fromRoot, share, split, removeOriginal, removeUploaded;
+    bool fromRoot, share, split, removeOriginal, removeUploaded, verifyParts;
     mega_service::UploadPlan plan{mega_service::PlanError::unreadable};
     cleanup::Pending pending{};
     cleanup::Progress progress{};
 };
 
 void AccountController::prepareBatch(const QList<QUrl>& files, bool shareAfterUpload, const QString& remotePath,
-                                     bool includeMetadata, UploadPlanner planner, bool split, bool removeOriginal, bool removeUploaded)
+                                     bool includeMetadata, UploadPlanner planner, bool split, bool removeOriginal, bool removeUploaded, bool verifyParts)
 {
     if (files.isEmpty()) return;
     auto directory = remotePath.normalized(QString::NormalizationForm_C).toStdString();
@@ -941,7 +941,7 @@ void AccountController::prepareBatch(const QList<QUrl>& files, bool shareAfterUp
     keepParts_ = std::make_shared<std::atomic_bool>(false);
     planningStop_ = core::StopSource{};
     auto batch = std::make_shared<BatchPlan>(BatchPlan{identity_, {*folder, queue_->request_.destinationPath}, queue_->generation(),
-        fromRoot, shareAfterUpload, split, removeOriginal, removeUploaded});
+        fromRoot, shareAfterUpload, split, removeOriginal, removeUploaded, verifyParts});
     queue_->request_.identity = identity_;
     queue_->request_.account = importId_;
     queue_->request_.folder = *folder;
@@ -1008,11 +1008,11 @@ void AccountController::finishPlan(const std::shared_ptr<BatchPlan>& batch)
         activeCut_ = batch.get();
         cleanup::Ready ready;
         auto saved = queue_->reserveParts(batch.get(), plan.items, owners, batch->fromRoot, batch->share,
-                                          batch->removeOriginal, batch->removeUploaded, ready, &batch->target);
+                                          batch->removeOriginal, batch->removeUploaded, batch->verifyParts, ready, &batch->target);
         queue_->cutter_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, token, saved, ready, keep = keepParts_] {
             try {
                 if (saved.valid()) static_cast<void>(saved.get());
-                batch->pending = cleanup::prepare(batch->plan, true, batch->removeOriginal, batch->removeUploaded, token, batch->progress, keep, ready);
+                batch->pending = cleanup::prepare(batch->plan, true, batch->removeOriginal, batch->removeUploaded, token, batch->progress, keep, ready, {}, batch->verifyParts);
             } catch (const std::exception&) { batch->plan = {PlanError::unreadable}; }
             batch->split = false;
             QMetaObject::invokeMethod(queue, [guard, queue, batch] {

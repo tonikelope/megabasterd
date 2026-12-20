@@ -54,7 +54,7 @@ QString checkpointHash(const QString& name, const std::string& original, const P
 
 bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool removeOriginal,
                bool removeUploaded, core::StopToken stop, CreatedGroup& created, const Progress& progress, const Keep& keep,
-               UploadItem* base, const Ready& ready, const std::set<size_t>& delivered) {
+               UploadItem* base, const Ready& ready, const std::set<size_t>& delivered, bool verifyParts) {
     auto& first = *parts.front();
     const auto original = detail::fileVersion(path);
     if (original.empty() || !uploadSelectionUnchanged(first, stop)) return false;
@@ -147,14 +147,18 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
             if (expected.isEmpty() || detail::fileVersion(staged) != expected.toStdString()) return false;
             QFile candidate(stage.filePath(number));
             if (!candidate.open(QIODevice::ReadOnly)) return false;
-            const auto identityBeforeMove = detail::fileIdentity(candidate);
+            const auto identityBeforeMove = detail::fileIdentity(candidate, detail::IdentityUse::rename);
             candidate.close();
             if (identityBeforeMove.empty()) return false;
             // A crash between rename and journal commit must never turn our
             // own piece into a name collision, or authorize an unrelated file.
-            entry.insert("publishing", QByteArray::fromStdString(identityBeforeMove));
+            entry.insert("publishingId", QByteArray::fromStdString(identityBeforeMove));
             files.insert(number, entry);
             if (!persist() || mega_service::detail::publishWithoutReplacement(staged, piece)) return false;
+            if (removeOriginal) {
+                QFile published(dest);
+                if (!published.open(QIODevice::ReadOnly) || detail::fileIdentity(published, detail::IdentityUse::rename) != identityBeforeMove) return false;
+            }
         }
         const auto id = detail::fileVersion(piece);
         if (recovered.contains(slot) && id != entry.value("publishedVersion").toByteArray().toStdString()) return false;
@@ -187,13 +191,16 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
         if (QFileInfo::exists(dest)) {
             const auto number = QString::number(part.index);
             auto entry = files.value(number).toMap();
-            const auto expected = entry.value("publishing").toByteArray();
+            // Older split checkpoints stored the creation time as well.
+            const bool legacy = !entry.contains("publishingId");
+            const auto expected = entry.value(legacy ? "publishing" : "publishingId").toByteArray();
+            const auto use = legacy ? detail::IdentityUse::checkpoint : detail::IdentityUse::rename;
             const auto piece = fs::path(dest.toStdU16String());
             const auto version = detail::fileVersion(piece);
             QFile candidate(dest);
             if (expected.isEmpty() || version.empty() || QFileInfo::exists(stage.filePath(number)) ||
                 !candidate.open(QIODevice::ReadOnly) || candidate.size() != part.bytes ||
-                detail::fileIdentity(candidate) != expected.toStdString() || !source.seek(part.offset)) return false;
+                detail::fileIdentity(candidate, use) != expected.toStdString() || !source.seek(part.offset)) return false;
             compare.resize(data.size());
             for (qint64 pos = 0; pos < part.bytes;) {
                 const auto n = std::min<qint64>(part.bytes - pos, data.size());
@@ -270,10 +277,13 @@ bool splitFile(const fs::path& path, std::vector<UploadItem*>& parts, bool remov
             if (!detail::FileReader::flush(output, true) || output.size() != part.bytes) return false;
             output.close();
             if (output.error() != QFileDevice::NoError) return false;
-            if (progress) progress(*item, Phase::written, 1);
             cursor += part.bytes;
         }
-        if (removeOriginal) {
+        // Capture the closed file's version before reporting completion.
+        if (progress) progress(*item, Phase::written, 1);
+        // Recovered bytes above always require comparison. Only the extra
+        // read after a successful write is optional.
+        if (removeOriginal && verifyParts) {
             if (progress) progress(*item, Phase::checking, 0);
             QFile verify(stage.filePath(QString::number(part.index)));
             if (!verify.open(QIODevice::ReadOnly) || !source.seek(part.offset)) return false;
@@ -455,7 +465,7 @@ void accept(const Pending& pending) {
 }
 
 Pending prepare(UploadPlan& plan, bool split, bool removeOriginal, bool removeUploaded, core::StopToken stop, const Progress& progress, const Keep& keep,
-                const Ready& ready, const std::set<size_t>& delivered) {
+                const Ready& ready, const std::set<size_t>& delivered, bool verifyParts) {
     if ((!split && !removeOriginal && !removeUploaded) || plan.error != PlanError::none) return {};
     std::map<fs::path, std::vector<UploadItem*>> groups;
     for (auto& item : plan.items) {
@@ -486,7 +496,7 @@ Pending prepare(UploadPlan& plan, bool split, bool removeOriginal, bool removeUp
         ready(index, file);
     };
     for (auto& [path, parts] : groups) {
-        if (!split || !splitFile(path, parts, removeOriginal, removeUploaded, stop, pending->groups.emplace_back(), progress, keep, plan.items.data(), submit, delivered)) {
+        if (!split || !splitFile(path, parts, removeOriginal, removeUploaded, stop, pending->groups.emplace_back(), progress, keep, plan.items.data(), submit, delivered, verifyParts)) {
             plan.error = stop.stop_requested() ? PlanError::cancelled : PlanError::unreadable;
             return {};
         }

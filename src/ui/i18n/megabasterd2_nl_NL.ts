@@ -2482,8 +2482,12 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Er worden geen delen gemaakt. Verklein de delen.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Verwijder het origineel na splitsen en controleren van alle delen</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Origineel na splitsen verwijderen</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Vergelijk de delen opnieuw met het origineel voordat het wordt verwijderd</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

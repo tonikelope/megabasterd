@@ -2482,8 +2482,12 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <translation>No se crearán partes. Reduce el tamaño de cada parte.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Borrar el original tras dividirlo y verificar todas las partes</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Borrar el original después de trocearlo</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Doble verificación de los trozos antes de borrar el original</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

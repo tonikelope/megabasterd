@@ -2482,8 +2482,12 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Файл не будет разделён. Уменьшите размер частей.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Удалить оригинал после разделения и проверки всех частей</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Удалить оригинал после разделения</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Повторно сравнить части с оригиналом перед его удалением</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

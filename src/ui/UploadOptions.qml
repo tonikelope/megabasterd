@@ -13,6 +13,7 @@ ColumnLayout {
     required property bool automatic
     required property int splitFolderMiB
     required property bool metadataDefault
+    required property bool verifyPartsDefault
     readonly property bool folders: queue.foldersSelected
     readonly property int parts: !split.checked || !partSize.acceptableInput ? 0 :
         Math.ceil(queue.largestFile / (Number(partSize.text) * 1048576))
@@ -37,6 +38,7 @@ ColumnLayout {
     function reset() {
         returning = null
         metadata.checked = metadataDefault
+        verifyParts.checked = verifyPartsDefault
         checksum.checked = false
         removeOriginal.checked = false
         removeUploaded.checked = false
@@ -47,7 +49,7 @@ ColumnLayout {
         split.checked = false
     }
     function draft() {
-        return { removeOriginal: removeOriginal.visible && removeOriginal.enabled && removeOriginal.checked,
+        return { verifyParts: verifyParts.checked, removeOriginal: removeOriginal.visible && removeOriginal.enabled && removeOriginal.checked,
                  removeUploaded: removeUploaded.visible && removeUploaded.enabled && removeUploaded.checked,
                  split: split.checked, size: partSize.text, single: onePart.checked,
                  number: selectedPart.text, children: distribute.checked, metadata: metadata.checked, checksum: checksum.checked }
@@ -58,7 +60,7 @@ ColumnLayout {
             together.visible && together.checked, share,
             onePart.visible && onePart.checked ? Number(selectedPart.text) : 0, directory, metadata.visible && metadata.checked,
             checksum.visible && checksum.checked, removeOriginal.visible && removeOriginal.enabled && removeOriginal.checked,
-            removeUploaded.visible && removeUploaded.enabled && removeUploaded.checked, createsParts)
+            removeUploaded.visible && removeUploaded.enabled && removeUploaded.checked, createsParts, !removeOriginal.checked || verifyParts.checked)
     }
     Connections {
         target: options.queue
@@ -75,6 +77,7 @@ ColumnLayout {
             removeOriginal.checked = false
             if (draft) {
                 metadata.checked = draft.metadata
+                verifyParts.checked = draft.verifyParts !== false
                 checksum.checked = !!draft.checksum
                 partSize.text = draft.size
                 selectedPart.text = draft.number
@@ -204,9 +207,19 @@ ColumnLayout {
         visible: options.splitMode
         enabled: options.createsParts && options.allParts
         onEnabledChanged: if (!enabled) checked = false
-        text: qsTr("Delete the original after splitting and verifying all parts")
+        text: qsTr("Delete the original after splitting")
         colors: options.colors
         onVisibleChanged: if (!visible) checked = false
+    }
+    AppSwitch {
+        id: verifyParts
+        objectName: "verifySplitParts"
+        Layout.fillWidth: true
+        Layout.leftMargin: 20
+        wrapLabel: true
+        visible: removeOriginal.visible && removeOriginal.enabled && removeOriginal.checked
+        text: qsTr("Double-check parts against the original before deleting it")
+        colors: options.colors
     }
     AppSwitch {
         id: removeUploaded

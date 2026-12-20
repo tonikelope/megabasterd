@@ -2482,8 +2482,12 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Inga delar kommer att skapas. Minska storleken på varje del.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Ta bort originalet efter delning och kontroll av alla delar</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Ta bort originalet efter uppdelning</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Jämför delarna med originalet igen innan det tas bort</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

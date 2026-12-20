@@ -75,7 +75,7 @@ std::string fileVersion(const fs::path& path) {
     return version(path, nullptr);
 }
 
-std::string fileIdentity(QFile& file) {
+std::string fileIdentity(QFile& file, [[maybe_unused]] IdentityUse use) {
     const auto fd = file.handle();
     if (fd < 0) return {};
 #ifdef Q_OS_WIN
@@ -84,6 +84,12 @@ std::string fileIdentity(QFile& file) {
     if (GetFileType(h) != FILE_TYPE_DISK || !GetFileInformationByHandle(h, &info) ||
         info.nNumberOfLinks != 1 || (info.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) ||
         (!info.nFileIndexLow && !info.nFileIndexHigh)) return {};
+    // NTFS can inherit a recently deleted destination's creation timestamp
+    // during rename. Volume and file index stay with the open file.
+    if (use == IdentityUse::rename) {
+        const quint64 key[] = {info.dwVolumeSerialNumber, info.nFileIndexHigh, info.nFileIndexLow};
+        return digest(key);
+    }
     const quint64 stable[] = {info.dwVolumeSerialNumber, info.nFileIndexHigh, info.nFileIndexLow,
         info.ftCreationTime.dwLowDateTime, info.ftCreationTime.dwHighDateTime};
 #else

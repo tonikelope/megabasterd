@@ -2482,8 +2482,12 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Dalys nebus sukurtos. Sumažinkite dalies dydį.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Ištrinti originalą padalijus ir patikrinus visas dalis</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Po skaidymo ištrinti originalą</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Prieš trinant originalą dar kartą palyginti dalis su juo</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

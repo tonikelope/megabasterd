@@ -2482,8 +2482,12 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Cha dèanar pàirtean. Lùghdaich meud gach pàirt.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Sguab às am faidhle tùsail às dèidh a roinneadh is dearbhadh gach pàirt</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Sguab às am faidhle tùsail às dèidh a roinneadh</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Dèan coimeas eile eadar na pàirtean is am faidhle tùsail mus sguab thu às e</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

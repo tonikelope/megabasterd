@@ -17,7 +17,7 @@ struct PendingParts;
 using Pending = std::shared_ptr<PendingParts>;
 [[nodiscard]] Pending prepare(mega_service::UploadPlan& plan, bool split, bool removeOriginal,
                               bool removeUploaded, core::StopToken stop, const Progress& progress = {}, const Keep& keep = {},
-                              const Ready& ready = {}, const std::set<size_t>& delivered = {});
+                              const Ready& ready = {}, const std::set<size_t>& delivered = {}, bool verifyParts = true);
 void accept(const Pending& pending);
 void discardCheckpoint(const std::filesystem::path& source, const std::string& version,
                        const std::vector<const mega_service::UploadItem*>& parts);

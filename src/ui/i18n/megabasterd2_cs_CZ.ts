@@ -2482,8 +2482,12 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Nevytvoří se žádné části. Zmenšete velikost částí.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Smazat originál po rozdělení a ověření všech částí</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Smazat originál po rozdělení</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Před smazáním originálu znovu porovnat části s originálem</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

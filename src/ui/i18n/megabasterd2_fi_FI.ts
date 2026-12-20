@@ -2482,8 +2482,12 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Osia ei luoda. Pienennä osan kokoa.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Poista alkuperäinen jakamisen ja kaikkien osien tarkistuksen jälkeen</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Poista alkuperäinen jakamisen jälkeen</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Vertaa osia uudelleen alkuperäiseen ennen sen poistamista</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

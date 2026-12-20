@@ -7,7 +7,8 @@ namespace mb2::desktop::detail {
 // Opaque identity and change stamp. Empty means the file cannot be verified.
 [[nodiscard]] std::string fileVersion(const std::filesystem::path& path);
 // Stable across writes. Always verify recovered bytes before reuse.
-[[nodiscard]] std::string fileIdentity(QFile& file);
+enum class IdentityUse { checkpoint, rename };
+[[nodiscard]] std::string fileIdentity(QFile& file, IdentityUse use = IdentityUse::checkpoint);
 // Reject final symlinks, replacements and in-place changes. On Windows the
 // checked handle is also the one marked for deletion.
 [[nodiscard]] bool removeVersion(const std::filesystem::path& path, const std::string& expected);

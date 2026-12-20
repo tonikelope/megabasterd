@@ -513,7 +513,8 @@ void UploadJournal::saveRequest(UploadRequest r)
     Buffer clear;
     QDataStream out(&clear.data, QIODevice::WriteOnly);
     out.setVersion(QDataStream::Qt_6_0);
-    out << quint32(0x50524531) << r.id << r.account << r.identity << r.folder << r.destinationPath << r.files << r.candidates
+    // Keep the original format unless this operation explicitly skips the reread.
+    out << quint32(r.verifyParts ? 0x50524531 : 0x50524532) << r.id << r.account << r.identity << r.folder << r.destinationPath << r.files << r.candidates
         << r.versions << r.directory << r.part << r.only << r.automatic << r.distribute << r.together
         << r.share << r.metadata << r.checksum << r.removeOriginal << r.removeUploaded << r.createParts << r.simple;
     require(out.status() == QDataStream::Ok && clear.data.size() < 256 * 1024 * 1024);
@@ -553,7 +554,7 @@ void UploadJournal::saveCut(const SplitDraft& draft, const QByteArray& replace)
     Buffer clear;
     QDataStream out(&clear.data, QIODevice::WriteOnly);
     out.setVersion(QDataStream::Qt_6_0);
-    out << quint32(0x43555431) << id << draft.removeOriginal << draft.removeUploaded << quint32(draft.records.size());
+    out << quint32(draft.verifyParts ? 0x43555431 : 0x43555432) << id << draft.removeOriginal << draft.removeUploaded << quint32(draft.records.size());
     for (const auto& job : draft.records) {
         const auto& file = job->file;
         if (file.generatedText.empty()) {
@@ -595,8 +596,9 @@ std::vector<SplitDraft> UploadJournal::cuts()
         quint32 tag = 0, count = 0;
         QByteArray batch;
         in >> tag >> batch;
-        if (tag == 0x50524531) {
+        if (tag == 0x50524531 || tag == 0x50524532) {
             auto& r = draft.request;
+            r.verifyParts = tag == 0x50524531;
             r.id = batch;
             in >> r.account >> r.identity >> r.folder >> r.destinationPath >> r.files >> r.candidates >> r.versions >> r.directory
                >> r.part >> r.only >> r.automatic >> r.distribute >> r.together >> r.share >> r.metadata
@@ -639,7 +641,8 @@ std::vector<SplitDraft> UploadJournal::cuts()
             continue;
         }
         in >> draft.removeOriginal >> draft.removeUploaded >> count;
-        require(tag == 0x43555431 && batch.toStdString() == db::readText(query.get(), 0) && count && count <= maxEntries);
+        draft.verifyParts = tag == 0x43555431;
+        require((tag == 0x43555431 || tag == 0x43555432) && batch.toStdString() == db::readText(query.get(), 0) && count && count <= maxEntries);
         for (quint32 i = 0; i < count; ++i) {
             QByteArray id, data;
             bool frozen = false;

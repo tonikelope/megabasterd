@@ -2482,8 +2482,12 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
             <translation>Nie zostaną utworzone żadne części. Zmniejsz rozmiar części.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Usuń oryginał po podziale i sprawdzeniu wszystkich części</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Usuń oryginał po podziale</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Ponownie porównaj części z oryginałem przed jego usunięciem</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

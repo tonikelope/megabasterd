@@ -2482,8 +2482,12 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Der oprettes ingen dele. Gør delene mindre.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Slet originalen efter opdeling og kontrol af alle dele</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Slet originalen efter opdeling</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Sammenlign delene med originalen igen, før den slettes</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

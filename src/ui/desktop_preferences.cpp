@@ -121,6 +121,7 @@ DesktopPreferences::DesktopPreferences(QString iniFile, QObject* parent)
     exitAfterTransfers_ = settings->value(QStringLiteral("desktop/exitAfterTransfers"), false).toBool();
     keepCrypterParts_ = settings->value(QStringLiteral("desktop/keepCrypterParts"), true).toBool();
     uploadMetadata_ = settings->value(QStringLiteral("desktop/uploadMetadata"), false).toBool();
+    verifySplitParts_ = settings->value(QStringLiteral("desktop/verifySplitParts"), true).toBool();
     settings->remove(QStringLiteral("desktop/rememberUploadDetails"));
     watchPath_ = settings->value(QStringLiteral("desktop/watchPath")).toString();
     watchInterval_ = std::clamp(settings->value(QStringLiteral("desktop/watchSeconds"), 30).toInt(), 5, 3600);
@@ -501,6 +502,14 @@ void DesktopPreferences::setKeepCrypterParts(bool enabled)
     emit keepCrypterPartsChanged();
 }
 
+void DesktopPreferences::setVerifySplitParts(bool enabled)
+{
+    if (enabled == verifySplitParts_) return;
+    verifySplitParts_ = enabled;
+    save(QStringLiteral("desktop/verifySplitParts"), enabled);
+    emit verifySplitPartsChanged();
+}
+
 void DesktopPreferences::setUploadMetadata(bool enabled)
 {
     if (enabled == uploadMetadata_) return;
@@ -606,6 +615,7 @@ void DesktopPreferences::restoreGeneralDefaults()
     setUploadPublicLinks(true);
     setKeepCrypterParts(true);
     setUploadMetadata(false);
+    setVerifySplitParts(true);
     diagnostics_.setRecording(false);
     setAppearance(0);
     setMailProviderIndex(0);
@@ -676,6 +686,7 @@ bool DesktopPreferences::exportSettings(const QUrl& target, QObject* proxyContro
                                {"exitAfterTransfers", exitAfterTransfers_},
                                {"keepCrypterParts", keepCrypterParts_},
                                {"uploadMetadata", uploadMetadata_},
+                               {"verifySplitParts", verifySplitParts_},
                                {"downloadFolder", destination_},
                                {"temporaryFolder", temporaryFolder_},
                                {"watchPath", watchPath_}, {"watchSeconds", watchInterval_},
@@ -788,6 +799,7 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     if (ui.contains("exitAfterTransfers") && !ui.value("exitAfterTransfers").isBool()) return false;
     if (ui.contains("keepCrypterParts") && !ui.value("keepCrypterParts").isBool()) return false;
     if (ui.contains("uploadMetadata") && !ui.value("uploadMetadata").isBool()) return false;
+    if (ui.contains("verifySplitParts") && !ui.value("verifySplitParts").isBool()) return false;
     const auto uploadSlots = ui.value("uploadSlots").toInt(-1);
     if (uploadSlots < 1 || uploadSlots > 20) return false;
     const auto temporary = ui.value("temporaryFolder").toString();
@@ -845,6 +857,7 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     setExitAfterTransfers(ui.value("exitAfterTransfers").toBool(false));
     setKeepCrypterParts(ui.value("keepCrypterParts").toBool(true));
     setUploadMetadata(ui.value("uploadMetadata").toBool(false));
+    setVerifySplitParts(ui.value("verifySplitParts").toBool(true));
     setTrustRecoveryGroup(false);
     // A profile copied from another machine can name a directory that is absent here.
     if (temporary.isEmpty()) resetTemporaryFolder();

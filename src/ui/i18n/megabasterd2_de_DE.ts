@@ -2482,8 +2482,12 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Es werden keine Teile erstellt. Verringere die Teilgröße.</translation>
         </message>
         <message>
-            <source>Delete the original after splitting and verifying all parts</source>
-            <translation>Original nach dem Teilen und Prüfen aller Teile löschen</translation>
+            <source>Delete the original after splitting</source>
+            <translation>Original nach dem Aufteilen löschen</translation>
+        </message>
+        <message>
+            <source>Double-check parts against the original before deleting it</source>
+            <translation>Teile vor dem Löschen erneut mit dem Original vergleichen</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>

@@ -85,6 +85,7 @@ struct UploadRequest {
     bool automatic = false, distribute = false, together = false, share = false;
     bool metadata = false, checksum = false, removeOriginal = false, removeUploaded = false, createParts = false;
     bool simple = false;
+    bool verifyParts = true;
 };
 
 struct SplitDraft {
@@ -94,6 +95,7 @@ struct SplitDraft {
     std::vector<UploadRecord> records;
     QSet<QByteArray> frozen;
     bool removeOriginal = false;
+    bool verifyParts = true;
     bool removeUploaded = false;
 };
 

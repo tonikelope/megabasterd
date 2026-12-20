@@ -447,7 +447,7 @@ void UploadQueue::recoverCuts(UploadJournal& journal, const cleanup::Progress& p
             if (job->file.part.count > 1) progress(job->file, cleanup::Phase::waiting, 0);
         }
         auto pending = cleanup::prepare(plan, true, draft.removeOriginal, draft.removeUploaded,
-                                        recoveryStop_.get_token(), progress, recoveryKeep_, {}, sent);
+                                        recoveryStop_.get_token(), progress, recoveryKeep_, {}, sent, draft.verifyParts);
         std::erase_if(draft.records, [&](const auto& job) {
             if (!draft.delivered.contains(job->id)) return false;
             draft.frozen.remove(job->id);
