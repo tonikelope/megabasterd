@@ -191,34 +191,17 @@ Build on the Mac where you want to run the app. The local script creates a stand
 
 ### Build locally on your Mac (recommended)
 
-#### 1. Prepare the Mac
+#### 1. Build and test
 
-Install [Xcode](https://developer.apple.com/xcode/), open it once to finish setup, then install [Homebrew](https://brew.sh/) and follow its shell setup instructions. In a new Terminal, check the selected tools and install the remaining prerequisites.
-
-```bash
-sw_vers -productVersion
-xcodebuild -version
-xcrun --sdk macosx --show-sdk-path
-uname -m
-brew install python@3.12 pkgconf autoconf automake autoconf-archive libtool nasm
-export PATH="$(brew --prefix python@3.12)/libexec/bin:$PATH"
-python3 --version
-for tool in git python3 pkg-config autoconf automake glibtoolize nasm xcrun codesign ditto; do
-  command -v "$tool" || echo "Missing $tool"
-done
-```
-
-Check that Xcode reports a version, the SDK path exists and Python reports 3.12. If Apple Silicon reports `x86_64`, reopen Terminal without Rosetta and repeat the checks. If the SDK is missing, select Xcode in **Xcode → Settings → Locations → Command Line Tools**. Resolve any missing tools first. Use the same Terminal session for the build. If you open a new one, repeat the `export PATH` command above.
-
-#### 2. Compile and run the local tests
+[Download the source ZIP](https://github.com/tonikelope/megabasterd/archive/refs/heads/master.zip), extract it and open Terminal in the folder containing `build-macos.sh`. If you already have the source, use that folder.
 
 ```bash
-git clone https://github.com/tonikelope/megabasterd.git &&
-cd megabasterd &&
 bash build-macos.sh
 ```
 
-Already have the source? Run `bash build-macos.sh` in the folder containing `vcpkg.json`. On a smaller Mac, use `MB2_JOBS=2 bash build-macos.sh`.
+On the first run, stay near the Mac to review the official [Homebrew installer](https://brew.sh/) and any Apple Command Line Tools prompts. You may need an administrator password. The script installs missing build tools, uses Python 3.12, downloads Qt and the pinned dependencies, compiles, runs CTest and verifies the packaged app. It sets PATH for this build only. Homebrew and its packages remain installed for reuse.
+
+On a smaller Mac, use `MB2_JOBS=2 bash build-macos.sh`.
 
 If a slow Mac hits a test deadline, use `MB2_NO_TEST_TIMEOUTS=ON bash build-macos.sh` for one run. All tests still run. [Diagnose a stalled build](build.md#test-timeouts-and-local-servers) before leaving it unattended.
 
@@ -226,7 +209,7 @@ Wait for the final `Verified` line. The first run downloads Qt and builds SDK de
 
 If the build stops, keep the work directory. Check the first error and [Mac troubleshooting](build.md#build-the-desktop-on-your-own-mac), then rerun `bash build-macos.sh` from the same directory.
 
-#### 3. Open the app
+#### 2. Open the app
 
 Open the output folder from the repository root in the same Terminal session.
 

@@ -140,9 +140,9 @@ Follow [Build on macOS](desktop-build.md#build-on-macos). Use `MB2_JOBS=2 bash b
 
 - If Apple Clang reports missing `std::stop_token` or `std::stop_source` in proxy or streaming headers, check that you have the updated source including `core/cancellation.hpp` and both desktop components. The project selects its portable implementation when libc++ lacks these types. Rebuild from the same commit throughout.
 - If compilation finishes but no ZIP appears, check CTest first. See [test timeouts](#test-timeouts-and-local-servers). A failed manual run can include the `macos-test-diagnostics` artifact. After tests pass, check Qt deployment, the extracted bundle signature and both startup checks in order. A previous ZIP in the work directory may belong to another run.
-- If `xcrun` cannot find the SDK, choose Xcode under **Xcode → Settings → Locations → Command Line Tools**.
+- If the script times out waiting for Apple tools, finish the installation dialog and rerun `bash build-macos.sh`. Check `xcrun --sdk macosx --show-sdk-path`. If you use full Xcode, check **Xcode → Settings → Locations → Command Line Tools**.
 - If the build stops during configuration, check the first failed port under `vcpkg/buildtrees` inside the work directory and the log path printed by vcpkg. Keep the work directory for the next run.
-- For test failures, inspect `build/tests.xml` and `build/Testing/Temporary/LastTest.log` inside the work directory. To report a problem, include the commit, `uname -m`, `sw_vers`, `xcodebuild -version` and the first error. Omit account data, private links and credentials.
+- For test failures, inspect `build/tests.xml` and `build/Testing/Temporary/LastTest.log` inside the work directory. To report a problem, include the commit, `uname -m`, `sw_vers`, `xcrun clang --version` and the first error. Omit account data, private links and credentials.
 - If the script reports `Verified` but the visible app fails, open the extracted folder in Terminal and run `./MegaBasterd2.app/Contents/MacOS/megabasterd2` to see startup diagnostics. Check that you opened the newly extracted app for the correct architecture. Remove private details before sharing logs.
 - The [manual workflow](../.github/workflows/macos.yml) invokes the same script. A queued job with no build steps has not compiled any source. Check the job annotations before retrying.
 

@@ -46,7 +46,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Check host and install build tools
+      - name: Check host and prepare cache
         run: |
           test "$(uname -m)" = "$MB2_TARGET_ARCH" || {
             echo "::error::Requested $MB2_TARGET_ARCH but received $(uname -m)"
@@ -54,9 +54,6 @@ jobs:
           }
           sw_vers
           xcodebuild -version
-          for formula in pkgconf autoconf automake autoconf-archive libtool nasm; do
-            brew list --versions "$formula" >/dev/null || brew install "$formula"
-          done
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

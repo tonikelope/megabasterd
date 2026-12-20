@@ -2,7 +2,13 @@
 # Build, test and package a native macOS app with a local ad hoc signature.
 set -euo pipefail
 
-[[ $(uname -s) == Darwin ]] || { echo "Run on a Mac with Xcode installed." >&2; exit 1; }
+[[ $(uname -s) == Darwin ]] || { echo "Run on macOS 14 or later." >&2; exit 1; }
+os=$(sw_vers -productVersion)
+[[ ${os%%.*} -ge 14 ]] || { echo "macOS 14 or later is required." >&2; exit 1; }
+if [[ $(sysctl -in sysctl.proc_translated 2>/dev/null || true) == 1 ]]; then
+    echo "Reopen Terminal without Rosetta and run the script again." >&2
+    exit 1
+fi
 arch=$(uname -m)
 case "$arch" in
     arm64) triplet=arm64-osx ;;
@@ -19,8 +25,43 @@ case "${MB2_LOGIN_KEYCHAIN:-OFF}" in
     *) echo "MB2_LOGIN_KEYCHAIN must be ON or OFF." >&2; exit 1 ;;
 esac
 [[ $jobs =~ ^[1-9][0-9]*$ ]] || { echo "Invalid job count." >&2; exit 1; }
-for tool in git python3 pkg-config autoconf automake glibtoolize xcrun codesign ditto; do
-    command -v "$tool" >/dev/null || { echo "Missing $tool. See README.md." >&2; exit 1; }
+# The official Homebrew installer also provisions Apple's Command Line Tools.
+prefix=/usr/local
+if [[ $arch == arm64 ]]; then prefix=/opt/homebrew; fi
+brew="$prefix/bin/brew"
+if [[ ! -x $brew ]]; then
+    echo "Installing Homebrew and Apple developer tools. Review the installer prompts."
+    installer=$(curl -fsSL --proto '=https' https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+    /bin/bash -c "$installer"
+    unset installer
+fi
+[[ -x $brew ]] || { echo "Homebrew installation incomplete. Retry bash build-macos.sh." >&2; exit 1; }
+export PATH="$prefix/bin:$prefix/sbin:$PATH"
+if ! xcrun --sdk macosx --show-sdk-path >/dev/null 2>&1 || ! xcrun --find clang++ >/dev/null 2>&1; then
+    echo "Complete Apple's Command Line Tools dialog. Waiting up to 30 minutes..."
+    xcode-select --install || true
+    for ((attempt=0; attempt<360; attempt++)); do
+        if xcrun --sdk macosx --show-sdk-path >/dev/null 2>&1 && xcrun --find clang++ >/dev/null 2>&1; then break; fi
+        sleep 5
+    done
+    if (( attempt == 360 )); then
+        echo "Apple tools unavailable. Check docs/build.md and rerun bash build-macos.sh." >&2
+        exit 1
+    fi
+fi
+formulas=(pkgconf autoconf automake autoconf-archive libtool nasm)
+if ! python3 -c 'import sys, venv; sys.exit(sys.version_info[:2] != (3, 12))' 2>/dev/null; then
+    formulas+=(python@3.12)
+    export PATH="$prefix/opt/python@3.12/libexec/bin:$PATH"
+fi
+missing=()
+for formula in "${formulas[@]}"; do
+    "$brew" list --versions "$formula" >/dev/null || missing+=("$formula")
+done
+if (( ${#missing[@]} )); then "$brew" install "${missing[@]}"; fi
+hash -r
+for tool in git python3 pkg-config autoconf automake glibtoolize nasm xcrun codesign ditto sips iconutil shasum; do
+    command -v "$tool" >/dev/null || { echo "Missing $tool after setup. See docs/build.md." >&2; exit 1; }
 done
 export SDKROOT=$(xcrun --sdk macosx --show-sdk-path)
 [[ -d $SDKROOT ]] || { echo "Select Xcode with xcode-select first." >&2; exit 1; }
@@ -29,7 +70,9 @@ export MACOSX_DEPLOYMENT_TARGET=14.0
 export TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)/"
 mkdir -p "$work"
 work=$(cd "$work" && pwd -P)
-[[ -x "$work/venv/bin/python" ]] || python3 -m venv "$work/venv"
+if ! "$work/venv/bin/python" -c 'import sys; sys.exit(sys.version_info[:2] != (3, 12))' 2>/dev/null; then
+    python3 -m venv "$work/venv"
+fi
 export PATH="$work/venv/bin:$PATH"
 export PIP_DISABLE_PIP_VERSION_CHECK=1
 python -m pip install --disable-pip-version-check --quiet cmake==3.31.6 ninja==1.13.2 aqtinstall==3.3.0 pycryptodome==3.23.0

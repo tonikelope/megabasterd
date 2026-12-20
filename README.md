@@ -44,7 +44,7 @@ Use an x86-64 Linux host with Docker. Build the Linux x64 ZIP from the same revi
 
 [Build and open the app on Apple Silicon or Intel](docs/desktop-build.md#build-on-macos)
 
-Build on your own Mac with macOS 14 or later, Xcode and Homebrew. The build targets the Mac's native architecture and writes to `out/macos-arm64/` or `out/macos-x86_64/`.
+On macOS 14 or later, run `bash build-macos.sh` from the source folder. The script installs missing prerequisites, builds, runs tests and verifies the ZIP. Approve Homebrew and Apple prompts when asked. The build targets the Mac's native architecture and writes to `out/macos-arm64/` or `out/macos-x86_64/`.
 
 You can also [build on a hosted Mac from your fork](docs/desktop-build.md#build-macos-in-a-fork-with-github-actions). Choose Apple Silicon or Intel and download the verified ZIP and checksum from the manual run.
 
