@@ -2,25 +2,39 @@
 import http.server
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import threading
 
+# Fixed MEGA test vectors using the same format as mega/megacrypter_fixture.py.
+content = b"MegaBasterd2 test file"
+encrypted = bytes.fromhex("d0a7e45694b2c7ca5d7fb31fae28a4d66439a1e8ec30")
 requests = []
 
 
 class Fixture(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
+        if self.path.startswith("/data/"):
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(encrypted)))
+            self.end_headers()
+            self.wfile.write(encrypted)
+            return
         replies = []
         for cmd in json.loads(self.rfile.read(int(self.headers["Content-Length"]))):
             if cmd["a"] != "g":
                 replies.append(-2)
                 continue
             requests.append((cmd.get("p"), cmd.get("n"), cmd.get("en"), bool(cmd.get("g"))))
-            # The all-zero synthetic file key opens attributes for fixture.bin.
-            replies.append(-9 if cmd.get("g") else
-                           {"s": 123, "at": "aVJOgg7HPAr9iZhVwlD-eBCyf3KXz7h7Nop0whJ7Vpg"})
+            reply = {"s": len(content), "at": "ziHCcIgVF8IvKsuk217bvnxm5e8R-lYd1QlNPUoE68Q"}
+            if cmd.get("g"):
+                if self.server.available:
+                    reply["g"] = f"http://127.0.0.1:{self.server.server_port}/data"
+                else:
+                    reply = -9
+            replies.append(reply)
         data = json.dumps(replies, separators=(",", ":")).encode()
         self.send_response(200)
         self.send_header("Content-Length", str(len(data)))
@@ -28,15 +42,28 @@ class Fixture(http.server.BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
-with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fixture) as server, tempfile.TemporaryDirectory() as tmp:
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    try:
-        result = subprocess.run([sys.argv[1], str(server.server_port)], cwd=tmp, timeout=14,
-                                env=dict(os.environ, NO_PROXY="*", no_proxy="*"))
-    finally:
-        server.shutdown()
-        print(requests, flush=True)
-    result.check_returncode()
-    assert requests == [(None, "AbCdEf12", "ZyXwVu98", False),
-                        (None, "AbCdEf12", "ZyXwVu98", True),
-                        ("AbCdEf12", None, None, False)]
+def scenario(available):
+    requests.clear()
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fixture) as server, tempfile.TemporaryDirectory() as tmp:
+        server.available = available
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            result = subprocess.run([sys.argv[1], str(server.server_port), "available" if available else "revoked"], cwd=tmp, timeout=14,
+                                    env=dict(os.environ, NO_PROXY="*", no_proxy="*"))
+        finally:
+            server.shutdown()
+            print(requests, flush=True)
+        result.check_returncode()
+        assert requests == [(None, "AbCdEf12", "ZyXwVu98", False),
+                            (None, "AbCdEf12", "ZyXwVu98", True),
+                            ("AbCdEf12", None, None, False)]
+
+        file = Path(tmp, "fixture.bin")
+        if available:
+            assert file.read_bytes() == content
+        else:
+            assert not file.exists()
+
+
+scenario(False)
+scenario(True)

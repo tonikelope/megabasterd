@@ -4,12 +4,12 @@
 
 int main(int argc, char** argv)
 {
-    if (argc != 2 || std::string(argv[1]).find_first_not_of("0123456789") != std::string::npos) return 1;
+    if (argc != 3 || std::string(argv[1]).find_first_not_of("0123456789") != std::string::npos) return 1;
     mega::MegaApi api("test", static_cast<const char*>(nullptr), "LegacyFileTest");
     api.changeApiUrl(("http://127.0.0.1:" + std::string(argv[1]) + "/").c_str());
     for (bool scoped : {true, false}) {
         const auto link = std::string("https://mega.nz/") + (scoped ? "#N!" : "#!") +
-                          "AbCdEf12!" + std::string(43, 'A') + (scoped ? "###n=ZyXwVu98" : "");
+                          "AbCdEf12!" + "AAAAAAAAAAA7qsLxZMvdFAABAgMEBQYHM6PI-mjG0xs" + (scoped ? "###n=ZyXwVu98" : "");
         mega::SynchronousRequestListener request;
         api.getPublicNode(link.c_str(), &request);
         request.wait();
@@ -23,7 +23,9 @@ int main(int argc, char** argv)
                               mega::MegaTransfer::COLLISION_CHECK_ALWAYSERROR,
                               mega::MegaTransfer::COLLISION_RESOLUTION_NEW_WITH_N, false, &transfer);
             transfer.wait();
-            if (transfer.getError()->getErrorCode() != mega::MegaError::API_ENOENT) return 4;
+            const auto expected = std::string(argv[2]) == "available" ? mega::MegaError::API_OK :
+                                                                     mega::MegaError::API_ENOENT;
+            if (transfer.getError()->getErrorCode() != expected) return 4;
         }
     }
 }
