@@ -356,6 +356,8 @@ int main(int argc, char* argv[])
             auto* createDownload = root->findChild<QObject*>(QStringLiteral("newDownload"));
             if (!createDownload) return EXIT_FAILURE;
             const auto initialText = createDownload->property("text").toString();
+            const auto externalLabel = previewTranslator.translate("Main", "New download");
+            if (!externalLabel.isEmpty() && !initialText.contains(externalLabel)) return EXIT_FAILURE;
             const auto localizedValuesMatch = [&] {
                 const auto matches = [root](const QString& name, const QString& value) {
                     const auto* label = root->findChild<QObject*>(name);
@@ -377,7 +379,12 @@ int main(int argc, char* argv[])
                 || root->property("page").toInt() != 2)
                 return EXIT_FAILURE;
             preferences.setLanguageIndex(initialIndex);
-            if (!localizedValuesMatch() || createDownload->property("text").toString() != initialText
+            // Changing languages deliberately ends an external preview.
+            const auto restoredText = createDownload->property("text").toString();
+            const auto expectedLabel = translator.translate("Main", "New download");
+            const auto restoredLabel = code == "en" ? QStringLiteral("New download") : expectedLabel;
+            if (!localizedValuesMatch() || (previewTranslator.isEmpty() ? restoredText != initialText
+                : restoredLabel.isEmpty() || !restoredText.contains(restoredLabel))
                 || root != engine.rootObjects().constFirst())
                 return EXIT_FAILURE;
             const QImage original(QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/megadoctor-frame.png"));

@@ -16,6 +16,11 @@
   <a href="docs/docker.md">Docker for NAS and VPS</a>
 </p>
 
+## Desktop features
+
+- In SmartProxy, use **Test · mega.nz** to check HTTPS access through saved proxies. Set 1–100 simultaneous checks (default 20). Results show elapsed time, HTTP or cURL errors and skipped routes (—). Cancel at any time. **Export proxies ✓** saves passing endpoints without passwords or changes to your list. A successful check does not guarantee available transfer quota or affect download rankings.
+- [Preview an external Qt translation](docs/desktop-build.md#preview-a-translation) for one session with `--translation`.
+
 ## Build from source
 
 <div align="justify">
