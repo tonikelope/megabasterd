@@ -1,4 +1,8 @@
 #include "proxy_controller.hpp"
+#include "account_controller.hpp"
+#include "account_book.hpp"
+#include <QElapsedTimer>
+#include <QRandomGenerator>
 #include "smartproxy/proxy_credentials.hpp"
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -661,19 +665,33 @@ int stopProbe(void* context, curl_off_t, curl_off_t, curl_off_t, curl_off_t)
     return static_cast<const core::StopToken*>(context)->stop_requested() ? 1 : 0;
 }
 
-Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, core::StopToken stop, QString& reason)
+struct ProbeBuffer {
+    QByteArray bytes;
+    int limit;
+};
+
+std::size_t collectProbe(char* data, std::size_t size, std::size_t count, void* context)
+{
+    auto& buffer = *static_cast<ProbeBuffer*>(context);
+    if (size != 1 || count > static_cast<std::size_t>(buffer.limit - buffer.bytes.size())) return 0;
+    buffer.bytes.append(data, static_cast<qsizetype>(count));
+    return count;
+}
+
+Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, core::StopToken stop, QString& reason,
+                const ProxyTestFile* file)
 {
     if (!entry.supportsRouting() || stop.stop_requested()) return Probe::cancelled;
     const auto auth = smartproxy::loadProxyCredentials(entry);
     if (!auth.credentials && auth.status != smartproxy::ProxyCredentialStatus::notRequired)
         return Probe::cancelled;
     return probeMega(entry.endpoint, auth.credentials ? auth.credentials->username() : std::string_view{},
-        auth.credentials ? auth.credentials->password() : std::string_view{}, seconds, stop, reason);
+        auth.credentials ? auth.credentials->password() : std::string_view{}, seconds, stop, reason, file);
 }
 } // namespace
 
 Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view username,
-                std::string_view password, int seconds, core::StopToken stop, QString& reason)
+                std::string_view password, int seconds, core::StopToken stop, QString& reason, const ProxyTestFile* file)
 {
     static const auto initialized = curl_global_init(CURL_GLOBAL_DEFAULT);
     if (initialized != CURLE_OK) return Probe::cancelled;
@@ -685,7 +703,7 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
     // Never inherit a NO_PROXY exception or send MEGA session data to a test route.
     const auto uri = endpoint.uri();
     if (uri.empty() || !set(CURLOPT_PROXY, uri.c_str()) || !set(CURLOPT_NOPROXY, "") ||
-        !set(CURLOPT_URL, "https://mega.nz/") || !set(CURLOPT_NOBODY, 1L) ||
+        !set(CURLOPT_NOBODY, file ? 0L : 1L) ||
         !set(CURLOPT_NOSIGNAL, 1L) || !set(CURLOPT_TIMEOUT, static_cast<long>(seconds)) ||
         !set(CURLOPT_XFERINFOFUNCTION, &stopProbe) || !set(CURLOPT_XFERINFODATA, &stop) ||
         !set(CURLOPT_NOPROGRESS, 0L)) return Probe::cancelled;
@@ -703,45 +721,101 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
         user.fill(0);
         if (!ok) return Probe::cancelled;
     }
-    long status = 0;
-    if (stop.stop_requested()) return Probe::cancelled;
-    const auto result = curl_easy_perform(handle.get());
-    curl_easy_getinfo(handle.get(), CURLINFO_RESPONSE_CODE, &status);
-    long tunnel = 0;
-    curl_easy_getinfo(handle.get(), CURLINFO_HTTP_CONNECTCODE, &tunnel);
-    if (result == CURLE_ABORTED_BY_CALLBACK) return Probe::cancelled;
-    if (tunnel && tunnel != 200) {
-        reason = QStringLiteral("CONNECT %1").arg(tunnel);
+    ProbeBuffer body;
+    QElapsedTimer timer;
+    timer.start();
+    const auto request = [&](const QByteArray& url, int limit) -> Probe {
+        body = {{}, limit};
+        const auto remaining = static_cast<qint64>(seconds) * 1000 - timer.elapsed();
+        if (remaining <= 0) {
+            reason = QCoreApplication::translate("ProxyPage", "Connection timeout");
+            return Probe::proxyConnectionFailed;
+        }
+        if (!set(CURLOPT_URL, url.constData()) || !set(CURLOPT_TIMEOUT_MS, static_cast<long>(remaining)) ||
+            !set(CURLOPT_WRITEFUNCTION, &collectProbe) || !set(CURLOPT_WRITEDATA, &body) ||
+            !set(CURLOPT_MAXFILESIZE_LARGE, static_cast<curl_off_t>(limit))) return Probe::cancelled;
+        long status = 0;
+        if (stop.stop_requested()) return Probe::cancelled;
+        const auto result = curl_easy_perform(handle.get());
+        curl_easy_getinfo(handle.get(), CURLINFO_RESPONSE_CODE, &status);
+        long tunnel = 0;
+        curl_easy_getinfo(handle.get(), CURLINFO_HTTP_CONNECTCODE, &tunnel);
+        if (stop.stop_requested() || result == CURLE_ABORTED_BY_CALLBACK) return Probe::cancelled;
+        if (tunnel && tunnel != 200) {
+            reason = QStringLiteral("CONNECT %1").arg(tunnel);
+            return smartproxy::proxyFailure(tunnel, result);
+        }
+        if (status >= 400) {
+            reason = QStringLiteral("HTTP %1").arg(status);
+            if (status == 509) return Probe::originQuotaExceeded;
+            if (status == 429) return Probe::originRateLimited;
+            return Probe::originRequestFailed;
+        }
+        if (result == CURLE_OK && status >= 200 && status < (file ? 300 : 400)) return Probe::completed;
+        if (result == CURLE_OK || result == CURLE_WRITE_ERROR || result == CURLE_FILESIZE_EXCEEDED) {
+            reason = QStringLiteral("HTTP %1 / size").arg(status);
+            return Probe::originRequestFailed;
+        }
+        reason = QStringLiteral("cURL %1").arg(static_cast<int>(result));
+        switch (result) {
+        case CURLE_OPERATION_TIMEDOUT:
+            reason = QCoreApplication::translate("ProxyPage", "Connection timeout");
+            break;
+        case CURLE_COULDNT_RESOLVE_PROXY: reason.prepend(QStringLiteral("DNS / ")); break;
+        case CURLE_COULDNT_CONNECT: reason.prepend(QStringLiteral("TCP / ")); break;
+        case CURLE_PROXY: reason.prepend(QStringLiteral("SOCKS / ")); break;
+        case CURLE_SSL_CONNECT_ERROR:
+        case CURLE_PEER_FAILED_VERIFICATION:
+            reason.prepend(QStringLiteral("TLS / "));
+            return Probe::originTlsRejected;
+        case CURLE_RECV_ERROR:
+        case CURLE_SEND_ERROR:
+        case CURLE_GOT_NOTHING:
+        case CURLE_PARTIAL_FILE:
+        case CURLE_HTTP2_STREAM:
+            break;
+        default: return Probe::originRequestFailed;
+        }
         return smartproxy::proxyFailure(tunnel, result);
+    };
+    if (!file) return request("https://mega.nz/", 0);
+
+    const auto query = QByteArrayLiteral(R"([{"a":"g","g":1,"ssl":2,"p":")") + file->handle + R"("}])";
+    if (!set(CURLOPT_POSTFIELDS, query.constData())) return Probe::cancelled;
+    const auto api = request("https://g.api.mega.co.nz/cs?id=" +
+        QByteArray::number(QRandomGenerator::global()->generate()), 16384);
+    if (api != Probe::completed) {
+        reason.prepend(QStringLiteral("API / "));
+        return api;
     }
-    if (status >= 400) {
-        reason = QStringLiteral("HTTP %1").arg(status);
-        if (status == 509) return Probe::originQuotaExceeded;
-        if (status == 429) return Probe::originRateLimited;
+    const auto doc = QJsonDocument::fromJson(body.bytes);
+    const auto reply = doc.array().size() == 1 ? doc.array().first() : QJsonValue{};
+    const auto object = reply.toObject();
+    const auto url = QUrl::fromEncoded(object.value("g").toString().toUtf8(), QUrl::StrictMode);
+    const auto host = url.host();
+    if (object.value("s").toInteger(-1) != ProxyTestFile::size || !url.isValid() ||
+        url.scheme() != "https" || url.port(443) != 443 || !url.userInfo().isEmpty() ||
+        url.hasQuery() || url.hasFragment() || url.path().size() < 2 ||
+        (!host.endsWith(".userstorage.mega.co.nz") && !host.endsWith(".userstorage.mega.nz") &&
+         !host.endsWith(".userstorage.mega.io"))) {
+        const int code = reply.toInt(object.value("e").toInt());
+        reason = QStringLiteral("MEGA API %1").arg(code);
+        if (code == -17) return Probe::originQuotaExceeded;
+        if (code == -4) return Probe::originRateLimited;
         return Probe::originRequestFailed;
     }
-    if (result == CURLE_OK && status >= 200 && status < 400) return Probe::completed;
-    reason = QStringLiteral("cURL %1").arg(static_cast<int>(result));
-    switch (result) {
-    case CURLE_OPERATION_TIMEDOUT:
-        reason = QCoreApplication::translate("ProxyPage", "Connection timeout");
-        break;
-    case CURLE_COULDNT_RESOLVE_PROXY: reason.prepend(QStringLiteral("DNS / ")); break;
-    case CURLE_COULDNT_CONNECT: reason.prepend(QStringLiteral("TCP / ")); break;
-    case CURLE_PROXY: reason.prepend(QStringLiteral("SOCKS / ")); break;
-    case CURLE_SSL_CONNECT_ERROR:
-    case CURLE_PEER_FAILED_VERIFICATION:
-        reason.prepend(QStringLiteral("TLS / "));
-        return Probe::originTlsRejected;
-    case CURLE_RECV_ERROR:
-    case CURLE_SEND_ERROR:
-    case CURLE_GOT_NOTHING:
-    case CURLE_PARTIAL_FILE:
-    case CURLE_HTTP2_STREAM:
-        break;
-    default: return Probe::originRequestFailed;
+    if (!set(CURLOPT_HTTPGET, 1L)) return Probe::cancelled;
+    const auto transfer = request(url.adjusted(QUrl::StripTrailingSlash).toEncoded() + "/0-1023", ProxyTestFile::size);
+    if (transfer != Probe::completed) {
+        reason.prepend(QStringLiteral("GET / "));
+        return transfer;
     }
-    return smartproxy::proxyFailure(tunnel, result);
+    if (body.bytes.size() != ProxyTestFile::size ||
+        QCryptographicHash::hash(body.bytes, QCryptographicHash::Sha256) != file->digest) {
+        reason = QStringLiteral("GET / SHA-256");
+        return Probe::originIntegrityFailed;
+    }
+    return Probe::completed;
 }
 
 QByteArray ProxyController::testSnapshot() const
@@ -760,11 +834,12 @@ QByteArray ProxyController::testSnapshot() const
 QString ProxyController::testSummary() const
 {
     if (results_.empty()) return {};
-    return QStringLiteral("mega.nz  %1/%2   ✓ %3   ✗ %4   — %5")
+    if (preparingTest_) return AccountController::tr("Preparing files…") + QStringLiteral("  smart_proxy_test_do_not_remove");
+    return probeNotice_ + QStringLiteral("MEGA  %1/%2   ✓ %3   ✗ %4   — %5")
         .arg(passed_ + failed_ + skipped_).arg(rowCount()).arg(passed_).arg(failed_).arg(skipped_);
 }
 
-void ProxyController::testList(int concurrency)
+void ProxyController::testList(int concurrency, QObject* book, const QVariantList& sessions)
 {
     if (!canEdit() || !rowCount()) return;
     concurrency = std::clamp(concurrency, 1, 100);
@@ -783,6 +858,84 @@ void ProxyController::testList(int concurrency)
     testStop_ = {};
     results_.assign(entries_->size(), {});
     nextTest_ = passed_ = failed_ = skipped_ = 0;
+    prepareTestFile(book, sessions);
+}
+
+void ProxyController::prepareTestFile(QObject* book, const QVariantList& sessions)
+{
+    const auto path = QString::fromStdU16String(path_.u16string()) + QStringLiteral(".probe");
+    testFile_ = ProxyTestFile::load(path);
+    probeNotice_.clear();
+    if (testFile_) {
+        beginProbes();
+        return;
+    }
+    const auto now = smartproxy::RoutePolicy::Clock::now();
+    const bool eligible = std::any_of(entries_->begin(), entries_->end(), [&](const auto& entry) {
+        const auto sample = entry.statistics->sample();
+        return entry.supportsRouting() && (sample.blockedUntil <= now || (testBlocked() && !sample.quotaBlocked));
+    });
+    if (!eligible) {
+        beginProbes();
+        return;
+    }
+    auto* accounts = qobject_cast<AccountBook*>(book);
+    AccountController* chosen = nullptr;
+    for (const auto& value : sessions) {
+        auto* account = qobject_cast<AccountController*>(value.value<QObject*>());
+        if (!account || account->busy()) continue;
+        if (account->canUpload()) { chosen = account; break; }
+        if (!chosen && accounts && account->imported() && !account->signedIn() && !account->mfaRequired())
+            chosen = account;
+    }
+    if (!chosen) {
+        probeNotice_ = QStringLiteral("⚠ MegaDoctor / ") + AccountController::tr("No eligible accounts") + QStringLiteral(". ") +
+            tr("HTTPS only. File download was not tested.") + QStringLiteral("  ");
+        beginProbes();
+        return;
+    }
+    preparingTest_ = true;
+    emit busyChanged();
+    emit testProgress();
+    auto* guard = new QObject(this);
+    auto completed = std::make_shared<bool>(false);
+    const auto finish = [this, guard, path, completed](bool saved) {
+        if (std::exchange(*completed, true)) return;
+        guard->deleteLater();
+        preparingTest_ = false;
+        if (testStop_.stop_requested() || closing_) {
+            results_.clear();
+            emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
+            emit busyChanged();
+            emit testProgress();
+            return;
+        }
+        if (saved) testFile_ = ProxyTestFile::load(path);
+        if (!testFile_) probeNotice_ = QStringLiteral("⚠ smart_proxy_test_do_not_remove / ") +
+            AccountController::tr("No active public links.") + QStringLiteral(" ") +
+            tr("HTTPS only. File download was not tested.") + QStringLiteral("  ");
+        beginProbes();
+    };
+    connect(chosen, &QObject::destroyed, guard, [finish] { finish(false); });
+    const auto upload = [this, guard, chosen, path, finish] {
+        if (!chosen->canUpload() || testStop_.stop_requested()) { finish(false); return; }
+        chosen->createProxyTestFile(path, testStop_, [weak = QPointer<QObject>(guard), finish](bool saved) {
+            if (weak) finish(saved);
+        });
+    };
+    if (chosen->canUpload()) { upload(); return; }
+    auto login = std::make_shared<QMetaObject::Connection>();
+    *login = connect(chosen, &AccountController::stateChanged, guard, [chosen, login, upload] {
+        if (chosen->busy()) return;
+        QObject::disconnect(*login);
+        upload();
+    });
+    if (!accounts->connectOnDemand(chosen)) { disconnect(*login); finish(false); }
+}
+
+void ProxyController::beginProbes()
+{
+    if (testFile_) probeNotice_ = QStringLiteral("↓ 1 KiB / SHA-256  ");
     for (int i = 0; i < probes_.maxThreadCount(); ++i) startNextTest();
     emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
     emit busyChanged();
@@ -809,12 +962,12 @@ void ProxyController::startNextTest()
     }
     if (nextTest_ >= rowCount()) return;
     ++pendingTests_;
-    probes_.start([this, entries = entries_, row = nextTest_++, expected, seconds = timeout(), token = testStop_.get_token()] {
+    probes_.start([this, entries = entries_, row = nextTest_++, expected, file = testFile_, seconds = timeout(), token = testStop_.get_token()] {
         const auto started = std::chrono::steady_clock::now();
         QString reason;
         auto result = Probe::cancelled;
         try {
-            result = checkMega(entries->at(row), seconds, token, reason);
+            result = checkMega(entries->at(row), seconds, token, reason, file ? &*file : nullptr);
         } catch (const std::exception&) {
             // Keep individual route failures isolated and never log credentials.
         }
@@ -830,7 +983,7 @@ void ProxyController::startNextTest()
                     results_[row] = {ProbeState::skipped, QStringLiteral("—")};
                     ++skipped_;
                 } else if (result == Probe::completed) {
-                    results_[row] = {ProbeState::passed, QStringLiteral("✓ %1 ms").arg(elapsed)};
+                    results_[row] = {ProbeState::passed, (testFile_ ? QStringLiteral("✓ 1 KiB  %1 ms") : QStringLiteral("✓ HTTPS  %1 ms")).arg(elapsed)};
                     ++passed_;
                 } else {
                     results_[row] = {ProbeState::failed, QStringLiteral("✗ %1 %2 ms").arg(reason).arg(elapsed)};

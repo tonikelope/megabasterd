@@ -1847,6 +1847,10 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
+            <translation>முதல் சோதனையில் MegaDoctor மூலம் 1 KiB பொதுச் சோதனைக் கோப்பு பதிவேற்றப்படும்.</translation>
+        </message>
+        <message>
             <source>Export all proxies</source>
             <translation>அனைத்தையும் ஏற்றுமதி செய்</translation>
         </message>
@@ -3118,6 +3122,10 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>HTTPS only. File download was not tested.</source>
+            <translation>HTTPS மட்டும். கோப்புப் பதிவிறக்கம் சோதிக்கப்படவில்லை.</translation>
+        </message>
         <message>
             <source>Remote list</source>
             <translation>தொலை பட்டியல்</translation>

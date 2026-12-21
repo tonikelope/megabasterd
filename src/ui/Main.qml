@@ -3034,6 +3034,8 @@ ApplicationWindow {
                     ColumnLayout {
                         width: proxyView.availableWidth
                         ProxyPage {
+                            accountBook: window.accountBook
+                            sessions: window.sessions
                             publicQuotaTime: window.transferController.publicQuotaTime
                             Layout.fillWidth: true
                             Layout.minimumWidth: 0

@@ -1847,6 +1847,10 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
+            <translation>Az első teszt egy 1 KiB méretű nyilvános tesztfájlt tölt fel a MegaDoctor segítségével.</translation>
+        </message>
+        <message>
             <source>Export all proxies</source>
             <translation>Összes proxy exportálása</translation>
         </message>
@@ -3118,6 +3122,10 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>HTTPS only. File download was not tested.</source>
+            <translation>Csak HTTPS. A fájl letöltése nem lett tesztelve.</translation>
+        </message>
         <message>
             <source>Remote list</source>
             <translation>Távoli lista</translation>

@@ -1,5 +1,6 @@
-"""Exercise HTTPS CONNECT, TLS, negative responses and export without external traffic."""
+"""Exercise SmartProxy setup, anonymous MEGA requests and verified transfers over local TLS."""
 import http.server
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -13,39 +14,66 @@ from process_budget import process_timeout
 from loopback import HOST, tls_context
 from loopback_http import LoopbackServer
 
+API = "g.api.mega.co.nz"
+STORE = "fixture.userstorage.mega.co.nz"
+
 
 class Handler(http.server.BaseHTTPRequestHandler):
     def do_CONNECT(self):
-        if self.path != "mega.nz:443" or "Proxy-Authorization" in self.headers:
-            self.send_error(403)
+        host = self.path.removesuffix(":443")
+        assert host in (API, STORE) and self.path == host + ":443"
+        assert "Proxy-Authorization" not in self.headers
+        case = self.server.case
+        if case == "reject" and host == STORE:
+            self.server.checked = True
+            self.send_error(400)
             return
         self.send_response_only(200, "Connection established")
         self.end_headers()
         self.connection.settimeout(7)
         with context.wrap_socket(self.connection, server_side=True) as tls:
-            request = b""
-            while b"\r\n\r\n" not in request and len(request) < 4096:
-                chunk = tls.recv(4096)
-                if not chunk:
-                    return
-                request += chunk
-            if (not request.startswith(b"HEAD / HTTP/") or b"Host: mega.nz" not in request
-                    or b"Authorization:" in request or b"Cookie:" in request):
-                return
-            self.server.checked = True
-            tls.sendall(b"HTTP/1.1 " + self.server.status + b"\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+            with tls.makefile("rb") as stream:
+                start = stream.readline()
+                headers = http.client.parse_headers(stream)
+                assert headers["Host"] == host
+                assert not any(h in headers for h in ("Authorization", "Proxy-Authorization", "Cookie"))
+                status = 200
+                if host == API:
+                    assert start.startswith(b"POST /cs?id=") and b"&" not in start
+                    request = json.loads(stream.read(int(headers["Content-Length"])))
+                    assert request == [{"a": "g", "g": 1, "ssl": 2, "p": "ABCDEFGH"}]
+                    url = "https://" + STORE + "/ticket"
+                    if case == "unsafe":
+                        url = "https://127.0.0.1/private"
+                    reply = {"s": 1024, "g": url}
+                    body = json.dumps([-9 if case == "missing" else reply]).encode()
+                    if case in ("unsafe", "missing"):
+                        self.server.checked = True
+                else:
+                    assert start.startswith(b"GET /ticket/0-1023 HTTP/")
+                    self.server.checked = True
+                    status = {"quota": 509, "limit": 429, "redirect": 302}.get(case, 200)
+                    body = {"wrong": bytes(1024), "short": encrypted[:-1],
+                            "oversize": encrypted + b"x"}.get(case, encrypted)
+                tls.sendall(f"HTTP/1.1 {status} Fixture\r\nContent-Length: {len(body)}\r\n"
+                            "Connection: close\r\n\r\n".encode() + body)
 
 
 with tempfile.TemporaryDirectory() as temporary, ExitStack() as stack:
-    context, ca = tls_context(sys.argv[2], Path(temporary), san="DNS:mega.nz")
+    context, ca = tls_context(sys.argv[2], Path(temporary), san=f"DNS:{API},DNS:{STORE}")
+    encrypted = subprocess.run([sys.argv[2], "enc", "-aes-128-ctr", "-K", "0" * 32, "-iv", "0" * 32],
+                               input=bytes(range(256)) * 4, capture_output=True, check=True,
+                               env={k: v for k, v in os.environ.items() if k != "LD_LIBRARY_PATH"}).stdout
     servers = []
-    for status in (b"200 OK", b"509 Bandwidth Limit Exceeded"):
+    for case in ("ok", "quota", "wrong", "short", "oversize", "unsafe", "reject", "limit", "quota", "missing"):
         server = stack.enter_context(LoopbackServer((HOST, 0), Handler))
-        server.status = status
+        server.case = case
         server.checked = False
         servers.append(server)
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+        threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
         stack.callback(server.shutdown)
-    subprocess.run([sys.argv[1], "--proxy-list-test", *(str(s.server_port) for s in servers)],
-                   env=dict(os.environ, MB2_TEST_PROXY_CA=str(ca)), timeout=process_timeout(20), check=True)
+    ports = [str(server.server_port) for server in servers]
+    subprocess.run([sys.argv[1], "--proxy-list-test", *ports[:2]],
+                   env=dict(os.environ, MB2_TEST_PROXY_CA=str(ca), MB2_NEGATIVE_PROBES=",".join(ports[2:])),
+                   timeout=process_timeout(30), check=True)
     assert all(s.checked for s in servers)

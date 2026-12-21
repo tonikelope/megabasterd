@@ -119,7 +119,7 @@ The server listens on the local machine only. Choose a local port (default 8181)
 
 In **Settings → General**, save a named HTTP, HTTPS, SOCKS5 or SOCKS4a endpoint, select the profile and scope, then choose **Apply**. The yellow PROXY label shows which route new requests use. Downloads and uploads have separate indicators on their tabs. Saving a profile does not activate it. Active transfers retain their previous route. A new player request uses the new streaming route. Passwords use the system credential store. Re-enter a saved password when editing a profile. Choose the direct connection to disable the profile.
 
-Choose **New** or **Edit**, then **Test** to check HTTPS access to mega.nz with the current form values. You can cancel the check without applying the profile. The test uses the same timeout and request as SmartProxy and leaves its ranking unchanged. To reuse a saved password, leave the server, port, user and protocol unchanged. SOCKS5 uses remote DNS. SOCKS4a accepts a user ID without a password.
+Choose **New** or **Edit**, then **Test** to check HTTPS access to mega.nz with the current form values. You can cancel the check without applying the profile. The general proxy test uses the SmartProxy timeout and leaves its ranking unchanged. It does not create or download a test file. To reuse a saved password, leave the server, port, user and protocol unchanged. SOCKS5 uses remote DNS. SOCKS4a accepts a user ID without a password.
 
 The **General proxy** section starts collapsed. Expand it in General settings to view or edit the connection. Collapsing the section leaves routing unchanged. New profiles start with routing disabled. Choose **Downloads**, **Uploads**, **MegaDoctor**, **Streaming** and **Misc** independently. **ALL** locks all five switches on until you switch it off, then restores your individual choices. Misc uses libcurl with or without a proxy for updates, mail.tm, automation HTTP requests, DLC requests and remote proxy lists. Account sign-in and browsing follow MegaDoctor. When uploads need a different route, each job opens a separate SDK session using the signed-in account.
 
@@ -148,12 +148,18 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 ### Test and export proxies
 
 1. Set the number of parallel checks (1–100, default 20). **Test blocked proxies** is off by default. Enable it to retry failed or suspended routes. Both settings are saved. Quota waits still apply.
-2. Select **TEST** to check HTTPS access through the saved list. Ineligible or skipped routes display a dash and take no worker slot. **Cancel** keeps completed results. Interrupted checks carry no penalty.
+2. Select **TEST** to check the saved list. Ineligible or skipped routes display a dash and take no worker slot. **Cancel** keeps completed results. Interrupted checks carry no penalty.
 3. Read the elapsed time or error for each route. Results update the same ranking used by downloads. Only transfers measure speed. A successful test does not guarantee available quota.
+
+On the first test with an eligible proxy, MegaBasterd2 uses the first available MegaDoctor account to upload a 1 KiB file named `smart_proxy_test_do_not_remove` to the root of Cloud Drive and create a public link. An idle signed-in account takes priority. If needed, MegaDoctor can sign in to an imported account. Only the newly uploaded file is shared. An existing file with the same name is never overwritten or shared by name.
+
+The installation saves the link next to the proxy database in `smartproxy.sqlite3.probe`. Later tests reuse it even when signed out. Keep the file and its public link active. If the file is deleted, remove the saved `.probe` file while the app is closed to repeat setup. If no account is available and no link is saved, or setup fails, a warning identifies the **HTTPS only** check. That check sends a HEAD request to mega.nz and does not verify a download.
+
+For **1 KiB** checks, each proxy requests a fresh download URL from the MEGA API and retrieves the file from MEGA storage over HTTPS within one timeout. The app verifies the length and SHA-256 of the encrypted data against the expected bytes computed locally. The check sends neither the file key nor an account session. A rejected CONNECT, a MEGA API error and a failed GET are reported separately. A failed download never falls back to a passing HEAD response.
 
 | Result | What happens next |
 | :--- | :--- |
-| Green | The proxy reached MEGA. A successful manual check clears a previous suspension. |
+| Green | The proxy passed the indicated check (1 KiB or HTTPS). A successful manual check clears a previous suspension. |
 | Red, timeout or dropped connection | The first delay is 10 seconds for a previously working proxy or 30 seconds for a new one. Repeated failures double the delay up to the configured maximum. |
 | Red, proxy DNS failure, refused connection or access denial | The full configured block applies. |
 | HTTP 407 | Check the credentials. Two independent authentication rejections suspend automatic retries (∞). Parallel failures from the same attempt count once. |

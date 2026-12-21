@@ -99,6 +99,15 @@ public:
 namespace mb2::desktop {
 
 struct AccountTest {
+    static void proxyFixture(AccountController& account, int& uploads) {
+        account.probeUploadFixture_ = [&uploads](const QString& name) -> QByteArray {
+            ++uploads;
+            QFile file(name);
+            if (QFileInfo(name).fileName() != "smart_proxy_test_do_not_remove" ||
+                !file.open(QIODevice::ReadOnly) || file.readAll() != ProxyTestFile::contents()) return {};
+            return "https://mega.nz/file/ABCDEFGH#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+        };
+    }
     static bool historyLookup(TransferController& queue) {
         constexpr int count = 10000;
         const auto append = [&](int first, int last) {
@@ -6845,6 +6854,13 @@ int main(int argc, char* argv[])
                 return fail("Saved SOCKS5 migration or deduplication failed");
         }
         {
+        using namespace mb2::desktop;
+        int logins = 0, uploads = 0;
+        AccountController account;
+        AccountBook book(account, directory.filePath("accounts.ids"));
+        AccountTest::queuedLogin(account, "fixture", logins);
+        AccountTest::proxyFixture(account, uploads);
+        const QVariantList sessions{QVariant::fromValue(static_cast<QObject*>(&account))};
         Controller probes(catalogPath);
         if (!waitForIdle(probes) || !probes.canEdit()) return EXIT_FAILURE;
         if (probes.saveSources("https://example.org/list.txt\ninvalid", true) || probes.busy())
@@ -6866,8 +6882,15 @@ int main(int argc, char* argv[])
                    data == (second + "\n" + first + "\n").toUtf8();
         };
         if (probes.verifiedCount() || !checkAll()) return fail("Cannot export untested proxies");
-        probes.testList(2);
-        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.verifiedCount() != 1) {
+        probes.testList(2, &book, sessions);
+        probes.cancelTest();
+        if (!waitForIdle(probes) || uploads || logins != 1 || probes.blockedCount() || probes.testPassed())
+            return fail("Cancelled setup published a file or changed proxy health");
+        probes.testList(2, &book, sessions);
+        probes.testList(2, &book, sessions);
+        if (!waitForIdle(probes) || logins != 1 || uploads != 1 || !probes.testSummary().contains("SHA-256"))
+            return fail("Expected one on-demand account and one verified SmartProxy fixture");
+        if (probes.testPassed() != 1 || probes.verifiedCount() != 1) {
             for (int i = 0; i < probes.rowCount(); ++i)
                 std::cerr << probes.data(probes.index(i), probes.roleNames().key("testResult")).toString().toStdString() << '\n';
             return EXIT_FAILURE;
@@ -6890,8 +6913,8 @@ int main(int argc, char* argv[])
         if (!waitForIdle(probes) || !probes.testBlocked() || probes.testPassed() != 1 ||
             !probes.testSummary().contains("2/2") || probes.testConcurrency() != 2)
             return fail("Refreshing unchanged proxies lost their test results");
-        probes.testList(2);
-        if (!waitForIdle(probes) || probes.testPassed() != 1 ||
+        probes.testList(2, &book, sessions);
+        if (!waitForIdle(probes) || uploads != 1 || !probes.testSummary().contains("SHA-256") || probes.testPassed() != 1 ||
             display->index(1, 0).data(role("testResult")).toString() != QStringLiteral("—"))
             return fail("Opt-in test failed to respect the quota wait");
         probes.removeDisplayed(1);
@@ -6917,6 +6940,26 @@ int main(int argc, char* argv[])
         stalled.close();
         probes.testList(2);
         if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.blockedCount() != 1) return EXIT_FAILURE;
+        }
+        using namespace mb2::desktop;
+        const auto saved = ProxyTestFile::load(QString::fromStdU16String(catalogPath.u16string()) + ".probe");
+        const auto legacyLink = ProxyTestFile::parse("https://mega.app/#!ABCDEFGH!AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=");
+        if (!saved || saved->handle != "ABCDEFGH" || !legacyLink || saved->digest != legacyLink->digest ||
+            ProxyTestFile::parse("https://fake.example/file/ABCDEFGH#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"))
+            return fail("SmartProxy file link validation or persistence failed");
+        const auto ports = qgetenv("MB2_NEGATIVE_PROBES").split(',');
+        using Outcome = mb2::smartproxy::RouteOutcome;
+        const Outcome expected[] = {Outcome::originIntegrityFailed, Outcome::originIntegrityFailed,
+            Outcome::originRequestFailed, Outcome::originRequestFailed, Outcome::proxyUnavailable,
+            Outcome::originRateLimited, Outcome::originQuotaExceeded, Outcome::originRequestFailed};
+        if (ports.size() != std::size(expected)) return EXIT_FAILURE;
+        for (int i = 0; i < ports.size(); ++i) {
+            const auto proxy = mb2::smartproxy::ProxyEndpoint::parse("http://127.0.0.1:" + ports[i].toStdString());
+            QString reason;
+            if (!proxy || probeMega(*proxy, {}, {}, 5, {}, reason, &*saved) != expected[i] || reason.isEmpty()) {
+                std::cerr << "SmartProxy case " << i << " " << reason.toStdString() << std::endl;
+                return EXIT_FAILURE;
+            }
         }
         Controller reopened(catalogPath);
         if (!waitForIdle(reopened) || reopened.verifiedCount() != 1 || !reopened.canExport())
@@ -12411,7 +12454,8 @@ int main(int argc, char* argv[])
             proxies.configure(QStringLiteral("http://127.0.0.1:%1").arg(local.serverPort()), 0, 3, 45, false, false);
             if (!waitForIdle(proxies) || proxies.rowCount() != 1) return fail("Local test proxy missing");
             proxies.testList(2);
-            if (!proxies.testing() || proxies.canEdit()) return fail("Probe did not reserve the catalog");
+            if (!proxies.testing() || proxies.canEdit() || !proxies.testSummary().contains("HTTPS") ||
+                !proxies.testSummary().contains("MegaDoctor")) return fail("Missing HTTPS-only fallback or catalog lock");
             proxies.cancelTest();
             if (!waitForIdle(proxies) || !proxies.canEdit() || proxies.blockedCount())
                 return fail("Cancelled probe affected ranking");

@@ -135,6 +135,7 @@ public:
     [[nodiscard]] QString folderPath() const;
     [[nodiscard]] bool canGoUp() const;
     [[nodiscard]] bool canUpload() const;
+    void createProxyTestFile(const QString& path, core::StopSource stop, std::function<void(bool)> done);
     [[nodiscard]] bool canAppend() const;
     QString planningMessage() const { return preparing_ ? tr("Preparing files…") : planningMessage_; }
     Q_INVOKABLE void cancelPreparation(bool keepParts = false) {
@@ -231,6 +232,7 @@ private:
         const mega_service::SaveUploadReceipt&, core::StopToken)> treeFixture_;
     std::function<void()> allocationFixture_;
     std::function<void()> signInFixture_;
+    std::function<QByteArray(const QString&)> probeUploadFixture_;
     std::function<std::optional<mega_service::LinkTarget>(quint64, quint64)> uploadedTargetFixture_;
     bool localDriveFixture_ = false;
     std::function<std::optional<mega_service::DriveLinkReview>(mega_service::LinkAction)> linkReviewFixture_;

@@ -1847,6 +1847,10 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
+            <translation>Prvý test nahrá cez MegaDoctor verejný skúšobný súbor s veľkosťou 1 KiB.</translation>
+        </message>
+        <message>
             <source>Export all proxies</source>
             <translation>Exportovať všetky proxy</translation>
         </message>
@@ -3118,6 +3122,10 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>HTTPS only. File download was not tested.</source>
+            <translation>Iba HTTPS. Stiahnutie súboru nebolo overené.</translation>
+        </message>
         <message>
             <source>Remote list</source>
             <translation>Daleký zoznam</translation>

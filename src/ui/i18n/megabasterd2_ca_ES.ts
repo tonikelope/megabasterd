@@ -1847,6 +1847,10 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
+            <translation>La primera prova puja un fitxer públic de prova d'1 KiB amb MegaDoctor.</translation>
+        </message>
+        <message>
             <source>Export all proxies</source>
             <translation>Exporta tots els servidors</translation>
         </message>
@@ -3118,6 +3122,10 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>HTTPS only. File download was not tested.</source>
+            <translation>Només HTTPS. No s'ha provat la baixada del fitxer.</translation>
+        </message>
         <message>
             <source>Remote list</source>
             <translation>Llista remota</translation>

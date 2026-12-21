@@ -1847,6 +1847,10 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
+            <translation>Luchdaichidh a’ chiad deuchainn faidhle deuchainn poblach 1 KiB suas le MegaDoctor.</translation>
+        </message>
+        <message>
             <source>Export all proxies</source>
             <translation>Às-phortaich a h-uile progsaidh</translation>
         </message>
@@ -3118,6 +3122,10 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>HTTPS only. File download was not tested.</source>
+            <translation>HTTPS a-mhàin. Cha deach luchdadh a-nuas an fhaidhle a dhearbhadh.</translation>
+        </message>
         <message>
             <source>Remote list</source>
             <translation>Liosta iomallach</translation>

@@ -1847,6 +1847,10 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
+            <translation>Beim ersten Test wird eine öffentliche Testdatei mit 1 KiB über MegaDoctor hochgeladen.</translation>
+        </message>
+        <message>
             <source>Export all proxies</source>
             <translation>Alle Proxys exportieren</translation>
         </message>
@@ -3118,6 +3122,10 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>HTTPS only. File download was not tested.</source>
+            <translation>Nur HTTPS. Der Dateidownload wurde nicht getestet.</translation>
+        </message>
         <message>
             <source>Remote list</source>
             <translation>Entfernte Liste</translation>

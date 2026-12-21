@@ -1,4 +1,6 @@
 #include "account_web.hpp"
+#include "proxy_test_file.hpp"
+#include <QFile>
 #include <QPointer>
 #include "account_controller.hpp"
 #include <QScopedValueRollback>
@@ -495,6 +497,57 @@ bool AccountController::copyLinks(const QList<int>& rows, const QString& revisio
 bool AccountController::copyAccountLinks()
 {
     return requestLinks({}, folderRevision(), LinkAction::copyAll);
+}
+
+void AccountController::createProxyTestFile(const QString& path, core::StopSource stop, std::function<void(bool)> done)
+{
+    if (!canUpload() || !cloudRoot_ || !identity_ || stop.stop_requested()) {
+        done(false);
+        return;
+    }
+    busy_ = true;
+    stop_ = stop;
+    emit stateChanged();
+    pool_.start([this, path, root = *cloudRoot_, identity = identity_, token = stop.get_token(), done = std::move(done)] {
+        bool saved = false;
+        try {
+            // Never share a file matched by name. Only the exact node returned by this upload is eligible.
+            QTemporaryDir directory;
+            if (directory.isValid() && !token.stop_requested()) {
+                QFile local(directory.filePath(QString::fromLatin1(ProxyTestFile::name)));
+                if (local.open(QIODevice::WriteOnly | QIODevice::NewOnly) &&
+                    local.write(ProxyTestFile::contents()) == ProxyTestFile::size && local.flush()) {
+                    local.close();
+#ifdef MB2_DESKTOP_TEST
+                    if (probeUploadFixture_) saved = ProxyTestFile::save(path, probeUploadFixture_(local.fileName()));
+#else
+                    if (!backend_ || !backend_->session || backend_->session->identity() != identity)
+                        throw std::runtime_error("Account unavailable");
+                    auto& session = *backend_->session;
+                    const auto upload = session.uploadFile(local.filesystemFileName(), root, token, std::chrono::seconds{60});
+                    if (upload.disposition == mega_service::UploadDisposition::published && upload.sessionOpen &&
+                        upload.node && upload.node->displayName == ProxyTestFile::name &&
+                        session.identity() == identity && !token.stop_requested()) {
+                        const mega_service::LinkTarget target{root, upload.node->handle, ProxyTestFile::name, {}};
+                        auto result = session.manageLinks(LinkAction::create, std::span(&target, 1), token);
+                        if (result.result.status == AccountStatus::success && result.links.size() == 1) {
+                            const auto bytes = result.links.front().bytes();
+                            saved = ProxyTestFile::save(path, QByteArray(reinterpret_cast<const char*>(bytes.data()),
+                                                                       static_cast<qsizetype>(bytes.size())));
+                        }
+                    }
+#endif
+                }
+            }
+        } catch (const std::exception&) {
+            // SDK errors can include account details. Only report the outcome.
+        }
+        QMetaObject::invokeMethod(this, [this, saved, done] {
+            busy_ = false;
+            emit stateChanged();
+            done(saved);
+        }, Qt::QueuedConnection);
+    });
 }
 
 void AccountController::readUploadLink(quint64 node, std::function<void(std::optional<mega_service::LinkTarget>,

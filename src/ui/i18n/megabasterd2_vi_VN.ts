@@ -1847,6 +1847,10 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
+            <translation>Lần kiểm tra đầu tiên tải lên tệp thử nghiệm công khai 1 KiB qua MegaDoctor.</translation>
+        </message>
+        <message>
             <source>Export all proxies</source>
             <translation>Xuất tất cả proxy</translation>
         </message>
@@ -3118,6 +3122,10 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>HTTPS only. File download was not tested.</source>
+            <translation>Chỉ HTTPS. Chưa kiểm tra tải tệp xuống.</translation>
+        </message>
         <message>
             <source>Remote list</source>
             <translation>Danh sách từ xa</translation>

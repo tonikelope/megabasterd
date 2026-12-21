@@ -72,6 +72,8 @@ set(desktop_controllers
     link_clipboard.cpp
     proxy_sources.cpp
     proxy_sources.hpp
+    proxy_test_file.cpp
+    proxy_test_file.hpp
     proxy_controller.cpp
     proxy_controller.hpp
     folder_cache.cpp

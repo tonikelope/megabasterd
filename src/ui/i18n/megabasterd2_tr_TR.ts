@@ -1847,6 +1847,10 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
+            <translation>İlk testte MegaDoctor ile 1 KiB boyutunda herkese açık bir test dosyası yüklenir.</translation>
+        </message>
+        <message>
             <source>Export all proxies</source>
             <translation>Tüm proxyleri dışa aktar</translation>
         </message>
@@ -3118,6 +3122,10 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>HTTPS only. File download was not tested.</source>
+            <translation>Yalnızca HTTPS. Dosya indirme sınanmadı.</translation>
+        </message>
         <message>
             <source>Remote list</source>
             <translation>Uzak listesi</translation>

@@ -2,6 +2,9 @@
 
 #include "core/cancellation.hpp"
 #include "proxy_sources.hpp"
+#include "proxy_test_file.hpp"
+#include <QVariantList>
+#include <QPointer>
 #include "mega/mega_service.hpp"
 #include "smartproxy/proxy_catalog.hpp"
 
@@ -22,7 +25,7 @@
 namespace mb2::desktop {
 
 smartproxy::RouteOutcome probeMega(const smartproxy::ProxyEndpoint&, std::string_view user,
-                                   std::string_view password, int seconds, core::StopToken, QString& reason);
+                                   std::string_view password, int seconds, core::StopToken, QString& reason, const ProxyTestFile* file = nullptr);
 
 class ProxyController final : public QAbstractListModel {
     Q_OBJECT
@@ -62,14 +65,14 @@ public:
     [[nodiscard]] QVariant data(const QModelIndex& index, int role) const override;
     [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
     [[nodiscard]] bool busy() const noexcept { return busy_ || testing(); }
-    bool testing() const noexcept { return pendingTests_ > 0; }
+    bool testing() const noexcept { return preparingTest_ || pendingTests_ > 0; }
     QString testSummary() const;
     int testConcurrency() const { return options_.testConcurrency; }
     int testPassed() const { return passed_; }
     int blockedCount() const { return blockedCount_; }
     bool testBlocked() const { return options_.testBlocked; }
     Q_INVOKABLE bool setTestBlocked(bool enabled) { return saveSwitch(&ProxySources::testBlocked, enabled); }
-    Q_INVOKABLE void testList(int concurrency = 20);
+    Q_INVOKABLE void testList(int concurrency = 20, QObject* book = nullptr, const QVariantList& sessions = {});
     Q_INVOKABLE void cancelTest() { testStop_.request_stop(); }
     // A transfer owns its immutable snapshot. Only a catalog operation or
     // shutdown prevents publishing a replacement for future attempts.
@@ -164,6 +167,11 @@ private:
     int routesInUse_ = 0;
     core::StopSource stop_;
     void startNextTest();
+    void beginProbes();
+    void prepareTestFile(QObject* book, const QVariantList& sessions);
+    bool preparingTest_ = false;
+    std::optional<ProxyTestFile> testFile_;
+    QString probeNotice_;
     core::StopSource testStop_;
     QThreadPool probes_;
     QTimer testRefresh_;

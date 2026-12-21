@@ -1847,6 +1847,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
+            <translation>首次测试会通过 MegaDoctor 上传一个 1 KiB 的公开测试文件。</translation>
+        </message>
+        <message>
             <source>Export all proxies</source>
             <translation>导出所有代理</translation>
         </message>
@@ -3118,6 +3122,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>HTTPS only. File download was not tested.</source>
+            <translation>仅测试 HTTPS。未测试文件下载。</translation>
+        </message>
         <message>
             <source>Remote list</source>
             <translation>远程列表</translation>
