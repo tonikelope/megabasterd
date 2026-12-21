@@ -1883,6 +1883,10 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>An sgrùdadh mu dheireadh</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Nì seo deuchainn air a’ phrogsaidh seo a-mhàin. Dì-bhacaidh soirbheachas e.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Dì-bhac na progsaidhean</translation>
         </message>

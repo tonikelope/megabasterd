@@ -1883,6 +1883,10 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Laas getoets</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Toets net hierdie instaanbediener. Sukses ontblokkeer dit.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Ontblokkeer instaanbedieners</translation>
         </message>

@@ -1883,6 +1883,10 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>கடைசிச் சோதனை</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>இந்த ப்ராக்ஸியை மட்டும் சோதிக்கும். வெற்றி பெற்றால் தடை நீங்கும்.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>ப்ராக்ஸிகளின் தடையை நீக்கு</translation>
         </message>

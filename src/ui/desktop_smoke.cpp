@@ -7026,6 +7026,25 @@ int main(int argc, char* argv[])
         if (!probes.setBlockFailedTests(true)) return EXIT_FAILURE;
         probes.testList(2, &book, sessions);
         if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.blockedCount() != 1 || uploads != 5 || removed != 5) return EXIT_FAILURE;
+        if (!probes.setTestBlocked(false)) return fail("Cannot disable bulk retests");
+        const auto untouched = probes.index(1).data(lastCheck);
+        const auto routes = probes.beginRoutedDownload();
+        if (!routes) return fail("Missing route for individual retest");
+        const auto good = routes->front().statistics;
+        if (!good->probe(mb2::smartproxy::RouteOutcome::proxyUnavailable, {}, mb2::smartproxy::RoutePolicy::Clock::now(),
+                         std::chrono::seconds{60}, good->sample().blockedUntil, true)) return fail("Cannot suspend fixture");
+        probes.endRoutedDownload();
+        if (probes.totalBlocked() != 2) return fail("Missing suspended fixtures");
+        int dispatched = 0;
+        QObject::connect(&probes, &Controller::testEvent, &probes, [&](const ProxyTestTrace& trace) {
+            if (trace.state == ProxyTestTrace::State::started) ++dispatched;
+        });
+        probes.testProxy(first, &book, sessions);
+        if (!waitForIdle(probes) || dispatched != 1 || uploads != 6 || removed != 6 ||
+            probes.totalBlocked() != 1 || probes.verifiedCount() != 1 || probes.testPassed() != 1 ||
+            probes.index(1).data(lastCheck) != untouched || !good->sample().verified ||
+            probes.testBlocked() || probes.testConcurrency() != 2)
+            return fail("Individual test did not recover just the chosen blocked route");
         }
         using namespace mb2::desktop;
         if (QFileInfo::exists(QString::fromStdU16String(catalogPath.u16string()) + ".probe"))
@@ -12832,7 +12851,57 @@ int main(int argc, char* argv[])
             window->setProperty("page", 3);
             QCoreApplication::processEvents();
             gestureWindow->grabWindow();
+            auto* rowTest = locate(locate, gestureWindow->contentItem(), "testOneProxy");
+            auto* rowRemove = locate(locate, gestureWindow->contentItem(), "removeOneProxy");
             auto* rowUnlock = locate(locate, gestureWindow->contentItem(), "unblockProxy");
+            if (!rowTest || !rowRemove || !rowUnlock) return fail("Missing SmartProxy row actions");
+            for (auto* action : {rowTest, rowRemove, rowUnlock}) {
+                auto* caption = action->property("contentItem").value<QQuickItem*>();
+                if (!caption || caption->property("truncated").toBool() ||
+                    action->property("symbol").toString().isEmpty() || action->width() != rowTest->width() ||
+                    action->height() != rowTest->height() || action->y() != rowTest->y())
+                    return fail("Misaligned or clipped SmartProxy row action");
+            }
+            if (qEnvironmentVariableIsSet("MB2_ROW_CAPTURE")) {
+                const auto oldSize = gestureWindow->size();
+                QTranslator rowLanguage;
+                const auto rowLocale = qEnvironmentVariable("MB2_ROW_TRANSLATION");
+                if (!rowLocale.isEmpty()) {
+                    if (!rowLanguage.load(rowLocale) || !application.installTranslator(&rowLanguage))
+                        return fail("Cannot load proxy row translation");
+                    engine.retranslate();
+                }
+                for (const int width : {1540, 1000}) {
+                    gestureWindow->resize(width, 1080);
+                    QCoreApplication::processEvents();
+                    gestureWindow->grabWindow();
+                    QCoreApplication::processEvents();
+                    const auto image = gestureWindow->grabWindow();
+                    const int y = qRound(rowTest->mapToScene(rowTest->boundingRect().center()).y());
+                    if (!image.copy(0, y - 148, image.width(), 215).save(
+                            qEnvironmentVariable("MB2_ROW_CAPTURE") + QString::number(width) + ".png"))
+                        return fail("Could not save proxy action capture");
+                    for (auto* action : {rowTest, rowRemove, rowUnlock}) {
+                        auto* caption = action->property("contentItem").value<QQuickItem*>();
+                        if (!caption || caption->property("truncated").toBool() ||
+                            action->width() != rowTest->width() || action->height() != rowTest->height() ||
+                            action->y() != rowTest->y())
+                            return fail("Translated proxy actions are clipped or uneven");
+                    }
+                }
+                if (!rowLocale.isEmpty()) {
+                    application.removeTranslator(&rowLanguage);
+                    engine.retranslate();
+                }
+                gestureWindow->resize(oldSize);
+                QCoreApplication::processEvents();
+                gestureWindow->grabWindow();
+            }
+            if (!QMetaObject::invokeMethod(rowTest, "click") || !warning->property("visible").toBool() ||
+                warning->property("address") != idx.data(role("proxyAddress")) ||
+                !QMetaObject::invokeMethod(proceed, "clicked") || !waitForIdle(proxies) ||
+                !idx.data(role("permanentBlock")).toBool() || proxies.testConcurrency() != 2)
+                return fail("Single proxy HTTPS fallback changed target, settings or failed block");
             auto* timeLabel = locate(locate, gestureWindow->contentItem(), "proxyLastChecked");
             const auto checkedAt = idx.data(role("lastCheckedMs")).toLongLong();
             const auto localTime = QDateTime::fromMSecsSinceEpoch(checkedAt).toString("dd/MM/yyyy HH:mm:ss");

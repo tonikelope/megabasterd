@@ -1883,6 +1883,10 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Laatst gecontroleerd</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Test alleen deze proxy. Een geslaagde test deblokkeert hem.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Proxy’s deblokkeren</translation>
         </message>

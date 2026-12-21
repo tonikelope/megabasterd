@@ -1883,6 +1883,10 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Senast kontrollerad</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Testar bara denna proxyserver. Ett godkänt test avblockerar den.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Avblockera proxyservrar</translation>
         </message>

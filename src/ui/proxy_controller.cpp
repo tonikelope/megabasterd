@@ -938,10 +938,21 @@ void ProxyController::testList(int concurrency, QObject* book, const QVariantLis
     prepareTestFile(book, sessions);
 }
 
-void ProxyController::prepareTestFile(QObject* book, const QVariantList& sessions)
+void ProxyController::testProxy(const QString& address, QObject* book, const QVariantList& sessions)
+{
+    if (!canEdit() || !entries_ || address.isEmpty()) return;
+    // The rank can change during a click or while the HTTPS-only prompt is open.
+    const auto uri = address.toStdString();
+    const auto it = std::ranges::find_if(*entries_, [&](const auto& entry) { return entry.endpoint.uri() == uri; });
+    if (it == entries_->end() || !it->supportsRouting()) return;
+    probes_.setMaxThreadCount(1);
+    prepareTestFile(book, sessions, static_cast<int>(it - entries_->begin()));
+}
+
+void ProxyController::prepareTestFile(QObject* book, const QVariantList& sessions, int target)
 {
     const auto now = smartproxy::RoutePolicy::Clock::now();
-    const bool eligible = std::any_of(entries_->begin(), entries_->end(), [&](const auto& entry) {
+    const bool eligible = target >= 0 || std::any_of(entries_->begin(), entries_->end(), [&](const auto& entry) {
         const auto sample = entry.statistics->sample();
         return entry.supportsRouting() && (sample.blockedUntil <= now || (testBlocked() && !sample.quotaBlocked));
     });
@@ -955,12 +966,14 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
             chosen = account;
     }
     if (eligible && !chosen && accounts) {
-        emit testAccountRequired(probes_.maxThreadCount());
+        emit testAccountRequired(probes_.maxThreadCount(), target < 0 ? QString{} : index(target).data(Address).toString());
         return;
     }
     testStop_ = {};
     probeNotice_.clear();
-    emit testStarted(rowCount(), probes_.maxThreadCount(), timeout());
+    targetRow_ = target;
+    testEnd_ = target < 0 ? rowCount() : target + 1;
+    emit testStarted(target < 0 ? rowCount() : 1, probes_.maxThreadCount(), timeout());
     if (!eligible) {
         beginProbes();
         return;
@@ -1021,12 +1034,16 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
 void ProxyController::beginProbes()
 {
     results_.resize(entries_->size());
-    for (auto& item : results_) item = {ProbeState::untested, {}, item.checkedAt};
-    nextTest_ = passed_ = failed_ = skipped_ = 0;
-    if (testFile_) probeNotice_ = QStringLiteral("↓ 256 B / SHA-256  ");
+    if (targetRow_ < 0) {
+        for (auto& item : results_) item = {ProbeState::untested, {}, item.checkedAt};
+        nextTest_ = passed_ = failed_ = skipped_ = 0;
+    } else {
+        nextTest_ = targetRow_;
+    }
+    if (testFile_ && targetRow_ < 0) probeNotice_ = QStringLiteral("↓ 256 B / SHA-256  ");
     for (int i = 0; i < probes_.maxThreadCount(); ++i) startNextTest();
     if (!pendingTests_ && cleaningTest_) releaseFile_.request_stop();
-    emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
+    if (targetRow_ < 0) emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
     emit busyChanged();
     emit testProgress();
 }
@@ -1041,13 +1058,13 @@ void ProxyController::startNextTest()
     ProxyTestTrace trace;
     trace.timeout = timeout();
     trace.download = testFile_.has_value();
-    while (nextTest_ < rowCount()) {
+    while (nextTest_ < testEnd_) {
         const auto& entry = entries_->at(nextTest_);
         trace.ordinal = nextTest_ + 1;
         trace.protocol = entry.endpoint.protocol();
         const auto state = entry.statistics->sample();
         const bool blocked = state.blockedUntil > Policy::Clock::now();
-        if (entry.supportsRouting() && (!blocked || (testBlocked() && !state.quotaBlocked))) {
+        if (entry.supportsRouting() && (targetRow_ >= 0 || !blocked || (testBlocked() && !state.quotaBlocked))) {
             expected = state.blockedUntil;
             break;
         }
@@ -1057,7 +1074,7 @@ void ProxyController::startNextTest()
         results_[nextTest_++].skip();
         ++skipped_;
     }
-    if (nextTest_ >= rowCount()) return;
+    if (nextTest_ >= testEnd_) return;
     ++pendingTests_;
     trace.state = ProxyTestTrace::State::started;
     emit testEvent(trace);
@@ -1082,13 +1099,24 @@ void ProxyController::startNextTest()
             // Completed probes may already be queued when the user cancels.
             if (result != Probe::cancelled || !testStop_.stop_requested()) {
                 const bool recorded = entries_->at(row).statistics->probe(result, std::chrono::milliseconds{elapsed},
-                    Policy::Clock::now(), std::chrono::seconds{cooldown()}, expected, blockFailedTests());
+                    Policy::Clock::now(), std::chrono::seconds{cooldown()}, expected, blockFailedTests(), targetRow_ >= 0);
                 trace.state = recorded ? ProxyTestTrace::State::finished :
                     result == Probe::cancelled ? ProxyTestTrace::State::unavailable : ProxyTestTrace::State::stale;
                 emit testEvent(trace);
+                // Only replace an individual result once a valid reply arrives.
+                if (recorded && targetRow_ >= 0) {
+                    switch (results_[row].state) {
+                    case ProbeState::passed: --passed_; break;
+                    case ProbeState::failed: --failed_; break;
+                    case ProbeState::skipped: --skipped_; break;
+                    case ProbeState::untested: break;
+                    }
+                }
                 if (!recorded) {
-                    results_[row].skip();
-                    ++skipped_;
+                    if (targetRow_ < 0) {
+                        results_[row].skip();
+                        ++skipped_;
+                    }
                 } else if (result == Probe::completed) {
                     results_[row] = {ProbeState::passed, (testFile_ ? QStringLiteral("✓ 256 B  %1 ms") : QStringLiteral("✓ HTTPS  %1 ms")).arg(elapsed)};
                     ++passed_;

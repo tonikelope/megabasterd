@@ -1883,6 +1883,10 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Sist kontrollert</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Tester bare denne mellomtjeneren. En bestått test opphever blokkeringen.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Opphev blokkering av mellomtjenere</translation>
         </message>

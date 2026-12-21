@@ -1883,6 +1883,10 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Última comprovació</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Prova només aquest servidor. Si supera la prova, es desbloqueja.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Desbloqueja els servidors intermediaris</translation>
         </message>

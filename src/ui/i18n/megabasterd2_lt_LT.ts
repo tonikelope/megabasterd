@@ -1883,6 +1883,10 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Paskutinė patikra</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Tikrina tik šį serverį. Sėkmingas testas jį atblokuoja.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Atblokuoti tarpinius serverius</translation>
         </message>

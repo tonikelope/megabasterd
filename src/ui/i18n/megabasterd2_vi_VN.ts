@@ -1883,6 +1883,10 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Lần kiểm tra cuối</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Chỉ kiểm tra proxy này. Nếu thành công, proxy sẽ được bỏ chặn.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Bỏ chặn proxy</translation>
         </message>

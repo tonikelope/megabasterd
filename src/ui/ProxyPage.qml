@@ -25,7 +25,8 @@ ColumnLayout {
     signal requestDefaults()
     Connections {
         target: page.proxies
-        function onTestAccountRequired(concurrency) {
+        function onTestAccountRequired(concurrency, address) {
+            accountWarning.address = address
             accountWarning.workers = concurrency
             accountWarning.open()
         }
@@ -34,6 +35,7 @@ ColumnLayout {
         id: accountWarning
         objectName: "proxyAccountWarning"
         property int workers: 1
+        property string address: ""
         parent: Overlay.overlay
         anchors.centerIn: parent
         width: Math.min(540, parent.width - 30)
@@ -80,7 +82,8 @@ ColumnLayout {
                     text: qsTr("Continue with HTTPS only")
                     onClicked: {
                         accountWarning.accept()
-                        page.proxies.testList(accountWarning.workers)
+                        if (accountWarning.address) page.proxies.testProxy(accountWarning.address)
+                        else page.proxies.testList(accountWarning.workers)
                     }
                 }
             }
@@ -1113,8 +1116,30 @@ ColumnLayout {
             model: page.proxies.displayList
             ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
 
-            delegate: RowLayout {
+            delegate: GridLayout {
                 id: row
+                readonly property real buttonWidth: Math.max(128, unlockAction.implicitWidth, removeAction.implicitWidth,
+                    Math.ceil(testCaption.advanceWidth) + 60, Math.ceil(cancelCaption.advanceWidth) + 60)
+                readonly property bool compact: width < buttonWidth * 3 + 480
+                readonly property bool stacked: width < buttonWidth * 3 + 16
+                columns: compact ? 2 : 3
+                columnSpacing: 12
+                rowSpacing: 6
+                TextMetrics { id: testCaption; font: testAction.font; text: qsTranslate("AutomationPage", "Test") }
+                TextMetrics { id: cancelCaption; font: testAction.font; text: qsTr("Cancel") }
+
+                component ProxyAction: AppButton {
+                    property string pressedAddress
+                    onPressed: pressedAddress = row.proxyAddress
+                    colors: page.colors
+                    enabled: page.proxies.canEdit
+                    font.pixelSize: 14
+                    centerIcon: true
+                    Layout.minimumWidth: row.buttonWidth
+                    Layout.maximumWidth: row.buttonWidth
+                    Layout.preferredHeight: 40
+                    Accessible.name: text + " " + row.proxyAddress
+                }
 
                 required property int index
                 required property string proxyAddress
@@ -1144,8 +1169,7 @@ ColumnLayout {
                     onTriggered: row.now = Date.now()
                 }
                 width: entries.width - 12
-                height: 104
-                spacing: 12
+                height: 110 + (compact ? actionsForRow.implicitHeight + rowSpacing : 0)
 
                 ColumnLayout {
                     Layout.preferredWidth: 80
@@ -1259,35 +1283,54 @@ ColumnLayout {
                 }
 
                 GridLayout {
-                    columns: row.width >= 780 ? 2 : 1
+                    id: actionsForRow
+                    Layout.columnSpan: row.compact ? 2 : 1
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    columns: row.stacked ? 1 : 3
                     columnSpacing: 8
-                    rowSpacing: 4
-                    AppButton {
+                    rowSpacing: 6
+                    uniformCellWidths: true
+
+                    ProxyAction {
+                        id: unlockAction
                         objectName: "unblockProxy"
                         visible: row.permanentBlock || row.secondsLeft > 0
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: parent.columns === 1 ? 36 : implicitHeight
-                        colors: page.colors
-                        enabled: page.proxies.canEdit
+                        symbol: "unlock"
                         text: qsTr("Unblock")
-                        Accessible.name: text + " " + row.proxyAddress
                         helpText: Accessible.name + "\n" + page.unblockHelp
-                        property string pressedAddress
-                        onPressed: pressedAddress = row.proxyAddress
                         onClicked: page.proxies.unblockDisplayed(row.index, pressedAddress)
                     }
-                    AppButton {
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: parent.columns === 1 ? 36 : implicitHeight
-                        colors: page.colors
-                        enabled: page.proxies.canEdit
+                    ProxyAction {
+                        id: testAction
+                        objectName: "testOneProxy"
+                        readonly property bool active: page.proxies.testingNumber === row.testNumber
+                        enabled: active ? !page.proxies.cancellingTest : page.proxies.canEdit
+                        symbol: active ? "cancel" : "play"
+                        text: active ? qsTr("Cancel") : qsTranslate("AutomationPage", "Test")
+                        primary: active
+                        helpText: active ? runTest.helpText : Accessible.name + "\n" +
+                                  qsTr("Tests only this proxy. A successful test clears its block.")
+                        onClicked: {
+                            if (pressedAddress !== row.proxyAddress) return
+                            if (active) page.proxies.cancelTest()
+                            else page.proxies.testProxy(pressedAddress, page.accountBook, page.sessions)
+                        }
+                    }
+                    ProxyAction {
+                        id: removeAction
+                        objectName: "removeOneProxy"
+                        symbol: "clear"
                         text: qsTr("Remove")
                         Accessible.name: qsTr("Remove %1").arg(row.proxyAddress)
                         helpText: Accessible.name + "\n" + qsTr("Removes the proxy and its block. Remote lists will skip it.")
-                        property string pressedAddress
-                        onPressed: pressedAddress = row.proxyAddress
                         onClicked: if (pressedAddress === row.proxyAddress) page.proxies.removeDisplayed(row.index)
                     }
+                }
+                Rectangle {
+                    Layout.columnSpan: row.columns
+                    Layout.fillWidth: true
+                    implicitHeight: 1
+                    color: page.colors.line
                 }
             }
         }

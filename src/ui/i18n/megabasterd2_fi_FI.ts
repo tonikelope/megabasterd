@@ -1883,6 +1883,10 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Viimeksi tarkistettu</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Testaa vain tämän välityspalvelimen. Onnistuminen poistaa eston.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Poista välityspalvelinten estot</translation>
         </message>

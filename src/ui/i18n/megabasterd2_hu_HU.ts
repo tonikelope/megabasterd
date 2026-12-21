@@ -1883,6 +1883,10 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Utolsó ellenőrzés</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Csak ezt a proxyt teszteli. Siker esetén feloldja a tiltást.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Proxyk feloldása</translation>
         </message>

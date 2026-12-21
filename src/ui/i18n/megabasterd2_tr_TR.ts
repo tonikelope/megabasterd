@@ -1883,6 +1883,10 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Son kontrol</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Yalnızca bu proxy’yi test eder. Başarılıysa engeli kaldırır.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Proxy engellerini kaldır</translation>
         </message>

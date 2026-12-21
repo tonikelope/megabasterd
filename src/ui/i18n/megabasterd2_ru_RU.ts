@@ -1883,6 +1883,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Последняя проверка</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Проверяет только этот прокси. Успешный тест снимает блокировку.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Разблокировать прокси</translation>
         </message>

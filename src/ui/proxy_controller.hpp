@@ -47,6 +47,7 @@ class ProxyController final : public QAbstractListModel {
     Q_PROPERTY(int totalBlocked READ totalBlocked NOTIFY statisticsChanged)
     Q_PROPERTY(int blockedCount READ blockedCount NOTIFY statisticsChanged)
     Q_PROPERTY(int testPassed READ testPassed NOTIFY testProgress)
+    Q_PROPERTY(int testingNumber READ testingNumber NOTIFY busyChanged)
     Q_PROPERTY(bool testing READ testing NOTIFY busyChanged)
     Q_PROPERTY(bool cancellingTest READ cancellingTest NOTIFY busyChanged)
     Q_PROPERTY(QString testSummary READ testSummary NOTIFY testProgress)
@@ -83,6 +84,8 @@ public:
     bool testBlocked() const { return options_.testBlocked; }
     Q_INVOKABLE bool setBlockFailedTests(bool enabled) { return saveSwitch(&ProxySources::blockFailedTests, enabled); }
     Q_INVOKABLE bool setTestBlocked(bool enabled) { return saveSwitch(&ProxySources::testBlocked, enabled); }
+    int testingNumber() const { return testing() ? targetRow_ + 1 : 0; }
+    Q_INVOKABLE void testProxy(const QString& address, QObject* book = nullptr, const QVariantList& sessions = {});
     Q_INVOKABLE void testList(int concurrency = 20, QObject* book = nullptr, const QVariantList& sessions = {});
     bool cancellingTest() const noexcept { return testing() && testStop_.stop_requested(); }
     Q_INVOKABLE void cancelTest() {
@@ -144,7 +147,7 @@ public:
 
 signals:
     void testProgress();
-    void testAccountRequired(int concurrency);
+    void testAccountRequired(int concurrency, const QString& address);
     void testStarted(int count, int concurrency, int seconds);
     void testEvent(const ProxyTestTrace& trace);
     void busyChanged();
@@ -187,7 +190,7 @@ private:
     core::StopSource stop_;
     void startNextTest();
     void beginProbes();
-    void prepareTestFile(QObject* book, const QVariantList& sessions);
+    void prepareTestFile(QObject* book, const QVariantList& sessions, int target = -1);
     bool preparingTest_ = false, cleaningTest_ = false;
     core::StopSource releaseFile_;
     std::optional<ProxyTestFile> testFile_;
@@ -197,6 +200,7 @@ private:
     QTimer testRefresh_;
     int totalBlocked_ = 0;
     int blockedCount_ = 0;
+    int targetRow_ = -1, testEnd_ = 0;
     int nextTest_ = 0, pendingTests_ = 0, passed_ = 0, failed_ = 0, skipped_ = 0;
     enum class ProbeState { untested, passed, failed, skipped };
     struct ProbeResult {

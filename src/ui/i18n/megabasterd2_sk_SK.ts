@@ -1883,6 +1883,10 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Posledná kontrola</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Otestuje iba túto proxy. Úspešný test ju odblokuje.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Odblokovať proxy</translation>
         </message>

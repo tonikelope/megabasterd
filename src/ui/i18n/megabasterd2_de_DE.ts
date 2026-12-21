@@ -1883,6 +1883,10 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Zuletzt geprüft</translation>
         </message>
         <message>
+            <source>Tests only this proxy. A successful test clears its block.</source>
+            <translation>Prüft nur diesen Proxy. Bei Erfolg wird die Sperre aufgehoben.</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Proxys entsperren</translation>
         </message>

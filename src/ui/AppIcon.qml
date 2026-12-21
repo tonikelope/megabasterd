@@ -63,6 +63,7 @@ Item {
                     case "retry": return "M2 4V9H7 M2.5 9A7.6 7.6 0 1 1 4.5 15.3"
                     case "check": return "M4 10L8 14 16 5.5"
                     case "link": return "M8 6L10 4Q14 0 17 3Q20 6 16 10L14 12 M12 14L10 16Q6 20 3 17Q0 14 4 10L6 8 M6 14L14 6"
+                    case "unlock": return "M5 9V6A4.5 4.5 0 0 1 14 6 M4 9H16Q18 9 18 11V16Q18 18 16 18H4Q2 18 2 16V11Q2 9 4 9 M10 12V15"
                     case "clear": return "M2 5H18 M7 5V2H13V5 M4 5L5 18H15L16 5 M8 8V15 M12 8V15"
                     case "document": return "M4 2H11L16 7V18H4Z M11 2V7H16 M7 11H13 M7 14H11"
                     case "priority": return "M4 10L10 4 16 10 M4 16L10 10 16 16"

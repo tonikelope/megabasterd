@@ -109,9 +109,10 @@ public:
     // Probes share transport health but never consume a download reservation or
     // manufacture throughput. A late reply cannot clear a newer incident.
     bool probe(RouteOutcome outcome, std::chrono::milliseconds duration, RoutePolicy::TimePoint now,
-               RoutePolicy::Clock::duration maximum, RoutePolicy::TimePoint expectedBlock, bool blockFailure = false) {
+               RoutePolicy::Clock::duration maximum, RoutePolicy::TimePoint expectedBlock, bool blockFailure = false,
+               bool individual = false) {
         std::lock_guard lock(mutex_);
-        if (values_.blockedUntil != expectedBlock || (values_.quotaBlocked && now < expectedBlock) ||
+        if (values_.blockedUntil != expectedBlock || (!individual && values_.quotaBlocked && now < expectedBlock) ||
             outcome == RouteOutcome::cancelled) return false;
         if (outcome == RouteOutcome::completed) {
             values_.testBlocked = false;
