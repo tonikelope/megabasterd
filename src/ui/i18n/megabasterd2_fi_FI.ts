@@ -3810,8 +3810,8 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Päivitä / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Kirjaa diagnostiikkatapahtumat. Reaaliaikainen näkymä säilyttää viimeiset 2000 riviä.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Kirjaa diagnostiikkatapahtumat. Reaaliaikainen näkymä säilyttää viimeiset %1 riviä.</translation>
         </message>
     </context>
     <context>

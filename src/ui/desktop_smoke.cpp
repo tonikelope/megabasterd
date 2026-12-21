@@ -11175,9 +11175,28 @@ int main(int argc, char* argv[])
                     journal->rowCount() != 2) return fail("Mixed UTC and local timestamps rejected");
                 journal->live();
                 journal->setRecording(true);
-                for (int i = 0; i < 2100; ++i) journal->result(i, -1);
+                for (int i = 0; i < 10100; ++i) journal->result(i, -1);
                 journal->setRecording(false);
-                if (journal->rowCount() != 2000) return fail("Unbounded debug log");
+                auto* logRows = window->findChild<QQuickItem*>("diagnosticRows");
+                const auto atEnd = [&] {
+                    QCoreApplication::processEvents();
+                    quickWindow->grabWindow();
+                    return logRows && logRows->property("atYEnd").toBool();
+                };
+                if (journal->rowCount() != 10000 || !atEnd()) return fail("Debug log capacity or follow failed");
+                logRows->setProperty("following", false);
+                QMetaObject::invokeMethod(logRows, "positionViewAtBeginning");
+                journal->setRecording(true);
+                if (atEnd()) return fail("Debug log lost manual position");
+                logRows->setProperty("following", true);
+                journal->setRecording(false);
+                if (!atEnd()) return fail("Debug log stopped following at capacity");
+                journal->file(savedLog, true);
+                if (!waitForIdle(*journal, &mb2::desktop::DiagnosticLog::busyChanged)) return fail("Full log save timeout");
+                journal->file(savedLog, false);
+                if (!waitForIdle(*journal, &mb2::desktop::DiagnosticLog::busyChanged) || !journal->reading() ||
+                    journal->rowCount() != 10000) return fail("Full debug log reload failed");
+                journal->live();
                 journal->clearLog();
                 window->setProperty("page", 4);
                 QCoreApplication::processEvents();

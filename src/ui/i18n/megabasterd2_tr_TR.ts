@@ -3810,8 +3810,8 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Yenile / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Sorun giderme için tanılama olaylarını kaydeder. Canlı görünüm son 2000 satırı tutar.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Sorun giderme için tanılama olaylarını kaydeder. Canlı görünüm son %1 satırı tutar.</translation>
         </message>
     </context>
     <context>

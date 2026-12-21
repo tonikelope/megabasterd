@@ -35,8 +35,8 @@ for code, path in paths.items():
             assert not re.search(r"\ufffd|⁇|<unk>|78[12]\d", target.text), (code, key)
             assert text.count("\n") == target.text.count("\n"), (code, key, "line breaks")
             assert re.findall(r"\d+–\d+", text) == re.findall(r"\d+–\d+", target.text), (code, key, "ranges")
-            if text == "Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.":
-                assert "2000" in target.text, (code, key)
+            if text == "Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.":
+                assert "%1" in target.text, (code, key)
             if text == "The previous destination is unknown. Use the current download folder?":
                 assert target.text.endswith(("?", "？", ";", ";")), (code, key)
             translations[key] = target.text

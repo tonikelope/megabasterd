@@ -3810,8 +3810,8 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Actualiser / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Enregistre les événements de diagnostic. La vue en direct conserve les 2000 dernières lignes.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Enregistre les événements de diagnostic. La vue en direct conserve les %1 dernières lignes.</translation>
         </message>
     </context>
     <context>

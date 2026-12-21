@@ -59,7 +59,7 @@ Pane {
             Layout.fillWidth: true
             AppSwitch {
                 objectName: "recordDiagnostics"
-                helpText: qsTranslate("SettingsHelp", "Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.")
+                helpText: qsTranslate("SettingsHelp", "Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.").arg(dialog.logModel.capacity)
                 Layout.fillWidth: true
                 colors: dialog.colors
                 visible: !dialog.logModel.reading
@@ -113,7 +113,7 @@ Pane {
                 placeholderText: qsTranslate("Main", "Search log")
                 onTextChanged: dialog.logModel.search(text)
             }
-            Label { color: dialog.colors.muted; text: rows.count + " / 2000" }
+            Label { color: dialog.colors.muted; text: rows.count + " / " + dialog.logModel.capacity }
         }
         Label {
             id: problem
@@ -139,8 +139,34 @@ Pane {
                 reuseItems: true
                 boundsBehavior: Flickable.StopAtBounds
                 model: dialog.visible ? dialog.logModel : null
-                onCountChanged: if (count && !moving && !search.text.length && (atYEnd || count < 10)) Qt.callLater(positionViewAtEnd)
-                ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+                property bool following: true
+                function followLatest() {
+                    if (following && visible && count && !dialog.logModel.reading && !moving && !bar.pressed) {
+                        forceLayout()
+                        positionViewAtEnd()
+                    }
+                }
+                onContentYChanged: if (moving || bar.pressed) following = atYEnd
+                onMovementEnded: following = atYEnd
+                onVisibleChanged: {
+                    following = true
+                    if (visible) Qt.callLater(followLatest)
+                }
+                onCountChanged: Qt.callLater(followLatest)
+                onHeightChanged: Qt.callLater(followLatest)
+                Connections {
+                    target: dialog.logModel
+                    function onRowsInserted() { Qt.callLater(rows.followLatest) }
+                    function onModelReset() {
+                        rows.following = true
+                        Qt.callLater(rows.followLatest)
+                    }
+                }
+                ScrollBar.vertical: ScrollBar {
+                    id: bar
+                    policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+                    onPressedChanged: if (!pressed) rows.following = rows.atYEnd
+                }
                 delegate: TextEdit {
                     id: entry
                     required property string display

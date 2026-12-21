@@ -3810,8 +3810,8 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Oppdater / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Logg diagnostikkhendelser for feilsøking. Sanntidsvisningen beholder de siste 2000 linjene.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Logg diagnostikkhendelser for feilsøking. Sanntidsvisningen beholder de siste %1 linjene.</translation>
         </message>
     </context>
     <context>

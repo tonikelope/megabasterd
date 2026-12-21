@@ -3810,8 +3810,8 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Obnovit / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Zaznamenává diagnostické události. Živý náhled uchovává posledních 2000 řádků.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Zaznamenává diagnostické události. Živý náhled uchovává posledních %1 řádků.</translation>
         </message>
     </context>
     <context>

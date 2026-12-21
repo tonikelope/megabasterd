@@ -3810,8 +3810,8 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Actualitza / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Registra esdeveniments de diagnòstic. La vista en directe conserva les últimes 2000 línies.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Registra esdeveniments de diagnòstic. La vista en directe conserva les últimes %1 línies.</translation>
         </message>
     </context>
     <context>

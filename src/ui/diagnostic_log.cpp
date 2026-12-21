@@ -284,7 +284,7 @@ void DiagnosticLog::file(const QUrl& url, bool save) {
             ok = out.open(QIODevice::WriteOnly) && out.write(bytes) == bytes.size() && out.commit();
         } else {
             QFile in(path);
-            constexpr auto maxSize = 512 * 1024;
+            constexpr auto maxSize = limit * (512 * 3 + 2); // UTF-8 plus CRLF
             if (in.open(QIODevice::ReadOnly) && in.size() > 0 && in.size() <= maxSize) {
                 const auto data = in.read(maxSize + 1);
                 if (in.error() == QFile::NoError && data.size() <= maxSize && data.isValidUtf8() &&

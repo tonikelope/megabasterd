@@ -3810,8 +3810,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>புதுப்பி / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>சிக்கல்களைக் கண்டறிய நிகழ்வுகளைப் பதிவு செய்கிறது. நேரலைக் காட்சி கடைசி 2000 வரிகளை வைத்திருக்கும்.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>சிக்கல்களைக் கண்டறிய நிகழ்வுகளைப் பதிவு செய்கிறது. நேரலைக் காட்சி கடைசி %1 வரிகளை வைத்திருக்கும்.</translation>
         </message>
     </context>
     <context>

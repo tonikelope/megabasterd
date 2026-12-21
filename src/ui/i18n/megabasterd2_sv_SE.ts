@@ -3810,8 +3810,8 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Uppdatera / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Loggar diagnostikhändelser för felsökning. Livevyn behåller de senaste 2000 raderna.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Loggar diagnostikhändelser för felsökning. Livevyn behåller de senaste %1 raderna.</translation>
         </message>
     </context>
     <context>

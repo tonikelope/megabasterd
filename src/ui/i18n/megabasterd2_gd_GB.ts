@@ -3810,8 +3810,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Ath-nuadhaich / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Clàraich tachartasan airson breithneachadh. Cumaidh an sealladh beò na 2000 loidhne mu dheireadh.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Clàraich tachartasan airson breithneachadh. Cumaidh an sealladh beò na %1 loidhne mu dheireadh.</translation>
         </message>
     </context>
     <context>

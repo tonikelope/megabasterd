@@ -3810,8 +3810,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Frissítés / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Diagnosztikai eseményeket naplóz. Az élő nézet az utolsó 2000 sort őrzi meg.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Diagnosztikai eseményeket naplóz. Az élő nézet az utolsó %1 sort őrzi meg.</translation>
         </message>
     </context>
     <context>

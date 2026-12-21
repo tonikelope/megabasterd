@@ -21,6 +21,8 @@ class DiagnosticLog final : public QSortFilterProxyModel {
     Q_PROPERTY(bool reading READ reading NOTIFY viewChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
 public:
+    Q_PROPERTY(int capacity READ capacity CONSTANT)
+    int capacity() const { return limit; }
     DiagnosticLog();
     ~DiagnosticLog() override;
     bool recording() const { return recording_; }
@@ -55,7 +57,7 @@ signals:
     void fileDone(bool ok);
 
 private:
-    static constexpr int limit = 2000;
+    static constexpr int limit = 10000;
     void append(const QString& line);
     void flush();
     QString selection() const;

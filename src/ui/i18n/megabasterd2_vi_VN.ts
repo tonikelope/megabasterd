@@ -3810,8 +3810,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Làm mới / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Ghi các sự kiện chẩn đoán để khắc phục sự cố. Chế độ xem trực tiếp giữ lại 2000 dòng gần nhất.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Ghi các sự kiện chẩn đoán để khắc phục sự cố. Chế độ xem trực tiếp giữ lại %1 dòng gần nhất.</translation>
         </message>
     </context>
     <context>

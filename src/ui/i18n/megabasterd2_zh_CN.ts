@@ -3810,8 +3810,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>刷新 / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>记录诊断事件以排查问题。实时视图保留最近的 2000 行。</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>记录诊断事件以排查问题。实时视图保留最近的 %1 行。</translation>
         </message>
     </context>
     <context>

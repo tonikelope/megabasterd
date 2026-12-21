@@ -3810,8 +3810,8 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Verfris / SmartProxy</translation>
         </message>
         <message>
-            <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>
-            <translation>Teken diagnostiese gebeure aan. Die regstreekse aansig behou die laaste 2000 reëls.</translation>
+            <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
+            <translation>Teken diagnostiese gebeure aan. Die regstreekse aansig behou die laaste %1 reëls.</translation>
         </message>
     </context>
     <context>
