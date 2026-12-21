@@ -122,6 +122,14 @@ ProxyController::~ProxyController()
     if (rankingTimer_.isActive() || routesInUse_ || (lock_ && entries_ && !entries_->empty())) saveRanking();
     probes_.waitForDone();
     storage_.waitForDone();
+    // The normal close path drains probes and file cleanup before destruction.
+    // Save only completed results, never a pending worker or a public URL.
+    if (lock_ && entries_) {
+        QSaveFile file(resultFile(path_));
+        const auto snapshot = testSnapshot();
+        if (!file.open(QIODevice::WriteOnly) || file.write(snapshot) != snapshot.size() || !file.commit())
+            qWarning("Could not save SmartProxy test results");
+    }
 }
 
 int ProxyController::rowCount(const QModelIndex& parent) const
@@ -856,8 +864,8 @@ QByteArray ProxyController::testSnapshot() const
 
 QString ProxyController::testSummary() const
 {
-    if (results_.empty()) return {};
     if (preparingTest_) return AccountController::tr("Preparing files…") + QStringLiteral("  smart_proxy_test_do_not_remove");
+    if (results_.empty()) return {};
     return probeNotice_ + QStringLiteral("MEGA  %1/%2   ✓ %3   ✗ %4   — %5")
         .arg(passed_ + failed_ + skipped_).arg(rowCount()).arg(passed_).arg(failed_).arg(skipped_);
 }
@@ -902,8 +910,6 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
         return;
     }
     testStop_ = {};
-    results_.assign(entries_->size(), {});
-    nextTest_ = passed_ = failed_ = skipped_ = 0;
     probeNotice_.clear();
     emit testStarted(rowCount(), probes_.maxThreadCount(), timeout());
     if (!eligible) {
@@ -935,10 +941,6 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
             beginProbes();
             return;
         }
-        if (!prepared) {
-            results_.clear();
-            emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
-        }
         emit busyChanged();
         emit testProgress();
     };
@@ -969,6 +971,8 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
 
 void ProxyController::beginProbes()
 {
+    results_.assign(entries_->size(), {});
+    nextTest_ = passed_ = failed_ = skipped_ = 0;
     if (testFile_) probeNotice_ = QStringLiteral("↓ 256 B / SHA-256  ");
     for (int i = 0; i < probes_.maxThreadCount(); ++i) startNextTest();
     if (!pendingTests_ && cleaningTest_) releaseFile_.request_stop();

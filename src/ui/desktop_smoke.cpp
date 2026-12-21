@@ -360,6 +360,19 @@ struct AccountTest {
         return true;
     }
 
+    static bool dispatchDuringProbe(TransferController& queue, ProxyController& proxies) {
+        using C = TransferController;
+        queue.setProxyController(proxies);
+        queue.beginInsertRows({}, 0, 0);
+        queue.rows_.emplaceBack().requireProxy = true;
+        // The incomplete local envelope stops before network I/O.
+        queue.pending_.push_back(C::Job{0, QByteArray::fromStdString(std::string(LinkAccount::tag)), {},
+            std::string(32, 'f'), "parallel.bin", C::JobStorage::sessionOnly, persistence::DownloadRoute::authorizedProxies});
+        queue.endInsertRows();
+        queue.startNext();
+        return proxies.testing() && queue.activeCount() == 1 && proxies.routedCount() == 1;
+    }
+
     static bool proxyCooldown(TransferController& queue, ProxyController& proxies) {
         using C = TransferController;
         using Route = persistence::DownloadRoute;
@@ -6970,10 +6983,34 @@ int main(int argc, char* argv[])
         probes.exportWorking(QUrl::fromLocalFile(file.fileName()));
         if (!waitForIdle(probes) || !file.open(QIODevice::ReadOnly) || file.readAll().trimmed() != first.toUtf8())
             return fail("Could not export partial results");
+        const auto interrupted = catalogPath.parent_path() / "interrupted.sqlite";
+        {
+            Controller run(interrupted);
+            TransferController queue{catalogPath.parent_path() / "parallel.sqlite"};
+            if (!waitForIdle(run) || !waitForIdle(queue)) return EXIT_FAILURE;
+            run.configure(first + QStringLiteral("\nhttp://127.0.0.1:%1").arg(stalled.serverPort()), 0, 15, 300, true, false);
+            if (!waitForIdle(run)) return EXIT_FAILURE;
+            bool dispatched = false;
+            QObject::connect(&run, &Controller::testProgress, &run, [&] {
+                if (!dispatched && run.testPassed() && run.testing()) {
+                    dispatched = AccountTest::dispatchDuringProbe(queue, run);
+                    run.requestShutdown();
+                }
+            });
+            run.testList(2, &book, sessions);
+            if (!waitForIdle(run) || !waitForIdle(queue) || !dispatched || run.testPassed() != 1 ||
+                run.blockedCount() || removed != 4) return fail("Parallel routing or test shutdown failed");
+        }
+        {
+            Controller savedRun(interrupted);
+            if (!waitForIdle(savedRun) || savedRun.testing() || savedRun.testPassed() != 1 ||
+                !savedRun.testSummary().contains("1/2") || savedRun.blockedCount() || uploads != 4)
+                return fail("Shutdown lost partial test results or resumed probes");
+        }
         stalled.close();
         if (!probes.setBlockFailedTests(true)) return EXIT_FAILURE;
         probes.testList(2, &book, sessions);
-        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.blockedCount() != 1 || uploads != 4 || removed != 4) return EXIT_FAILURE;
+        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.blockedCount() != 1 || uploads != 5 || removed != 5) return EXIT_FAILURE;
         }
         using namespace mb2::desktop;
         if (QFileInfo::exists(QString::fromStdU16String(catalogPath.u16string()) + ".probe"))

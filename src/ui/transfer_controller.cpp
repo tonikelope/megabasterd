@@ -1776,7 +1776,7 @@ bool TransferController::dispatchable(const Job& job, qint64 now) const
     if (job.schedule.held || row.state != State::waiting || waits_.active(row.waitScope(), now,
         job.route == persistence::DownloadRoute::authorizedProxies && proxyController_ && proxyController_->routingSupported())) return false;
     if (job.route == persistence::DownloadRoute::authorizedProxies && proxyController_ &&
-        proxyController_->routingSupported() && proxyController_->busy() &&
+        proxyController_->routingSupported() && proxyController_->catalogBusy() &&
         (!job.wouldUseDirect(proxyController_->directFirst(), now) || waits_.directQuota(now))) return false;
     return !proxyRetryTime(job, now);
 }

@@ -69,11 +69,12 @@ public:
     [[nodiscard]] int rowCount(const QModelIndex& parent = {}) const override;
     [[nodiscard]] QVariant data(const QModelIndex& index, int role) const override;
     [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
-    [[nodiscard]] bool busy() const noexcept { return busy_ || testing(); }
+    [[nodiscard]] bool catalogBusy() const noexcept { return busy_; }
+    [[nodiscard]] bool busy() const noexcept { return catalogBusy() || testing(); }
     bool testing() const noexcept { return preparingTest_ || cleaningTest_ || pendingTests_ > 0; }
     QString testSummary() const;
     int testConcurrency() const { return options_.testConcurrency; }
-    int testPassed() const { return passed_; }
+    int testPassed() const { return preparingTest_ ? 0 : passed_; }
     int blockedCount() const { return blockedCount_; }
     bool refreshOnStartup() const { return options_.refreshOnStartup; }
     bool blockFailedTests() const { return options_.blockFailedTests; }
