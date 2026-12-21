@@ -23,7 +23,7 @@
 
 ## Transfers and queue recovery
 
-- Switch between Downloads and Uploads inside Transfers. Each tab has independent pause and resume controls. Cancel all jobs in the current direction with confirmation. Copy available original download links in display order, skipping duplicates.
+- Switch between Downloads and Uploads inside Transfers. Returning from another section restores the last tab in Transfers and Settings for the current session. Each tab has independent pause and resume controls. Cancel all jobs in the current direction with confirmation. Copy available original download links in display order, skipping duplicates.
 - Hover over the tray icon for active transfer counts and combined speeds in each direction. On Windows, hover over the app icon itself, including inside the hidden-icons panel. Hovering over the arrow alone does not open the transfer card. Desktops that handle tray tooltips themselves can show a text summary.
 - Drag pending uploads into position, move one to the front, remove it or cancel the batch. Right-click a running or pending upload to copy the account email or open that account. You can add batches while an upload is running or paused.
 
@@ -138,7 +138,7 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 - **Import TXT…** reads a file in the [list format](#proxy-list-format).
 - **Remote lists** accepts one public HTTP or HTTPS URL per line. Prefer HTTPS because plain HTTP lists can be modified in transit. **Save and refresh** adds the lists and downloads their contents.
 
-**Edit remote proxy lists** shows the saved URLs. Change a URL or remove its line, then save. **Read remote lists when MegaBasterd2 starts** is on by default and applies to all saved lists. Turn it off to start from the cache. **Refresh proxies** reloads up to eight sources at once and keeps cached entries if a source fails. This does not run a connectivity test. Results are retained for unchanged proxies. **Remove all proxies** clears the catalog, but saved sources can repopulate it.
+**Edit remote proxy lists** shows the saved URLs. Change a URL or remove its line, then save. **Read remote lists when MegaBasterd2 starts** is on by default and applies to all saved lists. Turn it off to start from the cache. **Refresh proxies** reloads up to eight sources at once and keeps cached entries if a source fails. This does not run a connectivity test. Results are retained for unchanged proxies. Permanently blocked proxies stay visible when a subscribed list rotates them out, so a later refresh cannot silently unblock them. **Remove all proxies** clears the catalog, but saved sources can repopulate it.
 
 ### Proxy list format
 
@@ -147,7 +147,7 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 
 ### Test and export proxies
 
-1. Set the number of parallel checks (1–100, default 20). **Test blocked proxies** is off by default. Enable it to retry failed or suspended routes. **Block proxies that fail the test** is on by default. Every completed failure, including a MEGA quota or service error, blocks the proxy indefinitely. The block survives restarts, refreshes and ranking resets. Remove the proxy or enable **Test blocked proxies** and pass a new test to clear it. Turning off automatic blocking affects future tests only. Active timed quota waits still apply.
+1. Set the number of parallel checks (1–100, default 20). **Test blocked proxies** is off by default. Enable it to retry failed or suspended routes. **Block proxies that fail the test** is on by default. Every completed failure, including a MEGA quota or service error, blocks the proxy indefinitely. The block survives restarts, refreshes and ranking resets. Remove the proxy, use **Unblock proxies**, or enable **Test blocked proxies** and pass a new test to clear it. Turning off automatic blocking affects future tests only. Active timed quota waits still apply.
 2. Select **TEST** to check the saved list. Skipped routes take no worker slot and keep any previous failure indicator. **Cancel** keeps completed results. The button stays disabled while pending checks stop. Interrupted checks carry no penalty. Downloads can start during a test using available routes. Closing the app stops pending probes, cleans up the test file and saves completed results. Reopening does not restart the test.
 3. Read the elapsed time or error for each route. Results update the same ranking used by downloads. A red thumb and **Test failed** indicate that the route failed its check. Previous successful requests are historical counts. Failed proxies leave the working export immediately. Only transfers measure speed. A successful test does not guarantee available quota.
 
@@ -155,7 +155,7 @@ Each run with an eligible proxy uploads one 256-byte file named `smart_proxy_tes
 
 If no account is available, a dialog lets you cancel or continue with **HTTPS only**. This mode sends a HEAD request to mega.nz. A setup failure also reports that no download was tested.
 
-For **256 B** checks, each proxy requests a fresh download URL from the MEGA API and retrieves bytes 0–255 from MEGA storage over HTTPS within one timeout. The app verifies the length and SHA-256 of the encrypted data against the expected bytes computed locally. The check sends neither the file key nor an account session. Starting a test enables debug recording and keeps earlier entries. Match the number beside each proxy to its start and result events. The log shows the protocol, timeout, CONNECT and HTTP status, curl code, bytes, stage timings and verification outcome. A rejected CONNECT, a MEGA API error and a failed GET are reported separately. A failed download never falls back to a passing HEAD response.
+For **256 B** checks, each proxy requests a fresh download URL from the MEGA API and retrieves bytes 0–255 from MEGA storage over HTTPS within one timeout. The app verifies the length and SHA-256 of the encrypted data against the expected bytes computed locally. The check sends neither the file key nor an account session. The SmartProxy tab title stays yellow while the test runs. Starting a test enables debug recording and keeps earlier entries. Match the number beside each proxy to its start and result events. The log shows the protocol, timeout, CONNECT and HTTP status, curl code, bytes, stage timings and verification outcome. A rejected CONNECT, a MEGA API error and a failed GET are reported separately. A failed download never falls back to a passing HEAD response.
 
 The following retry rules apply to downloads and to tests with permanent blocking disabled. Expiry of a temporary wait permits retries. A failed test needs a new success before the proxy is shown as working again.
 
@@ -176,6 +176,7 @@ Each export produces a TXT file containing the protocol, host and port, without 
 ### Ranking and recovery
 
 - SmartProxy ranks working proxies first for new downloads. Working proxies show one to five stars, one per 20 points rounded up. Untried proxies show a dash. Blocked and failed proxies have no stars. The internal score combines reliability over the last 16 outcomes (60 points), recent throughput (30) and confirmed successes (10). Selection discounts speed on busy routes. Cancelled requests and service limits during downloads do not count as transport failures. Rankings persist across restarts. Speed measurements expire after five minutes.
+- **Unblock proxies** shows the total number of blocked routes. It clears permanent blocks and local timed waits, including HTTP 509 waits, without erasing test failures or marking failed routes as working. It cannot change the quota on MEGA. A red badge indicates a permanent block. A yellow badge counts down the remaining minutes and seconds.
 - **Reset ranking** asks for confirmation and clears scores, statistics, test results and authentication suspensions. It preserves the list, credentials, active transfers and both timed and permanent test blocks.
 - You can refresh or edit the list during downloads. Running attempts retain their list and routing options. New attempts use the saved changes.
 

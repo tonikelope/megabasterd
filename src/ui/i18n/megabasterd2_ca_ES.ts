@@ -1879,6 +1879,18 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Edita les llistes remotes de servidors intermediaris</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>Desbloqueja els servidors intermediaris</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>Bloquejat permanentment</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>Bloquejat</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>Actualitza els servidors intermediaris</translation>
         </message>

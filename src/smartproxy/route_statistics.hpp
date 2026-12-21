@@ -53,6 +53,16 @@ public:
         }
         bool operator==(const Sample&) const = default;
     };
+    bool unblock(RoutePolicy::TimePoint now) {
+        std::lock_guard lock(mutex_);
+        if (values_.blockedUntil <= now) return false;
+        values_.testBlocked = false;
+        values_.quotaBlocked = false;
+        values_.authenticationRejected = false;
+        values_.blockedUntil = RoutePolicy::TimePoint::min();
+        failures_ = 0;
+        return true;
+    }
     void resetRanking() {
         std::lock_guard lock(mutex_);
         const auto active = values_.active;

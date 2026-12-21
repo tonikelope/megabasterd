@@ -1879,6 +1879,18 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Modifier les listes distantes de proxys</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>Débloquer les proxys</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>Bloqué définitivement</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>Bloqué</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>Actualiser les proxys</translation>
         </message>

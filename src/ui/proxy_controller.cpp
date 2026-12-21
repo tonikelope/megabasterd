@@ -35,7 +35,7 @@
 namespace mb2::desktop {
 namespace {
 
-enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, TestResult, TestNumber };
+enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, PermanentBlock, TestResult, TestNumber };
 
 QString resultFile(const std::filesystem::path& path)
 {
@@ -51,6 +51,28 @@ QString resultKey(const smartproxy::CatalogEntry& entry)
 QString sourceFile(const std::filesystem::path& path)
 {
     return QString::fromStdU16String(path.u16string()) + QStringLiteral(".sources.json");
+}
+
+// Retain suspended proxies while their source remains subscribed. A feed
+// that rotates its contents must not silently clear a permanent block.
+int refreshFeeds(ProxySources& settings, smartproxy::ProxyCatalog& catalog, core::StopToken stop)
+{
+    std::vector<smartproxy::CatalogEntry> cached;
+    settings.appendTo(cached);
+    catalog.restoreRanking(cached);
+    QSet<QString> suspended;
+    for (const auto& entry : cached)
+        if (entry.statistics && entry.statistics->sample().suspended())
+            suspended.insert(QString::fromStdString(entry.endpoint.uri()));
+    if (suspended.isEmpty()) return settings.refresh(stop);
+    const auto previous = settings.feeds;
+    const int stale = settings.refresh(stop);
+    for (const auto& list : std::as_const(settings.feeds))
+        for (const auto& address : list) suspended.remove(address);
+    for (auto it = previous.cbegin(); it != previous.cend() && !suspended.isEmpty(); ++it)
+        for (const auto& address : it.value())
+            if (suspended.remove(address)) settings.feeds[it.key()].append(address);
+    return stale;
 }
 
 class LocalProxyList {
@@ -153,8 +175,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
         if (sample.testFailed) {
             const auto detail = !results_.empty() && results_[index.row()].state == ProbeState::failed
                 ? results_[index.row()].label.mid(1) : QString{};
-            return QStringLiteral("✗ ") + tr("Test failed") +
-                   (sample.testBlocked ? QStringLiteral(" ∞") : QString{}) + detail;
+            return QStringLiteral("✗ ") + tr("Test failed") + detail;
         }
         if (results_.empty() || results_[index.row()].state == ProbeState::failed ||
             (results_[index.row()].state == ProbeState::passed && !sample.verified)) return QString{};
@@ -168,6 +189,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
         if (sample.verified) return 0;
         return sample.testFailed || sample.proxyErrors ? 2 : 1;
     }
+    case PermanentBlock: return samples_[index.row()].suspended();
     case QuotaBlocked: return samples_[index.row()].quotaBlocked &&
                               samples_[index.row()].blockedUntil > smartproxy::RoutePolicy::Clock::now();
     case BlockedUntil: {
@@ -220,7 +242,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
 QHash<int, QByteArray> ProxyController::roleNames() const
 {
     return {{TestNumber, "testNumber"}, {TestResult, "testResult"}, {Address, "proxyAddress"}, {CredentialState, "credentialState"},
-            {Health, "routeHealth"}, {Verified, "verifiedRoute"}, {Rank, "routeRank"}, {BlockedUntil, "blockedUntil"}, {QuotaBlocked, "quotaBlocked"},
+            {Health, "routeHealth"}, {Verified, "verifiedRoute"}, {Rank, "routeRank"}, {BlockedUntil, "blockedUntil"}, {QuotaBlocked, "quotaBlocked"}, {PermanentBlock, "permanentBlock"},
             {Score, "routeScore"}, {Priority, "routePriority"}};
 }
 
@@ -259,7 +281,7 @@ void ProxyController::endRoutedDownload()
 
 void ProxyController::refreshStatistics(bool resetting)
 {
-    int verified = 0, blocked = 0;
+    int verified = 0, blocked = 0, total = 0;
     bool selectable = false;
     using Policy = smartproxy::RoutePolicy;
     const auto now = Policy::Clock::now();
@@ -273,7 +295,10 @@ void ProxyController::refreshStatistics(bool resetting)
             if (entries_->at(i).supportsRouting()) {
                 selectable = true;
                 earliest = std::min(earliest, next.blockedUntil);
-                if (next.blockedUntil > now && !next.quotaBlocked) ++blocked;
+                if (next.blockedUntil > now) {
+                    ++total;
+                    if (!next.quotaBlocked) ++blocked;
+                }
             }
             if (next.verified && next.blockedUntil <= now) ++verified;
             const auto score = next.score(now);
@@ -289,7 +314,7 @@ void ProxyController::refreshStatistics(bool resetting)
             scores_[i] = score;
             if (resetting) continue;
             const auto item = index(static_cast<int>(i));
-            if (reorder) emit dataChanged(item, item, {Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, TestResult});
+            if (reorder) emit dataChanged(item, item, {Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, PermanentBlock, TestResult});
             else emit dataChanged(item, item, {Health});
         }
     }
@@ -304,7 +329,8 @@ void ProxyController::refreshStatistics(bool resetting)
         coolingUntil_ = earliest;
         emit cooldownChanged();
     }
-    if (verifiedCount_ == verified && blockedCount_ == blocked) return;
+    if (verifiedCount_ == verified && blockedCount_ == blocked && totalBlocked_ == total) return;
+    totalBlocked_ = total;
     blockedCount_ = blocked;
     verifiedCount_ = verified;
     emit statisticsChanged();
@@ -456,9 +482,9 @@ void ProxyController::refresh()
     }
     schedule([path = path_, lock = lock_](core::StopToken stop) {
         auto settings = ProxySources::load(sourceFile(path));
-        const auto stale = settings.refresh(stop);
-        if (!stop.stop_requested()) settings.save(sourceFile(path));
         smartproxy::ProxyCatalog catalog(path);
+        const auto stale = refreshFeeds(settings, catalog, stop);
+        if (!stop.stop_requested()) settings.save(sourceFile(path));
         return Snapshot{lock, catalog.entries(), stale ? tr("%1 unavailable lists. Kept the last valid entries.").arg(stale)
                                                         : tr("Proxy lists updated.")};
     }, tr("Could not update the proxy lists."));
@@ -566,7 +592,7 @@ void ProxyController::configure(const QString& text, int minutes, int seconds, i
         if (report.status != smartproxy::ProxyListStatus::parsed) {
             return Snapshot{lock, catalog.entries(), tr("The selected list exceeds the import limits.")};
         }
-        const auto stale = append && urls.isEmpty() ? 0 : settings.refresh(stop);
+        const auto stale = append && urls.isEmpty() ? 0 : refreshFeeds(settings, catalog, stop);
         if (!stop.stop_requested()) settings.save(sourceFile(path));
         return Snapshot{lock, catalog.entries(), stale ? tr("%1 unavailable lists. Kept the last valid entries.").arg(stale)
             : tr("%1 sources / %2 added / %3 skipped").arg(urls.size()).arg(report.saved)
@@ -624,6 +650,16 @@ void ProxyController::saveRanking()
             }, Qt::QueuedConnection);
         }
     });
+}
+
+void ProxyController::unblockAll()
+{
+    if (!canEdit() || !entries_) return;
+    const auto now = smartproxy::RoutePolicy::Clock::now();
+    bool changed = false;
+    for (const auto& entry : *entries_) changed |= entry.statistics->unblock(now);
+    refreshStatistics();
+    if (changed) saveRanking();
 }
 
 void ProxyController::resetRanking()
@@ -1090,7 +1126,8 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
                 if (initial && result->options.refreshOnStartup && !result->options.feeds.isEmpty()) {
                     try {
                         auto updated = result->options;
-                        const int stale = updated.refresh(token);
+                        smartproxy::ProxyCatalog catalog(path_);
+                        const int stale = refreshFeeds(updated, catalog, token);
                         if (!token.stop_requested()) {
                             updated.save(sourceFile(path_));
                             result->options = std::move(updated);

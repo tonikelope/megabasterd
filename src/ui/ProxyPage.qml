@@ -956,7 +956,7 @@ ColumnLayout {
 
     GridLayout {
         Layout.fillWidth: true
-        columns: page.width >= 580 ? 2 : 1
+        columns: page.width >= unblock.implicitWidth + refreshLists.implicitWidth + 210 ? 3 : 1
         Label {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
@@ -966,6 +966,15 @@ ColumnLayout {
             color: page.colors.muted
         }
         AppButton {
+            id: unblock
+            objectName: "unblockAllProxies"
+            colors: page.colors
+            text: qsTr("Unblock proxies") + " (" + page.proxies.totalBlocked + ")"
+            enabled: page.proxies.canEdit && page.proxies.totalBlocked > 0
+            onClicked: page.proxies.unblockAll()
+        }
+        AppButton {
+            id: refreshLists
             objectName: "refreshProxySources"
             symbol: "retry"
             colors: page.colors
@@ -1087,6 +1096,7 @@ ColumnLayout {
                 required property int routeRank
                 required property int routeScore
                 required property bool quotaBlocked
+                required property bool permanentBlock
                 required property double blockedUntil
                 property double now: Date.now()
                 readonly property int secondsLeft: Math.max(0, Math.ceil((blockedUntil - now) / 1000))
@@ -1104,7 +1114,7 @@ ColumnLayout {
                     onTriggered: row.now = Date.now()
                 }
                 width: entries.width - 12
-                height: 72
+                height: 84
                 spacing: 12
 
                 ColumnLayout {
@@ -1142,8 +1152,7 @@ ColumnLayout {
                     Label {
                         Layout.fillWidth: true
                         text: (row.testResult ? row.testResult + "   /   " : "") + (row.quotaBlocked && row.secondsLeft ? qsTr("Quota (HTTP 509)") + "  " : "") +
-                            (row.secondsLeft ? Math.floor(row.secondsLeft / 60) + ":" +
-                            String(row.secondsLeft % 60).padStart(2, "0") + "  /  " : "") + row.routeHealth
+                            row.routeHealth
                         textFormat: Text.PlainText
                         font.pixelSize: 13
                         elide: Text.ElideRight
@@ -1152,10 +1161,37 @@ ColumnLayout {
                         ToolTip.visible: truncated && metricsHover.hovered
                         ToolTip.text: text
                     }
-                    Label {
-                        text: row.credentialState
-                        color: page.colors.muted
-                        font.pixelSize: 12
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
+                        spacing: 8
+                        Label {
+                            objectName: "proxyBlockBadge"
+                            visible: row.permanentBlock || row.secondsLeft > 0
+                            text: row.permanentBlock ? qsTr("Permanently blocked") :
+                                  qsTr("Blocked") + "  " + Math.floor(row.secondsLeft / 60) + ":" +
+                                  String(row.secondsLeft % 60).padStart(2, "0")
+                            horizontalAlignment: Text.AlignHCenter
+                            font.pixelSize: 13
+                            font.weight: Font.Bold
+                            color: row.permanentBlock ? "#ffffff" : "#302100"
+                            leftPadding: 10
+                            rightPadding: 10
+                            topPadding: 3
+                            bottomPadding: 3
+                            background: Rectangle {
+                                radius: height / 2
+                                color: row.permanentBlock ? "#ae213b" : "#ffd253"
+                            }
+                        }
+                        Label {
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                            text: row.credentialState
+                            elide: Text.ElideRight
+                            color: page.colors.muted
+                            font.pixelSize: 12
+                        }
                     }
                 }
 

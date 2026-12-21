@@ -1879,6 +1879,18 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Modifica liste proxy remote</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>Sblocca proxy</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>Bloccato permanentemente</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>Bloccato</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>Aggiorna proxy</translation>
         </message>

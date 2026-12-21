@@ -1879,6 +1879,18 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Externe proxylijsten bewerken</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>Proxy’s deblokkeren</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>Permanent geblokkeerd</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>Geblokkeerd</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>Proxy’s vernieuwen</translation>
         </message>

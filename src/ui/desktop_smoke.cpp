@@ -6948,6 +6948,7 @@ int main(int argc, char* argv[])
             display->index(0, 0).data(role("routeRank")).toInt() != 0 ||
             !display->index(1, 0).data(role("quotaBlocked")).toBool() || probes.blockedCount())
             return fail("HTTPS test did not update route score, sort and quota wait");
+        if (probes.totalBlocked() != 1 || probes.blockedCount()) return fail("Missing timed quota block");
         if (!checkAll()) return fail("Full export omitted a quota-blocked proxy");
         QFile file(directory.filePath("working.txt"));
         probes.exportWorking(QUrl::fromLocalFile(file.fileName()));
@@ -6963,6 +6964,9 @@ int main(int argc, char* argv[])
         if (!waitForIdle(probes) || uploads != 2 || removed != 2 || !probes.testSummary().contains("SHA-256") || probes.testPassed() != 1 ||
             !display->index(1, 0).data(role("testResult")).toString().startsWith("✗"))
             return fail("Opt-in test failed to respect the quota wait");
+        probes.unblockAll();
+        if (probes.totalBlocked() || probes.verifiedCount() != 1 ||
+            display->index(1, 0).data(role("quotaBlocked")).toBool()) return fail("Quota block not cleared");
         probes.removeDisplayed(1);
         if (!waitForIdle(probes) || probes.rowCount() != 1) return EXIT_FAILURE;
         QTcpServer stalled;
@@ -7055,6 +7059,13 @@ int main(int argc, char* argv[])
                 return fail("Failed test did not block every rejected proxy");
             errors.resetRanking();
             if (errors.blockedCount() != list.size()) return fail("Ranking reset cleared permanent blocks");
+            if (errors.totalBlocked() != list.size() ||
+                !errors.index(0).data(errors.roleNames().key("permanentBlock")).toBool())
+                return fail("Permanent block counter or badge missing");
+            errors.unblockAll();
+            if (errors.totalBlocked() || errors.verifiedCount() || errors.blockedCount() ||
+                errors.index(0).data(errors.roleNames().key("permanentBlock")).toBool())
+                return fail("Unblocking proxies incorrectly verified them or retained a block");
             log.setRecording(false);
             QString lines;
             for (int i = 0; i < log.rowCount(); ++i) lines += log.index(i, 0).data().toString() + "\n";
@@ -12228,7 +12239,8 @@ int main(int argc, char* argv[])
                     if (!socket->canReadLine()) return;
                     socket->readAll();
                     ++requests;
-                    const auto body = QByteArray("127.0.0.1:8001\n127.0.0.1:800") + QByteArray::number(requests) + "\n";
+                    const auto body = QByteArray("127.0.0.1:8001\n127.0.0.1:800") + QByteArray::number(requests) +
+                                      (requests == 4 ? "\n127.0.0.1:8002\n" : "\n");
                     socket->write("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: " +
                                   QByteArray::number(body.size()) + "\r\n\r\n" + body);
                     socket->disconnectFromHost();
@@ -12245,12 +12257,27 @@ int main(int argc, char* argv[])
                 if (!waitForIdle(reader) || requests != 1 || reader.rowCount() != 1) return fail("Startup refresh missing");
                 reader.refresh();
                 if (!waitForIdle(reader) || requests != 2 || reader.rowCount() != 2) return fail("Manual refresh missing");
-                if (!reader.saveSources(url, true, false) || !waitForIdle(reader) || requests != 3 || reader.refreshOnStartup())
+                const auto snapshot = reader.beginRoutedDownload();
+                if (!snapshot) return fail("Feed snapshot unavailable");
+                const auto route = snapshot->at(1).statistics;
+                route->probe(mb2::smartproxy::RouteOutcome::proxyUnavailable, {}, mb2::smartproxy::RoutePolicy::Clock::now(),
+                             std::chrono::seconds{60}, mb2::smartproxy::RoutePolicy::TimePoint::min(), true);
+                reader.endRoutedDownload();
+                mb2::smartproxy::ProxyCatalog(std::filesystem::path(path.toStdU16String())).saveRanking(*snapshot);
+                if (!reader.saveSources(url, true, false) || !waitForIdle(reader) || requests != 3 || reader.refreshOnStartup() ||
+                    reader.rowCount() != 3 || reader.totalBlocked() != 1)
                     return fail("Saving startup preference failed");
             }
             ProxyController cachedReader{std::filesystem::path(path.toStdU16String())};
-            if (!waitForIdle(cachedReader) || requests != 3 || cachedReader.rowCount() != 2)
-                return fail("Disabled startup refresh did not use cached list");
+            if (!waitForIdle(cachedReader) || requests != 3 || cachedReader.rowCount() != 3 || cachedReader.totalBlocked() != 1)
+                return fail("Disabled startup refresh lost a suspended proxy");
+            cachedReader.refresh();
+            if (!waitForIdle(cachedReader) || cachedReader.rowCount() != 3 || cachedReader.totalBlocked() != 1)
+                return fail("A rotating list dropped a permanent block");
+            cachedReader.unblockAll();
+            cachedReader.refresh();
+            if (!waitForIdle(cachedReader) || cachedReader.totalBlocked() || cachedReader.rowCount() != 2)
+                return fail("Explicit unblock did not release a suspended feed entry");
             server.close();
             cachedReader.refresh();
             if (!waitForIdle(cachedReader) || cachedReader.rowCount() != 2)
@@ -12731,6 +12758,9 @@ int main(int argc, char* argv[])
                 return fail("A TCP connection alone passed the MEGA proxy test");
             const auto idx = proxies.index(0);
             const auto role = [&](const char* name) { return proxies.roleNames().key(name); };
+            auto* unlock = window->findChild<QObject*>("unblockAllProxies");
+            if (!unlock || !unlock->property("enabled").toBool() || !unlock->property("text").toString().endsWith("(1)") ||
+                idx.data(role("permanentBlock")).toBool()) return fail("Timed block counter incorrect");
             if (proxies.blockedCount() != 1 || idx.data(role("routeRank")).toInt() != 2 ||
                 idx.data(role("blockedUntil")).toLongLong() <= QDateTime::currentMSecsSinceEpoch())
                 return fail("HTTP 407 did not enter the failed route group");
@@ -12768,6 +12798,10 @@ int main(int argc, char* argv[])
                 !idx.data(role("testResult")).toString().contains("TCP") ||
                 idx.data(role("blockedUntil")).toLongLong() < QDateTime::currentMSecsSinceEpoch() + 40000)
                 return fail("Refused connection did not trigger the full proxy cooldown");
+            if (!QMetaObject::invokeMethod(unlock, "clicked") || proxies.blockedCount() || proxies.totalBlocked() ||
+                unlock->property("enabled").toBool() || !unlock->property("text").toString().endsWith("(0)") ||
+                proxies.verifiedCount() || !idx.data(role("testResult")).toString().startsWith("✗"))
+                return fail("Unblock all did not clear the deadline and preserve the failed test");
             proxies.remove(0);
             if (!waitForIdle(proxies) || proxies.rowCount() || proxies.testConcurrency() != 2)
                 return fail("Proxy test settings lost");

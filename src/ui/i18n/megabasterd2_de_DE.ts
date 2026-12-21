@@ -1879,6 +1879,18 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Externe Proxylisten bearbeiten</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>Proxys entsperren</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>Dauerhaft gesperrt</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>Gesperrt</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>Proxys aktualisieren</translation>
         </message>

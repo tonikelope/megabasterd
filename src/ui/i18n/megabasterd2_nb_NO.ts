@@ -1879,6 +1879,18 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Rediger eksterne proxylister</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>Opphev blokkering av mellomtjenere</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>Permanent blokkert</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>Blokkert</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>Oppdater mellomtjenere</translation>
         </message>

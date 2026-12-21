@@ -1879,6 +1879,18 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
             <translation>Edytuj zdalne listy proxy</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>Odblokuj proxy</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>Zablokowany na stałe</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>Zablokowany</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>Odśwież proxy</translation>
         </message>

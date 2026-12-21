@@ -1879,6 +1879,18 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Επεξεργασία απομακρυσμένων λιστών proxy</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>Άρση αποκλεισμού διακομιστών</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>Μόνιμος αποκλεισμός</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>Αποκλεισμός</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>Ανανέωση διακομιστών μεσολάβησης</translation>
         </message>

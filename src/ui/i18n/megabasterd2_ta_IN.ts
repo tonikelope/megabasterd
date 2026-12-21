@@ -1879,6 +1879,18 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>தொலை ப்ராக்ஸி பட்டியல்களைத் திருத்து</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>ப்ராக்ஸிகளின் தடையை நீக்கு</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>நிரந்தரமாகத் தடுக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>தடுக்கப்பட்டது</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>ப்ராக்ஸிகளைப் புதுப்பி</translation>
         </message>

@@ -1879,6 +1879,18 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Upravit vzdálené seznamy proxy</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>Odblokovat proxy</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>Trvale blokováno</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>Blokováno</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>Obnovit proxy</translation>
         </message>

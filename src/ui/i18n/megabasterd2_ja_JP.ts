@@ -1879,6 +1879,18 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>リモートプロキシリストを編集</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>プロキシのブロックを解除</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>永久ブロック中</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>ブロック中</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>プロキシを更新</translation>
         </message>

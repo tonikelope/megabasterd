@@ -44,6 +44,7 @@ class ProxyController final : public QAbstractListModel {
     Q_PROPERTY(bool blockFailedTests READ blockFailedTests NOTIFY busyChanged)
     Q_PROPERTY(bool testBlocked READ testBlocked NOTIFY busyChanged)
     Q_PROPERTY(int testConcurrency READ testConcurrency NOTIFY busyChanged)
+    Q_PROPERTY(int totalBlocked READ totalBlocked NOTIFY statisticsChanged)
     Q_PROPERTY(int blockedCount READ blockedCount NOTIFY statisticsChanged)
     Q_PROPERTY(int testPassed READ testPassed NOTIFY testProgress)
     Q_PROPERTY(bool testing READ testing NOTIFY busyChanged)
@@ -75,6 +76,7 @@ public:
     QString testSummary() const;
     int testConcurrency() const { return options_.testConcurrency; }
     int testPassed() const { return preparingTest_ ? 0 : passed_; }
+    int totalBlocked() const { return totalBlocked_; }
     int blockedCount() const { return blockedCount_; }
     bool refreshOnStartup() const { return options_.refreshOnStartup; }
     bool blockFailedTests() const { return options_.blockFailedTests; }
@@ -124,6 +126,7 @@ public:
     Q_INVOKABLE void reload();
     QAbstractItemModel* displayList() { return &display_; }
     Q_INVOKABLE void removeDisplayed(int row);
+    Q_INVOKABLE void unblockAll();
     Q_INVOKABLE void resetRanking();
     Q_INVOKABLE void removeAll();
     Q_INVOKABLE void remove(int row);
@@ -191,6 +194,7 @@ private:
     core::StopSource testStop_;
     QThreadPool probes_;
     QTimer testRefresh_;
+    int totalBlocked_ = 0;
     int blockedCount_ = 0;
     int nextTest_ = 0, pendingTests_ = 0, passed_ = 0, failed_ = 0, skipped_ = 0;
     enum class ProbeState { untested, passed, failed, skipped };

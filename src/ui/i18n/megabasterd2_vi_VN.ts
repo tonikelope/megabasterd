@@ -1879,6 +1879,18 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Sửa danh sách proxy từ xa</translation>
         </message>
         <message>
+            <source>Unblock proxies</source>
+            <translation>Bỏ chặn proxy</translation>
+        </message>
+        <message>
+            <source>Permanently blocked</source>
+            <translation>Bị chặn vĩnh viễn</translation>
+        </message>
+        <message>
+            <source>Blocked</source>
+            <translation>Bị chặn</translation>
+        </message>
+        <message>
             <source>Refresh proxies</source>
             <translation>Làm mới proxy</translation>
         </message>

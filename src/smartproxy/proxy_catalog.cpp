@@ -154,7 +154,7 @@ void ProxyCatalog::saveRanking(const std::vector<CatalogEntry>& entries)
     for (const auto& entry : entries) {
         if (!entry.statistics || !entry.supportsRouting()) continue;
         const auto s = entry.statistics->sample();
-        if (!s.success && !s.proxyErrors && !s.serviceErrors && s.blockedUntil <= now) continue;
+        if (!s.success && !s.proxyErrors && !s.serviceErrors && !s.testFailed && s.blockedUntil <= now) continue;
         const auto speed = s.bytesPerSecond && now - s.measuredAt < RouteStatistics::speedLifetime;
         auto* stmt = insert.get();
         sql::check(sqlite3_reset(stmt), "Reset proxy statistics statement");
