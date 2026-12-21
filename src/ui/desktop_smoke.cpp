@@ -12413,6 +12413,21 @@ int main(int argc, char* argv[])
         auto* smartDefaults = window->findChild<QObject*>("restoreProxyDefaults");
         auto* resetPrompt = window->findChild<QObject*>("restoreDialog");
         auto* confirmDefaults = window->findChild<QObject*>("confirmRestoreDefaults");
+        auto* advanced = window->findChild<QObject*>("advancedProxyOptions");
+        auto* resetAdvanced = window->findChild<QObject*>("resetAdvancedProxyOptions");
+        auto* timeoutField = window->findChild<QObject*>("proxyTimeout");
+        const auto oldTimeout = proxies.timeout();
+        if (!advanced || !resetAdvanced || !timeoutField || !QMetaObject::invokeMethod(advanced, "open"))
+            return fail("Advanced SmartProxy reset unavailable");
+        for (const int seconds : {0, 1, 15, 120, 121}) {
+            timeoutField->setProperty("text", QString::number(seconds));
+            if (timeoutField->property("acceptableInput").toBool() != (seconds >= 1 && seconds <= 120))
+                return fail("Advanced SmartProxy timeout validator mismatch");
+        }
+        if (!QMetaObject::invokeMethod(resetAdvanced, "clicked") || timeoutField->property("text").toString() != "15" ||
+            advanced->property("proxySlotLimit").toInt() != 64 || advanced->property("retryMinutes").toInt() != 60 ||
+            !QMetaObject::invokeMethod(advanced, "close") || proxies.timeout() != oldTimeout)
+            return fail("Advanced SmartProxy defaults must stay pending until Save");
         const auto beforeReset = proxies.sources();
         preferences.setDownloadSlots(9);
         preferences.setDirectRecheckMinutes(123);

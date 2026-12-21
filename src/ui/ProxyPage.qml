@@ -426,9 +426,33 @@ ColumnLayout {
                     }
                 }
             }
-            RowLayout {
-                Layout.alignment: Qt.AlignRight
+            GridLayout {
+                Layout.fillWidth: true
+                columns: width >= resetAdvanced.implicitWidth + cancelAdvanced.implicitWidth + saveAdvanced.implicitWidth + 24 ? 3 : 2
                 AppButton {
+                    id: resetAdvanced
+                    objectName: "resetAdvancedProxyOptions"
+                    Layout.columnSpan: parent.columns === 2 ? 2 : 1
+                    Layout.alignment: Qt.AlignLeft
+                    Layout.maximumWidth: advanced.availableWidth
+                    colors: page.colors
+                    symbol: "retry"
+                    text: qsTranslate("Main", "Restore defaults")
+                    onClicked: {
+                        minutes.text = "60"
+                        seconds.text = "15"
+                        cooldown.text = "300"
+                        advanced.retryMinutes = 60
+                        recheck.text = String(advanced.retryMinutes)
+                        shuffle.checked = true
+                        rotate.checked = false
+                        autoSlots.checked = true
+                        advanced.proxySlotLimit = 64
+                    }
+                }
+                AppButton {
+                    id: cancelAdvanced
+                    Layout.alignment: Qt.AlignRight
                     colors: page.colors
                     text: qsTr("Cancel")
                     onClicked: advanced.close()
@@ -438,6 +462,8 @@ ColumnLayout {
                     primary: true
                     enabled: page.proxies.canEdit && minutes.acceptableInput && seconds.acceptableInput
                              && cooldown.acceptableInput
+                    id: saveAdvanced
+                    Layout.alignment: Qt.AlignRight
                     objectName: "saveProxyOptions"
                     text: qsTranslate("CommonActions", "Save")
                     onClicked: {
