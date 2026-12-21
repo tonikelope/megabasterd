@@ -749,7 +749,7 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
         !net.value("random").isBool() || !net.value("required").isBool() || !net.value("feeds").isString() ||
         options.refreshMinutes < 0 || options.refreshMinutes > 1440 ||
         options.testConcurrency < 1 || options.testConcurrency > 100 ||
-        options.connectSeconds < 3 || options.connectSeconds > 30 ||
+        options.connectSeconds < ProxySources::minTimeout || options.connectSeconds > ProxySources::maxTimeout ||
         options.cooldownSeconds < 1 || options.cooldownSeconds > 3600) return false;
     const int down = ui.contains("downKiB") ? ui.value("downKiB").toInt(-1) : downloadLimit();
     const int up = ui.contains("upKiB") ? ui.value("upKiB").toInt(-1) : uploadLimit();

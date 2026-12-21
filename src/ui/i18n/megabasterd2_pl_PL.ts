@@ -1927,8 +1927,8 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
             <translation>Interval odświeżania</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Limit czasu połączenia (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Limit czasu połączenia (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

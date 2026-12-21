@@ -1927,8 +1927,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>刷新間隔</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>接続タイムアウト (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>接続タイムアウト (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

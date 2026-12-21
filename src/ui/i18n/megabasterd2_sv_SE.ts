@@ -1927,8 +1927,8 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Uppfriskningsintervall</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Tidsgräns för anslutning (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Tidsgräns för anslutning (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

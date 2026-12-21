@@ -80,7 +80,7 @@ void authorizationAndLifetime()
     inputs.push_back({entry(15, "http://pending.example.test:8080", {}, false), {ProxyCredentialStatus::notReady}});
     mb2::mega_service::DownloadTrace trace;
     trace.delivering = std::make_shared<std::atomic_int>(0);
-    auto prepared = prepareSdkProxyRoutes(std::move(inputs), limits(2), 3s, trace);
+    auto prepared = prepareSdkProxyRoutes(std::move(inputs), limits(2), 120s, trace);
     require(prepared.status == Status::ready && prepared.provider && prepared.rejected.size() == 3,
             "Unavailable or unsupported entries prevented an authorized route from remaining usable");
     require(prepared.rejected[0].catalogId == 13 && prepared.rejected[0].reason == Rejection::credentialsUnavailable &&
@@ -95,7 +95,7 @@ void authorizationAndLifetime()
     const auto& endpoint = first->endpoint();
     require(&endpoint == &second->endpoint() && endpoint.protocol == mega::MegaDownloadRouteProtocol::httpsConnect &&
                 endpoint.host == "proxy.example.test" && endpoint.port == 8443 &&
-                endpoint.connectTimeoutMs == 3000 && endpoint.username == "user" && endpoint.password == "pass",
+                endpoint.connectTimeoutMs == 120000 && endpoint.username == "user" && endpoint.password == "pass",
             "Leases did not share the expected authorized endpoint and credential");
     prepared.provider.reset();
     require(first->endpoint().username == "user" && second->endpoint().password == "pass",
@@ -510,7 +510,8 @@ void failClosedPreparation()
     inputs.push_back({entry(2, "http://b.example.test:8080"), {ProxyCredentialStatus::notRequired}});
     const auto tooMany = prepareSdkProxyRoutes(std::move(inputs), {1, 2, 1, 1h}, 5s);
     require(tooMany.status == Status::tooManyRoutes && !tooMany.provider, "Oversized pool produced a provider");
-    require(prepareSdkProxyRoutes({}, limits(), 0ms).status == Status::invalidLimits &&
+    require(prepareSdkProxyRoutes({}, limits(), 120001ms).status == Status::invalidLimits &&
+                prepareSdkProxyRoutes({}, limits(), 0ms).status == Status::invalidLimits &&
                 prepareSdkProxyRoutes({}, {0, 2, 1, 1h}, 5s).status == Status::invalidLimits,
             "Invalid time or route policy limits were accepted");
 }

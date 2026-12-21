@@ -1927,8 +1927,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Інтэрвал оновлення</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Час очікування з’єднання (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Час очікування з’єднання (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

@@ -143,7 +143,7 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 ### Proxy list format
 
 - Bare `host:port` selects HTTP CONNECT. Use `https://` for TLS to the proxy and `socks5://`, `socks5h://`, `socks://` or `*` for SOCKS5 with remote DNS. SmartProxy normalizes all three SOCKS5 prefixes to `socks5h://`, including saved addresses and cached lists. Duplicate addresses are shown once. Both `socks4://` and `socks4a://` use SOCKS4 for IPv4 destinations and SOCKS4a for host names. An optional SOCKS4 user ID is written as `@base64user:` with an empty password. A nonempty password is rejected because SOCKS4 has no password field. For an authenticated proxy, append `@base64user:base64password` to the address. Base64 is reversible, so protect the original file. Credentials in remote feeds are ignored.
-- In **Advanced settings**, set the refresh interval (default 60 minutes, 0 disables automatic refresh), connection timeout (3–30 seconds, default 8) and maximum block duration (1–3,600 seconds, default 300). Choose random or ordered selection among equally ranked proxies.
+- In **Advanced settings**, set the refresh interval (default 60 minutes, 0 disables automatic refresh), connection timeout (1–120 seconds, default 15) and maximum block duration (1–3,600 seconds, default 300). Choose random or ordered selection among equally ranked proxies.
 
 ### Test and export proxies
 

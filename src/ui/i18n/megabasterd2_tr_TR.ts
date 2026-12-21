@@ -1927,8 +1927,8 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Yenilenme aralığı</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Bağlantı zaman aşımı (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Bağlantı zaman aşımı (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

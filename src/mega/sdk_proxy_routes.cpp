@@ -325,7 +325,7 @@ SdkProxyRoutePreparation prepareSdkProxyRoutes(std::vector<SdkProxyRouteInput> i
                                                std::chrono::milliseconds connectTimeout, DownloadTrace trace)
 {
     using namespace std::chrono_literals;
-    if (connectTimeout < 1ms || connectTimeout > 30s) {
+    if (connectTimeout < 1ms || connectTimeout > 120s) {
         return {Result::invalidLimits};
     }
 

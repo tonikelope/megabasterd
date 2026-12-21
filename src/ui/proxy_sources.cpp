@@ -106,7 +106,7 @@ ProxySources ProxySources::load(const QString& path)
     settings.refreshMinutes = std::clamp(json.value("interval").toInt(60), 0, 1440);
     settings.testBlocked = json.value("testBlocked").toBool(false);
     settings.testConcurrency = std::clamp(json.value("testConcurrency").toInt(20), 1, 100);
-    settings.connectSeconds = std::clamp(json.value("timeout").toInt(settings.connectSeconds), 3, 30);
+    settings.connectSeconds = std::clamp(json.value("timeout").toInt(settings.connectSeconds), minTimeout, maxTimeout);
     settings.cooldownSeconds = std::clamp(json.value("cooldown").toInt(300), 1, 3600);
     settings.random = json.value("random").toBool(true);
     settings.rotateAfterSuccess = json.value("rotateAfterSuccess").toBool(false);

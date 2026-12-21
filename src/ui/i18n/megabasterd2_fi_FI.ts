@@ -1927,8 +1927,8 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Uudistusaika</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Yhteyden aikakatkaisu (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Yhteyden aikakatkaisu (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

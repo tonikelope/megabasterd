@@ -1927,8 +1927,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Opfriskningsinterval</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Timeout for forbindelse (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Timeout for forbindelse (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

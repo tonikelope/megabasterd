@@ -1,0 +1,11 @@
+--- a/src/posix/net.cpp
++++ b/src/posix/net.cpp
+@@ -73,7 +73,7 @@
+                (ch >= '0' && ch <= '9') || ch == '.' || ch == '-';
+     });
+     if (endpoint.host.empty() || endpoint.host.size() > 254 || !validHost || !endpoint.port ||
+-        endpoint.connectTimeoutMs < 1 || endpoint.connectTimeoutMs > 30000 ||
++        endpoint.connectTimeoutMs < 1 || endpoint.connectTimeoutMs > 120000 ||
+         endpoint.username.find('\0') != std::string::npos || endpoint.password.find('\0') != std::string::npos ||
+         (endpoint.username.empty() && !endpoint.password.empty()))
+     {

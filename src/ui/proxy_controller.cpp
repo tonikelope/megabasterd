@@ -450,7 +450,7 @@ bool ProxyController::saveAdvanced(int minutes, int seconds, int blockSeconds, b
     if (!canEdit()) return false;
     auto settings = options_;
     settings.refreshMinutes = std::clamp(minutes, 0, 1440);
-    settings.connectSeconds = std::clamp(seconds, 3, 30);
+    settings.connectSeconds = std::clamp(seconds, ProxySources::minTimeout, ProxySources::maxTimeout);
     settings.cooldownSeconds = std::clamp(blockSeconds, 1, 3600);
     settings.random = randomize;
     settings.rotateAfterSuccess = rotate;
@@ -522,7 +522,7 @@ void ProxyController::configure(const QString& text, int minutes, int seconds, i
         struct Wipe { QByteArray& buffer; ~Wipe() { buffer.fill('\0'); } } clear{input};
         auto settings = ProxySources::load(sourceFile(path));
         settings.refreshMinutes = std::clamp(minutes, 0, 1440);
-        settings.connectSeconds = std::clamp(seconds, 3, 30);
+        settings.connectSeconds = std::clamp(seconds, ProxySources::minTimeout, ProxySources::maxTimeout);
         settings.cooldownSeconds = std::clamp(blockSeconds, 1, 3600);
         settings.random = randomize;
         settings.rotateAfterSuccess = rotate;

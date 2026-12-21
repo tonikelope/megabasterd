@@ -1927,8 +1927,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Frissítési intervallum</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Kapcsolódási időkorlát (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Kapcsolódási időkorlát (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

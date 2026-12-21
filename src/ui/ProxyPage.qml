@@ -305,18 +305,18 @@ ColumnLayout {
                             color: page.colors.text
                             wrapMode: Text.Wrap
                             Layout.minimumWidth: 0
-                            text: qsTr("Connection timeout (3–30 s)")
+                            text: qsTr("Connection timeout (1–120 s)")
                         }
                         AppTextField {
                             id: seconds
-                            helpText: qsTr("Connection timeout (3–30 s)")
+                            helpText: qsTr("Connection timeout (1–120 s)")
                             objectName: "proxyTimeout"
                             horizontalAlignment: TextInput.AlignRight
                             Layout.preferredWidth: 92
                             Layout.preferredHeight: 34
                             colors: page.colors
-                            maximumLength: 2
-                            validator: IntValidator { bottom: 3; top: 30 }
+                            maximumLength: 3
+                            validator: IntValidator { bottom: 1; top: 120 }
                             Accessible.name: qsTr("Connection timeout")
                         }
                         Label {

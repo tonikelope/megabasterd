@@ -1927,8 +1927,8 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Interval obnovy</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Časový limit pripojenia (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Časový limit pripojenia (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

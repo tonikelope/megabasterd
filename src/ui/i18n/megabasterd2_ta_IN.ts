@@ -1927,8 +1927,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>புதுப்பிப்பு இடைவெளி</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>இணைப்புக்கான நேர வரம்பு (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>இணைப்புக்கான நேர வரம்பு (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

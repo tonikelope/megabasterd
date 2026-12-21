@@ -6863,6 +6863,11 @@ int main(int argc, char* argv[])
         const QVariantList sessions{QVariant::fromValue(static_cast<QObject*>(&account))};
         Controller probes(catalogPath);
         if (!waitForIdle(probes) || !probes.canEdit()) return EXIT_FAILURE;
+        for (const int seconds : {1, 120, 15}) {
+            if (!probes.saveAdvanced(60, seconds, 300, true, false) || !waitForIdle(probes) ||
+                probes.timeout() != seconds || ProxySources::load(directory.filePath("test.sqlite3.sources.json")).connectSeconds != seconds)
+                return fail("SmartProxy advanced timeout did not persist");
+        }
         if (probes.saveSources("https://example.org/list.txt\ninvalid", true) || probes.busy())
             return fail("Malformed source edit accepted");
         const auto first = "http://127.0.0.1:" + application.arguments().at(2);
@@ -12258,6 +12263,14 @@ int main(int argc, char* argv[])
         };
         if (!net.value("testBlocked").isBool() || net.value("testBlocked").toBool() || proxies.testBlocked())
             return fail("Blocked proxies must be excluded by default");
+        for (const int seconds : {0, 1, 15, 120, 121}) {
+            net["timeout"] = seconds;
+            const bool valid = seconds >= 1 && seconds <= 120;
+            if (!replaceSettings() || preferences.importSettings(backup, &proxies) != valid ||
+                !waitForIdle(proxies) || (valid && proxies.timeout() != seconds))
+                return fail("SmartProxy timeout import range");
+        }
+        net["timeout"] = 7;
         net["testBlocked"] = "yes";
         if (!replaceSettings() || preferences.importSettings(backup, &proxies))
             return fail("Invalid blocked proxy setting accepted");
@@ -12412,7 +12425,7 @@ int main(int argc, char* argv[])
             !QMetaObject::invokeMethod(confirmDefaults, "clicked") || !waitForIdle(proxies) ||
             preferences.downloadSlots() != 9 || preferences.uploadPublicLinks() || !preferences.autoProxySlots() || preferences.proxySlotLimit() != 64 ||
             preferences.directRecheckMinutes() != 60 ||
-            !proxies.directFirst() || proxies.timeout() != 8 || proxies.cooldown() != 300 || proxies.requiredByDefault() ||
+            !proxies.directFirst() || proxies.timeout() != 15 || proxies.cooldown() != 300 || proxies.requiredByDefault() ||
             !proxies.randomOrder() || proxies.sources() != beforeReset)
             return fail("SmartProxy reset changed unrelated preferences or cancellation failed");
         preferences.setAutoProxySlots(false);

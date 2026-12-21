@@ -1927,8 +1927,8 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Interval de refrescament</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Temps d’espera de connexió (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Temps d’espera de connexió (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

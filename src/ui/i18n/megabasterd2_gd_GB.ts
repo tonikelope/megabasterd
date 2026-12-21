@@ -1927,8 +1927,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Eadar-dhealachadh ath-bheothachaidh</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Crìoch-ama ceangail (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Crìoch-ama ceangail (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

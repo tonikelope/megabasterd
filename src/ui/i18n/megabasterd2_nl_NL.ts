@@ -1927,8 +1927,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Verfrissingsinterval</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Time-out voor verbinding (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Time-out voor verbinding (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

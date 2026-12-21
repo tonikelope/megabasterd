@@ -1927,8 +1927,8 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Intervalle de rafraîchissement</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Délai de connexion (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Délai de connexion (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

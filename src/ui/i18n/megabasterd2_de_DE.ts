@@ -1927,8 +1927,8 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Erfrischungsintervall</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Zeitlimit für Verbindungen (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Zeitlimit für Verbindungen (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

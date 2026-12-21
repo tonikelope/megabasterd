@@ -1927,8 +1927,8 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Intervallo di aggiornamento</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Tempo massimo di connessione (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Tempo massimo di connessione (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>

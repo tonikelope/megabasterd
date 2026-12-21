@@ -71,7 +71,7 @@ FileResult downloadPublicFile(std::string_view appKey, std::string_view link,
                               int connections = 4, core::Bandwidth bandwidth = {});
 
 struct SmartProxyOptions {
-    int connectSeconds = 8;
+    int connectSeconds = 15;
     int cooldownSeconds = 300;
     bool randomOrder = false;
     int connections = 0;

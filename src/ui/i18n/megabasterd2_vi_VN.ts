@@ -1927,8 +1927,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Khoảng thời gian làm mới</translation>
         </message>
         <message>
-            <source>Connection timeout (3–30 s)</source>
-            <translation>Thời gian chờ kết nối (3–30 s)</translation>
+            <source>Connection timeout (1–120 s)</source>
+            <translation>Thời gian chờ kết nối (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>
