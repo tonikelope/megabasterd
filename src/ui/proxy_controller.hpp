@@ -182,6 +182,7 @@ private:
     std::vector<int> scores_;
     QSortFilterProxyModel display_;
     void saveRanking();
+    void saveTestResults();
     QTimer rankingTimer_;
     QTimer metricsTimer_;
     QTimer wakeMetrics_;

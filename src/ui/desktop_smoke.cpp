@@ -7026,6 +7026,19 @@ int main(int argc, char* argv[])
         file.close();
         const auto lastCheck = role("lastCheckedMs");
         const auto failedAt = display->index(1, 0).data(lastCheck).toLongLong();
+        const auto persisted = [](const auto& path, const auto& controller) {
+            const auto expected = controller.testSnapshot();
+            QElapsedTimer clock;
+            clock.start();
+            do {
+                QFile snapshot(QString::fromStdU16String(path.u16string()) + ".results.json");
+                if (snapshot.open(QIODevice::ReadOnly) && snapshot.readAll() == expected) return true;
+                QCoreApplication::processEvents();
+                QThread::msleep(8);
+            } while (clock.elapsed() < 3000);
+            return false;
+        };
+        if (!persisted(catalogPath, probes)) return fail("Proxy results were not saved before exit");
         if (failedAt <= 0 || failedAt > QDateTime::currentMSecsSinceEpoch() ||
             display->index(0, 0).data(lastCheck).toLongLong() <= 0)
             return fail("Missing successful or failed check timestamp");
@@ -7086,6 +7099,7 @@ int main(int argc, char* argv[])
             if (!waitForIdle(savedRun) || savedRun.testing() || savedRun.testPassed() != 1 ||
                 !savedRun.testSummary().contains("1/2") || savedRun.blockedCount() || uploads != 4)
                 return fail("Shutdown lost partial test results or resumed probes");
+            if (!persisted(interrupted, savedRun)) return fail("Opening the proxy list consumed its saved results");
             auto* previous = savedRun.displayList();
             if (previous->index(0, 0).data(lastCheck).toLongLong() <= 0 ||
                 previous->index(1, 0).data(lastCheck).toLongLong() != 0)

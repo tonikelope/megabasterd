@@ -42,6 +42,12 @@ QString resultFile(const std::filesystem::path& path)
     return QString::fromStdU16String(path.u16string()) + ".results.json";
 }
 
+bool writeResults(const QString& path, const QByteArray& data)
+{
+    QSaveFile file(path);
+    return file.open(QIODevice::WriteOnly) && file.write(data) == data.size() && file.commit();
+}
+
 QString resultKey(const smartproxy::CatalogEntry& entry)
 {
     return QString::fromLatin1(QCryptographicHash::hash(QByteArray::fromStdString(entry.vaultId + "|" + entry.endpoint.uri()),
@@ -146,12 +152,8 @@ ProxyController::~ProxyController()
     storage_.waitForDone();
     // The normal close path drains probes and file cleanup before destruction.
     // Save only completed results, never a pending worker or a public URL.
-    if (lock_ && entries_) {
-        QSaveFile file(resultFile(path_));
-        const auto snapshot = testSnapshot();
-        if (!file.open(QIODevice::WriteOnly) || file.write(snapshot) != snapshot.size() || !file.commit())
-            qWarning("Could not save SmartProxy test results");
-    }
+    if (lock_ && entries_ && !writeResults(resultFile(path_), testSnapshot()))
+        qWarning("Could not save SmartProxy test results");
 }
 
 int ProxyController::rowCount(const QModelIndex& parent) const
@@ -690,6 +692,7 @@ void ProxyController::resetRanking()
     scores_.assign(entries_->size(), 0);
     refreshStatistics(true);
     saveRanking();
+    saveTestResults();
 }
 
 void ProxyController::removeAll()
@@ -913,6 +916,20 @@ QByteArray ProxyController::testSnapshot() const
     return QJsonDocument(data).toJson(QJsonDocument::Compact);
 }
 
+void ProxyController::saveTestResults()
+{
+    if (!lock_ || !entries_) return;
+    // Serialize writes with catalog changes. An interrupted replacement leaves
+    // the previous complete snapshot available to the next launch.
+    storage_.start([this, path = resultFile(path_), data = testSnapshot()] {
+        if (!writeResults(path, data)) {
+            QMetaObject::invokeMethod(this, [this] {
+                setMessage(tr("Could not save the proxy list."));
+            }, Qt::QueuedConnection);
+        }
+    });
+}
+
 void ProxyController::retranslate()
 {
     setMessage({});
@@ -1056,7 +1073,10 @@ void ProxyController::beginProbes()
     }
     if (testFile_ && targetRow_ < 0) probeNotice_ = Notice::verifiedFile;
     for (int i = 0; i < probes_.maxThreadCount(); ++i) startNextTest();
-    if (!pendingTests_ && cleaningTest_) releaseFile_.request_stop();
+    if (!pendingTests_) {
+        if (cleaningTest_) releaseFile_.request_stop();
+        saveTestResults();
+    }
     if (targetRow_ < 0) emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
     emit busyChanged();
     emit testProgress();
@@ -1154,6 +1174,7 @@ void ProxyController::startNextTest()
                 testRefresh_.stop();
                 refreshStatistics();
                 saveRanking();
+                saveTestResults();
                 emit busyChanged();
             }
         }, Qt::QueuedConnection);
@@ -1224,8 +1245,6 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
                     QFile pending(resultFile(path_));
                     if (pending.open(QIODevice::ReadOnly) && pending.size() <= 16 * 1024 * 1024) {
                         imported = QJsonDocument::fromJson(pending.readAll()).object();
-                        pending.close();
-                        pending.remove();
                     }
                 }
                 if (!results_.empty() || !imported.isEmpty()) restored.resize(result->entries.size());
@@ -1267,7 +1286,10 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
                 scores_.assign(entries_->size(), 0);
                 emit testProgress();
                 refreshStatistics(true);
-                if (retained < oldCount) saveRanking();
+                if (retained < oldCount) {
+                    saveRanking();
+                    saveTestResults();
+                }
                 setMessage(std::move(result->message));
             } else {
                 setMessage(std::move(errorMessage));
