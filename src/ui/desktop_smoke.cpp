@@ -10295,6 +10295,17 @@ int main(int argc, char* argv[])
                 if (!quickWindow->grabWindow().save(output.filePath(QStringLiteral("smartproxy-on-spanish.png"))) ||
                     !QMetaObject::invokeMethod(toggle, "click") || proxies.requiredByDefault())
                     return fail("Could not capture or reset SmartProxy");
+                auto* smartPage = window->findChild<QObject*>("smartProxyPage");
+                const auto ratingMatches = [&](int rank, int score, const QString& expected) {
+                    QString actual;
+                    return smartPage && QMetaObject::invokeMethod(smartPage, "rating", Q_RETURN_ARG(QString, actual),
+                        Q_ARG(int, rank), Q_ARG(int, score)) && actual == expected;
+                };
+                if (!ratingMatches(1, 0, QStringLiteral("—")) || !ratingMatches(2, 85, QString{}))
+                    return fail("Untried or blocked proxy displayed stars");
+                for (int points = 1; points <= 100; ++points)
+                    if (!ratingMatches(0, points, QString((points + 19) / 20, QChar(0x2605))))
+                        return fail("Incorrect SmartProxy star rating");
                 auto* testPanel = window->findChild<QQuickItem*>("proxyTestPanel");
                 auto* test = window->findChild<QQuickItem*>("testProxyList");
                 auto* blocked = window->findChild<QQuickItem*>("testBlockedProxies");

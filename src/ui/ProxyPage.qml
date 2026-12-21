@@ -7,6 +7,12 @@ import QtQuick.Layouts
 
 ColumnLayout {
     id: page
+    objectName: "smartProxyPage"
+
+    function rating(rank: int, score: int): string {
+        if (rank !== 0) return rank === 1 ? "—" : ""
+        return "★".repeat(Math.max(1, Math.min(5, Math.ceil(score / 20))))
+    }
 
     required property AppTheme colors
     required property var proxies
@@ -1102,7 +1108,7 @@ ColumnLayout {
                 spacing: 12
 
                 ColumnLayout {
-                    Layout.preferredWidth: 56
+                    Layout.preferredWidth: 80
                     spacing: 3
                     AppIcon {
                         Layout.alignment: Qt.AlignHCenter
@@ -1113,10 +1119,10 @@ ColumnLayout {
                     }
                     Label {
                         Layout.alignment: Qt.AlignHCenter
-                        text: row.routeRank === 1 ? "—" : row.routeScore + "/100"
-                        color: row.stateColor
-                        font.weight: Font.DemiBold
-                        font.pixelSize: 12
+                        text: page.rating(row.routeRank, row.routeScore)
+                        visible: text.length > 0
+                        color: row.routeRank === 0 ? (page.colors.dark ? "#ffce54" : "#966300") : row.stateColor
+                        font.pixelSize: 15
                     }
                 }
                 ColumnLayout {
@@ -1135,7 +1141,7 @@ ColumnLayout {
 
                     Label {
                         Layout.fillWidth: true
-                        text: (row.testResult ? row.testResult + "   ·   " : "") + (row.quotaBlocked && row.secondsLeft ? qsTr("Quota (HTTP 509)") + "  " : "") +
+                        text: (row.testResult ? row.testResult + "   /   " : "") + (row.quotaBlocked && row.secondsLeft ? qsTr("Quota (HTTP 509)") + "  " : "") +
                             (row.secondsLeft ? Math.floor(row.secondsLeft / 60) + ":" +
                             String(row.secondsLeft % 60).padStart(2, "0") + "  /  " : "") + row.routeHealth
                         textFormat: Text.PlainText

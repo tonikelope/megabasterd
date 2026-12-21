@@ -175,7 +175,7 @@ Each export produces a TXT file containing the protocol, host and port, without 
 
 ### Ranking and recovery
 
-- SmartProxy ranks working proxies first for new downloads. The score combines reliability over the last 16 outcomes (60 points), recent throughput (30) and confirmed successes (10). Selection discounts speed on busy routes. Cancelled requests and service limits during downloads do not count as transport failures. Rankings persist across restarts. Speed measurements expire after five minutes.
+- SmartProxy ranks working proxies first for new downloads. Working proxies show one to five stars, one per 20 points rounded up. Untried proxies show a dash. Blocked and failed proxies have no stars. The internal score combines reliability over the last 16 outcomes (60 points), recent throughput (30) and confirmed successes (10). Selection discounts speed on busy routes. Cancelled requests and service limits during downloads do not count as transport failures. Rankings persist across restarts. Speed measurements expire after five minutes.
 - **Reset ranking** asks for confirmation and clears scores, statistics, test results and authentication suspensions. It preserves the list, credentials, active transfers and both timed and permanent test blocks.
 - You can refresh or edit the list during downloads. Running attempts retain their list and routing options. New attempts use the saved changes.
 
