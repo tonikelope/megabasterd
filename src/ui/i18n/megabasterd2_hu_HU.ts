@@ -1847,8 +1847,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
-            <translation>Az első teszt egy 1 KiB méretű nyilvános tesztfájlt tölt fel a MegaDoctor segítségével.</translation>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
+            <translation>Az első teszt egy 256 B méretű nyilvános tesztfájlt tölt fel a MegaDoctor segítségével.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

@@ -104,7 +104,7 @@ struct AccountTest {
             ++uploads;
             QFile file(name);
             if (QFileInfo(name).fileName() != "smart_proxy_test_do_not_remove" ||
-                !file.open(QIODevice::ReadOnly) || file.readAll() != ProxyTestFile::contents()) return {};
+                !file.open(QIODevice::ReadOnly) || file.size() != 256 || file.readAll() != ProxyTestFile::contents()) return {};
             return "https://mega.nz/file/ABCDEFGH#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
         };
     }

@@ -793,7 +793,7 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
     const auto object = reply.toObject();
     const auto url = QUrl::fromEncoded(object.value("g").toString().toUtf8(), QUrl::StrictMode);
     const auto host = url.host();
-    if (object.value("s").toInteger(-1) != ProxyTestFile::size || !url.isValid() ||
+    if (object.value("s").toInteger(-1) < ProxyTestFile::size || !url.isValid() ||
         url.scheme() != "https" || url.port(443) != 443 || !url.userInfo().isEmpty() ||
         url.hasQuery() || url.hasFragment() || url.path().size() < 2 ||
         (!host.endsWith(".userstorage.mega.co.nz") && !host.endsWith(".userstorage.mega.nz") &&
@@ -805,7 +805,8 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
         return Probe::originRequestFailed;
     }
     if (!set(CURLOPT_HTTPGET, 1L)) return Probe::cancelled;
-    const auto transfer = request(url.adjusted(QUrl::StripTrailingSlash).toEncoded() + "/0-1023", ProxyTestFile::size);
+    const auto transfer = request(url.adjusted(QUrl::StripTrailingSlash).toEncoded() + "/0-" +
+                                  QByteArray::number(ProxyTestFile::size - 1), ProxyTestFile::size);
     if (transfer != Probe::completed) {
         reason.prepend(QStringLiteral("GET / "));
         return transfer;
@@ -935,7 +936,7 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
 
 void ProxyController::beginProbes()
 {
-    if (testFile_) probeNotice_ = QStringLiteral("↓ 1 KiB / SHA-256  ");
+    if (testFile_) probeNotice_ = QStringLiteral("↓ 256 B / SHA-256  ");
     for (int i = 0; i < probes_.maxThreadCount(); ++i) startNextTest();
     emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
     emit busyChanged();
@@ -983,7 +984,7 @@ void ProxyController::startNextTest()
                     results_[row] = {ProbeState::skipped, QStringLiteral("—")};
                     ++skipped_;
                 } else if (result == Probe::completed) {
-                    results_[row] = {ProbeState::passed, (testFile_ ? QStringLiteral("✓ 1 KiB  %1 ms") : QStringLiteral("✓ HTTPS  %1 ms")).arg(elapsed)};
+                    results_[row] = {ProbeState::passed, (testFile_ ? QStringLiteral("✓ 256 B  %1 ms") : QStringLiteral("✓ HTTPS  %1 ms")).arg(elapsed)};
                     ++passed_;
                 } else {
                     results_[row] = {ProbeState::failed, QStringLiteral("✗ %1 %2 ms").arg(reason).arg(elapsed)};

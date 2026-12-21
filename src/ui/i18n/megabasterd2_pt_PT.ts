@@ -1847,8 +1847,8 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
-            <translation>O primeiro teste envia um ficheiro público de 1 KiB através do MegaDoctor.</translation>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
+            <translation>O primeiro teste envia um ficheiro público de 256 B através do MegaDoctor.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

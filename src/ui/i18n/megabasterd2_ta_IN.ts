@@ -1847,8 +1847,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
-            <translation>முதல் சோதனையில் MegaDoctor மூலம் 1 KiB பொதுச் சோதனைக் கோப்பு பதிவேற்றப்படும்.</translation>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
+            <translation>முதல் சோதனையில் MegaDoctor மூலம் 256 B பொதுச் சோதனைக் கோப்பு பதிவேற்றப்படும்.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

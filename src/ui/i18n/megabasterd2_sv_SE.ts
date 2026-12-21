@@ -1847,8 +1847,8 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
-            <translation>Det första testet laddar upp en offentlig testfil på 1 KiB via MegaDoctor.</translation>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
+            <translation>Det första testet laddar upp en offentlig testfil på 256 B via MegaDoctor.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

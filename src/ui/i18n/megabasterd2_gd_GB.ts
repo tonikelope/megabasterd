@@ -1847,8 +1847,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
-            <translation>Luchdaichidh a’ chiad deuchainn faidhle deuchainn poblach 1 KiB suas le MegaDoctor.</translation>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
+            <translation>Luchdaichidh a’ chiad deuchainn faidhle deuchainn poblach 256 B suas le MegaDoctor.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

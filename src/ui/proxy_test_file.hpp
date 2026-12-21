@@ -5,7 +5,7 @@
 
 namespace mb2::desktop {
 struct ProxyTestFile {
-    static constexpr int size = 1024;
+    static constexpr int size = 256;
     static constexpr auto name = "smart_proxy_test_do_not_remove";
     QByteArray handle;
     QByteArray digest;

@@ -1847,8 +1847,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
-            <translation>初回テスト時に MegaDoctor で 1 KiB の公開テストファイルをアップロードします。</translation>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
+            <translation>初回テスト時に MegaDoctor で 256 B の公開テストファイルをアップロードします。</translation>
         </message>
         <message>
             <source>Export all proxies</source>

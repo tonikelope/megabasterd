@@ -1847,8 +1847,8 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
-            <translation>Pirmojo bandymo metu per MegaDoctor įkeliamas viešas 1 KiB bandomasis failas.</translation>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
+            <translation>Pirmojo bandymo metu per MegaDoctor įkeliamas viešas 256 B bandomasis failas.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

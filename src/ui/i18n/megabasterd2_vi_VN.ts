@@ -1847,8 +1847,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
-            <translation>Lần kiểm tra đầu tiên tải lên tệp thử nghiệm công khai 1 KiB qua MegaDoctor.</translation>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
+            <translation>Lần kiểm tra đầu tiên tải lên tệp thử nghiệm công khai 256 B qua MegaDoctor.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

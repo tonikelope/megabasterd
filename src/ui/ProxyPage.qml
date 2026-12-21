@@ -808,7 +808,7 @@ ColumnLayout {
                     enabled: page.proxies.testing || (page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput)
                     text: page.proxies.testing ? qsTr("Cancel") : "TEST"
                     helpText: page.proxies.testing ? text : qsTr("Test SmartProxy list") + "\n"
-                        + qsTr("The first test uploads a public 1 KiB test file through MegaDoctor.")
+                        + qsTr("The first test uploads a public 256 B test file through MegaDoctor.")
                         + "\nsmart_proxy_test_do_not_remove"
                     onClicked: page.proxies.testing ? page.proxies.cancelTest() : page.proxies.testList(Number(parallelTests.text), page.accountBook, page.sessions)
                 }

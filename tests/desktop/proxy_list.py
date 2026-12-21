@@ -45,15 +45,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     url = "https://" + STORE + "/ticket"
                     if case == "unsafe":
                         url = "https://127.0.0.1/private"
-                    reply = {"s": 1024, "g": url}
+                    reply = {"s": 256, "g": url}
                     body = json.dumps([-9 if case == "missing" else reply]).encode()
                     if case in ("unsafe", "missing"):
                         self.server.checked = True
                 else:
-                    assert start.startswith(b"GET /ticket/0-1023 HTTP/")
+                    assert start.startswith(b"GET /ticket/0-255 HTTP/")
                     self.server.checked = True
                     status = {"quota": 509, "limit": 429, "redirect": 302}.get(case, 200)
-                    body = {"wrong": bytes(1024), "short": encrypted[:-1],
+                    body = {"wrong": bytes(256), "short": encrypted[:-1],
                             "oversize": encrypted + b"x"}.get(case, encrypted)
                 tls.sendall(f"HTTP/1.1 {status} Fixture\r\nContent-Length: {len(body)}\r\n"
                             "Connection: close\r\n\r\n".encode() + body)
@@ -62,7 +62,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 with tempfile.TemporaryDirectory() as temporary, ExitStack() as stack:
     context, ca = tls_context(sys.argv[2], Path(temporary), san=f"DNS:{API},DNS:{STORE}")
     encrypted = subprocess.run([sys.argv[2], "enc", "-aes-128-ctr", "-K", "0" * 32, "-iv", "0" * 32],
-                               input=bytes(range(256)) * 4, capture_output=True, check=True,
+                               input=bytes(range(256)), capture_output=True, check=True,
                                env={k: v for k, v in os.environ.items() if k != "LD_LIBRARY_PATH"}).stdout
     servers = []
     for case in ("ok", "quota", "wrong", "short", "oversize", "unsafe", "reject", "limit", "quota", "missing"):

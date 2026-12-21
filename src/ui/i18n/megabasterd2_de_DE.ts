@@ -1847,8 +1847,8 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
-            <translation>Beim ersten Test wird eine öffentliche Testdatei mit 1 KiB über MegaDoctor hochgeladen.</translation>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
+            <translation>Beim ersten Test wird eine öffentliche Testdatei mit 256 B über MegaDoctor hochgeladen.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

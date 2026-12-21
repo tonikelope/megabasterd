@@ -25,7 +25,7 @@ std::optional<ProxyTestFile> ProxyTestFile::parse(const QByteArray& link)
     const auto raw = QByteArray::fromBase64(QByteArray(path.data() + 9, 43), QByteArray::Base64UrlEncoding);
     if (raw.size() != 32) return {};
 
-    // MEGA serves ciphertext. Compute the expected 1 KiB locally once per list.
+    // MEGA serves ciphertext. Compute the expected 256 bytes locally once per list.
     // The fragment never enters a request, a proxy worker or the results table.
     unsigned char key[16], iv[16]{};
     for (int i = 0; i < 16; ++i) key[i] = raw[i] ^ raw[16 + i];

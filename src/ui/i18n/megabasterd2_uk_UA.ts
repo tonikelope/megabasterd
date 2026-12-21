@@ -1847,7 +1847,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>Під час першої перевірки через MegaDoctor вивантажується загальнодоступний тестовий файл розміром 1 КіБ.</translation>
         </message>
         <message>

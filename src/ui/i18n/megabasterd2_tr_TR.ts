@@ -1847,8 +1847,8 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>The first test uploads a public 1 KiB test file through MegaDoctor.</source>
-            <translation>İlk testte MegaDoctor ile 1 KiB boyutunda herkese açık bir test dosyası yüklenir.</translation>
+            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
+            <translation>İlk testte MegaDoctor ile 256 B boyutunda herkese açık bir test dosyası yüklenir.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

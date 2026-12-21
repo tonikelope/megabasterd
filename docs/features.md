@@ -151,11 +151,11 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 2. Select **TEST** to check the saved list. Ineligible or skipped routes display a dash and take no worker slot. **Cancel** keeps completed results. Interrupted checks carry no penalty.
 3. Read the elapsed time or error for each route. Results update the same ranking used by downloads. Only transfers measure speed. A successful test does not guarantee available quota.
 
-On the first test with an eligible proxy, MegaBasterd2 uses the first available MegaDoctor account to upload a 1 KiB file named `smart_proxy_test_do_not_remove` to the root of Cloud Drive and create a public link. An idle signed-in account takes priority. If needed, MegaDoctor can sign in to an imported account. Only the newly uploaded file is shared. An existing file with the same name is never overwritten or shared by name.
+On the first test with an eligible proxy, MegaBasterd2 uses the first available MegaDoctor account to upload a 256-byte file named `smart_proxy_test_do_not_remove` to the root of Cloud Drive and create a public link. An idle signed-in account takes priority. If needed, MegaDoctor can sign in to an imported account. Only the newly uploaded file is shared. An existing file with the same name is never overwritten or shared by name.
 
 The installation saves the link next to the proxy database in `smartproxy.sqlite3.probe`. Later tests reuse it even when signed out. Keep the file and its public link active. If the file is deleted, remove the saved `.probe` file while the app is closed to repeat setup. If no account is available and no link is saved, or setup fails, a warning identifies the **HTTPS only** check. That check sends a HEAD request to mega.nz and does not verify a download.
 
-For **1 KiB** checks, each proxy requests a fresh download URL from the MEGA API and retrieves the file from MEGA storage over HTTPS within one timeout. The app verifies the length and SHA-256 of the encrypted data against the expected bytes computed locally. The check sends neither the file key nor an account session. A rejected CONNECT, a MEGA API error and a failed GET are reported separately. A failed download never falls back to a passing HEAD response.
+For **256 B** checks, each proxy requests a fresh download URL from the MEGA API and retrieves bytes 0–255 from MEGA storage over HTTPS within one timeout. The app verifies the length and SHA-256 of the encrypted data against the expected bytes computed locally. The check sends neither the file key nor an account session. A rejected CONNECT, a MEGA API error and a failed GET are reported separately. A failed download never falls back to a passing HEAD response.
 
 | Result | What happens next |
 | :--- | :--- |
