@@ -7059,7 +7059,7 @@ int main(int argc, char* argv[])
         const Outcome expected[] = {Outcome::originIntegrityFailed, Outcome::originIntegrityFailed,
             Outcome::originRequestFailed, Outcome::originRequestFailed, Outcome::proxyUnavailable,
             Outcome::originRateLimited, Outcome::originQuotaExceeded, Outcome::originRequestFailed};
-        if (ports.size() != std::size(expected)) return EXIT_FAILURE;
+        if (ports.size() != std::ssize(expected)) return EXIT_FAILURE;
         for (int i = 0; i < ports.size(); ++i) {
             const auto proxy = mb2::smartproxy::ProxyEndpoint::parse("http://127.0.0.1:" + ports[i].toStdString());
             QString reason;
