@@ -95,7 +95,7 @@ public:
     explicit DesktopPreferences(QString iniFile, QObject* parent = nullptr);
     ~DesktopPreferences() override;
     Q_INVOKABLE bool requestProfileReset(bool all, const QString& confirmation) {
-        if (confirmation != QStringLiteral("MegaBasterd2") || resetScope_) return false;
+        if (automation_.pending() || !archive_.file.isEmpty() || confirmation != QStringLiteral("MegaBasterd2") || resetScope_) return false;
         resetScope_ = all ? 2 : 1;
         return true;
     }

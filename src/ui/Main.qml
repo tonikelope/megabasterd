@@ -328,6 +328,11 @@ ApplicationWindow {
         }
     }
 
+    // Completion is coalesced for 450 ms before the actions become pending.
+    // Wait through both stages without blocking backups for a held queue.
+    readonly property bool automationPending: window.preferences.automation.pending ||
+        (completion.armed && (completion.idle || completion.downloadsDone || completion.uploadsDone))
+
     function idleAfterChecks() {
         const jobs = accountController.uploadQueue
         return !closingAfterWork && !fileTools.busy && !transferController.busy &&
@@ -566,9 +571,9 @@ ApplicationWindow {
                     colors: theme
                     primary: true
                     text: qsTranslate("AccountList", "Remove")
-                    enabled: resetLocal.safe && confirmation.text === "MegaBasterd2"
+                    enabled: resetLocal.safe && !window.automationPending && confirmation.text === "MegaBasterd2"
                     onClicked: {
-                        if (!resetLocal.safe || !window.preferences.requestProfileReset(resetLocal.all, confirmation.text)) return
+                        if (!resetLocal.safe || window.automationPending || !window.preferences.requestProfileReset(resetLocal.all, confirmation.text)) return
                         resetLocal.close()
                         window.stopAndClose()
                     }
@@ -1705,9 +1710,10 @@ ApplicationWindow {
                 }
                 AppButton {
                     id: confirmArchive
+                    objectName: "confirmProfileArchive"
                     colors: theme
                     primary: true
-                    readonly property bool safe: !window.closingAfterWork && window.proxyController.canEdit &&
+                    readonly property bool safe: !window.automationPending && !window.closingAfterWork && window.proxyController.canEdit &&
                         !window.accountBook.checks.busy && !window.accountBook.busy && !window.fileTools.busy &&
                         !window.accountController.uploadQueue.allocating && !window.accountController.uploadQueue.restoring &&
                         !window.accountController.uploadQueue.inspecting && !window.publicFolderController.busy &&
@@ -2026,7 +2032,7 @@ ApplicationWindow {
     AboutDialog {
         id: aboutDialog
         updater: window.releaseUpdate
-        canRestart: window.idleAfterChecks() && !accountBook.checks.busy && !accountBook.checks.cleaning
+        canRestart: !window.automationPending && window.idleAfterChecks() && !accountBook.checks.busy && !accountBook.checks.cleaning
                     && !window.systemShutdown && !window.confirmingExit && !(window.streaming && window.streaming.active)
         onRestart: {
             aboutDialog.close()
@@ -2906,7 +2912,7 @@ ApplicationWindow {
                     colors: theme
                     batch: window.accountBook.checks
                     canQuit: () => window.idleAfterChecks()
-                    actionsPending: window.preferences.automation.pending || completion.armed
+                    actionsPending: window.automationPending
                     onClosed: accountList.finishChecks()
                     onSelected: (session, updated) => {
                         const row = window.sessions.indexOf(session)

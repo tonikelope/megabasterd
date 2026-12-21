@@ -8139,6 +8139,32 @@ int main(int argc, char* argv[])
             preferences.setKeepFinishedDownloads(false);
             preferences.setKeepFinishedUploads(false);
             if (retainedCount()) return fail("Disabling retention left stale rows");
+            auto* archiveAction = window->findChild<QObject*>("confirmProfileArchive");
+            QTcpServer delayedUpdateHook;
+            if (!archiveAction || !delayedUpdateHook.listen(QHostAddress::LocalHost))
+                return fail("Cannot stage pending update webhook");
+            preferences.automation()->test(mb2::desktop::Automation::Search,
+                QStringLiteral("http://127.0.0.1:%1/search").arg(delayedUpdateHook.serverPort()));
+            if (!window->property("automationPending").toBool() || about->property("canRestart").toBool() ||
+                archiveAction->property("safe").toBool() || preferences.requestProfileReset(true, "MegaBasterd2"))
+                return fail("Pending automation allowed profile replacement or update");
+            QElapsedTimer hookWait;
+            hookWait.start();
+            while (!delayedUpdateHook.hasPendingConnections() && hookWait.elapsed() < 3000) {
+                QCoreApplication::processEvents();
+                QThread::msleep(3);
+            }
+            auto* hookClient = delayedUpdateHook.nextPendingConnection();
+            if (!hookClient) return fail("Update webhook did not reach local server");
+            hookClient->readAll();
+            hookClient->write("HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n");
+            hookClient->disconnectFromHost();
+            while (window->property("automationPending").toBool() && hookWait.elapsed() < 5000) {
+                QCoreApplication::processEvents();
+                QThread::msleep(3);
+            }
+            if (window->property("automationPending").toBool() || !about->property("canRestart").toBool() ||
+                !archiveAction->property("safe").toBool()) return fail("Automation left update or archive blocked");
             QQmlComponent updateFixture(&engine);
             updateFixture.setData(R"(
                 import QtQuick
