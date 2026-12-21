@@ -1847,6 +1847,10 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>TEST LÄUFT (ausführliche Ergebnisse stehen im Debug-Protokoll)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>ABBRUCH LÄUFT...</translation>
         </message>

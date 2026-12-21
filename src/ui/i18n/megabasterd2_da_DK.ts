@@ -1847,6 +1847,10 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>TEST I GANG (se fejlsøgningsloggen for mere detaljerede resultater)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>ANNULLERER...</translation>
         </message>

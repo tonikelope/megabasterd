@@ -1847,6 +1847,10 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>TOETS AAN DIE GANG (sien die ontfoutingslog vir meer besonderhede)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>KANSELLEER TANS...</translation>
         </message>

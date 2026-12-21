@@ -1847,6 +1847,10 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>TEST SÜRÜYOR (ayrıntılı sonuçlar için hata ayıklama günlüğüne bakabilirsiniz)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>İPTAL EDİLİYOR...</translation>
         </message>

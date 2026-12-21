@@ -1847,6 +1847,10 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>சோதனை நடைபெறுகிறது (விரிவான முடிவுகளுக்குப் பிழைத்திருத்தப் பதிவைப் பார்க்கவும்)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>ரத்துசெய்கிறது...</translation>
         </message>

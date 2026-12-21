@@ -1847,6 +1847,10 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>VYKSTA BANDYMAS (išsamesnius rezultatus rasite derinimo žurnale)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>ATŠAUKIAMA...</translation>
         </message>

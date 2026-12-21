@@ -1847,6 +1847,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>テスト中（詳しい結果はデバッグログで確認できます）</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>キャンセル中...</translation>
         </message>

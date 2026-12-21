@@ -1847,6 +1847,10 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>PROBÍHÁ TEST (podrobnější výsledky najdete v protokolu ladění)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>RUŠENÍ...</translation>
         </message>

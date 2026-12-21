@@ -1010,6 +1010,25 @@ ColumnLayout {
         color: page.colors.muted
     }
 
+    Label {
+        objectName: "proxyTestInProgress"
+        Layout.fillWidth: true
+        Layout.minimumWidth: 0
+        visible: page.proxies.testing
+        text: qsTr("TEST IN PROGRESS (see the debug log for more detailed results)")
+        textFormat: Text.PlainText
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.Wrap
+        font.weight: Font.DemiBold
+        color: "#ffda52"
+        padding: 6
+        background: Rectangle {
+            visible: !page.colors.dark
+            radius: 8
+            color: "#29271c"
+        }
+    }
+
     Rectangle {
         objectName: "proxyTableFrame"
         Layout.fillWidth: true

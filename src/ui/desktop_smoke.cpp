@@ -12546,6 +12546,10 @@ int main(int argc, char* argv[])
                 !proxies.testSummary().contains("MegaDoctor")) return fail("Missing HTTPS-only fallback or catalog lock");
             proxies.cancelTest();
             auto* runTest = window->findChild<QObject*>("testProxyList");
+            auto* progress = window->findChild<QQuickItem*>("proxyTestInProgress");
+            if (!progress || progress->property("color").value<QColor>() != QColor("#ffda52") ||
+                progress->property("horizontalAlignment").toInt() != Qt::AlignHCenter)
+                return fail("Missing centered yellow SmartProxy progress label");
             if (!runTest || !proxies.cancellingTest() || runTest->property("enabled").toBool() ||
                 !runTest->property("text").toString().endsWith("..."))
                 return fail("SmartProxy cancellation status or button lock missing");

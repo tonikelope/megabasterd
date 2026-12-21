@@ -1847,6 +1847,10 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>TESTI KÄYNNISSÄ (tarkemmat tulokset näkyvät virheenkorjauslokissa)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>PERUUTETAAN...</translation>
         </message>

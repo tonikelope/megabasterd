@@ -1847,6 +1847,10 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>ĐANG KIỂM TRA (xem nhật ký gỡ lỗi để biết kết quả chi tiết hơn)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>ĐANG HỦY...</translation>
         </message>

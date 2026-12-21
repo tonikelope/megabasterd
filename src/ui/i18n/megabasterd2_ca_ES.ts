@@ -1847,6 +1847,10 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>PROVA EN CURS (pots consultar el registre de depuració per veure resultats més detallats)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>S’ESTÀ ATURANT...</translation>
         </message>

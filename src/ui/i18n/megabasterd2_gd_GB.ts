@@ -1847,6 +1847,10 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>DEUCHAINN A’ DOL AIR ADHART (faic log an dì-bhugachaidh airson toraidhean nas mionaidiche)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>A’ SGUR DHA...</translation>
         </message>

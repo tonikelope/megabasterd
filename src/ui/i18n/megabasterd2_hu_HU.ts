@@ -1847,6 +1847,10 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>TESZTELÉS FOLYAMATBAN (a részletes eredmények a hibakeresési naplóban találhatók)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>MEGSZAKÍTÁS...</translation>
         </message>

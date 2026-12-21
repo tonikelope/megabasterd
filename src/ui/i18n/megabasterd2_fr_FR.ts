@@ -1847,6 +1847,10 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>TEST EN COURS (consultez le journal de débogage pour des résultats plus détaillés)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>ANNULATION EN COURS...</translation>
         </message>

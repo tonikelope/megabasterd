@@ -1847,6 +1847,10 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <translation>TESTE EM CURSO (consulte o registo de depuração para ver resultados mais detalhados)</translation>
+        </message>
+        <message>
             <source>CANCELLING...</source>
             <translation>A CANCELAR...</translation>
         </message>
