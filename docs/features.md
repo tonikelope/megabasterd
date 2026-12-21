@@ -155,7 +155,7 @@ On the first test with an eligible proxy, MegaBasterd2 uses the first available 
 
 The installation saves the link next to the proxy database in `smartproxy.sqlite3.probe`. Later tests reuse it even when signed out. Keep the file and its public link active. If the file is deleted, remove the saved `.probe` file while the app is closed to repeat setup. If no account is available and no link is saved, or setup fails, a warning identifies the **HTTPS only** check. That check sends a HEAD request to mega.nz and does not verify a download.
 
-For **256 B** checks, each proxy requests a fresh download URL from the MEGA API and retrieves bytes 0–255 from MEGA storage over HTTPS within one timeout. The app verifies the length and SHA-256 of the encrypted data against the expected bytes computed locally. The check sends neither the file key nor an account session. A rejected CONNECT, a MEGA API error and a failed GET are reported separately. A failed download never falls back to a passing HEAD response.
+For **256 B** checks, each proxy requests a fresh download URL from the MEGA API and retrieves bytes 0–255 from MEGA storage over HTTPS within one timeout. The app verifies the length and SHA-256 of the encrypted data against the expected bytes computed locally. The check sends neither the file key nor an account session. With debug recording enabled, match the number beside each proxy to its start and result events. The log shows the protocol, timeout, CONNECT and HTTP status, curl code, bytes, stage timings and verification outcome. A rejected CONNECT, a MEGA API error and a failed GET are reported separately. A failed download never falls back to a passing HEAD response.
 
 | Result | What happens next |
 | :--- | :--- |

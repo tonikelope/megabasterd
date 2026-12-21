@@ -6862,6 +6862,9 @@ int main(int argc, char* argv[])
         AccountTest::proxyFixture(account, uploads);
         const QVariantList sessions{QVariant::fromValue(static_cast<QObject*>(&account))};
         Controller probes(catalogPath);
+        DiagnosticLog probeLog;
+        QObject::connect(&probes, &Controller::testEvent, &probeLog, &DiagnosticLog::proxyTest);
+        probeLog.setRecording(true);
         if (!waitForIdle(probes) || !probes.canEdit()) return EXIT_FAILURE;
         for (const int seconds : {1, 120, 15}) {
             if (!probes.saveAdvanced(60, seconds, 300, true, false) || !waitForIdle(probes) ||
@@ -6900,6 +6903,15 @@ int main(int argc, char* argv[])
                 std::cerr << probes.data(probes.index(i), probes.roleNames().key("testResult")).toString().toStdString() << '\n';
             return EXIT_FAILURE;
         }
+        probeLog.setRecording(false);
+        QString messages;
+        for (int i = 0; i < probeLog.rowCount(); ++i) messages += probeLog.index(i, 0).data().toString();
+        if (!messages.contains("SmartProxy test #1 HTTP") || !messages.contains("SmartProxy test #2 HTTP") ||
+            !messages.contains("passed SHA-256 OK") || !messages.contains("API CONNECT=200 HTTP=200") ||
+            !messages.contains("GET CONNECT=200 HTTP=509") || !messages.contains("bytes=256") ||
+            !messages.contains("timeout=15s") || messages.contains("127.0.0.1") || messages.contains("ABCDEFGH") ||
+            messages.contains("ticket") || messages.contains("https://"))
+            return fail("SmartProxy diagnostics missing or contain private data");
         auto* display = probes.displayList();
         const auto role = [&](const char* name) { return probes.roleNames().key(name); };
         if (display->index(0, 0).data(role("proxyAddress")).toString() != first ||

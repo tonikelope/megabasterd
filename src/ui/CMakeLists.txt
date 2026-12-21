@@ -74,6 +74,7 @@ set(desktop_controllers
     proxy_sources.hpp
     proxy_test_file.cpp
     proxy_test_file.hpp
+    proxy_test_trace.hpp
     proxy_controller.cpp
     proxy_controller.hpp
     folder_cache.cpp

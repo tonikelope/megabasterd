@@ -10,6 +10,7 @@
 #include <QUrl>
 
 namespace mb2::desktop {
+struct ProxyTestTrace;
 
 // Only typed events enter the log. Never accept SDK messages, URLs, paths,
 // credential identifiers, usernames, account handles or proxy addresses.
@@ -26,6 +27,7 @@ public:
     bool busy() const { return busy_; }
     void setRecording(bool enabled);
     void download(int origin, int state, int slotsCount, bool proxy);
+    void proxyTest(const ProxyTestTrace& trace);
     void network(unsigned task, mega_service::DownloadEvent event);
     void result(int status, int error, int service = 0);
     void quotaSwitch(unsigned task, bool direct);

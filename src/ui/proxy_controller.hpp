@@ -3,6 +3,7 @@
 #include "core/cancellation.hpp"
 #include "proxy_sources.hpp"
 #include "proxy_test_file.hpp"
+#include "proxy_test_trace.hpp"
 #include <QVariantList>
 #include <QPointer>
 #include "mega/mega_service.hpp"
@@ -25,7 +26,8 @@
 namespace mb2::desktop {
 
 smartproxy::RouteOutcome probeMega(const smartproxy::ProxyEndpoint&, std::string_view user,
-                                   std::string_view password, int seconds, core::StopToken, QString& reason, const ProxyTestFile* file = nullptr);
+                                   std::string_view password, int seconds, core::StopToken, QString& reason, const ProxyTestFile* file = nullptr,
+                                   ProxyTestTrace* trace = nullptr);
 
 class ProxyController final : public QAbstractListModel {
     Q_OBJECT
@@ -132,6 +134,7 @@ public:
 
 signals:
     void testProgress();
+    void testEvent(const ProxyTestTrace& trace);
     void busyChanged();
     void messageChanged();
     void statisticsChanged();

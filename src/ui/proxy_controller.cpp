@@ -35,7 +35,7 @@
 namespace mb2::desktop {
 namespace {
 
-enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, TestResult };
+enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, TestResult, TestNumber };
 
 QString resultFile(const std::filesystem::path& path)
 {
@@ -139,6 +139,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
     case Qt::DisplayRole:
     case Address:
         return QString::fromStdString(entry.endpoint.uri());
+    case TestNumber: return index.row() + 1;
     case TestResult: return results_.empty() ? QString{} : results_[index.row()].label;
     case Score: return scores_[index.row()];
     case Priority: return data(index, Rank).toInt() * 101 - scores_[index.row()];
@@ -199,7 +200,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
 
 QHash<int, QByteArray> ProxyController::roleNames() const
 {
-    return {{TestResult, "testResult"}, {Address, "proxyAddress"}, {CredentialState, "credentialState"},
+    return {{TestNumber, "testNumber"}, {TestResult, "testResult"}, {Address, "proxyAddress"}, {CredentialState, "credentialState"},
             {Health, "routeHealth"}, {Verified, "verifiedRoute"}, {Rank, "routeRank"}, {BlockedUntil, "blockedUntil"}, {QuotaBlocked, "quotaBlocked"},
             {Score, "routeScore"}, {Priority, "routePriority"}};
 }
@@ -679,19 +680,19 @@ std::size_t collectProbe(char* data, std::size_t size, std::size_t count, void* 
 }
 
 Probe checkMega(const smartproxy::CatalogEntry& entry, int seconds, core::StopToken stop, QString& reason,
-                const ProxyTestFile* file)
+                const ProxyTestFile* file, ProxyTestTrace* trace)
 {
     if (!entry.supportsRouting() || stop.stop_requested()) return Probe::cancelled;
     const auto auth = smartproxy::loadProxyCredentials(entry);
     if (!auth.credentials && auth.status != smartproxy::ProxyCredentialStatus::notRequired)
         return Probe::cancelled;
     return probeMega(entry.endpoint, auth.credentials ? auth.credentials->username() : std::string_view{},
-        auth.credentials ? auth.credentials->password() : std::string_view{}, seconds, stop, reason, file);
+        auth.credentials ? auth.credentials->password() : std::string_view{}, seconds, stop, reason, file, trace);
 }
 } // namespace
 
 Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view username,
-                std::string_view password, int seconds, core::StopToken stop, QString& reason, const ProxyTestFile* file)
+                std::string_view password, int seconds, core::StopToken stop, QString& reason, const ProxyTestFile* file, ProxyTestTrace* trace)
 {
     static const auto initialized = curl_global_init(CURL_GLOBAL_DEFAULT);
     if (initialized != CURLE_OK) return Probe::cancelled;
@@ -724,7 +725,7 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
     ProbeBuffer body;
     QElapsedTimer timer;
     timer.start();
-    const auto request = [&](const QByteArray& url, int limit) -> Probe {
+    const auto request = [&](const QByteArray& url, int limit, bool storage = false) -> Probe {
         body = {{}, limit};
         const auto remaining = static_cast<qint64>(seconds) * 1000 - timer.elapsed();
         if (remaining <= 0) {
@@ -736,10 +737,15 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
             !set(CURLOPT_MAXFILESIZE_LARGE, static_cast<curl_off_t>(limit))) return Probe::cancelled;
         long status = 0;
         if (stop.stop_requested()) return Probe::cancelled;
+        const auto start = timer.elapsed();
         const auto result = curl_easy_perform(handle.get());
         curl_easy_getinfo(handle.get(), CURLINFO_RESPONSE_CODE, &status);
         long tunnel = 0;
         curl_easy_getinfo(handle.get(), CURLINFO_HTTP_CONNECTCODE, &tunnel);
+        if (trace) {
+            auto& stage = storage ? trace->storage : trace->first;
+            stage = {true, tunnel, status, static_cast<int>(result), timer.elapsed() - start, body.bytes.size()};
+        }
         if (stop.stop_requested() || result == CURLE_ABORTED_BY_CALLBACK) return Probe::cancelled;
         if (tunnel && tunnel != 200) {
             reason = QStringLiteral("CONNECT %1").arg(tunnel);
@@ -799,6 +805,7 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
         (!host.endsWith(".userstorage.mega.co.nz") && !host.endsWith(".userstorage.mega.nz") &&
          !host.endsWith(".userstorage.mega.io"))) {
         const int code = reply.toInt(object.value("e").toInt());
+        if (trace) trace->apiError = code;
         reason = QStringLiteral("MEGA API %1").arg(code);
         if (code == -17) return Probe::originQuotaExceeded;
         if (code == -4) return Probe::originRateLimited;
@@ -806,7 +813,7 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
     }
     if (!set(CURLOPT_HTTPGET, 1L)) return Probe::cancelled;
     const auto transfer = request(url.adjusted(QUrl::StripTrailingSlash).toEncoded() + "/0-" +
-                                  QByteArray::number(ProxyTestFile::size - 1), ProxyTestFile::size);
+                                  QByteArray::number(ProxyTestFile::size - 1), ProxyTestFile::size, true);
     if (transfer != Probe::completed) {
         reason.prepend(QStringLiteral("GET / "));
         return transfer;
@@ -950,36 +957,53 @@ void ProxyController::startNextTest()
     // Recheck each deadline at dispatch because transfers can block more routes.
     using Policy = smartproxy::RoutePolicy;
     auto expected = Policy::TimePoint::min();
+    ProxyTestTrace trace;
+    trace.timeout = timeout();
+    trace.download = testFile_.has_value();
     while (nextTest_ < rowCount()) {
         const auto& entry = entries_->at(nextTest_);
+        trace.ordinal = nextTest_ + 1;
+        trace.protocol = entry.endpoint.protocol();
         const auto state = entry.statistics->sample();
         const bool blocked = state.blockedUntil > Policy::Clock::now();
         if (entry.supportsRouting() && (!blocked || (testBlocked() && !state.quotaBlocked))) {
             expected = state.blockedUntil;
             break;
         }
+        trace.state = !entry.supportsRouting() ? ProxyTestTrace::State::unsupported :
+            state.quotaBlocked ? ProxyTestTrace::State::quota : ProxyTestTrace::State::blocked;
+        emit testEvent(trace);
         results_[nextTest_++] = {ProbeState::skipped, QStringLiteral("—")};
         ++skipped_;
     }
     if (nextTest_ >= rowCount()) return;
     ++pendingTests_;
-    probes_.start([this, entries = entries_, row = nextTest_++, expected, file = testFile_, seconds = timeout(), token = testStop_.get_token()] {
+    trace.state = ProxyTestTrace::State::started;
+    emit testEvent(trace);
+    probes_.start([this, entries = entries_, row = nextTest_++, expected, file = testFile_, trace,
+                   token = testStop_.get_token()]() mutable {
         const auto started = std::chrono::steady_clock::now();
         QString reason;
         auto result = Probe::cancelled;
         try {
-            result = checkMega(entries->at(row), seconds, token, reason, file ? &*file : nullptr);
+            result = checkMega(entries->at(row), trace.timeout, token, reason, file ? &*file : nullptr, &trace);
         } catch (const std::exception&) {
             // Keep individual route failures isolated and never log credentials.
         }
         const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
             std::chrono::steady_clock::now() - started).count();
-        QMetaObject::invokeMethod(this, [this, row, result, reason, elapsed, expected] {
+        trace.outcome = result;
+        trace.elapsedMs = elapsed;
+        QMetaObject::invokeMethod(this, [this, row, result, reason, elapsed, expected, trace]() mutable {
             --pendingTests_;
+            trace.state = ProxyTestTrace::State::cancelled;
             // Completed probes may already be queued when the user cancels.
             if (result != Probe::cancelled || !testStop_.stop_requested()) {
                 const bool recorded = entries_->at(row).statistics->probe(result, std::chrono::milliseconds{elapsed},
                     Policy::Clock::now(), std::chrono::seconds{cooldown()}, expected);
+                trace.state = recorded ? ProxyTestTrace::State::finished :
+                    result == Probe::cancelled ? ProxyTestTrace::State::unavailable : ProxyTestTrace::State::stale;
+                emit testEvent(trace);
                 if (!recorded) {
                     results_[row] = {ProbeState::skipped, QStringLiteral("—")};
                     ++skipped_;
@@ -996,7 +1020,7 @@ void ProxyController::startNextTest()
                 if (before < nextTest_ && before < rowCount())
                     emit dataChanged(index(before), index(nextTest_ - 1), {TestResult});
                 emit dataChanged(index(row), index(row), {TestResult});
-            }
+            } else emit testEvent(trace);
             emit testProgress();
             if (!testing()) {
                 testRefresh_.stop();

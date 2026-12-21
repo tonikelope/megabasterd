@@ -976,6 +976,7 @@ ColumnLayout {
                 required property int index
                 required property string proxyAddress
                 required property string credentialState
+                required property int testNumber
                 required property string testResult
                 required property string routeHealth
                 required property int routeRank
@@ -1025,7 +1026,7 @@ ColumnLayout {
 
                     Label {
                         Layout.fillWidth: true
-                        text: row.proxyAddress
+                        text: "#" + row.testNumber + "  " + row.proxyAddress
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
                         color: row.routeRank === 1 ? page.colors.text : row.stateColor

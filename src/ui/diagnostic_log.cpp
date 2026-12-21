@@ -1,4 +1,5 @@
 #include "diagnostic_log.hpp"
+#include "proxy_test_trace.hpp"
 #include "link_clipboard.hpp"
 #include <QCoreApplication>
 #include <QDateTime>
@@ -55,6 +56,62 @@ void DiagnosticLog::download(int origin, int state, int slotsCount, bool proxy) 
     if (origin < 0 || origin >= 5 || state < 0 || state >= 7) return;
     append(QStringLiteral("download %1 %2 slots=%3 SmartProxy=%4")
                .arg(names[origin], states[state]).arg(slotsCount).arg(proxy ? "on" : "off"));
+}
+
+void DiagnosticLog::proxyTest(const ProxyTestTrace& t)
+{
+    if (!recording_) return;
+    using Protocol = smartproxy::ProxyProtocol;
+    using State = ProxyTestTrace::State;
+    using Result = smartproxy::RouteOutcome;
+    const auto protocol = [&] {
+        switch (t.protocol) {
+        case Protocol::httpConnect: return "HTTP";
+        case Protocol::httpsConnect: return "HTTPS";
+        case Protocol::socks5: return "SOCKS5";
+        case Protocol::socks5RemoteDns: return "SOCKS5h";
+        case Protocol::socks4RemoteDns: return "SOCKS4a";
+        }
+        return "unknown";
+    };
+    const auto status = [&] {
+        switch (t.state) {
+        case State::started: return "started";
+        case State::unsupported: return "skipped: unsupported route";
+        case State::blocked: return "skipped: blocked";
+        case State::quota: return "skipped: quota wait";
+        case State::cancelled: return "cancelled";
+        case State::unavailable: return "skipped: credentials or setup unavailable";
+        case State::stale: return "ignored: route changed";
+        case State::finished: break;
+        }
+        if (t.first.curl == 28 || t.storage.curl == 28) return "timeout";
+        switch (t.outcome) {
+        case Result::completed: return t.download ? "passed SHA-256 OK" : "passed HTTPS only";
+        case Result::proxyConnectionFailed: return "connection failed";
+        case Result::proxyUnavailable: return "proxy unavailable";
+        case Result::proxyAuthenticationRejected: return "proxy authentication rejected";
+        case Result::originRateLimited: return "rate limited";
+        case Result::originQuotaExceeded: return "quota exceeded";
+        case Result::originTlsRejected: return "TLS rejected";
+        case Result::originIntegrityFailed: return "size or SHA-256 mismatch";
+        case Result::originRequestFailed: return "invalid service response";
+        case Result::cancelled: return "cancelled";
+        }
+        return "unknown";
+    };
+    auto line = QStringLiteral("SmartProxy test #%1 %2 %3 timeout=%4s %5")
+        .arg(t.ordinal).arg(protocol(), t.download ? "download" : "HEAD").arg(t.timeout).arg(status());
+    const auto describe = [&](const char* stage, const ProxyTestTrace::Request& r) {
+        if (r.performed)
+            line += QStringLiteral(" / %1 CONNECT=%2 HTTP=%3 curl=%4 bytes=%5 ms=%6")
+                .arg(stage).arg(r.tunnel).arg(r.http).arg(r.curl).arg(r.bytes).arg(r.elapsedMs);
+    };
+    describe(t.download ? "API" : "HEAD", t.first);
+    if (t.apiError) line += QStringLiteral(" MEGA=%1").arg(t.apiError);
+    describe("GET", t.storage);
+    if (t.first.performed || t.elapsedMs) line += QStringLiteral(" / total=%1ms").arg(t.elapsedMs);
+    append(line);
 }
 
 void DiagnosticLog::network(unsigned task, mega_service::DownloadEvent e) {

@@ -248,6 +248,8 @@ int main(int argc, char* argv[])
             preferences.setPreview(std::move(startupTranslation));
             application.installTranslator(preferences.previewTranslator());
         }
+        QObject::connect(&proxies, &mb2::desktop::ProxyController::testEvent,
+                         preferences.diagnostics(), &mb2::desktop::DiagnosticLog::proxyTest);
         transfers.setProxyController(proxies);
         mb2::desktop::AccountController account;
         transfers.setPreferences(preferences);
