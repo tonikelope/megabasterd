@@ -12862,7 +12862,7 @@ int main(int argc, char* argv[])
                     action->height() != rowTest->height() || action->y() != rowTest->y())
                     return fail("Misaligned or clipped SmartProxy row action");
             }
-            if (qEnvironmentVariableIsSet("MB2_ROW_CAPTURE")) {
+            if (qEnvironmentVariableIsSet("MB2_ROW_CAPTURE") || qEnvironmentVariableIsSet("MB2_ROW_TRANSLATION")) {
                 const auto oldSize = gestureWindow->size();
                 QTranslator rowLanguage;
                 const auto rowLocale = qEnvironmentVariable("MB2_ROW_TRANSLATION");
@@ -12870,8 +12870,13 @@ int main(int argc, char* argv[])
                     if (!rowLanguage.load(rowLocale) || !application.installTranslator(&rowLanguage))
                         return fail("Cannot load proxy row translation");
                     engine.retranslate();
+                    proxies.retranslate();
+                    if (!idx.data(role("testResult")).toString().contains("Test fallido") ||
+                        !idx.data(role("routeHealth")).toString().contains("Errores de proxy") ||
+                        idx.data(role("credentialState")).toString() != "Sin autenticación")
+                        return fail("SmartProxy model did not switch to Spanish");
                 }
-                for (const int width : {1540, 1000}) {
+                if (qEnvironmentVariableIsSet("MB2_ROW_CAPTURE")) for (const int width : {1540, 1000}) {
                     gestureWindow->resize(width, 1080);
                     QCoreApplication::processEvents();
                     gestureWindow->grabWindow();
@@ -12892,6 +12897,7 @@ int main(int argc, char* argv[])
                 if (!rowLocale.isEmpty()) {
                     application.removeTranslator(&rowLanguage);
                     engine.retranslate();
+                    proxies.retranslate();
                 }
                 gestureWindow->resize(oldSize);
                 QCoreApplication::processEvents();

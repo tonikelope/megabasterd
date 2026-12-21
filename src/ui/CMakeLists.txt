@@ -403,6 +403,7 @@ if(BUILD_TESTING)
     # delays. A Release run already takes 58 s on Windows. Leave room for
     # software rendering on slower hosts without extending individual waits.
     set_tests_properties(desktop.i18n.es PROPERTIES TIMEOUT 360)
+    set_property(TEST desktop.smoke APPEND PROPERTY ENVIRONMENT "MB2_ROW_TRANSLATION=${CMAKE_CURRENT_BINARY_DIR}/megabasterd2_es.qm")
     add_test(NAME desktop.profile_backup COMMAND mb2_desktop_smoke --profile-backup
         "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/backups")
     set_tests_properties(desktop.profile_backup PROPERTIES

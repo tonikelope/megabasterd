@@ -174,8 +174,10 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
     case TestResult: {
         const auto& sample = samples_[index.row()];
         if (sample.testFailed) {
-            const auto detail = !results_.empty() && results_[index.row()].state == ProbeState::failed
+            auto detail = !results_.empty() && results_[index.row()].state == ProbeState::failed
                 ? results_[index.row()].label.mid(1) : QString{};
+            detail.replace(QStringLiteral("Connection timeout"), QCoreApplication::translate("ProxyPage", "Connection timeout"));
+            detail.replace(QStringLiteral(" / size"), QStringLiteral(" / B"));
             return QStringLiteral("✗ ") + tr("Test failed") + detail;
         }
         if (results_.empty() || results_[index.row()].state == ProbeState::failed ||
@@ -800,7 +802,7 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
         body = {{}, limit};
         const auto remaining = static_cast<qint64>(seconds) * 1000 - timer.elapsed();
         if (remaining <= 0) {
-            reason = QCoreApplication::translate("ProxyPage", "Connection timeout");
+            reason = trace ? QStringLiteral("Connection timeout") : QCoreApplication::translate("ProxyPage", "Connection timeout");
             return Probe::proxyConnectionFailed;
         }
         if (!set(CURLOPT_URL, url.constData()) || !set(CURLOPT_TIMEOUT_MS, static_cast<long>(remaining)) ||
@@ -831,13 +833,13 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
         }
         if (result == CURLE_OK && status >= 200 && status < (file ? 300 : 400)) return Probe::completed;
         if (result == CURLE_OK || result == CURLE_WRITE_ERROR || result == CURLE_FILESIZE_EXCEEDED) {
-            reason = QStringLiteral("HTTP %1 / size").arg(status);
+            reason = QStringLiteral("HTTP %1 / >%2 B").arg(status).arg(limit);
             return Probe::originRequestFailed;
         }
         reason = QStringLiteral("cURL %1").arg(static_cast<int>(result));
         switch (result) {
         case CURLE_OPERATION_TIMEDOUT:
-            reason = QCoreApplication::translate("ProxyPage", "Connection timeout");
+            reason = trace ? QStringLiteral("Connection timeout") : QCoreApplication::translate("ProxyPage", "Connection timeout");
             break;
         case CURLE_COULDNT_RESOLVE_PROXY: reason.prepend(QStringLiteral("DNS / ")); break;
         case CURLE_COULDNT_CONNECT: reason.prepend(QStringLiteral("TCP / ")); break;
@@ -911,11 +913,25 @@ QByteArray ProxyController::testSnapshot() const
     return QJsonDocument(data).toJson(QJsonDocument::Compact);
 }
 
+void ProxyController::retranslate()
+{
+    setMessage({});
+    if (rowCount()) emit dataChanged(index(0), index(rowCount() - 1), {TestResult, Health, CredentialState});
+    emit testProgress();
+}
+
 QString ProxyController::testSummary() const
 {
     if (preparingTest_) return AccountController::tr("Preparing files…") + QStringLiteral("  smart_proxy_test_do_not_remove");
     if (results_.empty()) return {};
-    return probeNotice_ + QStringLiteral("MEGA  %1/%2   ✓ %3   ✗ %4   — %5")
+    QString notice;
+    if (probeNotice_ == Notice::verifiedFile) notice = QStringLiteral("↓ 256 B / SHA-256  ");
+    else if (probeNotice_ != Notice::none)
+        notice = QStringLiteral("⚠ MegaDoctor / ") +
+            (probeNotice_ == Notice::noAccount ? AccountController::tr("No eligible accounts") + QStringLiteral(". ")
+                                               : AccountController::tr("No active public links.") + QStringLiteral(" ")) +
+            tr("HTTPS only. File download was not tested.") + QStringLiteral("  ");
+    return notice + QStringLiteral("MEGA  %1/%2   ✓ %3   ✗ %4   — %5")
         .arg(passed_ + failed_ + skipped_).arg(rowCount()).arg(passed_).arg(failed_).arg(skipped_);
 }
 
@@ -970,7 +986,7 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
         return;
     }
     testStop_ = {};
-    probeNotice_.clear();
+    probeNotice_ = Notice::none;
     targetRow_ = target;
     testEnd_ = target < 0 ? rowCount() : target + 1;
     emit testStarted(target < 0 ? rowCount() : 1, probes_.maxThreadCount(), timeout());
@@ -979,8 +995,7 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
         return;
     }
     if (!chosen) {
-        probeNotice_ = QStringLiteral("⚠ MegaDoctor / ") + AccountController::tr("No eligible accounts") + QStringLiteral(". ") +
-            tr("HTTPS only. File download was not tested.") + QStringLiteral("  ");
+        probeNotice_ = Notice::noAccount;
         beginProbes();
         return;
     }
@@ -998,8 +1013,7 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
         if (!clean) setMessage(AccountController::tr("Could not delete all items.") +
                                QStringLiteral("  smart_proxy_test_do_not_remove_*"));
         if (!prepared && !testStop_.stop_requested() && !closing_) {
-            probeNotice_ = QStringLiteral("⚠ MegaDoctor / ") + AccountController::tr("No active public links.") +
-                           QStringLiteral(" ") + tr("HTTPS only. File download was not tested.") + QStringLiteral("  ");
+            probeNotice_ = Notice::noFile;
             beginProbes();
             return;
         }
@@ -1040,7 +1054,7 @@ void ProxyController::beginProbes()
     } else {
         nextTest_ = targetRow_;
     }
-    if (testFile_ && targetRow_ < 0) probeNotice_ = QStringLiteral("↓ 256 B / SHA-256  ");
+    if (testFile_ && targetRow_ < 0) probeNotice_ = Notice::verifiedFile;
     for (int i = 0; i < probes_.maxThreadCount(); ++i) startNextTest();
     if (!pendingTests_ && cleaningTest_) releaseFile_.request_stop();
     if (targetRow_ < 0) emit dataChanged(index(0), index(rowCount() - 1), {TestResult});

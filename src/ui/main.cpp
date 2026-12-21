@@ -315,7 +315,7 @@ int main(int argc, char* argv[])
             updateModel(transfers.history());
             updateModel(account.uploadQueue());
             updateModel(&publicFolder);
-            updateModel(&proxies);
+            proxies.retranslate();
             updateModel(&account);
             // Refresh formatted values even when the queue is idle.
             emit transfers.throughputChanged();

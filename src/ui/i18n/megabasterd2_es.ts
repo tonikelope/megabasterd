@@ -1087,11 +1087,11 @@
         <name>Main</name>
         <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
-            <translation>Copia cifrada del perfil con cuentas, contraseñas, proxys, colas, historial y automatizaciones. No incluye los archivos transferidos. La aplicación se reiniciará.</translation>
+            <translation>Copia cifrada del perfil con cuentas, contraseñas, proxies, colas, historial y automatizaciones. No incluye los archivos transferidos. La aplicación se reiniciará.</translation>
         </message>
         <message>
             <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
-            <translation>Restaura solo copias de confianza. Se sustituirá el perfil, se combinarán los proxys y se reiniciará la aplicación. Los comandos restaurados podrán ejecutarse.</translation>
+            <translation>Restaura solo copias de confianza. Se sustituirá el perfil, se combinarán los proxies y se reiniciará la aplicación. Los comandos restaurados podrán ejecutarse.</translation>
         </message>
         <message>
             <source>Load translation</source>
@@ -1868,15 +1868,15 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Export all proxies</source>
-            <translation>Exportar todos los proxys</translation>
+            <translation>Exportar todos los proxies</translation>
         </message>
         <message>
             <source>Export working proxies</source>
-            <translation>Exportar proxys válidos</translation>
+            <translation>Exportar proxies válidos</translation>
         </message>
         <message>
             <source>Edit remote proxy lists</source>
-            <translation>Editar listas remotas de proxys</translation>
+            <translation>Editar listas remotas de proxies</translation>
         </message>
         <message>
             <source>Last checked</source>
@@ -1952,7 +1952,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Paste proxies</source>
-            <translation>Pegar proxys</translation>
+            <translation>Pegar proxies</translation>
         </message>
         <message>
             <source>Remote lists</source>
@@ -1964,7 +1964,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>
-            <translation>Solo entradas nuevas, una por línea. Se conservan los proxys y las listas que ya tienes.</translation>
+            <translation>Solo entradas nuevas, una por línea. Se conservan los proxies y las listas que ya tienes.</translation>
         </message>
         <message>
             <source>Test SmartProxy list</source>
@@ -2040,7 +2040,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Export proxies</source>
-            <translation>Exportar proxys</translation>
+            <translation>Exportar proxies</translation>
         </message>
         <message>
             <source>Import…</source>
@@ -2048,7 +2048,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Add proxies</source>
-            <translation>Añadir proxys</translation>
+            <translation>Añadir proxies</translation>
         </message>
         <message>
             <source>%1 proxies</source>
@@ -2076,7 +2076,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Working proxies</source>
-            <translation>Proxys válidos</translation>
+            <translation>Proxies válidos</translation>
         </message>
         <message>
             <source>Routing</source>
@@ -2084,11 +2084,11 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Export working proxies without credentials.</source>
-            <translation>Guarda solo los proxys operativos, sin usuario ni contraseña.</translation>
+            <translation>Guarda solo los proxies operativos, sin usuario ni contraseña.</translation>
         </message>
         <message>
             <source>Test blocked proxies</source>
-            <translation>Incluir proxys bloqueados</translation>
+            <translation>Incluir proxies bloqueados</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2108,7 +2108,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Remove all proxies</source>
-            <translation>Eliminar todos los proxys</translation>
+            <translation>Eliminar todos los proxies</translation>
         </message>
         <message>
             <source>Reset ranking</source>
@@ -3807,7 +3807,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Descarga las listas guardadas de SmartProxy. No comprueba los proxys.</translation>
+            <translation>Descarga las listas guardadas de SmartProxy. No comprueba los proxies.</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest 2000 lines.</source>

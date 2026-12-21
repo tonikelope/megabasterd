@@ -74,6 +74,7 @@ public:
     [[nodiscard]] bool catalogBusy() const noexcept { return busy_; }
     [[nodiscard]] bool busy() const noexcept { return catalogBusy() || testing(); }
     bool testing() const noexcept { return preparingTest_ || cleaningTest_ || pendingTests_ > 0; }
+    void retranslate();
     QString testSummary() const;
     int testConcurrency() const { return options_.testConcurrency; }
     int testPassed() const { return preparingTest_ ? 0 : passed_; }
@@ -194,7 +195,8 @@ private:
     bool preparingTest_ = false, cleaningTest_ = false;
     core::StopSource releaseFile_;
     std::optional<ProxyTestFile> testFile_;
-    QString probeNotice_;
+    enum class Notice { none, noAccount, noFile, verifiedFile };
+    Notice probeNotice_ = Notice::none;
     core::StopSource testStop_;
     QThreadPool probes_;
     QTimer testRefresh_;
