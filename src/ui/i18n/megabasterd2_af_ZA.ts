@@ -1875,10 +1875,6 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Voer werkende instaanbedieners uit</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Voer geslaagdes uit</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Wysig afgeleë instaanlyste</translation>
         </message>

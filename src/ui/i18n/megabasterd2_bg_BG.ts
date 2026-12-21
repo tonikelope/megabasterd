@@ -1875,10 +1875,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Експорт на работещите</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Експорт на преминалите теста</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Редакция на отдалечени прокси списъци</translation>
         </message>

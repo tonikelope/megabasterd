@@ -1875,10 +1875,6 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Exportera fungerande</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Exportera godkända proxyservrar</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Redigera fjärrlistor med proxyservrar</translation>
         </message>

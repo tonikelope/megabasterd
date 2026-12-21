@@ -1875,10 +1875,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Vie toimivat</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Vie testin läpäisseet</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Muokkaa etävälityspalvelinlistoja</translation>
         </message>

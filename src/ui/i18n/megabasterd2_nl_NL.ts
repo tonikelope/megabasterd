@@ -1875,10 +1875,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Werkende proxy’s exporteren</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Geslaagde proxy’s exporteren</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Externe proxylijsten bewerken</translation>
         </message>

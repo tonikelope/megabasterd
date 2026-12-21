@@ -1875,10 +1875,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Exportovat funkční proxy</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Exportovat úspěšně otestované</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Upravit vzdálené seznamy proxy</translation>
         </message>

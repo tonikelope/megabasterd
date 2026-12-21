@@ -1875,10 +1875,6 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Às-phortaich feadhainn obrachail</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Às-phortaich na shoirbhich san deuchainn</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Deasaich liostaichean progsaidh cèine</translation>
         </message>

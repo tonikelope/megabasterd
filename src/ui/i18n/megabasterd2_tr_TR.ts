@@ -1875,10 +1875,6 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Çalışanları dışa aktar</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Testi geçenleri dışa aktar</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Uzak proxy listelerini düzenle</translation>
         </message>

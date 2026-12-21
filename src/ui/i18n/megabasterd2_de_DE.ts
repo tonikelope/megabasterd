@@ -1875,10 +1875,6 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Funktionierende exportieren</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Erfolgreich getestete exportieren</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Externe Proxylisten bearbeiten</translation>
         </message>

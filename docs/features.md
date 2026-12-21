@@ -148,7 +148,7 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 ### Test and export proxies
 
 1. Set the number of parallel checks (1–100, default 20). **Test blocked proxies** is off by default. Enable it to retry failed or suspended routes. Both settings are saved. Quota waits still apply.
-2. Select **TEST** to check the saved list. Ineligible or skipped routes display a dash and take no worker slot. **Cancel** keeps completed results. The button stays disabled while pending checks stop. Interrupted checks carry no penalty. The export button appears when testing stops and shows how many proxies passed this run.
+2. Select **TEST** to check the saved list. Ineligible or skipped routes display a dash and take no worker slot. **Cancel** keeps completed results. The button stays disabled while pending checks stop. Interrupted checks carry no penalty.
 3. Read the elapsed time or error for each route. Results update the same ranking used by downloads. Only transfers measure speed. A successful test does not guarantee available quota.
 
 Each run with an eligible proxy uploads one 256-byte file named `smart_proxy_test_do_not_remove_<UUID>` to the root of the first available MegaDoctor account. An idle signed-in account takes priority. MegaDoctor can sign in to an imported account if needed. All proxies in the run use the same public link, held only in memory. When the run finishes or is cancelled, the app revokes the link and deletes the exact node it uploaded. A cleanup warning means you should check the drive for a leftover test file.
@@ -170,7 +170,6 @@ Each export produces a TXT file containing the protocol, host and port, without 
 
 - **Export all proxies** includes every loaded address, even untested or blocked entries.
 - **Export working proxies** shows the number of verified, unblocked entries and includes eligible proxies from previous sessions.
-- **Export passing proxies** below the test panel includes working entries that passed the latest test. Export partial results during a test or after cancelling. Starting another test or resetting the ranking clears the previous test results.
 
 ### Ranking and recovery
 

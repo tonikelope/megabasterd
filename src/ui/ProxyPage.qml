@@ -488,13 +488,16 @@ ColumnLayout {
                 }
             }
             GridLayout {
-                Layout.fillWidth: true
-                columns: width >= resetAdvanced.implicitWidth + cancelAdvanced.implicitWidth + saveAdvanced.implicitWidth + 24 ? 3 : 2
+                Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: false
+                Layout.maximumWidth: Math.min(implicitWidth, advanced.availableWidth)
+                columnSpacing: 12
+                rowSpacing: 10
+                columns: advanced.availableWidth >= resetAdvanced.implicitWidth + confirmButtons.implicitWidth + columnSpacing ? 2 : 1
                 AppButton {
                     id: resetAdvanced
                     objectName: "resetAdvancedProxyOptions"
-                    Layout.columnSpan: parent.columns === 2 ? 2 : 1
-                    Layout.alignment: Qt.AlignLeft
+                    Layout.alignment: Qt.AlignHCenter
                     Layout.maximumWidth: advanced.availableWidth
                     colors: page.colors
                     symbol: "retry"
@@ -511,30 +514,37 @@ ColumnLayout {
                         advanced.proxySlotLimit = 64
                     }
                 }
-                AppButton {
-                    id: cancelAdvanced
-                    Layout.alignment: Qt.AlignRight
-                    colors: page.colors
-                    text: qsTr("Cancel")
-                    onClicked: advanced.close()
-                }
-                AppButton {
-                    colors: page.colors
-                    primary: true
-                    enabled: page.proxies.canEdit && minutes.acceptableInput && seconds.acceptableInput
-                             && cooldown.acceptableInput
-                    id: saveAdvanced
-                    Layout.alignment: Qt.AlignRight
-                    objectName: "saveProxyOptions"
-                    text: qsTranslate("CommonActions", "Save")
-                    onClicked: {
-                        recheck.applyInterval()
-                        if (!page.proxies.saveAdvanced(Number(minutes.text), Number(seconds.text),
-                                Number(cooldown.text), shuffle.checked, rotate.checked)) return
-                        if (page.proxies.directFirst) page.preferences.directRecheckMinutes = advanced.retryMinutes
-                        page.preferences.proxySlotLimit = advanced.proxySlotLimit
-                        page.preferences.autoProxySlots = autoSlots.checked
-                        advanced.close()
+                RowLayout {
+                    id: confirmButtons
+                    Layout.alignment: Qt.AlignHCenter
+                    spacing: 12
+                    readonly property real buttonWidth: Math.max(cancelAdvanced.implicitWidth, saveAdvanced.implicitWidth)
+                    AppButton {
+                        id: cancelAdvanced
+                        objectName: "cancelAdvancedProxyOptions"
+                        Layout.preferredWidth: confirmButtons.buttonWidth
+                        colors: page.colors
+                        text: qsTr("Cancel")
+                        onClicked: advanced.close()
+                    }
+                    AppButton {
+                        colors: page.colors
+                        primary: true
+                        enabled: page.proxies.canEdit && minutes.acceptableInput && seconds.acceptableInput
+                                 && cooldown.acceptableInput
+                        id: saveAdvanced
+                        Layout.preferredWidth: confirmButtons.buttonWidth
+                        objectName: "saveProxyOptions"
+                        text: qsTranslate("CommonActions", "Save")
+                        onClicked: {
+                            recheck.applyInterval()
+                            if (!page.proxies.saveAdvanced(Number(minutes.text), Number(seconds.text),
+                                    Number(cooldown.text), shuffle.checked, rotate.checked)) return
+                            if (page.proxies.directFirst) page.preferences.directRecheckMinutes = advanced.retryMinutes
+                            page.preferences.proxySlotLimit = advanced.proxySlotLimit
+                            page.preferences.autoProxySlots = autoSlots.checked
+                            advanced.close()
+                        }
                     }
                 }
             }
@@ -564,7 +574,7 @@ ColumnLayout {
         }
         onAccepted: {
             if (scope === "all") page.proxies.exportAll(selectedFile)
-            else page.proxies.exportWorking(selectedFile, scope === "passed")
+            else page.proxies.exportWorking(selectedFile)
         }
     }
 
@@ -839,7 +849,7 @@ ColumnLayout {
             id: testPanel
             Layout.fillHeight: proxyTools.columns === 2
             objectName: "proxyTestPanel"
-            readonly property real preferred: Math.max(320, runTest.implicitWidth + 36, exportPassed.implicitWidth + 36)
+            readonly property real preferred: Math.max(320, runTest.implicitWidth + 36)
             Layout.alignment: Qt.AlignTop | Qt.AlignRight
             Layout.minimumWidth: proxyTools.columns === 2 ? preferred : 0
             Layout.fillWidth: true
@@ -904,29 +914,13 @@ ColumnLayout {
         }
     }
 
-    GridLayout {
+    Label {
         Layout.fillWidth: true
-        visible: page.proxies.testSummary.length > 0 || page.proxies.testPassed > 0
-        columns: page.width >= 580 ? 2 : 1
-        Label {
-            Layout.fillWidth: true
-            Layout.minimumWidth: 0
-            visible: text.length > 0
-            wrapMode: Text.Wrap
-            text: page.proxies.testSummary
-            color: page.colors.muted
-        }
-        AppButton {
-            id: exportPassed
-            objectName: "exportPassedProxies"
-            Layout.alignment: Qt.AlignRight
-            colors: page.colors
-            visible: !page.proxies.testing && page.proxies.testPassed > 0
-            enabled: visible && page.proxies.canExport
-            text: qsTr("Export passing proxies") + " (" + page.proxies.testPassed + ")"
-            helpText: qsTr("Export working proxies without credentials.")
-            onClicked: exportDialog.choose("passed")
-        }
+        Layout.minimumWidth: 0
+        visible: text.length > 0
+        wrapMode: Text.Wrap
+        text: page.proxies.testSummary
+        color: page.colors.muted
     }
 
     GridLayout {

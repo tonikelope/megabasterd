@@ -1875,10 +1875,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Eksportér aktive proxyer</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Eksportér godkendte proxyer</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Rediger eksterne proxylister</translation>
         </message>

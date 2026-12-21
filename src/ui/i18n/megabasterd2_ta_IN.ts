@@ -1875,10 +1875,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>இயங்கும் ப்ராக்ஸிகளை ஏற்றுமதி செய்</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>தேர்ச்சி பெற்றவற்றை ஏற்றுமதி செய்</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>தொலை ப்ராக்ஸி பட்டியல்களைத் திருத்து</translation>
         </message>

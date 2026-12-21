@@ -1875,10 +1875,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Működők exportálása</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Sikeresen teszteltek exportálása</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Távoli proxylisták szerkesztése</translation>
         </message>

@@ -1875,10 +1875,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Xuất proxy đang hoạt động</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Xuất proxy vượt qua kiểm tra</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Sửa danh sách proxy từ xa</translation>
         </message>

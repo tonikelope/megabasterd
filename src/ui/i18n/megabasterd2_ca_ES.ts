@@ -1875,10 +1875,6 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Exporta els operatius</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Exporta els que passen la prova</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Edita les llistes remotes de servidors intermediaris</translation>
         </message>

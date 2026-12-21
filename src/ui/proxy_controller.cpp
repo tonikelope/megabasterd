@@ -296,9 +296,9 @@ void ProxyController::exportAll(const QUrl& file)
     exportList(file, ExportScope::all);
 }
 
-void ProxyController::exportWorking(const QUrl& file, bool testOnly)
+void ProxyController::exportWorking(const QUrl& file)
 {
-    exportList(file, testOnly ? ExportScope::passed : ExportScope::working);
+    exportList(file, ExportScope::working);
 }
 
 void ProxyController::exportList(const QUrl& file, ExportScope scope)
@@ -310,8 +310,7 @@ void ProxyController::exportList(const QUrl& file, ExportScope scope)
     std::vector<bool> selected(entries_->size(), all);
     for (std::size_t i = 0; !all && i < selected.size(); ++i) {
         const auto& sample = samples_[i];
-        selected[i] = sample.verified && sample.blockedUntil == smartproxy::RoutePolicy::TimePoint::min() &&
-                      (scope != ExportScope::passed || (i < results_.size() && results_[i].state == ProbeState::passed));
+        selected[i] = sample.verified && sample.blockedUntil == smartproxy::RoutePolicy::TimePoint::min();
     }
     if (std::none_of(selected.begin(), selected.end(), [](bool value) { return value; })) {
         setMessage(tr("No working proxies to export."));

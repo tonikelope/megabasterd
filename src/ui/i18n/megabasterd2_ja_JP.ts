@@ -1875,10 +1875,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>利用可能なプロキシを出力</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>テストに合格したプロキシを出力</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>リモートプロキシリストを編集</translation>
         </message>

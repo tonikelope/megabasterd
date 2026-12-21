@@ -1875,10 +1875,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Eksportuoti veikiančius</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Eksportuoti išlaikiusius testą</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Keisti nuotolinius tarpinių serverių sąrašus</translation>
         </message>

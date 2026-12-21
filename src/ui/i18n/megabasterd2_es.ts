@@ -1875,10 +1875,6 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <translation>Exportar proxys válidos</translation>
         </message>
         <message>
-            <source>Export passing proxies</source>
-            <translation>Exportar los que pasaron el test</translation>
-        </message>
-        <message>
             <source>Edit remote proxy lists</source>
             <translation>Editar listas remotas de proxys</translation>
         </message>

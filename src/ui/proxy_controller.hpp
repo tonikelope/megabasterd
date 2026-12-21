@@ -130,7 +130,7 @@ public:
     [[nodiscard]] bool canExport() const noexcept { return !busy_ && !closing_; }
     QByteArray testSnapshot() const;
     Q_INVOKABLE void exportAll(const QUrl& file);
-    Q_INVOKABLE void exportWorking(const QUrl& file, bool testOnly = false);
+    Q_INVOKABLE void exportWorking(const QUrl& file);
 
 signals:
     void testProgress();
@@ -143,7 +143,7 @@ signals:
     void cooldownChanged();
 
 private:
-    enum class ExportScope { all, working, passed };
+    enum class ExportScope { all, working };
     void exportList(const QUrl& file, ExportScope scope);
     struct Snapshot {
         std::shared_ptr<QLockFile> lock;

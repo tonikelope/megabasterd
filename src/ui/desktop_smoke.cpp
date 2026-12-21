@@ -6935,7 +6935,7 @@ int main(int argc, char* argv[])
             return fail("HTTPS test did not update route score, sort and quota wait");
         if (!checkAll()) return fail("Full export omitted a quota-blocked proxy");
         QFile file(directory.filePath("working.txt"));
-        probes.exportWorking(QUrl::fromLocalFile(file.fileName()), true);
+        probes.exportWorking(QUrl::fromLocalFile(file.fileName()));
         if (!waitForIdle(probes) || !file.open(QIODevice::ReadOnly) || file.readAll().trimmed() != first.toUtf8())
             return EXIT_FAILURE;
         file.close();
@@ -6965,7 +6965,7 @@ int main(int argc, char* argv[])
             !probes.testSummary().contains("1/2") || uploads != 3 || removed != 3) return fail("Cancellation lost completed probes or penalized a pending route");
         QObject::disconnect(stopAfterPass);
         file.setFileName(directory.filePath("partial.txt"));
-        probes.exportWorking(QUrl::fromLocalFile(file.fileName()), true);
+        probes.exportWorking(QUrl::fromLocalFile(file.fileName()));
         if (!waitForIdle(probes) || !file.open(QIODevice::ReadOnly) || file.readAll().trimmed() != first.toUtf8())
             return fail("Could not export partial results");
         stalled.close();
@@ -7026,7 +7026,7 @@ int main(int argc, char* argv[])
         if (!waitForIdle(reopened) || reopened.verifiedCount() != 1 || !reopened.canExport())
             return fail("Previous session lost its verified proxy");
         QFile prior(directory.filePath("previous.txt"));
-        reopened.exportWorking(QUrl::fromLocalFile(prior.fileName()), false);
+        reopened.exportWorking(QUrl::fromLocalFile(prior.fileName()));
         if (!waitForIdle(reopened) || !prior.open(QIODevice::ReadOnly) ||
             prior.readAll().trimmed() != ("http://127.0.0.1:" + application.arguments().at(2)).toUtf8())
             return fail("Could not export a previous session's verified proxy");
@@ -12475,6 +12475,31 @@ int main(int argc, char* argv[])
         const auto oldTimeout = proxies.timeout();
         if (!advanced || !resetAdvanced || !timeoutField || !QMetaObject::invokeMethod(advanced, "open"))
             return fail("Advanced SmartProxy reset unavailable");
+        QEventLoop layoutLoop;
+        QTimer::singleShot(300, &layoutLoop, &QEventLoop::quit);
+        layoutLoop.exec();
+        auto* cancelButton = window->findChild<QQuickItem*>("cancelAdvancedProxyOptions");
+        auto* saveButton = window->findChild<QQuickItem*>("saveProxyOptions");
+        auto* resetButton = qobject_cast<QQuickItem*>(resetAdvanced);
+        if (!resetButton || !cancelButton || !saveButton || window->findChild<QObject*>("exportPassedProxies") ||
+            !window->findChild<QObject*>("exportWorking"))
+            return fail("Missing advanced controls or redundant passing-proxy export");
+        const auto resetPos = resetButton->mapToScene({});
+        const auto cancelPos = cancelButton->mapToScene({});
+        const auto savePos = saveButton->mapToScene({});
+        const auto* panel = advanced->property("contentItem").value<QQuickItem*>();
+        if (!panel) return fail("Missing SmartProxy dialog content");
+        const auto center = panel->mapToScene({panel->width() / 2, 0}).x();
+        const bool stacked = cancelPos.y() > resetPos.y() + resetButton->height() / 2;
+        if (qAbs(cancelButton->width() - saveButton->width()) > 1 ||
+            (!stacked && qAbs(cancelPos.x() - resetPos.x() - resetButton->width() -
+                              (savePos.x() - cancelPos.x() - cancelButton->width())) > 2) ||
+            qAbs((savePos.x() + saveButton->width() + (stacked ? cancelPos.x() : resetPos.x())) / 2 - center) > 2 ||
+            (stacked && qAbs(resetPos.x() + resetButton->width() / 2 - center) > 2)) {
+            qWarning() << "Dialog center" << center << "actions" << resetPos << resetButton->width()
+                       << cancelPos << cancelButton->width() << savePos << saveButton->width();
+            return fail("Advanced SmartProxy actions are not centered");
+        }
         for (const int seconds : {0, 1, 15, 120, 121}) {
             timeoutField->setProperty("text", QString::number(seconds));
             if (timeoutField->property("acceptableInput").toBool() != (seconds >= 1 && seconds <= 120))
