@@ -12897,12 +12897,18 @@ int main(int argc, char* argv[])
         if (!replaceSettings() || preferences.importSettings(backup, &proxies) || preferences.temporaryFolder() != configuredFolder)
             return fail("Invalid temporary folder changed live preferences");
         desktop.remove("temporaryFolder");
+        desktop.remove("watchPath");
+        QTemporaryDir legacyInbox;
+        if (!legacyInbox.isValid() || !preferences.setWatchFolder(QUrl::fromLocalFile(legacyInbox.path())))
+            return fail("Cannot configure the legacy import watcher");
+        preferences.setWatchEnabled(true);
         data["desktop"] = desktop;
         net["rotateAfterSuccess"] = "yes";
-        if (!replaceSettings() || preferences.importSettings(backup, &proxies) || !proxies.rotateAfterSuccess())
+        if (!replaceSettings() || preferences.importSettings(backup, &proxies) || !proxies.rotateAfterSuccess() || !preferences.watchEnabled())
             return fail("Invalid proxy rotation settings replaced a valid profile");
         net.remove("rotateAfterSuccess");
         if (!replaceSettings() || !preferences.importSettings(backup, &proxies) || !waitForIdle(proxies) ||
+            preferences.watchEnabled() || preferences.watchUrl() != QUrl::fromLocalFile(legacyInbox.path()) ||
             preferences.globalDownloadSlots() != 40 || preferences.globalUploadSlots() != 12 || preferences.proxySlotLimit() != 100 ||
             !preferences.copyNotifications() || !preferences.transferNotifications() ||
             !preferences.temporaryFolder().isEmpty() || proxies.rotateAfterSuccess() || preferences.uploadMetadata() || !preferences.uploadPreviews() || preferences.freezeDownloads() || !preferences.keepCrypterParts() || preferences.exitAfterTransfers() || preferences.autoFolders() || preferences.reloadFolders() ||

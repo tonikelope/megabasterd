@@ -833,6 +833,8 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     options.required = net.value("required").toBool();
     options.directFirst = net.value("directFirst").toBool(proxy->directFirst());
     if (!proxy->restoreSettings(std::move(options))) return false;
+    // Stop before changing the destination, including for legacy files without watchPath.
+    setWatchEnabled(false);
     setDownloadLimit(down);
     setUploadLimit(up);
     setDownloadIdleMinutes(idle);
@@ -882,7 +884,6 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     setClipboardEnabled(ui.value("clipboard").toBool());
     // An imported ZIP must never authorize moving local documents.
     if (ui.contains("watchPath")) {
-        setWatchEnabled(false);
         setWatchInterval(watchSeconds);
         const auto inbox = QDir::fromNativeSeparators(ui.value("watchPath").toString());
         if (inbox.startsWith("//") || !setWatchFolder(QUrl::fromLocalFile(inbox))) {

@@ -137,6 +137,9 @@ void loadArchive(const Request& request, Snapshot& dest) {
             dest.preferences = parsed.object();
             // The groups on the importing machine may have different members.
             dest.preferences.remove(QStringLiteral("desktop/trustRecoveryGroup"));
+            // A restored path may belong to a different folder on this machine.
+            // Keep the path and interval, but require a local decision before moving TXT files.
+            dest.preferences.remove(QStringLiteral("desktop/watchEnabled"));
             return;
         }
         require(tag == crypto_secretstream_xchacha20poly1305_TAG_MESSAGE);
@@ -548,6 +551,9 @@ bool selfTest(const QString& fixtures) {
         require(frozen.preferences.value("desktop/zoom").toInt() == 125 &&
                 frozen.files.value("accounts.ids") == "synthetic-profile" && frozen.secrets == source.secrets);
         source.preferences.insert("desktop/trustRecoveryGroup", true);
+        source.preferences.insert("desktop/watchEnabled", true);
+        source.preferences.insert("desktop/watchPath", "saved-inbox");
+        source.preferences.insert("desktop/watchSeconds", 45);
         saveArchive(request, source);
         auto encrypted = readFile(request.file);
         require(!encrypted.contains("synthetic") && !encrypted.contains("localhost"));
@@ -612,6 +618,9 @@ bool selfTest(const QString& fixtures) {
                         imported.secrets.value(prefix + fresh) == "new");
         }
         restore(request, root, prefs, local, false);
+        require(!prefs.value("desktop/watchEnabled", false).toBool() &&
+                prefs.value("desktop/watchPath").toString() == "saved-inbox" &&
+                prefs.value("desktop/watchSeconds").toInt() == 45);
         require(readFile(root.filePath("accounts.ids")) == "synthetic-profile" &&
                 prefs.value("desktop/zoom").toInt() == 125 && smartproxy::ProxyCatalog(path).entries().size() == 3);
         encrypted[encrypted.size() - 1] ^= 1;
