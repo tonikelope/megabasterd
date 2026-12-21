@@ -2906,6 +2906,7 @@ ApplicationWindow {
                     colors: theme
                     batch: window.accountBook.checks
                     canQuit: () => window.idleAfterChecks()
+                    actionsPending: window.preferences.automation.pending || completion.armed
                     onClosed: accountList.finishChecks()
                     onSelected: (session, updated) => {
                         const row = window.sessions.indexOf(session)

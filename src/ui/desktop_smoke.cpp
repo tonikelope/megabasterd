@@ -10155,9 +10155,20 @@ int main(int argc, char* argv[])
                         !exitChoice->isEnabled() || !clickItem(exitChoice) ||
                         !exitChoice->property("checked").toBool())
                         return fail("Cannot select only changed accounts and request a clean exit");
+                    QTcpServer delayedHook;
+                    if (!delayedHook.listen(QHostAddress::LocalHost)) return fail("Cannot start check webhook");
+                    preferences.automation()->test(mb2::desktop::Automation::Checks,
+                        QStringLiteral("http://127.0.0.1:%1/check").arg(delayedHook.serverPort()));
                     if (!clickItem(window->findChild<QQuickItem*>("startAccountChecks")) ||
                         !waitForIdle(*checks, &mb2::desktop::AccountChecks::changed))
                         return fail("Cannot check pending accounts");
+                    settle();
+                    auto* client = delayedHook.nextPendingConnection();
+                    if (!client || exits || !preferences.automation()->pending())
+                        return fail("Account check exit did not wait for automation");
+                    client->readAll();
+                    client->write("HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n");
+                    client->disconnectFromHost();
                     settle();
                     QObject::disconnect(connection);
                     if (checks->total() != 1 || checks->accountAt(0) != pendingAccount || !checks->successful() ||

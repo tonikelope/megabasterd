@@ -9,6 +9,14 @@ Dialog {
     required property AppTheme colors
     required property var batch
     required property var canQuit
+    required property bool actionsPending
+    property bool exitPending: false
+    function finishExit() {
+        if (!exitPending || actionsPending) return
+        exitPending = false
+        if (visible && batch.successful && canQuit()) batch.requestExit()
+    }
+    onActionsPendingChanged: if (exitPending && !actionsPending) Qt.callLater(finishExit)
     readonly property string titleText: qsTr("Check accounts")
     readonly property bool reviewing: !batch.busy && !batch.finished
     readonly property int scope: reviewing && onlyNew.checked ? batch.pending : batch.total
@@ -26,14 +34,14 @@ Dialog {
     width: Math.min(682, Overlay.overlay.width - 44)
     height: Math.min(implicitHeight, Overlay.overlay.height - 36)
     closePolicy: batch.busy ? Popup.NoAutoClose : Popup.CloseOnEscape
-    onClosed: { confirmClear.close(); batch.reset() }
+    onClosed: { exitPending = false; confirmClear.close(); batch.reset() }
     background: Rectangle { radius: 13; color: dialog.colors.surface; border.color: dialog.colors.controlLine }
     Connections {
         target: dialog.batch
         function onCompleted() {
             results.positionViewAtBeginning()
-            if (exitWhenDone.checked && dialog.batch.successful && dialog.canQuit())
-                dialog.batch.requestExit()
+            dialog.exitPending = exitWhenDone.checked && dialog.batch.successful && dialog.canQuit()
+            if (dialog.exitPending) Qt.callLater(dialog.finishExit)
         }
     }
     Dialog {
