@@ -912,6 +912,7 @@ ColumnLayout {
                     }
                     AppTextField {
                         id: parallelTests
+                        Layout.preferredHeight: 34
                         colors: page.colors
                         enabled: !page.proxies.busy
                         text: String(page.proxies.testConcurrency)
@@ -924,6 +925,7 @@ ColumnLayout {
                 }
                 AppSwitch {
                     objectName: "testBlockedProxies"
+                    verticalPadding: 0
                     colors: page.colors
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
@@ -939,6 +941,7 @@ ColumnLayout {
                 }
                 AppSwitch {
                     objectName: "blockFailedTests"
+                    verticalPadding: 0
                     colors: page.colors
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
@@ -954,6 +957,7 @@ ColumnLayout {
                 }
                 AppButton {
                     id: runTest
+                    Layout.preferredHeight: 36
                     objectName: "testProxyList"
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
