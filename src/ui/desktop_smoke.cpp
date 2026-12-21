@@ -29,6 +29,7 @@
 #include "platform/windows_profile.hpp"
 #include "desktop_tray.hpp"
 #include "proxy_controller.hpp"
+#include "smartproxy/proxy_credentials.hpp"
 #include "public_folder_controller.hpp"
 #include "watch_folder.hpp"
 #include "folder_cache.hpp"
@@ -12406,6 +12407,74 @@ int main(int argc, char* argv[])
                 return new ListResponse(this, active, ++requests == 9);
             }
         } simulated;
+        if (!qEnvironmentVariableIsEmpty("MB2_DESKTOP_CAPTURE_DIR")) {
+            using namespace mb2;
+            struct PrivateList final : desktop::MiscNetwork {
+                QByteArray body;
+                bool offline = false;
+                int active = 0;
+                QNetworkReply* get(const QNetworkRequest&) override {
+                    ++active;
+                    auto* reply = new ListResponse(this, active, offline);
+                    reply->content = body;
+                    return reply;
+                }
+            } remote;
+            desktop::ProxySources lists;
+            const QString url = "https://feed.example.test/list";
+            lists.feeds.insert(url, {});
+            lists.schemes.insert(url, "socks5h");
+            remote.body = "one.test:1080:feed-user:p@ss:word\nhttp://other:secret@two.test:8080\n"
+                          "https://three.test:8443@dXNlcg==:cGFzcw==\nfour.test:80\n"
+                          "socks4a://bad.test:88:name:password\n";
+            if (lists.refresh({}, remote) != 0) return fail("Authenticated list refresh failed");
+            const auto key = lists.keyId.toStdString();
+            struct Cleanup {
+                std::string id;
+                ~Cleanup() { (void)platform::eraseCredential({platform::CredentialKind::proxyCredential, id}); }
+            } cleanup{key};
+            const auto cache = directory.filePath("auth-feed.json");
+            lists.save(cache);
+            QFile cacheFile(cache);
+            if (!cacheFile.open(QIODevice::ReadOnly)) return fail("Cannot inspect authenticated cache");
+            const auto bytes = cacheFile.readAll();
+            cacheFile.close();
+            for (const auto* marker : {"feed-user", "p@ss:word", "other:secret", "dXNlcg==", "cGFzcw=="})
+                if (bytes.contains(marker)) return fail("Proxy cache disclosed credentials");
+            auto restored = desktop::ProxySources::load(cache);
+            std::vector<smartproxy::CatalogEntry> rows;
+            restored.appendTo(rows);
+            if (rows.size() != 4 || rows.front().endpoint.uri() != "socks5h://one.test:1080" ||
+                rows.back().feedCredential) return fail("Mixed private list lost its type or anonymous row");
+            const auto matchesFeedAuth = [](const auto& row, std::string_view user, std::string_view password) {
+                const auto loaded = smartproxy::loadProxyCredentials(row);
+                return loaded.credentials && loaded.credentials->username() == user &&
+                       loaded.credentials->password() == password;
+            };
+            if (!matchesFeedAuth(rows[0], "feed-user", "p@ss:word") || !matchesFeedAuth(rows[1], "other", "secret") ||
+                !matchesFeedAuth(rows[2], "user", "pass")) return fail("Mixed list credentials not restored");
+            const auto identity = rows[0].vaultId;
+            remote.offline = true;
+            if (restored.refresh({}, remote) != 1) return fail("Offline feed accepted");
+            remote.offline = false;
+            if (restored.refresh({}, remote)) return fail("Private feed refresh failed");
+            rows.clear();
+            restored.appendTo(rows);
+            if (rows.size() != 4 || rows[0].vaultId != identity) return fail("Stable feed lost its ranking identity");
+            remote.body = "one.test:1080:feed-user:rotated\n";
+            if (restored.refresh({}, remote)) return fail("Password rotation failed");
+            rows.clear();
+            restored.appendTo(rows);
+            if (rows.size() != 1 || rows[0].vaultId == identity || !matchesFeedAuth(rows[0], "feed-user", "rotated"))
+                return fail("Stale credential or removed row survived rotation");
+            remote.body = "one.test:1080\n";
+            if (restored.refresh({}, remote)) return fail("Anonymous replacement failed");
+            rows.clear();
+            restored.appendTo(rows);
+            if (rows.size() != 1 || rows.front().feedCredential || rows.front().endpoint.credential())
+                return fail("Anonymous replacement inherited authentication");
+            std::cout << "Verified private feeds, cache, failure recovery and credential rotation\n";
+        }
         mb2::desktop::ProxySources many;
         std::string inputs;
         for (int i = 0; i < 21; ++i) inputs += std::string(i % 2 ? "#http://lists.example.test/" : "#https://lists.example.test/") + std::to_string(i) + "\n";

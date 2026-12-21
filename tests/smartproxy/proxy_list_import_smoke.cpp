@@ -133,7 +133,7 @@ void pastedCredentials()
                       "five.test:1080@VGhpcw==:YWI/\nplain.test:8000\n"
                       "socks4://bad.test:99:user:pass\nbad.test:80::pass\n";
     auto batch = parseAuthorizedProxyList(text, maxProxyImportRecords,
-                                         {.defaultScheme = "socks5h", .pastedCredentials = true});
+                                         {.defaultScheme = "socks5h", .inlineCredentials = true});
     require(batch.records.size() == 6 && batch.diagnostics.size() == 2 &&
             batch.records[0].uri() == "socks5h://one.test:1080" &&
             batch.records[1].uri() == "https://two.test:443" &&
@@ -145,6 +145,11 @@ void pastedCredentials()
     }
     require(batch.records[2].preview().needsCredentialVault && batch.records[3].preview().needsCredentialVault,
             "SOCKS paste lost credentials");
+    const auto tricky = parseAuthorizedProxyList(
+        "http://user:pass@one.test:81/\nuser:123:pass@two.test:82\n"
+        "three.test:80:name:pass@four.test:99\n", maxProxyImportRecords, {.inlineCredentials = true});
+    require(tricky.records.size() == 1 && tricky.records.front().uri() == "http://one.test:81" &&
+            tricky.diagnostics.size() == 2, "Ambiguous credential changed the destination");
     require(parseAuthorizedProxyList(text).records.size() == 2, "Plain credentials accepted outside paste");
 }
 

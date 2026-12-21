@@ -266,6 +266,17 @@ void snapshotVault(Snapshot& snapshot, const QDir& root, const std::vector<std::
             referenced(prefix, QByteArray::fromStdString(sql::readText(items.get(), 0)));
         require(step == SQLITE_DONE);
     };
+    if (snapshot.files.contains("smartproxy.sqlite3.sources.json")) {
+        ProxySources sources;
+        try {
+            sources = ProxySources::load(root.filePath("smartproxy.sqlite3.sources.json"));
+        } catch (const std::exception&) {
+            require(!exporting);
+        }
+        referenced("proxy:", sources.keyId);
+        for (const auto& rowsByAddress : sources.auth)
+            for (const auto& row : rowsByAddress) referenced("proxy:", QByteArray::fromStdString(row->keyId));
+    }
     rows("smartproxy.sqlite3", "proxies", "SELECT vault_id FROM proxies WHERE vault_id IS NOT NULL", "proxy:");
     rows("uploads.sqlite3", "vault", "SELECT key_id FROM vault", "uploads:");
     rows("transfer-history.sqlite3", "upload_retry_vault", "SELECT key_id FROM upload_retry_vault", "retry:");
@@ -350,9 +361,7 @@ void mergeProxies(const Snapshot& current, Snapshot& incoming, const QDir& stage
         const auto local = stage.filePath("current.json");
         require(sealed::commit(local, current.files.value(feedName)));
         const auto previous = ProxySources::load(local);
-        for (auto it = previous.feeds.begin(); it != previous.feeds.end(); ++it)
-            options.feeds.insert(it.key(), it.value());
-        options.excluded.unite(previous.excluded);
+        options.retainLocalFeeds(previous);
     }
     options.save(feeds);
     incoming.files.insert(feedName, readFile(feeds));

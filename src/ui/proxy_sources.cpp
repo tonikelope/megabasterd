@@ -1,6 +1,10 @@
 #include "http_audit.hpp"
 #include "proxy_sources.hpp"
 
+#include "sealed_file.hpp"
+#include "smartproxy/proxy_credentials.hpp"
+#include <QUuid>
+#include <sodium.h>
 #include <QEventLoop>
 #include <QFile>
 #include <QJsonArray>
@@ -35,6 +39,8 @@ bool validUrl(const QUrl& url)
     // A commented-out legacy proxy must never become a list request or
     // contribute a Base64 credential to the source cache or settings export.
     const auto path = url.path(QUrl::FullyDecoded);
+    // Do not mistake a pasted credential suffix following a root slash for a list URL.
+    if (url.port() != -1 && path.startsWith("/:") && path.indexOf(':', 2) >= 0) return false;
     const auto marker = path.indexOf(u'@');
     if (marker >= 0 && path.indexOf(u':', marker + 1) >= 0) return false;
     return url.isValid() && (url.scheme() == QStringLiteral("https") || url.scheme() == QStringLiteral("http")) && !url.host().isEmpty()
@@ -42,20 +48,65 @@ bool validUrl(const QUrl& url)
         && url.toEncoded().size() <= 2048;
 }
 
-QStringList parseFeed(const QByteArray& response, const QString& scheme)
+platform::Secret cacheKey(QByteArray& id)
 {
+    using namespace platform;
+    if (sodium_init() < 0) return {};
+    if (!id.isEmpty()) {
+        auto existing = readCredential({CredentialKind::proxyCredential, id.toStdString()});
+        if (existing.status == CredentialStatus::success) return std::move(existing.secret);
+        if (existing.status != CredentialStatus::notFound) return {};
+    }
+    const auto fresh = QUuid::createUuid().toRfc4122().toHex().toStdString();
+    sealed::Buffer key;
+    key.data.resize(crypto_aead_xchacha20poly1305_ietf_KEYBYTES);
+    crypto_aead_xchacha20poly1305_ietf_keygen(key.raw());
+    const auto bytes = std::as_bytes(std::span(key.data.constData(), static_cast<size_t>(key.data.size())));
+    const CredentialId target{CredentialKind::proxyCredential, fresh};
+    if (readCredential(target).status != CredentialStatus::notFound ||
+        writeCredential(target, bytes) != CredentialStatus::success) return {};
+    id = QByteArray::fromStdString(fresh);
+    return Secret(bytes);
+}
+
+bool parseFeed(ProxySources& settings, const QString& source, const QByteArray& response,
+               platform::Secret& key)
+{
+    const auto fallback = settings.schemes.value(source).toStdString();
     auto parsed = smartproxy::parseAuthorizedProxyList(
         {response.constData(), static_cast<std::size_t>(response.size())}, smartproxy::maxProxyImportRecords,
-        {.defaultScheme = scheme.toStdString()});
+        {.defaultScheme = fallback, .inlineCredentials = true});
+    if (parsed.status != smartproxy::ProxyListStatus::parsed || parsed.records.empty()) return false;
     QStringList endpoints;
-    if (parsed.status != smartproxy::ProxyListStatus::parsed) return endpoints;
-    endpoints.reserve(static_cast<qsizetype>(parsed.records.size()));
+    ProxySources::Auth next;
+    const auto previous = settings.auth.value(source);
+    const auto origin = source.toStdString();
     for (auto& item : parsed.records) {
-        if (auto endpoint = std::move(item).takeUnauthenticatedEndpoint()) {
-            endpoints.push_back(QString::fromStdString(endpoint->uri()));
+        const auto uri = item.uri();
+        const auto address = QString::fromStdString(uri);
+        if (settings.excluded.contains(address)) continue;
+        endpoints.append(address);
+        if (!item.preview().needsCredentialVault) continue;
+        if (key.bytes().empty()) key = cacheKey(settings.keyId);
+        if (key.bytes().empty()) return false;
+        const auto secret = std::move(item).takeCredential();
+        const auto old = previous.value(address);
+        if (old && old->keyId == settings.keyId.toStdString()) {
+            const auto prior = smartproxy::openFeedCredential(*old, key, uri);
+            if (prior.bytes().size() == secret.bytes().size() &&
+                sodium_memcmp(prior.bytes().data(), secret.bytes().data(), secret.bytes().size()) == 0) {
+                next.insert(address, old);
+                continue;
+            }
         }
+        auto box = smartproxy::sealFeedCredential(secret, key, origin, uri);
+        if (box.empty()) return false;
+        next.insert(address, std::make_shared<smartproxy::FeedCredential>(
+            smartproxy::FeedCredential{settings.keyId.toStdString(), origin, std::move(box)}));
     }
-    return endpoints;
+    settings.auth.insert(source, std::move(next));
+    settings.feeds[source] = std::move(endpoints);
+    return true;
 }
 } // namespace
 
@@ -113,6 +164,8 @@ ProxySources ProxySources::load(const QString& path)
     const auto doc = QJsonDocument::fromJson(file.readAll());
     if (!doc.isObject()) throw std::runtime_error("Invalid proxy settings");
     const auto json = doc.object();
+    settings.keyId = json.value("feedKey").toString().toLatin1();
+    if (!sealed::valid(settings.keyId)) settings.keyId.clear();
     const auto sources = json.value("sources").toObject();
     const auto types = json.value("schemes").toObject();
     for (auto it = sources.begin(); it != sources.end(); ++it) {
@@ -122,7 +175,19 @@ ProxySources ProxySources::load(const QString& path)
         auto& urls = settings.feeds[it.key()];
         for (const auto& address : it.value().toArray()) {
             if (urls.size() == countLimit) break;
-            urls.push_back(cachedAddress(address.toString()));
+            if (address.isString()) {
+                const auto uri = cachedAddress(address.toString());
+                if (smartproxy::ProxyEndpoint::parse(uri.toStdString())) urls.push_back(uri);
+                continue;
+            }
+            const auto row = address.toObject();
+            const auto uri = row.value("uri").toString();
+            const auto id = row.value("key").toString().toLatin1();
+            const auto box = QByteArray::fromBase64(row.value("sealed").toString().toLatin1(), QByteArray::AbortOnBase64DecodingErrors);
+            if (!sealed::valid(id) || box.isEmpty() || !smartproxy::ProxyEndpoint::parse(uri.toStdString())) continue;
+            settings.auth[it.key()].insert(uri, std::make_shared<smartproxy::FeedCredential>(
+                smartproxy::FeedCredential{id.toStdString(), it.key().toStdString(), box.toStdString()}));
+            urls.push_back(uri);
         }
     }
     for (const auto& address : json.value("excluded").toArray()) settings.excluded.insert(cachedAddress(address.toString()));
@@ -148,10 +213,19 @@ void ProxySources::save(const QString& path) const
         if (schemes.contains(it.key())) types.insert(it.key(), schemes.value(it.key()));
         sourceBytes += directive(it.key()).toUtf8().size() + 1;
         if (sourceBytes > limit || sources.size() >= countLimit) throw std::runtime_error("Proxy source list size");
-        sources.insert(it.key(), QJsonArray::fromStringList(it.value()));
+        QJsonArray rows;
+        const auto credentials = auth.value(it.key());
+        for (const auto& address : it.value()) {
+            if (excluded.contains(address)) continue;
+            const auto entry = credentials.value(address);
+            if (!entry) rows.append(address);
+            else rows.append(QJsonObject{{"uri", address}, {"key", QString::fromStdString(entry->keyId)},
+                {"sealed", QString::fromLatin1(QByteArray::fromStdString(entry->ciphertext).toBase64())}});
+        }
+        sources.insert(it.key(), rows);
     }
     const auto bytes = QJsonDocument(QJsonObject{
-        {"sources", sources}, {"schemes", types}, {"excluded", QJsonArray::fromStringList(excluded.values())},
+        {"feedKey", QString::fromLatin1(keyId)}, {"sources", sources}, {"schemes", types}, {"excluded", QJsonArray::fromStringList(excluded.values())},
         {"refreshOnStartup", refreshOnStartup},
         {"blockFailedTests", blockFailedTests},
         {"testBlocked", testBlocked}, {"testConcurrency", testConcurrency}, {"interval", refreshMinutes}, {"timeout", connectSeconds}, {"cooldown", cooldownSeconds},
@@ -171,12 +245,14 @@ int ProxySources::refresh(core::StopToken stop)
 int ProxySources::refresh(core::StopToken stop, MiscNetwork& network)
 {
     if (feeds.isEmpty() || stop.stop_requested()) return static_cast<int>(feeds.size());
+    platform::Secret key;
     QEventLoop loop;
     struct Pending {
         QNetworkReply* reply;
         QByteArray bytes;
         QString source;
         bool oversized = false;
+        ~Pending() { bytes.fill(0); }
     };
     qsizetype total = 0;
     int stale = static_cast<int>(feeds.size());
@@ -200,6 +276,7 @@ int ProxySources::refresh(core::StopToken stop, MiscNetwork& network)
         } else {
             job.bytes.append(chunk);
         }
+        chunk.fill(0);
     };
     // Bound live replies independently of the size of the saved source list.
     // Refill each slot as soon as it finishes, even when another source stalls.
@@ -225,11 +302,7 @@ int ProxySources::refresh(core::StopToken stop, MiscNetwork& network)
                     reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 200) {
                     drain(*job);
                     if (!job->oversized) {
-                        auto list = parseFeed(job->bytes, schemes.value(job->source));
-                        if (!list.isEmpty()) {
-                            feeds[job->source] = std::move(list);
-                            --stale;
-                        }
+                        if (parseFeed(*this, job->source, job->bytes, key)) --stale;
                     }
                 }
                 reply->deleteLater();
@@ -250,19 +323,37 @@ int ProxySources::refresh(core::StopToken stop, MiscNetwork& network)
     return stale;
 }
 
+void ProxySources::retainLocalFeeds(const ProxySources& previous)
+{
+    if (!previous.keyId.isEmpty()) keyId = previous.keyId;
+    for (auto it = previous.feeds.cbegin(); it != previous.feeds.cend(); ++it) {
+        feeds.insert(it.key(), it.value());
+        auth.insert(it.key(), previous.auth.value(it.key()));
+        if (previous.schemes.contains(it.key())) schemes.insert(it.key(), previous.schemes.value(it.key()));
+        else schemes.remove(it.key());
+    }
+    excluded.unite(previous.excluded);
+}
+
 void ProxySources::appendTo(std::vector<smartproxy::CatalogEntry>& entries) const
 {
     if (feeds.isEmpty()) return;
     std::unordered_set<std::string> seen;
     for (const auto& item : entries) seen.insert(item.endpoint.uri());
-    for (const auto& addresses : feeds) {
-        for (const auto& address : addresses) {
+    for (auto it = feeds.cbegin(); it != feeds.cend(); ++it) {
+        const auto credentials = auth.value(it.key());
+        for (const auto& address : it.value()) {
             if (entries.size() >= smartproxy::maxProxyImportRecords) return;
             if (excluded.contains(address)) continue;
             const auto uri = address.toStdString();
             if (!seen.insert(uri).second) continue;
-            if (auto endpoint = smartproxy::ProxyEndpoint::parse(uri)) {
-                entries.push_back({firstRemote + static_cast<std::int64_t>(entries.size()), std::move(*endpoint), {}, true});
+            const auto id = firstRemote + static_cast<std::int64_t>(entries.size());
+            const auto secret = credentials.value(address);
+            const auto route = secret ? std::optional(static_cast<smartproxy::CredentialId>(id)) : std::nullopt;
+            if (auto endpoint = smartproxy::ProxyEndpoint::parse(uri, route)) {
+                const auto identity = secret ? "feed:" + QByteArray::fromStdString(secret->ciphertext).left(24).toHex().toStdString()
+                                             : std::string{};
+                entries.push_back({id, std::move(*endpoint), identity, true, {}, secret});
             }
         }
     }

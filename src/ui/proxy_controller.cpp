@@ -72,12 +72,17 @@ int refreshFeeds(ProxySources& settings, smartproxy::ProxyCatalog& catalog, core
             suspended.insert(QString::fromStdString(entry.endpoint.uri()));
     if (suspended.isEmpty()) return settings.refresh(stop);
     const auto previous = settings.feeds;
+    const auto previousAuth = settings.auth;
     const int stale = settings.refresh(stop);
     for (const auto& list : std::as_const(settings.feeds))
         for (const auto& address : list) suspended.remove(address);
     for (auto it = previous.cbegin(); it != previous.cend() && !suspended.isEmpty(); ++it)
         for (const auto& address : it.value())
-            if (suspended.remove(address)) settings.feeds[it.key()].append(address);
+            if (suspended.remove(address)) {
+                settings.feeds[it.key()].append(address);
+                if (auto secret = previousAuth.value(it.key()).value(address))
+                    settings.auth[it.key()].insert(address, std::move(secret));
+            }
     return stale;
 }
 
@@ -465,13 +470,8 @@ bool ProxyController::restoreSettings(ProxySources options)
     if (!canEdit()) return false;
     // Do not fetch a newly imported feed automatically during the import.
     // Importing older settings must preserve local subscriptions and their cache.
-    for (auto it = options_.feeds.cbegin(); it != options_.feeds.cend(); ++it) {
-        options.feeds.insert(it.key(), it.value());
-        if (options_.schemes.contains(it.key())) options.schemes.insert(it.key(), options_.schemes.value(it.key()));
-        else options.schemes.remove(it.key());
-    }
+    options.retainLocalFeeds(options_);
     if (options.feeds.size() > static_cast<qsizetype>(smartproxy::maxProxyImportRecords)) return false;
-    options.excluded = options_.excluded;
     try {
         options.save(sourceFile(path_));
     } catch (const std::exception&) {
@@ -597,6 +597,7 @@ void ProxyController::configure(const QString& text, int minutes, int seconds, i
         auto selected = append ? settings.schemes : QMap<QString, QString>{};
         for (const auto& url : urls) {
             const bool changed = settings.schemes.value(url) != types.value(url);
+            if (changed) settings.auth.remove(url);
             active.insert(url, changed ? QStringList{} : settings.feeds.value(url));
             if (types.contains(url)) selected.insert(url, types.value(url));
             else selected.remove(url);
@@ -608,7 +609,7 @@ void ProxyController::configure(const QString& text, int minutes, int seconds, i
         smartproxy::ProxyCatalog catalog(path);
         const auto fallback = pasteScheme == "auto" ? std::string{} : pasteScheme.toStdString();
         const auto report = catalog.importAuthorizedList(contents, stop,
-            {.defaultScheme = fallback, .pastedCredentials = !pasteScheme.isEmpty()});
+            {.defaultScheme = fallback, .inlineCredentials = !pasteScheme.isEmpty()});
         if (report.status != smartproxy::ProxyListStatus::parsed) {
             return Snapshot{lock, catalog.entries(), tr("The selected list exceeds the import limits.")};
         }

@@ -81,6 +81,34 @@ void setPayload(std::span<const std::byte> bytes) {
     native.nextStatus = platform::CredentialStatus::success;
 }
 
+void checksFeedBinding() {
+    std::array<std::byte, 32> key{};
+    setPayload(key);
+    auto route = entry();
+    auto feed = std::make_shared<FeedCredential>();
+    feed->keyId = vaultId;
+    feed->source = "https://lists.example.test/a";
+    feed->ciphertext = sealFeedCredential(platform::Secret(payload("feed-user", "secret:p@ss")),
+                                          native.payload, feed->source, http);
+    route.feedCredential = feed;
+    route.vaultId = "feed:test";
+    const auto loaded = loadProxyCredentials(route);
+    require(loaded.credentials && loaded.credentials->username() == "feed-user" &&
+            loaded.credentials->password() == "secret:p@ss", "Feed vault round trip failed");
+    route.endpoint = endpoint(https, routeCredential);
+    assertStatus(route, ProxyCredentialStatus::invalid);
+    route.endpoint = endpoint(http, routeCredential);
+    feed->source.back() = 'b';
+    assertStatus(route, ProxyCredentialStatus::invalid);
+    feed->source.back() = 'a';
+    feed->ciphertext.back() ^= 1;
+    assertStatus(route, ProxyCredentialStatus::invalid);
+    native.nextStatus = platform::CredentialStatus::locked;
+    assertStatus(route, ProxyCredentialStatus::locked);
+    native.nextStatus = platform::CredentialStatus::notFound;
+    assertStatus(route, ProxyCredentialStatus::missing);
+}
+
 void validatesCatalogBeforeVault() {
     const auto noCredential = CatalogEntry{routeId, endpoint(http, {}), {}, true};
     const auto initialReads = native.reads;
@@ -261,6 +289,7 @@ int main() {
         roundTripsImporterWithoutCopyingPlaintext();
         enforcesProtocolBounds();
         rejectsMalformedPayloads();
+        checksFeedBinding();
         require(native.expectedKey, "Unexpected credential lookup namespace.");
         return 0;
     } catch (const std::exception &error) {

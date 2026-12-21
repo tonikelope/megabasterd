@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <optional>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace mb2::smartproxy {
@@ -48,7 +49,7 @@ struct ProxyListImport;
 
 struct ProxyImportOptions {
     std::string_view defaultScheme{};
-    bool pastedCredentials = false;
+    bool inlineCredentials = false;
 };
 
 class ProxyImportRecord {
@@ -60,6 +61,7 @@ public:
 
     // The preview borrows the authority from the record and carries no authentication data.
     [[nodiscard]] ProxyImportPreview preview() const noexcept;
+    [[nodiscard]] platform::Secret takeCredential() && { return std::move(mCredential); }
     [[nodiscard]] std::string uri() const { return mEndpoint.uri(); }
     [[nodiscard]] std::optional<ProxyEndpoint> takeUnauthenticatedEndpoint() &&;
 
@@ -94,7 +96,7 @@ inline constexpr std::size_t maxProxyImportRecords = 16'384;
 // are ignored. Bare authorities use HTTP; *, socks://, socks5:// and socks5h:// select SOCKS5
 // with remote DNS. Explicit http:// and https:// keep their protocol. URI authorities may end
 // in a single slash, including before a legacy @base64user:base64password trailer.
-// Only the paste dialog opts into plain credentials. Conflicting schemes and paths are rejected.
+// Pasted and subscribed lists opt into plain credentials. Conflicting schemes and paths are rejected.
 // SOCKS4/4a accept an optional user ID with an empty password and use proxy DNS for names.
 // Oversized inputs and aggregate limit failures discard the batch. Line errors have no raw text.
 [[nodiscard]] ProxyListImport parseAuthorizedProxyList(std::string_view text,

@@ -9,13 +9,16 @@
 namespace mb2::desktop {
 class MiscNetwork;
 
-// Only source URLs and anonymous endpoints go into the cache. Local credentials
-// stay in the native credential store managed by ProxyCatalog.
+// Plain feed credentials exist only during parsing and use. Cached rows are sealed.
 struct ProxySources {
     static constexpr int maxActiveRequests = 8;
     static constexpr std::int64_t firstRemote = std::int64_t{1} << 60;
     QMap<QString, QStringList> feeds;
     QMap<QString, QString> schemes;
+    using Auth = QMap<QString, std::shared_ptr<const smartproxy::FeedCredential>>;
+    QMap<QString, Auth> auth;
+    QByteArray keyId;
+    void retainLocalFeeds(const ProxySources& previous);
     QString directive(const QString& url) const;
     static bool validScheme(const QString& scheme);
     QSet<QString> excluded;

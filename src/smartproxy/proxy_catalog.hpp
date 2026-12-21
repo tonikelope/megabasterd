@@ -14,6 +14,13 @@
 
 namespace mb2::smartproxy {
 
+// Encrypted feed data travels with its immutable route, never as URL userinfo.
+struct FeedCredential {
+    std::string keyId;
+    std::string source;
+    std::string ciphertext;
+};
+
 struct CatalogEntry {
     std::int64_t id;
     ProxyEndpoint endpoint;
@@ -21,6 +28,8 @@ struct CatalogEntry {
     bool ready;
     // Live statistics shared across immutable catalog snapshots.
     std::shared_ptr<RouteStatistics> statistics{};
+
+    std::shared_ptr<const FeedCredential> feedCredential{};
 
     [[nodiscard]] bool supportsRouting() const noexcept {
         return ready && endpoint.protocol() != ProxyProtocol::socks5;

@@ -3,6 +3,8 @@
 #include "smartproxy/proxy_catalog.hpp"
 #include "smartproxy/proxy_credential_format.hpp"
 
+#include <sodium.h>
+#include <array>
 #include <span>
 #include <utility>
 
@@ -60,7 +62,43 @@ ProxyCredentialStatus credentialStatus(platform::CredentialStatus status) noexce
     return ProxyCredentialStatus::invalid;
 }
 
+constexpr auto nonceSize = crypto_aead_xchacha20poly1305_ietf_NPUBBYTES;
+constexpr auto overhead = nonceSize + crypto_aead_xchacha20poly1305_ietf_ABYTES;
+const unsigned char* raw(const void* ptr) { return static_cast<const unsigned char*>(ptr); }
+std::string binding(std::string_view source, std::string_view uri) {
+    return std::string("MB2-feed-v1\n").append(source).append("\n").append(uri);
+}
 } // namespace
+
+std::string sealFeedCredential(const platform::Secret& secret, const platform::Secret& key,
+                               std::string_view source, std::string_view uri) {
+    if (sodium_init() < 0 || key.bytes().size() != crypto_aead_xchacha20poly1305_ietf_KEYBYTES ||
+        secret.bytes().empty() || secret.bytes().size() > platform::maxCredentialBytes) return {};
+    const auto context = binding(source, uri);
+    std::string result(overhead + secret.bytes().size(), '\0');
+    auto* out = reinterpret_cast<unsigned char*>(result.data());
+    randombytes_buf(out, nonceSize);
+    if (crypto_aead_xchacha20poly1305_ietf_encrypt(out + nonceSize, nullptr,
+        raw(secret.bytes().data()), secret.bytes().size(), raw(context.data()), context.size(),
+        nullptr, out, raw(key.bytes().data())) != 0) return {};
+    return result;
+}
+
+platform::Secret openFeedCredential(const FeedCredential& feed, const platform::Secret& key,
+                                    std::string_view uri) {
+    const auto& box = feed.ciphertext;
+    if (sodium_init() < 0 || key.bytes().size() != crypto_aead_xchacha20poly1305_ietf_KEYBYTES ||
+        box.size() <= overhead || box.size() > overhead + platform::maxCredentialBytes) return {};
+    const auto context = binding(feed.source, uri);
+    struct Clear {
+        std::array<unsigned char, platform::maxCredentialBytes> data;
+        ~Clear() { sodium_memzero(data.data(), data.size()); }
+    } plain;
+    if (crypto_aead_xchacha20poly1305_ietf_decrypt(plain.data.data(), nullptr, nullptr,
+        raw(box.data()) + nonceSize, box.size() - nonceSize, raw(context.data()), context.size(),
+        raw(box.data()), raw(key.bytes().data())) != 0) return {};
+    return platform::Secret(std::as_bytes(std::span(plain.data).first(box.size() - overhead)));
+}
 
 ProxyCredentials::ProxyCredentials(platform::Secret payload, std::size_t usernameSize) noexcept
     : payload_(std::move(payload)), usernameSize_(usernameSize) {}
@@ -96,7 +134,7 @@ ProxyCredentialLoad loadProxyCredentials(const CatalogEntry &entry) {
         return {ProxyCredentialStatus::invalid};
     }
     if (entry.vaultId.empty()) {
-        return {entry.endpoint.credential() ? ProxyCredentialStatus::invalid
+        return {entry.endpoint.credential() || entry.feedCredential ? ProxyCredentialStatus::invalid
                                             : ProxyCredentialStatus::notRequired};
     }
     if (entry.endpoint.credential() != static_cast<CredentialId>(entry.id)) {
@@ -104,10 +142,13 @@ ProxyCredentialLoad loadProxyCredentials(const CatalogEntry &entry) {
     }
 
     auto stored =
-        platform::readCredential({platform::CredentialKind::proxyCredential, entry.vaultId});
+        platform::readCredential({platform::CredentialKind::proxyCredential,
+                                  entry.feedCredential ? entry.feedCredential->keyId : entry.vaultId});
     if (stored.status != platform::CredentialStatus::success) {
         return {credentialStatus(stored.status)};
     }
+    if (entry.feedCredential)
+        stored.secret = openFeedCredential(*entry.feedCredential, stored.secret, entry.endpoint.uri());
     const auto usernameSize = validateCredential(stored.secret.bytes(), entry.endpoint.protocol());
     if (!usernameSize) {
         return {ProxyCredentialStatus::invalid};

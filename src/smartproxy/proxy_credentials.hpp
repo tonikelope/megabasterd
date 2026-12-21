@@ -4,11 +4,17 @@
 
 #include <cstddef>
 #include <optional>
+#include <string>
 #include <string_view>
 
 namespace mb2::smartproxy {
 
 struct CatalogEntry;
+struct FeedCredential;
+std::string sealFeedCredential(const platform::Secret& secret, const platform::Secret& key,
+                               std::string_view source, std::string_view uri);
+platform::Secret openFeedCredential(const FeedCredential& feed, const platform::Secret& key,
+                                    std::string_view uri);
 struct ProxyCredentialLoad;
 
 enum class ProxyCredentialStatus {

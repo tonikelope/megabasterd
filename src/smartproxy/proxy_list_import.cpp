@@ -151,7 +151,7 @@ ParsedLine parseLine(std::string_view line, ProxyImportOptions options)
     if (legacySocks) {
         line = trimHorizontal(line.substr(1));
     }
-    if (options.pastedCredentials) {
+    if (options.inlineCredentials) {
         const auto marker = line.find("://");
         const auto start = marker != line.npos && marker == line.find(':') ? marker + 3 : 0;
         const auto body = line.substr(start);
@@ -160,13 +160,18 @@ ParsedLine parseLine(std::string_view line, ProxyImportOptions options)
         const auto fields = port == body.npos ? body.npos : body.find(':', port + 1);
         std::optional<ProxyEndpoint> endpoint;
         std::string_view credentials;
+        auto destination = at == body.npos ? std::string_view{} : body.substr(at + 1);
+        if (start && destination.ends_with('/')) destination.remove_suffix(1);
+        const bool prefix = at != body.npos && resemblesAuthority(destination) &&
+                            body.substr(0, at).find(':') != body.npos;
         if (fields != body.npos && resemblesAuthority(body.substr(0, fields)) &&
             body.substr(fields + 1).find(':') != body.npos) {
+            // Never guess a destination when both ends look like a proxy.
+            if (prefix) return {.endpoint = std::nullopt, .issue = ProxyImportIssue::ambiguousCredential};
             endpoint = parseAddress(line.substr(0, start + fields), legacySocks, true, options.defaultScheme);
             credentials = body.substr(fields + 1);
-        } else if (at != body.npos && resemblesAuthority(body.substr(at + 1)) &&
-                   body.substr(0, at).find(':') != body.npos) {
-            const auto address = std::string(line.substr(0, start)).append(body.substr(at + 1));
+        } else if (prefix) {
+            const auto address = std::string(line.substr(0, start)).append(destination);
             endpoint = parseAddress(address, legacySocks, true, options.defaultScheme);
             credentials = body.substr(0, at);
         }

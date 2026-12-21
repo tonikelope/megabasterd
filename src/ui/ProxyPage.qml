@@ -254,11 +254,11 @@ ColumnLayout {
             }
             Label {
                 id: credentialFormats
-                visible: mode.currentIndex === 1 && !setup.editingSources
+                visible: setup.remote || mode.currentIndex === 1
                 Layout.fillWidth: true
                 color: page.colors.muted
                 wrapMode: Text.Wrap
-                text: "host:port:user:password    •    user:password@host:port    •    host:port@base64user:base64password"
+                text: (setup.remote ? "proxies.txt  →  " : "") + "host:port:user:password    •    user:password@host:port    •    host:port@base64user:base64password"
             }
             AppTextScroll {
                 objectName: "proxyPasteScroll"
@@ -282,7 +282,7 @@ ColumnLayout {
                 objectName: "proxyFeedScroll"
                 visible: setup.remote
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 460))
+                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 490))
                 AppTextArea {
                     id: feeds
                     HoverHandler { id: feedsHover }
