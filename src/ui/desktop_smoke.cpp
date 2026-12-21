@@ -6874,8 +6874,8 @@ int main(int argc, char* argv[])
         const QVariantList sessions{QVariant::fromValue(static_cast<QObject*>(&account))};
         Controller probes(catalogPath);
         DiagnosticLog probeLog;
-        QObject::connect(&probes, &Controller::testEvent, &probeLog, &DiagnosticLog::proxyTest);
-        probeLog.setRecording(true);
+        probeLog.observeProxyTests(probes);
+        if (probeLog.recording()) return fail("Recording began before a test");
         if (!waitForIdle(probes) || !probes.canEdit()) return EXIT_FAILURE;
         for (const int seconds : {1, 120, 15}) {
             if (!probes.saveAdvanced(60, seconds, 300, true, false) || !waitForIdle(probes) ||
@@ -6901,7 +6901,10 @@ int main(int argc, char* argv[])
                    data == (second + "\n" + first + "\n").toUtf8();
         };
         if (probes.verifiedCount() || !checkAll()) return fail("Cannot export untested proxies");
+        probes.testList(2, &book, {});
+        if (probeLog.recording() || probes.testing()) return fail("Warning started recording");
         probes.testList(2, &book, sessions);
+        if (!probeLog.recording()) return fail("SmartProxy did not enable debug recording");
         probes.cancelTest();
         if (!waitForIdle(probes) || uploads || logins != 1 || probes.blockedCount() || probes.testPassed())
             return fail("Cancelled setup published a file or changed proxy health");
@@ -6990,6 +6993,34 @@ int main(int argc, char* argv[])
                 std::cerr << "SmartProxy case " << i << " " << reason.toStdString() << std::endl;
                 return EXIT_FAILURE;
             }
+        }
+        {
+            int uploads = 0, removed = 0;
+            AccountController account;
+            AccountTest::setExample(account, true, 3);
+            AccountTest::proxyFixture(account, uploads, removed);
+            Controller errors(QFileInfo(directory.filePath("rejected.sqlite3")).filesystemFilePath());
+            DiagnosticLog log;
+            log.observeProxyTests(errors);
+            QStringList list;
+            for (const auto& port : qgetenv("MB2_REJECTED_PROBES").split(','))
+                list.append("http://127.0.0.1:" + QString::fromLatin1(port));
+            if (!waitForIdle(errors)) return EXIT_FAILURE;
+            errors.configure(list.join('\n'), 0, 15, 300, true, false);
+            if (!waitForIdle(errors) || errors.rowCount() != list.size()) return fail("Rejected routes not loaded");
+            errors.testList(4, nullptr, {QVariant::fromValue(static_cast<QObject*>(&account))});
+            if (!waitForIdle(errors) || !log.recording() || errors.testPassed() || uploads != 1 || removed != 1)
+                return fail("Rejected route passed or diagnostics disabled");
+            log.setRecording(false);
+            QString lines;
+            for (int i = 0; i < log.rowCount(); ++i) lines += log.index(i, 0).data().toString() + "\n";
+            for (int status : {400, 403, 407, 418, 429, 502, 503, 504, 509}) {
+                if (!lines.contains(QStringLiteral("API CONNECT=%1 HTTP=0 curl=").arg(status)))
+                    return fail("Missing CONNECT code or incorrectly reported as an origin response");
+            }
+            if (!lines.contains("GET CONNECT=400 HTTP=0 curl=") || lines.contains("127.0.0.1") ||
+                lines.contains("ABCDEFGH") || lines.contains("ticket")) return fail("Storage refusal or log privacy");
+            std::cout << lines.toStdString();
         }
         Controller reopened(catalogPath);
         if (!waitForIdle(reopened) || reopened.verifiedCount() != 1 || !reopened.canExport())

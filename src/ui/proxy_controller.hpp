@@ -135,6 +135,7 @@ public:
 signals:
     void testProgress();
     void testAccountRequired(int concurrency);
+    void testStarted(int count, int concurrency, int seconds);
     void testEvent(const ProxyTestTrace& trace);
     void busyChanged();
     void messageChanged();

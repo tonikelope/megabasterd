@@ -1,5 +1,6 @@
 #include "diagnostic_log.hpp"
-#include "proxy_test_trace.hpp"
+#include "proxy_controller.hpp"
+#include <curl/curl.h>
 #include "link_clipboard.hpp"
 #include <QCoreApplication>
 #include <QDateTime>
@@ -58,6 +59,16 @@ void DiagnosticLog::download(int origin, int state, int slotsCount, bool proxy) 
                .arg(names[origin], states[state]).arg(slotsCount).arg(proxy ? "on" : "off"));
 }
 
+void DiagnosticLog::observeProxyTests(ProxyController& proxies)
+{
+    connect(&proxies, &ProxyController::testStarted, this, [this](int count, int concurrency, int seconds) {
+        setRecording(true);
+        append(QStringLiteral("SmartProxy test started proxies=%1 parallel=%2 timeout=%3s")
+               .arg(count).arg(concurrency).arg(seconds));
+    });
+    connect(&proxies, &ProxyController::testEvent, this, &DiagnosticLog::proxyTest);
+}
+
 void DiagnosticLog::proxyTest(const ProxyTestTrace& t)
 {
     if (!recording_) return;
@@ -103,9 +114,12 @@ void DiagnosticLog::proxyTest(const ProxyTestTrace& t)
     auto line = QStringLiteral("SmartProxy test #%1 %2 %3 timeout=%4s %5")
         .arg(t.ordinal).arg(protocol(), t.download ? "download" : "HEAD").arg(t.timeout).arg(status());
     const auto describe = [&](const char* stage, const ProxyTestTrace::Request& r) {
-        if (r.performed)
-            line += QStringLiteral(" / %1 CONNECT=%2 HTTP=%3 curl=%4 bytes=%5 ms=%6")
-                .arg(stage).arg(r.tunnel).arg(r.http).arg(r.curl).arg(r.bytes).arg(r.elapsedMs);
+        if (!r.performed) return;
+        line += QStringLiteral(" / %1 CONNECT=%2 HTTP=%3 curl=%4 bytes=%5 ms=%6")
+            .arg(stage).arg(r.tunnel).arg(r.http).arg(r.curl).arg(r.bytes).arg(r.elapsedMs);
+        if (r.proxyError) line += QStringLiteral(" proxyError=%1").arg(r.proxyError);
+        // Static libcurl descriptions never include the server's reply or endpoint.
+        if (r.curl) line += QStringLiteral(" (%1)").arg(curl_easy_strerror(static_cast<CURLcode>(r.curl)));
     };
     describe(t.download ? "API" : "HEAD", t.first);
     if (t.apiError) line += QStringLiteral(" MEGA=%1").arg(t.apiError);

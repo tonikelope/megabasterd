@@ -13,6 +13,7 @@ struct ProxyTestTrace {
         long tunnel = 0, http = 0;
         int curl = 0;
         long long elapsedMs = 0, bytes = 0;
+        long proxyError = 0;
     };
     int ordinal = 0;
     smartproxy::ProxyProtocol protocol{};

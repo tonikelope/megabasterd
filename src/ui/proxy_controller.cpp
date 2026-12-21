@@ -745,6 +745,7 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
         if (trace) {
             auto& stage = storage ? trace->storage : trace->first;
             stage = {true, tunnel, status, static_cast<int>(result), timer.elapsed() - start, body.bytes.size()};
+            curl_easy_getinfo(handle.get(), CURLINFO_PROXY_ERROR, &stage.proxyError);
         }
         if (stop.stop_requested() || result == CURLE_ABORTED_BY_CALLBACK) return Probe::cancelled;
         if (tunnel && tunnel != 200) {
@@ -890,6 +891,7 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
     results_.assign(entries_->size(), {});
     nextTest_ = passed_ = failed_ = skipped_ = 0;
     probeNotice_.clear();
+    emit testStarted(rowCount(), probes_.maxThreadCount(), timeout());
     if (!eligible) {
         beginProbes();
         return;
