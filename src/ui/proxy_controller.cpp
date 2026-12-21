@@ -419,7 +419,7 @@ QString ProxyController::sources() const
 {
     QStringList rows;
     for (auto it = options_.feeds.begin(); it != options_.feeds.end(); ++it) {
-        rows.append(QStringLiteral("#") + it.key());
+        rows.append(options_.directive(it.key()));
     }
     return rows.join(QLatin1Char('\n'));
 }
@@ -465,8 +465,11 @@ bool ProxyController::restoreSettings(ProxySources options)
     if (!canEdit()) return false;
     // Do not fetch a newly imported feed automatically during the import.
     // Importing older settings must preserve local subscriptions and their cache.
-    for (auto it = options_.feeds.cbegin(); it != options_.feeds.cend(); ++it)
+    for (auto it = options_.feeds.cbegin(); it != options_.feeds.cend(); ++it) {
         options.feeds.insert(it.key(), it.value());
+        if (options_.schemes.contains(it.key())) options.schemes.insert(it.key(), options_.schemes.value(it.key()));
+        else options.schemes.remove(it.key());
+    }
     if (options.feeds.size() > static_cast<qsizetype>(smartproxy::maxProxyImportRecords)) return false;
     options.excluded = options_.excluded;
     try {
@@ -509,8 +512,9 @@ bool ProxyController::saveAdvanced(int minutes, int seconds, int blockSeconds, b
     return false;
 }
 
-bool ProxyController::saveSources(const QString& text, bool replace, bool startup)
+bool ProxyController::saveSources(const QString& text, bool replace, bool startup, const QString& scheme)
 {
+    if (scheme != "auto" && !ProxySources::validScheme(scheme)) return false;
     if (!canEdit() || (!replace && text.trimmed().isEmpty()) ||
         text.size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;
     QString input;
@@ -519,6 +523,12 @@ bool ProxyController::saveSources(const QString& text, bool replace, bool startu
         auto line = raw.trimmed();
         if (line.isEmpty()) continue;
         if (!line.startsWith(QLatin1Char('#'))) line.prepend(QLatin1Char('#'));
+        if (scheme != "auto") {
+            const auto space = line.indexOf(' ');
+            if (space > 1 && ProxySources::validScheme(line.mid(1, space - 1).toLower()))
+                line.remove(1, space);
+            line.insert(1, scheme + " ");
+        }
         if (ProxySources::urls(line.toStdString()).size() != 1) return false;
         input += line + QLatin1Char('\n');
     }
@@ -549,26 +559,21 @@ bool ProxyController::addAddresses(const QString& text, const QString& scheme, c
         encoded.fill(0);
         if (parsed.records.size() != 1) { input.fill(QChar{}); return false; }
     } else {
-        for (const auto& raw : text.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
-            auto line = raw.trimmed();
-            if (line.isEmpty()) continue;
-            if (scheme != "auto" && !line.contains("://") && !line.startsWith('*') && !line.startsWith('#'))
-                line.prepend(scheme + "://");
-            input += line + QLatin1Char('\n');
-        }
+        if (text.trimmed().isEmpty()) return false;
+        input = text;
     }
     if (input.isEmpty() || input.toUtf8().size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;
-    configure(input, interval(), timeout(), cooldown(), randomOrder(), requiredByDefault(), rotateAfterSuccess(), true);
+    configure(input, interval(), timeout(), cooldown(), randomOrder(), requiredByDefault(), rotateAfterSuccess(), true, {}, port ? QString{} : scheme);
     input.fill(QChar{});
     return true;
 }
 
 void ProxyController::configure(const QString& text, int minutes, int seconds, int blockSeconds,
-                                bool randomize, bool required, bool rotate, bool append, std::optional<bool> startup)
+                                bool randomize, bool required, bool rotate, bool append, std::optional<bool> startup, QString pasteScheme)
 {
     if (!canEdit() || text.size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return;
     schedule([path = path_, lock = lock_, input = text.toUtf8(), minutes, seconds, blockSeconds,
-              randomize, required, rotate, append, startup](core::StopToken stop) mutable {
+              randomize, required, rotate, append, startup, pasteScheme](core::StopToken stop) mutable {
         struct Wipe { QByteArray& buffer; ~Wipe() { buffer.fill('\0'); } } clear{input};
         auto settings = ProxySources::load(sourceFile(path));
         if (startup) settings.refreshOnStartup = *startup;
@@ -579,7 +584,8 @@ void ProxyController::configure(const QString& text, int minutes, int seconds, i
         settings.rotateAfterSuccess = rotate;
         settings.required = required;
         const std::string_view contents{input.constData(), static_cast<std::size_t>(input.size())};
-        const auto urls = ProxySources::urls(contents);
+        QMap<QString, QString> types;
+        const auto urls = ProxySources::urls(contents, &types);
         if (urls.size() > static_cast<qsizetype>(smartproxy::maxProxyImportRecords))
             return Snapshot{lock, smartproxy::ProxyCatalog(path).entries(), tr("The selected list exceeds the import limits.")};
         // Keep a malformed feed edit from silently dropping a working catalog.
@@ -588,12 +594,21 @@ void ProxyController::configure(const QString& text, int minutes, int seconds, i
         }
         QMap<QString, QStringList> active;
         if (append) active = settings.feeds;
-        for (const auto& url : urls) active.insert(url, settings.feeds.value(url));
+        auto selected = append ? settings.schemes : QMap<QString, QString>{};
+        for (const auto& url : urls) {
+            const bool changed = settings.schemes.value(url) != types.value(url);
+            active.insert(url, changed ? QStringList{} : settings.feeds.value(url));
+            if (types.contains(url)) selected.insert(url, types.value(url));
+            else selected.remove(url);
+        }
+        settings.schemes = std::move(selected);
         if (active.size() > static_cast<qsizetype>(smartproxy::maxProxyImportRecords))
             return Snapshot{lock, smartproxy::ProxyCatalog(path).entries(), tr("The selected list exceeds the import limits.")};
         settings.feeds = std::move(active);
         smartproxy::ProxyCatalog catalog(path);
-        const auto report = catalog.importAuthorizedList(contents, stop);
+        const auto fallback = pasteScheme == "auto" ? std::string{} : pasteScheme.toStdString();
+        const auto report = catalog.importAuthorizedList(contents, stop,
+            {.defaultScheme = fallback, .pastedCredentials = !pasteScheme.isEmpty()});
         if (report.status != smartproxy::ProxyListStatus::parsed) {
             return Snapshot{lock, catalog.entries(), tr("The selected list exceeds the import limits.")};
         }
@@ -614,11 +629,14 @@ void ProxyController::importFile(const QUrl& localFile)
         const LocalProxyList list(source);
         smartproxy::ProxyCatalog catalog(path);
         auto settings = ProxySources::load(sourceFile(path));
-        const auto feeds = ProxySources::urls(list.text());
+        QMap<QString, QString> types;
+        const auto feeds = ProxySources::urls(list.text(), &types);
         if (!feeds.isEmpty()) {
             for (const auto& url : feeds) {
-                if (!settings.feeds.contains(url))
+                if (!settings.feeds.contains(url)) {
                     settings.feeds.insert(url, {});
+                    if (types.contains(url)) settings.schemes.insert(url, types.value(url));
+                }
             }
             if (settings.feeds.size() > static_cast<qsizetype>(smartproxy::maxProxyImportRecords))
                 return Snapshot{lock, catalog.entries(), tr("The selected list exceeds the import limits.")};

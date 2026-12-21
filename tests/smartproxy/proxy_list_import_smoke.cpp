@@ -126,6 +126,28 @@ void credentialVaultHandoff()
             "Consumed staging was written twice");
 }
 
+void pastedCredentials()
+{
+    const auto text = "one.test:1080:This:ab?\nhttps://This:ab?@two.test:443\n"
+                      "socks5://[::1]:1080:user:p@ss:word\nsocks4a://four.test:99:user:\n"
+                      "five.test:1080@VGhpcw==:YWI/\nplain.test:8000\n"
+                      "socks4://bad.test:99:user:pass\nbad.test:80::pass\n";
+    auto batch = parseAuthorizedProxyList(text, maxProxyImportRecords,
+                                         {.defaultScheme = "socks5h", .pastedCredentials = true});
+    require(batch.records.size() == 6 && batch.diagnostics.size() == 2 &&
+            batch.records[0].uri() == "socks5h://one.test:1080" &&
+            batch.records[1].uri() == "https://two.test:443" &&
+            !batch.records.back().preview().needsCredentialVault,
+            "Mixed paste lost protocols or accepted invalid credentials");
+    for (auto i : {0, 1, 4}) {
+        const auto saved = batch.records[i].storeNativeCredential(routeId, vaultId);
+        require(saved.endpoint && fixtureVault.receivedExpected, "Pasted vault bytes differ");
+    }
+    require(batch.records[2].preview().needsCredentialVault && batch.records[3].preview().needsCredentialVault,
+            "SOCKS paste lost credentials");
+    require(parseAuthorizedProxyList(text).records.size() == 2, "Plain credentials accepted outside paste");
+}
+
 void rejectsMalformedOrAmbiguousRecords()
 {
     const auto imported = parseAuthorizedProxyList(
@@ -330,6 +352,7 @@ int main()
     try {
         acceptsDocumentedFormats();
         credentialVaultHandoff();
+        pastedCredentials();
         rejectsMalformedOrAmbiguousRecords();
         enforcesBatchBounds();
         catalogSurvivesInterruptedCredentialCommit();

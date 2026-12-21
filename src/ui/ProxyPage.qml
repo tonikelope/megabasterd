@@ -112,7 +112,15 @@ ColumnLayout {
             protocol.currentIndex = 0
             detectProtocol.checked = true
             startupLists.checked = page.proxies.refreshOnStartup
-            feeds.text = editingSources ? page.proxies.sources.replace(/^#/gm, "") : ""
+            let rows = editingSources ? page.proxies.sources.replace(/^#/gm, "").split("\n") : []
+            const prefix = rows.length ? rows[0].split(" ")[0] : ""
+            const index = ["http", "https", "socks5h", "socks4a"].indexOf(prefix)
+            if (index >= 0 && rows.every(row => row.startsWith(prefix + " "))) {
+                protocol.currentIndex = index
+                detectProtocol.checked = false
+                rows = rows.map(row => row.slice(prefix.length + 1))
+            }
+            feeds.text = rows.join("\n")
             invalidSource.visible = false
         }
         onClosed: {
@@ -149,19 +157,19 @@ ColumnLayout {
                 }
             }
             RowLayout {
-                visible: !setup.remote
+                visible: !setup.fileModeSelected
                 Layout.fillWidth: true
                 AppSwitch {
                     id: detectProtocol
                     objectName: "proxyAutoProtocol"
-                    visible: mode.currentIndex === 1
+                    visible: !setup.single
                     colors: page.colors
                     checked: true
                     text: "AUTO"
                     helpText: autoLegend.text
                 }
                 Label {
-                    visible: mode.currentIndex === 1 && detectProtocol.checked
+                    visible: !setup.single && detectProtocol.checked
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
                     color: page.colors.muted
@@ -171,7 +179,7 @@ ColumnLayout {
                 AppComboBox {
                     id: protocol
                     helpText: autoLegend.text
-                    visible: setup.single || (mode.currentIndex === 1 && !detectProtocol.checked)
+                    visible: setup.single || !detectProtocol.checked
                     objectName: "proxyProtocol"
                     colors: page.colors
                     zoom: 1
@@ -244,11 +252,19 @@ ColumnLayout {
                 text: setup.editingSources ? qsTr("Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.")
                     : qsTr("New entries only, one per line. Existing proxies and lists are kept.")
             }
+            Label {
+                id: credentialFormats
+                visible: mode.currentIndex === 1 && !setup.editingSources
+                Layout.fillWidth: true
+                color: page.colors.muted
+                wrapMode: Text.Wrap
+                text: "host:port:user:password    •    user:password@host:port    •    host:port@base64user:base64password"
+            }
             AppTextScroll {
                 objectName: "proxyPasteScroll"
                 visible: !setup.single && !setup.remote && !setup.fileModeSelected
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 350))
+                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 400))
                 AppTextArea {
                     id: addresses
                     HoverHandler { id: pasteHover }
@@ -258,15 +274,15 @@ ColumnLayout {
                     objectName: "smartProxySources"
                     colors: page.colors
                     font.pixelSize: 14
-                    placeholderText: detectProtocol.checked ? "https://192.0.2.1:443\nsocks5://192.0.2.2:1080\n192.0.2.3:8080"
-                                                          : "192.0.2.1:8080\n192.0.2.2:1080"
+                    placeholderText: detectProtocol.checked ? "https://192.0.2.1:443\nsocks5://192.0.2.2:1080\n192.0.2.3:8080:user:password"
+                                                          : "192.0.2.1:8080\n192.0.2.2:1080:user:password"
                 }
             }
             AppTextScroll {
                 objectName: "proxyFeedScroll"
                 visible: setup.remote
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 380))
+                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 460))
                 AppTextArea {
                     id: feeds
                     HoverHandler { id: feedsHover }
@@ -317,7 +333,7 @@ ColumnLayout {
                     visible: !setup.fileModeSelected
                     text: setup.remote ? qsTr("Save and refresh") : qsTranslate("CommonActions", "Save")
                     onClicked: {
-                        const ok = setup.remote ? page.proxies.saveSources(feeds.text, setup.editingSources, startupLists.checked)
+                        const ok = setup.remote ? page.proxies.saveSources(feeds.text, setup.editingSources, startupLists.checked, detectProtocol.checked ? "auto" : protocol.scheme)
                             : setup.single ? page.proxies.addAddresses(host.text, protocol.scheme, username.text, password.text, Number(port.text))
                             : page.proxies.addAddresses(addresses.text, detectProtocol.checked ? "auto" : protocol.scheme, "", "", 0)
                         if (ok) setup.close()

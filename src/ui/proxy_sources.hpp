@@ -15,6 +15,9 @@ struct ProxySources {
     static constexpr int maxActiveRequests = 8;
     static constexpr std::int64_t firstRemote = std::int64_t{1} << 60;
     QMap<QString, QStringList> feeds;
+    QMap<QString, QString> schemes;
+    QString directive(const QString& url) const;
+    static bool validScheme(const QString& scheme);
     QSet<QString> excluded;
     int refreshMinutes = 60;
     int testConcurrency = 20;
@@ -32,7 +35,7 @@ struct ProxySources {
 
     static ProxySources load(const QString& path);
     void save(const QString& path) const;
-    static QStringList urls(std::string_view text);
+    static QStringList urls(std::string_view text, QMap<QString, QString>* schemes = nullptr);
     int refresh(core::StopToken stop);
     int refresh(core::StopToken stop, MiscNetwork& network);
     void appendTo(std::vector<smartproxy::CatalogEntry>& entries) const;

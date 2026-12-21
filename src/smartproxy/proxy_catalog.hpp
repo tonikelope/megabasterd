@@ -45,7 +45,7 @@ public:
     ProxyCatalog& operator=(const ProxyCatalog&) = delete;
 
     [[nodiscard]] std::vector<CatalogEntry> entries() const;
-    CatalogImportResult importAuthorizedList(std::string_view text, core::StopToken stop = {});
+    CatalogImportResult importAuthorizedList(std::string_view text, core::StopToken stop = {}, ProxyImportOptions options = {});
     CatalogRemoval remove(std::int64_t id);
     CatalogRemoval removeAll(core::StopToken stop);
     void recover(core::StopToken stop = {});

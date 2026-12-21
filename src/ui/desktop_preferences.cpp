@@ -820,12 +820,12 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     const auto directory = ui.value("downloadFolder").toString();
     if (directory.isEmpty() || directory.contains(QChar::Null)) return false;
     const auto feeds = net.value("feeds").toString().toUtf8();
-    const auto urls = ProxySources::urls({feeds.constData(), static_cast<std::size_t>(feeds.size())});
+    const auto urls = ProxySources::urls({feeds.constData(), static_cast<std::size_t>(feeds.size())}, &options.schemes);
     if (urls.size() > static_cast<qsizetype>(smartproxy::maxProxyImportRecords)) return false;
     QStringList canonical;
     for (const auto& url : urls) {
         options.feeds.insert(url, {});
-        canonical.append("#" + url);
+        canonical.append(options.directive(url));
     }
     if (canonical.join('\n').toUtf8() != feeds) return false;
     options.random = net.value("random").toBool();

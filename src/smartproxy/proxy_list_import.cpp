@@ -67,7 +67,8 @@ bool resemblesAuthority(std::string_view text) noexcept
     });
 }
 
-std::optional<ProxyEndpoint> parseAddress(std::string_view address, bool legacySocks, bool authenticated)
+std::optional<ProxyEndpoint> parseAddress(std::string_view address, bool legacySocks, bool authenticated,
+                                          std::string_view fallback)
 {
     const auto separator = address.find("://");
     // A legacy URI may have a root slash just before @. Strip it only
@@ -76,6 +77,8 @@ std::optional<ProxyEndpoint> parseAddress(std::string_view address, bool legacyS
         address.remove_suffix(1);
     }
     if (separator == std::string_view::npos) {
+        if (!legacySocks && !fallback.empty())
+            return ProxyEndpoint::parse(std::string(fallback).append("://").append(address));
         const auto scheme = legacySocks ? "socks5h://" : "http://";
         return ProxyEndpoint::parse(std::string(scheme).append(address));
     }
@@ -106,7 +109,7 @@ std::optional<std::size_t> decodeBase64(std::string_view encoded, std::span<std:
     return length;
 }
 
-std::optional<platform::Secret> decodeCredential(std::string_view encoded, ProxyProtocol protocol)
+std::optional<platform::Secret> decodeCredential(std::string_view encoded, ProxyProtocol protocol, bool plain = false)
 {
     const auto separator = encoded.find(':');
     if (separator == 0 || separator == std::string_view::npos) {
@@ -115,13 +118,19 @@ std::optional<platform::Secret> decodeCredential(std::string_view encoded, Proxy
     const bool isSocks = detail::isSocksProtocol(protocol);
     DecodeBuffer scratch;
     auto payload = std::span(scratch.bytes).subspan(detail::credentialHeaderSize);
-    const auto username = decodeBase64(encoded.substr(0, separator), payload);
+    const auto read = [plain](std::string_view field, std::span<std::byte> target) -> std::optional<std::size_t> {
+        if (!plain) return decodeBase64(field, target);
+        if (field.size() > target.size()) return std::nullopt;
+        std::ranges::copy(std::as_bytes(std::span(field)), target.begin());
+        return field.size();
+    };
+    const auto username = read(encoded.substr(0, separator), payload);
     if (!username || !*username ||
         !detail::validCredentialText(payload.first(*username), isSocks)) {
         return std::nullopt;
     }
     const auto passwordBytes = payload.subspan(*username);
-    const auto password = decodeBase64(encoded.substr(separator + 1), passwordBytes);
+    const auto password = read(encoded.substr(separator + 1), passwordBytes);
     if (!password || !detail::validSocksFields(protocol, *username, *password) ||
         !detail::validCredentialText(passwordBytes.first(*password), true)) {
         return std::nullopt;
@@ -136,11 +145,36 @@ std::optional<platform::Secret> decodeCredential(std::string_view encoded, Proxy
     return platform::Secret(bytes.first(detail::credentialHeaderSize + *username + *password));
 }
 
-ParsedLine parseLine(std::string_view line)
+ParsedLine parseLine(std::string_view line, ProxyImportOptions options)
 {
     const bool legacySocks = line.starts_with('*');
     if (legacySocks) {
         line = trimHorizontal(line.substr(1));
+    }
+    if (options.pastedCredentials) {
+        const auto marker = line.find("://");
+        const auto start = marker != line.npos && marker == line.find(':') ? marker + 3 : 0;
+        const auto body = line.substr(start);
+        const auto at = body.rfind('@');
+        const auto port = body.find(':', body.starts_with('[') ? body.find(']') : 0);
+        const auto fields = port == body.npos ? body.npos : body.find(':', port + 1);
+        std::optional<ProxyEndpoint> endpoint;
+        std::string_view credentials;
+        if (fields != body.npos && resemblesAuthority(body.substr(0, fields)) &&
+            body.substr(fields + 1).find(':') != body.npos) {
+            endpoint = parseAddress(line.substr(0, start + fields), legacySocks, true, options.defaultScheme);
+            credentials = body.substr(fields + 1);
+        } else if (at != body.npos && resemblesAuthority(body.substr(at + 1)) &&
+                   body.substr(0, at).find(':') != body.npos) {
+            const auto address = std::string(line.substr(0, start)).append(body.substr(at + 1));
+            endpoint = parseAddress(address, legacySocks, true, options.defaultScheme);
+            credentials = body.substr(0, at);
+        }
+        if (endpoint) {
+            auto secret = decodeCredential(credentials, endpoint->protocol(), true);
+            if (!secret) return {.endpoint = std::nullopt, .issue = ProxyImportIssue::invalidCredential};
+            return {.endpoint = std::move(endpoint), .credential = std::move(*secret)};
+        }
     }
     const auto separator = line.find('@');
     const bool authenticated = separator != std::string_view::npos;
@@ -149,7 +183,7 @@ ParsedLine parseLine(std::string_view line)
         return {.endpoint = std::nullopt, .issue = ProxyImportIssue::ambiguousCredential};
     }
 
-    auto endpoint = parseAddress(line.substr(0, separator), legacySocks, authenticated);
+    auto endpoint = parseAddress(line.substr(0, separator), legacySocks, authenticated, options.defaultScheme);
     if (!endpoint || !authenticated) {
         return {.endpoint = std::move(endpoint)};
     }
@@ -198,7 +232,7 @@ StoredProxyCredential ProxyImportRecord::storeNativeCredential(CredentialId rout
     return {status, std::move(mEndpoint)};
 }
 
-ProxyListImport parseAuthorizedProxyList(std::string_view text, std::size_t maxRecords)
+ProxyListImport parseAuthorizedProxyList(std::string_view text, std::size_t maxRecords, ProxyImportOptions options)
 {
     if (text.size() > maxProxyImportBytes) {
         return {.status = ProxyListStatus::inputTooLarge};
@@ -227,7 +261,7 @@ ProxyListImport parseAuthorizedProxyList(std::string_view text, std::size_t maxR
             continue;
         }
 
-        auto item = parseLine(line);
+        auto item = parseLine(line, options);
         if (!item.endpoint) {
             batch.diagnostics.push_back({lineNumber, item.issue});
             continue;

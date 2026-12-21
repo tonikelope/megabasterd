@@ -270,9 +270,9 @@ std::vector<CatalogEntry> ProxyCatalog::entries() const
     return result;
 }
 
-CatalogImportResult ProxyCatalog::importAuthorizedList(std::string_view text, core::StopToken stop)
+CatalogImportResult ProxyCatalog::importAuthorizedList(std::string_view text, core::StopToken stop, ProxyImportOptions options)
 {
-    auto batch = parseAuthorizedProxyList(text);
+    auto batch = parseAuthorizedProxyList(text, maxProxyImportRecords, options);
     CatalogImportResult report{.status = batch.status, .skipped = batch.diagnostics.size()};
     if (batch.status != ProxyListStatus::parsed || batch.records.empty() || stop.stop_requested()) {
         return report;

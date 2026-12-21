@@ -10557,6 +10557,11 @@ int main(int argc, char* argv[])
                 if (!atStartup || !atStartup->isVisible() || !atStartup->property("checked").toBool() ||
                     !permanent || !permanent->property("checked").toBool())
                     return fail("Missing SmartProxy default switches");
+                auto* automatic = window->findChild<QQuickItem*>("proxyAutoProtocol");
+                auto* protocol = window->findChild<QQuickItem*>("proxyProtocol");
+                if (!automatic || !automatic->isVisible() || !protocol || !automatic->setProperty("checked", false) ||
+                    !protocol->isVisible() || !automatic->setProperty("checked", true))
+                    return fail("Remote protocol selector unavailable");
                 if (!checkOverflow(urlsField, "proxyFeedScroll"))
                     return fail("Remote lists overflow did not control its scrollbar");
                 if (!urlsField->isVisible() || !urlsField->property("text").toString().isEmpty() ||
@@ -12475,6 +12480,18 @@ int main(int argc, char* argv[])
             cachedReader.refresh();
             if (!waitForIdle(cachedReader) || cachedReader.totalBlocked() || cachedReader.rowCount() != 2)
                 return fail("Explicit unblock did not release a suspended feed entry");
+            {
+                const auto typedPath = directory.filePath("typed.sqlite3");
+                ProxyController typed{std::filesystem::path(typedPath.toStdU16String())};
+                if (!waitForIdle(typed) || !typed.saveSources(url, true, false, "socks5h") || !waitForIdle(typed) ||
+                    typed.sources() != "#socks5h " + url) return fail("Typed remote list was not saved");
+                typed.refresh();
+                if (!waitForIdle(typed)) return fail("Typed remote list refresh stalled");
+                const auto loaded = ProxySources::load(typedPath + ".sources.json");
+                if (loaded.schemes.value(url) != "socks5h" ||
+                    !loaded.feeds.value(url).contains("socks5h://127.0.0.1:8001"))
+                    return fail("Refresh lost the remote list protocol");
+            }
             server.close();
             cachedReader.refresh();
             if (!waitForIdle(cachedReader) || cachedReader.rowCount() != 2)

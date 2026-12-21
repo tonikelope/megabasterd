@@ -46,6 +46,11 @@ struct StoredProxyCredential {
 
 struct ProxyListImport;
 
+struct ProxyImportOptions {
+    std::string_view defaultScheme{};
+    bool pastedCredentials = false;
+};
+
 class ProxyImportRecord {
 public:
     ProxyImportRecord(const ProxyImportRecord&) = delete;
@@ -66,7 +71,7 @@ public:
                                                                std::string_view vaultOpaqueId);
 
 private:
-    friend ProxyListImport parseAuthorizedProxyList(std::string_view text, std::size_t maxRecords);
+    friend ProxyListImport parseAuthorizedProxyList(std::string_view text, std::size_t maxRecords, ProxyImportOptions options);
     ProxyImportRecord(std::size_t line, ProxyEndpoint endpoint, platform::Secret credential) noexcept;
 
     std::size_t mLine;
@@ -89,10 +94,11 @@ inline constexpr std::size_t maxProxyImportRecords = 16'384;
 // are ignored. Bare authorities use HTTP; *, socks://, socks5:// and socks5h:// select SOCKS5
 // with remote DNS. Explicit http:// and https:// keep their protocol. URI authorities may end
 // in a single slash, including before a legacy @base64user:base64password trailer.
-// Credentials in URI userinfo, conflicting scheme markers and paths are rejected.
+// Only the paste dialog opts into plain credentials. Conflicting schemes and paths are rejected.
 // SOCKS4/4a accept an optional user ID with an empty password and use proxy DNS for names.
 // Oversized inputs and aggregate limit failures discard the batch. Line errors have no raw text.
 [[nodiscard]] ProxyListImport parseAuthorizedProxyList(std::string_view text,
-                                                        std::size_t maxRecords = maxProxyImportRecords);
+                                                        std::size_t maxRecords = maxProxyImportRecords,
+                                                        ProxyImportOptions options = {});
 
 } // namespace mb2::smartproxy

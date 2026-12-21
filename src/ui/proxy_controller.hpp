@@ -117,11 +117,11 @@ public:
     Q_INVOKABLE bool setDirectFirst(bool enabled);
     Q_INVOKABLE bool setRequiredByDefault(bool enabled);
     Q_INVOKABLE bool saveAdvanced(int minutes, int seconds, int blockSeconds, bool randomize, bool rotate);
-    Q_INVOKABLE bool saveSources(const QString& text, bool replace, bool startup);
+    Q_INVOKABLE bool saveSources(const QString& text, bool replace, bool startup, const QString& scheme = QStringLiteral("auto"));
     Q_INVOKABLE bool addAddresses(const QString& text, const QString& scheme, const QString& user,
                                   const QString& password, int port);
     void configure(const QString& text, int minutes, int seconds, int blockSeconds,
-                               bool randomize, bool required, bool rotate = false, bool append = false, std::optional<bool> startup = {});
+                               bool randomize, bool required, bool rotate = false, bool append = false, std::optional<bool> startup = {}, QString pasteScheme = {});
     bool restoreSettings(ProxySources options);
     bool restoreDefaults();
     bool saveSwitch(bool ProxySources::*field, bool enabled);

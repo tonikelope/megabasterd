@@ -42,10 +42,11 @@ bool validUrl(const QUrl& url)
         && url.toEncoded().size() <= 2048;
 }
 
-QStringList parseFeed(const QByteArray& response)
+QStringList parseFeed(const QByteArray& response, const QString& scheme)
 {
     auto parsed = smartproxy::parseAuthorizedProxyList(
-        {response.constData(), static_cast<std::size_t>(response.size())});
+        {response.constData(), static_cast<std::size_t>(response.size())}, smartproxy::maxProxyImportRecords,
+        {.defaultScheme = scheme.toStdString()});
     QStringList endpoints;
     if (parsed.status != smartproxy::ProxyListStatus::parsed) return endpoints;
     endpoints.reserve(static_cast<qsizetype>(parsed.records.size()));
@@ -58,7 +59,18 @@ QStringList parseFeed(const QByteArray& response)
 }
 } // namespace
 
-QStringList ProxySources::urls(std::string_view text)
+bool ProxySources::validScheme(const QString& scheme)
+{
+    return scheme == "http" || scheme == "https" || scheme == "socks5h" || scheme == "socks4a";
+}
+
+QString ProxySources::directive(const QString& url) const
+{
+    const auto scheme = schemes.value(url);
+    return "#" + (scheme.isEmpty() ? QString{} : scheme + " ") + url;
+}
+
+QStringList ProxySources::urls(std::string_view text, QMap<QString, QString>* schemes)
 {
     QStringList found;
     QSet<QString> seen;
@@ -72,6 +84,13 @@ QStringList ProxySources::urls(std::string_view text)
         auto raw = QByteArrayView(line.data(), static_cast<qsizetype>(line.size())).trimmed();
         const bool explicitSource = raw.startsWith('#');
         if (explicitSource) raw = raw.sliced(1).trimmed();
+        QString scheme;
+        const auto space = raw.indexOf(' ');
+        if (explicitSource && space > 0) {
+            scheme = QString::fromLatin1(raw.first(space)).toLower();
+            if (!validScheme(scheme)) continue;
+            raw = raw.sliced(space + 1).trimmed();
+        }
         const auto url = QUrl::fromEncoded(raw.toByteArray(), QUrl::StrictMode);
         if (!explicitSource && (url.path().size() < 2 || url.port() != -1)) continue;
         if (!validUrl(url)) continue;
@@ -79,6 +98,7 @@ QStringList ProxySources::urls(std::string_view text)
         if (!seen.contains(key)) {
             seen.insert(key);
             found.push_back(key);
+            if (schemes && !scheme.isEmpty()) schemes->insert(key, scheme);
         }
     }
     return found;
@@ -94,8 +114,11 @@ ProxySources ProxySources::load(const QString& path)
     if (!doc.isObject()) throw std::runtime_error("Invalid proxy settings");
     const auto json = doc.object();
     const auto sources = json.value("sources").toObject();
+    const auto types = json.value("schemes").toObject();
     for (auto it = sources.begin(); it != sources.end(); ++it) {
         if (!validUrl(QUrl(it.key(), QUrl::StrictMode))) continue;
+        const auto scheme = types.value(it.key()).toString();
+        if (validScheme(scheme)) settings.schemes.insert(it.key(), scheme);
         auto& urls = settings.feeds[it.key()];
         for (const auto& address : it.value().toArray()) {
             if (urls.size() == countLimit) break;
@@ -119,15 +142,16 @@ ProxySources ProxySources::load(const QString& path)
 
 void ProxySources::save(const QString& path) const
 {
-    QJsonObject sources;
+    QJsonObject sources, types;
     qsizetype sourceBytes = 0;
     for (auto it = feeds.begin(); it != feeds.end(); ++it) {
-        sourceBytes += it.key().toUtf8().size() + 2;
+        if (schemes.contains(it.key())) types.insert(it.key(), schemes.value(it.key()));
+        sourceBytes += directive(it.key()).toUtf8().size() + 1;
         if (sourceBytes > limit || sources.size() >= countLimit) throw std::runtime_error("Proxy source list size");
         sources.insert(it.key(), QJsonArray::fromStringList(it.value()));
     }
     const auto bytes = QJsonDocument(QJsonObject{
-        {"sources", sources}, {"excluded", QJsonArray::fromStringList(excluded.values())},
+        {"sources", sources}, {"schemes", types}, {"excluded", QJsonArray::fromStringList(excluded.values())},
         {"refreshOnStartup", refreshOnStartup},
         {"blockFailedTests", blockFailedTests},
         {"testBlocked", testBlocked}, {"testConcurrency", testConcurrency}, {"interval", refreshMinutes}, {"timeout", connectSeconds}, {"cooldown", cooldownSeconds},
@@ -201,7 +225,7 @@ int ProxySources::refresh(core::StopToken stop, MiscNetwork& network)
                     reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 200) {
                     drain(*job);
                     if (!job->oversized) {
-                        auto list = parseFeed(job->bytes);
+                        auto list = parseFeed(job->bytes, schemes.value(job->source));
                         if (!list.isEmpty()) {
                             feeds[job->source] = std::move(list);
                             --stale;
