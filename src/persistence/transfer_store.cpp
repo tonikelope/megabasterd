@@ -1192,6 +1192,19 @@ void TransferStore::rememberWait(const DownloadWait& wait, std::string_view exha
     if (tx) tx->commit();
 }
 
+void TransferStore::retryDirectQuota(std::string_view scope, std::int64_t nowMs)
+{
+    auto* db = database_->get();
+    Transaction tx(db);
+    updateById(db, "DELETE FROM download_wait WHERE scope=? AND status=509", scope);
+    // Only jobs with an existing direct-first grant have a recheck row.
+    auto query = prepare(db, "UPDATE queued_direct_recheck SET retry_ms=?1 WHERE retry_ms>?1");
+    bindInteger(query.get(), 1, nowMs);
+    const auto rc = sqlite3_step(query.get());
+    if (rc != SQLITE_DONE) fail("Retry direct quota", rc);
+    tx.commit();
+}
+
 std::vector<DownloadWait> TransferStore::loadWaits(std::int64_t nowMs)
 {
     auto* const db = database_->get();

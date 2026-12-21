@@ -227,6 +227,7 @@ struct AccountTest {
     static bool waitLoopback(const QString& base, const QString& directory, int port, int backup) {
         if (QUrl(base).host() != QStringLiteral("127.0.0.1")) return false;
         using State = TransferController::State;
+        DesktopPreferences reconnect{QDir(directory).filePath("reconnect.ini")};
         ProxyController proxies{std::filesystem::path{directory.toStdU16String()} / "routes.sqlite"};
         TransferController queue{std::filesystem::path{directory.toStdU16String()} / "queue.sqlite"};
         PublicFolderController folders;
@@ -292,10 +293,17 @@ struct AccountTest {
         };
         // A shared storage wait may leave a runnable job queued while
         // busy() is false. Require an actual dispatch and a write failure.
-        queue.rememberWait(queue.rows_.at(row).scope.storage, {509, 1});
+        queue.setPreferences(reconnect);
+        queue.rememberWait(queue.rows_.at(row).scope.storage, {509, 3600});
         queue.suspendAll(false);
         if (queue.busy() || !queue.serviceWait(row) || queue.serviceWait(row)->status != 509 ||
             queue.rows_.at(row).state != State::waiting) return reject(__LINE__);
+        // A stale completion cannot release a newer quota window. The matching
+        // completion must dispatch the job without waiting out the hour.
+        Q_EMIT reconnect.automation()->quotaCommandSucceeded(queue.quotaIncident_ - 1);
+        if (!queue.publicQuotaUntil() || queue.busy()) return reject(__LINE__);
+        Q_EMIT reconnect.automation()->quotaCommandSucceeded(queue.quotaIncident_);
+        if (queue.publicQuotaUntil()) return reject(__LINE__);
         if (!until([&] { return !queue.busy() && queue.rows_.at(row).state != State::waiting; }) ||
             queue.rows_.at(row).state != State::locked ||
             !role("canRetry") || role("completedTransfer") || QFile::exists(path) ||
@@ -493,6 +501,17 @@ struct AccountTest {
         const auto updated = std::ranges::find(again, job.id, &persistence::QueuedDownload::transferId);
         if (updated == again.end() || updated->directAfterMs != later || updated->resumeId != routed->resumeId ||
             updated->directFirst || updated->route != job.route) return false;
+        const std::string throttle(32, 'a');
+        store.rememberWait({throttle, 429, later, 1});
+        store.retryDirectQuota(service.scope, ms);
+        persistence::TransferStore retried{checkpoint};
+        const auto remaining = retried.loadWaits(ms);
+        const auto retriedJobs = retried.downloads();
+        const auto direct = std::ranges::find(retriedJobs, job.id, &persistence::QueuedDownload::transferId);
+        const auto proxy = std::ranges::find(retriedJobs, legacyId, &persistence::QueuedDownload::transferId);
+        if (remaining.size() != 1 || remaining.front().scope != throttle || remaining.front().status != 429 ||
+            direct == retriedJobs.end() || direct->directAfterMs != ms || direct->resumeId != routed->resumeId ||
+            proxy == retriedJobs.end() || proxy->directAfterMs || proxy->directFirst) return false;
         std::cout << "Verified two quota windows, preserved checkpoint and proxy-only consent after reopening\n";
         return true;
     }
@@ -619,6 +638,16 @@ struct AccountTest {
                 !queue.data(queue.index(0), status).toString().startsWith("Descarga directa de MEGA agotada.") ||
                 !queue.data(queue.index(1), status).toString().contains("Demasiadas solicitudes") ||
                 !capture()) return false;
+            queue.suspendAll(true);
+            queue.waits_.report(DownloadWaits::serviceKey(), {429, 240}, now);
+            queue.waits_.report(drive.storage, {509, 180}, now);
+            queue.pending_[0].directAfterMs = limited.directAfterMs;
+            auto heldLock = std::move(queue.queueLock_);
+            queue.retryDirectQuota();
+            queue.queueLock_ = std::move(heldLock);
+            if (queue.publicQuotaUntil() || !queue.waits_.active(drive, now) || !queue.waits_.active(folder, now) ||
+                queue.waits_.active(folder, now)->status != 429 || queue.pending_[1].directAfterMs ||
+                !queue.pending_[0].wouldUseDirect(true, QDateTime::currentMSecsSinceEpoch())) return false;
             queue.waits_ = {};
             queue.waits_.report(folder.storage, {429, 1}, QDateTime::currentMSecsSinceEpoch());
             if (!queue.publicQuotaTime().isEmpty() || queue.publicQuotaUntil()) return false;

@@ -189,6 +189,7 @@ public:
     std::vector<QueuedDownload> downloads() const;
     void rememberWait(const DownloadWait& wait, std::string_view exhaustedId = {},
                       std::int64_t directAfterMs = 0);
+    void retryDirectQuota(std::string_view scope, std::int64_t nowMs);
     std::vector<DownloadWait> loadWaits(std::int64_t nowMs);
 
 private:

@@ -124,6 +124,7 @@ public:
     [[nodiscard]] QString historyMessage() const;
     [[nodiscard]] QAbstractItemModel* history();
     [[nodiscard]] qint64 publicQuotaUntil() const;
+    Q_INVOKABLE void retryDirectQuota();
     [[nodiscard]] QString publicQuotaTime() const;
     [[nodiscard]] bool canQueue() const;
     [[nodiscard]] bool busy() const;
@@ -427,6 +428,7 @@ private:
     mutable std::unordered_map<std::string, int> resultRows_;
     mutable int indexedRows_ = 0;
     [[nodiscard]] int resultRow(const std::string& id) const;
+    quint64 quotaIncident_{};
     std::deque<Job> pending_;
     struct Running {
         QString path;
@@ -435,6 +437,7 @@ private:
         bool routed;
         bool volatileSource = false;
         bool manuallyPaused = false;
+        qint64 directRetryMs = 0;
     };
     std::map<int, Running> active_;
     bool orderDeferred_ = false;

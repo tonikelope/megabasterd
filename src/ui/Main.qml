@@ -2497,6 +2497,11 @@ ApplicationWindow {
                                 .map(value => String(value).padStart(2, "0")).join(":")
                         }
                     }
+                    AppButton {
+                        colors: theme
+                        text: qsTranslate("QueueView", "Retry")
+                        onClicked: window.transferController.retryDirectQuota()
+                    }
                 }
                 RowLayout {
                     visible: transferTabs.currentIndex === 0

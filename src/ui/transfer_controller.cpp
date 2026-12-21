@@ -912,6 +912,9 @@ void TransferController::observeFileTools(FileTools& tools)
 void TransferController::setPreferences(DesktopPreferences& preferences)
 {
     preferences_ = &preferences;
+    connect(preferences.automation(), &Automation::quotaCommandSucceeded, this, [this](quint64 incident) {
+        if (incident == quotaIncident_) retryDirectQuota();
+    });
     const auto update = [this] {
         maxConcurrent = std::min(preferences_->parallelDownloads(), preferences_->globalDownloadSlots());
         pool_.setMaxThreadCount(maxConcurrent);
@@ -1702,6 +1705,35 @@ QString TransferController::publicQuotaTime() const
     return until ? retryTime(until) : QString{};
 }
 
+void TransferController::retryDirectQuota()
+{
+    const auto now = QDateTime::currentMSecsSinceEpoch();
+    if (shuttingDown_ || !waits_.directQuota(now)) return;
+    ++quotaIncident_;
+    waits_.clearDirectQuota();
+    for (auto& [row, running] : active_) {
+        if (running.routed) running.directRetryMs = now;
+    }
+    for (auto& job : pending_) job.directAfterMs = std::min(job.directAfterMs, now);
+    if (queueLock_) {
+        ++storageTasks_;
+        storagePool_.start([this, now] {
+            bool saved = false;
+            try {
+                persistence::TransferStore{historyPath_}.retryDirectQuota(DownloadWaits::publicStorage().toStdString(), now);
+                saved = true;
+            } catch (const std::exception&) {}
+            QMetaObject::invokeMethod(this, [this, saved] {
+                --storageTasks_;
+                if (!saved) setMessage(tr("The queue settings for this download could not be saved."));
+                signalIfIdle();
+            }, Qt::QueuedConnection);
+        });
+    }
+    updateWaits();
+    startNext();
+}
+
 void TransferController::updateWaits()
 {
     const int interval = waits_.nextInterval(QDateTime::currentMSecsSinceEpoch());
@@ -1717,20 +1749,21 @@ void TransferController::updateWaits()
 
 void TransferController::rememberWait(const QByteArray& key, mega_service::DownloadLimit limit, Job* exhausted, bool providerApi)
 {
+    const auto now = QDateTime::currentMSecsSinceEpoch();
+    const bool direct = !providerApi && limit.status == 509 && key == DownloadWaits::publicStorage();
+    if (direct && !waits_.directQuota(now)) ++quotaIncident_;
     if (preferences_) {
         preferences_->diagnostics()->limits(limit.status, limit.seconds);
-        if (!providerApi && limit.status == 509) preferences_->automation()->quotaReached();
+        if (!providerApi && limit.status == 509) preferences_->automation()->quotaReached(direct ? quotaIncident_ : 0);
     }
-    const auto now = QDateTime::currentMSecsSinceEpoch();
     const auto& target = limit.status == 429 && key == DownloadWaits::publicStorage()
         ? DownloadWaits::serviceKey() : key;
     auto wait = waits_.report(target, limit, now);
     if (!wait && exhausted && !key.isEmpty()) {
         // Another file may already have registered a longer wait for this host.
         // Persist this file's route change too, without shortening that deadline.
-        if (const auto* current = waits_.active({key, {}}, now)) {
-            wait = *current;
-            wait->status = 509;
+        if (direct) {
+            if (const auto* current = waits_.directQuota(now)) wait = *current;
         }
     }
     if (!wait) return;
@@ -2437,6 +2470,8 @@ void TransferController::finish(int row, State state, QString detail, std::optio
         waits_.succeeded(rows_.at(row).scope, QDateTime::currentMSecsSinceEpoch());
     if (blocked && state == State::waiting && task->second.manuallyPaused)
         blocked->schedule.held = true;
+    if (blocked && task->second.directRetryMs)
+        blocked->directAfterMs = std::min(blocked->directAfterMs, task->second.directRetryMs);
     active_.erase(task);
     if (active_.empty()) progressTimer_.stop();
     emit throughputChanged();

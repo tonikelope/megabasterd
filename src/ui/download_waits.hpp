@@ -44,6 +44,7 @@ public:
         const auto it = entries_.constFind(publicStorage());
         return it != entries_.cend() && it->status == 509 && it->untilMs > now ? &it.value() : nullptr;
     }
+    void clearDirectQuota() { entries_.remove(publicStorage()); }
     const Wait* active(const DownloadScope& scope, qint64 now, bool smart = false) const {
         const Wait* result = nullptr;
         const bool shared = scope.storage == publicStorage();

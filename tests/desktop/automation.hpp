@@ -171,8 +171,10 @@ inline bool verify()
     QObject::connect(&actions, &Automation::executed, [&](int, bool ok, bool) { ++executed; failures += !ok; });
     actions.drained(true, true, true, false);
     if (actions.pending()) return check(__LINE__);
-    actions.quotaReached();
-    actions.quotaReached();
+    QList<quint64> retries;
+    QObject::connect(&actions, &Automation::quotaCommandSucceeded, [&](quint64 incident) { retries.append(incident); });
+    actions.quotaReached(42);
+    actions.quotaReached(43);
     actions.completed(false);
     actions.completed(false);
     actions.drained(true, false, false, true);
@@ -181,7 +183,7 @@ inline bool verify()
     actions.checksFinished();
     actions.searchFinished();
     if (!wait([&] { return !actions.pending() && received.size() == 3 && requests.size() == 3; }) ||
-        executed != 6 || failures) return check(__LINE__);
+        executed != 6 || failures || !wait([&] { return retries == QList<quint64>{42}; })) return check(__LINE__);
     received.sort();
     if (received != QStringList{"event 0", "event 1", "event 2"}) return check(__LINE__);
     std::ranges::sort(requests);
@@ -199,7 +201,10 @@ inline bool verify()
     actions.test(0, command.arg(9));
     actions.test(3, "http://127.0.0.1:" + port + "/redirect");
     if (!wait([&] { return !actions.pending() && received.size() == 4; }) ||
-        received.last() != "event 9" || failures != 1 || requests.size() != 4) return check(__LINE__);
+        received.last() != "event 9" || retries.size() != 1 || failures != 1 || requests.size() != 4) return check(__LINE__);
+    if (!save(actions, Automation::Quota, directory.filePath("missing-command"), true)) return check(__LINE__);
+    actions.quotaReached(44);
+    if (!wait([&] { return !actions.pending(); }) || failures != 2 || retries.size() != 1) return check(__LINE__);
     for (int i = 0; i < Automation::Count; ++i)
         if (!save(actions, i, {}, false) || actions.enabled(i)) return check(__LINE__);
     return true;

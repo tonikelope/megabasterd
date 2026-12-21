@@ -29,9 +29,10 @@ public:
     Q_INVOKABLE void drained(bool downloads, bool uploads, bool idle, bool clean);
     Q_INVOKABLE void checksFinished() { trigger(Checks); }
     Q_INVOKABLE void searchFinished() { trigger(Search); }
-    void quotaReached() { trigger(Quota); }
+    void quotaReached(quint64 incident = 0) { trigger(Quota, incident); }
     void completed(bool upload);
 signals:
+    void quotaCommandSucceeded(quint64 incident);
     void readyChanged();
     void pendingChanged();
     void saved(int event, bool ok);
@@ -43,8 +44,8 @@ private:
         bool active{}, saving{}, running{};
         QElapsedTimer cooldown;
     };
-    void trigger(Event event);
-    void launch(int event, const QString& text, bool manual);
+    void trigger(Event event, quint64 incident = 0);
+    void launch(int event, const QString& text, bool manual, quint64 incident = 0);
     void dispatched(int event, bool ok, bool manual);
     QString profile_;
     std::array<Action, Count> actions_{};

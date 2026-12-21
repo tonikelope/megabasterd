@@ -36,11 +36,10 @@ CredentialId actionKey(const QByteArray& id)
 
 // The command is entirely user-supplied. Never interpolate a link, file name,
 // error, account or other externally controlled value. Do not start a shell.
-bool launchCommand(const QString& command)
+bool configureCommand(QProcess& process, const QString& command)
 {
     auto args = QFileInfo(command).isFile() ? QStringList{command} : QProcess::splitCommand(command);
     if (args.isEmpty()) return false;
-    QProcess process;
     process.setProgram(args.takeFirst());
     process.setArguments(args);
     process.setStandardInputFile(QProcess::nullDevice());
@@ -51,7 +50,7 @@ bool launchCommand(const QString& command)
         args->flags |= CREATE_NO_WINDOW;
     });
 #endif
-    return process.startDetached();
+    return true;
 }
 } // namespace
 
@@ -170,7 +169,7 @@ void Automation::drained(bool downloads, bool uploads, bool idle, bool clean)
     if (idle && std::exchange(any_, false) && clean) trigger(Transfers);
 }
 
-void Automation::trigger(Event event)
+void Automation::trigger(Event event, quint64 incident)
 {
     auto& action = actions_[event];
     if (!ready_ || !action.active || action.saving || action.running) return;
@@ -178,7 +177,7 @@ void Automation::trigger(Event event)
         if (action.cooldown.isValid() && action.cooldown.elapsed() < cooldownMs) return;
         action.cooldown.start();
     }
-    launch(event, action.text, false);
+    launch(event, action.text, false, incident);
 }
 
 void Automation::test(int event, const QString& input)
@@ -188,14 +187,40 @@ void Automation::test(int event, const QString& input)
     launch(event, text, true);
 }
 
-void Automation::launch(int event, const QString& text, bool manual)
+void Automation::launch(int event, const QString& text, bool manual, quint64 incident)
 {
     actions_[event].running = true;
     ++pending_;
     emit pendingChanged();
+    if (event == Quota && incident && !manual) {
+        // Observe completion asynchronously. A long-running script must not
+        // block credential storage or keep the application open.
+        auto* process = new QProcess;
+        if (!configureCommand(*process, text)) {
+            delete process;
+            dispatched(event, false, false);
+            return;
+        }
+        connect(process, &QProcess::started, this, [this] {
+            dispatched(Quota, true, false);
+        });
+        connect(process, &QProcess::errorOccurred, process, [process](QProcess::ProcessError error) {
+            if (error == QProcess::FailedToStart) process->deleteLater();
+        });
+        connect(process, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
+            if (error == QProcess::FailedToStart) dispatched(Quota, false, false);
+        });
+        connect(process, &QProcess::finished, process, &QObject::deleteLater);
+        connect(process, &QProcess::finished, this, [this, incident](int code, QProcess::ExitStatus status) {
+            if (status == QProcess::NormalExit && code == 0) emit quotaCommandSucceeded(incident);
+        });
+        process->start();
+        return;
+    }
     if (event < Transfers) {
         storage_.start([this, event, text, manual] {
-            const bool ok = launchCommand(text);
+            QProcess process;
+            const bool ok = configureCommand(process, text) && process.startDetached();
             QMetaObject::invokeMethod(this, [this, event, ok, manual] { dispatched(event, ok, manual); },
                                       Qt::QueuedConnection);
         });
