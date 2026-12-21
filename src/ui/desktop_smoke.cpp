@@ -11235,11 +11235,32 @@ int main(int argc, char* argv[])
                     return logRows && logRows->property("atYEnd").toBool();
                 };
                 if (journal->rowCount() != 10000 || !atEnd()) return fail("Debug log capacity or follow failed");
-                logRows->setProperty("following", false);
-                QMetaObject::invokeMethod(logRows, "positionViewAtBeginning");
+                const auto wheelLog = [&](int delta) {
+                    const auto center = logRows->mapToScene(logRows->boundingRect().center());
+                    QWheelEvent wheel{center, center, {}, QPoint{0, delta}, Qt::NoButton, Qt::NoModifier,
+                                      Qt::NoScrollPhase, false};
+                    wheel.setTimestamp(static_cast<quint64>(QDateTime::currentMSecsSinceEpoch()));
+                    QCoreApplication::sendEvent(quickWindow, &wheel);
+                    QEventLoop scroll;
+                    QTimer::singleShot(450, &scroll, &QEventLoop::quit);
+                    scroll.exec();
+                    qInfo() << "Wheel sample" << delta << wheel.isAccepted() << logRows->property("contentY")
+                            << logRows->property("atYEnd") << logRows->property("following");
+                };
+                wheelLog(240);
+                if (atEnd() || logRows->property("following").toBool()) return fail("Wheel did not pause log following");
+                const auto selectedLine = journal->index(0, 0).data().toString();
                 journal->setRecording(true);
                 if (atEnd()) return fail("Debug log lost manual position");
-                logRows->setProperty("following", true);
+                journal->copyLine(selectedLine);
+                if (journal->index(0, 0).data().toString() == selectedLine ||
+                    QGuiApplication::clipboard()->text() != selectedLine) return fail("Log copy changed after eviction");
+                for (int step = 0; step < 5 && !atEnd(); ++step) wheelLog(-240);
+                if (!atEnd() || !logRows->property("following").toBool()) {
+                    qWarning() << "Log wheel" << logRows->property("contentY") << logRows->property("originY")
+                               << logRows->property("contentHeight") << logRows->height() << logRows->property("following");
+                    return fail("Wheel did not resume log following");
+                }
                 journal->setRecording(false);
                 if (!atEnd()) return fail("Debug log stopped following at capacity");
                 journal->file(savedLog, true);

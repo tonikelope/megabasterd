@@ -17,6 +17,17 @@ Pane {
         problem.visible = false
     }
     background: Rectangle { radius: 14; color: dialog.colors.surface; border.color: dialog.colors.line }
+    // Keep the selected text even when the rolling log recycles its delegate.
+    Menu {
+        id: lineMenu
+        property string line
+        MenuItem {
+            objectName: "copyDiagnosticLine"
+            text: qsTranslate("EditMenu", "Copy")
+            onTriggered: dialog.logModel.copyLine(lineMenu.line)
+        }
+        onClosed: line = ""
+    }
     FileDialog {
         id: chooser
         property bool saving: false
@@ -86,7 +97,7 @@ Pane {
                 symbol: "copy"
                 enabled: rows.count > 0
                 Accessible.name: qsTranslate("EditMenu", "Copy")
-                onClicked: dialog.logModel.copyRows(-1)
+                onClicked: dialog.logModel.copyRows()
             }
             Tool {
                 symbol: "backup"
@@ -146,7 +157,13 @@ Pane {
                         positionViewAtEnd()
                     }
                 }
-                onContentYChanged: if (moving || bar.pressed) following = atYEnd
+                // Wheel events can update atYEnd after contentY and movementEnded.
+                // A new insertion can move the end away without user input.
+                onAtYEndChanged: {
+                    if (atYEnd) following = true
+                    else if (moving || bar.pressed) following = false
+                }
+                onContentYChanged: if ((moving || bar.pressed) && !atYEnd) following = false
                 onMovementEnded: following = atYEnd
                 onVisibleChanged: {
                     following = true
@@ -184,13 +201,11 @@ Pane {
                     ListView.onReused: deselect()
                     TapHandler {
                         acceptedButtons: Qt.RightButton
-                        onTapped: context.popup()
+                        onTapped: {
+                            lineMenu.line = entry.display
+                            lineMenu.popup()
+                        }
                     }
-                    Menu {
-                        id: context
-                        MenuItem { text: qsTranslate("EditMenu", "Copy"); onTriggered: dialog.logModel.copyRows(entry.index) }
-                    }
-                    required property int index
                 }
             }
         }

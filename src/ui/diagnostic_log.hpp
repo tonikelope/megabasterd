@@ -50,7 +50,8 @@ public:
     void fileFailure(persistence::FileAction action, persistence::FileStatus status, int count);
     Q_INVOKABLE void search(const QString& text);
     Q_INVOKABLE void clearLog();
-    Q_INVOKABLE void copyRows(int row = -1);
+    Q_INVOKABLE void copyRows();
+    Q_INVOKABLE void copyLine(const QString& text);
     Q_INVOKABLE void file(const QUrl& url, bool save);
     Q_INVOKABLE void live();
 signals:

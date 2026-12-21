@@ -275,10 +275,13 @@ QString DiagnosticLog::selection() const {
     return rows.join(u'\n');
 }
 
-void DiagnosticLog::copyRows(int row) {
+void DiagnosticLog::copyRows() {
     flush();
-    const auto text = row < 0 ? selection() : index(row, 0).data().toString();
-    if (!text.isEmpty()) AppClipboard::copy(text);
+    AppClipboard::copy(selection());
+}
+
+void DiagnosticLog::copyLine(const QString& text) {
+    AppClipboard::copy(text);
 }
 
 void DiagnosticLog::live() {
