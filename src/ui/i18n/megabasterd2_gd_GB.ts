@@ -1903,8 +1903,40 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Bac progsaidhean a dh’fhàilligeas an deuchainn</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Gus an tèid an toirt air falbh no an soirbhich le deuchainn eile.</translation>
+            <source>Unblock</source>
+            <translation>Dì-bhac</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Dì-bhac a h-uile progsaidh?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Cumaidh seo toradh na deuchainn agus cuota MEGA.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Bheir seo air falbh am progsaidh is am bacadh. Leumaidh liostaichean cèine thairis air.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Às-phortaich a h-uile progsaidh gun teisteasan, fiù ’s feadhainn bhacte no gun deuchainn.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Feuch an fheadhainn bhacte a-rithist ach nuair a thathar a’ feitheamh air cuota. Dì-bhacaidh soirbheachas iad.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Gus an tèid a dhì-bhacadh no a thoirt air falbh no an soirbhich leis.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Stad deuchainnean ri thighinn agus cùm na toraidhean.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Seallaidh reultan earbsachd is astar o chionn ghoirid. Tha sgrìob a’ ciallachadh gun deuchainn.</translation>
         </message>
         <message>
             <source>Single proxy</source>

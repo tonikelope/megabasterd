@@ -1903,8 +1903,40 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Blockera proxyservrar som misslyckas i testet</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Tills de tas bort eller klarar ett nytt test.</translation>
+            <source>Unblock</source>
+            <translation>Avblockera</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Avblockera alla proxyservrar?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Behåller testresultatet och MEGA-kvoten.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Tar bort servern och blockeringen. Fjärrlistor hoppar över den.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Exporterar alla utan inloggningsuppgifter, även blockerade och otestade.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Testar blockerade igen förutom vid kvotväntan. Ett godkänt test avblockerar servern.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Tills den avblockeras, tas bort eller klarar testet.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Stoppar väntande tester och behåller resultaten.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Stjärnor visar tillförlitlighet och aktuell hastighet. Streck betyder otestad.</translation>
         </message>
         <message>
             <source>Single proxy</source>

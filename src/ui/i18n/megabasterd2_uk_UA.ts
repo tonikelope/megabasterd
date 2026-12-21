@@ -1903,8 +1903,40 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Блокувати проксі, що не пройшли тест</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>До видалення або успішного повторного тесту.</translation>
+            <source>Unblock</source>
+            <translation>Розблокувати</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Розблокувати всі проксі?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Результат тесту й квота MEGA не зміняться.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Вилучає проксі й блокування. Віддалені списки його пропускатимуть.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Експортує всі проксі без облікових даних, зокрема заблоковані й неперевірені.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Повторює тест, крім очікування квоти. Успішний тест знімає блокування.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>До розблокування, вилучення або успішного тесту.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Зупиняє решту тестів і зберігає результати.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Зірки показують надійність і нещодавню швидкість. Риска означає відсутність тесту.</translation>
         </message>
         <message>
             <source>Single proxy</source>

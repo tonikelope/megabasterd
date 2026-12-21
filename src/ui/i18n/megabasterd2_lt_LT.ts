@@ -1903,8 +1903,40 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Blokuoti testo neišlaikiusius serverius</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Iki pašalinimo arba sėkmingo pakartotinio testo.</translation>
+            <source>Unblock</source>
+            <translation>Atblokuoti</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Atblokuoti visus serverius?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Testo rezultatas ir MEGA kvota nesikeičia.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Pašalina serverį ir blokavimą. Nuotoliniai sąrašai jį praleis.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Eksportuoja visus be prisijungimo duomenų, įskaitant užblokuotus ir netikrintus.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Pakartoja testą, išskyrus laukiančius kvotos. Sėkmė atblokuoja serverį.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Iki atblokavimo, pašalinimo arba sėkmingo testo.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Stabdo laukiančius testus ir išsaugo rezultatus.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Žvaigždės rodo patikimumą ir naujausią greitį. Brūkšnys reiškia, kad netikrinta.</translation>
         </message>
         <message>
             <source>Single proxy</source>

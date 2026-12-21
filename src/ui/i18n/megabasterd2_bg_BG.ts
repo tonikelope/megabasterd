@@ -1903,8 +1903,40 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Блокирай прокситата с неуспешен тест</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>До премахване или успешен повторен тест.</translation>
+            <source>Unblock</source>
+            <translation>Отблокирай</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Отблокиране на всички проксита?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Запазва резултата от теста и квотата на MEGA.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Премахва проксито и блокирането. Отдалечените списъци ще го пропускат.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Експортира всички, включително блокираните и непроверените, без данни за вход.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Повтаря теста освен при изчакване на квота. Успехът отблокира проксито.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>До отблокиране, премахване или успешен тест.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Спира чакащите тестове и запазва резултатите.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Звездите показват надеждност и скорошна скорост. Тире означава липса на тест.</translation>
         </message>
         <message>
             <source>Single proxy</source>

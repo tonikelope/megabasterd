@@ -1903,8 +1903,40 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Estä testin hylkäämät välityspalvelimet</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Kunnes palvelin poistetaan tai se läpäisee uuden testin.</translation>
+            <source>Unblock</source>
+            <translation>Poista esto</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Poistetaanko kaikki välityspalvelinten estot?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Testitulos ja MEGA-kiintiö säilyvät.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Poistaa välityspalvelimen ja eston. Etälistat ohittavat sen.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Vie kaikki ilman tunnuksia, myös estetyt ja testaamattomat.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Testaa estetyt uudelleen kiintiön odotusta lukuun ottamatta. Onnistuminen poistaa eston.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Kunnes esto tai palvelin poistetaan tai testi onnistuu.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Pysäyttää odottavat testit ja säilyttää tulokset.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Tähdet kuvaavat luotettavuutta ja viimeaikaista nopeutta. Viiva tarkoittaa testaamatonta.</translation>
         </message>
         <message>
             <source>Single proxy</source>

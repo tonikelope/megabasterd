@@ -1903,8 +1903,40 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Sikertelen teszt esetén a proxy letiltása</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Eltávolításig vagy sikeres újratesztelésig.</translation>
+            <source>Unblock</source>
+            <translation>Feloldás</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Feloldja az összes proxy tiltását?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>A teszt eredménye és a MEGA-kvóta nem változik.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Törli a proxyt és a tiltást. A távoli listák kihagyják.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Az összes proxyt exportálja hitelesítő adatok nélkül, a letiltottakat és a nem tesztelteket is.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>A kvótára várók kivételével újrateszteli a letiltottakat. Siker esetén feloldja a tiltást.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Feloldásig, eltávolításig vagy sikeres tesztig.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Leállítja a függő teszteket, az eredményeket megtartja.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>A csillagok a megbízhatóságot és a legutóbbi sebességet jelzik. A vonal jelentése nincs tesztelve.</translation>
         </message>
         <message>
             <source>Single proxy</source>

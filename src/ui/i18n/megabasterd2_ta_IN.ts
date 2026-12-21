@@ -1903,8 +1903,40 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>சோதனையில் தோல்வியுற்ற ப்ராக்ஸிகளைத் தடு</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>நீக்கும் வரை அல்லது மறுசோதனையில் வெற்றி பெறும் வரை.</translation>
+            <source>Unblock</source>
+            <translation>தடையை நீக்கு</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>அனைத்து ப்ராக்ஸிகளின் தடையையும் நீக்கவா?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>சோதனை முடிவும் MEGA ஒதுக்கீடும் மாறாது.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>ப்ராக்ஸியையும் தடையையும் நீக்கும். தொலைப்பட்டியல்கள் அதைத் தவிர்க்கும்.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>தடுக்கப்பட்டவை, சோதிக்காதவை உட்பட அனைத்தையும் உள்நுழைவு விவரங்கள் இன்றி ஏற்றுமதி செய்யும்.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>ஒதுக்கீட்டுக்குக் காத்திருப்பவை தவிர மற்றவற்றை மீண்டும் சோதிக்கும். வெற்றி தடையை நீக்கும்.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>தடை நீக்கம், அகற்றம் அல்லது சோதனை வெற்றி வரை.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>நிலுவைச் சோதனைகளை நிறுத்தி முடிவுகளை வைத்திருக்கும்.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>நட்சத்திரங்கள் நம்பகத்தன்மையையும் சமீபத்திய வேகத்தையும் காட்டும். கோடு சோதிக்கப்படாததைக் குறிக்கும்.</translation>
         </message>
         <message>
             <source>Single proxy</source>

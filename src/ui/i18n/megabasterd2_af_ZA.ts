@@ -1903,8 +1903,40 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Blokkeer instaanbedieners wat die toets druip</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Tot verwydering of ’n suksesvolle hertoets.</translation>
+            <source>Unblock</source>
+            <translation>Ontblokkeer</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Alle instaanbedieners ontblokkeer?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Hef die blokkering op sonder om die toetsuitslag of MEGA-kwota te verander.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Verwyder die instaanbediener en blokkering. Afgeleë lyste slaan dit oor.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Voer almal sonder aanmeldbesonderhede uit, ook geblokkeerdes en ongetoetstes.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Hertoets geblokkeerdes behalwe tydens kwotawagte. Sukses ontblokkeer hulle.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Tot ontblokkering, verwydering of ’n suksesvolle toets.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Stop hangende toetse en behou uitslae.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Sterre wys betroubaarheid en onlangse spoed. ’n Streep beteken ongetoets.</translation>
         </message>
         <message>
             <source>Single proxy</source>

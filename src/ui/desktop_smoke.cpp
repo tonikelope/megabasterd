@@ -7062,6 +7062,13 @@ int main(int argc, char* argv[])
             if (errors.totalBlocked() != list.size() ||
                 !errors.index(0).data(errors.roleNames().key("permanentBlock")).toBool())
                 return fail("Permanent block counter or badge missing");
+            auto* rankedErrors = errors.displayList();
+            const auto oneAddress = rankedErrors->index(0, 0).data(errors.roleNames().key("proxyAddress")).toString();
+            errors.unblockDisplayed(1, oneAddress);
+            if (errors.totalBlocked() != list.size()) return fail("Stale row unblocked another proxy");
+            errors.unblockDisplayed(0, oneAddress);
+            if (errors.totalBlocked() != list.size() - 1 || errors.verifiedCount())
+                return fail("Individual unblock changed other proxies or verified the route");
             errors.unblockAll();
             if (errors.totalBlocked() || errors.verifiedCount() || errors.blockedCount() ||
                 errors.index(0).data(errors.roleNames().key("permanentBlock")).toBool())
@@ -12798,7 +12805,12 @@ int main(int argc, char* argv[])
                 !idx.data(role("testResult")).toString().contains("TCP") ||
                 idx.data(role("blockedUntil")).toLongLong() < QDateTime::currentMSecsSinceEpoch() + 40000)
                 return fail("Refused connection did not trigger the full proxy cooldown");
-            if (!QMetaObject::invokeMethod(unlock, "clicked") || proxies.blockedCount() || proxies.totalBlocked() ||
+            auto* confirmation = window->findChild<QObject*>("confirmClearProxies");
+            if (!confirmation || !QMetaObject::invokeMethod(unlock, "clicked") ||
+                !confirmation->property("visible").toBool() || !confirmation->property("unlocking").toBool() ||
+                proxies.totalBlocked() != 1 || !QMetaObject::invokeMethod(confirmation, "reject") ||
+                proxies.totalBlocked() != 1 || !QMetaObject::invokeMethod(unlock, "clicked") ||
+                !QMetaObject::invokeMethod(confirmation, "accept") || proxies.blockedCount() || proxies.totalBlocked() ||
                 unlock->property("enabled").toBool() || !unlock->property("text").toString().endsWith("(0)") ||
                 proxies.verifiedCount() || !idx.data(role("testResult")).toString().startsWith("✗"))
                 return fail("Unblock all did not clear the deadline and preserve the failed test");

@@ -1903,8 +1903,40 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Αποκλεισμός όσων αποτυγχάνουν στη δοκιμή</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Μέχρι την αφαίρεση ή την επιτυχή επανάληψη της δοκιμής.</translation>
+            <source>Unblock</source>
+            <translation>Άρση αποκλεισμού</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Άρση αποκλεισμού όλων των διακομιστών;</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Διατηρεί το αποτέλεσμα δοκιμής και το όριο MEGA.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Αφαιρεί τον διακομιστή και τον αποκλεισμό. Οι απομακρυσμένες λίστες θα τον αγνοούν.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Εξαγωγή όλων χωρίς διαπιστευτήρια, ακόμη και αποκλεισμένων και μη δοκιμασμένων.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Επανέλεγχος εκτός αναμονής ορίου. Η επιτυχία αίρει τον αποκλεισμό.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Μέχρι άρση, αφαίρεση ή επιτυχή δοκιμή.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Διακόπτει εκκρεμείς δοκιμές και διατηρεί τα αποτελέσματα.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Τα αστέρια δείχνουν αξιοπιστία και πρόσφατη ταχύτητα. Η παύλα σημαίνει χωρίς δοκιμή.</translation>
         </message>
         <message>
             <source>Single proxy</source>

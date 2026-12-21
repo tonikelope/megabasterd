@@ -1903,8 +1903,40 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>テストに失敗したプロキシをブロック</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>削除するか再テストに成功するまでブロックします。</translation>
+            <source>Unblock</source>
+            <translation>ブロック解除</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>すべてのプロキシのブロックを解除しますか？</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>テスト結果と MEGA の転送枠は変わりません。</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>プロキシとブロックを削除します。リモートリストでも除外されます。</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>ブロック中と未テストを含むすべてのプロキシを認証情報なしで出力します。</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>転送枠の回復待ちを除いて再テストし、成功すると解除します。</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>解除、削除、または再テスト成功までブロックします。</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>保留中のテストを停止し、完了した結果を保持します。</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>星は信頼性と最近の速度を示します。横線は未テストです。</translation>
         </message>
         <message>
             <source>Single proxy</source>

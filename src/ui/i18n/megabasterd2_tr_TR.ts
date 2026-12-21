@@ -1903,8 +1903,40 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Testi geçemeyen proxy’leri engelle</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Kaldırılana veya yeni bir testi geçene kadar.</translation>
+            <source>Unblock</source>
+            <translation>Engeli kaldır</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Tüm proxy engelleri kaldırılsın mı?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Test sonucu ve MEGA kotası değişmez.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Proxy’yi ve engeli kaldırır. Uzak listeler bunu atlar.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Engellenen ve denenmeyenler dahil tümünü kimlik bilgileri olmadan dışa aktarır.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Kota bekleyenler dışında engellenenleri tekrar sınar. Başarı engeli kaldırır.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Engel kaldırılana, silinene veya testi geçene kadar.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Bekleyen testleri durdurur ve sonuçları saklar.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Yıldızlar güvenilirliği ve son hızı gösterir. Çizgi test edilmediğini belirtir.</translation>
         </message>
         <message>
             <source>Single proxy</source>

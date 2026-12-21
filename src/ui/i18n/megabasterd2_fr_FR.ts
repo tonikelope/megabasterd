@@ -1903,8 +1903,40 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Bloquer les proxys qui échouent au test</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Jusqu’à la suppression ou la réussite d’un nouveau test.</translation>
+            <source>Unblock</source>
+            <translation>Débloquer</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Débloquer tous les proxys ?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Lève le blocage sans modifier le résultat du test ni le quota MEGA.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Supprime le proxy et son blocage. Les listes distantes l’ignoreront.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Exporte tous les proxys sans identifiants, même ceux bloqués ou non testés.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Reteste les proxys bloqués sauf en attente de quota. Un test réussi les débloque.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Jusqu’au déblocage, à la suppression ou à un test réussi.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Arrête les tests en attente et conserve les résultats.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Les étoiles indiquent la fiabilité et la vitesse récente. Un tiret signifie que le proxy n’a pas été testé.</translation>
         </message>
         <message>
             <source>Single proxy</source>

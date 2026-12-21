@@ -1903,8 +1903,40 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Proxy’s blokkeren die de test niet doorstaan</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Tot verwijdering of een geslaagde hertest.</translation>
+            <source>Unblock</source>
+            <translation>Deblokkeren</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Alle proxy’s deblokkeren?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Het testresultaat en MEGA-quotum blijven gelijk.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Verwijdert de proxy en blokkade. Externe lijsten slaan hem over.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Exporteert alle proxy’s zonder inloggegevens, ook geblokkeerde en ongeteste.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Test geblokkeerde proxy’s opnieuw behalve bij quotawachttijd. Een geslaagde test deblokkeert ze.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Tot deblokkering, verwijdering of een geslaagde test.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Stopt openstaande tests en behoudt resultaten.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Sterren tonen betrouwbaarheid en recente snelheid. Een streep betekent ongetest.</translation>
         </message>
         <message>
             <source>Single proxy</source>

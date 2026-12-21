@@ -1903,8 +1903,40 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Chặn proxy không vượt qua kiểm tra</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Cho đến khi xóa hoặc kiểm tra lại thành công.</translation>
+            <source>Unblock</source>
+            <translation>Bỏ chặn</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Bỏ chặn mọi proxy?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Giữ nguyên kết quả kiểm tra và hạn mức MEGA.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Xóa proxy và lệnh chặn. Danh sách từ xa sẽ bỏ qua proxy này.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Xuất tất cả không kèm thông tin đăng nhập, kể cả proxy bị chặn và chưa kiểm tra.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Kiểm tra lại trừ khi đang chờ hạn mức. Thành công sẽ bỏ chặn.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Đến khi bỏ chặn, xóa hoặc kiểm tra thành công.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Dừng kiểm tra đang chờ và giữ kết quả.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Sao thể hiện độ tin cậy và tốc độ gần đây. Dấu gạch là chưa kiểm tra.</translation>
         </message>
         <message>
             <source>Single proxy</source>

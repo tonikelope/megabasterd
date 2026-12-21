@@ -127,6 +127,7 @@ public:
     QAbstractItemModel* displayList() { return &display_; }
     Q_INVOKABLE void removeDisplayed(int row);
     Q_INVOKABLE void unblockAll();
+    Q_INVOKABLE void unblockDisplayed(int row, const QString& address);
     Q_INVOKABLE void resetRanking();
     Q_INVOKABLE void removeAll();
     Q_INVOKABLE void remove(int row);

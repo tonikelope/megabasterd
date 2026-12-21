@@ -652,6 +652,18 @@ void ProxyController::saveRanking()
     });
 }
 
+void ProxyController::unblockDisplayed(int row, const QString& address)
+{
+    if (!canEdit() || !entries_) return;
+    const auto source = display_.mapToSource(display_.index(row, 0));
+    // The ranking may have changed between pressing and releasing the button.
+    if (!source.isValid() || source.data(Address).toString() != address) return;
+    const auto& entry = entries_->at(source.row());
+    const bool changed = entry.statistics->unblock(smartproxy::RoutePolicy::Clock::now());
+    refreshStatistics();
+    if (changed) saveRanking();
+}
+
 void ProxyController::unblockAll()
 {
     if (!canEdit() || !entries_) return;

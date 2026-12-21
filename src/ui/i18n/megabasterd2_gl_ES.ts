@@ -1903,8 +1903,40 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
             <translation>Bloquear proxies que fallen a proba</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Ata eliminalos ou superar outra proba.</translation>
+            <source>Unblock</source>
+            <translation>Desbloquear</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Desbloquear todos os proxies?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Quita o bloqueo sen cambiar o resultado da proba nin a cota de MEGA.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Elimina o proxy e o bloqueo. As listas remotas omitírano.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Exporta todos sen credenciais, incluídos os bloqueados e os non probados.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Volve probar os bloqueados agás os que agardan pola cota. Se pasan, desbloquéanse.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Ata desbloquealo, eliminalo ou superar outra proba.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Detén as probas pendentes e conserva os resultados.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>As estrelas indican fiabilidade e velocidade recente. Un guión indica que non se probou.</translation>
         </message>
         <message>
             <source>Single proxy</source>

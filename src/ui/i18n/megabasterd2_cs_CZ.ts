@@ -1903,8 +1903,40 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Blokovat proxy, které neprojdou testem</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Do odstranění nebo úspěšného opakování testu.</translation>
+            <source>Unblock</source>
+            <translation>Odblokovat</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Odblokovat všechny proxy?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Zruší blokování bez změny výsledku testu nebo kvóty MEGA.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Odebere proxy i blokování. Vzdálené seznamy ji přeskočí.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Exportuje všechny proxy včetně blokovaných a neotestovaných bez přihlašovacích údajů.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Zopakuje test kromě čekání na kvótu. Úspěšný test proxy odblokuje.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Do odblokování, odstranění nebo úspěšného testu.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Zastaví čekající testy a zachová výsledky.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Hvězdy značí spolehlivost a nedávnou rychlost. Pomlčka znamená bez testu.</translation>
         </message>
         <message>
             <source>Single proxy</source>

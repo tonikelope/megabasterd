@@ -1903,8 +1903,40 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
             <translation>Blokuj proxy, które nie przeszły testu</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Do usunięcia lub pomyślnego ponownego testu.</translation>
+            <source>Unblock</source>
+            <translation>Odblokuj</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Odblokować wszystkie proxy?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Zachowuje wynik testu i limit MEGA.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Usuwa proxy i blokadę. Zdalne listy będą je pomijać.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Eksportuje wszystkie proxy bez danych logowania, także zablokowane i niesprawdzone.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Ponawia test poza okresem oczekiwania na limit. Udany test odblokowuje proxy.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Do odblokowania, usunięcia lub udanego testu.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Zatrzymuje oczekujące testy i zachowuje wyniki.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Gwiazdki pokazują niezawodność i ostatnią prędkość. Kreska oznacza brak testu.</translation>
         </message>
         <message>
             <source>Single proxy</source>

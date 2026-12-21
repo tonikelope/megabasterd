@@ -1903,8 +1903,40 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>阻止测试失败的代理</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>永久阻止，直到移除或重新测试成功。</translation>
+            <source>Unblock</source>
+            <translation>解除阻止</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>解除对所有代理的阻止？</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>解除阻止，保留测试结果和 MEGA 配额。</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>移除代理及其阻止记录。远程列表将跳过它。</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>导出所有代理，包括已阻止和未测试的代理，不含凭据。</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>重新测试被阻止的代理，等待配额的除外。通过测试后解除阻止。</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>直到解除阻止、移除或通过测试。</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>停止待处理的测试并保留已有结果。</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>星级反映可靠性和近期速度。横线表示尚未测试。</translation>
         </message>
         <message>
             <source>Single proxy</source>

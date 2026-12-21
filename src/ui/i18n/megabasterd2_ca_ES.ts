@@ -1903,8 +1903,40 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Bloqueja els servidors que fallin la prova</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>Fins que els eliminis o superin una altra prova.</translation>
+            <source>Unblock</source>
+            <translation>Desbloqueja</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Vols desbloquejar tots els servidors intermediaris?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Manté el resultat de la prova i la quota de MEGA.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Elimina el servidor i el bloqueig. Les llistes remotes l’ometran.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Exporta tots els servidors sense credencials, inclosos els bloquejats i els no provats.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Torna a provar els bloquejats excepte si esperen quota. Si passen la prova, es desbloquegen.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>Fins al desbloqueig, l’eliminació o una prova correcta.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Atura les proves pendents i conserva els resultats.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Les estrelles indiquen fiabilitat i velocitat recent. El guió indica que no s’ha provat.</translation>
         </message>
         <message>
             <source>Single proxy</source>

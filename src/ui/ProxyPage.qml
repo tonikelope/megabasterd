@@ -21,6 +21,7 @@ ColumnLayout {
     required property var preferences
     required property string publicQuotaTime
     readonly property int sourceCount: proxies.sources ? proxies.sources.split("\n").length : 0
+    readonly property string unblockHelp: qsTr("Clears the block without changing the test result or MEGA quota.")
     signal requestDefaults()
     Connections {
         target: page.proxies
@@ -62,6 +63,7 @@ ColumnLayout {
                 columns: width >= dismiss.implicitWidth + proceed.implicitWidth + 12 ? 2 : 1
                 AppButton {
                     id: dismiss
+                    helpText: qsTr("Cancel") + " / " + qsTr("Test SmartProxy list")
                     Layout.alignment: Qt.AlignRight
                     colors: page.colors
                     text: qsTr("Cancel")
@@ -69,6 +71,7 @@ ColumnLayout {
                 }
                 AppButton {
                     id: proceed
+                    helpText: qsTranslate("mb2::desktop::ProxyController", "HTTPS only. File download was not tested.")
                     objectName: "proxyHttpsOnly"
                     Layout.alignment: Qt.AlignRight
                     Layout.maximumWidth: accountWarning.availableWidth
@@ -130,6 +133,7 @@ ColumnLayout {
             }
             AppComboBox {
                 id: mode
+                helpText: model.join("\n")
                 objectName: "proxyInputMode"
                 visible: !setup.editingSources
                 Layout.fillWidth: true
@@ -163,6 +167,7 @@ ColumnLayout {
                 }
                 AppComboBox {
                     id: protocol
+                    helpText: autoLegend.text
                     visible: setup.single || (mode.currentIndex === 1 && !detectProtocol.checked)
                     objectName: "proxyProtocol"
                     colors: page.colors
@@ -174,6 +179,7 @@ ColumnLayout {
                 }
                 AppTextField {
                     id: host
+                    helpText: placeholderText + " (proxy.example.org)"
                     objectName: "proxyHost"
                     visible: setup.single
                     colors: page.colors
@@ -183,6 +189,7 @@ ColumnLayout {
                 }
                 AppTextField {
                     id: port
+                    helpText: placeholderText + " (1–65535)"
                     objectName: "proxyPort"
                     visible: setup.single
                     colors: page.colors
@@ -209,6 +216,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 AppTextField {
                     id: username
+                    helpText: placeholderText + " / " + protocol.currentText
                     colors: page.colors
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
@@ -216,6 +224,7 @@ ColumnLayout {
                 }
                 AppTextField {
                     id: password
+                    helpText: placeholderText + " / " + protocol.currentText
                     colors: page.colors
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
@@ -239,6 +248,10 @@ ColumnLayout {
                 Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 350))
                 AppTextArea {
                     id: addresses
+                    HoverHandler { id: pasteHover }
+                    ToolTip.visible: pasteHover.hovered
+                    ToolTip.delay: 450
+                    ToolTip.text: qsTr("New entries only, one per line. Existing proxies and lists are kept.") + "\n" + autoLegend.text
                     objectName: "smartProxySources"
                     colors: page.colors
                     font.pixelSize: 14
@@ -253,6 +266,10 @@ ColumnLayout {
                 Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 380))
                 AppTextArea {
                     id: feeds
+                    HoverHandler { id: feedsHover }
+                    ToolTip.visible: feedsHover.hovered
+                    ToolTip.delay: 450
+                    ToolTip.text: setup.editingSources ? editFeeds.helpText : qsTr("Remote lists") + "\n" + placeholderText
                     objectName: "smartProxyFeedUrls"
                     colors: page.colors
                     font.pixelSize: 14
@@ -262,6 +279,7 @@ ColumnLayout {
             }
             AppSwitch {
                 id: startupLists
+                helpText: text + "\n" + qsTr("Remote lists") + " (" + page.sourceCount + ")"
                 objectName: "refreshProxiesOnStartup"
                 visible: setup.remote
                 colors: page.colors
@@ -283,6 +301,7 @@ ColumnLayout {
                 AppButton {
                     colors: page.colors
                     text: qsTr("Cancel")
+                    helpText: text + " / " + (setup.editingSources ? editFeeds.text : editLists.text)
                     onClicked: setup.close()
                 }
                 AppButton {
@@ -291,6 +310,7 @@ ColumnLayout {
                     enabled: page.proxies.canEdit && (setup.single ? host.text.trim().length > 0 && port.acceptableInput
                         : setup.remote ? setup.editingSources || feeds.text.trim().length > 0 : addresses.text.trim().length > 0)
                     objectName: "saveProxyList"
+                    helpText: setup.remote ? text + "\n" + refreshLists.helpText : editLists.helpText
                     visible: !setup.fileModeSelected
                     text: setup.remote ? qsTr("Save and refresh") : qsTranslate("CommonActions", "Save")
                     onClicked: {
@@ -512,6 +532,7 @@ ColumnLayout {
                 columns: advanced.availableWidth >= resetAdvanced.implicitWidth + confirmButtons.implicitWidth + columnSpacing ? 2 : 1
                 AppButton {
                     id: resetAdvanced
+                    helpText: qsTr("Advanced settings") + " / " + text + "\n" + qsTr("Refresh interval") + " 60 min, " + qsTr("Connection timeout") + " 15 s, " + qsTr("Block duration") + " 300 s"
                     objectName: "resetAdvancedProxyOptions"
                     Layout.alignment: Qt.AlignHCenter
                     Layout.maximumWidth: advanced.availableWidth
@@ -537,6 +558,7 @@ ColumnLayout {
                     readonly property real buttonWidth: Math.max(cancelAdvanced.implicitWidth, saveAdvanced.implicitWidth)
                     AppButton {
                         id: cancelAdvanced
+                        helpText: text + " / " + qsTr("Advanced settings")
                         objectName: "cancelAdvancedProxyOptions"
                         Layout.preferredWidth: confirmButtons.buttonWidth
                         colors: page.colors
@@ -549,6 +571,7 @@ ColumnLayout {
                         enabled: page.proxies.canEdit && minutes.acceptableInput && seconds.acceptableInput
                                  && cooldown.acceptableInput
                         id: saveAdvanced
+                        helpText: text + " / " + qsTr("Advanced settings")
                         Layout.preferredWidth: confirmButtons.buttonWidth
                         objectName: "saveProxyOptions"
                         text: qsTranslate("CommonActions", "Save")
@@ -791,7 +814,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 centerIcon: true
                 objectName: "exportAllProxies"
-                helpText: text + " / TXT (" + entries.count + ")"
+                helpText: qsTr("Exports all proxies, including blocked and untested ones, without credentials.")
                 Layout.minimumWidth: Math.min(page.width, implicitWidth + 6)
                 Layout.maximumWidth: page.width
                 symbol: "upload"
@@ -892,7 +915,7 @@ ColumnLayout {
                         Layout.preferredWidth: 72
                         maximumLength: 3
                         validator: IntValidator { bottom: 1; top: 100 }
-                        helpText: qsTr("Parallel tests (1–100)")
+                        helpText: qsTr("Parallel tests (1–100)") + "\n" + qsTr("Connection timeout") + " " + page.proxies.timeout + " s"
                         Accessible.name: helpText
                     }
                 }
@@ -904,7 +927,7 @@ ColumnLayout {
                     wrapLabel: true
                     enabled: page.proxies.canEdit
                     text: qsTr("Test blocked proxies") + " (" + page.proxies.blockedCount + ")"
-                    helpText: qsTr("Test blocked proxies") + " / " + qsTr("Quota (HTTP 509)") + " ✗"
+                    helpText: qsTr("Retries blocked proxies except during quota waits. A successful test unblocks the proxy.")
                     checked: page.proxies.testBlocked
                     onToggled: {
                         if (!page.proxies.setTestBlocked(checked))
@@ -919,7 +942,7 @@ ColumnLayout {
                     wrapLabel: true
                     enabled: page.proxies.canEdit
                     text: qsTr("Block proxies that fail the test")
-                    helpText: qsTr("Permanent until removed or successfully retested.")
+                    helpText: qsTr("Permanent until unblocked, removed or successfully retested.")
                     checked: page.proxies.blockFailedTests
                     onToggled: {
                         if (!page.proxies.setBlockFailedTests(checked))
@@ -936,7 +959,7 @@ ColumnLayout {
                     enabled: page.proxies.testing ? !page.proxies.cancellingTest
                                                   : page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput
                     text: page.proxies.cancellingTest ? qsTr("CANCELLING...") : page.proxies.testing ? qsTr("Cancel") : "TEST"
-                    helpText: page.proxies.testing ? text : qsTr("Test SmartProxy list") + "\n"
+                    helpText: page.proxies.testing ? qsTr("Stops pending tests and keeps completed results.") : qsTr("Test SmartProxy list") + "\n"
                         + qsTr("Each test creates and removes a public 256-byte file through MegaDoctor.")
                         + "\nsmart_proxy_test_do_not_remove_<UUID>"
                     onClicked: page.proxies.testing ? page.proxies.cancelTest() : page.proxies.testList(Number(parallelTests.text), page.accountBook, page.sessions)
@@ -971,7 +994,8 @@ ColumnLayout {
             colors: page.colors
             text: qsTr("Unblock proxies") + " (" + page.proxies.totalBlocked + ")"
             enabled: page.proxies.canEdit && page.proxies.totalBlocked > 0
-            onClicked: page.proxies.unblockAll()
+            helpText: qsTr("Unblock all proxies?") + "\n" + page.unblockHelp
+            onClicked: confirmClear.confirm(false, true)
         }
         AppButton {
             id: refreshLists
@@ -988,7 +1012,9 @@ ColumnLayout {
     Dialog {
         id: confirmClear
         property bool rankingOnly: false
-        function confirm(ranking) {
+        property bool unlocking: false
+        function confirm(ranking, allBlocked) {
+            unlocking = !!allBlocked
             rankingOnly = ranking
             open()
         }
@@ -1005,7 +1031,8 @@ ColumnLayout {
             Label {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                text: (confirmClear.rankingOnly ? resetRanking.text : removeAll.text) + " (" + entries.count + ")"
+                text: confirmClear.unlocking ? qsTr("Unblock all proxies?") + " (" + page.proxies.totalBlocked + ")"
+                    : (confirmClear.rankingOnly ? resetRanking.text : removeAll.text) + " (" + entries.count + ")"
                 font.weight: Font.DemiBold
                 font.pixelSize: 18
                 color: page.colors.text
@@ -1013,25 +1040,27 @@ ColumnLayout {
             Label {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                text: confirmClear.rankingOnly
+                text: confirmClear.unlocking ? page.unblockHelp : confirmClear.rankingOnly
                     ? qsTr("Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.")
                     : qsTr("Saved sources will refill the list on refresh.")
                 color: page.colors.muted
             }
             RowLayout {
                 Layout.alignment: Qt.AlignRight
-                AppButton { colors: page.colors; text: qsTr("Cancel"); onClicked: confirmClear.reject() }
+                AppButton { colors: page.colors; text: qsTr("Cancel"); helpText: text + " / " + (confirmClear.unlocking ? unblock.text : confirmClear.rankingOnly ? resetRanking.text : removeAll.text); onClicked: confirmClear.reject() }
                 AppButton {
                     colors: page.colors
                     primary: true
-                    text: confirmClear.rankingOnly ? resetRanking.text : qsTr("Remove")
-                    enabled: page.proxies.canEdit && entries.count > 0
+                    text: confirmClear.unlocking ? qsTr("Unblock") : confirmClear.rankingOnly ? resetRanking.text : qsTr("Remove")
+                    helpText: confirmClear.unlocking ? unblock.helpText : confirmClear.rankingOnly ? resetRanking.helpText : removeAll.helpText
+                    enabled: page.proxies.canEdit && (confirmClear.unlocking ? page.proxies.totalBlocked > 0 : entries.count > 0)
                     onClicked: confirmClear.accept()
                 }
             }
         }
         onAccepted: {
-            if (rankingOnly) page.proxies.resetRanking()
+            if (unlocking) page.proxies.unblockAll()
+            else if (rankingOnly) page.proxies.resetRanking()
             else page.proxies.removeAll()
         }
     }
@@ -1130,6 +1159,10 @@ ColumnLayout {
                     Label {
                         Layout.alignment: Qt.AlignHCenter
                         text: page.rating(row.routeRank, row.routeScore)
+                        HoverHandler { id: ratingHover }
+                        ToolTip.delay: 450
+                        ToolTip.visible: ratingHover.hovered
+                        ToolTip.text: qsTr("Stars reflect reliability and recent speed. A dash means untested.")
                         visible: text.length > 0
                         color: row.routeRank === 0 ? (page.colors.dark ? "#ffce54" : "#966300") : row.stateColor
                         font.pixelSize: 15
@@ -1143,6 +1176,10 @@ ColumnLayout {
                     Label {
                         Layout.fillWidth: true
                         text: "#" + row.testNumber + "  " + row.proxyAddress
+                        HoverHandler { id: addressHover }
+                        ToolTip.delay: 450
+                        ToolTip.visible: addressHover.hovered
+                        ToolTip.text: row.proxyAddress
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
                         color: row.routeRank === 1 ? page.colors.text : row.stateColor
@@ -1158,7 +1195,8 @@ ColumnLayout {
                         elide: Text.ElideRight
                         color: row.testResult.startsWith("✗") && !row.quotaBlocked ? page.colors.accent : row.stateColor
                         HoverHandler { id: metricsHover }
-                        ToolTip.visible: truncated && metricsHover.hovered
+                        ToolTip.visible: metricsHover.hovered
+                        ToolTip.delay: 450
                         ToolTip.text: text
                     }
                     RowLayout {
@@ -1167,6 +1205,11 @@ ColumnLayout {
                         spacing: 8
                         Label {
                             objectName: "proxyBlockBadge"
+                            HoverHandler { id: badgeHover }
+                            ToolTip.delay: 450
+                            ToolTip.visible: badgeHover.hovered
+                            ToolTip.text: row.permanentBlock ? qsTr("Permanent until unblocked, removed or successfully retested.")
+                                : qsTr("Blocked") + " (mm:ss)\n" + page.unblockHelp
                             visible: row.permanentBlock || row.secondsLeft > 0
                             text: row.permanentBlock ? qsTr("Permanently blocked") :
                                   qsTr("Blocked") + "  " + Math.floor(row.secondsLeft / 60) + ":" +
@@ -1195,14 +1238,36 @@ ColumnLayout {
                     }
                 }
 
-                AppButton {
-                    colors: page.colors
-                    enabled: page.proxies.canEdit
-                    text: qsTr("Remove")
-                    Accessible.name: qsTr("Remove %1").arg(row.proxyAddress)
-                    property string pressedAddress
-                    onPressed: pressedAddress = row.proxyAddress
-                    onClicked: if (pressedAddress === row.proxyAddress) page.proxies.removeDisplayed(row.index)
+                GridLayout {
+                    columns: row.width >= 780 ? 2 : 1
+                    columnSpacing: 8
+                    rowSpacing: 4
+                    AppButton {
+                        objectName: "unblockProxy"
+                        visible: row.permanentBlock || row.secondsLeft > 0
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: parent.columns === 1 ? 36 : implicitHeight
+                        colors: page.colors
+                        enabled: page.proxies.canEdit
+                        text: qsTr("Unblock")
+                        Accessible.name: text + " " + row.proxyAddress
+                        helpText: Accessible.name + "\n" + page.unblockHelp
+                        property string pressedAddress
+                        onPressed: pressedAddress = row.proxyAddress
+                        onClicked: page.proxies.unblockDisplayed(row.index, pressedAddress)
+                    }
+                    AppButton {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: parent.columns === 1 ? 36 : implicitHeight
+                        colors: page.colors
+                        enabled: page.proxies.canEdit
+                        text: qsTr("Remove")
+                        Accessible.name: qsTr("Remove %1").arg(row.proxyAddress)
+                        helpText: Accessible.name + "\n" + qsTr("Removes the proxy and its block. Remote lists will skip it.")
+                        property string pressedAddress
+                        onPressed: pressedAddress = row.proxyAddress
+                        onClicked: if (pressedAddress === row.proxyAddress) page.proxies.removeDisplayed(row.index)
+                    }
                 }
             }
         }

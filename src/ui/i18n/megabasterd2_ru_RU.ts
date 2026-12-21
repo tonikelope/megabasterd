@@ -1903,8 +1903,40 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Блокировать прокси, не прошедшие тест</translation>
         </message>
         <message>
-            <source>Permanent until removed or successfully retested.</source>
-            <translation>До удаления или успешного повторного теста.</translation>
+            <source>Unblock</source>
+            <translation>Разблокировать</translation>
+        </message>
+        <message>
+            <source>Unblock all proxies?</source>
+            <translation>Разблокировать все прокси?</translation>
+        </message>
+        <message>
+            <source>Clears the block without changing the test result or MEGA quota.</source>
+            <translation>Результат теста и квота MEGA не изменятся.</translation>
+        </message>
+        <message>
+            <source>Removes the proxy and its block. Remote lists will skip it.</source>
+            <translation>Удаляет прокси и блокировку. Удалённые списки будут его пропускать.</translation>
+        </message>
+        <message>
+            <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
+            <translation>Экспортирует все прокси без учётных данных, включая заблокированные и непроверенные.</translation>
+        </message>
+        <message>
+            <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
+            <translation>Повторяет тест, кроме ожидания квоты. Успешный тест снимает блокировку.</translation>
+        </message>
+        <message>
+            <source>Permanent until unblocked, removed or successfully retested.</source>
+            <translation>До разблокировки, удаления или успешного теста.</translation>
+        </message>
+        <message>
+            <source>Stops pending tests and keeps completed results.</source>
+            <translation>Останавливает оставшиеся тесты и сохраняет результаты.</translation>
+        </message>
+        <message>
+            <source>Stars reflect reliability and recent speed. A dash means untested.</source>
+            <translation>Звёзды отражают надёжность и недавнюю скорость. Прочерк означает отсутствие проверки.</translation>
         </message>
         <message>
             <source>Single proxy</source>
