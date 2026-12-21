@@ -17,7 +17,7 @@
 | [MegaDoctor](#megadoctor-accounts-and-files) | Import and back up accounts, search saved drives, manage files and public links, and read Mail.tm inboxes. |
 | [Video metadata](#uploads-and-automatic-allocation) | Review resolution, HDR and audio tracks before uploading. Copy file details and links, or attach a metadata TXT file. |
 | [Split and join](#split-and-join-files) | Work with large files locally or join downloaded parts automatically. If a SHA-1 check fails, the app keeps the parts, the checksum and the joined file. |
-| [Automation](#automation) | Run a local command when a transfer queue finishes or the download quota is reached. Send webhooks for completed transfers, account checks and searches. |
+| [Automation](#automation) | Run commands or send webhooks for quota, downloads, uploads, all transfers, account checks and searches. |
 | [Desktop](#desktop-history-and-preferences) | Change languages, preview translations, adjust zoom, configure tray notifications and check for updates. |
 | [History](#history-and-retries) | Find earlier results, copy links and retry interrupted transfers. |
 
@@ -342,11 +342,22 @@ Two eligible proxies are needed for two separate routes. Short direct MegaCrypte
 
 ## Automation
 
-**Settings → Automation** has three independent command lines and three webhook URLs. Every action starts disabled. Events arriving while the credential store loads are grouped by action and checked against the saved settings once loading finishes. The debug log records the action type and outcome without its arguments or webhook URL. Commands can run when downloads finish, uploads finish or the download quota is reached. Select a program or enter its path and arguments, quote paths containing spaces, turn on the action and save it. **Test** uses the text on screen immediately, even before saving.
+**Settings → Automation** offers a command and a webhook for each event. You can enable either or both independently.
+
+| Event | When it runs |
+| --- | --- |
+| Download quota | A download reports a quota limit (509). The webhook is a notification and has its own two-minute cooldown. |
+| Downloads | The download queue finishes with at least one successful item. |
+| Uploads | The upload queue finishes with at least one successful item. |
+| All transfers | Both queues are idle after a successful batch without failures or cancellations. |
+| Account checks | An account review finishes. |
+| File search | A file search finishes. |
+
+Every action starts disabled. Events arriving while the credential store loads are grouped by action and checked against the saved settings once loading finishes. The debug log records the action type and outcome without its arguments or webhook URL. Select a program or enter its path and arguments, quote paths containing spaces, turn on the action and save it. **Test** uses the text on screen immediately, even before saving.
 
 Commands run in the current user's session. The application adds no arguments, passes no downloaded text to a shell and reports process startup. For an anonymous direct MEGA quota wait, the app stops the command process after five minutes and prevents overlapping runs. After a successful exit (code 0), it waits 15 seconds and checks HTTPS connectivity to mega.nz over the download route. It makes at most three checks, 15 seconds apart, with a five-second timeout each. A 429 or 509 stops the checks. If MEGA is reachable, the queue retries to determine whether quota is available. If connectivity fails, the original deadline remains. Enable **Debug log** to see command outcomes, probe attempts, HTTP status, retries and saved waits without recording the command or IP address. If your script reconnects a VPN, wait for the new connection before exiting and return a nonzero code on failure. The app does not check your public IP. Use **Retry** in the Transfers quota banner after a manual reconnect or restart. Both actions preserve rate limits, paused jobs and proxy-only restrictions. A new quota response reinstates the wait. Each automatic command has its own two-minute cooldown. A download quota response (509) and a rate limit (429) are handled separately. Only the former runs the quota command. A queue must finish at least one successful item to run its completion command.
 
-The transfer webhook requires both queues to be idle and a clean batch. Account checks and file searches have separate completion hooks. Each sends one GET to the entered URL with no appended account or file data. Redirects are rejected. The request times out after 15 seconds. Use HTTPS for remote endpoints. Automatic exit waits for dispatch. The tray notification preference is independent. Command lines and webhook URLs are protected locally and included in encrypted profile backups.
+Each webhook sends one GET to the entered URL with no appended account or file data. Redirects are rejected. The request times out after 15 seconds. Use HTTPS for remote endpoints. Automatic exit waits for dispatch. The tray notification preference is independent. Command lines and webhook URLs are protected locally and included in encrypted profile backups.
 
 ## Common questions
 

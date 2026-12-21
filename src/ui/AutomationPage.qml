@@ -43,6 +43,7 @@ ScrollView {
             Layout.fillWidth: true
         }
         GridLayout {
+            id: columnsGrid
             objectName: "automationColumns"
             Layout.fillWidth: true
             Layout.minimumWidth: 0
@@ -52,11 +53,13 @@ ScrollView {
             columnSpacing: 18
             rowSpacing: 16
             Repeater {
+                id: groups
                 model: 2
                 delegate: Pane {
                     id: group
                     required property int index
                     readonly property bool hooks: index === 1
+                    readonly property real descriptionHeight: description.implicitHeight
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
                     Layout.preferredWidth: 1
@@ -77,7 +80,11 @@ ScrollView {
                             color: view.colors.text
                         }
                         Label {
+                            id: description
                             Layout.fillWidth: true
+                            Layout.minimumHeight: columnsGrid.columns === 2 && groups.count === 2
+                                ? Math.max(groups.itemAt(0)?.descriptionHeight ?? 0, groups.itemAt(1)?.descriptionHeight ?? 0) : 0
+                            verticalAlignment: Text.AlignTop
                             wrapMode: Text.Wrap
                             text: group.hooks ? qsTr("Sends a GET request to your URL without adding account or file data.")
                                 : qsTr("Each command runs at most once every 2 minutes. Test runs it immediately.")
@@ -85,14 +92,14 @@ ScrollView {
                             font.pixelSize: 14
                         }
                         Repeater {
-                            model: 3
+                            model: 6
                             delegate: ColumnLayout {
                                 id: row
                                 required property int index
-                                readonly property int eventId: group.index * 3 + index
+                                readonly property int eventId: view.actions.actionId(index, group.hooks)
                                 readonly property string title: [qsTr("When the download quota is reached"),
                                     qsTr("When downloads finish"), qsTr("When uploads finish"), qsTr("When all transfers finish"),
-                                    qsTr("When account checks finish"), qsTr("When a file search finishes")][eventId]
+                                    qsTr("When account checks finish"), qsTr("When a file search finishes")][index]
                                 property bool saving: false
                                 property bool testing: false
                                 property string message

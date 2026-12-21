@@ -21,7 +21,9 @@ namespace mb2::desktop {
 namespace {
 using namespace platform;
 constexpr int cooldownMs = 120000;
-constexpr const char* names[] = {"quota", "downloads", "uploads", "transfers", "checks", "search"};
+constexpr const char* names[] = {"quota", "downloads", "uploads", "transfers", "checks", "search",
+                                 "quotaHook", "downloadsHook", "uploadsHook", "transfersCommand",
+                                 "checksCommand", "searchCommand"};
 static_assert(std::size(names) == Automation::Count);
 bool known(int event) { return event >= 0 && event < Automation::Count; }
 QString setting(int event) { return QStringLiteral("automation/") + QString::fromLatin1(names[event]); }
@@ -89,7 +91,7 @@ Automation::Automation(const QString& profile) : profile_(profile)
             for (int i = 0; i < Count; ++i) {
                 auto& action = actions_[i];
                 if (!action.id.isEmpty() && action.text.isEmpty()) emit activity(Event(i), Activity::Unavailable);
-                if (std::exchange(action.deferred, false)) trigger(Event(i), action.incident);
+                if (std::exchange(action.deferred, false)) dispatch(Event(i), action.incident);
             }
             emit readyChanged();
             emit pendingChanged();
@@ -112,7 +114,7 @@ bool Automation::valid(int event, const QString& text) const
 {
     if (!known(event) || text.trimmed().isEmpty() || text.contains(QChar::Null) || text.contains('\r') ||
         text.contains('\n') || text.toUtf8().size() > qsizetype(maxCredentialBytes - 2)) return false;
-    if (event < Transfers) {
+    if (command(event)) {
         const auto args = QProcess::splitCommand(text);
         return !(text.count('"') % 2) && !args.isEmpty() && !args.front().trimmed().isEmpty();
     }
@@ -187,6 +189,12 @@ void Automation::drained(bool downloads, bool uploads, bool idle, bool clean)
 
 void Automation::trigger(Event event, quint64 incident)
 {
+    dispatch(event, incident);
+    dispatch(Event(event + QuotaHook), incident);
+}
+
+void Automation::dispatch(Event event, quint64 incident)
+{
     auto& action = actions_[event];
     // Loading the protected settings is asynchronous. Coalesce each kind
     // of event until its saved enabled flag and command are available.
@@ -200,13 +208,13 @@ void Automation::trigger(Event event, quint64 incident)
     }
     if (!action.active || action.saving || action.running || (event == Quota && monitoringQuota_)) {
         if (action.active) emit activity(event, Activity::Busy);
-        if (incident) emit recovery(!action.active ? Recovery::Disabled : Recovery::Busy, incident);
+        if (event == Quota && incident) emit recovery(!action.active ? Recovery::Disabled : Recovery::Busy, incident);
         return;
     }
-    if (event < Transfers) {
+    if (command(event) || event == QuotaHook) {
         if (action.cooldown.isValid() && action.cooldown.elapsed() < cooldownMs) {
             emit activity(event, Activity::Cooldown);
-            if (incident) emit recovery(Recovery::Cooldown, incident, int(cooldownMs - action.cooldown.elapsed()));
+            if (event == Quota && incident) emit recovery(Recovery::Cooldown, incident, int(cooldownMs - action.cooldown.elapsed()));
             return;
         }
         action.cooldown.start();
@@ -269,7 +277,7 @@ void Automation::launch(int event, const QString& text, bool manual, quint64 inc
         process->start();
         return;
     }
-    if (event < Transfers) {
+    if (command(event)) {
         storage_.start([this, event, text, manual] {
             QProcess process;
             const bool ok = configureCommand(process, text) && process.startDetached();

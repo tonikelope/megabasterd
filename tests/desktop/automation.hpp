@@ -7,6 +7,9 @@
 #include "../../src/ui/account_web.hpp"
 #include "../../src/platform/credential_store.hpp"
 #include <QSettings>
+#ifdef Q_OS_WIN
+#include "../../src/platform/windows_profile.hpp"
+#endif
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTemporaryDir>
@@ -97,6 +100,9 @@ inline bool verify()
     QTemporaryDir directory;
     QTcpServer web;
     if (!directory.isValid() || !web.listen(QHostAddress::LocalHost)) return false;
+#ifdef Q_OS_WIN
+    mb2::platform::useWindowsProfile(std::filesystem::path{directory.path().toStdU16String()});
+#endif
     const auto profile = directory.filePath("local.ini");
     const auto wait = [](auto predicate) {
         QElapsedTimer time;
@@ -140,6 +146,8 @@ inline bool verify()
         const bool tracked = actions.pending();
         wait([&] { return called; });
         QObject::disconnect(connection);
+        if (!tracked || !ok) qWarning("Action %d save failed: valid=%d pending=%d callback=%d", id,
+                                      int(actions.valid(id, text)), int(tracked), int(called));
         return tracked && ok;
     };
     const auto check = [](int at) { qCritical("Automation regression at line %d", at); return false; };
@@ -161,7 +169,9 @@ inline bool verify()
             actions.valid(0, "\"  \" data") || actions.valid(3, "http://example.test:0/") ||
             actions.valid(3, "file:///test") || actions.valid(4, "https://me:password@example.test/")) return check(__LINE__);
         for (int i = 0; i < Automation::Count; ++i) {
-            auto text = i < 3 ? command.arg(i) : endpoint.arg(i);
+            const bool isCommand = i < 3 || i >= 9;
+            if (actions.actionId(i % 6, !isCommand) != i) return check(__LINE__);
+            auto text = isCommand ? command.arg(i) : endpoint.arg(i);
             if (actions.enabled(i) || !save(actions, i, text, true)) return check(__LINE__);
         }
         QFile file(profile);
@@ -177,7 +187,7 @@ inline bool verify()
     actions.checksFinished();
     int executed = 0, failures = 0;
     QObject::connect(&actions, &Automation::executed, [&](int, bool ok, bool) { ++executed; failures += !ok; });
-    if (!wait([&] { return actions.ready() && !actions.pending(); }) || executed != 1 || failures)
+    if (!wait([&] { return actions.ready() && !actions.pending(); }) || executed != 2 || failures)
         return check(__LINE__);
     actions.drained(true, true, true, false);
     if (actions.pending()) return check(__LINE__);
@@ -191,12 +201,12 @@ inline bool verify()
     actions.completed(true);
     actions.drained(false, true, true, true);
     actions.searchFinished();
-    if (!wait([&] { return !actions.pending() && received.size() == 3 && requests.size() == 3; }) ||
-        executed != 6 || failures || !wait([&] { return retries == QList<quint64>{42}; })) return check(__LINE__);
+    if (!wait([&] { return !actions.pending() && received.size() == 6 && requests.size() == 6; }) ||
+        executed != 12 || failures || !wait([&] { return retries == QList<quint64>{42}; })) return check(__LINE__);
     received.sort();
-    if (received != QStringList{"event 0", "event 1", "event 2"}) return check(__LINE__);
+    if (received != QStringList{"event 0", "event 1", "event 10", "event 11", "event 2", "event 9"}) return check(__LINE__);
     std::ranges::sort(requests);
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < 6; ++i) {
         const auto& request = requests[i];
         if (!request.startsWith("GET /hook" + QByteArray::number(i + 3) + "?key=fixture HTTP/") ||
             request.contains("Cookie:") || request.contains("Authorization:") || !request.endsWith("\r\n\r\n"))
@@ -206,11 +216,14 @@ inline bool verify()
     actions.completed(false);
     actions.completed(true);
     actions.drained(true, true, true, false);
-    if (actions.pending()) return check(__LINE__);
-    actions.test(0, command.arg(9));
+    if (!wait([&] { return !actions.pending(); }) || requests.size() != 8 || received.size() != 6)
+        return check(__LINE__);
+    // The failed batch can notify the separate queues, never the clean-only combined action.
+    if (requests[6].startsWith("GET /hook3?") || requests[7].startsWith("GET /hook3?")) return check(__LINE__);
+    actions.test(0, command.arg(90));
     actions.test(3, "http://127.0.0.1:" + port + "/redirect");
-    if (!wait([&] { return !actions.pending() && received.size() == 4; }) ||
-        received.last() != "event 9" || retries.size() != 1 || failures != 1 || requests.size() != 4) return check(__LINE__);
+    if (!wait([&] { return !actions.pending() && received.size() == 7; }) ||
+        received.last() != "event 90" || retries.size() != 1 || failures != 1 || requests.size() != 9) return check(__LINE__);
     if (!save(actions, Automation::Quota, directory.filePath("missing-command"), true)) return check(__LINE__);
     actions.quotaReached(44);
     if (!wait([&] { return !actions.pending(); }) || failures != 2 || retries.size() != 1) return check(__LINE__);

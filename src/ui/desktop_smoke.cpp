@@ -8338,7 +8338,7 @@ int main(int argc, char* argv[])
                     if (!toggle || !value || !test || !save || !value->isVisible() || value->width() < 140 ||
                         toggle->property("checked").toBool() || test->isEnabled() || save->isEnabled())
                         return fail("Wrong initial automation state");
-                    value->setProperty("text", i < 3 ? "\"program with spaces\" argument" : "https://example.test/fixture");
+                    value->setProperty("text", mb2::desktop::Automation::command(i) ? "\"program with spaces\" argument" : "https://example.test/fixture");
                     if (!test->isEnabled() || !save->isEnabled()) return fail("Valid automation rejected");
                     value->setProperty("text", "");
                 }

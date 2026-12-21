@@ -14,7 +14,15 @@ class Automation final : public QObject
     Q_PROPERTY(bool ready READ ready NOTIFY readyChanged)
     Q_PROPERTY(bool pending READ pending NOTIFY pendingChanged)
 public:
-    enum Event { Quota, Downloads, Uploads, Transfers, Checks, Search, Count };
+    // IDs 0..5 are stored inside existing credentials. Their counterparts
+    // use the same order at 6..11, without migrating or enabling anything.
+    enum Event { Quota, Downloads, Uploads, Transfers, Checks, Search,
+                 QuotaHook, DownloadsHook, UploadsHook, TransfersCommand, ChecksCommand, SearchCommand, Count };
+    static constexpr bool command(int id) { return id < Transfers || id >= TransfersCommand; }
+    Q_INVOKABLE int actionId(int row, bool hook) const {
+        if (row < 0 || row >= QuotaHook) return -1;
+        return command(row) == hook ? row + QuotaHook : row;
+    }
     Q_ENUM(Event)
     enum class Activity { Unavailable, Saving, Saved, SaveFailed, Deferred, Busy, Cooldown,
                           Launch, Test, Success, Failure };
@@ -38,8 +46,10 @@ public:
     void quotaReached(quint64 incident = 0) { trigger(Quota, incident); }
     void completed(bool upload);
     void cancelDeferredQuota(quint64 incident) {
-        auto& action = actions_[Quota];
-        if (action.incident == incident) action.deferred = false;
+        for (auto id : {Quota, QuotaHook}) {
+            auto& action = actions_[id];
+            if (action.incident == incident) action.deferred = false;
+        }
     }
 #ifdef MB2_DESKTOP_TEST
     int quotaTimeoutMs = 300000;
@@ -63,6 +73,7 @@ private:
         QElapsedTimer cooldown;
     };
     void trigger(Event event, quint64 incident = 0);
+    void dispatch(Event event, quint64 incident);
     void launch(int event, const QString& text, bool manual, quint64 incident = 0);
     void dispatched(int event, bool ok, bool manual);
     QString profile_;
