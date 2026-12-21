@@ -373,7 +373,7 @@ private:
     [[nodiscard]] QString statusText(State state) const;
     friend class HistoryModel;
     friend class PublicFolderController;
-    void rememberWait(const QByteArray& key, mega_service::DownloadLimit limit, Job* exhausted = nullptr, bool providerApi = false);
+    void rememberWait(const QByteArray& key, mega_service::DownloadLimit limit, Job* exhausted, bool providerApi);
     void updateWaits();
     const persistence::DownloadWait* serviceWait(int row) const;
     static QString waitMessage(const persistence::DownloadWait& wait, const QByteArray& providerApi = {});

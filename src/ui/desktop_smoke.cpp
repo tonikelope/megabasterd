@@ -297,7 +297,7 @@ struct AccountTest {
         auto* journal = reconnect.diagnostics();
         journal->setRecording(true);
         queue.quotaFixture_ = QUrl(base + "/blocked");
-        queue.rememberWait(queue.rows_.at(row).scope.storage, {509, 3600});
+        queue.rememberWait(queue.rows_.at(row).scope.storage, {509, 3600}, nullptr, false);
         queue.suspendAll(false);
         if (queue.busy() || !queue.serviceWait(row) || queue.serviceWait(row)->status != 509 ||
             queue.rows_.at(row).state != State::waiting) return reject(__LINE__);
@@ -326,6 +326,31 @@ struct AccountTest {
         queue.retry(row);
         if (!until([&] { return !queue.busy() && !queue.queuedCount(); }) || queue.rowCount() != 3 ||
             !role("completedTransfer") || role("canRetry") || !QFile::exists(path)) return reject(__LINE__);
+        // Metadata limits stay with the provider. They must not be reported
+        // as a MEGA data quota or invoke the reconnect automation.
+        {
+            TransferController metadata{std::filesystem::path{directory.toStdU16String()} / "metadata.sqlite"};
+            if (!until([&] { return !metadata.busy(); })) return reject(__LINE__);
+            metadata.queueLock_.reset();
+            metadata.setPreferences(reconnect);
+            metadata.suspendAll(true);
+            PublicFolderController loader;
+            loader.setTransferController(metadata);
+            journal->clearLog();
+            journal->setRecording(true);
+            loader.addFiles({base + "/!providerquotaabcdefghijklmnop!abcdef12"},
+                            QUrl::fromLocalFile(directory), false);
+            if (!until([&] { return !loader.busy() && !metadata.busy() && metadata.queuedCount() == 1; }))
+                return reject(__LINE__);
+            journal->setRecording(false);
+            const auto* wait = metadata.serviceWait(0);
+            if (!wait || wait->status != 509 || metadata.publicQuotaUntil() ||
+                !logged("HTTP=509 seconds=90 MegaCrypter API") ||
+                !TransferController::waitMessage(*wait, metadata.rows_[0].scope.api).startsWith("MegaCrypter / Quota"))
+                return reject(__LINE__);
+            metadata.cancelDownloads();
+            if (!until([&] { return !metadata.busy(); })) return reject(__LINE__);
+        }
         if (!proxies.routingSupported()) return true;
         if (port < 1024 || port > 65535 || !until([&] { return !proxies.busy(); }) ||
             !proxies.setDirectFirst(false)) return reject(__LINE__);
@@ -638,7 +663,7 @@ struct AccountTest {
         limited.directFirst = true;
         if (!limited.consumeDirectQuota({509, 5}, false)) return false;
         auto lock = std::move(queue.queueLock_);
-        queue.rememberWait(folder.storage, {509, 5}, &limited);
+        queue.rememberWait(folder.storage, {509, 5}, &limited, false);
         queue.queueLock_ = std::move(lock);
         if (limited.directAfterMs != now + 120000 + 60 * 60000LL || queue.publicQuotaTime() != retryAt)
             return false;

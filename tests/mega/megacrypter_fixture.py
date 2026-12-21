@@ -121,6 +121,8 @@ class Server(http.server.BaseHTTPRequestHandler):
                     batch_retry[kind] = batch_info[-1]
                 if len(batch_info) == 1:
                     return self.respond(b"", 429, (("Retry-After", "1"),))
+            if kind == "providerquota":
+                return self.respond(b"", 509, (("Retry-After", "90"),))
             if kind == "busyapi":
                 return self.respond(b"", 429, (("retry-after", "72"),))
             if kind == "missing":

@@ -1692,7 +1692,8 @@ const persistence::DownloadWait* TransferController::serviceWait(int row) const
 QString TransferController::waitMessage(const persistence::DownloadWait& wait, const QByteArray& providerApi)
 {
     if (!providerApi.isEmpty() && providerApi.toStdString() == wait.scope)
-        return QStringLiteral("MegaCrypter / ") + tr("Too many requests. Retry at %1.").arg(retryTime(wait.untilMs));
+        return QStringLiteral("MegaCrypter / ") + (wait.status == 509 ? tr("Quota reached. Retry at %1.")
+            : tr("Too many requests. Retry at %1.")).arg(retryTime(wait.untilMs));
     static const auto publicStorage = DownloadScope::from({}).storage.toStdString();
     if (wait.status == 509 && wait.scope == publicStorage)
         return tr("Direct MEGA download quota reached. Retry at %1.").arg(retryTime(wait.untilMs));
@@ -1823,7 +1824,7 @@ void TransferController::rememberWait(const QByteArray& key, mega_service::Downl
     const bool direct = !providerApi && limit.status == 509 && key == DownloadWaits::publicStorage();
     if (direct && !waits_.directQuota(now)) ++quotaIncident_;
     if (preferences_) {
-        preferences_->diagnostics()->limits(limit.status, limit.seconds);
+        preferences_->diagnostics()->limits(limit.status, limit.seconds, providerApi);
         if (!providerApi && limit.status == 509) preferences_->automation()->quotaReached(direct ? quotaIncident_ : 0);
     }
     const auto& target = limit.status == 429 && key == DownloadWaits::publicStorage()
@@ -2459,7 +2460,7 @@ void TransferController::sampleActiveProgress(ActiveProgress::Clock::time_point 
         if (current.sdkOwnsWait.load()) {
             if (auto limit = current.limit.take()) {
                 current.sdkWaiting = true;
-                rememberWait(rows_.at(id).scope.storage, limit);
+                rememberWait(rows_.at(id).scope.storage, limit, nullptr, false);
                 notifySchedule(id);
             }
             if (current.sdkWaiting && !serviceWait(id)) current.sdkWaiting = false;

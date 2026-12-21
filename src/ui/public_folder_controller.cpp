@@ -393,7 +393,7 @@ void PublicFolderController::startLinks(QStringList links, Policy policy)
                                 pendingName = true;
                                 service.report(scope.api, result.limit, QDateTime::currentMSecsSinceEpoch());
                                 QMetaObject::invokeMethod(this, [this, key = scope.api, limit = result.limit] {
-                                    if (transfers_) transfers_->rememberWait(key, limit);
+                                    if (transfers_) transfers_->rememberWait(key, limit, nullptr, true);
                                 }, Qt::QueuedConnection);
                             }
                         }

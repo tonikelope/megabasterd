@@ -38,7 +38,7 @@ public:
     void quotaSwitch(unsigned task, bool direct);
     void automation(Automation::Event event, Automation::Activity state);
     void recovery(Automation::Recovery event, quint64 incident, int detail = 0);
-    void limits(int status, int seconds);
+    void limits(int status, int seconds, bool providerApi = false);
     void reconnect(unsigned task, int idleMinutes);
     void uploadActivity(mega_service::UploadEvent event);
     void upload(bool complete, bool cancelled, int connections, bool linked);

@@ -205,8 +205,9 @@ void DiagnosticLog::recovery(Automation::Recovery event, quint64 incident, int d
     append(line);
 }
 
-void DiagnosticLog::limits(int status, int seconds) {
-    if (recording_) append(QStringLiteral("wait HTTP=%1 seconds=%2").arg(status).arg(seconds));
+void DiagnosticLog::limits(int status, int seconds, bool providerApi) {
+    if (recording_) append(QStringLiteral("wait HTTP=%1 seconds=%2").arg(status).arg(seconds) +
+                           (providerApi ? QStringLiteral(" MegaCrypter API") : QString{}));
 }
 
 void DiagnosticLog::uploadActivity(mega_service::UploadEvent event) {
