@@ -40,6 +40,8 @@ class ProxyController final : public QAbstractListModel {
     Q_PROPERTY(bool rotateAfterSuccess READ rotateAfterSuccess NOTIFY busyChanged)
     Q_PROPERTY(bool directFirst READ directFirst NOTIFY busyChanged)
     Q_PROPERTY(bool requiredByDefault READ requiredByDefault NOTIFY busyChanged)
+    Q_PROPERTY(bool refreshOnStartup READ refreshOnStartup NOTIFY busyChanged)
+    Q_PROPERTY(bool blockFailedTests READ blockFailedTests NOTIFY busyChanged)
     Q_PROPERTY(bool testBlocked READ testBlocked NOTIFY busyChanged)
     Q_PROPERTY(int testConcurrency READ testConcurrency NOTIFY busyChanged)
     Q_PROPERTY(int blockedCount READ blockedCount NOTIFY statisticsChanged)
@@ -73,7 +75,10 @@ public:
     int testConcurrency() const { return options_.testConcurrency; }
     int testPassed() const { return passed_; }
     int blockedCount() const { return blockedCount_; }
+    bool refreshOnStartup() const { return options_.refreshOnStartup; }
+    bool blockFailedTests() const { return options_.blockFailedTests; }
     bool testBlocked() const { return options_.testBlocked; }
+    Q_INVOKABLE bool setBlockFailedTests(bool enabled) { return saveSwitch(&ProxySources::blockFailedTests, enabled); }
     Q_INVOKABLE bool setTestBlocked(bool enabled) { return saveSwitch(&ProxySources::testBlocked, enabled); }
     Q_INVOKABLE void testList(int concurrency = 20, QObject* book = nullptr, const QVariantList& sessions = {});
     bool cancellingTest() const noexcept { return testing() && testStop_.stop_requested(); }
@@ -105,11 +110,11 @@ public:
     Q_INVOKABLE bool setDirectFirst(bool enabled);
     Q_INVOKABLE bool setRequiredByDefault(bool enabled);
     Q_INVOKABLE bool saveAdvanced(int minutes, int seconds, int blockSeconds, bool randomize, bool rotate);
-    Q_INVOKABLE bool saveSources(const QString& text, bool replace);
+    Q_INVOKABLE bool saveSources(const QString& text, bool replace, bool startup);
     Q_INVOKABLE bool addAddresses(const QString& text, const QString& scheme, const QString& user,
                                   const QString& password, int port);
-    Q_INVOKABLE void configure(const QString& text, int minutes, int seconds, int blockSeconds,
-                               bool randomize, bool required, bool rotate = false, bool append = false);
+    void configure(const QString& text, int minutes, int seconds, int blockSeconds,
+                               bool randomize, bool required, bool rotate = false, bool append = false, std::optional<bool> startup = {});
     bool restoreSettings(ProxySources options);
     bool restoreDefaults();
     bool saveSwitch(bool ProxySources::*field, bool enabled);

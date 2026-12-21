@@ -1879,8 +1879,20 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
             <translation>Editar listas remotas de proxys</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Actualizar listas remotas</translation>
+            <source>Refresh proxies</source>
+            <translation>Refrescar proxies</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Leer listas remotas al iniciar MegaBasterd2</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Bloquear proxies que fallen el test</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>El bloqueo es permanente hasta que elimines el proxy o supere otro test.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -1952,7 +1964,7 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
         </message>
         <message>
             <source>Block failed proxies for (1–3600 s)</source>
-            <translation>Bloquear proxies fallidos (1–3600 s)</translation>
+            <translation>Bloqueo temporal máximo (1–3600 s)</translation>
         </message>
         <message>
             <source>Block duration</source>
@@ -3134,6 +3146,10 @@ Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</transla
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Test fallido</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Solo HTTPS. No se ha probado la descarga del fichero.</translation>

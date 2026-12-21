@@ -1879,8 +1879,20 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Изменить удалённые списки прокси</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Обновить удалённые списки</translation>
+            <source>Refresh proxies</source>
+            <translation>Обновить прокси</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Загружать удалённые списки при запуске MegaBasterd2</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Блокировать прокси, не прошедшие тест</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>До удаления или успешного повторного теста.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Тест не пройден</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Только HTTPS. Скачивание файла не проверялось.</translation>

@@ -1879,8 +1879,20 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Externe proxylijsten bewerken</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Externe lijsten bijwerken</translation>
+            <source>Refresh proxies</source>
+            <translation>Proxy’s vernieuwen</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Externe lijsten lezen bij het starten van MegaBasterd2</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Proxy’s blokkeren die de test niet doorstaan</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Tot verwijdering of een geslaagde hertest.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Test mislukt</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Alleen HTTPS. Het downloaden van het bestand is niet getest.</translation>

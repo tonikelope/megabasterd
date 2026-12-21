@@ -695,6 +695,8 @@ bool DesktopPreferences::exportSettings(const QUrl& target, QObject* proxyContro
                                {"tray", trayEnabled_}, {"clipboard", clipboardEnabled_}}},
         {"smartProxy", QJsonObject{{"feeds", proxy->sources()}, {"interval", proxy->interval()},
                                   {"testConcurrency", proxy->testConcurrency()},
+                                  {"refreshOnStartup", proxy->refreshOnStartup()},
+                                  {"blockFailedTests", proxy->blockFailedTests()},
                                   {"testBlocked", proxy->testBlocked()},
                                   {"timeout", proxy->timeout()}, {"cooldown", proxy->cooldown()},
                                   {"rotateAfterSuccess", proxy->rotateAfterSuccess()},
@@ -735,6 +737,8 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     const int zoom = ui.value("zoom").toInt(-1);
     ProxySources options;
     options.refreshMinutes = net.value("interval").toInt(-1);
+    options.refreshOnStartup = net.value("refreshOnStartup").toBool(proxy->refreshOnStartup());
+    options.blockFailedTests = net.value("blockFailedTests").toBool(proxy->blockFailedTests());
     options.testBlocked = net.value("testBlocked").toBool(proxy->testBlocked());
     options.testConcurrency = net.contains("testConcurrency") ? net.value("testConcurrency").toInt(-1)
                                                                : proxy->testConcurrency();
@@ -743,6 +747,8 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     if (root.value("format").toString() != QStringLiteral("MegaBasterd2") || root.value("version").toInt() != 1 ||
         appearance < 0 || appearance > 2 || zoom < minimumZoom() || zoom > maximumZoom() ||
         !ui.value("tray").isBool() || !ui.value("clipboard").isBool() ||
+        (net.contains("refreshOnStartup") && !net.value("refreshOnStartup").isBool()) ||
+        (net.contains("blockFailedTests") && !net.value("blockFailedTests").isBool()) ||
         (net.contains("testBlocked") && !net.value("testBlocked").isBool()) ||
         (net.contains("directFirst") && !net.value("directFirst").isBool()) ||
         (net.contains("rotateAfterSuccess") && !net.value("rotateAfterSuccess").isBool()) ||

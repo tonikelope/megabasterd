@@ -324,6 +324,9 @@ void mergeProxies(const Snapshot& current, Snapshot& incoming, const QDir& stage
                 INSERT INTO main.proxies(uri,vault_id,state)
                 SELECT uri,vault_id,state FROM restored.proxies WHERE state=1
                 ON CONFLICT(uri) DO NOTHING;
+                INSERT OR IGNORE INTO main.proxy_test_failure(endpoint,blocked)
+                    SELECT endpoint,blocked FROM restored.proxy_test_failure
+                    WHERE endpoint NOT IN (SELECT endpoint FROM main.proxy_ranking);
                 INSERT OR IGNORE INTO main.proxy_ranking
                     (endpoint,success,failures,auth,service,rate_limits,quotas,elapsed,recent,observations,speed,measured,blocked)
                     SELECT endpoint,success,failures,auth,service,rate_limits,quotas,elapsed,recent,observations,speed,measured,blocked

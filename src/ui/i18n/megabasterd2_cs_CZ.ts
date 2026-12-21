@@ -1879,8 +1879,20 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Upravit vzdálené seznamy proxy</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Aktualizovat vzdálené seznamy</translation>
+            <source>Refresh proxies</source>
+            <translation>Obnovit proxy</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Načíst vzdálené seznamy při spuštění MegaBasterd2</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Blokovat proxy, které neprojdou testem</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Do odstranění nebo úspěšného opakování testu.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Test selhal</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Pouze HTTPS. Stažení souboru nebylo ověřeno.</translation>

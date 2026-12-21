@@ -104,6 +104,7 @@ public:
             throw std::runtime_error("Unsupported proxy database schema version");
         }
         sql::execute(database.get(), R"sql(
+            CREATE TABLE IF NOT EXISTS proxy_test_failure (endpoint TEXT PRIMARY KEY, blocked INTEGER) STRICT;
             CREATE TABLE IF NOT EXISTS proxy_auth_hold (endpoint TEXT PRIMARY KEY, suspended INTEGER) STRICT;
             CREATE TABLE IF NOT EXISTS proxy_quota (endpoint TEXT PRIMARY KEY, deadline INTEGER) STRICT;
             CREATE TABLE IF NOT EXISTS proxy_ranking (
@@ -143,7 +144,8 @@ void ProxyCatalog::saveRanking(const std::vector<CatalogEntry>& entries)
 {
     auto* db = database_->database.get();
     sql::Transaction transaction(db);
-    sql::execute(db, "DELETE FROM proxy_ranking; DELETE FROM proxy_quota; DELETE FROM proxy_auth_hold;");
+    sql::execute(db, "DELETE FROM proxy_ranking; DELETE FROM proxy_quota; DELETE FROM proxy_auth_hold; DELETE FROM proxy_test_failure;");
+    auto failed = sql::prepare(db, "INSERT INTO proxy_test_failure VALUES(?,?)");
     auto auth = sql::prepare(db, "INSERT INTO proxy_auth_hold VALUES(?,?)");
     auto quota = sql::prepare(db, "INSERT INTO proxy_quota VALUES(?,?)");
     auto insert = sql::prepare(db, "INSERT INTO proxy_ranking VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)");
@@ -168,6 +170,13 @@ void ProxyCatalog::saveRanking(const std::vector<CatalogEntry>& entries)
         sql::bindInteger(stmt, 10, s.observations);
         sql::bindInteger(stmt, 11, speed ? s.bytesPerSecond : 0);
         sql::bindInteger(stmt, 12, speed ? wall - std::chrono::duration_cast<Millis>(std::max(now, s.measuredAt) - s.measuredAt).count() : 0);
+        if (s.testFailed) {
+            sql::check(sqlite3_reset(failed.get()), "Reset proxy test state");
+            sql::bindText(failed.get(), 1, rankingKey(entry));
+            sql::bindInteger(failed.get(), 2, s.testBlocked ? 1 : 0);
+            const auto code = sqlite3_step(failed.get());
+            if (code != SQLITE_DONE) sql::fail("Store proxy test state", code);
+        }
         if (s.authenticationRejected) {
             sql::check(sqlite3_reset(auth.get()), "Reset proxy authentication state");
             sql::bindText(auth.get(), 1, rankingKey(entry));
@@ -192,7 +201,7 @@ void ProxyCatalog::saveRanking(const std::vector<CatalogEntry>& entries)
 
 void ProxyCatalog::restoreRanking(std::vector<CatalogEntry>& entries) const
 {
-    auto query = sql::prepare(database_->database.get(), "SELECT r.*, q.deadline, a.suspended FROM proxy_ranking r LEFT JOIN proxy_quota q ON r.endpoint=q.endpoint LEFT JOIN proxy_auth_hold a ON r.endpoint=a.endpoint");
+    auto query = sql::prepare(database_->database.get(), "SELECT r.*, q.deadline, a.suspended, f.blocked FROM proxy_ranking r LEFT JOIN proxy_test_failure f ON r.endpoint=f.endpoint LEFT JOIN proxy_quota q ON r.endpoint=q.endpoint LEFT JOIN proxy_auth_hold a ON r.endpoint=a.endpoint");
     auto* stmt = query.get();
     int result = sqlite3_step(stmt);
     if (result == SQLITE_DONE) return;
@@ -222,9 +231,11 @@ void ProxyCatalog::restoreRanking(std::vector<CatalogEntry>& entries) const
         if (value(12) > wall && value(12) <= wall + 3600000)
             s.blockedUntil = now + Millis{value(12) - wall};
         s.authenticationRejected = s.authenticationErrors && sqlite3_column_type(stmt, 14) == SQLITE_INTEGER;
-        if (s.authenticationRejected && value(14) == 1) s.blockedUntil = RoutePolicy::TimePoint::max();
+        s.testFailed = sqlite3_column_type(stmt, 15) == SQLITE_INTEGER;
+        s.testBlocked = s.testFailed && value(15) == 1;
+        if (s.testBlocked || (s.authenticationRejected && value(14) == 1)) s.blockedUntil = RoutePolicy::TimePoint::max();
         s.quotaBlocked = !s.suspended() && value(12) > wall && s.blockedUntil > now && value(13) == value(12);
-        s.verified = (s.recent & 1) && (s.blockedUntil <= now || s.quotaBlocked);
+        s.verified = !s.testFailed && (s.recent & 1) && (s.blockedUntil <= now || s.quotaBlocked);
         if (s.verified && value(10) && value(11) <= wall && Millis{wall - value(11)} < RouteStatistics::speedLifetime) {
             s.measuredAt = now - Millis{wall - value(11)};
             s.bytesPerSecond = value(10);

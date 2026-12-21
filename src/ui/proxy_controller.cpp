@@ -140,14 +140,25 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
     case Address:
         return QString::fromStdString(entry.endpoint.uri());
     case TestNumber: return index.row() + 1;
-    case TestResult: return results_.empty() ? QString{} : results_[index.row()].label;
+    case TestResult: {
+        const auto& sample = samples_[index.row()];
+        if (sample.testFailed) {
+            const auto detail = !results_.empty() && results_[index.row()].state == ProbeState::failed
+                ? results_[index.row()].label.mid(1) : QString{};
+            return QStringLiteral("✗ ") + tr("Test failed") +
+                   (sample.testBlocked ? QStringLiteral(" ∞") : QString{}) + detail;
+        }
+        if (results_.empty() || results_[index.row()].state == ProbeState::failed ||
+            (results_[index.row()].state == ProbeState::passed && !sample.verified)) return QString{};
+        return results_[index.row()].label;
+    }
     case Score: return scores_[index.row()];
     case Priority: return data(index, Rank).toInt() * 101 - scores_[index.row()];
     case Rank: {
         const auto& sample = samples_[index.row()];
         if (!entry.supportsRouting() || sample.blockedUntil != smartproxy::RoutePolicy::TimePoint::min()) return 2;
         if (sample.verified) return 0;
-        return sample.proxyErrors ? 2 : 1;
+        return sample.testFailed || sample.proxyErrors ? 2 : 1;
     }
     case QuotaBlocked: return samples_[index.row()].quotaBlocked &&
                               samples_[index.row()].blockedUntil > smartproxy::RoutePolicy::Clock::now();
@@ -170,8 +181,8 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
             if (count) parts.append(name + " " + QString::number(static_cast<qulonglong>(count)));
         };
         const auto now = smartproxy::RoutePolicy::Clock::now();
-        if (sample.suspended()) parts.append(QStringLiteral("HTTP 407 / ∞"));
-        else if (sample.blockedUntil > now) {
+        if (!sample.testBlocked && sample.suspended()) parts.append(QStringLiteral("HTTP 407 / ∞"));
+        else if (!sample.testBlocked && sample.blockedUntil > now) {
             const auto ms = std::chrono::ceil<std::chrono::milliseconds>(sample.blockedUntil - now).count();
             parts.append(QCoreApplication::translate("mb2::desktop::TransferController", "Waiting for retry") +
                          " " + QDateTime::currentDateTime().addMSecs(ms).toString(QStringLiteral("HH:mm:ss")));
@@ -265,12 +276,12 @@ void ProxyController::refreshStatistics(bool resetting)
                 next.proxyErrors != samples_[i].proxyErrors || next.serviceErrors != samples_[i].serviceErrors ||
                 next.blockedUntil != samples_[i].blockedUntil)) rankingTimer_.start();
             const bool reorder = samples_[i].quotaBlocked != next.quotaBlocked || scores_[i] != score || samples_[i].verified != next.verified ||
-                bool(samples_[i].proxyErrors) != bool(next.proxyErrors) || samples_[i].blockedUntil != next.blockedUntil;
+                samples_[i].testFailed != next.testFailed || bool(samples_[i].proxyErrors) != bool(next.proxyErrors) || samples_[i].blockedUntil != next.blockedUntil;
             samples_[i] = next;
             scores_[i] = score;
             if (resetting) continue;
             const auto item = index(static_cast<int>(i));
-            if (reorder) emit dataChanged(item, item, {Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked});
+            if (reorder) emit dataChanged(item, item, {Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, TestResult});
             else emit dataChanged(item, item, {Health});
         }
     }
@@ -386,7 +397,7 @@ bool ProxyController::setDirectFirst(bool enabled)
 
 bool ProxyController::saveSwitch(bool ProxySources::*field, bool enabled)
 {
-    if (!canEdit() || (field != &ProxySources::testBlocked && !routingSupported())) return false;
+    if (!canEdit() || (field != &ProxySources::testBlocked && field != &ProxySources::blockFailedTests && !routingSupported())) return false;
     if (enabled == options_.*field) return true;
     auto settings = options_;
     settings.*field = enabled;
@@ -459,7 +470,7 @@ bool ProxyController::saveAdvanced(int minutes, int seconds, int blockSeconds, b
     return false;
 }
 
-bool ProxyController::saveSources(const QString& text, bool replace)
+bool ProxyController::saveSources(const QString& text, bool replace, bool startup)
 {
     if (!canEdit() || (!replace && text.trimmed().isEmpty()) ||
         text.size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;
@@ -473,7 +484,7 @@ bool ProxyController::saveSources(const QString& text, bool replace)
         input += line + QLatin1Char('\n');
     }
     if (input.toUtf8().size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;
-    configure(input, interval(), timeout(), cooldown(), randomOrder(), requiredByDefault(), rotateAfterSuccess(), !replace);
+    configure(input, interval(), timeout(), cooldown(), randomOrder(), requiredByDefault(), rotateAfterSuccess(), !replace, startup);
     return true;
 }
 
@@ -514,13 +525,14 @@ bool ProxyController::addAddresses(const QString& text, const QString& scheme, c
 }
 
 void ProxyController::configure(const QString& text, int minutes, int seconds, int blockSeconds,
-                                bool randomize, bool required, bool rotate, bool append)
+                                bool randomize, bool required, bool rotate, bool append, std::optional<bool> startup)
 {
     if (!canEdit() || text.size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return;
     schedule([path = path_, lock = lock_, input = text.toUtf8(), minutes, seconds, blockSeconds,
-              randomize, required, rotate, append](core::StopToken stop) mutable {
+              randomize, required, rotate, append, startup](core::StopToken stop) mutable {
         struct Wipe { QByteArray& buffer; ~Wipe() { buffer.fill('\0'); } } clear{input};
         auto settings = ProxySources::load(sourceFile(path));
+        if (startup) settings.refreshOnStartup = *startup;
         settings.refreshMinutes = std::clamp(minutes, 0, 1440);
         settings.connectSeconds = std::clamp(seconds, ProxySources::minTimeout, ProxySources::maxTimeout);
         settings.cooldownSeconds = std::clamp(blockSeconds, 1, 3600);
@@ -644,11 +656,14 @@ void ProxyController::remove(int row)
     const auto address = QString::fromStdString((*entries_)[static_cast<std::size_t>(row)].endpoint.uri());
     schedule([path = path_, lock = lock_, id, address](core::StopToken) {
         smartproxy::ProxyCatalog catalog(path);
-        if (id >= ProxySources::firstRemote) {
-            auto settings = ProxySources::load(sourceFile(path));
+        // A manual entry may mask the same endpoint in one or more feeds.
+        auto settings = ProxySources::load(sourceFile(path));
+        if (id >= ProxySources::firstRemote ||
+            std::any_of(settings.feeds.cbegin(), settings.feeds.cend(),
+                        [&](const QStringList& list) { return list.contains(address); })) {
             settings.excluded.insert(address);
             settings.save(sourceFile(path));
-            return Snapshot{lock, catalog.entries(), {}};
+            if (id >= ProxySources::firstRemote) return Snapshot{lock, catalog.entries(), {}};
         }
         const auto result = catalog.remove(id);
         auto message = result == smartproxy::CatalogRemoval::cleanupPending ?
@@ -1012,7 +1027,7 @@ void ProxyController::startNextTest()
             // Completed probes may already be queued when the user cancels.
             if (result != Probe::cancelled || !testStop_.stop_requested()) {
                 const bool recorded = entries_->at(row).statistics->probe(result, std::chrono::milliseconds{elapsed},
-                    Policy::Clock::now(), std::chrono::seconds{cooldown()}, expected);
+                    Policy::Clock::now(), std::chrono::seconds{cooldown()}, expected, blockFailedTests());
                 trace.state = recorded ? ProxyTestTrace::State::finished :
                     result == Probe::cancelled ? ProxyTestTrace::State::unavailable : ProxyTestTrace::State::stale;
                 emit testEvent(trace);
@@ -1068,6 +1083,19 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
             result = task(token);
             if (result->lock) {
                 result->options = ProxySources::load(sourceFile(path_));
+                if (initial && result->options.refreshOnStartup && !result->options.feeds.isEmpty()) {
+                    try {
+                        auto updated = result->options;
+                        const int stale = updated.refresh(token);
+                        if (!token.stop_requested()) {
+                            updated.save(sourceFile(path_));
+                            result->options = std::move(updated);
+                            if (stale) result->message = tr("%1 unavailable lists. Kept the last valid entries.").arg(stale);
+                        }
+                    } catch (const std::exception&) {
+                        result->message = tr("Could not update the proxy lists.");
+                    }
+                }
                 result->options.appendTo(result->entries);
                 if (initial) smartproxy::ProxyCatalog(path_).restoreRanking(result->entries);
             }

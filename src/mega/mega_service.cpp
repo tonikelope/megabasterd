@@ -655,7 +655,7 @@ detail::RoutePreparation detail::prepareAuthorizedRoutes(
         selectable |= entry.supportsRouting();
         // Keep working routes ahead of untried ones and failed routes last.
         // Prefer spare bandwidth over piling multiple downloads onto one exit.
-        const int group = s.verified ? 0 : s.proxyErrors ? 2 : 1;
+        const int group = s.verified ? 0 : (s.testFailed || s.proxyErrors) ? 2 : 1;
         routes.push_back({&entry, {group, -s.score(now, true), group == 2 ? s.proxyErrors : s.active}});
     }
     const auto candidates = routes.size();

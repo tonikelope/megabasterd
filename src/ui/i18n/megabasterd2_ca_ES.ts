@@ -1879,8 +1879,20 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Edita les llistes remotes de servidors intermediaris</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Actualitza les llistes remotes</translation>
+            <source>Refresh proxies</source>
+            <translation>Actualitza els servidors intermediaris</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Llegeix les llistes remotes en iniciar MegaBasterd2</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Bloqueja els servidors que fallin la prova</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Fins que els eliminis o superin una altra prova.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Prova fallida</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Només HTTPS. No s'ha provat la baixada del fitxer.</translation>

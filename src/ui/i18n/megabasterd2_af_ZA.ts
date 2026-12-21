@@ -1879,8 +1879,20 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Wysig afgeleë instaanlyste</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Werk afgeleë lyste by</translation>
+            <source>Refresh proxies</source>
+            <translation>Verfris instaanbedieners</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Lees afgeleë lyste wanneer MegaBasterd2 begin</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Blokkeer instaanbedieners wat die toets druip</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Tot verwydering of ’n suksesvolle hertoets.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Toets misluk</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Slegs HTTPS. Die lêeraflaai is nie getoets nie.</translation>

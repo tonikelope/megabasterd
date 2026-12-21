@@ -1879,8 +1879,20 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Muokkaa etävälityspalvelinlistoja</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Päivitä etälistat</translation>
+            <source>Refresh proxies</source>
+            <translation>Päivitä välityspalvelimet</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Lue etälistat MegaBasterd2:n käynnistyessä</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Estä testin hylkäämät välityspalvelimet</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Kunnes palvelin poistetaan tai se läpäisee uuden testin.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Testi epäonnistui</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Vain HTTPS. Tiedoston latausta ei testattu.</translation>

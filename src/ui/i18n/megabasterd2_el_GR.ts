@@ -1879,8 +1879,20 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Επεξεργασία απομακρυσμένων λιστών proxy</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Ενημέρωση απομακρυσμένων λιστών</translation>
+            <source>Refresh proxies</source>
+            <translation>Ανανέωση διακομιστών μεσολάβησης</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Φόρτωση απομακρυσμένων λιστών κατά την εκκίνηση του MegaBasterd2</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Αποκλεισμός όσων αποτυγχάνουν στη δοκιμή</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Μέχρι την αφαίρεση ή την επιτυχή επανάληψη της δοκιμής.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Αποτυχία δοκιμής</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Μόνο HTTPS. Η λήψη αρχείου δεν ελέγχθηκε.</translation>

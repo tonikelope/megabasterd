@@ -1879,8 +1879,20 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>リモートプロキシリストを編集</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>リモートリストを更新</translation>
+            <source>Refresh proxies</source>
+            <translation>プロキシを更新</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>MegaBasterd2 起動時にリモートリストを読み込む</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>テストに失敗したプロキシをブロック</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>削除するか再テストに成功するまでブロックします。</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>テスト失敗</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>HTTPS のみ。ファイルのダウンロードは未確認です。</translation>

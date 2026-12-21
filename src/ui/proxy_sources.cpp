@@ -104,6 +104,8 @@ ProxySources ProxySources::load(const QString& path)
     }
     for (const auto& address : json.value("excluded").toArray()) settings.excluded.insert(cachedAddress(address.toString()));
     settings.refreshMinutes = std::clamp(json.value("interval").toInt(60), 0, 1440);
+    settings.refreshOnStartup = json.value("refreshOnStartup").toBool(true);
+    settings.blockFailedTests = json.value("blockFailedTests").toBool(true);
     settings.testBlocked = json.value("testBlocked").toBool(false);
     settings.testConcurrency = std::clamp(json.value("testConcurrency").toInt(20), 1, 100);
     settings.connectSeconds = std::clamp(json.value("timeout").toInt(settings.connectSeconds), minTimeout, maxTimeout);
@@ -126,6 +128,8 @@ void ProxySources::save(const QString& path) const
     }
     const auto bytes = QJsonDocument(QJsonObject{
         {"sources", sources}, {"excluded", QJsonArray::fromStringList(excluded.values())},
+        {"refreshOnStartup", refreshOnStartup},
+        {"blockFailedTests", blockFailedTests},
         {"testBlocked", testBlocked}, {"testConcurrency", testConcurrency}, {"interval", refreshMinutes}, {"timeout", connectSeconds}, {"cooldown", cooldownSeconds},
         {"random", random}, {"rotateAfterSuccess", rotateAfterSuccess}, {"required", required}, {"directFirst", directFirst}}).toJson(QJsonDocument::Compact);
     QSaveFile file(path);

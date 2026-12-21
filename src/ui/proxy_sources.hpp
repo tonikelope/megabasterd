@@ -19,6 +19,8 @@ struct ProxySources {
     int refreshMinutes = 60;
     int testConcurrency = 20;
     bool testBlocked = false;
+    bool refreshOnStartup = true;
+    bool blockFailedTests = true;
     static constexpr int minTimeout = 1;
     static constexpr int maxTimeout = 120;
     int connectSeconds = 15;

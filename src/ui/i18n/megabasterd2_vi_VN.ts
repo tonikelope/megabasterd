@@ -1879,8 +1879,20 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Sửa danh sách proxy từ xa</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Cập nhật danh sách từ xa</translation>
+            <source>Refresh proxies</source>
+            <translation>Làm mới proxy</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Đọc danh sách từ xa khi khởi động MegaBasterd2</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Chặn proxy không vượt qua kiểm tra</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Cho đến khi xóa hoặc kiểm tra lại thành công.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Kiểm tra thất bại</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Chỉ HTTPS. Chưa kiểm tra tải tệp xuống.</translation>

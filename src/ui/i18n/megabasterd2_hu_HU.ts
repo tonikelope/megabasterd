@@ -1879,8 +1879,20 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Távoli proxylisták szerkesztése</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Távoli listák frissítése</translation>
+            <source>Refresh proxies</source>
+            <translation>Proxyk frissítése</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Távoli listák beolvasása a MegaBasterd2 indításakor</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Sikertelen teszt esetén a proxy letiltása</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Eltávolításig vagy sikeres újratesztelésig.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Sikertelen teszt</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Csak HTTPS. A fájl letöltése nem lett tesztelve.</translation>

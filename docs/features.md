@@ -138,18 +138,18 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 - **Import TXT…** reads a file in the [list format](#proxy-list-format).
 - **Remote lists** accepts one public HTTP or HTTPS URL per line. Prefer HTTPS because plain HTTP lists can be modified in transit. **Save and refresh** adds the lists and downloads their contents.
 
-**Edit remote proxy lists** shows the saved URLs. Change a URL or remove its line, then save. **Update remote lists** appears when sources are configured. It reloads up to eight sources at once and keeps cached entries if a source fails. This does not run a connectivity test. Results are retained for unchanged proxies. **Remove all proxies** clears the catalog, but saved sources can repopulate it.
+**Edit remote proxy lists** shows the saved URLs. Change a URL or remove its line, then save. **Read remote lists when MegaBasterd2 starts** is on by default and applies to all saved lists. Turn it off to start from the cache. **Refresh proxies** reloads up to eight sources at once and keeps cached entries if a source fails. This does not run a connectivity test. Results are retained for unchanged proxies. **Remove all proxies** clears the catalog, but saved sources can repopulate it.
 
 ### Proxy list format
 
 - Bare `host:port` selects HTTP CONNECT. Use `https://` for TLS to the proxy and `socks5://`, `socks5h://`, `socks://` or `*` for SOCKS5 with remote DNS. SmartProxy normalizes all three SOCKS5 prefixes to `socks5h://`, including saved addresses and cached lists. Duplicate addresses are shown once. Both `socks4://` and `socks4a://` use SOCKS4 for IPv4 destinations and SOCKS4a for host names. An optional SOCKS4 user ID is written as `@base64user:` with an empty password. A nonempty password is rejected because SOCKS4 has no password field. For an authenticated proxy, append `@base64user:base64password` to the address. Base64 is reversible, so protect the original file. Credentials in remote feeds are ignored.
-- In **Advanced settings**, set the refresh interval (default 60 minutes, 0 disables automatic refresh), connection timeout (1–120 seconds, default 15) and maximum block duration (1–3,600 seconds, default 300). Choose random or ordered selection among equally ranked proxies. **Restore defaults** inside this dialog resets only its fields. Select **Save** to apply them or **Cancel** to discard them.
+- In **Advanced settings**, set the refresh interval (default 60 minutes, 0 disables periodic refresh only), connection timeout (1–120 seconds, default 15) and maximum block duration (1–3,600 seconds, default 300). Choose random or ordered selection among equally ranked proxies. **Restore defaults** inside this dialog resets only its fields. Select **Save** to apply them or **Cancel** to discard them.
 
 ### Test and export proxies
 
-1. Set the number of parallel checks (1–100, default 20). **Test blocked proxies** is off by default. Enable it to retry failed or suspended routes. Both settings are saved. Quota waits still apply.
-2. Select **TEST** to check the saved list. Ineligible or skipped routes display a dash and take no worker slot. **Cancel** keeps completed results. The button stays disabled while pending checks stop. Interrupted checks carry no penalty.
-3. Read the elapsed time or error for each route. Results update the same ranking used by downloads. Only transfers measure speed. A successful test does not guarantee available quota.
+1. Set the number of parallel checks (1–100, default 20). **Test blocked proxies** is off by default. Enable it to retry failed or suspended routes. **Block proxies that fail the test** is on by default. Every completed failure, including a MEGA quota or service error, blocks the proxy indefinitely. The block survives restarts, refreshes and ranking resets. Remove the proxy or enable **Test blocked proxies** and pass a new test to clear it. Turning off automatic blocking affects future tests only. Active timed quota waits still apply.
+2. Select **TEST** to check the saved list. Skipped routes take no worker slot and keep any previous failure indicator. **Cancel** keeps completed results. The button stays disabled while pending checks stop. Interrupted checks carry no penalty.
+3. Read the elapsed time or error for each route. Results update the same ranking used by downloads. A red thumb and **Test failed** indicate that the route failed its check. Previous successful requests are historical counts. Failed proxies leave the working export immediately. Only transfers measure speed. A successful test does not guarantee available quota.
 
 Each run with an eligible proxy uploads one 256-byte file named `smart_proxy_test_do_not_remove_<UUID>` to the root of the first available MegaDoctor account. An idle signed-in account takes priority. MegaDoctor can sign in to an imported account if needed. All proxies in the run use the same public link, held only in memory. When the run finishes or is cancelled, the app revokes the link and deletes the exact node it uploaded. A cleanup warning means you should check the drive for a leftover test file.
 
@@ -157,13 +157,15 @@ If no account is available, a dialog lets you cancel or continue with **HTTPS on
 
 For **256 B** checks, each proxy requests a fresh download URL from the MEGA API and retrieves bytes 0–255 from MEGA storage over HTTPS within one timeout. The app verifies the length and SHA-256 of the encrypted data against the expected bytes computed locally. The check sends neither the file key nor an account session. Starting a test enables debug recording and keeps earlier entries. Match the number beside each proxy to its start and result events. The log shows the protocol, timeout, CONNECT and HTTP status, curl code, bytes, stage timings and verification outcome. A rejected CONNECT, a MEGA API error and a failed GET are reported separately. A failed download never falls back to a passing HEAD response.
 
+The following retry rules apply to downloads and to tests with permanent blocking disabled. Expiry of a temporary wait permits retries. A failed test needs a new success before the proxy is shown as working again.
+
 | Result | What happens next |
 | :--- | :--- |
-| Green | The proxy passed the indicated check (1 KiB or HTTPS). A successful manual check clears a previous suspension. |
+| Green | The proxy passed the indicated check (256 B or HTTPS) or completed a transfer. A successful manual check clears a previous suspension. |
 | Red, timeout or dropped connection | The first delay is 10 seconds for a previously working proxy or 30 seconds for a new one. Repeated failures double the delay up to the configured maximum. |
 | Red, proxy DNS failure, refused connection or access denial | The full configured block applies. |
 | HTTP 407 | Check the credentials. Two independent authentication rejections suspend automatic retries (∞). Parallel failures from the same attempt count once. |
-| Amber, HTTP 509 | Wait for quota recovery. Testing blocked proxies cannot override this wait. |
+| HTTP 509 | Wait for quota recovery. Testing blocked proxies cannot override this wait. |
 | HTTP 429 or service error | The service response is reported separately from proxy failures. |
 
 Each export produces a TXT file containing the protocol, host and port, without credentials.
@@ -173,8 +175,8 @@ Each export produces a TXT file containing the protocol, host and port, without 
 
 ### Ranking and recovery
 
-- SmartProxy ranks working proxies first for new downloads. The score combines reliability over the last 16 outcomes (60 points), recent throughput (30) and confirmed successes (10). Selection discounts speed on busy routes. Cancelled requests and service limits do not penalize a proxy. Rankings persist across restarts. Speed measurements expire after five minutes.
-- **Reset ranking** asks for confirmation and clears scores, statistics, test results and authentication suspensions. It preserves the list, credentials, active transfers and timed blocks, including quota waits.
+- SmartProxy ranks working proxies first for new downloads. The score combines reliability over the last 16 outcomes (60 points), recent throughput (30) and confirmed successes (10). Selection discounts speed on busy routes. Cancelled requests and service limits during downloads do not count as transport failures. Rankings persist across restarts. Speed measurements expire after five minutes.
+- **Reset ranking** asks for confirmation and clears scores, statistics, test results and authentication suspensions. It preserves the list, credentials, active transfers and both timed and permanent test blocks.
 - You can refresh or edit the list during downloads. Running attempts retain their list and routing options. New attempts use the saved changes.
 
 ### Download routing and slots

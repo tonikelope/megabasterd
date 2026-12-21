@@ -1879,8 +1879,20 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>தொலை ப்ராக்ஸி பட்டியல்களைத் திருத்து</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>தொலை பட்டியல்களைப் புதுப்பி</translation>
+            <source>Refresh proxies</source>
+            <translation>ப்ராக்ஸிகளைப் புதுப்பி</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>MegaBasterd2 தொடங்கும்போது தொலைப் பட்டியல்களைப் படி</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>சோதனையில் தோல்வியுற்ற ப்ராக்ஸிகளைத் தடு</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>நீக்கும் வரை அல்லது மறுசோதனையில் வெற்றி பெறும் வரை.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>சோதனை தோல்வி</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>HTTPS மட்டும். கோப்புப் பதிவிறக்கம் சோதிக்கப்படவில்லை.</translation>

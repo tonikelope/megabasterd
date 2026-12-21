@@ -1879,8 +1879,20 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Redigera fjärrlistor med proxyservrar</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Uppdatera fjärrlistor</translation>
+            <source>Refresh proxies</source>
+            <translation>Uppdatera proxyservrar</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Läs fjärrlistor när MegaBasterd2 startar</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Blockera proxyservrar som misslyckas i testet</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Tills de tas bort eller klarar ett nytt test.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Test misslyckades</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Endast HTTPS. Filhämtning testades inte.</translation>

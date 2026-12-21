@@ -1879,8 +1879,20 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Deasaich liostaichean progsaidh cèine</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Ùraich liostaichean cèine</translation>
+            <source>Refresh proxies</source>
+            <translation>Ùraich na progsaidhean</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Leugh liostaichean cèine nuair a thòisicheas MegaBasterd2</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Bac progsaidhean a dh’fhàilligeas an deuchainn</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Gus an tèid an toirt air falbh no an soirbhich le deuchainn eile.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Dh’fhàillig an deuchainn</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>HTTPS a-mhàin. Cha deach luchdadh a-nuas an fhaidhle a dhearbhadh.</translation>

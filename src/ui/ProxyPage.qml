@@ -99,6 +99,7 @@ ColumnLayout {
             mode.currentIndex = 0
             protocol.currentIndex = 0
             detectProtocol.checked = true
+            startupLists.checked = page.proxies.refreshOnStartup
             feeds.text = editingSources ? page.proxies.sources.replace(/^#/gm, "") : ""
             invalidSource.visible = false
         }
@@ -243,7 +244,7 @@ ColumnLayout {
                 objectName: "proxyFeedScroll"
                 visible: setup.remote
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 320))
+                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 380))
                 AppTextArea {
                     id: feeds
                     objectName: "smartProxyFeedUrls"
@@ -252,6 +253,15 @@ ColumnLayout {
                     placeholderText: "https://example.org/proxies.txt\nhttp://example.org/list.txt"
                     onTextChanged: invalidSource.visible = false
                 }
+            }
+            AppSwitch {
+                id: startupLists
+                objectName: "refreshProxiesOnStartup"
+                visible: setup.remote
+                colors: page.colors
+                Layout.fillWidth: true
+                wrapLabel: true
+                text: qsTr("Read remote lists when MegaBasterd2 starts")
             }
             Label {
                 id: invalidSource
@@ -278,7 +288,7 @@ ColumnLayout {
                     visible: !setup.fileModeSelected
                     text: setup.remote ? qsTr("Save and refresh") : qsTranslate("CommonActions", "Save")
                     onClicked: {
-                        const ok = setup.remote ? page.proxies.saveSources(feeds.text, setup.editingSources)
+                        const ok = setup.remote ? page.proxies.saveSources(feeds.text, setup.editingSources, startupLists.checked)
                             : setup.single ? page.proxies.addAddresses(host.text, protocol.scheme, username.text, password.text, Number(port.text))
                             : page.proxies.addAddresses(addresses.text, detectProtocol.checked ? "auto" : protocol.scheme, "", "", 0)
                         if (ok) setup.close()
@@ -895,6 +905,21 @@ ColumnLayout {
                             checked = Qt.binding(() => page.proxies.testBlocked)
                     }
                 }
+                AppSwitch {
+                    objectName: "blockFailedTests"
+                    colors: page.colors
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    wrapLabel: true
+                    enabled: page.proxies.canEdit
+                    text: qsTr("Block proxies that fail the test")
+                    helpText: qsTr("Permanent until removed or successfully retested.")
+                    checked: page.proxies.blockFailedTests
+                    onToggled: {
+                        if (!page.proxies.setBlockFailedTests(checked))
+                            checked = Qt.binding(() => page.proxies.blockFailedTests)
+                    }
+                }
                 AppButton {
                     id: runTest
                     objectName: "testProxyList"
@@ -936,11 +961,11 @@ ColumnLayout {
         }
         AppButton {
             objectName: "refreshProxySources"
-            visible: page.sourceCount > 0
+            symbol: "retry"
             colors: page.colors
-            text: qsTr("Update remote lists") + " (" + page.sourceCount + ")"
+            text: qsTr("Refresh proxies") + " (" + page.sourceCount + ")"
             helpText: qsTranslate("SettingsHelp", "Reload saved SmartProxy sources now.")
-            enabled: page.proxies.canEdit
+            enabled: page.proxies.canEdit && page.sourceCount > 0
             onClicked: page.proxies.refresh()
         }
     }
@@ -1059,7 +1084,8 @@ ColumnLayout {
                 required property double blockedUntil
                 property double now: Date.now()
                 readonly property int secondsLeft: Math.max(0, Math.ceil((blockedUntil - now) / 1000))
-                readonly property color stateColor: quotaBlocked && secondsLeft ? "#f5b942" : routeRank === 0 ? page.colors.success :
+                readonly property color stateColor: testResult.startsWith("✗") ? page.colors.accent :
+                                                   quotaBlocked && secondsLeft ? "#f5b942" : routeRank === 0 ? page.colors.success :
                                                    routeRank === 2 ? page.colors.accent : page.colors.muted
                 property bool pooled: false
                 ListView.onPooled: pooled = true
@@ -1109,7 +1135,7 @@ ColumnLayout {
 
                     Label {
                         Layout.fillWidth: true
-                        text: (row.testResult ? row.testResult + "  " : "") + (row.quotaBlocked && row.secondsLeft ? qsTr("Quota (HTTP 509)") + "  " : "") +
+                        text: (row.testResult ? row.testResult + "   ·   " : "") + (row.quotaBlocked && row.secondsLeft ? qsTr("Quota (HTTP 509)") + "  " : "") +
                             (row.secondsLeft ? Math.floor(row.secondsLeft / 60) + ":" +
                             String(row.secondsLeft % 60).padStart(2, "0") + "  /  " : "") + row.routeHealth
                         textFormat: Text.PlainText

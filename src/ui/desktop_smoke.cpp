@@ -6877,12 +6877,14 @@ int main(int argc, char* argv[])
         probeLog.observeProxyTests(probes);
         if (probeLog.recording()) return fail("Recording began before a test");
         if (!waitForIdle(probes) || !probes.canEdit()) return EXIT_FAILURE;
+        if (!probes.refreshOnStartup() || !probes.blockFailedTests() || !probes.setBlockFailedTests(false))
+            return fail("SmartProxy defaults or test policy switch");
         for (const int seconds : {1, 120, 15}) {
             if (!probes.saveAdvanced(60, seconds, 300, true, false) || !waitForIdle(probes) ||
                 probes.timeout() != seconds || ProxySources::load(directory.filePath("test.sqlite3.sources.json")).connectSeconds != seconds)
                 return fail("SmartProxy advanced timeout did not persist");
         }
-        if (probes.saveSources("https://example.org/list.txt\ninvalid", true) || probes.busy())
+        if (probes.saveSources("https://example.org/list.txt\ninvalid", true, false) || probes.busy())
             return fail("Malformed source edit accepted");
         const auto first = "http://127.0.0.1:" + application.arguments().at(2);
         const auto second = "http://127.0.0.1:" + application.arguments().at(3);
@@ -6941,12 +6943,12 @@ int main(int argc, char* argv[])
         file.close();
         if (probes.testBlocked() || !probes.setTestBlocked(true)) return EXIT_FAILURE;
         probes.refresh();
-        if (!waitForIdle(probes) || !probes.testBlocked() || probes.testPassed() != 1 ||
+        if (!waitForIdle(probes) || probes.blockFailedTests() || !probes.testBlocked() || probes.testPassed() != 1 ||
             !probes.testSummary().contains("2/2") || probes.testConcurrency() != 2)
             return fail("Refreshing unchanged proxies lost their test results");
         probes.testList(2, &book, sessions);
         if (!waitForIdle(probes) || uploads != 2 || removed != 2 || !probes.testSummary().contains("SHA-256") || probes.testPassed() != 1 ||
-            display->index(1, 0).data(role("testResult")).toString() != QStringLiteral("—"))
+            !display->index(1, 0).data(role("testResult")).toString().startsWith("✗"))
             return fail("Opt-in test failed to respect the quota wait");
         probes.removeDisplayed(1);
         if (!waitForIdle(probes) || probes.rowCount() != 1) return EXIT_FAILURE;
@@ -6969,6 +6971,7 @@ int main(int argc, char* argv[])
         if (!waitForIdle(probes) || !file.open(QIODevice::ReadOnly) || file.readAll().trimmed() != first.toUtf8())
             return fail("Could not export partial results");
         stalled.close();
+        if (!probes.setBlockFailedTests(true)) return EXIT_FAILURE;
         probes.testList(2, &book, sessions);
         if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.blockedCount() != 1 || uploads != 4 || removed != 4) return EXIT_FAILURE;
         }
@@ -7011,6 +7014,10 @@ int main(int argc, char* argv[])
             errors.testList(4, nullptr, {QVariant::fromValue(static_cast<QObject*>(&account))});
             if (!waitForIdle(errors) || !log.recording() || errors.testPassed() || uploads != 1 || removed != 1)
                 return fail("Rejected route passed or diagnostics disabled");
+            if (errors.blockedCount() != list.size() || errors.verifiedCount())
+                return fail("Failed test did not block every rejected proxy");
+            errors.resetRanking();
+            if (errors.blockedCount() != list.size()) return fail("Ranking reset cleared permanent blocks");
             log.setRecording(false);
             QString lines;
             for (int i = 0; i < log.rowCount(); ++i) lines += log.index(i, 0).data().toString() + "\n";
@@ -7023,13 +7030,25 @@ int main(int argc, char* argv[])
             std::cout << lines.toStdString();
         }
         Controller reopened(catalogPath);
-        if (!waitForIdle(reopened) || reopened.verifiedCount() != 1 || !reopened.canExport())
+        if (!waitForIdle(reopened) || reopened.blockedCount() != 1 || reopened.verifiedCount() != 1 || !reopened.canExport())
             return fail("Previous session lost its verified proxy");
         QFile prior(directory.filePath("previous.txt"));
         reopened.exportWorking(QUrl::fromLocalFile(prior.fileName()));
         if (!waitForIdle(reopened) || !prior.open(QIODevice::ReadOnly) ||
             prior.readAll().trimmed() != ("http://127.0.0.1:" + application.arguments().at(2)).toUtf8())
             return fail("Could not export a previous session's verified proxy");
+        auto* ranked = reopened.displayList();
+        const auto failedRow = ranked->index(1, 0);
+        const auto endpoint = failedRow.data(reopened.roleNames().key("proxyAddress")).toString();
+        if (failedRow.data(reopened.roleNames().key("routeRank")).toInt() != 2 ||
+            !failedRow.data(reopened.roleNames().key("testResult")).toString().startsWith("✗"))
+            return fail("Reopened test failure lost its red thumb or failure label");
+        reopened.removeDisplayed(1);
+        if (!waitForIdle(reopened) || reopened.blockedCount() || reopened.rowCount() != 1)
+            return fail("Removing proxy kept permanent block");
+        reopened.configure(endpoint, 0, 15, 300, true, false);
+        if (!waitForIdle(reopened) || reopened.blockedCount() || reopened.rowCount() != 2)
+            return fail("Re-added route inherited old test block");
         return EXIT_SUCCESS;
     }
     if (argc == 2 && application.arguments().at(1) == "--stress-cuts") {
@@ -10294,7 +10313,7 @@ int main(int argc, char* argv[])
                     if (zoom != 100) quickWindow->resize(quickWindow->minimumSize());
                     settle();
                     for (auto name : {"editProxyLists", "exportAllProxies", "exportWorking", "testProxyList", "editProxySources", "resetProxyRanking",
-                                      "removeAllProxies", "restoreProxyDefaults", "advancedProxySettings"}) {
+                                      "removeAllProxies", "restoreProxyDefaults", "advancedProxySettings", "refreshProxySources"}) {
                         auto* action = window->findChild<QQuickItem*>(QString::fromLatin1(name));
                         auto* label = action ? action->property("contentItem").value<QQuickItem*>() : nullptr;
                         if (!label || !action->isVisible() || label->property("truncated").toBool() ||
@@ -10317,6 +10336,11 @@ int main(int argc, char* argv[])
                 if (!inputMode || !proxyHost || !proxyHost->isVisible() || !proxyHost->property("text").toString().isEmpty() ||
                     !urlsField || !inputMode->setProperty("currentIndex", 2)) return fail("Proxy form did not open empty");
                 settle();
+                auto* atStartup = window->findChild<QQuickItem*>("refreshProxiesOnStartup");
+                auto* permanent = window->findChild<QQuickItem*>("blockFailedTests");
+                if (!atStartup || !atStartup->isVisible() || !atStartup->property("checked").toBool() ||
+                    !permanent || !permanent->property("checked").toBool())
+                    return fail("Missing SmartProxy default switches");
                 if (!checkOverflow(urlsField, "proxyFeedScroll"))
                     return fail("Remote lists overflow did not control its scrollbar");
                 if (!urlsField->isVisible() || !urlsField->property("text").toString().isEmpty() ||
@@ -12125,6 +12149,54 @@ int main(int argc, char* argv[])
         mb2::desktop::ProxySources::load(cache).appendTo(merged);
         if (merged.size() != 1 || merged.front().endpoint.host() != "proxy.test")
             return fail("Remote cache duplicated a proxy or ignored a removal");
+        {
+            using namespace mb2::desktop;
+            QTcpServer server;
+            if (!server.listen(QHostAddress::LocalHost)) return fail("Cannot start local feed");
+            int requests = 0;
+            QObject::connect(&server, &QTcpServer::newConnection, &server, [&] {
+                auto* socket = server.nextPendingConnection();
+                QObject::connect(socket, &QTcpSocket::readyRead, &server, [&, socket] {
+                    if (!socket->canReadLine()) return;
+                    socket->readAll();
+                    ++requests;
+                    const auto body = QByteArray("127.0.0.1:8001\n127.0.0.1:800") + QByteArray::number(requests) + "\n";
+                    socket->write("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: " +
+                                  QByteArray::number(body.size()) + "\r\n\r\n" + body);
+                    socket->disconnectFromHost();
+                });
+            });
+            const auto path = directory.filePath("startup.sqlite3");
+            const auto url = QStringLiteral("http://127.0.0.1:%1/list").arg(server.serverPort());
+            ProxySources startupOptions;
+            startupOptions.refreshMinutes = 0;
+            startupOptions.feeds.insert(url, {});
+            startupOptions.save(path + ".sources.json");
+            {
+                ProxyController reader{std::filesystem::path(path.toStdU16String())};
+                if (!waitForIdle(reader) || requests != 1 || reader.rowCount() != 1) return fail("Startup refresh missing");
+                reader.refresh();
+                if (!waitForIdle(reader) || requests != 2 || reader.rowCount() != 2) return fail("Manual refresh missing");
+                if (!reader.saveSources(url, true, false) || !waitForIdle(reader) || requests != 3 || reader.refreshOnStartup())
+                    return fail("Saving startup preference failed");
+            }
+            ProxyController cachedReader{std::filesystem::path(path.toStdU16String())};
+            if (!waitForIdle(cachedReader) || requests != 3 || cachedReader.rowCount() != 2)
+                return fail("Disabled startup refresh did not use cached list");
+            server.close();
+            cachedReader.refresh();
+            if (!waitForIdle(cachedReader) || cachedReader.rowCount() != 2)
+                return fail("Unavailable feed discarded cached proxies");
+            if (!cachedReader.addAddresses("127.0.0.1", "http", {}, {}, 8001) ||
+                !waitForIdle(cachedReader) || cachedReader.rowCount() != 2)
+                return fail("Manual proxy duplicated a feed entry");
+            cachedReader.remove(0);
+            if (!waitForIdle(cachedReader) || cachedReader.rowCount() != 1)
+                return fail("Removed manual proxy resurfaced from its feed");
+            cachedReader.refresh();
+            if (!waitForIdle(cachedReader) || cachedReader.rowCount() != 1)
+                return fail("Refreshing a feed resurrected a removed duplicate");
+        }
         const auto feed = qEnvironmentVariable("MB2_TEST_PUBLIC_PROXY_LIST");
         if (!feed.isEmpty()) {
             proxies.configure(QStringLiteral("#") + feed, 0, 15, 300, true, true);
@@ -12564,6 +12636,7 @@ int main(int argc, char* argv[])
             if (!waitForIdle(proxies) || proxies.rowCount() != 1) return fail("Local test proxy missing");
             auto* warning = window->findChild<QObject*>("proxyAccountWarning");
             auto* proceed = window->findChild<QObject*>("proxyHttpsOnly");
+            if (!proxies.setBlockFailedTests(false)) return fail("Cannot select temporary test blocks");
             proxies.testList(2, &accountBook, {});
             if (!warning || !proceed || proxies.testing() || !warning->property("visible").toBool() ||
                 !QMetaObject::invokeMethod(proceed, "clicked")) return fail("Missing no-account SmartProxy warning");
@@ -12592,7 +12665,7 @@ int main(int argc, char* argv[])
                 return fail("HTTP 407 did not enter the failed route group");
             connected = false;
             proxies.testList(2);
-            if (proxies.testing() || connected || !idx.data(role("testResult")).toString().contains("—"))
+            if (proxies.testing() || connected || !idx.data(role("testResult")).toString().startsWith("✗"))
                 return fail("Blocked proxy occupied a normal test worker");
             if (!proxies.setTestBlocked(true)) return fail("Cannot enable blocked proxy tests");
             proxies.testList(2);

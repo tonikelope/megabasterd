@@ -1879,8 +1879,20 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Rediger eksterne proxylister</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Oppdater eksterne lister</translation>
+            <source>Refresh proxies</source>
+            <translation>Oppdater mellomtjenere</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Les eksterne lister ved oppstart av MegaBasterd2</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Blokker mellomtjenere som feiler testen</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Til de fjernes eller består en ny test.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Test mislyktes</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Kun HTTPS. Filnedlasting ble ikke testet.</translation>

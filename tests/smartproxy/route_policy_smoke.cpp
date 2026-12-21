@@ -403,6 +403,23 @@ void sessionCooldown()
     shared->deferQuota(at + 900s);
     require(!shared->probe(RouteOutcome::completed, 10ms, at + 647s, 300s, at + 900s) &&
             !shared->available(at + 648s), "A probe cleared a quota block");
+
+    const auto never = RoutePolicy::TimePoint::max();
+    require(shared->probe(RouteOutcome::originQuotaExceeded, 20ms, at + 901s, 300s, at + 900s) &&
+            shared->sample().testFailed && !shared->sample().verified && !shared->sample().score(at + 1300s),
+            "An expired HTTP 509 restored a green score after a failed test");
+    require(shared->probe(RouteOutcome::completed, 20ms, at + 1300s, 300s, at + 1201s) &&
+            shared->sample().verified && !shared->sample().testFailed, "Retest did not restore a valid route");
+    shared->begin();
+    require(shared->probe(RouteOutcome::originQuotaExceeded, 20ms, at + 1301s, 300s, RoutePolicy::TimePoint::min(), true),
+            "Permanent HTTP 509 test was ignored");
+    shared->end(RouteOutcome::completed, 40ms, at + 1302s, 300s);
+    require(!shared->available(at + 24h) && !shared->sample().verified && shared->sample().testBlocked,
+            "Late success cleared permanent test failure");
+    shared->resetRanking();
+    require(shared->sample().testBlocked && shared->probe(RouteOutcome::completed, 20ms, at + 1303s, 300s, never, true) &&
+            shared->available(at + 1304s) && shared->sample().verified && !shared->sample().testFailed,
+            "Manual retest did not clear permanent failure");
 }
 
 void concurrentAdmission()

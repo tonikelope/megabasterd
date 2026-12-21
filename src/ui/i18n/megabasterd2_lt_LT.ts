@@ -1879,8 +1879,20 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Keisti nuotolinius tarpinių serverių sąrašus</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Naujinti nuotolinius sąrašus</translation>
+            <source>Refresh proxies</source>
+            <translation>Atnaujinti tarpinius serverius</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Paleidus MegaBasterd2 nuskaityti nuotolinius sąrašus</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Blokuoti testo neišlaikiusius serverius</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Iki pašalinimo arba sėkmingo pakartotinio testo.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Testas nepavyko</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Tik HTTPS. Failo atsisiuntimas netikrintas.</translation>

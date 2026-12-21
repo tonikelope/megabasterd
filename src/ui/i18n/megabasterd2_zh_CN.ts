@@ -1879,8 +1879,20 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>编辑远程代理列表</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>更新远程列表</translation>
+            <source>Refresh proxies</source>
+            <translation>刷新代理</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>启动 MegaBasterd2 时读取远程列表</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>阻止测试失败的代理</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>永久阻止，直到移除或重新测试成功。</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>测试失败</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>仅测试 HTTPS。未测试文件下载。</translation>

@@ -23,9 +23,11 @@ public:
         std::uint64_t quotaLimits = 0;
         std::uint64_t elapsedMs = 0;
         bool verified = false;
+        bool testFailed = false;
+        bool testBlocked = false;
         bool authenticationRejected = false;
         bool suspended() const noexcept {
-            return authenticationRejected && blockedUntil == RoutePolicy::TimePoint::max();
+            return (testBlocked || authenticationRejected) && blockedUntil == RoutePolicy::TimePoint::max();
         }
         std::uint64_t bytesPerSecond = 0;
         RoutePolicy::TimePoint measuredAt = RoutePolicy::TimePoint::min();
@@ -54,10 +56,12 @@ public:
     void resetRanking() {
         std::lock_guard lock(mutex_);
         const auto active = values_.active;
-        const auto until = values_.suspended() ? RoutePolicy::TimePoint::min() : values_.blockedUntil;
+        const bool keepBlock = values_.testBlocked;
+        const auto until = !keepBlock && values_.suspended() ? RoutePolicy::TimePoint::min() : values_.blockedUntil;
         const auto quota = values_.quotaBlocked;
         values_ = {};
         values_.active = active;
+        values_.testFailed = values_.testBlocked = keepBlock;
         values_.blockedUntil = until;
         values_.quotaBlocked = quota;
         failures_ = 0;
@@ -95,11 +99,12 @@ public:
     // Probes share transport health but never consume a download reservation or
     // manufacture throughput. A late reply cannot clear a newer incident.
     bool probe(RouteOutcome outcome, std::chrono::milliseconds duration, RoutePolicy::TimePoint now,
-               RoutePolicy::Clock::duration maximum, RoutePolicy::TimePoint expectedBlock) {
+               RoutePolicy::Clock::duration maximum, RoutePolicy::TimePoint expectedBlock, bool blockFailure = false) {
         std::lock_guard lock(mutex_);
         if (values_.blockedUntil != expectedBlock || (values_.quotaBlocked && now < expectedBlock) ||
             outcome == RouteOutcome::cancelled) return false;
         if (outcome == RouteOutcome::completed) {
+            values_.testBlocked = false;
             values_.blockedUntil = RoutePolicy::TimePoint::min();
             values_.quotaBlocked = false;
         } else if (outcome == RouteOutcome::originQuotaExceeded && !values_.suspended()) {
@@ -107,6 +112,15 @@ public:
             values_.blockedUntil = std::max(values_.blockedUntil, now + maximum);
         }
         record(outcome, duration, now, maximum, 0, true);
+        if (outcome != RouteOutcome::completed) {
+            values_.verified = false;
+            values_.testFailed = true;
+            if (blockFailure) {
+                values_.testBlocked = true;
+                values_.quotaBlocked = false;
+                values_.blockedUntil = RoutePolicy::TimePoint::max();
+            }
+        }
         return true;
     }
     Sample sample() const {
@@ -123,6 +137,7 @@ private:
             if (now >= values_.blockedUntil) {
                 values_.observe(true);
                 values_.verified = true;
+                values_.testFailed = false;
                 values_.authenticationRejected = false;
                 failures_ = 0;
                 // Use whole, uncapped ranges only. Small tails mostly measure setup latency.

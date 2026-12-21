@@ -1879,8 +1879,20 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Modifier les listes distantes de proxys</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Actualiser les listes distantes</translation>
+            <source>Refresh proxies</source>
+            <translation>Actualiser les proxys</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>Lire les listes distantes au démarrage de MegaBasterd2</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Bloquer les proxys qui échouent au test</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Jusqu’à la suppression ou la réussite d’un nouveau test.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Échec du test</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>HTTPS uniquement. Le téléchargement du fichier n’a pas été testé.</translation>

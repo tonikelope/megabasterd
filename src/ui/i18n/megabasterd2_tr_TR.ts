@@ -1879,8 +1879,20 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Uzak proxy listelerini düzenle</translation>
         </message>
         <message>
-            <source>Update remote lists</source>
-            <translation>Uzak listeleri güncelle</translation>
+            <source>Refresh proxies</source>
+            <translation>Proxy’leri yenile</translation>
+        </message>
+        <message>
+            <source>Read remote lists when MegaBasterd2 starts</source>
+            <translation>MegaBasterd2 başlarken uzak listeleri oku</translation>
+        </message>
+        <message>
+            <source>Block proxies that fail the test</source>
+            <translation>Testi geçemeyen proxy’leri engelle</translation>
+        </message>
+        <message>
+            <source>Permanent until removed or successfully retested.</source>
+            <translation>Kaldırılana veya yeni bir testi geçene kadar.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -3134,6 +3146,10 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
+        <message>
+            <source>Test failed</source>
+            <translation>Test başarısız</translation>
+        </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
             <translation>Yalnızca HTTPS. Dosya indirme sınanmadı.</translation>
