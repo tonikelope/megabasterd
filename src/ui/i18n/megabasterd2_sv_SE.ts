@@ -1851,8 +1851,16 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>AVBRYTER...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>Det första testet laddar upp en offentlig testfil på 256 B via MegaDoctor.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>Ett tillförlitligt test kräver minst ett MegaDoctor-konto för att skapa och hämta en testfil på 256 byte.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Fortsätt endast med HTTPS</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Varje test skapar och tar bort en offentlig fil på 256 byte via MegaDoctor.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

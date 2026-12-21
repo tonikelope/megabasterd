@@ -1851,8 +1851,16 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>ANNULEREN BEZIG...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>De eerste test uploadt een openbaar testbestand van 256 B via MegaDoctor.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>Voor een betrouwbare test is minstens één MegaDoctor-account nodig om een testbestand van 256 bytes te maken en te downloaden.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Doorgaan met alleen HTTPS</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Elke test maakt via MegaDoctor een openbaar bestand van 256 bytes en verwijdert het daarna.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

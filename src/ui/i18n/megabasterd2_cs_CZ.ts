@@ -1851,8 +1851,16 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>RUŠENÍ...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>První test nahraje přes MegaDoctor veřejný testovací soubor o velikosti 256 B.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>Spolehlivý test vyžaduje alespoň jeden účet v MegaDoctor pro vytvoření a stažení zkušebního souboru o velikosti 256 bajtů.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Pokračovat pouze s HTTPS</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Každý test přes MegaDoctor vytvoří a odstraní veřejný soubor o velikosti 256 bajtů.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

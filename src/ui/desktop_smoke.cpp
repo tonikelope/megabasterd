@@ -99,13 +99,24 @@ public:
 namespace mb2::desktop {
 
 struct AccountTest {
-    static void proxyFixture(AccountController& account, int& uploads) {
-        account.probeUploadFixture_ = [&uploads](const QString& name) -> QByteArray {
+    static void proxyFixture(AccountController& account, int& uploads, int& removed) {
+        auto names = std::make_shared<QSet<QString>>();
+        auto current = std::make_shared<QString>();
+        account.probeUploadFixture_ = [&uploads, names, current](const QString& name) -> QByteArray {
             ++uploads;
             QFile file(name);
-            if (QFileInfo(name).fileName() != "smart_proxy_test_do_not_remove" ||
+            const auto leaf = QFileInfo(name).fileName();
+            if (!leaf.startsWith("smart_proxy_test_do_not_remove_") || names->contains(leaf) || !current->isEmpty() ||
                 !file.open(QIODevice::ReadOnly) || file.size() != 256 || file.readAll() != ProxyTestFile::contents()) return {};
+            names->insert(leaf);
+            *current = leaf;
             return "https://mega.nz/file/ABCDEFGH#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+        };
+        account.probeDeleteFixture_ = [&removed, current](const QString& name) {
+            if (name != *current) return false;
+            current->clear();
+            ++removed;
+            return true;
         };
     }
     static bool historyLookup(TransferController& queue) {
@@ -6855,11 +6866,11 @@ int main(int argc, char* argv[])
         }
         {
         using namespace mb2::desktop;
-        int logins = 0, uploads = 0;
+        int logins = 0, uploads = 0, removed = 0;
         AccountController account;
         AccountBook book(account, directory.filePath("accounts.ids"));
         AccountTest::queuedLogin(account, "fixture", logins);
-        AccountTest::proxyFixture(account, uploads);
+        AccountTest::proxyFixture(account, uploads, removed);
         const QVariantList sessions{QVariant::fromValue(static_cast<QObject*>(&account))};
         Controller probes(catalogPath);
         DiagnosticLog probeLog;
@@ -6896,7 +6907,7 @@ int main(int argc, char* argv[])
             return fail("Cancelled setup published a file or changed proxy health");
         probes.testList(2, &book, sessions);
         probes.testList(2, &book, sessions);
-        if (!waitForIdle(probes) || logins != 1 || uploads != 1 || !probes.testSummary().contains("SHA-256"))
+        if (!waitForIdle(probes) || logins != 1 || uploads != 1 || removed != 1 || !probes.testSummary().contains("SHA-256"))
             return fail("Expected one on-demand account and one verified SmartProxy fixture");
         if (probes.testPassed() != 1 || probes.verifiedCount() != 1) {
             for (int i = 0; i < probes.rowCount(); ++i)
@@ -6931,7 +6942,7 @@ int main(int argc, char* argv[])
             !probes.testSummary().contains("2/2") || probes.testConcurrency() != 2)
             return fail("Refreshing unchanged proxies lost their test results");
         probes.testList(2, &book, sessions);
-        if (!waitForIdle(probes) || uploads != 1 || !probes.testSummary().contains("SHA-256") || probes.testPassed() != 1 ||
+        if (!waitForIdle(probes) || uploads != 2 || removed != 2 || !probes.testSummary().contains("SHA-256") || probes.testPassed() != 1 ||
             display->index(1, 0).data(role("testResult")).toString() != QStringLiteral("—"))
             return fail("Opt-in test failed to respect the quota wait");
         probes.removeDisplayed(1);
@@ -6943,27 +6954,29 @@ int main(int argc, char* argv[])
         const auto stopAfterPass = QObject::connect(&probes, &mb2::desktop::ProxyController::testProgress, &probes, [&] {
             if (probes.testPassed()) probes.cancelTest();
         });
-        probes.testList(2);
+        probes.testList(2, &book, sessions);
         if (!probes.testing() || !probes.canExport()) return fail("Full export disabled during a test");
         probes.exportAll(QUrl::fromLocalFile(directory.filePath("running.txt")));
         if (!waitForIdle(probes) || !QFileInfo::exists(directory.filePath("running.txt")) ||
             probes.testPassed() != 1 || probes.blockedCount() || probes.verifiedCount() != 1 ||
-            !probes.testSummary().contains("1/2")) return fail("Cancellation lost completed probes or penalized a pending route");
+            !probes.testSummary().contains("1/2") || uploads != 3 || removed != 3) return fail("Cancellation lost completed probes or penalized a pending route");
         QObject::disconnect(stopAfterPass);
         file.setFileName(directory.filePath("partial.txt"));
         probes.exportWorking(QUrl::fromLocalFile(file.fileName()), true);
         if (!waitForIdle(probes) || !file.open(QIODevice::ReadOnly) || file.readAll().trimmed() != first.toUtf8())
             return fail("Could not export partial results");
         stalled.close();
-        probes.testList(2);
-        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.blockedCount() != 1) return EXIT_FAILURE;
+        probes.testList(2, &book, sessions);
+        if (!waitForIdle(probes) || probes.testPassed() != 1 || probes.blockedCount() != 1 || uploads != 4 || removed != 4) return EXIT_FAILURE;
         }
         using namespace mb2::desktop;
-        const auto saved = ProxyTestFile::load(QString::fromStdU16String(catalogPath.u16string()) + ".probe");
+        if (QFileInfo::exists(QString::fromStdU16String(catalogPath.u16string()) + ".probe"))
+            return fail("Temporary test link persisted");
+        const auto saved = ProxyTestFile::parse("https://mega.nz/file/ABCDEFGH#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
         const auto legacyLink = ProxyTestFile::parse("https://mega.app/#!ABCDEFGH!AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=");
         if (!saved || saved->handle != "ABCDEFGH" || !legacyLink || saved->digest != legacyLink->digest ||
             ProxyTestFile::parse("https://fake.example/file/ABCDEFGH#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"))
-            return fail("SmartProxy file link validation or persistence failed");
+            return fail("SmartProxy file link validation failed");
         const auto ports = qgetenv("MB2_NEGATIVE_PROBES").split(',');
         using Outcome = mb2::smartproxy::RouteOutcome;
         const Outcome expected[] = {Outcome::originIntegrityFailed, Outcome::originIntegrityFailed,
@@ -12493,7 +12506,11 @@ int main(int argc, char* argv[])
             });
             proxies.configure(QStringLiteral("http://127.0.0.1:%1").arg(local.serverPort()), 0, 3, 45, false, false);
             if (!waitForIdle(proxies) || proxies.rowCount() != 1) return fail("Local test proxy missing");
-            proxies.testList(2);
+            auto* warning = window->findChild<QObject*>("proxyAccountWarning");
+            auto* proceed = window->findChild<QObject*>("proxyHttpsOnly");
+            proxies.testList(2, &accountBook, {});
+            if (!warning || !proceed || proxies.testing() || !warning->property("visible").toBool() ||
+                !QMetaObject::invokeMethod(proceed, "clicked")) return fail("Missing no-account SmartProxy warning");
             if (!proxies.testing() || proxies.canEdit() || !proxies.testSummary().contains("HTTPS") ||
                 !proxies.testSummary().contains("MegaDoctor")) return fail("Missing HTTPS-only fallback or catalog lock");
             proxies.cancelTest();

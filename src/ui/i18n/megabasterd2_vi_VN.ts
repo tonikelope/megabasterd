@@ -1851,8 +1851,16 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>ĐANG HỦY...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>Lần kiểm tra đầu tiên tải lên tệp thử nghiệm công khai 256 B qua MegaDoctor.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>Để kiểm tra đáng tin cậy, cần ít nhất một tài khoản MegaDoctor để tạo và tải xuống tệp thử nghiệm 256 byte.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Chỉ tiếp tục với HTTPS</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Mỗi lần kiểm tra tạo và xóa một tệp công khai 256 byte qua MegaDoctor.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

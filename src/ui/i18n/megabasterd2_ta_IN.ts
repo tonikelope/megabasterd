@@ -1851,8 +1851,16 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>ரத்துசெய்கிறது...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>முதல் சோதனையில் MegaDoctor மூலம் 256 B பொதுச் சோதனைக் கோப்பு பதிவேற்றப்படும்.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>நம்பகமான சோதனைக்கு 256 பைட் சோதனைக் கோப்பை உருவாக்கிப் பதிவிறக்க குறைந்தது ஒரு MegaDoctor கணக்கு தேவை.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>HTTPS மட்டும் பயன்படுத்தித் தொடரவும்</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>ஒவ்வொரு சோதனையும் MegaDoctor மூலம் 256 பைட் பொதுக் கோப்பை உருவாக்கி நீக்குகிறது.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

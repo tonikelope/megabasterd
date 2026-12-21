@@ -68,7 +68,7 @@ public:
     [[nodiscard]] QVariant data(const QModelIndex& index, int role) const override;
     [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
     [[nodiscard]] bool busy() const noexcept { return busy_ || testing(); }
-    bool testing() const noexcept { return preparingTest_ || pendingTests_ > 0; }
+    bool testing() const noexcept { return preparingTest_ || cleaningTest_ || pendingTests_ > 0; }
     QString testSummary() const;
     int testConcurrency() const { return options_.testConcurrency; }
     int testPassed() const { return passed_; }
@@ -134,6 +134,7 @@ public:
 
 signals:
     void testProgress();
+    void testAccountRequired(int concurrency);
     void testEvent(const ProxyTestTrace& trace);
     void busyChanged();
     void messageChanged();
@@ -176,7 +177,8 @@ private:
     void startNextTest();
     void beginProbes();
     void prepareTestFile(QObject* book, const QVariantList& sessions);
-    bool preparingTest_ = false;
+    bool preparingTest_ = false, cleaningTest_ = false;
+    core::StopSource releaseFile_;
     std::optional<ProxyTestFile> testFile_;
     QString probeNotice_;
     core::StopSource testStop_;

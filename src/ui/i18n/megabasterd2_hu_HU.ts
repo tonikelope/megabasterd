@@ -1851,8 +1851,16 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>MEGSZAKÍTÁS...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>Az első teszt egy 256 B méretű nyilvános tesztfájlt tölt fel a MegaDoctor segítségével.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>A megbízható teszthez legalább egy MegaDoctor-fiók szükséges a 256 bájtos tesztfájl létrehozásához és letöltéséhez.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Folytatás csak HTTPS-sel</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Minden teszt létrehoz és töröl egy 256 bájtos nyilvános fájlt a MegaDoctor segítségével.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

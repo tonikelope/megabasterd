@@ -2,8 +2,6 @@
 #include "mega/public_link.hpp"
 
 #include <QCryptographicHash>
-#include <QFile>
-#include <QSaveFile>
 #include <openssl/evp.h>
 #include <memory>
 
@@ -39,17 +37,4 @@ std::optional<ProxyTestFile> ProxyTestFile::parse(const QByteArray& link)
     return ProxyTestFile{handle, QCryptographicHash::hash(bytes, QCryptographicHash::Sha256)};
 }
 
-std::optional<ProxyTestFile> ProxyTestFile::load(const QString& path)
-{
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly) || file.size() > 128) return {};
-    return parse(file.read(128));
-}
-
-bool ProxyTestFile::save(const QString& path, const QByteArray& link)
-{
-    if (!parse(link)) return false;
-    QSaveFile file(path);
-    return file.open(QIODevice::WriteOnly) && file.write(link) == link.size() && file.commit();
-}
 } // namespace mb2::desktop

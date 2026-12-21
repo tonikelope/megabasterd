@@ -1851,8 +1851,16 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>ANNULLERER...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>Den første test uploader en offentlig testfil på 256 B via MegaDoctor.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>En pålidelig test kræver mindst én MegaDoctor-konto til at oprette og hente en testfil på 256 byte.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Fortsæt kun med HTTPS</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Hver test opretter og sletter en offentlig fil på 256 byte via MegaDoctor.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

@@ -1851,8 +1851,16 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>ATŠAUKIAMA...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>Pirmojo bandymo metu per MegaDoctor įkeliamas viešas 256 B bandomasis failas.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>Patikimam bandymui reikia bent vienos MegaDoctor paskyros, kad būtų galima sukurti ir atsisiųsti 256 baitų bandomąjį failą.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Tęsti tik su HTTPS</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Kiekvienas bandymas per MegaDoctor sukuria ir pašalina viešą 256 baitų failą.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

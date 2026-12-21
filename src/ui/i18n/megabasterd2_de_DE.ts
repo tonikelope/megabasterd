@@ -1851,8 +1851,16 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>ABBRUCH LÄUFT...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>Beim ersten Test wird eine öffentliche Testdatei mit 256 B über MegaDoctor hochgeladen.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>Für einen zuverlässigen Test ist mindestens ein MegaDoctor-Konto erforderlich, um eine 256 Byte große Testdatei zu erstellen und herunterzuladen.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Nur mit HTTPS fortfahren</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Jeder Test erstellt und löscht über MegaDoctor eine öffentliche Datei mit 256 Byte.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

@@ -799,7 +799,7 @@ Probe probeMega(const smartproxy::ProxyEndpoint& endpoint, std::string_view user
     const auto object = reply.toObject();
     const auto url = QUrl::fromEncoded(object.value("g").toString().toUtf8(), QUrl::StrictMode);
     const auto host = url.host();
-    if (object.value("s").toInteger(-1) < ProxyTestFile::size || !url.isValid() ||
+    if (object.value("s").toInteger(-1) != ProxyTestFile::size || !url.isValid() ||
         url.scheme() != "https" || url.port(443) != 443 || !url.userInfo().isEmpty() ||
         url.hasQuery() || url.hasFragment() || url.path().size() < 2 ||
         (!host.endsWith(".userstorage.mega.co.nz") && !host.endsWith(".userstorage.mega.nz") &&
@@ -863,30 +863,16 @@ void ProxyController::testList(int concurrency, QObject* book, const QVariantLis
         }
     }
     probes_.setMaxThreadCount(concurrency);
-    testStop_ = {};
-    results_.assign(entries_->size(), {});
-    nextTest_ = passed_ = failed_ = skipped_ = 0;
     prepareTestFile(book, sessions);
 }
 
 void ProxyController::prepareTestFile(QObject* book, const QVariantList& sessions)
 {
-    const auto path = QString::fromStdU16String(path_.u16string()) + QStringLiteral(".probe");
-    testFile_ = ProxyTestFile::load(path);
-    probeNotice_.clear();
-    if (testFile_) {
-        beginProbes();
-        return;
-    }
     const auto now = smartproxy::RoutePolicy::Clock::now();
     const bool eligible = std::any_of(entries_->begin(), entries_->end(), [&](const auto& entry) {
         const auto sample = entry.statistics->sample();
         return entry.supportsRouting() && (sample.blockedUntil <= now || (testBlocked() && !sample.quotaBlocked));
     });
-    if (!eligible) {
-        beginProbes();
-        return;
-    }
     auto* accounts = qobject_cast<AccountBook*>(book);
     AccountController* chosen = nullptr;
     for (const auto& value : sessions) {
@@ -895,6 +881,18 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
         if (account->canUpload()) { chosen = account; break; }
         if (!chosen && accounts && account->imported() && !account->signedIn() && !account->mfaRequired())
             chosen = account;
+    }
+    if (eligible && !chosen && accounts) {
+        emit testAccountRequired(probes_.maxThreadCount());
+        return;
+    }
+    testStop_ = {};
+    results_.assign(entries_->size(), {});
+    nextTest_ = passed_ = failed_ = skipped_ = 0;
+    probeNotice_.clear();
+    if (!eligible) {
+        beginProbes();
+        return;
     }
     if (!chosen) {
         probeNotice_ = QStringLiteral("⚠ MegaDoctor / ") + AccountController::tr("No eligible accounts") + QStringLiteral(". ") +
@@ -907,28 +905,40 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
     emit testProgress();
     auto* guard = new QObject(this);
     auto completed = std::make_shared<bool>(false);
-    const auto finish = [this, guard, path, completed](bool saved) {
+    const auto finish = [this, guard, completed](bool clean) {
         if (std::exchange(*completed, true)) return;
         guard->deleteLater();
-        preparingTest_ = false;
-        if (testStop_.stop_requested() || closing_) {
-            results_.clear();
-            emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
-            emit busyChanged();
-            emit testProgress();
+        const bool prepared = testFile_.has_value();
+        testFile_.reset();
+        preparingTest_ = cleaningTest_ = false;
+        if (!clean) setMessage(AccountController::tr("Could not delete all items.") +
+                               QStringLiteral("  smart_proxy_test_do_not_remove_*"));
+        if (!prepared && !testStop_.stop_requested() && !closing_) {
+            probeNotice_ = QStringLiteral("⚠ MegaDoctor / ") + AccountController::tr("No active public links.") +
+                           QStringLiteral(" ") + tr("HTTPS only. File download was not tested.") + QStringLiteral("  ");
+            beginProbes();
             return;
         }
-        if (saved) testFile_ = ProxyTestFile::load(path);
-        if (!testFile_) probeNotice_ = QStringLiteral("⚠ smart_proxy_test_do_not_remove / ") +
-            AccountController::tr("No active public links.") + QStringLiteral(" ") +
-            tr("HTTPS only. File download was not tested.") + QStringLiteral("  ");
-        beginProbes();
+        if (!prepared) {
+            results_.clear();
+            emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
+        }
+        emit busyChanged();
+        emit testProgress();
     };
     connect(chosen, &QObject::destroyed, guard, [finish] { finish(false); });
-    const auto upload = [this, guard, chosen, path, finish] {
-        if (!chosen->canUpload() || testStop_.stop_requested()) { finish(false); return; }
-        chosen->createProxyTestFile(path, testStop_, [weak = QPointer<QObject>(guard), finish](bool saved) {
-            if (weak) finish(saved);
+    const auto upload = [this, guard, chosen, finish] {
+        if (!chosen->canUpload() || testStop_.stop_requested()) { finish(true); return; }
+        const QPointer<QObject> weak(guard);
+        releaseFile_ = {};
+        chosen->createProxyTestFile(testStop_, releaseFile_, [this, weak](ProxyTestFile file) {
+            if (!weak || closing_ || testStop_.stop_requested()) return;
+            testFile_ = std::move(file);
+            preparingTest_ = false;
+            cleaningTest_ = true;
+            beginProbes();
+        }, [weak, finish](bool clean) {
+            if (weak) finish(clean);
         });
     };
     if (chosen->canUpload()) { upload(); return; }
@@ -938,13 +948,14 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
         QObject::disconnect(*login);
         upload();
     });
-    if (!accounts->connectOnDemand(chosen)) { disconnect(*login); finish(false); }
+    if (!accounts->connectOnDemand(chosen)) { disconnect(*login); finish(true); }
 }
 
 void ProxyController::beginProbes()
 {
     if (testFile_) probeNotice_ = QStringLiteral("↓ 256 B / SHA-256  ");
     for (int i = 0; i < probes_.maxThreadCount(); ++i) startNextTest();
+    if (!pendingTests_ && cleaningTest_) releaseFile_.request_stop();
     emit dataChanged(index(0), index(rowCount() - 1), {TestResult});
     emit busyChanged();
     emit testProgress();
@@ -1022,7 +1033,8 @@ void ProxyController::startNextTest()
                 emit dataChanged(index(row), index(row), {TestResult});
             } else emit testEvent(trace);
             emit testProgress();
-            if (!testing()) {
+            if (!pendingTests_) {
+                if (cleaningTest_) releaseFile_.request_stop();
                 testRefresh_.stop();
                 refreshStatistics();
                 saveRanking();

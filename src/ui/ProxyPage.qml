@@ -16,6 +16,67 @@ ColumnLayout {
     required property string publicQuotaTime
     readonly property int sourceCount: proxies.sources ? proxies.sources.split("\n").length : 0
     signal requestDefaults()
+    Connections {
+        target: page.proxies
+        function onTestAccountRequired(concurrency) {
+            accountWarning.workers = concurrency
+            accountWarning.open()
+        }
+    }
+    Dialog {
+        id: accountWarning
+        objectName: "proxyAccountWarning"
+        property int workers: 1
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(540, parent.width - 30)
+        modal: true
+        focus: true
+        padding: 20
+        font.family: page.fontFamily
+        font.pixelSize: 15
+        background: Rectangle { radius: 15; color: page.colors.surface; border.color: page.colors.line }
+        contentItem: ColumnLayout {
+            spacing: 16
+            Label {
+                text: "SmartProxy"
+                font.pixelSize: 20
+                font.bold: true
+                color: page.colors.text
+            }
+            Label {
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                wrapMode: Text.Wrap
+                color: page.colors.text
+                text: qsTr("A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.")
+            }
+            GridLayout {
+                Layout.fillWidth: true
+                columns: width >= dismiss.implicitWidth + proceed.implicitWidth + 12 ? 2 : 1
+                AppButton {
+                    id: dismiss
+                    Layout.alignment: Qt.AlignRight
+                    colors: page.colors
+                    text: qsTr("Cancel")
+                    onClicked: accountWarning.reject()
+                }
+                AppButton {
+                    id: proceed
+                    objectName: "proxyHttpsOnly"
+                    Layout.alignment: Qt.AlignRight
+                    Layout.maximumWidth: accountWarning.availableWidth
+                    colors: page.colors
+                    primary: true
+                    text: qsTr("Continue with HTTPS only")
+                    onClicked: {
+                        accountWarning.accept()
+                        page.proxies.testList(accountWarning.workers)
+                    }
+                }
+            }
+        }
+    }
     spacing: 12
 
     Dialog {
@@ -835,8 +896,8 @@ ColumnLayout {
                                                   : page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput
                     text: page.proxies.cancellingTest ? qsTr("CANCELLING...") : page.proxies.testing ? qsTr("Cancel") : "TEST"
                     helpText: page.proxies.testing ? text : qsTr("Test SmartProxy list") + "\n"
-                        + qsTr("The first test uploads a public 256 B test file through MegaDoctor.")
-                        + "\nsmart_proxy_test_do_not_remove"
+                        + qsTr("Each test creates and removes a public 256-byte file through MegaDoctor.")
+                        + "\nsmart_proxy_test_do_not_remove_<UUID>"
                     onClicked: page.proxies.testing ? page.proxies.cancelTest() : page.proxies.testList(Number(parallelTests.text), page.accountBook, page.sessions)
                 }
             }

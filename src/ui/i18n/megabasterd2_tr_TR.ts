@@ -1851,8 +1851,16 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>İPTAL EDİLİYOR...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>İlk testte MegaDoctor ile 256 B boyutunda herkese açık bir test dosyası yüklenir.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>Güvenilir bir test için 256 baytlık bir test dosyası oluşturup indirmek üzere en az bir MegaDoctor hesabı gerekir.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Yalnızca HTTPS ile devam et</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Her test MegaDoctor üzerinden 256 baytlık herkese açık bir dosya oluşturur ve siler.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

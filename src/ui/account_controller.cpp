@@ -30,6 +30,7 @@
 #include <algorithm>
 #include <QRunnable>
 #include <QTemporaryDir>
+#include <QUuid>
 #include <QVariant>
 
 #include <chrono>
@@ -499,56 +500,100 @@ bool AccountController::copyAccountLinks()
     return requestLinks({}, folderRevision(), LinkAction::copyAll);
 }
 
-void AccountController::createProxyTestFile(const QString& path, core::StopSource stop, std::function<void(bool)> done)
+void AccountController::createProxyTestFile(core::StopSource stop, core::StopSource release,
+        std::function<void(ProxyTestFile)> ready, std::function<void(bool)> done)
 {
     if (!canUpload() || !cloudRoot_ || !identity_ || stop.stop_requested()) {
-        done(false);
+        done(true);
         return;
     }
     busy_ = true;
     stop_ = stop;
     emit stateChanged();
-    pool_.start([this, path, root = *cloudRoot_, identity = identity_, token = stop.get_token(), done = std::move(done)] {
-        bool saved = false;
+    // Keep this session reserved until the last probe releases the file. The
+    // account shutdown path also requests stop, even without a GUI event loop.
+    pool_.start([this, root = *cloudRoot_, identity = identity_, token = stop.get_token(), release,
+                 ready = std::move(ready), done = std::move(done)]() mutable {
+        const auto name = QStringLiteral("smart_proxy_test_do_not_remove_") +
+                          QUuid::createUuid().toString(QUuid::WithoutBraces);
+        std::optional<ProxyTestFile> file;
+        std::optional<std::uint64_t> handle;
+        bool clean = true;
         try {
-            // Never share a file matched by name. Only the exact node returned by this upload is eligible.
             QTemporaryDir directory;
             if (directory.isValid() && !token.stop_requested()) {
-                QFile local(directory.filePath(QString::fromLatin1(ProxyTestFile::name)));
+                QFile local(directory.filePath(name));
                 if (local.open(QIODevice::WriteOnly | QIODevice::NewOnly) &&
                     local.write(ProxyTestFile::contents()) == ProxyTestFile::size && local.flush()) {
                     local.close();
 #ifdef MB2_DESKTOP_TEST
-                    if (probeUploadFixture_) saved = ProxyTestFile::save(path, probeUploadFixture_(local.fileName()));
+                    if (probeUploadFixture_) {
+                        handle = 1;
+                        file = ProxyTestFile::parse(probeUploadFixture_(local.fileName()));
+                    }
 #else
                     if (!backend_ || !backend_->session || backend_->session->identity() != identity)
                         throw std::runtime_error("Account unavailable");
                     auto& session = *backend_->session;
-                    const auto upload = session.uploadFile(local.filesystemFileName(), root, token, std::chrono::seconds{60});
-                    if (upload.disposition == mega_service::UploadDisposition::published && upload.sessionOpen &&
-                        upload.node && upload.node->displayName == ProxyTestFile::name &&
-                        session.identity() == identity && !token.stop_requested()) {
-                        const mega_service::LinkTarget target{root, upload.node->handle, ProxyTestFile::name, {}};
-                        auto result = session.manageLinks(LinkAction::create, std::span(&target, 1), token);
-                        if (result.result.status == AccountStatus::success && result.links.size() == 1) {
-                            const auto bytes = result.links.front().bytes();
-                            saved = ProxyTestFile::save(path, QByteArray(reinterpret_cast<const char*>(bytes.data()),
-                                                                       static_cast<qsizetype>(bytes.size())));
+                    // Once dispatched, collect the publication receipt even on cancellation.
+                    const auto upload = session.uploadFile(local.filesystemFileName(), root, {}, std::chrono::seconds{60});
+                    clean = upload.disposition == mega_service::UploadDisposition::none;
+                    if (upload.disposition == mega_service::UploadDisposition::published && upload.node &&
+                        upload.node->displayName == name.toStdString() && upload.node->bytes == ProxyTestFile::size) {
+                        handle = upload.node->handle;
+                        if (!token.stop_requested() && upload.sessionOpen && session.identity() == identity) {
+                            const mega_service::LinkTarget target{root, *handle, name.toStdString(), {}};
+                            auto result = session.manageLinks(LinkAction::create, std::span(&target, 1));
+                            if (result.result.status == AccountStatus::success && result.links.size() == 1) {
+                                const auto bytes = result.links.front().bytes();
+                                file = ProxyTestFile::parse(QByteArray(reinterpret_cast<const char*>(bytes.data()),
+                                                                     static_cast<qsizetype>(bytes.size())));
+                            }
                         }
                     }
 #endif
                 }
             }
         } catch (const std::exception&) {
-            // SDK errors can include account details. Only report the outcome.
+            clean = false;
         }
-        QMetaObject::invokeMethod(this, [this, saved, done] {
+        if (file && !token.stop_requested()) {
+            QMetaObject::invokeMethod(this, [ready, value = *file] { ready(value); }, Qt::QueuedConnection);
+            const core::StopCallback cancel(token, [&release] { release.request_stop(); });
+            std::mutex mutex;
+            std::condition_variable cv;
+            while (!release.stop_requested())
+                core::waitUntil(cv, mutex, release.get_token(), std::chrono::steady_clock::now() +
+                                std::chrono::minutes{1}, [] { return false; });
+        }
+        // Never reuse a cancelled token for cleanup or find a file by its name alone.
+        if (handle) {
+            clean = false;
+            try {
+#ifdef MB2_DESKTOP_TEST
+                clean = probeDeleteFixture_ && probeDeleteFixture_(name);
+#else
+                auto& session = *backend_->session;
+                const auto target = session.uploadedTarget(identity, *handle);
+                if (target && target->parent == root && target->name == name.toStdString()) {
+                    if (target->publicHandle)
+                        (void)session.manageLinks(LinkAction::revoke, std::span(&*target, 1));
+                    const auto removed = session.deleteNodes({identity, root, {{*handle, target->name, false}}, false});
+                    clean = removed.deleted == 1 && removed.failure == mega_service::DriveFailure::none;
+                }
+#endif
+            } catch (const std::exception&) {
+                clean = false;
+            }
+        }
+        QMetaObject::invokeMethod(this, [this, clean, done] {
             busy_ = false;
             emit stateChanged();
-            done(saved);
+            done(clean);
         }, Qt::QueuedConnection);
     });
 }
+
 
 void AccountController::readUploadLink(quint64 node, std::function<void(std::optional<mega_service::LinkTarget>,
                                        std::shared_ptr<const platform::Secret>)> done)

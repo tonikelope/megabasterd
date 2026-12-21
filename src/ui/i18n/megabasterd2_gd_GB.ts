@@ -1851,8 +1851,16 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>A’ SGUR DHA...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>Luchdaichidh a’ chiad deuchainn faidhle deuchainn poblach 256 B suas le MegaDoctor.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>Feumar co-dhiù aon chunntas MegaDoctor airson deuchainn earbsach gus faidhle deuchainn 256 baidht a chruthachadh is a luchdadh a-nuas.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Lean air adhart le HTTPS a-mhàin</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Cruthaichidh agus sguabaidh gach deuchainn às faidhle poblach 256 baidht le MegaDoctor.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

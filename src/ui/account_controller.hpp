@@ -1,4 +1,5 @@
 #pragma once
+#include "proxy_test_file.hpp"
 
 #include "core/cancellation.hpp"
 #include "platform/credential_store.hpp"
@@ -135,7 +136,8 @@ public:
     [[nodiscard]] QString folderPath() const;
     [[nodiscard]] bool canGoUp() const;
     [[nodiscard]] bool canUpload() const;
-    void createProxyTestFile(const QString& path, core::StopSource stop, std::function<void(bool)> done);
+    void createProxyTestFile(core::StopSource stop, core::StopSource release,
+                             std::function<void(ProxyTestFile)> ready, std::function<void(bool)> done);
     [[nodiscard]] bool canAppend() const;
     QString planningMessage() const { return preparing_ ? tr("Preparing files…") : planningMessage_; }
     Q_INVOKABLE void cancelPreparation(bool keepParts = false) {
@@ -233,6 +235,7 @@ private:
     std::function<void()> allocationFixture_;
     std::function<void()> signInFixture_;
     std::function<QByteArray(const QString&)> probeUploadFixture_;
+    std::function<bool(const QString&)> probeDeleteFixture_;
     std::function<std::optional<mega_service::LinkTarget>(quint64, quint64)> uploadedTargetFixture_;
     bool localDriveFixture_ = false;
     std::function<std::optional<mega_service::DriveLinkReview>(mega_service::LinkAction)> linkReviewFixture_;

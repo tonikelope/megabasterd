@@ -1851,8 +1851,16 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>S’ESTÀ ATURANT...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>La primera prova puja un fitxer públic de prova d'256 B amb MegaDoctor.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>Perquè la prova sigui fiable cal almenys un compte de MegaDoctor per crear i baixar un fitxer de prova de 256 bytes.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Continua només amb HTTPS</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Cada prova crea i elimina un fitxer públic de 256 bytes amb MegaDoctor.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

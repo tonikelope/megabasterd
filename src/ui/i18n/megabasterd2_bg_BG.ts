@@ -1851,8 +1851,16 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>ОТМЕНЯ СЕ...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>При първия тест чрез MegaDoctor се качва публичен тестов файл от 256 B.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>За надежден тест е необходим поне един акаунт в MegaDoctor за създаване и изтегляне на тестов файл от 256 байта.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Продължаване само с HTTPS</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Всеки тест създава и изтрива публичен файл от 256 байта чрез MegaDoctor.</translation>
         </message>
         <message>
             <source>Export all proxies</source>

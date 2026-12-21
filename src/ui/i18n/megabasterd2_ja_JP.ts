@@ -1851,8 +1851,16 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>キャンセル中...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>初回テスト時に MegaDoctor で 256 B の公開テストファイルをアップロードします。</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>信頼できるテストには、256 バイトのテストファイルを作成してダウンロードするための MegaDoctor アカウントが少なくとも 1 つ必要です。</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>HTTPS のみで続行</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>テストごとに MegaDoctor で 256 バイトの公開ファイルを作成し、削除します。</translation>
         </message>
         <message>
             <source>Export all proxies</source>

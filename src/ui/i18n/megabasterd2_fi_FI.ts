@@ -1851,8 +1851,16 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>PERUUTETAAN...</translation>
         </message>
         <message>
-            <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
-            <translation>Ensimmäinen testi lähettää julkisen 256 B:n testitiedoston MegaDoctorin kautta.</translation>
+            <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
+            <translation>Luotettava testi edellyttää vähintään yhtä MegaDoctor-tiliä 256 tavun testitiedoston luontia ja latausta varten.</translation>
+        </message>
+        <message>
+            <source>Continue with HTTPS only</source>
+            <translation>Jatka vain HTTPS-yhteydellä</translation>
+        </message>
+        <message>
+            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
+            <translation>Jokainen testi luo ja poistaa 256 tavun julkisen tiedoston MegaDoctorin kautta.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
