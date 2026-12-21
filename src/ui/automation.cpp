@@ -86,7 +86,13 @@ Automation::Automation(const QString& profile) : profile_(profile)
                 actions_[i].active = active[i];
             }
             ready_ = true;
+            for (int i = 0; i < Count; ++i) {
+                auto& action = actions_[i];
+                if (!action.id.isEmpty() && action.text.isEmpty()) emit activity(Event(i), Activity::Unavailable);
+                if (std::exchange(action.deferred, false)) trigger(Event(i), action.incident);
+            }
             emit readyChanged();
+            emit pendingChanged();
         }, Qt::QueuedConnection);
     });
 }
@@ -106,9 +112,13 @@ bool Automation::valid(int event, const QString& text) const
 {
     if (!known(event) || text.trimmed().isEmpty() || text.contains(QChar::Null) || text.contains('\r') ||
         text.contains('\n') || text.toUtf8().size() > qsizetype(maxCredentialBytes - 2)) return false;
-    if (event < Transfers) return !(text.count('"') % 2) && !QProcess::splitCommand(text).isEmpty();
+    if (event < Transfers) {
+        const auto args = QProcess::splitCommand(text);
+        return !(text.count('"') % 2) && !args.isEmpty() && !args.front().trimmed().isEmpty();
+    }
     const QUrl url(text, QUrl::StrictMode);
-    return url.isValid() && !url.host().isEmpty() && url.userInfo().isEmpty() && !url.hasFragment() &&
+    return url.isValid() && !url.host().isEmpty() && url.port() != 0 &&
+           url.userInfo().isEmpty() && !url.hasFragment() &&
            (url.scheme() == "https" || url.scheme() == "http");
 }
 
@@ -119,6 +129,9 @@ void Automation::save(int event, const QString& input, bool enable)
         ((enable || !text.isEmpty()) && !valid(event, text))) { emit saved(event, false); return; }
     auto& action = actions_[event];
     action.saving = true;
+    ++pending_;
+    emit pendingChanged();
+    emit activity(Event(event), Activity::Saving);
     const auto id = action.id.isEmpty() ? QUuid::createUuid().toRfc4122().toHex() : action.id;
     storage_.start([this, id, event, text, enable, fresh = action.id.isEmpty()] {
         const auto key = actionKey(id);
@@ -150,7 +163,10 @@ void Automation::save(int event, const QString& input, bool enable)
                 current.text = text;
                 current.active = enable;
             }
+            --pending_;
+            emit activity(Event(event), ok ? Activity::Saved : Activity::SaveFailed);
             emit saved(event, ok);
+            emit pendingChanged();
         }, Qt::QueuedConnection);
     });
 }
@@ -172,12 +188,24 @@ void Automation::drained(bool downloads, bool uploads, bool idle, bool clean)
 void Automation::trigger(Event event, quint64 incident)
 {
     auto& action = actions_[event];
-    if (!ready_ || !action.active || action.saving || action.running || (event == Quota && monitoringQuota_)) {
+    // Loading the protected settings is asynchronous. Coalesce each kind
+    // of event until its saved enabled flag and command are available.
+    if (!ready_) {
+        if (!action.id.isEmpty()) {
+            action.deferred = true;
+            action.incident = incident;
+            emit activity(event, Activity::Deferred);
+        }
+        return;
+    }
+    if (!action.active || action.saving || action.running || (event == Quota && monitoringQuota_)) {
+        if (action.active) emit activity(event, Activity::Busy);
         if (incident) emit recovery(!action.active ? Recovery::Disabled : Recovery::Busy, incident);
         return;
     }
     if (event < Transfers) {
         if (action.cooldown.isValid() && action.cooldown.elapsed() < cooldownMs) {
+            emit activity(event, Activity::Cooldown);
             if (incident) emit recovery(Recovery::Cooldown, incident, int(cooldownMs - action.cooldown.elapsed()));
             return;
         }
@@ -196,6 +224,7 @@ void Automation::test(int event, const QString& input)
 void Automation::launch(int event, const QString& text, bool manual, quint64 incident)
 {
     actions_[event].running = true;
+    emit activity(Event(event), manual ? Activity::Test : Activity::Launch);
     ++pending_;
     emit pendingChanged();
     if (event == Quota && incident && !manual) {
@@ -274,6 +303,7 @@ void Automation::dispatched(int event, bool ok, bool manual)
     actions_[event].running = false;
     --pending_;
     emit pendingChanged();
+    emit activity(Event(event), ok ? Activity::Success : Activity::Failure);
     emit executed(event, ok, manual);
 }
 } // namespace mb2::desktop

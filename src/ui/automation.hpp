@@ -16,13 +16,16 @@ class Automation final : public QObject
 public:
     enum Event { Quota, Downloads, Uploads, Transfers, Checks, Search, Count };
     Q_ENUM(Event)
+    enum class Activity { Unavailable, Saving, Saved, SaveFailed, Deferred, Busy, Cooldown,
+                          Launch, Test, Success, Failure };
+    Q_ENUM(Activity)
     enum class Recovery { Disabled, Busy, Cooldown, Started, LaunchFailed, TimedOut, Failed, Succeeded,
                           Stale, Checking, Offline, Reachable, Deferred, Automatic, Manual, Saved, SaveFailed, Restored };
     Q_ENUM(Recovery)
     explicit Automation(const QString& profile);
     ~Automation() override;
     bool ready() const { return ready_; }
-    bool pending() const { return pending_ > 0; }
+    bool pending() const { return !ready_ || pending_ > 0; }
     Q_INVOKABLE QString value(int event) const;
     Q_INVOKABLE bool enabled(int event) const;
     Q_INVOKABLE bool valid(int event, const QString& text) const;
@@ -34,6 +37,10 @@ public:
     Q_INVOKABLE void searchFinished() { trigger(Search); }
     void quotaReached(quint64 incident = 0) { trigger(Quota, incident); }
     void completed(bool upload);
+    void cancelDeferredQuota(quint64 incident) {
+        auto& action = actions_[Quota];
+        if (action.incident == incident) action.deferred = false;
+    }
 #ifdef MB2_DESKTOP_TEST
     int quotaTimeoutMs = 300000;
 #else
@@ -42,6 +49,7 @@ public:
 signals:
     void recovery(Recovery event, quint64 incident, int detail = 0);
     void quotaCommandSucceeded(quint64 incident);
+    void activity(Event event, Activity state);
     void readyChanged();
     void pendingChanged();
     void saved(int event, bool ok);
@@ -50,7 +58,8 @@ private:
     struct Action {
         QString text;
         QByteArray id;
-        bool active{}, saving{}, running{};
+        bool active{}, saving{}, running{}, deferred{};
+        quint64 incident{};
         QElapsedTimer cooldown;
     };
     void trigger(Event event, quint64 incident = 0);

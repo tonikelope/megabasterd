@@ -137,9 +137,10 @@ inline bool verify()
             ok = event == id && success;
         });
         actions.save(id, text, enabled);
+        const bool tracked = actions.pending();
         wait([&] { return called; });
         QObject::disconnect(connection);
-        return ok;
+        return tracked && ok;
     };
     const auto check = [](int at) { qCritical("Automation regression at line %d", at); return false; };
     // Always purge temporary native records, including after a failed assertion.
@@ -157,6 +158,7 @@ inline bool verify()
     {
         Automation actions(profile);
         if (!actions.ready() || actions.valid(0, "x\nbad") || actions.valid(1, "\"bad") ||
+            actions.valid(0, "\"  \" data") || actions.valid(3, "http://example.test:0/") ||
             actions.valid(3, "file:///test") || actions.valid(4, "https://me:password@example.test/")) return check(__LINE__);
         for (int i = 0; i < Automation::Count; ++i) {
             auto text = i < 3 ? command.arg(i) : endpoint.arg(i);
@@ -168,9 +170,15 @@ inline bool verify()
         if (contents.contains("--automation-probe") || contents.contains("key=fixture")) return check(__LINE__);
     }
     Automation actions(profile);
-    if (!wait([&] { return actions.ready(); })) return check(__LINE__);
+    if (!actions.pending()) return check(__LINE__);
+    actions.quotaReached(40);
+    actions.cancelDeferredQuota(40);
+    actions.checksFinished();
+    actions.checksFinished();
     int executed = 0, failures = 0;
     QObject::connect(&actions, &Automation::executed, [&](int, bool ok, bool) { ++executed; failures += !ok; });
+    if (!wait([&] { return actions.ready() && !actions.pending(); }) || executed != 1 || failures)
+        return check(__LINE__);
     actions.drained(true, true, true, false);
     if (actions.pending()) return check(__LINE__);
     QList<quint64> retries;
@@ -182,7 +190,6 @@ inline bool verify()
     actions.drained(true, false, false, true);
     actions.completed(true);
     actions.drained(false, true, true, true);
-    actions.checksFinished();
     actions.searchFinished();
     if (!wait([&] { return !actions.pending() && received.size() == 3 && requests.size() == 3; }) ||
         executed != 6 || failures || !wait([&] { return retries == QList<quint64>{42}; })) return check(__LINE__);

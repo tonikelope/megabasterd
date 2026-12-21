@@ -625,6 +625,7 @@ TransferController::TransferController(std::filesystem::path historyPath, QObjec
     waitTimer_.setSingleShot(true);
     waitTimer_.setTimerType(Qt::PreciseTimer);
     connect(&waitTimer_, &QTimer::timeout, this, [this] {
+        if (preferences_ && !publicQuotaUntil()) preferences_->automation()->cancelDeferredQuota(quotaIncident_);
         updateWaits();
         startNext();
     });
@@ -914,6 +915,10 @@ void TransferController::observeFileTools(FileTools& tools)
 void TransferController::setPreferences(DesktopPreferences& preferences)
 {
     preferences_ = &preferences;
+    connect(preferences.automation(), &Automation::saved, this, [this](int event, bool ok) {
+        // A completion from an old command must not clear a current wait.
+        if (ok && event == Automation::Quota && publicQuotaUntil()) ++quotaIncident_;
+    });
     connect(preferences.automation(), &Automation::quotaCommandSucceeded, this, [this](quint64 incident) {
         checkQuotaConnection(incident, 1);
     });
@@ -1770,6 +1775,7 @@ void TransferController::releaseDirectQuota(bool automatic)
     const auto now = QDateTime::currentMSecsSinceEpoch();
     if (shuttingDown_ || !waits_.directQuota(now)) return;
     const auto incident = quotaIncident_++;
+    if (preferences_) preferences_->automation()->cancelDeferredQuota(incident);
     if (preferences_) preferences_->diagnostics()->recovery(
         automatic ? Automation::Recovery::Automatic : Automation::Recovery::Manual, incident);
     waits_.clearDirectQuota();

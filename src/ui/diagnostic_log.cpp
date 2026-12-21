@@ -185,6 +185,13 @@ void DiagnosticLog::quotaSwitch(unsigned task, bool direct) {
                 : QStringLiteral("exit quota exhausted, retrying via proxy catalog")));
 }
 
+void DiagnosticLog::automation(Automation::Event event, Automation::Activity state) {
+    if (!recording_) return;
+    const auto name = QMetaEnum::fromType<Automation::Event>().valueToKey(static_cast<int>(event));
+    const auto phase = QMetaEnum::fromType<Automation::Activity>().valueToKey(static_cast<int>(state));
+    append(QStringLiteral("automation %1 %2").arg(QString::fromLatin1(name), QString::fromLatin1(phase)));
+}
+
 void DiagnosticLog::recovery(Automation::Recovery event, quint64 incident, int detail) {
     if (!recording_) return;
     using R = Automation::Recovery;
