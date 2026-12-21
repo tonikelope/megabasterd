@@ -25,6 +25,10 @@ ApplicationWindow {
     required property var fileTools
     property int page: 0
     property int settingsSection: 0
+    property int lastSettingsPage: 4
+    onPageChanged: {
+        if ([3, 4, 7, 8].includes(page)) lastSettingsPage = page
+    }
 
     function showSettings(section) {
         settingsSection = section
@@ -2106,6 +2110,7 @@ ApplicationWindow {
                     colors: theme
                     navigation: true
                     font.pixelSize: window.layoutWidth < 880 ? 13 : 15
+                    objectName: "transfersNav"
                     selected: window.page === 0 || window.page === 5
                     symbol: "transfers"
                     text: qsTr("Transfers")
@@ -2183,8 +2188,9 @@ ApplicationWindow {
                     font.pixelSize: window.layoutWidth < 880 ? 13 : 15
                     selected: window.page === 4 || window.page === 3 || window.page === 7 || window.page === 8
                     symbol: "settings"
+                    objectName: "settingsNav"
                     text: qsTr("Settings")
-                    onClicked: window.showSettings(0)
+                    onClicked: window.page = window.lastSettingsPage
                 }
 
                 Item { Layout.fillHeight: true }
@@ -2272,7 +2278,20 @@ ApplicationWindow {
                     spacing: settingsTabs.gap
                     uniformCellSizes: true
                     SettingsTab {
+                        id: smartProxyTab
                         objectName: "smartProxyTab"
+                        Binding {
+                            target: smartProxyTab.contentItem
+                            property: "color"
+                            value: "#ffda52"
+                            when: window.proxyController.testing
+                        }
+                        Binding {
+                            target: smartProxyTab.background
+                            property: "color"
+                            value: "#29271c"
+                            when: window.proxyController.testing && !theme.dark
+                        }
                         iconName: "network"
                         text: qsTr("SmartProxy")
                         selected: window.page === 3

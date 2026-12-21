@@ -12013,6 +12013,26 @@ int main(int argc, char* argv[])
             window->setProperty("sessions", QVariantList{QVariant::fromValue(&account)});
         }
         window->setProperty("page", 4);
+        {
+            auto* directions = window->findChild<QObject*>("transferTabs");
+            const auto navigate = [window](const char* name) {
+                auto* item = window->findChild<QObject*>(QString::fromLatin1(name));
+                return item && QMetaObject::invokeMethod(item, "clicked");
+            };
+            if (!directions || !navigate("transfersNav") || !directions->setProperty("currentIndex", 1))
+                return fail("Cannot select uploads before navigating");
+            for (const char* name : {"uploadsSettingsTab", "smartProxyTab", "showDiagnostics",
+                                     "automationTab", "downloadsSettingsTab", "generalTab"}) {
+                if (!navigate("settingsNav") || !navigate(name)) return fail("Cannot open settings tab");
+                const auto savedPage = window->property("page");
+                const auto section = window->property("settingsSection");
+                if (!navigate("transfersNav") || window->property("page").toInt() != 0 ||
+                    directions->property("currentIndex").toInt() != 1 || !navigate("settingsNav") ||
+                    window->property("page") != savedPage || window->property("settingsSection") != section)
+                    return fail("Lost uploads or last settings tab during navigation");
+            }
+            directions->setProperty("currentIndex", 0);
+        }
         auto* tab = window->findChild<QObject*>(QStringLiteral("smartProxyTab"));
         if (!tab || !QMetaObject::invokeMethod(tab, "clicked") || window->property("page").toInt() != 3)
             return fail("SmartProxy is not reachable from Settings");
@@ -12653,6 +12673,9 @@ int main(int argc, char* argv[])
                 !QMetaObject::invokeMethod(proceed, "clicked")) return fail("Missing no-account SmartProxy warning");
             if (!proxies.testing() || proxies.canEdit() || !proxies.testSummary().contains("HTTPS") ||
                 !proxies.testSummary().contains("MegaDoctor")) return fail("Missing HTTPS-only fallback or catalog lock");
+            auto* title = tab->property("contentItem").value<QQuickItem*>();
+            if (!title || title->property("color").value<QColor>() != QColor("#ffda52"))
+                return fail("SmartProxy tab did not highlight during test");
             proxies.cancelTest();
             auto* runTest = window->findChild<QObject*>("testProxyList");
             auto* progress = window->findChild<QQuickItem*>("proxyTestInProgress");
@@ -12662,7 +12685,7 @@ int main(int argc, char* argv[])
             if (!runTest || !proxies.cancellingTest() || runTest->property("enabled").toBool() ||
                 !runTest->property("text").toString().endsWith("..."))
                 return fail("SmartProxy cancellation status or button lock missing");
-            if (!waitForIdle(proxies) || proxies.cancellingTest() || runTest->property("text") != "TEST" ||
+            if (!waitForIdle(proxies) || title->property("color").value<QColor>() == QColor("#ffda52") || proxies.cancellingTest() || runTest->property("text") != "TEST" ||
                 !proxies.canEdit() || proxies.blockedCount())
                 return fail("Cancelled probe affected ranking");
             proxies.testList(2);
