@@ -1847,6 +1847,10 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>CANCELLING...</source>
+            <translation>S’ESTÀ ATURANT...</translation>
+        </message>
+        <message>
             <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>La primera prova puja un fitxer públic de prova d'256 B amb MegaDoctor.</translation>
         </message>

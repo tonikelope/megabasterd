@@ -1847,6 +1847,10 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>CANCELLING...</source>
+            <translation>ரத்துசெய்கிறது...</translation>
+        </message>
+        <message>
             <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>முதல் சோதனையில் MegaDoctor மூலம் 256 B பொதுச் சோதனைக் கோப்பு பதிவேற்றப்படும்.</translation>
         </message>

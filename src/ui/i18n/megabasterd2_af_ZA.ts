@@ -1847,6 +1847,10 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>CANCELLING...</source>
+            <translation>KANSELLEER TANS...</translation>
+        </message>
+        <message>
             <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>Die eerste toets laai 'n openbare toetslêer van 256 B via MegaDoctor op.</translation>
         </message>

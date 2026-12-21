@@ -148,7 +148,7 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 ### Test and export proxies
 
 1. Set the number of parallel checks (1–100, default 20). **Test blocked proxies** is off by default. Enable it to retry failed or suspended routes. Both settings are saved. Quota waits still apply.
-2. Select **TEST** to check the saved list. Ineligible or skipped routes display a dash and take no worker slot. **Cancel** keeps completed results. Interrupted checks carry no penalty.
+2. Select **TEST** to check the saved list. Ineligible or skipped routes display a dash and take no worker slot. **Cancel** keeps completed results. The button stays disabled while pending checks stop. Interrupted checks carry no penalty. The export button appears when testing stops and shows how many proxies passed this run.
 3. Read the elapsed time or error for each route. Results update the same ranking used by downloads. Only transfers measure speed. A successful test does not guarantee available quota.
 
 On the first test with an eligible proxy, MegaBasterd2 uses the first available MegaDoctor account to upload a 256-byte file named `smart_proxy_test_do_not_remove` to the root of Cloud Drive and create a public link. An idle signed-in account takes priority. If needed, MegaDoctor can sign in to an imported account. Only the newly uploaded file is shared. An existing file with the same name is never overwritten or shared by name.

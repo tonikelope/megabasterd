@@ -1847,6 +1847,10 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>CANCELLING...</source>
+            <translation>ABBRUCH LÄUFT...</translation>
+        </message>
+        <message>
             <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>Beim ersten Test wird eine öffentliche Testdatei mit 256 B über MegaDoctor hochgeladen.</translation>
         </message>

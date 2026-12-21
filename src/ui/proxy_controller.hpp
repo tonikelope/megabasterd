@@ -43,6 +43,7 @@ class ProxyController final : public QAbstractListModel {
     Q_PROPERTY(int blockedCount READ blockedCount NOTIFY statisticsChanged)
     Q_PROPERTY(int testPassed READ testPassed NOTIFY testProgress)
     Q_PROPERTY(bool testing READ testing NOTIFY busyChanged)
+    Q_PROPERTY(bool cancellingTest READ cancellingTest NOTIFY busyChanged)
     Q_PROPERTY(QString testSummary READ testSummary NOTIFY testProgress)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
     Q_PROPERTY(bool canEdit READ canEdit NOTIFY busyChanged)
@@ -73,7 +74,10 @@ public:
     bool testBlocked() const { return options_.testBlocked; }
     Q_INVOKABLE bool setTestBlocked(bool enabled) { return saveSwitch(&ProxySources::testBlocked, enabled); }
     Q_INVOKABLE void testList(int concurrency = 20, QObject* book = nullptr, const QVariantList& sessions = {});
-    Q_INVOKABLE void cancelTest() { testStop_.request_stop(); }
+    bool cancellingTest() const noexcept { return testing() && testStop_.stop_requested(); }
+    Q_INVOKABLE void cancelTest() {
+        if (testing() && testStop_.request_stop()) emit busyChanged();
+    }
     // A transfer owns its immutable snapshot. Only a catalog operation or
     // shutdown prevents publishing a replacement for future attempts.
     [[nodiscard]] bool canReload() const noexcept { return !busy() && !closing_; }

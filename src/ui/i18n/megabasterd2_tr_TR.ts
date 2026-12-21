@@ -1847,6 +1847,10 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>CANCELLING...</source>
+            <translation>İPTAL EDİLİYOR...</translation>
+        </message>
+        <message>
             <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>İlk testte MegaDoctor ile 256 B boyutunda herkese açık bir test dosyası yüklenir.</translation>
         </message>

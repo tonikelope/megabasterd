@@ -1847,6 +1847,10 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>CANCELLING...</source>
+            <translation>AVBRYTER...</translation>
+        </message>
+        <message>
             <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>Den første testen laster opp en offentlig testfil på 256 B via MegaDoctor.</translation>
         </message>

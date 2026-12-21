@@ -805,8 +805,9 @@ ColumnLayout {
                     Layout.minimumWidth: 0
                     colors: page.colors
                     primary: true
-                    enabled: page.proxies.testing || (page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput)
-                    text: page.proxies.testing ? qsTr("Cancel") : "TEST"
+                    enabled: page.proxies.testing ? !page.proxies.cancellingTest
+                                                  : page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput
+                    text: page.proxies.cancellingTest ? qsTr("CANCELLING...") : page.proxies.testing ? qsTr("Cancel") : "TEST"
                     helpText: page.proxies.testing ? text : qsTr("Test SmartProxy list") + "\n"
                         + qsTr("The first test uploads a public 256 B test file through MegaDoctor.")
                         + "\nsmart_proxy_test_do_not_remove"
@@ -833,9 +834,9 @@ ColumnLayout {
             objectName: "exportPassedProxies"
             Layout.alignment: Qt.AlignRight
             colors: page.colors
-            visible: page.proxies.testPassed > 0
-            enabled: page.proxies.canExport
-            text: qsTr("Export passing proxies")
+            visible: !page.proxies.testing && page.proxies.testPassed > 0
+            enabled: visible && page.proxies.canExport
+            text: qsTr("Export passing proxies") + " (" + page.proxies.testPassed + ")"
             helpText: qsTr("Export working proxies without credentials.")
             onClicked: exportDialog.choose("passed")
         }

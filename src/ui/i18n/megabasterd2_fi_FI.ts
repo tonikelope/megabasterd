@@ -1847,6 +1847,10 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>CANCELLING...</source>
+            <translation>PERUUTETAAN...</translation>
+        </message>
+        <message>
             <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>Ensimmäinen testi lähettää julkisen 256 B:n testitiedoston MegaDoctorin kautta.</translation>
         </message>

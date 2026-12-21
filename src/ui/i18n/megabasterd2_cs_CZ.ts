@@ -1847,6 +1847,10 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>CANCELLING...</source>
+            <translation>RUŠENÍ...</translation>
+        </message>
+        <message>
             <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>První test nahraje přes MegaDoctor veřejný testovací soubor o velikosti 256 B.</translation>
         </message>

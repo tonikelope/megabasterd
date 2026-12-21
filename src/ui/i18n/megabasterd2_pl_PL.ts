@@ -1847,6 +1847,10 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>CANCELLING...</source>
+            <translation>ANULOWANIE...</translation>
+        </message>
+        <message>
             <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>Pierwszy test przesyła publiczny plik testowy o rozmiarze 256 B przez MegaDoctor.</translation>
         </message>

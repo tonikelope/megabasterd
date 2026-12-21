@@ -1847,6 +1847,10 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     <context>
         <name>ProxyPage</name>
         <message>
+            <source>CANCELLING...</source>
+            <translation>ĐANG HỦY...</translation>
+        </message>
+        <message>
             <source>The first test uploads a public 256 B test file through MegaDoctor.</source>
             <translation>Lần kiểm tra đầu tiên tải lên tệp thử nghiệm công khai 256 B qua MegaDoctor.</translation>
         </message>

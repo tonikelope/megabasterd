@@ -12470,7 +12470,12 @@ int main(int argc, char* argv[])
             if (!proxies.testing() || proxies.canEdit() || !proxies.testSummary().contains("HTTPS") ||
                 !proxies.testSummary().contains("MegaDoctor")) return fail("Missing HTTPS-only fallback or catalog lock");
             proxies.cancelTest();
-            if (!waitForIdle(proxies) || !proxies.canEdit() || proxies.blockedCount())
+            auto* runTest = window->findChild<QObject*>("testProxyList");
+            if (!runTest || !proxies.cancellingTest() || runTest->property("enabled").toBool() ||
+                !runTest->property("text").toString().endsWith("..."))
+                return fail("SmartProxy cancellation status or button lock missing");
+            if (!waitForIdle(proxies) || proxies.cancellingTest() || runTest->property("text") != "TEST" ||
+                !proxies.canEdit() || proxies.blockedCount())
                 return fail("Cancelled probe affected ranking");
             proxies.testList(2);
             if (!waitForIdle(proxies) || !connected || proxies.testPassed() || proxies.verifiedCount() ||

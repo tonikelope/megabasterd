@@ -118,7 +118,7 @@ ProxyController::ProxyController(std::filesystem::path catalogPath, QObject* par
 ProxyController::~ProxyController()
 {
     stop_.request_stop();
-    cancelTest();
+    testStop_.request_stop();
     if (rankingTimer_.isActive() || routesInUse_ || (lock_ && entries_ && !entries_->empty())) saveRanking();
     probes_.waitForDone();
     storage_.waitForDone();
