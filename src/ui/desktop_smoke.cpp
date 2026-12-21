@@ -6955,6 +6955,11 @@ int main(int argc, char* argv[])
         if (!waitForIdle(probes) || !file.open(QIODevice::ReadOnly) || file.readAll().trimmed() != first.toUtf8())
             return EXIT_FAILURE;
         file.close();
+        const auto lastCheck = role("lastCheckedMs");
+        const auto failedAt = display->index(1, 0).data(lastCheck).toLongLong();
+        if (failedAt <= 0 || failedAt > QDateTime::currentMSecsSinceEpoch() ||
+            display->index(0, 0).data(lastCheck).toLongLong() <= 0)
+            return fail("Missing successful or failed check timestamp");
         if (probes.testBlocked() || !probes.setTestBlocked(true)) return EXIT_FAILURE;
         probes.refresh();
         if (!waitForIdle(probes) || probes.blockFailedTests() || !probes.testBlocked() || probes.testPassed() != 1 ||
@@ -6965,6 +6970,8 @@ int main(int argc, char* argv[])
             !display->index(1, 0).data(role("testResult")).toString().startsWith("✗"))
             return fail("Opt-in test failed to respect the quota wait");
         probes.unblockAll();
+        if (display->index(1, 0).data(lastCheck).toLongLong() != failedAt)
+            return fail("Refresh, skip or unblock changed last check timestamp");
         if (probes.totalBlocked() || probes.verifiedCount() != 1 ||
             display->index(1, 0).data(role("quotaBlocked")).toBool()) return fail("Quota block not cleared");
         probes.removeDisplayed(1);
@@ -7010,6 +7017,10 @@ int main(int argc, char* argv[])
             if (!waitForIdle(savedRun) || savedRun.testing() || savedRun.testPassed() != 1 ||
                 !savedRun.testSummary().contains("1/2") || savedRun.blockedCount() || uploads != 4)
                 return fail("Shutdown lost partial test results or resumed probes");
+            auto* previous = savedRun.displayList();
+            if (previous->index(0, 0).data(lastCheck).toLongLong() <= 0 ||
+                previous->index(1, 0).data(lastCheck).toLongLong() != 0)
+                return fail("Last check timestamp lost on restart or assigned to cancelled probe");
         }
         stalled.close();
         if (!probes.setBlockFailedTests(true)) return EXIT_FAILURE;
@@ -12814,6 +12825,23 @@ int main(int argc, char* argv[])
                 unlock->property("enabled").toBool() || !unlock->property("text").toString().endsWith("(0)") ||
                 proxies.verifiedCount() || !idx.data(role("testResult")).toString().startsWith("✗"))
                 return fail("Unblock all did not clear the deadline and preserve the failed test");
+            if (!proxies.setBlockFailedTests(true)) return fail("Cannot enable permanent block");
+            proxies.testList(2);
+            if (!waitForIdle(proxies) || !idx.data(role("permanentBlock")).toBool())
+                return fail("Missing permanent block for row action");
+            window->setProperty("page", 3);
+            QCoreApplication::processEvents();
+            gestureWindow->grabWindow();
+            auto* rowUnlock = locate(locate, gestureWindow->contentItem(), "unblockProxy");
+            auto* timeLabel = locate(locate, gestureWindow->contentItem(), "proxyLastChecked");
+            const auto checkedAt = idx.data(role("lastCheckedMs")).toLongLong();
+            const auto localTime = QDateTime::fromMSecsSinceEpoch(checkedAt).toString("dd/MM/yyyy HH:mm:ss");
+            if (!timeLabel || !checkedAt || !timeLabel->property("text").toString().contains(localTime))
+                return fail("Missing local check date and time in proxy row");
+            if (!rowUnlock || rowUnlock->property("helpText").toString().isEmpty() ||
+                !QMetaObject::invokeMethod(rowUnlock, "click") || proxies.totalBlocked() ||
+                idx.data(role("lastCheckedMs")).toLongLong() != checkedAt || proxies.verifiedCount())
+                return fail("Individual proxy unblock or timestamp preservation failed");
             proxies.remove(0);
             if (!waitForIdle(proxies) || proxies.rowCount() || proxies.testConcurrency() != 2)
                 return fail("Proxy test settings lost");

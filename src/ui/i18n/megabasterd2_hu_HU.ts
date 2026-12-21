@@ -1879,6 +1879,10 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Távoli proxylisták szerkesztése</translation>
         </message>
         <message>
+            <source>Last checked</source>
+            <translation>Utolsó ellenőrzés</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Proxyk feloldása</translation>
         </message>

@@ -1879,6 +1879,10 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Wysig afgeleë instaanlyste</translation>
         </message>
         <message>
+            <source>Last checked</source>
+            <translation>Laas getoets</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Ontblokkeer instaanbedieners</translation>
         </message>

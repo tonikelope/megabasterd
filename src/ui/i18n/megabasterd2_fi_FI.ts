@@ -1879,6 +1879,10 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Muokkaa etävälityspalvelinlistoja</translation>
         </message>
         <message>
+            <source>Last checked</source>
+            <translation>Viimeksi tarkistettu</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Poista välityspalvelinten estot</translation>
         </message>

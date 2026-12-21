@@ -1879,6 +1879,10 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Keisti nuotolinius tarpinių serverių sąrašus</translation>
         </message>
         <message>
+            <source>Last checked</source>
+            <translation>Paskutinė patikra</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Atblokuoti tarpinius serverius</translation>
         </message>

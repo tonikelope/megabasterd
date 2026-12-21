@@ -35,7 +35,7 @@
 namespace mb2::desktop {
 namespace {
 
-enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, PermanentBlock, TestResult, TestNumber };
+enum Role { Address = Qt::UserRole + 1, CredentialState, Health, Verified, Rank, BlockedUntil, Score, Priority, QuotaBlocked, PermanentBlock, TestResult, TestNumber, LastChecked };
 
 QString resultFile(const std::filesystem::path& path)
 {
@@ -170,6 +170,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
     case Address:
         return QString::fromStdString(entry.endpoint.uri());
     case TestNumber: return index.row() + 1;
+    case LastChecked: return results_.empty() ? qint64{0} : results_[index.row()].checkedAt;
     case TestResult: {
         const auto& sample = samples_[index.row()];
         if (sample.testFailed) {
@@ -241,7 +242,7 @@ QVariant ProxyController::data(const QModelIndex& index, int role) const
 
 QHash<int, QByteArray> ProxyController::roleNames() const
 {
-    return {{TestNumber, "testNumber"}, {TestResult, "testResult"}, {Address, "proxyAddress"}, {CredentialState, "credentialState"},
+    return {{TestNumber, "testNumber"}, {LastChecked, "lastCheckedMs"}, {TestResult, "testResult"}, {Address, "proxyAddress"}, {CredentialState, "credentialState"},
             {Health, "routeHealth"}, {Verified, "verifiedRoute"}, {Rank, "routeRank"}, {BlockedUntil, "blockedUntil"}, {QuotaBlocked, "quotaBlocked"}, {PermanentBlock, "permanentBlock"},
             {Score, "routeScore"}, {Priority, "routePriority"}};
 }
@@ -903,8 +904,8 @@ QByteArray ProxyController::testSnapshot() const
     if (entries_ && entries_->size() == results_.size()) {
         for (std::size_t i = 0; i < results_.size(); ++i) {
             const auto& item = results_[i];
-            if (item.state != ProbeState::untested)
-                data.insert(resultKey(entries_->at(i)), QJsonArray{static_cast<int>(item.state), item.label});
+            if (item.state != ProbeState::untested || item.checkedAt)
+                data.insert(resultKey(entries_->at(i)), QJsonArray{static_cast<int>(item.state), item.label, item.checkedAt});
         }
     }
     return QJsonDocument(data).toJson(QJsonDocument::Compact);
@@ -1019,7 +1020,8 @@ void ProxyController::prepareTestFile(QObject* book, const QVariantList& session
 
 void ProxyController::beginProbes()
 {
-    results_.assign(entries_->size(), {});
+    results_.resize(entries_->size());
+    for (auto& item : results_) item = {ProbeState::untested, {}, item.checkedAt};
     nextTest_ = passed_ = failed_ = skipped_ = 0;
     if (testFile_) probeNotice_ = QStringLiteral("↓ 256 B / SHA-256  ");
     for (int i = 0; i < probes_.maxThreadCount(); ++i) startNextTest();
@@ -1052,7 +1054,7 @@ void ProxyController::startNextTest()
         trace.state = !entry.supportsRouting() ? ProxyTestTrace::State::unsupported :
             state.quotaBlocked ? ProxyTestTrace::State::quota : ProxyTestTrace::State::blocked;
         emit testEvent(trace);
-        results_[nextTest_++] = {ProbeState::skipped, QStringLiteral("—")};
+        results_[nextTest_++].skip();
         ++skipped_;
     }
     if (nextTest_ >= rowCount()) return;
@@ -1073,7 +1075,8 @@ void ProxyController::startNextTest()
             std::chrono::steady_clock::now() - started).count();
         trace.outcome = result;
         trace.elapsedMs = elapsed;
-        QMetaObject::invokeMethod(this, [this, row, result, reason, elapsed, expected, trace]() mutable {
+        const auto checkedAt = QDateTime::currentMSecsSinceEpoch();
+        QMetaObject::invokeMethod(this, [this, row, result, reason, elapsed, expected, trace, checkedAt]() mutable {
             --pendingTests_;
             trace.state = ProxyTestTrace::State::cancelled;
             // Completed probes may already be queued when the user cancels.
@@ -1084,7 +1087,7 @@ void ProxyController::startNextTest()
                     result == Probe::cancelled ? ProxyTestTrace::State::unavailable : ProxyTestTrace::State::stale;
                 emit testEvent(trace);
                 if (!recorded) {
-                    results_[row] = {ProbeState::skipped, QStringLiteral("—")};
+                    results_[row].skip();
                     ++skipped_;
                 } else if (result == Probe::completed) {
                     results_[row] = {ProbeState::passed, (testFile_ ? QStringLiteral("✓ 256 B  %1 ms") : QStringLiteral("✓ HTTPS  %1 ms")).arg(elapsed)};
@@ -1093,12 +1096,15 @@ void ProxyController::startNextTest()
                     results_[row] = {ProbeState::failed, QStringLiteral("✗ %1 %2 ms").arg(reason).arg(elapsed)};
                     ++failed_;
                 }
-                if (recorded && !testRefresh_.isActive()) testRefresh_.start();
+                if (recorded) {
+                    results_[row].checkedAt = checkedAt;
+                    if (!testRefresh_.isActive()) testRefresh_.start();
+                }
                 const int before = nextTest_;
                 startNextTest();
                 if (before < nextTest_ && before < rowCount())
                     emit dataChanged(index(before), index(nextTest_ - 1), {TestResult});
-                emit dataChanged(index(row), index(row), {TestResult});
+                emit dataChanged(index(row), index(row), {TestResult, LastChecked});
             } else emit testEvent(trace);
             emit testProgress();
             if (!pendingTests_) {
@@ -1185,9 +1191,14 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
                     auto& entry = result->entries[i];
                     if (!imported.isEmpty()) {
                         const auto pair = imported.value(resultKey(entry)).toArray();
-                        if (pair.size() == 2 && pair.at(0).toInt() >= 1 && pair.at(0).toInt() <= 3 &&
-                            pair.at(1).isString() && pair.at(1).toString().size() <= 256)
-                            restored[i] = {static_cast<ProbeState>(pair.at(0).toInt()), pair.at(1).toString()};
+                        // Older result snapshots contain just the state and label.
+                        if ((pair.size() == 2 || pair.size() == 3) && pair.at(0).toInt(-1) >= 0 &&
+                            pair.at(0).toInt() <= 3 && pair.at(1).isString() && pair.at(1).toString().size() <= 256) {
+                            const auto stamp = pair.size() == 3 ? pair.at(2).toInteger() : 0;
+                            const auto state = static_cast<ProbeState>(pair.at(0).toInt());
+                            restored[i] = {state, state == ProbeState::untested ? QString{} : pair.at(1).toString(),
+                                           stamp > 0 && stamp < 253402300800000LL ? stamp : 0};
+                        }
                     }
                     const auto old = previous.find(entry.endpoint.uri());
                     if (old != previous.end() && entries_->at(old->second).vaultId == entry.vaultId && entry.ready) {
@@ -1207,7 +1218,8 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
                     case ProbeState::untested: break;
                     }
                 }
-                if (!passed_ && !failed_ && !skipped_) results_.clear();
+                if (!passed_ && !failed_ && !skipped_ &&
+                    std::ranges::none_of(results_, [](const auto& item) { return item.checkedAt > 0; })) results_.clear();
                 entries_ = std::make_shared<const std::vector<smartproxy::CatalogEntry>>(std::move(result->entries));
                 samples_.assign(entries_->size(), {});
                 scores_.assign(entries_->size(), 0);

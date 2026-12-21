@@ -1879,6 +1879,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Редагувати віддалені списки проксі</translation>
         </message>
         <message>
+            <source>Last checked</source>
+            <translation>Остання перевірка</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Розблокувати проксі</translation>
         </message>

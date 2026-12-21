@@ -202,6 +202,11 @@ private:
     struct ProbeResult {
         ProbeState state = ProbeState::untested;
         QString label;
+        qint64 checkedAt = 0;
+        void skip() {
+            state = ProbeState::skipped;
+            label = QStringLiteral("—");
+        }
     };
     std::vector<ProbeResult> results_;
     QThreadPool storage_;

@@ -1879,6 +1879,10 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Deasaich liostaichean progsaidh cèine</translation>
         </message>
         <message>
+            <source>Last checked</source>
+            <translation>An sgrùdadh mu dheireadh</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Dì-bhac na progsaidhean</translation>
         </message>

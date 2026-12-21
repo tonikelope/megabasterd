@@ -1879,6 +1879,10 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Uzak proxy listelerini düzenle</translation>
         </message>
         <message>
+            <source>Last checked</source>
+            <translation>Son kontrol</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Proxy engellerini kaldır</translation>
         </message>

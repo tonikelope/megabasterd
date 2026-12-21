@@ -1879,6 +1879,10 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Redigera fjärrlistor med proxyservrar</translation>
         </message>
         <message>
+            <source>Last checked</source>
+            <translation>Senast kontrollerad</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>Avblockera proxyservrar</translation>
         </message>

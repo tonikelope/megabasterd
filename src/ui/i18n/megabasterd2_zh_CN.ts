@@ -1879,6 +1879,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>编辑远程代理列表</translation>
         </message>
         <message>
+            <source>Last checked</source>
+            <translation>上次检查</translation>
+        </message>
+        <message>
             <source>Unblock proxies</source>
             <translation>解除代理封锁</translation>
         </message>

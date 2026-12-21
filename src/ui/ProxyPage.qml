@@ -1121,6 +1121,7 @@ ColumnLayout {
                 required property string credentialState
                 required property int testNumber
                 required property string testResult
+                required property double lastCheckedMs
                 required property string routeHealth
                 required property int routeRank
                 required property int routeScore
@@ -1143,7 +1144,7 @@ ColumnLayout {
                     onTriggered: row.now = Date.now()
                 }
                 width: entries.width - 12
-                height: 84
+                height: 104
                 spacing: 12
 
                 ColumnLayout {
@@ -1198,6 +1199,25 @@ ColumnLayout {
                         ToolTip.visible: metricsHover.hovered
                         ToolTip.delay: 450
                         ToolTip.text: text
+                    }
+                    Label {
+                        id: checkedLabel
+                        objectName: "proxyLastChecked"
+                        readonly property string stamp: row.lastCheckedMs > 0
+                            ? Qt.formatDateTime(new Date(row.lastCheckedMs), "dd/MM/yyyy HH:mm:ss") : "—"
+                        readonly property string fullText: qsTr("Last checked") + "  " + stamp
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
+                        text: width >= timeWidth.advanceWidth ? fullText : stamp
+                        color: page.colors.muted
+                        font.pixelSize: 13
+                        elide: Text.ElideRight
+                        Accessible.name: fullText
+                        TextMetrics { id: timeWidth; text: checkedLabel.fullText; font: checkedLabel.font }
+                        HoverHandler { id: timeHover }
+                        ToolTip.delay: 450
+                        ToolTip.visible: timeHover.hovered
+                        ToolTip.text: fullText
                     }
                     RowLayout {
                         Layout.fillWidth: true
