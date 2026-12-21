@@ -172,9 +172,15 @@ void Automation::drained(bool downloads, bool uploads, bool idle, bool clean)
 void Automation::trigger(Event event, quint64 incident)
 {
     auto& action = actions_[event];
-    if (!ready_ || !action.active || action.saving || action.running) return;
+    if (!ready_ || !action.active || action.saving || action.running || (event == Quota && monitoringQuota_)) {
+        if (incident) emit recovery(!action.active ? Recovery::Disabled : Recovery::Busy, incident);
+        return;
+    }
     if (event < Transfers) {
-        if (action.cooldown.isValid() && action.cooldown.elapsed() < cooldownMs) return;
+        if (action.cooldown.isValid() && action.cooldown.elapsed() < cooldownMs) {
+            if (incident) emit recovery(Recovery::Cooldown, incident, int(cooldownMs - action.cooldown.elapsed()));
+            return;
+        }
         action.cooldown.start();
     }
     launch(event, action.text, false, incident);
@@ -183,7 +189,7 @@ void Automation::trigger(Event event, quint64 incident)
 void Automation::test(int event, const QString& input)
 {
     const auto text = input.trimmed();
-    if (!valid(event, text) || actions_[event].running) { emit executed(event, false, true); return; }
+    if (!valid(event, text) || actions_[event].running || (event == Quota && monitoringQuota_)) { emit executed(event, false, true); return; }
     launch(event, text, true);
 }
 
@@ -198,21 +204,38 @@ void Automation::launch(int event, const QString& text, bool manual, quint64 inc
         auto* process = new QProcess;
         if (!configureCommand(*process, text)) {
             delete process;
+            emit recovery(Recovery::LaunchFailed, incident);
             dispatched(event, false, false);
             return;
         }
-        connect(process, &QProcess::started, this, [this] {
+        monitoringQuota_ = true;
+        auto* watchdog = new QTimer(process);
+        watchdog->setSingleShot(true);
+        connect(watchdog, &QTimer::timeout, process, &QProcess::kill);
+        connect(process, &QProcess::started, this, [this, incident, watchdog] {
+            watchdog->start(quotaTimeoutMs);
+            emit recovery(Recovery::Started, incident, watchdog->interval());
             dispatched(Quota, true, false);
         });
         connect(process, &QProcess::errorOccurred, process, [process](QProcess::ProcessError error) {
             if (error == QProcess::FailedToStart) process->deleteLater();
         });
-        connect(process, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
-            if (error == QProcess::FailedToStart) dispatched(Quota, false, false);
+        connect(process, &QProcess::errorOccurred, this, [this, incident](QProcess::ProcessError error) {
+            if (error != QProcess::FailedToStart) return;
+            monitoringQuota_ = false;
+            emit recovery(Recovery::LaunchFailed, incident);
+            dispatched(Quota, false, false);
         });
         connect(process, &QProcess::finished, process, &QObject::deleteLater);
-        connect(process, &QProcess::finished, this, [this, incident](int code, QProcess::ExitStatus status) {
-            if (status == QProcess::NormalExit && code == 0) emit quotaCommandSucceeded(incident);
+        connect(process, &QProcess::finished, this, [this, incident, watchdog](int code, QProcess::ExitStatus status) {
+            monitoringQuota_ = false;
+            // A slow command must not launch again immediately on another 509.
+            actions_[Quota].cooldown.start();
+            const auto outcome = !watchdog->isActive() ? Recovery::TimedOut :
+                status != QProcess::NormalExit || code != 0 ? Recovery::Failed : Recovery::Succeeded;
+            watchdog->stop();
+            emit recovery(outcome, incident, code);
+            if (outcome == Recovery::Succeeded) emit quotaCommandSucceeded(incident);
         });
         process->start();
         return;

@@ -79,6 +79,14 @@ clipped = threading.Event()
 retried = []
 
 class Server(http.server.BaseHTTPRequestHandler):
+    probes = 0
+    def do_HEAD(self):
+        if self.path == "/reconnect":
+            Server.probes += 1
+            self.respond(b"", 503 if Server.probes == 1 else 204)
+        else:
+            self.respond(b"", 509)
+
     def log_message(self, *_):
         pass
     def respond(self, obj, code=200, headers=()):

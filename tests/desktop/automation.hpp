@@ -18,6 +18,8 @@ using mb2::desktop::Automation;
 inline bool probe(int port, const QString& value)
 {
     if (port < 1024 || port > 65535 || !value.startsWith("event ")) return false;
+    if (value == "event 88") QThread::msleep(10000);
+    if (value == "event 89") return false;
     QTcpSocket socket;
     socket.connectToHost(QHostAddress::LocalHost, quint16(port));
     if (!socket.waitForConnected(5000) || socket.write(value.toUtf8() + "\n") < 0) return false;
@@ -205,6 +207,20 @@ inline bool verify()
     if (!save(actions, Automation::Quota, directory.filePath("missing-command"), true)) return check(__LINE__);
     actions.quotaReached(44);
     if (!wait([&] { return !actions.pending(); }) || failures != 2 || retries.size() != 1) return check(__LINE__);
+    using R = Automation::Recovery;
+    QList<R> events;
+    QObject::connect(&actions, &Automation::recovery, [&](R event, quint64, int) { events.append(event); });
+    if (!save(actions, Automation::Quota, command.arg(89), true)) return check(__LINE__);
+    actions.quotaReached(45);
+    if (!wait([&] { return events.contains(R::Failed); }) || retries.size() != 1) return check(__LINE__);
+    if (!save(actions, Automation::Quota, command.arg(88), true)) return check(__LINE__);
+    actions.quotaTimeoutMs = 250;
+    actions.quotaReached(46);
+    if (!wait([&] { return !actions.pending(); })) return check(__LINE__);
+    actions.quotaReached(47);
+    if (!events.contains(R::Busy) || !wait([&] { return events.contains(R::TimedOut); })) return check(__LINE__);
+    actions.quotaReached(48);
+    if (!events.contains(R::Cooldown) || retries.size() != 1 || actions.pending()) return check(__LINE__);
     for (int i = 0; i < Automation::Count; ++i)
         if (!save(actions, i, {}, false) || actions.enabled(i)) return check(__LINE__);
     return true;

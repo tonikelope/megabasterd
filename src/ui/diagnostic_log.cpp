@@ -5,6 +5,7 @@
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QFile>
+#include <QMetaEnum>
 #include <QSaveFile>
 
 namespace mb2::desktop {
@@ -182,6 +183,19 @@ void DiagnosticLog::quotaSwitch(unsigned task, bool direct) {
     if (recording_) append(QStringLiteral("#%1 SmartProxy HTTP=509 ").arg(task) +
         (direct ? QStringLiteral("direct quota exhausted, switching to proxy catalog")
                 : QStringLiteral("exit quota exhausted, retrying via proxy catalog")));
+}
+
+void DiagnosticLog::recovery(Automation::Recovery event, quint64 incident, int detail) {
+    if (!recording_) return;
+    using R = Automation::Recovery;
+    const auto name = QMetaEnum::fromType<R>().valueToKey(static_cast<int>(event));
+    auto line = QStringLiteral("direct quota incident=%1 %2").arg(incident).arg(QString::fromLatin1(name));
+    if (event == R::Started) line += QStringLiteral(" timeoutMs=%1").arg(detail);
+    if (event == R::Cooldown) line += QStringLiteral(" remainingMs=%1").arg(detail);
+    if (event == R::Failed || event == R::Succeeded) line += QStringLiteral(" exit=%1").arg(detail);
+    if (event == R::Checking) line += QStringLiteral(" attempt=%1").arg(detail);
+    if (event == R::Offline || event == R::Reachable) line += QStringLiteral(" HTTP=%1").arg(detail);
+    append(line);
 }
 
 void DiagnosticLog::limits(int status, int seconds) {

@@ -12,7 +12,7 @@ namespace {
 // Each request pins its route, including across approved asset redirects.
 class Reply final : public QNetworkReply {
     using Manager = QNetworkAccessManager;
-    const mega_service::AccountRoute route_ = mega_service::detail::proxyFor(mega_service::detail::Traffic::misc);
+    const mega_service::AccountRoute route_;
     QTimer poll_;
     CURLM* multi_ = nullptr;
     CURL* easy_ = nullptr;
@@ -155,8 +155,9 @@ class Reply final : public QNetworkReply {
         return length;
     }
 public:
-    Reply(QObject* owner, const QNetworkRequest& req, Manager::Operation method, QByteArray body)
-        : QNetworkReply(owner), upload_(std::move(body)) {
+    Reply(QObject* owner, const QNetworkRequest& req, Manager::Operation method, QByteArray body,
+          mega_service::detail::Traffic traffic = mega_service::detail::Traffic::misc)
+        : QNetworkReply(owner), route_(mega_service::detail::proxyFor(traffic)), upload_(std::move(body)) {
         setRequest(req);
         setUrl(req.url());
         setOperation(method);
@@ -175,6 +176,9 @@ public:
 }
 QNetworkReply* MiscNetwork::get(const QNetworkRequest& req) {
     return new Reply(this, req, QNetworkAccessManager::GetOperation, {});
+}
+QNetworkReply* MiscNetwork::downloadHead(const QNetworkRequest& req) {
+    return new Reply(this, req, QNetworkAccessManager::HeadOperation, {}, mega_service::detail::Traffic::download);
 }
 QNetworkReply* MiscNetwork::head(const QNetworkRequest& req) {
     return new Reply(this, req, QNetworkAccessManager::HeadOperation, {});

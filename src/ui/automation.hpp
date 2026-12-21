@@ -16,6 +16,9 @@ class Automation final : public QObject
 public:
     enum Event { Quota, Downloads, Uploads, Transfers, Checks, Search, Count };
     Q_ENUM(Event)
+    enum class Recovery { Disabled, Busy, Cooldown, Started, LaunchFailed, TimedOut, Failed, Succeeded,
+                          Stale, Checking, Offline, Reachable, Deferred, Automatic, Manual, Saved, SaveFailed, Restored };
+    Q_ENUM(Recovery)
     explicit Automation(const QString& profile);
     ~Automation() override;
     bool ready() const { return ready_; }
@@ -31,7 +34,13 @@ public:
     Q_INVOKABLE void searchFinished() { trigger(Search); }
     void quotaReached(quint64 incident = 0) { trigger(Quota, incident); }
     void completed(bool upload);
+#ifdef MB2_DESKTOP_TEST
+    int quotaTimeoutMs = 300000;
+#else
+    static constexpr int quotaTimeoutMs = 300000;
+#endif
 signals:
+    void recovery(Recovery event, quint64 incident, int detail = 0);
     void quotaCommandSucceeded(quint64 incident);
     void readyChanged();
     void pendingChanged();
@@ -50,6 +59,7 @@ private:
     QString profile_;
     std::array<Action, Count> actions_{};
     QThreadPool storage_;
+    bool monitoringQuota_{};
     int pending_{};
     bool ready_{}, downloaded_{}, uploaded_{}, any_{};
 };

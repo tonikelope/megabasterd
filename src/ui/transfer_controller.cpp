@@ -1,6 +1,8 @@
 #include "mega/public_link.hpp"
 #include "transfer_controller.hpp"
 #include "watch_folder.hpp"
+#include "misc_network.hpp"
+#include "http_audit.hpp"
 #include "file_tools.hpp"
 #include "account_book.hpp"
 #include "proxy_controller.hpp"
@@ -913,7 +915,7 @@ void TransferController::setPreferences(DesktopPreferences& preferences)
 {
     preferences_ = &preferences;
     connect(preferences.automation(), &Automation::quotaCommandSucceeded, this, [this](quint64 incident) {
-        if (incident == quotaIncident_) retryDirectQuota();
+        checkQuotaConnection(incident, 1);
     });
     const auto update = [this] {
         maxConcurrent = std::min(preferences_->parallelDownloads(), preferences_->globalDownloadSlots());
@@ -1705,11 +1707,71 @@ QString TransferController::publicQuotaTime() const
     return until ? retryTime(until) : QString{};
 }
 
+void TransferController::checkQuotaConnection(quint64 incident, int attempt)
+{
+    using R = Automation::Recovery;
+    if (shuttingDown_ || !preferences_) return;
+    if (incident != quotaIncident_ || !publicQuotaUntil()) {
+        preferences_->diagnostics()->recovery(R::Stale, incident);
+        return;
+    }
+    // A reconnect command can exit while the tunnel is still coming up.
+    // Probe only MEGA over the download route. No external IP lookup.
+    int delay = 15000;
+    QUrl url(QStringLiteral("https://mega.nz/"));
+#ifdef MB2_DESKTOP_TEST
+    if (quotaFixture_.host() == QStringLiteral("127.0.0.1")) {
+        url = quotaFixture_;
+        delay = 50;
+    }
+#endif
+    QTimer::singleShot(delay, this, [this, incident, attempt, url] {
+        if (shuttingDown_ || !preferences_) return;
+        auto* log = preferences_->diagnostics();
+        if (incident != quotaIncident_ || !publicQuotaUntil()) {
+            log->recovery(R::Stale, incident);
+            return;
+        }
+        log->recovery(R::Checking, incident, attempt);
+        auto* network = new MiscNetwork(this);
+        QNetworkRequest request(url);
+        request.setTransferTimeout(5000);
+        auto* reply = network->downloadHead(request);
+        audit::monitor(reply, audit::Service::automation);
+        QTimer::singleShot(5000, reply, &QNetworkReply::abort);
+        connect(reply, &QNetworkReply::finished, this, [this, network, reply, incident, attempt] {
+            network->deleteLater();
+            if (shuttingDown_ || !preferences_) return;
+            auto* journal = preferences_->diagnostics();
+            if (incident != quotaIncident_ || !publicQuotaUntil()) {
+                journal->recovery(R::Stale, incident);
+                return;
+            }
+            const int http = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            if (reply->error() == QNetworkReply::NoError && http >= 200 && http < 400) {
+                journal->recovery(R::Reachable, incident, http);
+                releaseDirectQuota(true);
+            } else {
+                journal->recovery(R::Offline, incident, http);
+                if (attempt < 3 && http != 429 && http != 509) checkQuotaConnection(incident, attempt + 1);
+                else journal->recovery(R::Deferred, incident);
+            }
+        });
+    });
+}
+
 void TransferController::retryDirectQuota()
+{
+    releaseDirectQuota(false);
+}
+
+void TransferController::releaseDirectQuota(bool automatic)
 {
     const auto now = QDateTime::currentMSecsSinceEpoch();
     if (shuttingDown_ || !waits_.directQuota(now)) return;
-    ++quotaIncident_;
+    const auto incident = quotaIncident_++;
+    if (preferences_) preferences_->diagnostics()->recovery(
+        automatic ? Automation::Recovery::Automatic : Automation::Recovery::Manual, incident);
     waits_.clearDirectQuota();
     for (auto& [row, running] : active_) {
         if (running.routed) running.directRetryMs = now;
@@ -1717,14 +1779,16 @@ void TransferController::retryDirectQuota()
     for (auto& job : pending_) job.directAfterMs = std::min(job.directAfterMs, now);
     if (queueLock_) {
         ++storageTasks_;
-        storagePool_.start([this, now] {
+        storagePool_.start([this, now, incident] {
             bool saved = false;
             try {
                 persistence::TransferStore{historyPath_}.retryDirectQuota(DownloadWaits::publicStorage().toStdString(), now);
                 saved = true;
             } catch (const std::exception&) {}
-            QMetaObject::invokeMethod(this, [this, saved] {
+            QMetaObject::invokeMethod(this, [this, saved, incident] {
                 --storageTasks_;
+                if (preferences_) preferences_->diagnostics()->recovery(
+                    saved ? Automation::Recovery::Saved : Automation::Recovery::SaveFailed, incident);
                 if (!saved) setMessage(tr("The queue settings for this download could not be saved."));
                 signalIfIdle();
             }, Qt::QueuedConnection);
@@ -2584,6 +2648,8 @@ void TransferController::restoreHistory()
                 emit historyMessageChanged();
             }
             waits_.restore(waits);
+            if (publicQuotaUntil() && preferences_)
+                preferences_->diagnostics()->recovery(Automation::Recovery::Restored, ++quotaIncident_);
             if (!waits.empty()) updateWaits();
             restorationDone(std::move(history), std::move(visible), std::move(downloads), std::move(lock), success, ownedByAnother, std::move(retries));
         }, Qt::QueuedConnection);

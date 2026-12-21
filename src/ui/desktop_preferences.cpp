@@ -58,6 +58,7 @@ DesktopPreferences::DesktopPreferences(QString iniFile, QObject* parent)
     storage_.setMaxThreadCount(1);
     storage_.setExpiryTimeout(2000);
     const auto settings = openSettings(iniFile_);
+    connect(&automation_, &Automation::recovery, &diagnostics_, &DiagnosticLog::recovery);
     diagnostics_.setRecording(settings->value(QStringLiteral("desktop/debugLog"), false).toBool());
     connect(&diagnostics_, &DiagnosticLog::recordingChanged, this, [this] {
         save(QStringLiteral("desktop/debugLog"), diagnostics_.recording());

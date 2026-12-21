@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mega/download_trace.hpp"
+#include "automation.hpp"
 #include "mega/slow_upload.hpp"
 #include "persistence/transfer_store.hpp"
 #include <QSortFilterProxyModel>
@@ -35,6 +36,7 @@ public:
     void network(unsigned task, mega_service::DownloadEvent event);
     void result(int status, int error, int service = 0);
     void quotaSwitch(unsigned task, bool direct);
+    void recovery(Automation::Recovery event, quint64 incident, int detail = 0);
     void limits(int status, int seconds);
     void reconnect(unsigned task, int idleMinutes);
     void uploadActivity(mega_service::UploadEvent event);

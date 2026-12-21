@@ -428,6 +428,11 @@ private:
     mutable std::unordered_map<std::string, int> resultRows_;
     mutable int indexedRows_ = 0;
     [[nodiscard]] int resultRow(const std::string& id) const;
+    void checkQuotaConnection(quint64 incident, int attempt);
+    void releaseDirectQuota(bool automatic);
+#ifdef MB2_DESKTOP_TEST
+    QUrl quotaFixture_;
+#endif
     quint64 quotaIncident_{};
     std::deque<Job> pending_;
     struct Running {

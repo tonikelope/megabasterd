@@ -294,6 +294,9 @@ struct AccountTest {
         // A shared storage wait may leave a runnable job queued while
         // busy() is false. Require an actual dispatch and a write failure.
         queue.setPreferences(reconnect);
+        auto* journal = reconnect.diagnostics();
+        journal->setRecording(true);
+        queue.quotaFixture_ = QUrl(base + "/blocked");
         queue.rememberWait(queue.rows_.at(row).scope.storage, {509, 3600});
         queue.suspendAll(false);
         if (queue.busy() || !queue.serviceWait(row) || queue.serviceWait(row)->status != 509 ||
@@ -303,7 +306,19 @@ struct AccountTest {
         Q_EMIT reconnect.automation()->quotaCommandSucceeded(queue.quotaIncident_ - 1);
         if (!queue.publicQuotaUntil() || queue.busy()) return reject(__LINE__);
         Q_EMIT reconnect.automation()->quotaCommandSucceeded(queue.quotaIncident_);
-        if (queue.publicQuotaUntil()) return reject(__LINE__);
+        const auto logged = [&](const QString& word) {
+            for (int i = 0; i < journal->rowCount(); ++i)
+                if (journal->index(i, 0).data().toString().contains(word)) return true;
+            return false;
+        };
+        if (!until([&] { return logged("Deferred"); }) || !queue.publicQuotaUntil() ||
+            !logged("Stale") || !logged("Offline HTTP=509")) return reject(__LINE__);
+        queue.quotaFixture_ = QUrl(base + "/reconnect");
+        Q_EMIT reconnect.automation()->quotaCommandSucceeded(queue.quotaIncident_);
+        if (!until([&] { return !queue.publicQuotaUntil(); })) return reject(__LINE__);
+        journal->setRecording(false);
+        if (!logged("Offline HTTP=503") || !logged("Reachable HTTP=204") || !logged("Automatic") ||
+            logged("127.0.0.1") || logged("/reconnect")) return reject(__LINE__);
         if (!until([&] { return !queue.busy() && queue.rows_.at(row).state != State::waiting; }) ||
             queue.rows_.at(row).state != State::locked ||
             !role("canRetry") || role("completedTransfer") || QFile::exists(path) ||
