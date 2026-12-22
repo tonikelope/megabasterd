@@ -141,11 +141,35 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 
 **Edit remote proxy lists** shows the saved URLs. Change a URL or remove its line, then save. **Read remote lists when MegaBasterd2 starts** is on by default and applies to all saved lists. Turn it off to start from the cache. **Refresh proxies** reloads up to eight sources at once and keeps cached entries if a source fails. This does not run a connectivity test. Results are retained for unchanged proxies. Permanently blocked proxies stay visible when a subscribed list rotates them out, so a later refresh cannot silently unblock them. **Remove all proxies** clears the catalog, but saved sources can repopulate it.
 
+### Choosing a protocol for each remote list
+
+In **Add proxies → Remote lists** and **Edit remote proxy lists**, the URL tells MegaBasterd2 how to download the list. The protocol setting tells it how to use the proxies inside. A list downloaded over `https://` can contain SOCKS5 proxies.
+
+| Contents of the lists | What to do |
+| --- | --- |
+| Every address already has a protocol, such as `socks5://192.0.2.1:1080` | Leave **AUTO** on and paste the list URLs. |
+| All lists contain bare addresses of the same type | Turn **AUTO** off, choose the protocol once and paste the URLs. |
+| Each list contains bare addresses of a different type | Leave **AUTO** on and enter a protocol, a space and the URL on each line. |
+
+For example, paste these four lines together, replacing the example URLs with your own.
+
+```text
+socks5h https://example.org/socks5.txt
+socks4a https://example.org/socks4.txt
+http https://example.org/http.txt
+https https://example.org/https.txt
+```
+
+Use exactly `socks5h` for SOCKS5 with remote DNS and `socks4a` for SOCKS4a. Choose **Save and refresh**. Each list keeps its default for future refreshes. An entry such as `192.0.2.1:1080` in the first list will use SOCKS5. An explicit protocol on a proxy always takes precedence.
+
+**AUTO** uses HTTP for bare addresses when the list has no prefix. It cannot infer the type from a filename or port and does not test the proxies. A mixed list of bare addresses needs a protocol on each entry or separate lists by type.
+
+**When editing**, the editor displays a shared default in the dropdown if all saved lists have the same explicit type. For different defaults it displays the prefixes with **AUTO** on. Turning **AUTO** off and saving replaces the defaults for **every list in the editor** with the selected type.
+
 ### Proxy list format
 
 - In **Paste proxies** and in the contents of **Remote lists**, mix anonymous entries with `host:port:user:password` or `user:password@host:port`, one per line. An explicit scheme goes first. Use the first form for passwords containing `@` or `:`. Pasted text is visible while editing. Pasted credentials are stored in the native credential store. If both ends of a line could be a destination, use the Base64 format below.
 - For authenticated remote lists, put the credentials in the file, never in the subscription URL. Use a trusted HTTPS source. HTTP exposes the list contents in transit. Remote credentials are encrypted in the cache using a key held by the native credential store. Each credential is bound to the list URL and proxy address. Unavailable credentials cannot be used for anonymous fallback on that row. A refresh replaces changed credentials. Manual entries win over matching remote entries. TXT exports contain addresses only.
-- In **Remote lists**, turn off **AUTO** to select a default protocol for bare addresses. The choice is saved per list and applies on every refresh. Explicit proxy schemes take precedence. When editing mixed lists, keep AUTO and use `socks5h https://example.org/list.txt` or another protocol prefix (http, https, socks4a) per line. Selecting a fixed type applies it to all lists in the editor.
 - Bare `host:port` selects HTTP CONNECT in AUTO mode. Use `https://` for TLS to the proxy and `socks5://`, `socks5h://`, `socks://` or `*` for SOCKS5 with remote DNS. SmartProxy normalizes all three SOCKS5 prefixes to `socks5h://`, including saved addresses and cached lists. Duplicate addresses are shown once. Both `socks4://` and `socks4a://` use SOCKS4 for IPv4 destinations and SOCKS4a for host names. An optional SOCKS4 user ID is written as `@base64user:` with an empty password. A nonempty password is rejected because SOCKS4 has no password field. For an authenticated proxy, append `@base64user:base64password` to the address. Base64 is reversible, so protect the original file.
 - In **Advanced settings**, set the refresh interval (default 60 minutes, 0 disables periodic refresh only), connection timeout (1–120 seconds, default 15) and maximum block duration (1–3,600 seconds, default 300). Choose random or ordered selection among equally ranked proxies. **Restore defaults** inside this dialog resets only its fields. Select **Save** to apply them or **Cancel** to discard them.
 
