@@ -868,7 +868,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.minimumHeight: 60
-        rowHeight: 88
+        rowHeight: 110
         sourceModel: view.uploadsModel
         header: Column {
             width: jobs.width
@@ -1084,26 +1084,23 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 3
                     Layout.minimumWidth: 0
-                    RowLayout {
+                    Label {
                         Layout.fillWidth: true
-                        Label {
-                            Layout.fillWidth: true
-                            Layout.minimumWidth: 0
-                            font.weight: Font.DemiBold
-                            color: view.colors.text
-                            elide: Text.ElideMiddle
-                            textFormat: Text.PlainText
-                            text: job.fileName
-                            ToolTip.visible: truncated && nameHover.hovered
-                            ToolTip.text: text
-                            HoverHandler { id: nameHover }
-                        }
-                        VideoBadges {
-                            objectName: "pendingVideoBadges" + job.index
-                            compact: true
-                            labels: job.uploadVideoLabels
-                            visible: labels.length > 0
-                        }
+                        Layout.minimumWidth: 0
+                        font.weight: Font.DemiBold
+                        color: view.colors.text
+                        elide: Text.ElideMiddle
+                        textFormat: Text.PlainText
+                        text: job.fileName
+                        ToolTip.visible: truncated && nameHover.hovered
+                        ToolTip.text: text
+                        HoverHandler { id: nameHover }
+                    }
+                    VideoBadges {
+                        objectName: "pendingVideoBadges" + job.index
+                        compact: true
+                        labels: job.uploadVideoLabels
+                        visible: labels.length > 0
                     }
                     UploadAddress {
                         colors: view.colors
@@ -1429,19 +1426,24 @@ ColumnLayout {
                 required property int resultCode
                 required property string videoPrefix
                 width: Math.max(0, finishedList.width - 18)
-                height: 34
+                height: Math.max(34, terminalDetails.implicitHeight + 8)
                 spacing: 10
-                Label {
+                ColumnLayout {
+                    id: terminalDetails
                     Layout.fillWidth: true
-                    text: terminalItem.fileName
-                    textFormat: Text.PlainText
-                    elide: Text.ElideMiddle
-                    color: view.colors.text
-                }
-                VideoBadges {
-                    compact: true
-                    labels: terminalItem.videoPrefix ? terminalItem.videoPrefix.slice(1, -2).split("] [") : []
-                    visible: labels.length > 0
+                    Layout.minimumWidth: 0
+                    spacing: 3
+                    Label {
+                        Layout.fillWidth: true
+                        text: terminalItem.fileName
+                        textFormat: Text.PlainText
+                        elide: Text.ElideMiddle
+                        color: view.colors.text
+                    }
+                    VideoBadges {
+                        labels: terminalItem.videoPrefix ? terminalItem.videoPrefix.slice(1, -2).split("] [") : []
+                        visible: labels.length > 0
+                    }
                 }
                 Label { text: terminalItem.fileSize; color: view.colors.muted }
                 Label {
