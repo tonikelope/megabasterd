@@ -184,13 +184,15 @@ struct AccountTest {
         return history.rowForId("begin") == -1 && history.rowCount() == 0;
     }
 
-    static void publishPart(TransferController& queue, const QString& file, int ordinal) {
+    static persistence::HistoryEntry publishPart(TransferController& queue, const QString& file, int ordinal,
+                                                 std::chrono::seconds offset = {}) {
         const QFileInfo info(file);
         persistence::HistoryEntry entry{QString("%1").arg(ordinal, 32, 16, QLatin1Char('0')).toStdString(),
-            std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now()),
+            std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now()) + offset,
             persistence::Direction::download, persistence::Outcome::completed, info.size(), info.fileName().toStdString()};
         entry.visibleTarget = persistence::DownloadTarget{std::filesystem::path{file.toStdU16String()}, persistence::DownloadRoute::standard};
-        queue.recordHistory({std::move(entry)});
+        queue.recordHistory({entry});
+        return entry;
     }
 
     static void setUploadRate(AccountController& owner, qint64 rate) {
@@ -5982,12 +5984,23 @@ bool verifyPagedHistory()
     return true;
 }
 
-bool verifyFileHistory()
+bool verifyFileHistory(std::chrono::seconds offset = {})
 {
     using namespace mb2::desktop;
     namespace store = mb2::persistence;
+    std::vector<store::HistoryEntry> events;
+    QStringList live;
+    const auto reject = [&](int line) {
+        // Never echo paths, record IDs or diagnostic text on failure.
+        qWarning() << "File history check failed at line" << line << "offset" << offset.count()
+                   << "events" << events.size() << "live rows" << live.size();
+        for (const auto& event : events)
+            qWarning() << "action/status/time" << int(event.fileAction) << int(event.fileStatus)
+                       << event.finishedAt.time_since_epoch().count();
+        return false;
+    };
     QTemporaryDir temp;
-    if (!temp.isValid()) return false;
+    if (!temp.isValid()) return reject(__LINE__);
     const auto path = std::filesystem::path{temp.filePath("local.sqlite").toStdU16String()};
     const auto input = temp.filePath("private-example.bin");
     const auto other = temp.filePath("second.bin");
@@ -5998,7 +6011,7 @@ bool verifyFileHistory()
         QFile f(name);
         return f.open(QIODevice::WriteOnly) && f.write(data) == data.size();
     };
-    if (!QDir().mkdir(out) || !write(input, "data") || !write(other, "1234")) return false;
+    if (!QDir().mkdir(out) || !write(input, "data") || !write(other, "1234")) return reject(__LINE__);
     const auto target = QUrl::fromLocalFile(out);
     DesktopPreferences prefs(temp.filePath("preferences.ini"));
     auto* log = prefs.diagnostics();
@@ -6007,45 +6020,79 @@ bool verifyFileHistory()
         queue.setPreferences(prefs);
         FileTools tools;
         queue.observeFileTools(tools);
-        if (!waitForIdle(queue) || log->recording()) return false;
+        QObject::connect(&tools, &FileTools::resultsReady, &queue, [&](const auto& batch) {
+            events.insert(events.end(), batch.begin(), batch.end());
+        });
+        if (!waitForIdle(queue) || log->recording()) return reject(__LINE__);
         const auto done = [&] { return waitForIdle(tools, &FileTools::changed) && waitForIdle(queue) &&
             queue.historyMessage().isEmpty(); };
         tools.start({QUrl::fromLocalFile(input), QUrl::fromLocalFile(other)}, target, 1, false);
-        if (!done() || queue.history()->rowCount() != 2 || !QFileInfo::exists(part)) return false;
+        if (!done() || queue.history()->rowCount() != 2 || !QFileInfo::exists(part)) return reject(__LINE__);
         tools.start({QUrl::fromLocalFile(input)}, target, 1, false);
-        if (!done() || queue.history()->rowCount() != 3 || log->rowCount()) return false;
+        if (!done() || queue.history()->rowCount() != 3 || log->rowCount()) return reject(__LINE__);
         log->setRecording(true);
         tools.start({QUrl::fromLocalFile(input)}, target, 1, false);
-        if (!done()) return false;
+        if (!done()) return reject(__LINE__);
         tools.start({QUrl::fromLocalFile(other)}, target, 1, true, true);
-        if (!done() || !write(result + ".sha1", QByteArray(40, '1'))) return false;
+        if (!done() || !write(result + ".sha1", QByteArray(40, '1'))) return reject(__LINE__);
         QObject::connect(&queue, &TransferController::partsReady, &tools, [&](const QString& name, const QStringList& stamps) {
             tools.queueMerge(name, stamps, true);
         });
-        AccountTest::publishPart(queue, part, 471);
+        events.push_back(AccountTest::publishPart(queue, part, 471, offset));
         if (!waitForIdle(queue) || !done() || !tools.checksumFailed() || !QFileInfo::exists(result) ||
-            !QFileInfo::exists(part) || !QFileInfo::exists(result + ".sha1")) return false;
+            !QFileInfo::exists(part) || !QFileInfo::exists(result + ".sha1")) return reject(__LINE__);
+        const int idRole = queue.history()->roleNames().key("resultId");
+        for (int i = 0; i < queue.history()->rowCount(); ++i)
+            live.append(queue.history()->index(i, 0).data(idRole).toString());
         log->setRecording(false);
         QStringList lines;
         for (int i = 0; i < log->rowCount(); ++i) lines.append(log->index(i, 0).data().toString());
         const auto text = lines.join(' ');
-        if (text.count("destination_exists") != 1 || text.count("missing_or_changed_parts") != 1 ||
-            text.count("auto_merge failed reason=sha1_failed_all_kept") != 1 ||
-            text.contains("private-example") || text.contains("second.bin") || text.contains(temp.path())) return false;
+        if (text.count("destination_exists") != 1) return reject(__LINE__);
+        if (text.count("missing_or_changed_parts") != 1) return reject(__LINE__);
+        if (text.count("auto_merge failed reason=sha1_failed_all_kept") != 1) return reject(__LINE__);
+        if (text.contains("private-example") || text.contains("second.bin") || text.contains(temp.path())) return reject(__LINE__);
     }
     {
         store::TransferStore reopened{path};
         const auto history = reopened.recent(20);
-        if (history.size() != 7 || history.front().fileAction != store::FileAction::automaticMerge ||
-            history.front().fileStatus != store::FileStatus::mismatch || history.front().outcome != store::Outcome::failed ||
-            !history.front().visibleTarget || history.front().fileName != "private-example.bin" || history.front().bytes != 4 ||
-            history[2].fileStatus != store::FileStatus::missing || history[2].fileAction != store::FileAction::merge ||
-            history.back().fileAction != store::FileAction::split || history.back().outcome != store::Outcome::completed ||
-            reopened.visibleResults().size() != 1) return false;
-        if (!reopened.removeHistory(history.front().transferId) || reopened.recent(20).size() != 6) return false;
+        using enum store::FileAction;
+        using enum store::FileStatus;
+        // Check the operations in submission order, even when the wall clock
+        // moves backwards between the part download and its automatic merge.
+        if (events.size() != 7 || history.size() != events.size() || live.size() != 7) return reject(__LINE__);
+        constexpr std::array actions{split, split, split, split, merge, none, automaticMerge};
+        constexpr std::array statuses{success, success, exists, exists, missing, success, mismatch};
+        for (size_t i = 0; i < events.size(); ++i) {
+            const auto outcome = statuses[i] == success ? store::Outcome::completed : store::Outcome::failed;
+            if (events[i].fileAction != actions[i] || events[i].fileStatus != statuses[i] ||
+                events[i].outcome != outcome) return reject(__LINE__);
+        }
+        const auto mergedId = events.back().transferId;
+        // SQLite orders by finished_at DESC, then insertion sequence DESC.
+        std::reverse(events.begin(), events.end());
+        std::stable_sort(events.begin(), events.end(), [](const auto& a, const auto& b) {
+            return a.finishedAt > b.finishedAt;
+        });
+        for (size_t i = 0; i < history.size(); ++i) {
+            const auto& row = history[i];
+            const auto& expected = events[i];
+            if (row.transferId != expected.transferId || live.at(static_cast<int>(i)).toStdString() != row.transferId ||
+                row.finishedAt != expected.finishedAt || row.fileAction != expected.fileAction ||
+                row.fileStatus != expected.fileStatus || row.outcome != expected.outcome ||
+                row.fileName != expected.fileName || row.bytes != expected.bytes) return reject(__LINE__);
+            if (row.transferId == mergedId && (!row.visibleTarget || row.fileName != "private-example.bin" ||
+                row.bytes != 4)) return reject(__LINE__);
+        }
+        if (reopened.visibleResults().size() != 1) return reject(__LINE__);
+        if (!reopened.removeHistory(mergedId)) return reject(__LINE__);
+        const auto remaining = reopened.recent(20);
+        if (remaining.size() != 6 || std::ranges::any_of(remaining, [&](const auto& row) {
+                return row.transferId == mergedId;
+            })) return reject(__LINE__);
         reopened.clearHistory();
         if (!reopened.recent(20).empty() || reopened.visibleResults().size() != 1 || !QFileInfo::exists(part) ||
-            !QFileInfo::exists(result) || !QFileInfo::exists(result + ".sha1")) return false;
+            !QFileInfo::exists(result) || !QFileInfo::exists(result + ".sha1")) return reject(__LINE__);
     }
     std::cout << "Local history: restart, split batch, failures, retained output, queue isolation and opt-in diagnostics passed\n";
     return true;
@@ -7525,7 +7572,8 @@ int main(int argc, char* argv[])
         if (legacy.start() != Instance::Result::differentVersion)
             return fail("A legacy instance without a version was not identified");
     }
-    if (!verifyFileHistory()) return fail("File history or diagnostic privacy failed");
+    if (!verifyFileHistory() || !verifyFileHistory(std::chrono::hours{1}))
+        return fail("File history or diagnostic privacy failed");
     if (testLargeFile && QStorageInfo(directory.path()).bytesAvailable() < 14LL * 1024 * 1024 * 1024)
         return fail("The large file test requires 14 GiB of free temporary space");
     if (!verifyFileTools(directory, testLargeFile)) return fail("Local split/merge, conflict or integrity check failed");
