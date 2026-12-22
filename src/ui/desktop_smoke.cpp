@@ -1128,6 +1128,7 @@ struct AccountTest {
         account.needsShutdown_ = old;
     }
     static void detachUploads(AccountController& owner) { owner.queue_->detach(&owner); }
+    static qint64 reservedSpace(AccountController& account) { return account.queue_->reserved(account.identity_); }
     static void freeSpace(AccountController& account, qint64 bytes) { account.available_ = bytes; }
     static void clearCheckedTree(AccountController& account) {
         account.cacheLocation_ = {};
@@ -5348,6 +5349,36 @@ bool verifyVideoUploads()
         }
         return condition();
     };
+    {
+        const auto movie = writeContainer(directory);
+        const auto bytes = QFileInfo(movie).size();
+        if (movie.isEmpty() || bytes <= 0) return bad("HDR fixture");
+        AccountController active;
+        auto* jobs = active.uploadQueue();
+        AccountTest::setUploadFixture(active, 3, [](const QString&, core::StopToken stop) {
+            while (!stop.stop_requested()) QThread::msleep(5);
+            return false;
+        });
+        AccountTest::freeSpace(active, bytes);
+        const auto source = QUrl::fromLocalFile(movie);
+        active.upload(source);
+        const QStringList tags{"1080p", "HDR10"};
+        if (!wait([&] { return active.uploadVideoLabels() == tags; }) ||
+            AccountTest::reservedSpace(active) != bytes) return bad("active HDR and reservation");
+        active.pauseUpload(true);
+        if (active.uploadVideoLabels() != tags || AccountTest::reservedSpace(active) != bytes)
+            return bad("paused HDR and reservation");
+        active.cancel();
+        if (!wait([&] { return !jobs->running() && !active.busy(); }) ||
+            !active.uploadVideoLabels().empty() || AccountTest::reservedSpace(active))
+            return bad("cancel retained labels or quota");
+        jobs->suspend(true);
+        active.uploadBatch({source}, {QVariant::fromValue(&active)}, true, 0);
+        if (!wait([&] { return !jobs->allocating() && jobs->count() == 1; }) ||
+            AccountTest::reservedSpace(active) != bytes) return bad("automatic exact fit after cancel");
+        jobs->cancelAll();
+        if (AccountTest::reservedSpace(active)) return bad("pending quota after cancel all");
+    }
     QString staged;
     std::atomic_int received = 0;
     AccountController first;
@@ -5373,6 +5404,10 @@ bool verifyVideoUploads()
     if (!wait([&] { return !queue->allocating(); }) || queue->count() != 3 ||
         first.queuedUploads() != 1 || second->queuedUploads() != 2) return bad("allocation or reservation");
     auto owner = [&](int row) { return queue->data(queue->index(row), queue->roleNames().key("uploadOwner")).value<QObject*>(); };
+    const int badges = queue->roleNames().key("uploadVideoLabels");
+    if (info.labels.empty() || queue->index(0).data(badges).toStringList() != info.labels ||
+        !queue->index(1).data(badges).toStringList().empty() ||
+        queue->index(2).data(badges).toStringList() != info.labels) return bad("queued video parts and TXT labels");
     if (owner(0) != second || owner(1) != second || owner(2) != &first ||
         queue->data(queue->index(1), Qt::DisplayRole).toString() != QFileInfo(adjacent).fileName()) return bad("report owner or name");
     queue->suspend(false);

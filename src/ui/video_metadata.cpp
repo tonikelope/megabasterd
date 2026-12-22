@@ -154,6 +154,14 @@ bool validReport(const mega_service::UploadItem& item)
            mega_service::validUploadName(uploadName(item).toStdString());
 }
 
+QStringList labelsFromPrefix(const std::string& labels)
+{
+    if (labels.empty()) return {};
+    const auto prefix = QString::fromStdString(labels);
+    if (!prefix.startsWith('[') || !prefix.endsWith("] ")) return {};
+    return prefix.mid(1, prefix.size() - 3).split("] [");
+}
+
 QString labelPrefix(const Metadata& info)
 {
     return info.labels.isEmpty() ? QString{} : u'[' + info.labels.join(QStringLiteral("] [")) + QStringLiteral("] ");

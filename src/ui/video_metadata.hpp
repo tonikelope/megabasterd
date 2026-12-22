@@ -21,6 +21,7 @@ struct Metadata {
 [[nodiscard]] QString probeExecutable();
 [[nodiscard]] QString uploadName(const mega_service::UploadItem& item);
 [[nodiscard]] bool validReport(const mega_service::UploadItem& item);
+QStringList labelsFromPrefix(const std::string& labels);
 QString labelPrefix(const Metadata& info);
 [[nodiscard]] mega_service::UploadVideoInfo snapshot(const Metadata& info);
 [[nodiscard]] QString reportText(const mega_service::UploadVideoInfo& video);

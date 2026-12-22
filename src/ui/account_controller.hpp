@@ -38,6 +38,7 @@ class AccountController final : public QAbstractListModel
     Q_PROPERTY(bool remembered READ remembered CONSTANT)
     Q_PROPERTY(QString downloadKey READ downloadKey NOTIFY stateChanged)
     Q_PROPERTY(QString accountName READ accountName NOTIFY stateChanged)
+    Q_PROPERTY(QStringList uploadVideoLabels READ uploadVideoLabels NOTIFY stateChanged)
     Q_PROPERTY(QString uploadVideoId READ uploadVideoId NOTIFY stateChanged)
     Q_PROPERTY(int memberCount READ memberCount NOTIFY stateChanged)
     Q_PROPERTY(int memberRevision READ memberRevision NOTIFY uploadMembersChanged)
@@ -88,6 +89,7 @@ public:
     void setPreferences(class DesktopPreferences& preferences);
     UploadQueue* uploadQueue() const { return queue_; }
     QObject* uploadAccount() { return parallelOwner_ ? parallelOwner_ : this; }
+    QStringList uploadVideoLabels() const { return uploading_ ? uploadVideoLabels_ : QStringList{}; }
     QString uploadVideoId() const;
     int memberCount() const { return static_cast<int>(memberRows_.size()); }
     int memberRevision() const { return memberRevision_; }
@@ -314,6 +316,7 @@ private:
     int queuedUploads_ = 0;
     bool individuallyPaused_ = false;
     UploadRecord uploadRecord_;
+    QStringList uploadVideoLabels_;
     UploadStart uploadSaved_, cleanupSaved_;
     bool cleanupFinal_ = false;
     std::int64_t available_ = -1;

@@ -43,10 +43,10 @@ ColumnLayout {
     }
     Connections {
         target: view.transfers
-        function onFinishedForList(upload, name, size, outcome) {
+        function onFinishedForList(upload, name, size, outcome, labels) {
             if (!(upload ? view.keepUploads : view.keepDownloads)) return
             const rows = upload ? finishedUploads : finishedDownloads
-            rows.append({fileName: name, fileSize: size, resultCode: outcome})
+            rows.append({fileName: name, fileSize: size, resultCode: outcome, videoPrefix: labels || ""})
         }
         function onQueueChanged() {
             if (reconnectNotice.running && !view.transfers.runningCount) reconnectNotice.stop()
@@ -461,6 +461,8 @@ ColumnLayout {
     component Details: ColumnLayout {
         id: info
         required property string title
+        property var videoLabels: []
+        readonly property real videoHeight: activeBadges.visible ? activeBadges.implicitHeight + spacing : 0
         property int origin: 0
         property string account: ""
         property string path: ""
@@ -488,6 +490,12 @@ ColumnLayout {
                 color: info.tint
                 font.weight: Font.DemiBold
             }
+        }
+        VideoBadges {
+            id: activeBadges
+            objectName: "activeVideoBadges"
+            labels: info.videoLabels
+            visible: labels.length > 0
         }
         UploadAddress { colors: view.colors; email: info.account; path: info.path }
         Rectangle {
@@ -877,12 +885,13 @@ ColumnLayout {
                     required property int index
                     width: jobs.width
                     visible: modelData.uploading
-                    height: visible ? 108 + (members.height ? members.height + 12 : 0) : 0
+                    height: visible ? activeRow.height + (members.height ? members.height + 12 : 0) : 0
                     RowLayout {
                         anchors.top: parent.top
                         anchors.left: parent.left
                         anchors.right: parent.right
-                        height: 108
+                        id: activeRow
+                        height: 108 + activeDetails.videoHeight
                         anchors.leftMargin: 30
                         anchors.rightMargin: 12
                         spacing: 12
@@ -893,6 +902,8 @@ ColumnLayout {
                             folder: upload.modelData.uploadingFolder
                         }
                         Details {
+                            id: activeDetails
+                            videoLabels: upload.modelData.uploadVideoLabels || []
                             title: upload.modelData.uploadName
                             sizeLabel: upload.modelData.uploadSizeText
                             willDelete: !!upload.modelData.uploadCleanup.enabled
@@ -937,7 +948,7 @@ ColumnLayout {
                         anchors.right: parent.right
                         anchors.leftMargin: view.compact ? 30 : 78
                         anchors.rightMargin: 12
-                        y: 102
+                        y: activeRow.height - 6
                         spacing: 5
                         model: upload.modelData.memberCount
                         height: count ? Math.min(count * 59 - 5, Math.max(115, Math.min(290, jobs.height * 0.55))) : 0
@@ -1024,6 +1035,7 @@ ColumnLayout {
             id: job
             required property string uploadFile
             required property var uploadOwner
+            required property var uploadVideoLabels
             required property string uploadVideoId
             required property bool uploadFolder
             required property var uploadCleanup
@@ -1071,16 +1083,27 @@ ColumnLayout {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 3
-                    Label {
+                    Layout.minimumWidth: 0
+                    RowLayout {
                         Layout.fillWidth: true
-                        font.weight: Font.DemiBold
-                        color: view.colors.text
-                        elide: Text.ElideMiddle
-                        textFormat: Text.PlainText
-                        text: job.fileName
-                        ToolTip.visible: truncated && nameHover.hovered
-                        ToolTip.text: text
-                        HoverHandler { id: nameHover }
+                        Label {
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                            font.weight: Font.DemiBold
+                            color: view.colors.text
+                            elide: Text.ElideMiddle
+                            textFormat: Text.PlainText
+                            text: job.fileName
+                            ToolTip.visible: truncated && nameHover.hovered
+                            ToolTip.text: text
+                            HoverHandler { id: nameHover }
+                        }
+                        VideoBadges {
+                            objectName: "pendingVideoBadges" + job.index
+                            compact: true
+                            labels: job.uploadVideoLabels
+                            visible: labels.length > 0
+                        }
                     }
                     UploadAddress {
                         colors: view.colors
@@ -1404,6 +1427,7 @@ ColumnLayout {
                 required property string fileName
                 required property string fileSize
                 required property int resultCode
+                required property string videoPrefix
                 width: Math.max(0, finishedList.width - 18)
                 height: 34
                 spacing: 10
@@ -1413,6 +1437,11 @@ ColumnLayout {
                     textFormat: Text.PlainText
                     elide: Text.ElideMiddle
                     color: view.colors.text
+                }
+                VideoBadges {
+                    compact: true
+                    labels: terminalItem.videoPrefix ? terminalItem.videoPrefix.slice(1, -2).split("] [") : []
+                    visible: labels.length > 0
                 }
                 Label { text: terminalItem.fileSize; color: view.colors.muted }
                 Label {

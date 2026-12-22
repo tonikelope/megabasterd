@@ -23,7 +23,7 @@
 
 namespace mb2::desktop {
 namespace {
-enum Role { FileName = Qt::UserRole + 1, Destination, Size, Held, Owner, Detached, Interrupted, Identifier, Sharing, Confirmed, Frozen, PublishedFile, RemoteFolder, Cleanup, VideoId, IsFolder };
+enum Role { FileName = Qt::UserRole + 1, Destination, Size, Held, Owner, Detached, Interrupted, Identifier, Sharing, Confirmed, Frozen, PublishedFile, RemoteFolder, Cleanup, VideoId, IsFolder, VideoLabels };
 }
 
 // Each plan owns its preview until it commits or fails. Keep model work on the
@@ -607,7 +607,7 @@ QHash<int, QByteArray> UploadQueue::roleNames() const
     return {{FileName, "uploadFile"}, {Destination, "destination"}, {Size, "sizeText"}, {Held, "held"}, {Owner, "uploadOwner"}, {Detached, "savedJob"},
             {Interrupted, "interruptedJob"}, {Identifier, "uploadId"}, {Sharing, "shareAfterUpload"},
             {Confirmed, "confirmedNodes"}, {Frozen, "uploadFrozen"}, {PublishedFile, "publishedFile"}, {RemoteFolder, "remoteFolder"}, {Cleanup, "uploadCleanup"},
-            {VideoId, "uploadVideoId"}, {IsFolder, "uploadFolder"}};
+            {VideoId, "uploadVideoId"}, {VideoLabels, "uploadVideoLabels"}, {IsFolder, "uploadFolder"}};
 }
 
 QVariant UploadQueue::data(const QModelIndex& index, int role) const
@@ -621,6 +621,7 @@ QVariant UploadQueue::data(const QModelIndex& index, int role) const
         return remoteName(record.file);
     case IsFolder: return !record.file.tree.empty();
     case RemoteFolder: return record.folder;
+    case VideoLabels: return record.file.video ? video::labelsFromPrefix(record.file.video->labels) : QStringList{};
     case VideoId: return !job.awaitingCommit && record.file.video ? QString::fromLatin1(record.id) : QString{};
     case Cleanup: return job.awaitingCommit ? QVariantMap{} : cleanupInfo(job.record);
     case Destination: {

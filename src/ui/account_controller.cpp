@@ -1224,6 +1224,8 @@ void AccountController::beginUpload(UploadRecord item, UploadStart saved)
     cleanupSaved_ = {};
     uploadSaved_ = std::move(saved);
     uploadRecord_ = std::move(item);
+    const auto& videoInfo = uploadRecord_->file.video;
+    uploadVideoLabels_ = videoInfo ? video::labelsFromPrefix(videoInfo->labels) : QStringList{};
     memberRows_.clear();
     for (size_t i = 0; i < uploadRecord_->file.tree.size(); ++i)
         if (!uploadRecord_->file.tree[i].directory) memberRows_.push_back(i);
@@ -1539,6 +1541,23 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                 }, Qt::QueuedConnection);
                 return;
             }
+            // Probe only the current file, never block the GUI or scan an entire batch up front.
+            const auto& item = record->file;
+            if (!item.remote && item.tree.empty() && item.generatedText.empty() &&
+                !item.video && item.part.count == 1 && !stop.stop_requested() && video::likelyVideo(file)) {
+                try {
+                    result.video = video::snapshot(video::read(file, stop));
+                    if (result.video && !result.video->labels.empty()) {
+                        QMetaObject::invokeMethod(this, [this, id = record->id, labels = video::labelsFromPrefix(result.video->labels)] {
+                            if (!uploading_ || !uploadRecord_ || uploadRecord_->id != id || stop_.stop_requested()) return;
+                            uploadVideoLabels_ = labels;
+                            emit stateChanged();
+                        }, Qt::QueuedConnection);
+                    }
+                } catch (const std::exception&) {
+                    // Optional metadata must never prevent an upload.
+                }
+            }
         }
 #ifdef MB2_DESKTOP_TEST
         // Exercise the same worker and completion path for confirmed publication.
@@ -1767,14 +1786,6 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                                 result.upload->sessionOpen = false;
                             }
                         }
-                    }
-                    if (result.upload->disposition == mega_service::UploadDisposition::published &&
-                        !item.remote && item.tree.empty() && item.generatedText.empty() &&
-                        !item.video && item.part.count == 1 && !stop.stop_requested()) {
-                        // An unreadable video must never change a confirmed SDK outcome.
-                        try {
-                            if (video::likelyVideo(file)) result.video = video::snapshot(video::read(file, stop));
-                        } catch (const std::exception&) {}
                     }
                     break;
                 }

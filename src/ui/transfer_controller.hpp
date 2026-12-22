@@ -225,7 +225,7 @@ signals:
     void serviceWaitsChanged();
     void shutdownReady();
     void accountNeeded(quint64 identity, QString email);
-    void finishedForList(bool upload, const QString& name, const QString& size, int outcome);
+    void finishedForList(bool upload, const QString& name, const QString& size, int outcome, const QString& labels = {});
     void transfersRecorded(bool successful, bool downloads, bool uploads);
     void partsReady(QString path, QStringList receipts);
     void transfersFinished(bool quit, bool downloads, bool uploads);

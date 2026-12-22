@@ -100,8 +100,7 @@ QVariantMap destinationInfo(const persistence::HistoryEntry& entry)
     QVariantMap result{{"key", QString::fromStdString(target.ownerKey)}, {"email", QString::fromStdString(target.label)},
             {"node", QString::fromStdString(target.node)}, {"id", QString::fromStdString(entry.transferId)}};
     if (!target.videoLabels.empty()) {
-        const auto prefix = QString::fromStdString(target.videoLabels);
-        result.insert("videoLabels", prefix.mid(1, prefix.size() - 3).split("] ["));
+        result.insert("videoLabels", video::labelsFromPrefix(target.videoLabels));
     }
     return result;
 }
@@ -3521,7 +3520,8 @@ void TransferController::recordHistory(std::vector<persistence::HistoryEntry> en
             const bool upload = entry.direction == persistence::Direction::upload;
             if (upload ? preferences_->keepFinishedUploads() : preferences_->keepFinishedDownloads())
                 emit finishedForList(upload, QString::fromStdString(entry.fileName),
-                    entry.bytes > 0 ? QLocale{}.formattedDataSize(entry.bytes) : QString{}, static_cast<int>(entry.outcome));
+                    entry.bytes > 0 ? QLocale{}.formattedDataSize(entry.bytes) : QString{}, static_cast<int>(entry.outcome),
+                    entry.uploadTarget ? QString::fromStdString(entry.uploadTarget->videoLabels) : QString{});
         }
     }
     // Keep the live history consistent with the durable view, including mass cancellation.
