@@ -258,7 +258,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 color: page.colors.muted
                 wrapMode: Text.Wrap
-                text: (setup.remote ? "proxies.txt  →  " : "") + "host:port:user:password    •    user:password@host:port    •    host:port@base64user:base64password"
+                text: (setup.remote ? "proxies.txt  →  " : "") + "host:port:user:password    /    user:password@host:port    /    host:port@base64user:base64password"
             }
             AppTextScroll {
                 objectName: "proxyPasteScroll"

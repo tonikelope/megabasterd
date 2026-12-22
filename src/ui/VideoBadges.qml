@@ -11,7 +11,7 @@ Flow {
     Layout.fillWidth: !compact
     Layout.minimumWidth: compact ? implicitWidth : 0
     ToolTip.visible: compact && labels.length > 2 && hover.hovered
-    ToolTip.text: compact ? labels.join(" · ") : ""
+    ToolTip.text: compact ? labels.join(" / ") : ""
     HoverHandler { id: hover; enabled: badges.compact && badges.labels.length > 2 }
     Layout.preferredHeight: implicitHeight
     spacing: 5

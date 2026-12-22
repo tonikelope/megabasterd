@@ -643,7 +643,7 @@ Pane {
                         spacing: 8
                         Label {
                             color: accountList.colors.muted
-                            text: entry.modelData.session.imported ? "••••••" : "—"
+                            text: entry.modelData.session.imported ? "******" : "—"
                         }
                         AppButton {
                             colors: accountList.colors
