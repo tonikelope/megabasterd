@@ -5984,6 +5984,33 @@ bool verifyPagedHistory()
     return true;
 }
 
+bool verifyWorkCancellation()
+{
+    using mb2::desktop::AppClipboard;
+    auto first = AppClipboard::beginRequest("first");
+    first->ownedJob.emplace();
+    auto second = AppClipboard::beginWork("second");
+    AppClipboard::cancelWork();
+    if (!second->stop.stop_requested() || first->stop.stop_requested() ||
+        !AppClipboard::current(first)) return false;
+    // Finish a different task without delivering the queued cleanup yet.
+    auto stale = AppClipboard::beginWork("stale");
+    if (AppClipboard::workLabel() != "stale") return false;
+    stale.reset();
+    AppClipboard::cancelWork();
+    if (first->stop.stop_requested()) return false;
+    auto finished = AppClipboard::beginWork("finished");
+    finished.reset();
+    const auto label = AppClipboard::workLabel();
+    AppClipboard::cancelWork();
+    if (label != "first" || !first->stop.stop_requested() ||
+        !first->ownedJob->stop_requested() || AppClipboard::pending()) {
+        qWarning() << "Pending work label" << label << "cancelled" << first->stop.stop_requested();
+        return false;
+    }
+    return AppClipboard::workLabel().isEmpty();
+}
+
 bool verifyBackdatedHistory()
 {
     using namespace mb2::desktop;
@@ -7619,6 +7646,7 @@ int main(int argc, char* argv[])
         if (legacy.start() != Instance::Result::differentVersion)
             return fail("A legacy instance without a version was not identified");
     }
+    if (!verifyWorkCancellation()) return fail("Pending cancellation lost after overlapping work");
     if (!verifyBackdatedHistory()) return fail("Backdated history changed during paging");
     if (!verifyFileHistory() || !verifyFileHistory(std::chrono::hours{1}))
         return fail("File history or diagnostic privacy failed");

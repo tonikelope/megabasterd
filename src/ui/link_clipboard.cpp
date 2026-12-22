@@ -77,8 +77,15 @@ void AppClipboard::cancelWork()
 
 QString AppClipboard::workLabel()
 {
-    if (!jobs.isEmpty())
-        if (const auto job = jobs.last().lock()) return job->label;
+    // A worker can finish before its queued cleanup reaches the GUI.
+    // Prune expired entries when revealing the underlying operation so
+    // cancelWork targets the displayed job. A click on a stale label must
+    // never fall through to a different job.
+    while (!jobs.isEmpty()) {
+        if (const auto job = jobs.last().lock(); job && !job->stop.stop_requested())
+            return job->label;
+        jobs.removeLast();
+    }
     return {};
 }
 
