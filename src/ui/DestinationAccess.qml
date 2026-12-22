@@ -52,7 +52,7 @@ RowLayout {
 
     ProgressBar {
         objectName: "destinationProgress"
-        Layout.preferredWidth: Math.min(120, access.width * 0.3)
+        Layout.preferredWidth: 96
         visible: access.waiting || (!!access.account && access.account.busy)
         indeterminate: visible
     }

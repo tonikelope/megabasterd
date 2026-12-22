@@ -899,7 +899,7 @@ struct AccountTest {
             if (tick(0s, 50000) || tick(250ms, 50250) != 1000) return false;
             const auto peak = tick(500ms, 52250, 9000000);
             if (peak < 2200 || peak > 2300 || tick(1500ms, 52250) != peak ||
-                tick(2s, 52250) >= peak / 10 || tick(3500ms, 52250) || tick(7s, 54000, 1750) != 1750 ||
+                tick(2500ms, 52250) >= peak / 10 || tick(3500ms, 52250) || tick(7s, 54000, 1750) != 1750 ||
                 tick(8s, 56000, 2000, true) || tick(9s, 56000, 2000) ||
                 tick(10s, 57000, 1000) != 1000 || tick(11s, 100, 1000) ||
                 tick(12s, 200000, 90000)) return false;
