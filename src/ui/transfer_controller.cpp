@@ -97,8 +97,13 @@ QVariantMap destinationInfo(const persistence::HistoryEntry& entry)
 {
     if (!entry.uploadTarget) return {};
     const auto& target = *entry.uploadTarget;
-    return {{"key", QString::fromStdString(target.ownerKey)}, {"email", QString::fromStdString(target.label)},
+    QVariantMap result{{"key", QString::fromStdString(target.ownerKey)}, {"email", QString::fromStdString(target.label)},
             {"node", QString::fromStdString(target.node)}, {"id", QString::fromStdString(entry.transferId)}};
+    if (!target.videoLabels.empty()) {
+        const auto prefix = QString::fromStdString(target.videoLabels);
+        result.insert("videoLabels", prefix.mid(1, prefix.size() - 3).split("] ["));
+    }
+    return result;
 }
 
 persistence::HistoryEntry historyEntry(std::string id, std::string fileName, persistence::Outcome outcome,
@@ -2835,7 +2840,8 @@ void TransferController::recordUpload(QString name, qint64 bytes, bool complete,
     if (identity || !summary.account.isEmpty()) {
         entry.uploadTarget = persistence::UploadTarget{
             identity ? LinkAccount::key(identity).toStdString() : std::string{},
-            complete ? summary.handle.toStdString() : std::string{}, summary.account.toStdString()};
+            complete ? summary.handle.toStdString() : std::string{}, summary.account.toStdString(),
+            complete && summary.video && !summary.folder ? summary.video->labels : std::string{}};
     }
     const auto row = rowCount();
     beginInsertRows({}, row, row);
@@ -3023,14 +3029,16 @@ QString TransferController::resolvedUploadText(const QString& resultId, const QS
         if (item.summary && !item.summary->localPath.isEmpty())
             return clipboardLine(*item.summary, item.fileName, url);
         if (item.summary) fallback.bytes = item.summary->bytes;
-        return clipboardLine(fallback, item.fileName, url);
+        const auto tags = item.uploadDestination.value("videoLabels").toStringList();
+        return video::labelPrefix({tags, {}, {}}) + clipboardLine(fallback, item.fileName, url);
     }
     if (const auto row = history_.rowForId(id); row >= 0) {
         const auto& entry = history_.history_[row];
         if (entry.direction != persistence::Direction::upload ||
             entry.outcome != persistence::Outcome::completed || !matches(destinationInfo(entry))) return url;
         fallback.bytes = entry.bytes;
-        return clipboardLine(fallback, QString::fromStdString(entry.fileName), url);
+        return QString::fromStdString(entry.uploadTarget->videoLabels) +
+               clipboardLine(fallback, QString::fromStdString(entry.fileName), url);
     }
     return url;
 }

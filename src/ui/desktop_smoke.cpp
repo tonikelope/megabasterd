@@ -8328,6 +8328,48 @@ int main(int argc, char* argv[])
                 const auto detailed = QStringLiteral("test.zip  <H:") + QString::fromStdString(savedNode) +
                     QStringLiteral("> (700 B)   [user002@example.test]   https://example.test/fixture-only");
                 const bool copied = fromAccount(restored) == detailed;
+                {
+                    const auto videoPath = path.parent_path() / "video-history.sqlite";
+                    const auto prefix = QStringLiteral("[2160p] [Dolby Vision] [1080p] [HDR10] ");
+                    {
+                        TransferController live(videoPath);
+                        if (!waitForIdle(live)) return fail("Cannot open video history");
+                        for (const auto& name : {QStringLiteral("first.mkv"), QStringLiteral("second.mkv")}) {
+                            auto info = std::make_shared<const mb2::mega_service::UploadVideo>(prefix.toStdString(), "private report");
+                            live.recordUpload(name, 700, true, false, 1, {}, {}, {},
+                                {prefix + "Private/" + name, "/" + name, "user002@example.test",
+                                 QString::fromStdString(savedNode), 700, 42, info});
+                            if (!waitForIdle(live)) return fail("Cannot store video result");
+                            live.dismissResult(0);
+                            if (!waitForIdle(live) || live.rowCount()) return fail("Cannot dismiss video result");
+                        }
+                    }
+                    TransferController historyOnly(videoPath);
+                    if (!waitForIdle(historyOnly) || historyOnly.rowCount() || historyOnly.history()->rowCount() != 2)
+                        return fail("Cannot restore history without the upload queue");
+                    book.setTransferController(historyOnly);
+                    auto* model = historyOnly.history();
+                    QStringList ids, lines;
+                    for (int i = 0; i < 2; ++i) {
+                        auto target = model->index(i, 0).data(model->roleNames().key("uploadDestination")).toMap();
+                        const auto name = model->index(i, 0).data(Qt::DisplayRole).toString();
+                        ids << target.value("id").toString();
+                        lines << prefix + QString(detailed).replace("test.zip", name);
+                        if (target.value("videoLabels").toStringList() != QStringList{"2160p","Dolby Vision","1080p","HDR10"} ||
+                            fromAccount(target) != lines.last()) return fail("Restored video badges or public link mismatch");
+                    }
+                    QGuiApplication::clipboard()->setText("unchanged");
+                    historyOnly.copyHistorySelection(ids, &book, {QVariant::fromValue(&owner)});
+                    QElapsedTimer timer;
+                    timer.start();
+                    while (timer.elapsed() < 5000 && QGuiApplication::clipboard()->text() == "unchanged") {
+                        QCoreApplication::processEvents();
+                        QThread::msleep(2);
+                    }
+                    if (QGuiApplication::clipboard()->text().simplified() != lines.join(" ").simplified())
+                        return fail("Batch copy lost video badges after restart");
+                    book.setTransferController(reopened);
+                }
                 const auto ref = restored.value("id").toString();
                 if (reopened.resolvedUploadText(ref, "url", {43, "other@example.test"}, 111) != "url" ||
                     reopened.resolvedUploadText(ref, "url", {42, "user002@example.test"}, 112) != "url")

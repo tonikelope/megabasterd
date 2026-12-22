@@ -127,6 +127,7 @@ qt_add_qml_module(megabasterd2
         AccountPage.qml
         UploadOptions.qml
         DestinationAccess.qml
+        VideoBadges.qml
         VideoDetails.qml
         ActionChoice.qml
         ActionMenu.qml

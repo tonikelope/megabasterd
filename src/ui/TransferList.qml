@@ -67,7 +67,7 @@ Rectangle {
             required property bool canRetry
 
             width: ListView.view.width
-            height: fileOperationFailed ? 100 : account.length ? 102 : 76
+            height: (fileOperationFailed ? 100 : account.length ? 102 : 76) + (videoBadges.visible ? videoBadges.implicitHeight + 4 : 0)
             color: "transparent"
 
             Rectangle {
@@ -125,6 +125,12 @@ Rectangle {
                         origin: transfer.directionName === "up" ? 0 : transfer.downloadOrigin
                     }
 
+                    VideoBadges {
+                        id: videoBadges
+                        labels: transfer.uploadDestination.videoLabels || []
+                        visible: labels.length > 0
+                        Layout.minimumWidth: 0
+                    }
                     UploadAddress { colors: panel.colors; email: transfer.account; path: transfer.uploadDestination.path || "" }
                     RowLayout {
                         Layout.fillWidth: true

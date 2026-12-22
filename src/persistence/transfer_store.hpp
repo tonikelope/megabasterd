@@ -37,6 +37,7 @@ struct DownloadTarget {
 struct UploadTarget {
     std::string ownerKey, node;
     std::string label; // In-memory only. Never write an email address to the history table.
+    std::string videoLabels{};
 };
 
 struct HistoryEntry {

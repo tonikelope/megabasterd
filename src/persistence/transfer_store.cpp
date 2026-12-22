@@ -26,6 +26,23 @@ constexpr std::int64_t maxRetryBytes = 256LL * 1024 * 1024;
 constexpr std::int64_t maxManifest = 32LL * 1024 * 1024 + 40;
 constexpr int maxRetries = 10000;
 
+// Only generated badges belong in history, never paths or probe reports.
+bool validVideoLabels(std::string_view labels)
+{
+    if (labels.size() > 4096) return false;
+    while (!labels.empty()) {
+        const auto end = labels.find("] ");
+        if (labels.front() != '[' || end == std::string_view::npos || end < 2) return false;
+        const auto tag = labels.substr(1, end - 1);
+        if (tag != "HDR" && tag != "HDR10" && tag != "HLG" && tag != "Dolby Vision" &&
+            tag != "2160p+" && !(tag.size() >= 4 && tag.size() <= 5 && tag.back() == 'p' &&
+                tag.substr(0, tag.size() - 1).find_first_not_of("0123456789") == std::string_view::npos))
+            return false;
+        labels.remove_prefix(end + 2);
+    }
+    return true;
+}
+
 bool validId(std::string_view id)
 {
     return id.size() == 32 && std::ranges::all_of(id, [](char ch) {
@@ -226,6 +243,14 @@ public:
                 in_history INTEGER NOT NULL DEFAULT 0
             ) STRICT;
         )sql");
+        // Older clients insert named columns and get the empty default.
+        {
+            auto column = prepare(db, "SELECT 1 FROM pragma_table_info('upload_target') WHERE name='video_labels'");
+            const int rc = sqlite3_step(column.get());
+            if (rc == SQLITE_DONE)
+                execute(db, "ALTER TABLE upload_target ADD COLUMN video_labels TEXT NOT NULL DEFAULT ''");
+            else if (rc != SQLITE_ROW) fail("Inspect upload labels", rc);
+        }
         execute(db, "CREATE INDEX IF NOT EXISTS terminal_upload_recent "
                     "ON terminal_transfer(finished_at DESC,sequence DESC) WHERE direction=1;");
         sqlite::ensureBlobUsage(db, sqlite::BlobTable::retries);
@@ -470,12 +495,14 @@ RecordedHistory TransferStore::recordInTransaction(const HistoryEntry& entry, bo
     if (inserted && entry.direction == Direction::upload && entry.uploadTarget) {
         const auto& target = *entry.uploadTarget;
         if (target.ownerKey.size() == 32 && target.ownerKey.find_first_not_of("0123456789abcdef") == std::string::npos) {
-            auto add = prepare(database, "INSERT INTO upload_target(transfer_id,owner_key,node) VALUES(?,?,?)");
+            auto add = prepare(database, "INSERT INTO upload_target(transfer_id,owner_key,node,video_labels) VALUES(?,?,?,?)");
             bindText(add.get(), 1, entry.transferId);
             bindText(add.get(), 2, target.ownerKey);
             const bool validNode = target.node.size() == 8 && target.node.find_first_not_of(
                 "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_") == std::string::npos;
             bindText(add.get(), 3, validNode ? target.node : std::string{});
+            bindText(add.get(), 4, entry.outcome == Outcome::completed && validVideoLabels(target.videoLabels)
+                ? target.videoLabels : std::string{});
             const int rc = sqlite3_step(add.get());
             if (rc != SQLITE_DONE) fail("Record upload target", rc);
         }
@@ -579,7 +606,7 @@ static std::vector<HistoryEntry> readResults(sqlite3* db, std::int64_t limit, bo
                dest.owner_key, dest.node, (SELECT origin FROM result_origin WHERE transfer_id=terminal_transfer.transfer_id),
                op.action, op.status, terminal_transfer.sequence, h.in_history,
                NOT COALESCE(h.in_queue,0) AND terminal_transfer.sequence >
-                   COALESCE((SELECT dismissed_through FROM queue_display WHERE id=1),0)
+                   COALESCE((SELECT dismissed_through FROM queue_display WHERE id=1),0), dest.video_labels
         FROM terminal_transfer LEFT JOIN download_target r
           ON r.transfer_id = terminal_transfer.transfer_id
         LEFT JOIN history_location loc ON loc.transfer_id = terminal_transfer.transfer_id
@@ -626,6 +653,11 @@ static std::vector<HistoryEntry> readResults(sqlite3* db, std::int64_t limit, bo
         if (entry.direction == Direction::upload && sqlite3_column_bytes(query.get(), 11) == 32)
             entry.uploadTarget = UploadTarget{readText(query.get(), 11),
                 sqlite3_column_bytes(query.get(), 12) == 8 ? readText(query.get(), 12) : std::string{}, {}};
+        if (entry.uploadTarget && entry.outcome == Outcome::completed &&
+            sqlite3_column_bytes(query.get(), 19) > 0 && sqlite3_column_bytes(query.get(), 19) <= 4096) {
+            auto labels = readText(query.get(), 19);
+            if (validVideoLabels(labels)) entry.uploadTarget->videoLabels = std::move(labels);
+        }
         if (entry.direction == Direction::download &&
             sqlite3_column_bytes(query.get(), 7) > 0) {
             const auto route = sqlite3_column_int(query.get(), 8);
