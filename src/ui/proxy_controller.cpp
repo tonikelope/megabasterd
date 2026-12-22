@@ -519,6 +519,7 @@ bool ProxyController::saveSources(const QString& text, bool replace, bool startu
     if (!canEdit() || (!replace && text.trimmed().isEmpty()) ||
         text.size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;
     QString input;
+    QSet<QString> seen;
     // Validate the entire edit before replacing any existing feeds.
     for (const auto& raw : text.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
         auto line = raw.trimmed();
@@ -530,7 +531,9 @@ bool ProxyController::saveSources(const QString& text, bool replace, bool startu
                 line.remove(1, space);
             line.insert(1, scheme + " ");
         }
-        if (ProxySources::urls(line.toStdString()).size() != 1) return false;
+        const auto urls = ProxySources::urls(line.toStdString());
+        if (urls.size() != 1 || seen.contains(urls.front())) return false;
+        seen.insert(urls.front());
         input += line + QLatin1Char('\n');
     }
     if (input.toUtf8().size() > static_cast<qsizetype>(smartproxy::maxProxyImportBytes)) return false;

@@ -145,11 +145,9 @@ Open **Settings → SmartProxy**. Use only proxies you are authorized to use. Th
 
 In **Add proxies → Remote lists** and **Edit remote proxy lists**, the URL tells MegaBasterd2 how to download the list. The protocol setting tells it how to use the proxies inside. A list downloaded over `https://` can contain SOCKS5 proxies.
 
-| Contents of the lists | What to do |
-| --- | --- |
-| Every address already has a protocol, such as `socks5://192.0.2.1:1080` | Leave **AUTO** on and paste the list URLs. |
-| All lists contain bare addresses of the same type | Turn **AUTO** off, choose the protocol once and paste the URLs. |
-| Each list contains bare addresses of a different type | Leave **AUTO** on and enter a protocol, a space and the URL on each line. |
+Each row has its own protocol selector and a single-line URL field. Click **+** on the last row to add another list. Paste multiple lines into an empty field to create one row per URL. Use the trash button to remove a row. Changes take effect when you choose **Save and refresh**.
+
+Choose **SOCKS5** for a SOCKS5 list of bare addresses, **SOCKS4a** for a SOCKS4 list, or **HTTP** or **HTTPS** as appropriate. Leave **AUTO** selected for lists with explicit proxy protocols. Changing one selector leaves the other rows unchanged.
 
 For example, paste these four lines together, replacing the example URLs with your own.
 
@@ -164,7 +162,7 @@ Use exactly `socks5h` for SOCKS5 with remote DNS and `socks4a` for SOCKS4a. Choo
 
 **AUTO** uses HTTP for bare addresses when the list has no prefix. It cannot infer the type from a filename or port and does not test the proxies. A mixed list of bare addresses needs a protocol on each entry or separate lists by type.
 
-**When editing**, the editor displays a shared default in the dropdown if all saved lists have the same explicit type. For different defaults it displays the prefixes with **AUTO** on. Turning **AUTO** off and saving replaces the defaults for **every list in the editor** with the selected type.
+**Edit remote proxy lists** restores each saved selection beside its URL. Keep each URL unique. To change the protocol of a saved list, edit its row.
 
 ### Proxy list format
 

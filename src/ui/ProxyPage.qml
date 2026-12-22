@@ -112,15 +112,7 @@ ColumnLayout {
             protocol.currentIndex = 0
             detectProtocol.checked = true
             startupLists.checked = page.proxies.refreshOnStartup
-            let rows = editingSources ? page.proxies.sources.replace(/^#/gm, "").split("\n") : []
-            const prefix = rows.length ? rows[0].split(" ")[0] : ""
-            const index = ["http", "https", "socks5h", "socks4a"].indexOf(prefix)
-            if (index >= 0 && rows.every(row => row.startsWith(prefix + " "))) {
-                protocol.currentIndex = index
-                detectProtocol.checked = false
-                rows = rows.map(row => row.slice(prefix.length + 1))
-            }
-            feeds.text = rows.join("\n")
+            feeds.loadRows(editingSources ? page.proxies.sources : "")
             invalidSource.visible = false
         }
         onClosed: {
@@ -129,7 +121,7 @@ ColumnLayout {
             username.clear()
             password.clear()
             addresses.clear()
-            feeds.clear()
+            feedRows.clear()
         }
 
         contentItem: ColumnLayout {
@@ -157,7 +149,7 @@ ColumnLayout {
                 }
             }
             RowLayout {
-                visible: !setup.fileModeSelected
+                visible: !setup.fileModeSelected && !setup.remote
                 Layout.fillWidth: true
                 AppSwitch {
                     id: detectProtocol
@@ -254,11 +246,11 @@ ColumnLayout {
             }
             Label {
                 id: credentialFormats
-                visible: setup.remote || mode.currentIndex === 1
+                visible: mode.currentIndex === 1 && !setup.remote
                 Layout.fillWidth: true
                 color: page.colors.muted
                 wrapMode: Text.Wrap
-                text: (setup.remote ? "proxies.txt  →  " : "") + "host:port:user:password    /    user:password@host:port    /    host:port@base64user:base64password"
+                text: "host:port:user:password    /    user:password@host:port    /    host:port@base64user:base64password"
             }
             AppTextScroll {
                 objectName: "proxyPasteScroll"
@@ -278,22 +270,137 @@ ColumnLayout {
                                                           : "192.0.2.1:8080\n192.0.2.2:1080:user:password"
                 }
             }
-            AppTextScroll {
-                objectName: "proxyFeedScroll"
+            ListModel { id: feedRows }
+            ListView {
+                id: feeds
+                objectName: "smartProxyFeedUrls"
                 visible: setup.remote
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(290, Math.max(65, setup.parent.height - 490))
-                AppTextArea {
-                    id: feeds
-                    HoverHandler { id: feedsHover }
-                    ToolTip.visible: feedsHover.hovered
-                    ToolTip.delay: 450
-                    ToolTip.text: setup.editingSources ? editFeeds.helpText : qsTr("Remote lists") + "\n" + placeholderText
-                    objectName: "smartProxyFeedUrls"
-                    colors: page.colors
-                    font.pixelSize: 14
-                    placeholderText: "https://example.org/proxies.txt\nhttp://example.org/list.txt"
-                    onTextChanged: invalidSource.visible = false
+                Layout.preferredHeight: Math.min(count * 50, Math.max(50, Math.min(300, setup.parent.height - 400)))
+                clip: true
+                spacing: 6
+                model: feedRows
+                boundsBehavior: Flickable.StopAtBounds
+                readonly property var schemes: ["", "http", "https", "socks5h", "socks4a"]
+                readonly property bool hasInput: count > 1 || (count === 1 && feedRows.get(0).address.trim().length > 0)
+                function addRow() {
+                    feedRows.append({address: "", typeIndex: 0})
+                    currentIndex = count - 1
+                    forceLayout()
+                    positionViewAtEnd()
+                    if (currentItem) currentItem.focusUrl()
+                }
+                function insertUrls(at, raw, fallback, replace = false) {
+                    const lines = raw.split(/\r\n?|\n|\u2028|\u2029/).filter(line => line.trim().length)
+                    if (replace && !lines.length) feedRows.setProperty(at, "address", "")
+                    for (let i = 0; i < lines.length; ++i) {
+                        let address = lines[i].trim().replace(/^#\s*/, "")
+                        const prefix = /^(http|https|socks5h|socks4a)\s+(?=https?:\/\/)/i.exec(address)
+                        const typeIndex = prefix ? schemes.indexOf(prefix[1].toLowerCase()) : fallback
+                        if (prefix) address = address.slice(prefix[0].length)
+                        if (replace && i === 0) feedRows.set(at, {address: address, typeIndex: typeIndex})
+                        else feedRows.insert(at + i, {address: address, typeIndex: typeIndex})
+                    }
+                }
+                function loadRows(raw) {
+                    feedRows.clear()
+                    insertUrls(0, raw, 0)
+                    if (!feedRows.count) feedRows.append({address: "", typeIndex: 0})
+                    currentIndex = 0
+                    positionViewAtBeginning()
+                }
+                function serialize() {
+                    const lines = []
+                    for (let i = 0; i < feedRows.count; ++i) {
+                        const row = feedRows.get(i)
+                        const address = row.address.trim()
+                        if (!address) continue
+                        if (!/^https?:\/\/\S+$/i.test(address)) return null
+                        const scheme = schemes[row.typeIndex]
+                        lines.push((scheme ? scheme + " " : "") + address)
+                    }
+                    return lines.join("\n")
+                }
+                ScrollBar.vertical: ScrollBar {
+                    id: feedBar
+                    objectName: "proxyFeedScrollBar"
+                    policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+                }
+                delegate: RowLayout {
+                    id: sourceRow
+                    required property int index
+                    required property string address
+                    required property int typeIndex
+                    width: feeds.width - (feedBar.visible ? feedBar.width + 6 : 0)
+                    height: 44
+                    spacing: 6
+                    function focusUrl() { sourceUrl.forceActiveFocus() }
+                    AppComboBox {
+                        objectName: "proxyFeedType" + sourceRow.index
+                        colors: page.colors
+                        zoom: 1
+                        Layout.preferredWidth: 130
+                        model: ["AUTO", "HTTP", "HTTPS", "SOCKS5", "SOCKS4a"]
+                        currentIndex: sourceRow.typeIndex
+                        helpText: autoLegend.text
+                        Accessible.name: qsTr("Remote lists") + " " + (sourceRow.index + 1) + " / " + currentText
+                        onActivated: index => {
+                            feedRows.setProperty(sourceRow.index, "typeIndex", index)
+                            invalidSource.visible = false
+                        }
+                    }
+                    AppTextField {
+                        id: sourceUrl
+                        objectName: "proxyFeedUrl" + sourceRow.index
+                        colors: page.colors
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
+                        font.pixelSize: 14
+                        placeholderText: "https://example.org/proxies.txt"
+                        helpText: qsTr("Remote lists") + " / HTTP, HTTPS"
+                        text: sourceRow.address
+                        onActiveFocusChanged: if (activeFocus) feeds.currentIndex = sourceRow.index
+                        onTextEdited: {
+                            invalidSource.visible = false
+                            const at = sourceRow.index
+                            if (/[\r\n\u2028\u2029]/.test(text) || /^#|^(http|https|socks5h|socks4a)\s+https?:\/\//i.test(text)) {
+                                const raw = text
+                                const fallback = sourceRow.typeIndex
+                                feeds.insertUrls(at, raw, fallback, true)
+                                if (text !== feedRows.get(at).address) {
+                                    text = Qt.binding(() => sourceRow.address)
+                                }
+                            } else {
+                                feedRows.setProperty(at, "address", text)
+                            }
+                        }
+                    }
+                    AppButton {
+                        objectName: "proxyFeedRemove" + sourceRow.index
+                        Layout.preferredWidth: 42
+                        colors: page.colors
+                        symbol: "clear"
+                        centerIcon: true
+                        Accessible.name: qsTr("Remove %1").arg(sourceRow.address || String(sourceRow.index + 1))
+                        enabled: feeds.count > 1 || sourceRow.address.length > 0
+                        onClicked: {
+                            invalidSource.visible = false
+                            if (feeds.count > 1) feedRows.remove(sourceRow.index)
+                            else feeds.loadRows("")
+                        }
+                    }
+                    AppButton {
+                        objectName: "proxyFeedAdd" + sourceRow.index
+                        enabled: sourceRow.index === feeds.count - 1
+                        opacity: enabled ? 1 : 0
+                        Layout.preferredWidth: 42
+                        colors: page.colors
+                        text: "+"
+                        font.pixelSize: 22
+                        Accessible.name: qsTr("Add proxies") + " / " + qsTr("Remote lists")
+                        helpText: Accessible.name
+                        onClicked: feeds.addRow()
+                    }
                 }
             }
             AppSwitch {
@@ -327,13 +434,14 @@ ColumnLayout {
                     colors: page.colors
                     primary: true
                     enabled: page.proxies.canEdit && (setup.single ? host.text.trim().length > 0 && port.acceptableInput
-                        : setup.remote ? setup.editingSources || feeds.text.trim().length > 0 : addresses.text.trim().length > 0)
+                        : setup.remote ? setup.editingSources || feeds.hasInput : addresses.text.trim().length > 0)
                     objectName: "saveProxyList"
                     helpText: setup.remote ? text + "\n" + refreshLists.helpText : editLists.helpText
                     visible: !setup.fileModeSelected
                     text: setup.remote ? qsTr("Save and refresh") : qsTranslate("CommonActions", "Save")
                     onClicked: {
-                        const ok = setup.remote ? page.proxies.saveSources(feeds.text, setup.editingSources, startupLists.checked, detectProtocol.checked ? "auto" : protocol.scheme)
+                        const sources = setup.remote ? feeds.serialize() : ""
+                        const ok = setup.remote ? sources !== null && page.proxies.saveSources(sources, setup.editingSources, startupLists.checked, "auto")
                             : setup.single ? page.proxies.addAddresses(host.text, protocol.scheme, username.text, password.text, Number(port.text))
                             : page.proxies.addAddresses(addresses.text, detectProtocol.checked ? "auto" : protocol.scheme, "", "", 0)
                         if (ok) setup.close()

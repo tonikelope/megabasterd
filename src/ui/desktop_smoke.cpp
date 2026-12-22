@@ -11234,14 +11234,49 @@ int main(int argc, char* argv[])
                     return fail("Missing SmartProxy default switches");
                 auto* automatic = window->findChild<QQuickItem*>("proxyAutoProtocol");
                 auto* protocol = window->findChild<QQuickItem*>("proxyProtocol");
-                if (!automatic || !automatic->isVisible() || !protocol || !automatic->setProperty("checked", false) ||
-                    !protocol->isVisible() || !automatic->setProperty("checked", true))
-                    return fail("Remote protocol selector unavailable");
-                if (!checkOverflow(urlsField, "proxyFeedScroll"))
-                    return fail("Remote lists overflow did not control its scrollbar");
-                if (!urlsField->isVisible() || !urlsField->property("text").toString().isEmpty() ||
-                    !inputMode->setProperty("currentIndex", 1)) return fail("New remote list form did not open empty");
+                if (!automatic || automatic->isVisible() || !protocol || protocol->isVisible() ||
+                    !urlsField->isVisible() || urlsField->property("count").toInt() != 1)
+                    return fail("Remote lists must start with one independent protocol selector");
+                const auto feedItem = [&](const QString& name) {
+                    return visibleChild(visibleChild, quickWindow->contentItem(), name);
+                };
+                auto* firstUrl = feedItem("proxyFeedUrl0");
+                if (!firstUrl || !firstUrl->property("text").toString().isEmpty() ||
+                    !clickItem(feedItem("proxyFeedAdd0"))) return fail("Cannot add a remote URL field");
                 settle();
+                if (urlsField->property("count").toInt() != 2 || !clickItem(feedItem("proxyFeedRemove1")))
+                    return fail("Cannot remove one remote URL field");
+                settle();
+                firstUrl = feedItem("proxyFeedUrl0");
+                QGuiApplication::clipboard()->setText("socks5h https://example.org/a.txt\nsocks4a https://example.org/b.txt\nhttps://example.org/c.txt");
+                if (!firstUrl || !QMetaObject::invokeMethod(firstUrl, "paste")) return fail("Cannot paste remote URLs");
+                settle();
+                const auto validFeed = [&](int row, const QString& value, int type) {
+                    auto* field = feedItem("proxyFeedUrl" + QString::number(row));
+                    auto* combo = feedItem("proxyFeedType" + QString::number(row));
+                    return field && combo && field->property("text").toString() == value &&
+                        combo->property("currentIndex").toInt() == type && combo->mapToScene({}).x() < field->mapToScene({}).x();
+                };
+                if (urlsField->property("count").toInt() != 3 || !validFeed(0, "https://example.org/a.txt", 3) ||
+                    !validFeed(1, "https://example.org/b.txt", 4) || !validFeed(2, "https://example.org/c.txt", 0) ||
+                    !quickWindow->grabWindow().save(output.filePath("proxy-feeds.png")) ||
+                    !clickItem(feedItem("proxyFeedRemove1"))) return fail("Mixed remote URLs did not retain individual types");
+                settle();
+                if (!validFeed(1, "https://example.org/c.txt", 0)) return fail("Removal shifted the proxy type");
+                auto* last = feedItem("proxyFeedUrl1");
+                if (!last) return fail("Missing remote URL field");
+                QMetaObject::invokeMethod(last, "selectAll");
+                QGuiApplication::clipboard()->setText(QStringLiteral("https://example.org/list.txt\n").repeated(80));
+                if (!QMetaObject::invokeMethod(last, "paste")) return fail("Cannot paste long URL list");
+                settle();
+                auto* feedBar = window->findChild<QQuickItem*>("proxyFeedScrollBar");
+                if (!feedBar || !feedBar->isVisible() || feedBar->property("size").toReal() >= 1 ||
+                    urlsField->property("count").toInt() != 81 || !inputMode->setProperty("currentIndex", 1))
+                    return fail("Remote URL rows did not scroll");
+                settle();
+                if (!automatic->isVisible() || !automatic->setProperty("checked", false) ||
+                    !protocol->isVisible() || !automatic->setProperty("checked", true))
+                    return fail("Pasted proxies lost the shared protocol selector");
                 auto* pasteField = window->findChild<QQuickItem*>(QStringLiteral("smartProxySources"));
                 if (!checkOverflow(pasteField, "proxyPasteScroll"))
                     return fail("Pasted proxies overflow did not control its scrollbar");
@@ -13247,6 +13282,16 @@ int main(int argc, char* argv[])
                 if (loaded.schemes.value(url) != "socks5h" ||
                     !loaded.feeds.value(url).contains("socks5h://127.0.0.1:8001"))
                     return fail("Refresh lost the remote list protocol");
+                const auto other = url + "2";
+                if (typed.saveSources(url + "\nsocks4a " + url, true, false) ||
+                    !typed.saveSources("socks4a " + other + "\nsocks5h " + url, true, false) || !waitForIdle(typed))
+                    return fail("Invalid or duplicate remote lists were accepted or mixed types rejected");
+                const auto mixedFeeds = ProxySources::load(typedPath + ".sources.json");
+                if (mixedFeeds.schemes.value(url) != "socks5h" || mixedFeeds.schemes.value(other) != "socks4a" ||
+                    !typed.saveSources("socks4a " + other, true, false) || !waitForIdle(typed) ||
+                    typed.sources() != "#socks4a " + other || !typed.saveSources({}, true, false) ||
+                    !waitForIdle(typed) || !typed.sources().isEmpty())
+                    return fail("Editing or removing a remote list corrupted another row");
             }
             server.close();
             cachedReader.refresh();
