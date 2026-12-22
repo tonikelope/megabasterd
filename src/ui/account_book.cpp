@@ -679,16 +679,18 @@ void AccountBook::resolveUploadLink(const QVariantMap& destination, const QVaria
         return;
     }
     auto* a = qobject_cast<AccountController*>(sessions.at(row).value<QObject*>());
-    const auto resolve = [this, serial, a, key, node = *handle, missing, batch, id = destination.value("id").toString()] {
+    const auto request = batch ? quint64{} : AppClipboard::beginRequest();
+    const auto resolve = [this, serial, request, a, key, node = *handle, missing, batch, id = destination.value("id").toString()] {
         if (serial != linkSerial_) return;
         disconnect(linkLogin_);
+        if (!batch && !AppClipboard::current(request)) return;
         if (!a->signedIn_ || !a->identity_ || LinkAccount::key(a->identity_) != key || a->shuttingDown_) {
             if (batch) { batch({}); return; }
             emit uploadLinkProblem(!a->signedIn_ && !a->message().isEmpty() ? a->message() : missing);
             return;
         }
-        a->readUploadLink(node, [book = QPointer<AccountBook>(this), serial, a, missing, id, batch](auto target, auto url) {
-            if (!book || book->linkSerial_ != serial) return;
+        a->readUploadLink(node, [book = QPointer<AccountBook>(this), serial, request, a, missing, id, batch](auto target, auto url) {
+            if (!book || book->linkSerial_ != serial || (!batch && !AppClipboard::current(request))) return;
             if (batch) {
                 if (!target || !target->publicHandle || !url || url->bytes().empty()) { batch({}); return; }
                 const auto bytes = url->bytes();
@@ -739,9 +741,10 @@ void AccountBook::confirmUploadLink(bool approved)
     // manageLinks rechecks ownership, parent, filename and link state before export.
     AccountController::LinkJob job{privateIdentity_, mega_service::LinkAction::create, {*target}};
     job.deliverUploadLink = [book = QPointer<AccountBook>(this), serial = ++linkSerial_, a, id,
-                             identity = privateIdentity_, node = target->handle](const QString& link) {
+                             request = AppClipboard::beginRequest(), identity = privateIdentity_,
+                             node = target->handle](const QString& link) {
         // Publication can finish after the user copies a different item.
-        if (!book || book->linkSerial_ != serial) return false;
+        if (!book || book->linkSerial_ != serial || !AppClipboard::current(request)) return false;
         if (link.isEmpty() || !a->signedIn_ || a->identity_ != identity) {
             emit book->uploadLinkProblem(link.isEmpty() && !a->message().isEmpty() ? a->message() :
                 AccountController::tr("This action is unavailable in the current session."));

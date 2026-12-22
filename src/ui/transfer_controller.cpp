@@ -3111,9 +3111,10 @@ void TransferController::copyHistorySelection(const QStringList& ids, QObject* b
     }
     auto* accounts = qobject_cast<AccountBook*>(book);
     if (!accounts || missing.isEmpty()) { copySources({}, true, selected); return; }
+    const auto request = AppClipboard::beginRequest();
     accounts->resolvePublicBatch(std::move(missing), sessions,
-        [owner = QPointer<TransferController>(this), selected](const auto& resolved) {
-            if (owner) owner->copySources({}, true, selected, resolved);
+        [owner = QPointer<TransferController>(this), selected, request](const auto& resolved) {
+            if (owner && AppClipboard::current(request)) owner->copySources({}, true, selected, resolved);
         });
 }
 
@@ -3121,6 +3122,7 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
                                      const QSet<QString>& selected, const QHash<QString,QString>& uploaded)
 {
     if (shuttingDown_) return;
+    const auto request = AppClipboard::beginRequest();
     struct Source {
         std::string id;
         std::shared_ptr<platform::Secret> temporary;
@@ -3170,11 +3172,13 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
         return;
     }
     ++storageTasks_;
-    storagePool_.start([this, fromHistory, older, batch = !selected.isEmpty(), sources = std::move(sources)] {
+    const bool missing = sources.size() < static_cast<std::size_t>(selected.size());
+    storagePool_.start([this, fromHistory, older, request, batch = !selected.isEmpty(), missing,
+                        sources = std::move(sources)] {
         [[maybe_unused]] platform::CredentialBatch vaultBatch;
         QStringList links;
         QSet<QString> seen;
-        bool incomplete = false;
+        bool incomplete = missing;
         const auto appendLink = [&](QString text) {
             if (text.isEmpty()) incomplete = true;
             else if (batch || !seen.contains(text)) {
@@ -3192,10 +3196,10 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
                 incomplete = true;
             }
         }
-        QMetaObject::invokeMethod(this, [this, fromHistory, incomplete, batch, links = std::move(links)] {
+        QMetaObject::invokeMethod(this, [this, fromHistory, incomplete, batch, request, links = std::move(links)] {
             --storageTasks_;
-            if (!shuttingDown_) {
-                if (batch && !links.isEmpty()) AppClipboard::copyPublicLinks(links.join(QStringLiteral("\n\n")), links.size());
+            if (!shuttingDown_ && AppClipboard::current(request)) {
+                if (batch && !incomplete && !links.isEmpty()) AppClipboard::copyPublicLinks(links.join(QStringLiteral("\n\n")), links.size());
                 else if (!links.isEmpty()) AppClipboard::copy(links.join(QStringLiteral("\n\n")),
                     incomplete ? tr("Some links could not be copied.") : links.size() == 1 ? tr("Original link copied.") : tr("Download links copied."));
                 const auto error = links.isEmpty() ? (batch ? tr("No links available") : tr("The original link is unavailable.")) :
@@ -3264,6 +3268,7 @@ void TransferController::changeHistory(std::string id)
     // Mark only the results already finished at the time of this request.
     // A transfer can finish while the storage worker is talking to the vault.
     if (id.empty()) {
+        AppClipboard::beginRequest(); // Discard pending history reads before the store clears.
         clearingHistory_ = true;
         for (auto& row : rows_) row.removingHistory = row.finished();
     } else {

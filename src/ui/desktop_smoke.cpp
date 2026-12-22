@@ -1001,7 +1001,8 @@ struct AccountTest {
         std::string address, password;
         Status loginResult = Status::success, restoreResult = Status::success;
         int logins = 0, restores = 0, closed = 0;
-        bool wrongAccount = false;
+        bool wrongAccount = false, omitOnFetch = false, missing = false;
+        int lookups = 0;
         Result fastLogin(std::span<const std::byte>, core::StopToken) {
             ++restores;
             return {restoreResult};
@@ -1013,9 +1014,18 @@ struct AccountTest {
         }
         void endTemporarySession() { ++closed; }
         quint64 identity() const { return 42; }
-        std::string accountEmail() const { return wrongAccount ? "other@example.test" : address; }
-        Result requestOwnEmail(quint64, std::string&, core::StopToken) { return {Status::sdkError}; }
-        Result fetchNodes(core::StopToken) { return {Status::success}; }
+        std::string accountEmail() const { return missing ? "" : wrongAccount ? "other@example.test" : address; }
+        Result requestOwnEmail(quint64 id, std::string& email, core::StopToken) {
+            ++lookups;
+            if (id != identity()) return {Status::invalidState};
+            email = wrongAccount ? "other@example.test" : address;
+            return {Status::success};
+        }
+        Result fetchNodes(core::StopToken) {
+            // The account response has an email, then the node tree replaces it with an empty field.
+            missing = omitOnFetch;
+            return {Status::success};
+        }
         mega_service::MegaAccountSession::Storage storage(core::StopToken) {
             return {{Status::success}, 42, 600, 400, 1000};
         }
@@ -2853,6 +2863,7 @@ bool verifyPasswordUpdates()
     fixture->wrongAccount = true;
     if (!run(false) || rows[0]->displayedFree() != 300 || !checks->pending()) return false;
     fixture->wrongAccount = false;
+    fixture->omitOnFetch = true;
     if (!run(true) || checks->pending() || !AccountTest::checkedTree(*rows[0]) ||
         fixture->logins != 3 || fixture->restores || fixture->closed != 2 ||
         readCredential(sessionId).status != CredentialStatus::notFound) return false;
@@ -2864,7 +2875,12 @@ bool verifyPasswordUpdates()
     fixture->restoreResult = Status::expiredSession;
     if (!run(true) || fixture->restores != 3 || fixture->logins != 4 || fixture->closed != 3 ||
         !AccountTest::checkedTree(*rows[0])) return false;
-    std::cout << "Account checks: saved, missing and expired sessions, MFA, timeout and wrong identity passed\n";
+    if (fixture->lookups != 3) return false;
+    fixture->wrongAccount = true;
+    fixture->restoreResult = Status::success;
+    if (!run(false) || fixture->lookups != 4 || fixture->logins != 4 || fixture->closed != 3 ||
+        !AccountTest::checkedTree(*rows[0])) return false;
+    std::cout << "Account checks: saved, missing and expired sessions, empty tree email, MFA, timeout and wrong identity passed\n";
     std::cout << "Local passwords: explicit update, rollback, session invalidation and restart passed\n";
     return true;
 }
@@ -3627,6 +3643,25 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             if (!idle || !notice.endsWith(" / 2") ||
                 QGuiApplication::clipboard()->text() != expected.join(QStringLiteral("\n\n")))
                 return failBatch(__LINE__);
+            // A selected result can disappear while another account is reconnecting.
+            auto partial = ids;
+            partial.append(QStringLiteral("absent"));
+            model.copyHistorySelection(partial, nullptr, {});
+            if (!waitForIdle(model) || model.historyMessage() != TransferController::tr("Some links could not be copied.") ||
+                QGuiApplication::clipboard()->text() != expected.join(QStringLiteral("\n\n")))
+                return failBatch(__LINE__);
+            // The vault worker posts its result later. A newer single copy wins.
+            model.copyHistorySelection(ids, nullptr, {});
+            if (!model.copyResultLink(ids.last()) || !waitForIdle(model) ||
+                QGuiApplication::clipboard()->text() != expected.last()) return failBatch(__LINE__);
+            model.copyHistorySelection(ids, nullptr, {});
+            QGuiApplication::clipboard()->setText("external");
+            if (!waitForIdle(model) || QGuiApplication::clipboard()->text() != "external")
+                return failBatch(__LINE__);
+            model.copyHistorySelection(ids, nullptr, {});
+            model.clearHistory();
+            if (!waitForIdle(model) || model.history()->rowCount() ||
+                QGuiApplication::clipboard()->text() != "external") return failBatch(__LINE__);
         }
     }
     auto unsafe = std::make_shared<SavedUpload>(*batch.back());

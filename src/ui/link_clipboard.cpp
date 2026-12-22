@@ -12,6 +12,18 @@ Q_APPLICATION_STATIC(AppClipboard, appClipboard)
 
 AppClipboard& AppClipboard::instance() { return *appClipboard; }
 
+static quint64 revision = 0;
+
+quint64 AppClipboard::beginRequest()
+{
+    static const auto watch = connect(QGuiApplication::clipboard(), &QClipboard::dataChanged,
+                                      &instance(), [] { ++revision; });
+    (void)watch;
+    return ++revision;
+}
+
+bool AppClipboard::current(quint64 request) { return request == revision; }
+
 void AppClipboard::copyPublicLinks(const QString& text, qsizetype count)
 {
     if (count < 1) return;
@@ -32,6 +44,7 @@ void AppClipboard::copy(const QString& text, const QString& feedback, bool notif
     // Keep application copies out of automatic link detection.
     const auto marker = QUuid::createUuid().toRfc4122();
     data->setData(linkClipboardTag, marker);
+    ++revision;
     clipboard->setMimeData(data);
     // Only signal our own writes. Never read or echo another application's text.
     if (!notify) return;
