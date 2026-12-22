@@ -18,7 +18,6 @@
 #include <QFileInfo>
 #include <QRegularExpression>
 #include <QGuiApplication>
-#include <QClipboard>
 #include <QLocale>
 #include <limits>
 #include <QPointer>
@@ -93,7 +92,7 @@ AccountBook::AccountBook(AccountController& owner, QString indexPath)
     connect(this, &AccountBook::passwordsUpdated, this, [this, wake] { attempted_.clear(); retrySeconds_.clear(); wake(); });
     trimTimer_.setInterval(1000);
     connect(&trimTimer_, &QTimer::timeout, this, &AccountBook::trimOnDemandSessions);
-    connect(QGuiApplication::clipboard(), &QClipboard::dataChanged, this, [this] {
+    connect(&AppClipboard::instance(), &AppClipboard::invalidated, this, [this] {
         // A newer copy in any application wins while login or publication is
         // pending. Observe the change only, never read the clipboard contents.
         ++linkSerial_;
@@ -666,6 +665,8 @@ void AccountBook::resolvePublicBatch(QList<QVariantMap> targets, const QVariantL
 void AccountBook::resolveUploadLink(const QVariantMap& destination, const QVariantList& sessions,
                                     std::function<void(QString)> batch)
 {
+    const auto request = batch ? AppClipboard::pending() :
+        AppClipboard::beginRequest(AccountController::tr("Copying public links…"));
     disconnect(linkLogin_);
     const auto serial = ++linkSerial_;
     privateNode_.reset();
@@ -679,17 +680,19 @@ void AccountBook::resolveUploadLink(const QVariantMap& destination, const QVaria
         return;
     }
     auto* a = qobject_cast<AccountController*>(sessions.at(row).value<QObject*>());
-    const auto request = batch ? quint64{} : AppClipboard::beginRequest();
     const auto resolve = [this, serial, request, a, key, node = *handle, missing, batch, id = destination.value("id").toString()] {
         if (serial != linkSerial_) return;
         disconnect(linkLogin_);
+        if (request) request->ownedJob.reset();
         if (!batch && !AppClipboard::current(request)) return;
         if (!a->signedIn_ || !a->identity_ || LinkAccount::key(a->identity_) != key || a->shuttingDown_) {
             if (batch) { batch({}); return; }
             emit uploadLinkProblem(!a->signedIn_ && !a->message().isEmpty() ? a->message() : missing);
             return;
         }
-        a->readUploadLink(node, [book = QPointer<AccountBook>(this), serial, request, a, missing, id, batch](auto target, auto url) {
+        AppClipboard::describe(request, AccountController::tr("Copying public links…"));
+        a->readUploadLink(node, request ? request->stop.get_token() : core::StopToken{},
+            [book = QPointer<AccountBook>(this), serial, request, a, missing, id, batch](auto target, auto url) {
             if (!book || book->linkSerial_ != serial || (!batch && !AppClipboard::current(request))) return;
             if (batch) {
                 if (!target || !target->publicHandle || !url || url->bytes().empty()) { batch({}); return; }
@@ -714,12 +717,14 @@ void AccountBook::resolveUploadLink(const QVariantMap& destination, const QVaria
         });
     };
     if (a->signedIn_) { resolve(); return; }
+    AppClipboard::describe(request, AccountController::tr("Working with MEGA…"));
     if (!a->busy()) {
         if (a->imported()) connectOnDemand(a);
         else if (!a->accountName().isEmpty()) {
             a->restore(a->accountName());
             trackOnDemandSession(a);
         }
+        if (request && a->busy_) request->ownedJob = a->stop_;
     }
     if (!a->busy()) { resolve(); return; }
     linkLogin_ = connect(a, &AccountController::stateChanged, this, [a, resolve] {
@@ -740,8 +745,9 @@ void AccountBook::confirmUploadLink(bool approved)
     }
     // manageLinks rechecks ownership, parent, filename and link state before export.
     AccountController::LinkJob job{privateIdentity_, mega_service::LinkAction::create, {*target}};
+    const auto request = AppClipboard::beginRequest(AccountController::tr("Creating public links…"));
     job.deliverUploadLink = [book = QPointer<AccountBook>(this), serial = ++linkSerial_, a, id,
-                             request = AppClipboard::beginRequest(), identity = privateIdentity_,
+                             request, identity = privateIdentity_,
                              node = target->handle](const QString& link) {
         // Publication can finish after the user copies a different item.
         if (!book || book->linkSerial_ != serial || !AppClipboard::current(request)) return false;
@@ -754,6 +760,7 @@ void AccountBook::confirmUploadLink(bool approved)
         return true;
     };
     a->start(AccountController::Action::links, {}, {}, {}, {}, {}, {}, std::move(job));
+    if (a->busy_) request->ownedJob = a->stop_;
 }
 
 void AccountBook::showContents(QObject* session, const QList<int>& results,

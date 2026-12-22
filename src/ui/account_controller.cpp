@@ -175,6 +175,7 @@ struct AccountController::Result
     LinkAction linkAction = LinkAction::copy;
     std::size_t linkCount = 0;
     std::function<bool(const QString&)> deliverUploadLink;
+    AppClipboard::Request work;
     bool driveLinks = false;
     QList<quint64> revokedNodes;
     UploadLink shared;
@@ -340,7 +341,7 @@ bool AccountController::showRecoveryKey(const QString& password)
     return true;
 }
 
-void AccountController::signInImported(const QString& pin, bool rememberSession)
+void AccountController::signInImported(const QString& pin, bool rememberSession, bool foreground)
 {
     if (!imported() || signedIn_ || busy_ || shuttingDown_) return;
 #ifdef MB2_DESKTOP_TEST
@@ -349,14 +350,14 @@ void AccountController::signInImported(const QString& pin, bool rememberSession)
     const auto bytes = importedPassword_->bytes();
     start(Action::signIn, accountName_.toUtf8(),
           QByteArray(reinterpret_cast<const char*>(bytes.data()), static_cast<qsizetype>(bytes.size())),
-          pin.trimmed().toUtf8(), {}, {}, {}, {}, rememberSession);
+          pin.trimmed().toUtf8(), {}, {}, {}, {}, rememberSession, foreground);
 }
 
 void AccountController::signIn(const QString& email, const QString& password, const QString& pin, bool rememberSession)
 {
     if (!signedIn_ && !busy_) {
         if (!imported() && validAccountEmail(email.trimmed()) && !password.isEmpty()) {
-            start(Action::signIn, email.trimmed().toUtf8(), password.toUtf8(), pin.trimmed().toUtf8(), {}, {}, {}, {}, rememberSession);
+            start(Action::signIn, email.trimmed().toUtf8(), password.toUtf8(), pin.trimmed().toUtf8(), {}, {}, {}, {}, rememberSession, true);
         } else {
             message_ = tr("Enter your email, password and any requested verification code.");
             emit stateChanged();
@@ -364,11 +365,11 @@ void AccountController::signIn(const QString& email, const QString& password, co
     }
 }
 
-void AccountController::restore(const QString& email)
+void AccountController::restore(const QString& email, bool foreground)
 {
     if (!signedIn_ && !busy_) {
         if (validAccountEmail(email.trimmed()) && (!imported() || accountName_ == email.trimmed())) {
-            start(Action::restore, email.trimmed().toUtf8());
+            start(Action::restore, email.trimmed().toUtf8(), {}, {}, {}, {}, {}, {}, false, foreground);
         } else {
             message_ = tr("Enter the email address used to save the session.");
             emit stateChanged();
@@ -383,10 +384,10 @@ void AccountController::saveSession()
     }
 }
 
-void AccountController::refresh()
+void AccountController::refresh(bool foreground)
 {
     if (signedIn_) {
-        start(Action::refresh);
+        start(Action::refresh, {}, {}, {}, {}, {}, {}, {}, false, foreground);
     }
 }
 
@@ -596,13 +597,14 @@ void AccountController::createProxyTestFile(core::StopSource stop, core::StopSou
 }
 
 
-void AccountController::readUploadLink(quint64 node, std::function<void(std::optional<mega_service::LinkTarget>,
+void AccountController::readUploadLink(quint64 node, core::StopToken stop, std::function<void(std::optional<mega_service::LinkTarget>,
                                        std::shared_ptr<const platform::Secret>)> done)
 {
     // Use this account's serialized SDK worker, independently of the visible
     // folder, selected row, cache age and the user's current page.
     const auto identity = identity_;
-    pool_.start([this, identity, node, done = std::move(done)] {
+    pool_.start([this, identity, node, stop, done = std::move(done)] {
+        if (stop.stop_requested()) return;
         std::optional<mega_service::LinkTarget> target;
         std::shared_ptr<const platform::Secret> url;
         try {
@@ -619,7 +621,7 @@ void AccountController::readUploadLink(quint64 node, std::function<void(std::opt
             if (backend_ && backend_->session) {
                 target = backend_->session->uploadedTarget(identity, node);
                 if (target && target->publicHandle) {
-                    auto result = backend_->session->manageLinks(LinkAction::copy, std::span(&*target, 1));
+                    auto result = backend_->session->manageLinks(LinkAction::copy, std::span(&*target, 1), stop);
                     if (result.result.status == AccountStatus::success && result.links.size() == 1)
                         url = std::make_shared<platform::Secret>(std::move(result.links.front()));
                 }
@@ -1381,7 +1383,7 @@ void AccountController::requestShutdown()
 
 void AccountController::start(Action action, QByteArray email, QByteArray password, QByteArray pin,
                               std::optional<FolderPath> path, QString uploadPath, std::optional<NodeEdit> edit,
-                              std::optional<LinkJob> links, bool rememberSession)
+                              std::optional<LinkJob> links, bool rememberSession, bool foreground)
 {
     if (busy_ || shuttingDown_ || (action != Action::upload && (queuedUploads_ > 0 || preparing_ || !parallel_.isEmpty()))) {
         return;
@@ -1418,10 +1420,19 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                    links->action == LinkAction::revoke ? tr("Revoking public links…") : tr("Copying public links…");
     }
     stop_ = core::StopSource{};
+    AppClipboard::Request work;
+    if (links && !links->drive && !links->deliverUploadLink) {
+        work = links->action == LinkAction::revoke ? AppClipboard::beginWork(message_) :
+                                                     AppClipboard::beginRequest(message_);
+    } else if (foreground || action == Action::browse || action == Action::loadMore || action == Action::editNode ||
+               action == Action::save) {
+        work = AppClipboard::beginWork(message_);
+    }
+    if (work) work->ownedJob = stop_;
     emit stateChanged();
     emit progressChanged();
 
-    pool_.start(QRunnable::create([this, action, email = std::move(email), password = std::move(password),
+    pool_.start(QRunnable::create([this, action, work = std::move(work), email = std::move(email), password = std::move(password),
                                    pin = std::move(pin), id = credentialId_, offset = nextOffset_.value_or(0),
                                    edit = std::move(edit), links = std::move(links),
                                    requested = path ? std::move(*path) : path_,
@@ -1435,6 +1446,7 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                                    expectedIdentity = snapshot_ ? snapshot_->identity : 0,
                                    stop = stop_.get_token()]() mutable {
         Result result;
+        result.work = std::move(work);
         const bool authenticating = action == Action::signIn || action == Action::restore;
         if (authenticating) result.sessionOpen = false;
         if (links) result.deliverUploadLink = std::move(links->deliverUploadLink);
@@ -2056,7 +2068,8 @@ void AccountController::finish(Action action, Result result, QByteArray credenti
                 message_ = copied ? QString{} :
                     tr("Links created") + QStringLiteral(" / ") + QString::number(outcome.completed);
             } else {
-                AppClipboard::copyPublicLinks(text.join(QStringLiteral("\n\n")), text.size());
+                if (!result.work || AppClipboard::current(result.work))
+                    AppClipboard::copyPublicLinks(text.join(QStringLiteral("\n\n")), text.size());
                 message_.clear();
             }
         } else {

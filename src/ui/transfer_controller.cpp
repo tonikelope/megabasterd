@@ -3063,11 +3063,12 @@ void TransferController::viewHistoryLink(int row)
     const int source = resultRow(id);
     auto temporary = source >= 0 ? rows_.at(source).temporarySource : nullptr;
     ++storageTasks_;
-    storagePool_.start([this, pos, id, temporary] {
-        const auto text = originalUrl(id, temporary);
-        QMetaObject::invokeMethod(this, [this, pos, text] {
+    const auto work = AppClipboard::beginWork(QCoreApplication::translate("Main", "Reading…"));
+    storagePool_.start([this, pos, id, temporary, work] {
+        const auto text = work->stop.stop_requested() ? QString{} : originalUrl(id, temporary);
+        QMetaObject::invokeMethod(this, [this, pos, text, work] {
             --storageTasks_;
-            if (pos.isValid() && !shuttingDown_) {
+            if (pos.isValid() && !shuttingDown_ && !work->stop.stop_requested()) {
                 historyMessage_ = text.isEmpty() ? tr("The original link is unavailable.") : QString{};
                 emit historyMessageChanged();
                 if (!text.isEmpty()) emit originalLinkReady(pos.data(FileName).toString(), text);
@@ -3114,15 +3115,16 @@ void TransferController::copyHistorySelection(const QStringList& ids, QObject* b
     const auto request = AppClipboard::beginRequest();
     accounts->resolvePublicBatch(std::move(missing), sessions,
         [owner = QPointer<TransferController>(this), selected, request](const auto& resolved) {
-            if (owner && AppClipboard::current(request)) owner->copySources({}, true, selected, resolved);
+            if (owner && AppClipboard::current(request)) owner->copySources({}, true, selected, resolved, request);
         });
 }
 
 void TransferController::copySources(std::optional<int> row, bool fromHistory,
-                                     const QSet<QString>& selected, const QHash<QString,QString>& uploaded)
+                                     const QSet<QString>& selected, const QHash<QString,QString>& uploaded,
+                                     AppClipboard::Request request)
 {
     if (shuttingDown_) return;
-    const auto request = AppClipboard::beginRequest();
+    if (!request) request = AppClipboard::beginRequest();
     struct Source {
         std::string id;
         std::shared_ptr<platform::Secret> temporary;
@@ -3186,12 +3188,18 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
                 links.append(std::move(text));
             }
         };
-        for (const auto& source : sources) appendLink(source.upload ? source.publicUrl : originalUrl(source.id, source.temporary));
+        for (const auto& source : sources) {
+            if (request->stop.stop_requested()) break;
+            appendLink(source.upload ? source.publicUrl : originalUrl(source.id, source.temporary));
+        }
         // Keep the click-time boundary even if the UI loads more pages while the vault is busy.
-        if (older) {
+        if (older && !request->stop.stop_requested()) {
             try {
                 const auto ids = persistence::TransferStore{historyPath_}.olderLinkIds(*older);
-                for (const auto& id : ids) appendLink(originalUrl(id, nullptr));
+                for (const auto& id : ids) {
+                    if (request->stop.stop_requested()) break;
+                    appendLink(originalUrl(id, nullptr));
+                }
             } catch (const std::exception&) {
                 incomplete = true;
             }
@@ -3268,7 +3276,7 @@ void TransferController::changeHistory(std::string id)
     // Mark only the results already finished at the time of this request.
     // A transfer can finish while the storage worker is talking to the vault.
     if (id.empty()) {
-        AppClipboard::beginRequest(); // Discard pending history reads before the store clears.
+        AppClipboard::discard(); // Discard pending history reads before the store clears.
         clearingHistory_ = true;
         for (auto& row : rows_) row.removingHistory = row.finished();
     } else {

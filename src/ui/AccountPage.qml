@@ -1018,7 +1018,7 @@ ColumnLayout {
                         function submit() {
                             if (!signInButton.enabled)
                                 return;
-                            if (page.account.imported) page.account.signInImported(pin.text, saveOnLogin.checked)
+                            if (page.account.imported) page.account.signInImported(pin.text, saveOnLogin.checked, true)
                             else page.account.signIn(email.text, password.text, pin.text, saveOnLogin.checked)
                             clearFields();
                         }
@@ -1131,7 +1131,7 @@ ColumnLayout {
                                 text: qsTr("Restore saved session")
                                 enabled: !page.account.busy && (page.account.imported || email.text.trim().length > 0)
                                 onClicked: {
-                                    page.account.restore(page.account.imported ? page.account.accountName : email.text);
+                                    page.account.restore(page.account.imported ? page.account.accountName : email.text, true);
                                     loginForm.clearFields();
                                     saveOnLogin.checked = false
                                 }
@@ -1162,7 +1162,7 @@ ColumnLayout {
                     colors: page.colors
                     text: qsTr("Refresh")
                     enabled: !page.account.busy
-                    onClicked: page.account.refresh()
+                    onClicked: page.account.refresh(true)
                 }
 
                 AppButton {

@@ -119,7 +119,7 @@ public:
         return account.valid() ? QString::fromLatin1(LinkAccount::key(account.identity)) : QString{};
     }
     [[nodiscard]] QString accountName() const { return signedIn_ || imported() ? accountName_ : QString{}; }
-    Q_INVOKABLE void signInImported(const QString& pin, bool rememberSession = false);
+    Q_INVOKABLE void signInImported(const QString& pin, bool rememberSession = false, bool foreground = false);
     [[nodiscard]] QString uploadDestinationFolder() const { return uploadRecord_ ? uploadRecord_->folder : QString{}; }
     [[nodiscard]] QString uploadName() const { return uploadName_; }
 
@@ -150,9 +150,9 @@ public:
     [[nodiscard]] double uploadProgress() const noexcept { return progress_; }
 
     Q_INVOKABLE void signIn(const QString& email, const QString& password, const QString& pin, bool rememberSession = false);
-    Q_INVOKABLE void restore(const QString& email);
+    Q_INVOKABLE void restore(const QString& email, bool foreground = false);
     Q_INVOKABLE void saveSession();
-    Q_INVOKABLE void refresh();
+    Q_INVOKABLE void refresh(bool foreground = false);
     Q_INVOKABLE void loadMore();
     Q_INVOKABLE void enterFolder(int row);
     QString folderRevision() const { return QString::number(revision_); }
@@ -278,7 +278,7 @@ private:
         // Only a publication requested from a transfer result supplies this.
         std::function<bool(const QString&)> deliverUploadLink{};
     };
-    void readUploadLink(quint64 node, std::function<void(std::optional<mega_service::LinkTarget>,
+    void readUploadLink(quint64 node, core::StopToken stop, std::function<void(std::optional<mega_service::LinkTarget>,
                         std::shared_ptr<const platform::Secret>)> done);
     void reviewDriveLinks(mega_service::LinkAction action,
         std::function<void(std::optional<mega_service::DriveLinkReview>)> done);
@@ -295,7 +295,7 @@ private:
 
     void start(Action action, QByteArray email = {}, QByteArray password = {}, QByteArray pin = {},
                std::optional<FolderPath> path = {}, QString uploadPath = {}, std::optional<NodeEdit> edit = {},
-               std::optional<LinkJob> links = {}, bool rememberSession = false);
+               std::optional<LinkJob> links = {}, bool rememberSession = false, bool foreground = false);
     std::shared_future<bool> reportUpload(Result& result, UploadRecord original, bool published, bool cancelled, QString detail);
     void finish(Action action, Result result, QByteArray credentialId);
     void beginUpload(UploadRecord item, UploadStart saved);

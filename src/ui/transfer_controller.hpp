@@ -5,6 +5,7 @@
 #include "core/cancellation.hpp"
 #include "platform/credential_store.hpp"
 #include "upload_link.hpp"
+#include "link_clipboard.hpp"
 #include "transfer_meter.hpp"
 #include "upload_journal.hpp"
 #include "link_account.hpp"
@@ -405,7 +406,8 @@ private:
     static QString uploadClipboardText(const Row& item);
     void copyUploaded(std::optional<int> row);
     void copySources(std::optional<int> row, bool fromHistory = false,
-                     const QSet<QString>& selected = {}, const QHash<QString,QString>& uploaded = {});
+                     const QSet<QString>& selected = {}, const QHash<QString,QString>& uploaded = {},
+                     AppClipboard::Request request = {});
     void openDestination(const QPersistentModelIndex& pos, const QString& directory);
     void signalIfIdle();
 

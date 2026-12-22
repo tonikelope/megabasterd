@@ -79,6 +79,16 @@ Dialog {
             text: dialog.book.searchStatus
             color: dialog.colors.muted
         }
+        RowLayout {
+            visible: dialog.book.searching
+            Layout.fillWidth: true
+            ProgressBar { Layout.fillWidth: true; indeterminate: visible }
+            AppButton {
+                colors: dialog.colors
+                text: qsTranslate("Main", "Cancel")
+                onClicked: dialog.book.cancelSearch()
+            }
+        }
         ListView {
             id: results
             spacing: 2

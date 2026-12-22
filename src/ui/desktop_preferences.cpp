@@ -54,6 +54,7 @@ DesktopPreferences::DesktopPreferences(QObject* parent) : DesktopPreferences(QSt
 DesktopPreferences::DesktopPreferences(QString iniFile, QObject* parent)
     : QObject(parent), iniFile_(std::move(iniFile)), automation_(iniFile_)
 {
+    connect(&AppClipboard::instance(), &AppClipboard::workChanged, this, &DesktopPreferences::workChanged);
     connect(&AppClipboard::instance(), &AppClipboard::copied, this, &DesktopPreferences::copied);
     storage_.setMaxThreadCount(1);
     storage_.setExpiryTimeout(2000);
@@ -165,6 +166,9 @@ void DesktopPreferences::copySelection(const QString& text)
 {
     AppClipboard::copy(text);
 }
+
+QString DesktopPreferences::workLabel() const { return AppClipboard::workLabel(); }
+void DesktopPreferences::cancelWork() { AppClipboard::cancelWork(); }
 
 void DesktopPreferences::watchClipboard()
 {

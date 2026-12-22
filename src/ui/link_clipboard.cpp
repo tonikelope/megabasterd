@@ -12,17 +12,82 @@ Q_APPLICATION_STATIC(AppClipboard, appClipboard)
 
 AppClipboard& AppClipboard::instance() { return *appClipboard; }
 
-static quint64 revision = 0;
+// GUI-thread registry. Workers only inspect the stop token. A callback can be
+// dropped on shutdown, on disconnect, or when its receiver disappears.
+static QList<std::weak_ptr<AppClipboard::Work>> jobs;
+static std::weak_ptr<AppClipboard::Work> clipboardJob;
 
-quint64 AppClipboard::beginRequest()
+static void updateJobs()
 {
-    static const auto watch = connect(QGuiApplication::clipboard(), &QClipboard::dataChanged,
-                                      &instance(), [] { ++revision; });
-    (void)watch;
-    return ++revision;
+    jobs.removeIf([](const auto& weak) {
+        const auto job = weak.lock();
+        return !job || job->stop.stop_requested();
+    });
+    emit AppClipboard::instance().workChanged();
 }
 
-bool AppClipboard::current(quint64 request) { return request == revision; }
+AppClipboard::Request AppClipboard::beginWork(const QString& label)
+{
+    Request job(new Work{}, [](Work* work) {
+        delete work;
+        if (auto* app = QCoreApplication::instance(); app && !QCoreApplication::closingDown())
+            QMetaObject::invokeMethod(app, updateJobs, Qt::QueuedConnection);
+    });
+    job->label = label;
+    jobs.append(job);
+    emit instance().workChanged();
+    return job;
+}
+
+AppClipboard::Request AppClipboard::beginRequest(const QString& label)
+{
+    static const auto watch = connect(QGuiApplication::clipboard(), &QClipboard::dataChanged,
+                                      &instance(), &AppClipboard::discard);
+    (void)watch;
+    discard();
+    auto request = beginWork(label.isEmpty() ? QCoreApplication::translate("Main", "Reading…") : label);
+    clipboardJob = request;
+    return request;
+}
+
+AppClipboard::Request AppClipboard::pending() { return clipboardJob.lock(); }
+bool AppClipboard::current(const Request& request) { return request && request == pending(); }
+
+void AppClipboard::discard()
+{
+    auto job = pending();
+    clipboardJob.reset();
+    if (job) job->stop.request_stop();
+    emit instance().invalidated();
+    if (job) updateJobs();
+}
+
+void AppClipboard::cancelWork()
+{
+    if (jobs.isEmpty()) return;
+    auto job = jobs.last().lock();
+    if (!job) { updateJobs(); return; }
+    if (current(job)) discard();
+    else {
+        job->stop.request_stop();
+        updateJobs();
+    }
+    if (job->ownedJob) job->ownedJob->request_stop();
+}
+
+QString AppClipboard::workLabel()
+{
+    if (!jobs.isEmpty())
+        if (const auto job = jobs.last().lock()) return job->label;
+    return {};
+}
+
+void AppClipboard::describe(const Request& request, const QString& label)
+{
+    if (!request || request->label == label) return;
+    request->label = label;
+    emit instance().workChanged();
+}
 
 void AppClipboard::copyPublicLinks(const QString& text, qsizetype count)
 {
@@ -44,7 +109,7 @@ void AppClipboard::copy(const QString& text, const QString& feedback, bool notif
     // Keep application copies out of automatic link detection.
     const auto marker = QUuid::createUuid().toRfc4122();
     data->setData(linkClipboardTag, marker);
-    ++revision;
+    discard();
     clipboard->setMimeData(data);
     // Only signal our own writes. Never read or echo another application's text.
     if (!notify) return;

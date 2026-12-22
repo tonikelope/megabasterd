@@ -1028,7 +1028,7 @@ ColumnLayout {
             text: qsTr("Refresh proxies") + " (" + page.sourceCount + ")"
             helpText: qsTranslate("SettingsHelp", "Reload saved SmartProxy sources now.")
             enabled: page.proxies.canEdit && page.sourceCount > 0
-            onClicked: page.proxies.refresh()
+            onClicked: page.proxies.refresh(true)
         }
     }
 

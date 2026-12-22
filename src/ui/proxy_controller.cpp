@@ -1,4 +1,5 @@
 #include "proxy_controller.hpp"
+#include "link_clipboard.hpp"
 #include "account_controller.hpp"
 #include "account_book.hpp"
 #include <QElapsedTimer>
@@ -482,7 +483,7 @@ bool ProxyController::restoreSettings(ProxySources options)
     return true;
 }
 
-void ProxyController::refresh()
+void ProxyController::refresh(bool foreground)
 {
     if (!canEdit() || options_.feeds.isEmpty()) {
         reload();
@@ -495,7 +496,7 @@ void ProxyController::refresh()
         if (!stop.stop_requested()) settings.save(sourceFile(path));
         return Snapshot{lock, catalog.entries(), stale ? tr("%1 unavailable lists. Kept the last valid entries.").arg(stale)
                                                         : tr("Proxy lists updated.")};
-    }, tr("Could not update the proxy lists."));
+    }, tr("Could not update the proxy lists."), foreground);
 }
 
 bool ProxyController::saveAdvanced(int minutes, int seconds, int blockSeconds, bool randomize, bool rotate)
@@ -1208,15 +1209,20 @@ void ProxyController::requestShutdown()
     cancelTest();
 }
 
-void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QString errorMessage)
+void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QString errorMessage, bool foreground)
 {
     if (!canReload()) {
         return;
     }
     busy_ = true;
     stop_ = core::StopSource{};
+    AppClipboard::Request work;
+    if (foreground) {
+        work = AppClipboard::beginWork(QCoreApplication::translate("Main", "Reading…"));
+        work->ownedJob = stop_;
+    }
     emit busyChanged();
-    storage_.start(QRunnable::create([this, initial = !entries_, task = std::move(task), token = stop_.get_token(),
+    storage_.start(QRunnable::create([this, work, initial = !entries_, task = std::move(task), token = stop_.get_token(),
                                       errorMessage = std::move(errorMessage)]() mutable {
         std::optional<Snapshot> result;
         try {
@@ -1244,7 +1250,12 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
             result.reset();
             // Report the requested operation rather than any provider or filesystem input.
         }
-        QMetaObject::invokeMethod(this, [this, result = std::move(result), errorMessage = std::move(errorMessage)]() mutable {
+        QMetaObject::invokeMethod(this, [this, work, result = std::move(result), errorMessage = std::move(errorMessage)]() mutable {
+            if (work && work->stop.stop_requested()) {
+                busy_ = false;
+                emit busyChanged();
+                return;
+            }
             if (result) {
                 lock_ = std::move(result->lock);
                 options_ = std::move(result->options);

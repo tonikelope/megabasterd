@@ -294,6 +294,83 @@ ApplicationWindow {
         dark: window.dark
     }
 
+    // One foreground operation, even when a selection crosses accounts and
+    // storage backends. Phase changes must not restart the delay or the popup.
+    Dialog {
+        id: workDialog
+        objectName: "foregroundWork"
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        z: 900
+        width: Math.min(390 * window.interfaceScale, parent.width - 36)
+        padding: 20
+        modal: true
+        focus: true
+        closePolicy: Popup.NoAutoClose
+        background: Rectangle { radius: 14; color: theme.surface; border.color: theme.line }
+        readonly property string operation: window.closingAfterWork || exitPrompt.visible ? "" :
+            window.preferences.workLabel.length ? "job" :
+            downloadEditor.dlc.busy ? "dlc" : window.publicFolderController.busy ? "folder" : ""
+        readonly property bool waiting: operation.length > 0
+        property bool cancelling: false
+        onOperationChanged: cancelling = false
+        onWaitingChanged: {
+            if (waiting) workDelay.restart()
+            else {
+                workDelay.stop()
+                close()
+            }
+        }
+        Timer {
+            id: workDelay
+            interval: 300
+            onTriggered: if (workDialog.waiting) workDialog.open()
+        }
+        function cancelCurrent() {
+            if (cancelling || !waiting) return
+            cancelling = true
+            switch (operation) {
+            case "job":
+                window.preferences.cancelWork()
+                cancelling = false
+                break
+            case "dlc": downloadEditor.dlc.cancel(); break
+            case "folder": window.publicFolderController.cancel(); break
+            }
+        }
+        Shortcut {
+            enabled: workDialog.visible && !exitPrompt.visible
+            sequences: [ StandardKey.Cancel ]
+            onActivated: workDialog.cancelCurrent()
+        }
+        contentItem: ColumnLayout {
+            spacing: 16
+            Label {
+                Layout.fillWidth: true
+                color: theme.text
+                font.weight: Font.DemiBold
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                text: workDialog.operation === "job" ? window.preferences.workLabel :
+                    workDialog.operation === "folder" ? qsTranslate("PublicFolderPage", "Reading folder…") :
+                    qsTr("Reading…")
+            }
+            ProgressBar {
+                objectName: "foregroundProgress"
+                Layout.fillWidth: true
+                indeterminate: workDialog.visible
+            }
+            AppButton {
+                objectName: "cancelForegroundWork"
+                Layout.alignment: Qt.AlignRight
+                colors: theme
+                text: qsTr("Cancel")
+                enabled: !workDialog.cancelling
+                onClicked: workDialog.cancelCurrent()
+            }
+        }
+    }
+
     Label {
         id: copyNotice
         objectName: "copyNotice"
@@ -1219,7 +1296,7 @@ ApplicationWindow {
         closePolicy: downloadEditor.dlc.busy ? Popup.NoAutoClose : Popup.CloseOnEscape
         Shortcut {
             sequence: "Escape"
-            enabled: downloadEditor.visible && downloadEditor.dlc.busy
+            enabled: downloadEditor.visible && downloadEditor.dlc.busy && !workDialog.visible
             onActivated: downloadEditor.dlc.cancel()
         }
         font.family: window.font.family

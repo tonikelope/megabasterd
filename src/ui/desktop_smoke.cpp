@@ -1340,7 +1340,13 @@ struct AccountTest {
             ++account.revision_;
             account.busy_ = true;
             emit account.stateChanged();
-            QTimer::singleShot(0, &account, [&account, fresh] {
+            account.stop_ = core::StopSource{};
+            QTimer::singleShot(account.property("fixtureLoginDelay").toInt(), &account, [&account, fresh] {
+                if (account.stop_.stop_requested()) {
+                    account.busy_ = false;
+                    emit account.stateChanged();
+                    return;
+                }
                 account.busy_ = false;
                 account.signedIn_ = true;
                 account.mfaRequired_ = false;
@@ -1366,8 +1372,9 @@ struct AccountTest {
             });
         };
     }
-    static void uploadLookup(AccountController& account, bool renamed = false) {
-        account.uploadedTargetFixture_ = [renamed](quint64 identity, quint64 node) -> std::optional<mega_service::LinkTarget> {
+    static void uploadLookup(AccountController& account, bool renamed = false, int delay = 0) {
+        account.uploadedTargetFixture_ = [renamed, delay](quint64 identity, quint64 node) -> std::optional<mega_service::LinkTarget> {
+            if (delay) QThread::msleep(delay);
             if (identity != 42 || (node != 111 && node != 112)) return {};
             mega_service::LinkTarget target{1, node, renamed ? "renamed.zip" : "test.zip", {}};
             if (node == 111) target.publicHandle = 45;
@@ -7756,7 +7763,74 @@ int main(int argc, char* argv[])
                 if (!retrieve(111) || !child->signedIn() || notice->property("text").toString() != "Public link copied." ||
                     QGuiApplication::clipboard()->text() != "https://example.test/fixture-only")
                     return fail("Copying a saved upload did not log in and copy in place");
+                auto* activity = window->findChild<QObject*>("foregroundWork");
+                auto* bar = window->findChild<QQuickItem*>("foregroundProgress");
+                auto* cancel = window->findChild<QObject*>("cancelForegroundWork");
+                if (!activity || !bar || !cancel || activity->property("visible").toBool())
+                    return fail("Fast history copy flashed progress");
+                const auto pump = [](int ms) {
+                    QEventLoop loop;
+                    QTimer::singleShot(ms, &loop, &QEventLoop::quit);
+                    loop.exec();
+                };
                 QGuiApplication::clipboard()->setText("unchanged");
+                // Stop only a login that this copy initiated. A login already in
+                // progress belongs to its original caller and must survive.
+                for (bool shared : {false, true}) {
+                    AccountTest::cachedLogin(*child, 2, cached, cached);
+                    child->setProperty("fixtureLoginDelay", 650);
+                    if (shared) child->signInImported({});
+                    if (!QMetaObject::invokeMethod(copy, "triggered")) return fail("Cannot start login copy");
+                    pump(420);
+                    if (!bar->isVisible() || preferences.workLabel() != AccountController::tr("Working with MEGA…") ||
+                        !QMetaObject::invokeMethod(cancel, "clicked")) return fail("Login has no cancellable progress");
+                    pump(350);
+                    if (child->busy() || child->signedIn() != shared || bar->isVisible() ||
+                        QGuiApplication::clipboard()->text() != "unchanged") return fail("Wrong login cancelled");
+                }
+                child->setProperty("fixtureLoginDelay", 0);
+                AccountTest::uploadLookup(*child, false, 700);
+                if (!QMetaObject::invokeMethod(copy, "triggered")) return fail("Cannot start slow history copy");
+                pump(450);
+                if (!activity->property("visible").toBool() || !bar->property("indeterminate").toBool() ||
+                    !QMetaObject::invokeMethod(cancel, "clicked")) return fail("Slow history copy has no cancelable progress");
+                pump(450);
+                if (activity->property("visible").toBool() || QGuiApplication::clipboard()->text() != "unchanged" ||
+                    !child->signedIn() || missing->property("visible").toBool())
+                    return fail("Cancelled history copy delivered a stale result");
+                {
+                    TransferController batchModel(std::filesystem::path(directory.filePath("progress.sqlite").toStdU16String()));
+                    if (!waitForIdle(batchModel)) return fail("Cannot open history for progress test");
+                    const auto handle = QString::fromStdString(MegaAccountSession::encodeNodeHandle(111));
+                    for (int i = 0; i < 12; ++i)
+                        batchModel.recordUpload("test.zip", 700, true, false, 1, {}, {}, {},
+                            {"Source/test.zip", "/test.zip", "user002@example.test", handle, 700, 42});
+                    if (!waitForIdle(batchModel)) return fail("Cannot seed progress test");
+                    const auto ids = batchModel.selectableHistoryIds();
+                    if (ids.size() != 12) return fail("Missing progress rows");
+                    int openings = 0;
+                    QObject::connect(bar, &QQuickItem::visibleChanged, &batchModel, [&] {
+                        if (bar->isVisible()) ++openings;
+                    });
+                    AccountTest::uploadLookup(*child, false, 65);
+                    const auto sessions = window->property("sessions").toList();
+                    batchModel.copyHistorySelection(ids, &accountBook, sessions);
+                    pump(450);
+                    if (openings != 1 || !bar->isVisible() || !QMetaObject::invokeMethod(cancel, "clicked"))
+                        return fail("History batch did not expose a single Cancel action");
+                    pump(450);
+                    if (bar->isVisible() || openings != 1 || QGuiApplication::clipboard()->text() != "unchanged")
+                        return fail("Cancelled batch resumed or copied partial results");
+                    batchModel.copyHistorySelection(ids, &accountBook, sessions);
+                    QElapsedTimer clock;
+                    clock.start();
+                    while (clock.elapsed() < 4000 && QGuiApplication::clipboard()->text() == "unchanged") pump(15);
+                    pump(100);
+                    if (openings != 2 || bar->isVisible() || QGuiApplication::clipboard()->text().count("fixture-only") != 12)
+                        return fail("Batch retry lost rows or reopened progress per row");
+                    QGuiApplication::clipboard()->setText("unchanged");
+                }
+                AccountTest::uploadLookup(*child);
                 if (!retrieve(112) || !publish->property("visible").toBool() || !QMetaObject::invokeMethod(publish, "reject") ||
                     QGuiApplication::clipboard()->text() != "unchanged") return fail("Copy silently published a private upload");
                 {

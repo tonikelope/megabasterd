@@ -125,7 +125,7 @@ public:
     bool restoreSettings(ProxySources options);
     bool restoreDefaults();
     bool saveSwitch(bool ProxySources::*field, bool enabled);
-    Q_INVOKABLE void refresh();
+    Q_INVOKABLE void refresh(bool foreground = false);
     Q_INVOKABLE void importFile(const QUrl& localFile);
     Q_INVOKABLE void reload();
     QAbstractItemModel* displayList() { return &display_; }
@@ -166,7 +166,7 @@ private:
         ProxySources options{};
     };
 
-    void schedule(std::function<Snapshot(core::StopToken)> task, QString errorMessage);
+    void schedule(std::function<Snapshot(core::StopToken)> task, QString errorMessage, bool foreground = false);
     void setMessage(QString message);
 
     std::filesystem::path path_;

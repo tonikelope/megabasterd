@@ -86,6 +86,7 @@ class DesktopPreferences final : public QObject
     Q_PROPERTY(QUrl watchUrl READ watchUrl NOTIFY watchChanged)
     Q_PROPERTY(QString watchError READ watchError NOTIFY watchErrorChanged)
     Q_PROPERTY(bool trustRecoveryGroup READ trustRecoveryGroup WRITE setTrustRecoveryGroup NOTIFY trustRecoveryGroupChanged)
+    Q_PROPERTY(QString workLabel READ workLabel NOTIFY workChanged)
     Q_PROPERTY(bool clipboardEnabled READ clipboardEnabled WRITE setClipboardEnabled NOTIFY clipboardEnabledChanged)
     Q_PROPERTY(int detectedCount READ detectedCount NOTIFY detectedChanged)
     Q_PROPERTY(bool trayAvailable READ trayAvailable NOTIFY trayAvailableChanged)
@@ -163,6 +164,8 @@ public:
     Q_INVOKABLE bool setWatchFolder(const QUrl& folder);
     bool trustRecoveryGroup() const;
     void setTrustRecoveryGroup(bool enabled);
+    QString workLabel() const;
+    Q_INVOKABLE void cancelWork();
     bool clipboardEnabled() const { return clipboardEnabled_; }
     int detectedCount() const { return static_cast<int>(detected_.size()); }
     void setClipboardEnabled(bool enabled);
@@ -272,6 +275,7 @@ signals:
     void copyNotificationsChanged();
     void transferNotificationsChanged();
     void trayEnabledChanged(bool enabled);
+    void workChanged();
     void copied(const QString& feedback);
     void trayAvailableChanged();
 
