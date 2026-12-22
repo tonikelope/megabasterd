@@ -898,11 +898,32 @@ struct AccountTest {
             };
             if (tick(0s, 50000) || tick(250ms, 50250) != 1000) return false;
             const auto peak = tick(500ms, 52250, 9000000);
-            if (peak < 4500 || peak >= 5100 || tick(1s, 52250) != peak ||
+            if (peak < 2200 || peak > 2300 || tick(1500ms, 52250) != peak ||
                 tick(2s, 52250) >= peak / 10 || tick(3500ms, 52250) || tick(7s, 54000, 1750) != 1750 ||
                 tick(8s, 56000, 2000, true) || tick(9s, 56000, 2000) ||
                 tick(10s, 57000, 1000) != 1000 || tick(11s, 100, 1000) ||
                 tick(12s, 200000, 90000)) return false;
+            // Alternate 1 and 9 kB/s around 5 kB/s, then sustain 10 kB/s.
+            // Check the live filter, not just its first response to a spike.
+            TransferMeter burst;
+            qint64 delivered = 1;
+            burst.update({delivered, 200000, 5000});
+            if (burst.display(now, burst.sample(), false) != 5000) return false;
+            qint64 low = 5000, high = 5000, rate = 0;
+            for (int step = 1; step <= 52; ++step) {
+                delivered += step > 40 ? 2500 : (step % 2 ? 250 : 2250);
+                burst.update({delivered, 200000, 999999});
+                rate = burst.display(now + step * 250ms, burst.sample(), false);
+                if (step > 20 && step <= 40) {
+                    low = std::min(low, rate);
+                    high = std::max(high, rate);
+                }
+            }
+            if (low < 4550 || high > 5450 || rate < 9500 || rate > 10000 ||
+                burst.display(now + 14s, burst.sample(), false) != rate ||
+                burst.display(now + 15s, burst.sample(), false) >= rate / 10 ||
+                burst.display(now + 16s, burst.sample(), false)) return false;
+            qInfo() << "Displayed speed for alternating 1/9 kB/s:" << low << high << "after 3s at 10 kB/s:" << rate;
             TransferMeter slowRoute;
             mega_service::DownloadReconnect feed;
             Request route{&feed};

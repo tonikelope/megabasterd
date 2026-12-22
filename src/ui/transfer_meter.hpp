@@ -41,13 +41,19 @@ public:
             reset(payload);
             return 0;
         }
-        // About half of a change is visible on the first 250 ms tick.
-        constexpr double damping = 0.35;
+        // Filter bursty callbacks once per file. Totals sum these displayed
+        // rates directly, so pausing a row removes its contribution at once.
+        // At 250 ms this admits 18% of a step, reaching 91% after 3 seconds.
+        constexpr double damping = 1.25;
+        constexpr double idleGrace = 1.0;
+        constexpr double idleDecay = 0.4;
         const double seconds = std::chrono::duration<double>(now - last_).count();
         if (bytes == previous_) {
             if (seconds >= 3) average_ = 0;
             if (average_ == 0) return 0;
-            return std::llround(average_ * std::exp(-std::max(0.0, seconds - 0.5) / damping));
+            // Some providers report only once a second. Avoid a sawtooth
+            // between reports, but fade faster than the live rate on stalls.
+            return std::llround(average_ * std::exp(-std::max(0.0, seconds - idleGrace) / idleDecay));
         }
         if (previous_ < 0 || last_ == Clock::time_point{} || seconds >= 3 || (average_ == 0 && hint > 0)) {
             // Resumed bytes (including a restored MegaCrypter prefix) carry
