@@ -1033,6 +1033,7 @@ void AccountController::prepareBatch(const QList<QUrl>& files, bool shareAfterUp
     }
     const auto preview = queue_->selectedSources() == 1 && queue_->selectionFiles_ == files
         ? queue_->video_ : video::Metadata{};
+    const auto reports = queue_->selectionFiles_ == files ? queue_->reports_ : video::Reports{};
     std::optional<UploadSelection> inspected;
     if (queue_->request_.selection) inspected = *queue_->request_.selection;
     else if (queue_->selection_ && queue_->selectionFiles_ == files) {
@@ -1056,12 +1057,12 @@ void AccountController::prepareBatch(const QList<QUrl>& files, bool shareAfterUp
     // Never queue a directory walk behind the SDK transfer it is meant to follow.
     queue_->planner_.start([guard = QPointer<AccountController>(this), queue = queue_, batch, savedRequest,
         planner = std::move(planner), paths = std::move(paths), inspected = std::move(inspected),
-        directory = std::move(directory), preview, includeMetadata, stop = planningStop_.get_token()]() mutable {
+        directory = std::move(directory), preview, reports, includeMetadata, stop = planningStop_.get_token()]() mutable {
         try {
             if (savedRequest.valid()) static_cast<void>(savedRequest.get());
             if (!inspected) inspected = inspectUploads(paths, stop);
             batch->plan = planner(std::move(*inspected), stop, directory, batch->progress);
-            video::addReports(batch->plan, preview, stop, includeMetadata);
+            video::addReports(batch->plan, preview, stop, includeMetadata, reports);
             if (!batch->split)
                 batch->pending = cleanup::prepare(batch->plan, false, false, batch->removeUploaded, stop);
         } catch (const std::exception&) { batch->plan = {PlanError::unreadable}; }

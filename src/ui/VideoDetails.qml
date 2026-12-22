@@ -12,7 +12,7 @@ RowLayout {
     spacing: 10
     onVisibleChanged: if (!visible) viewer.close()
 
-    VideoBadges { labels: details.queue.videoLabels }
+    Item { Layout.fillWidth: true }
     AppButton {
         objectName: "videoDetails"
         colors: details.colors

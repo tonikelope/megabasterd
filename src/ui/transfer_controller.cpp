@@ -2681,6 +2681,20 @@ void TransferController::restoreHistory()
                         retries.complete = false;
                     }
                 }
+                // Earlier versions kept some cancelled video reports only in the encrypted retry.
+                const auto restoreLabels = [&](auto& entries) {
+                    for (auto& entry : entries) {
+                        if (!entry.uploadTarget || !entry.uploadTarget->videoLabels.empty() ||
+                            entry.outcome == persistence::Outcome::completed) continue;
+                        const auto it = retries.records.find(entry.transferId);
+                        if (it == retries.records.end() || !it->second->file.video ||
+                            LinkAccount::key(it->second->identity).toStdString() != entry.uploadTarget->ownerKey ||
+                            video::uploadName(it->second->file).toStdString() != entry.fileName) continue;
+                        entry.uploadTarget->videoLabels = it->second->file.video->labels;
+                    }
+                };
+                restoreLabels(visible);
+                restoreLabels(history.entries);
                 waits = store.loadWaits(QDateTime::currentMSecsSinceEpoch());
                 lock = std::move(candidate);
                 success = true;
@@ -2835,12 +2849,13 @@ void TransferController::recordUpload(QString name, qint64 bytes, bool complete,
     if (!complete && summary.bytes > 0) entry.bytes = summary.bytes;
     entry.direction = persistence::Direction::upload;
     if (summary.folder || (retry && !retry->file.tree.empty())) entry.origin = persistence::DownloadOrigin::folder;
+    if (!summary.video && retry) summary.video = retry->file.video;
     const auto identity = summary.identity ? summary.identity : link.identity;
     if (identity || !summary.account.isEmpty()) {
         entry.uploadTarget = persistence::UploadTarget{
             identity ? LinkAccount::key(identity).toStdString() : std::string{},
             complete ? summary.handle.toStdString() : std::string{}, summary.account.toStdString(),
-            complete && summary.video && !summary.folder ? summary.video->labels : std::string{}};
+            summary.video && !summary.folder ? summary.video->labels : std::string{}};
     }
     const auto row = rowCount();
     beginInsertRows({}, row, row);

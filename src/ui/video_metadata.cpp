@@ -183,7 +183,7 @@ QString reportText(const mega_service::UploadVideoInfo& video)
     return QString::fromUtf8(qUncompress(reinterpret_cast<const uchar*>(bytes.data()), static_cast<int>(bytes.size())));
 }
 
-void addReports(mega_service::UploadPlan& plan, const Metadata& preview, core::StopToken stop, bool createText)
+void addReports(mega_service::UploadPlan& plan, const Metadata& preview, core::StopToken stop, bool createText, const Reports& cached)
 {
     using namespace mega_service;
     if (plan.error != PlanError::none || plan.items.empty()) return;
@@ -194,6 +194,7 @@ void addReports(mega_service::UploadPlan& plan, const Metadata& preview, core::S
     for (auto& item : plan.items) {
         if (item.remote || !item.tree.empty() || !item.generatedText.empty()) continue;
         if (selectedVideo) item.video = selectedVideo;
+        else if (auto info = cached.value(QString::fromStdU16String(item.source.u16string()))) item.video = std::move(info);
         else if (!createText && item.part.count > 1 && !stop.stop_requested()) {
             auto [entry, first] = videos.try_emplace(item.source);
             if (first) entry->second = snapshot(read(QString::fromStdU16String(item.source.u16string()), stop));
@@ -236,7 +237,8 @@ void addReports(mega_service::UploadPlan& plan, const Metadata& preview, core::S
             }
             continue;
         }
-        const auto info = preview.text.isEmpty() ? read(path, stop) : preview;
+        const auto info = !preview.text.isEmpty() ? preview : original.video
+            ? Metadata{{}, reportText(original.video), {}} : read(path, stop);
         if (!original.video) original.video = snapshot(info);
         videos[original.source] = original.video;
         const auto& content = info.text;

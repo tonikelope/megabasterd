@@ -367,8 +367,8 @@ int main(int argc, char* argv[])
                 !root->findChild<QObject*>(QStringLiteral("downloadEditor")) ||
                 !root->findChild<QObject*>(QStringLiteral("publicFileLink")) ||
                 !root->findChild<QObject*>(QStringLiteral("chooseUploadFiles")) ||
-                !root->findChild<QObject*>(QStringLiteral("reviewUploadFiles")) ||
-                !root->findChild<QObject*>(QStringLiteral("uploadReviewDialog")) ||
+                !root->findChild<QObject*>(QStringLiteral("allUploadEntries")) ||
+                !root->findChild<QObject*>(QStringLiteral("draftUploadTree")) ||
                 !root->findChild<QObject*>(QStringLiteral("uploadRootName")) ||
                 !root->findChild<QObject*>(QStringLiteral("requireSmartProxy")) ||
                 !root->findChild<QObject*>(QStringLiteral("exitAfterTransfers")) ||
@@ -403,7 +403,7 @@ int main(int argc, char* argv[])
                 return queue && queue->property("multipleSlots").toString() == QCoreApplication::translate("QueueView", "%1 slots")
                     && matches(QStringLiteral("globalDownloadSpeed"), transfers.downloadSpeed())
                     && matches(QStringLiteral("globalUploadSpeed"), transfers.speedText(uploads->uploadRate()))
-                    && matches(QStringLiteral("uploadReviewSummary"), uploads->review()->summary());
+                    && matches(QStringLiteral("uploadSelectionSummary"), uploads->selectionText());
             };
             const auto initialIndex = preferences.languageIndex();
             const auto switchTo = code == "en" ? QStringLiteral("es") : QStringLiteral("en");

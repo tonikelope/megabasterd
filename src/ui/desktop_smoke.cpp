@@ -1275,7 +1275,10 @@ struct AccountTest {
         }
         if (!source.isEmpty()) {
             auto fixture = mega_service::prepareUploads(mega_service::inspectUploads({std::filesystem::path{source.toStdU16String()}}), false);
-            if (fixture.items.size() == 1) files.front() = std::move(fixture.items.front());
+            if (fixture.items.size() == 1) {
+                files.front() = std::move(fixture.items.front());
+                files.front().video = video::snapshot({{"2160p", "HDR10"}, "fixture", {}});
+            }
         }
         account.uploadQueue()->suspend(true);
         account.uploadQueue()->enqueue(std::move(files), {&account});
@@ -8334,6 +8337,33 @@ int main(int argc, char* argv[])
                 // A plain history row has no email, source path or public URL on disk.
                 // Resolve the link by its exact account and node, even after clearing history.
                 using namespace mb2::persistence;
+                {
+                    const auto db = std::filesystem::path(directory.filePath("unfinished-video.sqlite").toStdU16String());
+                    const QStringList tags{"2160p", "HDR10"};
+                    const auto check = [&](TransferController& transfers) {
+                        auto* model = transfers.history();
+                        if (!waitForIdle(transfers) || model->rowCount() != 2) return false;
+                        for (int i = 0; i != 2; ++i) {
+                            const auto target = model->index(i, 0).data(model->roleNames().key("uploadDestination")).toMap();
+                            if (target.value("videoLabels").toStringList() != tags ||
+                                !target.value("node").toString().isEmpty()) return false;
+                        }
+                        return true;
+                    };
+                    {
+                        TransferController live(db);
+                        if (!waitForIdle(live)) return fail("Cannot open unfinished result history");
+                        for (bool cancelled : {true, false})
+                            live.recordUpload(cancelled ? "cancel.mkv" : "fail.mkv", 0, false, cancelled, 1, {}, {}, {},
+                                {"", "", "user@example.test", "", 700, 42,
+                                 mb2::desktop::video::snapshot({tags, "test", {}})});
+                        if (!check(live)) return fail("Lost live cancelled or failed video badges");
+                        live.dismissFinished(2, 2);
+                        if (!waitForIdle(live)) return fail("Cannot dismiss cancelled upload");
+                    }
+                    TransferController restored(db);
+                    if (!check(restored)) return fail("Lost cancelled or failed video badges after restart");
+                }
                 const auto path = std::filesystem::path(directory.filePath("link-after-restart.sqlite").toStdU16String());
                 const auto savedNode = MegaAccountSession::encodeNodeHandle(111);
                 const auto ownerKey = LinkAccount::key(42).toStdString();
@@ -9226,7 +9256,7 @@ int main(int argc, char* argv[])
                 window->setProperty("page", 0);
                 mb2::desktop::AccountTest::setExample(account, true, 1);
                 preferences.setFreezeUploads(true);
-                QFile cleanupSource(directory.filePath("Backup-1.zip"));
+                QFile cleanupSource(directory.filePath("Movie.mkv"));
                 if (!cleanupSource.open(QIODevice::NewOnly | QIODevice::WriteOnly) || !cleanupSource.resize(1048576))
                     return fail("Could not create disposable upload");
                 cleanupSource.close();
@@ -9267,6 +9297,7 @@ int main(int argc, char* argv[])
                 };
                 auto* uploadJobs = account.uploadQueue();
                 if (account.uploading() || !uploadJobs->hasFrozen() || uploadJobs->count() != 4 ||
+                    !visibleChild(visibleChild, quickWindow->contentItem(), "pendingVideoBadges0") ||
                     !quickWindow->grabWindow().save(output.filePath("frozen-uploads-spanish.png")))
                     return fail("New uploads escaped the initial hold");
                 {
@@ -9338,7 +9369,8 @@ int main(int argc, char* argv[])
                 QCoreApplication::processEvents();
                 const auto badge = visibleChild(visibleChild, quickWindow->contentItem(), "uploadDeletionTag");
                 const auto speed = visibleChild(visibleChild, quickWindow->contentItem(), "transferSpeed");
-                if (!badge || badge->property("text").toString() != "Se borrará al terminar" ||
+                if (!visibleChild(visibleChild, quickWindow->contentItem(), "activeVideoBadges") ||
+                    !badge || badge->property("text").toString() != "Se borrará al terminar" ||
                     !speed || speed->property("text").toString() != controller.speedText(1048576) ||
                     !quickWindow->grabWindow().save(output.filePath("upload-cleanup-spanish.png")))
                     return fail("Deletion badge or per-upload speed missing");
@@ -9654,31 +9686,29 @@ int main(int argc, char* argv[])
                         return clicked;
                     };
                     auto* review = queue->review();
-                    if (!mouse("reviewUploadFiles")) return fail("Cannot open folder review");
                     auto* name = control("uploadRootName");
-                    if (!name || name->property("placeholderText").toString() != "Fotos" ||
-                        !name->setProperty("text", "invalid/name") || !control("applyUploadReview") ||
-                        control("applyUploadReview")->isEnabled() ||
-                        !name->setProperty("text", QStringLiteral("Vacaciones 2026")) ||
-                        !control("applyUploadReview")->isEnabled()) return fail("Cannot name the folder on MEGA");
+                    auto* tree = control("draftUploadTree");
+                    auto* start = control("startUpload");
+                    if (!name || !tree || !start || name->property("placeholderText").toString() != "Fotos")
+                        return fail("Missing inline folder name, tree or submit button");
+                    if (!name->setProperty("text", "invalid/name") || start->isEnabled())
+                        return fail("Invalid folder name was accepted");
+                    if (!name->setProperty("text", QStringLiteral("Madrid")) || queue->remoteRoot() != "Madrid")
+                        return fail("Cannot name the folder on MEGA");
                     if (review->rowCount() != 4 || !review->all() ||
-                        review->index(2).data().toString() != "Costa.jpg" || !mouse("uploadnodeCheck2") ||
-                        review->all() || !review->summary().contains("7") || !control("uploadnodeCheck0") ||
-                        control("uploadnodeCheck0")->property("checkState").toInt() != Qt::PartiallyChecked ||
+                        review->index(2).data().toString() != "Costa.jpg" || !mouse("draftnodeCheck2") || !inspected() ||
+                        review->all() || !review->summary().contains("7") || !control("draftnodeCheck0") ||
+                        control("draftnodeCheck0")->property("checkState").toInt() != Qt::PartiallyChecked ||
                         !quickWindow->grabWindow().save(output.filePath("upload-review-spanish.png")))
-                        return fail("Review did not show a partial folder after excluding a file");
-                    if (!mouse("uploadexpandBranch0") || review->rowCount() != 1 || !review->summary().contains("7") ||
-                        !mouse("uploadexpandBranch0") || review->rowCount() != 4 ||
-                        !mouse("allUploadEntries") || !review->all() ||
-                        !mouse("allUploadEntries") || review->any() || !control("applyUploadReview") ||
-                        control("applyUploadReview")->isEnabled() ||
-                        !mouse("uploadnodeCheck3", Qt::RightButton) || !mouse("uploadkeepBranch") ||
-                        !review->summary().contains("7") || !mouse("cancelUploadReview") ||
-                        !queue->selectionText().contains("14"))
-                        return fail("Folder review did not preserve the original selection on cancel");
-                    if (!mouse("reviewUploadFiles") || !review->all() || !name->property("text").toString().isEmpty() ||
-                        !name->setProperty("text", "Madrid") || !mouse("uploadnodeCheck2") ||
-                        !mouse("applyUploadReview") || !inspected() || !queue->selectionText().contains("7") ||
+                        return fail("Inline review did not show a partial folder after excluding a file");
+                    if (!mouse("draftexpandBranch0") || review->rowCount() != 1 || !review->summary().contains("7") ||
+                        !mouse("draftexpandBranch0") || review->rowCount() != 4 ||
+                        !mouse("allUploadEntries") || !inspected() || !review->all() ||
+                        !mouse("allUploadEntries") || review->any() || start->isEnabled() ||
+                        !mouse("draftnodeCheck3", Qt::RightButton) || !mouse("draftkeepBranch") || !inspected() ||
+                        !review->summary().contains("7") || !mouse("allUploadEntries") || !inspected() || !review->all())
+                        return fail("Inline select all or keep branch failed");
+                    if (!mouse("draftnodeCheck2") || !inspected() || !queue->selectionText().contains("7") ||
                         !distribute->property("checked").toBool() || !allocation->property("checked").toBool() ||
                         folderRemoval->property("visible").toBool() || folderRemoval->property("checked").toBool() ||
                         !queue->parkReview())
@@ -9725,6 +9755,71 @@ int main(int argc, char* argv[])
                 {
                     const auto movie = writeContainer(directory);
                     const QStringList expectedLabels{"1080p", "HDR10"};
+                    const auto plain = writeVideo(directory);
+                    const auto plainTags = mb2::desktop::video::read(plain, {}).labels;
+                    QVariant batchInput = QVariantList{QUrl::fromLocalFile(movie), QUrl::fromLocalFile(plain)};
+                    if (plainTags.isEmpty() || plainTags == expectedLabels ||
+                        !QMetaObject::invokeMethod(batch, "showFiles", Q_ARG(QVariant, batchInput)) || !inspected())
+                        return fail("Cannot prepare two different videos");
+                    auto* model = queue->review();
+                    const auto correctBadges = [&] {
+                        if (model->rowCount() != 2) return false;
+                        for (int i = 0; i != 2; ++i) {
+                            const auto expected = model->index(i).data().toString() == QFileInfo(movie).fileName() ? expectedLabels : plainTags;
+                            auto* badge = visibleChild(visibleChild, quickWindow->contentItem(), "draftVideoLabels" + QString::number(i));
+                            if (!badge || badge->property("labels").toStringList() != expected) return false;
+                        }
+                        return true;
+                    };
+                    QElapsedTimer multi;
+                    multi.start();
+                    while (!correctBadges() && multi.elapsed() < 6000) settle();
+                    if (!correctBadges()) return fail("Multi-video labels are missing or attached to the wrong file");
+                    auto* tree = window->findChild<QQuickItem*>("draftUploadTree");
+                    if (!tree) return fail("Missing inline upload tree");
+                    if (!quickWindow->grabWindow().save(output.filePath("two-video-badges.png")))
+                        return fail("Cannot capture two videos");
+                    QVariantList scrollInputs;
+                    for (int i = 0; i < 5; ++i) {
+                        QFile extraInput(directory.filePath(QStringLiteral("Extra%1.txt").arg(i)));
+                        if (!extraInput.open(QIODevice::NewOnly | QIODevice::WriteOnly) || extraInput.write("sample") != 6) return fail("Scroll fixture");
+                        scrollInputs.push_back(QUrl::fromLocalFile(extraInput.fileName()));
+                    }
+                    QVariant moreFiles = scrollInputs;
+                    if (!QMetaObject::invokeMethod(batch, "showFiles", Q_ARG(QVariant, moreFiles)) || !inspected() ||
+                        model->rowCount() != 7) return fail("Appending to a video selection failed");
+                    batch->setProperty("userHeight", 540);
+                    settle();
+                    const auto smallHeight = tree->height();
+                    auto* scroll = tree->findChild<QQuickItem*>("draftTreeScroll");
+                    if (!scroll || !scroll->isVisible() || tree->property("contentHeight").toReal() <= smallHeight ||
+                        !QMetaObject::invokeMethod(tree, "positionViewAtEnd")) return fail("No upload tree scrolling");
+                    settle();
+                    if (tree->property("contentY").toReal() <= tree->property("originY").toReal())
+                        return fail("Cannot reach bottom of upload tree");
+                    batch->setProperty("userHeight", 1200);
+                    settle();
+                    if (tree->height() <= smallHeight || scroll->isVisible() ||
+                        !quickWindow->grabWindow().save(output.filePath("upload-multi-video.png")))
+                        return fail("Upload tree did not grow with the dialog");
+                    batch->setProperty("userHeight", 0);
+                    allocation->setProperty("checked", false);
+                    queue->suspend(true);
+                    settle();
+                    if (!startBatch->property("enabled").toBool() || !QMetaObject::invokeMethod(startBatch, "clicked"))
+                        return fail("Cannot submit mixed video selection");
+                    multi.restart();
+                    while (queue->count() < 7 && multi.elapsed() < 5000) settle();
+                    if (queue->count() != 7) return fail("Mixed video selection lost queue items");
+                    for (int i = 6; i >= 0; --i) {
+                        const auto filename = queue->index(i).data().toString();
+                        const auto expected = filename.endsWith(".mkv") ? expectedLabels :
+                                              filename.endsWith(".y4m") ? plainTags : QStringList{};
+                        if (queue->index(i).data(queue->roleNames().key("uploadVideoLabels")).toStringList() != expected ||
+                            !queue->remove(i)) return fail("Preview labels did not reach the correct queue item");
+                    }
+                    queue->suspend(false);
+                    settle();
                     QVariant videoInput = QVariantList{QUrl::fromLocalFile(movie)};
                     auto* details = window->findChild<QObject*>("videoDetails");
                     auto* viewer = window->findChild<QObject*>("videoDialog");
@@ -10427,8 +10522,9 @@ int main(int argc, char* argv[])
                     {7, 103, std::make_shared<mb2::platform::Secret>(std::as_bytes(std::span(publicExample)))}, {},
                     {"D:/Viaje/Panorama.jpg", "/Fotografías/Panorama.jpg", "user@example.test", "abcDEF12", 5678231, 1,
                      mb2::desktop::video::snapshot({{}, QStringLiteral("[General]\nVídeo de prueba"), {}})});
-                controller.recordUpload("Guía.pdf", 0, false, true, 4, {}, {}, {},
-                    {"D:/Viaje/Guía.pdf", "/Guía.pdf", "user001@example.test", {}, 3456142});
+                controller.recordUpload("Película.mkv", 0, false, true, 4, {}, {}, {},
+                    {"D:/Viaje/Película.mkv", "/Película.mkv", "user001@example.test", {}, 3456142, 1,
+                     mb2::desktop::video::snapshot({{"2160p", "Dolby Vision"}, "fixture", {}})});
                 const auto uploadFailure = mb2::desktop::AccountController::tr("The source file or folder has changed.");
                 controller.recordUpload("Archivo.zip", 0, false, false, 4, uploadFailure, {}, {},
                     {"D:/Viaje/Archivo.zip", "/Viajes/Archivo.zip", "user002@example.test", {}, 723514159});
@@ -10449,7 +10545,12 @@ int main(int argc, char* argv[])
                     auto* tag = visibleChild(visibleChild, row, "completionTag");
                     const auto historyName = row->property("fileName").toString();
                     const auto label = historyName == "Panorama.jpg" ? QStringLiteral("Subida completada") :
-                        historyName == "Guía.pdf" ? QStringLiteral("Subida cancelada") : QStringLiteral("Error de subida");
+                        historyName == "Película.mkv" ? QStringLiteral("Subida cancelada") : QStringLiteral("Error de subida");
+                    if (historyName == "Película.mkv") {
+                        auto* badges = visibleChild(visibleChild, row, "historyVideoBadges" + suffix);
+                        if (!badges || badges->property("labels").toStringList() != QStringList{"2160p", "Dolby Vision"})
+                            return fail("Cancelled video row did not display its badges");
+                    }
                     if (historyName == "Panorama.jpg") completedSuffix = suffix;
                     if (historyName == "Archivo.zip") failedSuffix = suffix;
                     if (!tag || tag->property("text").toString() != label || tag->property("truncated").toBool() ||

@@ -48,7 +48,7 @@ class UploadQueue final : public QAbstractListModel {
     Q_PROPERTY(int selectedSources READ selectedSources NOTIFY selectionChanged)
     Q_PROPERTY(QString selectedName READ selectedName NOTIFY selectionChanged)
     Q_PROPERTY(bool canNameFolder READ canNameFolder NOTIFY selectionChanged)
-    Q_PROPERTY(QString remoteRoot READ remoteRoot NOTIFY selectionChanged)
+    Q_PROPERTY(QString remoteRoot READ remoteRoot NOTIFY remoteRootChanged)
     Q_PROPERTY(bool foldersSelected READ foldersSelected NOTIFY selectionChanged)
     Q_PROPERTY(bool completeSelection READ completeSelection NOTIFY selectionChanged)
     Q_PROPERTY(bool videoSelected READ videoSelected NOTIFY metadataChanged)
@@ -112,6 +112,7 @@ public:
             (!reviewed_.original || reviewed_.original->sources.size() == 1);
     }
     QString remoteRoot() const { return reviewed_.remoteRoot; }
+    Q_INVOKABLE bool setDraftRoot(const QString& name);
     Q_INVOKABLE bool validFolderName(const QString& name) const;
     Q_INVOKABLE bool applyReview(const QString& name = {});
     Q_INVOKABLE bool parkReview();
@@ -170,6 +171,7 @@ signals:
     void allocationLoginStarted(AccountController* account, QPrivateSignal);
     void selectionChanged();
     void selectionTextChanged();
+    void remoteRootChanged();
     void metadataChanged();
     void changed();
     void throughputChanged();
@@ -219,6 +221,8 @@ private:
     bool inspecting_ = false;
     QString selectionText_;
     video::Metadata video_;
+    video::Reports reports_;
+    qsizetype reportBytes_ = 0;
     bool videoSelected_ = false, folderVideos_ = false;
     QList<QUrl> selectionFiles_;
     std::optional<mega_service::UploadSelection> selection_;

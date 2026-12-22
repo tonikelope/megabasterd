@@ -6,7 +6,7 @@
 
 namespace mb2::desktop {
 namespace {
-enum Role { Name = Qt::UserRole + 1, Size, Folder, Depth, Expanded, Expandable, Check, Selectable };
+enum Role { Name = Qt::UserRole + 1, Size, Folder, Depth, Expanded, Expandable, Check, Selectable, VideoLabels };
 }
 
 int UploadReview::rowCount(const QModelIndex& parent) const
@@ -17,7 +17,7 @@ int UploadReview::rowCount(const QModelIndex& parent) const
 QHash<int, QByteArray> UploadReview::roleNames() const
 {
     return {{Name, "nodeName"}, {Size, "nodeSize"}, {Folder, "isFolder"}, {Depth, "level"},
-            {Expanded, "expanded"}, {Expandable, "expandable"}, {Check, "selection"}, {Selectable, "selectableNode"}};
+            {Expanded, "expanded"}, {Expandable, "expandable"}, {Check, "selection"}, {Selectable, "selectableNode"}, {VideoLabels, "nodeVideoLabels"}};
 }
 
 QVariant UploadReview::data(const QModelIndex& index, int role) const
@@ -27,6 +27,7 @@ QVariant UploadReview::data(const QModelIndex& index, int role) const
     switch (role) {
     case Qt::DisplayRole:
     case Name: return node.name;
+    case VideoLabels: return node.labels;
     case Size: {
         const QLocale locale;
         const auto total = locale.formattedDataSize(node.size);
@@ -123,11 +124,22 @@ void UploadReview::clear()
     emit changed();
 }
 
+void UploadReview::setVideoLabels(int node, QStringList labels)
+{
+    if (node < 0 || node >= nodes_.size() || nodes_.at(node).folder) return;
+    auto& target = nodes_[node];
+    if (labels == target.labels) return;
+    target.labels = std::move(labels);
+    if (target.row >= 0 && target.row < visible_.size() && visible_.at(target.row) == node)
+        emit dataChanged(index(target.row), index(target.row), {VideoLabels});
+}
+
 void UploadReview::rebuild()
 {
     visible_.clear();
     const auto visit = [&](auto& self, const QVector<int>& siblings) -> void {
         for (int i : siblings) {
+            nodes_[i].row = static_cast<int>(visible_.size());
             visible_.push_back(i);
             if (nodes_.at(i).expanded) self(self, nodes_.at(i).children);
         }
@@ -195,6 +207,7 @@ void UploadReview::selectAll(bool include)
     recount();
     emit dataChanged(index(0), index(rowCount() - 1), {Check, Size});
     emit changed();
+    emit edited();
 }
 
 void UploadReview::keepOnly(int row)

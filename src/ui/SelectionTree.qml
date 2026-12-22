@@ -54,10 +54,14 @@ ListView {
     }
 
     boundsBehavior: Flickable.StopAtBounds
-    ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+    ScrollBar.vertical: ScrollBar {
+        objectName: tree.prefix + "TreeScroll"
+        policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+    }
     delegate: Rectangle {
         id: branch
         required property int index
+        required property var model
         required property string nodeName
         required property string nodeSize
         required property bool isFolder
@@ -122,8 +126,15 @@ ListView {
                 symbol: branch.isFolder ? "folder" : "document"
                 ink: branch.isFolder ? tree.colors.download : tree.colors.muted
             }
+            VideoBadges {
+                objectName: tree.prefix + "VideoLabels" + branch.index
+                compact: true
+                labels: tree.prefix === "draft" ? (branch.model.nodeVideoLabels || []) : []
+                visible: labels.length > 0
+            }
             Label {
                 Layout.fillWidth: true
+                Layout.minimumWidth: 0
                 text: branch.nodeName
                 textFormat: Text.PlainText
                 font.weight: branch.isFolder ? Font.DemiBold : Font.Normal

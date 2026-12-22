@@ -363,18 +363,6 @@ ColumnLayout {
         }
     }
 
-    UploadReviewDialog {
-        id: reviewUpload
-        onClosed: if (confirmUpload.visible && queue.selectionReady) queue.beginReview()
-        colors: page.colors
-        queue: confirmUpload.queue
-        onApplyRequested: folderName => {
-            uploadOptions.returning = uploadOptions.draft()
-            if (queue.applyReview(folderName)) close()
-            else uploadOptions.returning = null
-        }
-    }
-
     Dialog {
         id: confirmUpload
         readonly property real panelHeight: Overlay.overlay ? Overlay.overlay.height : 600
@@ -425,6 +413,9 @@ ColumnLayout {
             function onSelectionChanged() {
                 if (confirmUpload.queue.selectionReady && !confirmUpload.queue.importingLinks)
                     confirmUpload.files = Array.from(confirmUpload.queue.draftFiles)
+                if (confirmUpload.queue.selectionReady && confirmUpload.queue.canNameFolder &&
+                        rootName.valid && rootName.text !== confirmUpload.queue.remoteRoot)
+                    rootName.text = confirmUpload.queue.remoteRoot
                 confirmUpload.updateSpace()
             }
         }
@@ -491,12 +482,8 @@ ColumnLayout {
         Connections {
             target: confirmUpload.queue.review
             function onEdited() {
-                if (!confirmUpload.visible || reviewUpload.visible || confirmUpload.queue.inspecting) return
-                if (!confirmUpload.queue.review.any) {
-                    confirmUpload.files = []
-                    confirmUpload.queue.clearSelection()
-                    return
-                }
+                if (!confirmUpload.visible || confirmUpload.queue.inspecting) return
+                if (!confirmUpload.queue.review.any) return
                 uploadOptions.returning = uploadOptions.draft()
                 confirmUpload.queue.editDraft()
             }
@@ -519,7 +506,7 @@ ColumnLayout {
         padding: 18
         onAboutToHide: uploadAccess.reset()
         onClosed: {
-            reviewUpload.close()
+            rootName.clear()
             queue.clearSelection()
             uploadPath.clear()
             files = []
@@ -636,6 +623,7 @@ ColumnLayout {
         contentItem: ColumnLayout {
             spacing: 10
             ScrollView {
+                id: uploadScroll
                 ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 Layout.fillWidth: true
                 Layout.fillHeight: true
@@ -644,6 +632,7 @@ ColumnLayout {
                 ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
                 ColumnLayout {
                     id: body
+                    height: Math.max(implicitHeight, uploadScroll.availableHeight)
                     enabled: !uploadAccess.waiting
                     width: parent.width - 10
                     spacing: 8
@@ -694,6 +683,8 @@ ColumnLayout {
                     }
                     Rectangle {
                         Layout.fillWidth: true
+                        Layout.fillHeight: draftTree.visible
+                        Layout.minimumHeight: implicitHeight
                         implicitHeight: draftTree.visible ? 58 + Math.min(196, Math.max(50, draftTree.contentHeight + 16)) : 72
                         SelectionTree {
                             id: draftTree
@@ -722,27 +713,28 @@ ColumnLayout {
                                 event.accept(Qt.CopyAction)
                             }
                         }
-                        AppButton {
-                            id: reviewFiles
-                            anchors.verticalCenterOffset: draftTree.visible ? (58 - parent.height) / 2 : 0
-                            objectName: "reviewUploadFiles"
-                            visible: confirmUpload.queue.canReview && !confirmUpload.queue.inspecting
-                            anchors.verticalCenter: parent.verticalCenter
+                        AppCheckBox {
+                            id: selectDraft
+                            objectName: "allUploadEntries"
+                            visible: draftTree.visible && (draftTree.count > 1 || confirmUpload.queue.foldersSelected)
+                            enabled: !confirmUpload.queue.inspecting
                             anchors.right: parent.right
                             anchors.rightMargin: 12
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.verticalCenterOffset: (58 - parent.height) / 2
                             colors: page.colors
-                            symbol: "folder"
-                            Accessible.name: qsTr("Review files")
-                            text: parent.width >= 510 ? Accessible.name : ""
-                            width: text.length ? Math.min(implicitWidth, parent.width * 0.39) : 42
-                            ToolTip.visible: hovered || visualFocus
-                            ToolTip.text: Accessible.name
-                            onClicked: reviewUpload.edit()
+                            text: qsTranslate("EditMenu", "Select all")
+                            tristate: true
+                            checkState: confirmUpload.queue.review.all ? Qt.Checked : confirmUpload.queue.review.any ? Qt.PartiallyChecked : Qt.Unchecked
+                            nextCheckState: function() {
+                                confirmUpload.queue.review.selectAll(!confirmUpload.queue.review.all)
+                                return checkState
+                            }
                         }
                         ColumnLayout {
                             anchors.left: parent.left
                             anchors.verticalCenterOffset: draftTree.visible ? (58 - parent.height) / 2 : 0
-                            anchors.right: reviewFiles.visible ? reviewFiles.left : parent.right
+                            anchors.right: selectDraft.visible ? selectDraft.left : parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.margins: 12
                             Label {
@@ -764,13 +756,42 @@ ColumnLayout {
                             Label {
                                 objectName: "uploadSelectionSummary"
                                 Layout.fillWidth: true
-                                text: confirmUpload.queue.selectionText
+                                text: draftTree.visible ? confirmUpload.queue.review.summary : confirmUpload.queue.selectionText
                                 visible: text.length > 0
                                 textFormat: Text.PlainText
                                 elide: Text.ElideRight
                                 color: confirmUpload.queue.selectionReady || confirmUpload.queue.inspecting ? page.colors.muted : page.colors.accent
                             }
                         }
+                    }
+                    RowLayout {
+                        id: rootEditor
+                        visible: confirmUpload.queue.canNameFolder
+                        Layout.fillWidth: true
+                        Label {
+                            id: rootLabel
+                            text: qsTranslate("UploadReviewDialog", "Folder name on MEGA")
+                            color: page.colors.text
+                            Layout.maximumWidth: body.width * 0.46
+                            wrapMode: Text.Wrap
+                        }
+                        AppTextField {
+                            id: rootName
+                            objectName: "uploadRootName"
+                            Layout.fillWidth: true
+                            colors: page.colors
+                            Accessible.name: rootLabel.text
+                            placeholderText: confirmUpload.queue.selectedName
+                            readonly property bool valid: !rootEditor.visible || !text.length || confirmUpload.queue.validFolderName(text)
+                            onTextChanged: if (rootEditor.visible) confirmUpload.queue.setDraftRoot(text)
+                        }
+                    }
+                    Label {
+                        visible: !rootName.valid
+                        Layout.fillWidth: true
+                        text: qsTranslate("mb2::desktop::AccountController", "Invalid file or folder name.")
+                        wrapMode: Text.Wrap
+                        color: page.colors.accent
                     }
                     VideoDetails {
                         Layout.fillWidth: true
@@ -924,7 +945,7 @@ ColumnLayout {
                     objectName: "startUpload"
                     text: confirmUpload.queue.importingLinks ? qsTr("Import") : qsTr("Start upload")
                     enabled: !confirmUpload.queue.inspecting && !confirmUpload.checkingAccount && !confirmUpload.insufficientSpace && uploadPath.validPath && !confirmUpload.queue.allocating && confirmUpload.queue.selectionReady && confirmUpload.files.length > 0
-                        && !uploadAccess.waiting && uploadOptions.valid
+                        && !uploadAccess.waiting && uploadOptions.valid && rootName.valid && (!draftTree.visible || confirmUpload.queue.review.any)
                         && (autoSwitch.checked ? confirmUpload.eligible : confirmUpload.destination.canAppend || uploadAccess.canConnect)
                     onClicked: {
                         if (!enabled) return

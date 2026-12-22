@@ -67,6 +67,7 @@ cleanup::Progress UploadQueue::splitProgress()
 UploadQueue::UploadQueue(QObject* parent) : QAbstractListModel(parent)
 {
     connect(this, &UploadQueue::selectionChanged, this, &UploadQueue::selectionTextChanged);
+    connect(this, &UploadQueue::selectionChanged, this, &UploadQueue::remoteRootChanged);
     splitRows_.setItemRoleNames({{Qt::DisplayRole, "pieceName"}, {Qt::UserRole + 1, "pieceSize"},
                                  {Qt::UserRole + 2, "piecePhase"}, {Qt::UserRole + 3, "pieceProgress"}});
     connect(this, &UploadQueue::changed, this, [this] { reservations_.reset(); });
@@ -141,6 +142,8 @@ void UploadQueue::clearSelection()
     inspecting_ = false;
     selection_.reset();
     review_.clear();
+    reports_.clear();
+    reportBytes_ = 0;
     reviewed_ = {};
     selectionFiles_.clear();
     selectionText_.clear();
@@ -221,6 +224,22 @@ bool UploadQueue::beginReview()
     return review_.load(reviewed_.original ? *reviewed_.original : *selection_, reviewed_.checked);
 }
 
+bool UploadQueue::setDraftRoot(const QString& name)
+{
+    if (!canNameFolder() || inspecting_ || stopping_ || (!name.isEmpty() && !validFolderName(name))) return false;
+    const auto normalized = name.normalized(QString::NormalizationForm_C);
+    if (normalized == reviewed_.remoteRoot) return true;
+    if (!reviewed_.original) {
+        reviewed_.original = std::make_shared<const mega_service::UploadSelection>(*selection_);
+        reviewed_.files = selectionFiles_;
+        reviewed_.checked = review_.mask();
+    }
+    reviewed_.remoteRoot = normalized;
+    selection_->remoteRoot = normalized.toStdString();
+    emit remoteRootChanged();
+    return true;
+}
+
 bool UploadQueue::validFolderName(const QString& name) const
 {
     return mega_service::validUploadRoot(name.normalized(QString::NormalizationForm_C).toStdString());
@@ -261,7 +280,15 @@ void UploadQueue::inspect(const QList<QUrl>& files, bool resumeReview)
 void UploadQueue::inspectSelection(const QList<QUrl>& files, Reviewed review, bool inlineEdit)
 {
     using namespace mega_service;
-    if (!inlineEdit) clearSelection();
+    // Inline edits and appends reuse the exact same inspected manifest for prior files.
+    const bool extending = review.original && files.size() > selectionFiles_.size() &&
+                           files.mid(0, selectionFiles_.size()) == selectionFiles_;
+    const auto cached = inlineEdit || extending ? reports_ : video::Reports{};
+    if (!inlineEdit) {
+        clearSelection();
+        reports_ = cached;
+        for (const auto& saved : cached) reportBytes_ += static_cast<qsizetype>(saved->compressedReport.size());
+    }
     else {
         inspectionStop_.request_stop();
         selection_.reset();
@@ -277,7 +304,7 @@ void UploadQueue::inspectSelection(const QList<QUrl>& files, Reviewed review, bo
     selectionText_ = tr("Preparing files…");
     emit selectionChanged();
     const bool remote = importingLinks();
-    planner_.start([this, files, remote, inlineEdit, reviewed = reviewed_, resolve = remote ? importResolver() : imports::Resolver{},
+    planner_.start([this, files, remote, inlineEdit, cached, reviewed = reviewed_, resolve = remote ? importResolver() : imports::Resolver{},
                     stop = inspectionStop_.get_token()] {
         UploadSelection selection{PlanError::unreadable};
         try {
@@ -314,6 +341,28 @@ void UploadQueue::inspectSelection(const QList<QUrl>& files, Reviewed review, bo
         if ((single || children) && video::probeExecutable().isEmpty()) single = children = false;
         const auto probe = single && selection.sources.size() == 1 ?
             QString::fromStdU16String(selection.sources.front().path.u16string()) : QString{};
+        // Use the original manifest order, independent of sorting, selection and collapsed branches.
+        QList<QPair<int, QString>> probes;
+        if (!remote && selection.error == PlanError::none && !video::probeExecutable().isEmpty()) {
+            int node = 0;
+            const auto& original = reviewed.original ? *reviewed.original : selection;
+            for (const auto& source : original.sources) {
+                if (stop.stop_requested()) return;
+                const auto add = [&](const std::filesystem::path& path) {
+                    const auto name = QString::fromStdU16String(path.u16string());
+                    if (video::likelyVideo(name)) probes.append(qMakePair(node, name));
+                };
+                if (source.branches.empty()) add(source.path);
+                ++node;
+                for (const auto& branch : source.branches) {
+                    for (const auto& entry : branch.entries) {
+                        if (stop.stop_requested()) return;
+                        if (!entry.directory) add(source.path / entry.relative);
+                        ++node;
+                    }
+                }
+            }
+        }
         QMetaObject::invokeMethod(this, [this, stop, single, children, inlineEdit, selection = std::move(selection)]() mutable {
             if (stop.stop_requested()) return;
             inspecting_ = false;
@@ -333,14 +382,34 @@ void UploadQueue::inspectSelection(const QList<QUrl>& files, Reviewed review, bo
             emit selectionChanged();
         }, Qt::QueuedConnection);
         // Keep optional metadata independent from file selection, split defaults and upload readiness.
-        if (!probe.isEmpty() && !stop.stop_requested()) {
-            auto info = video::read(probe, stop);
+        for (const auto& [node, path] : probes) {
             if (stop.stop_requested()) return;
-            QMetaObject::invokeMethod(this, [this, stop, info = std::move(info)]() mutable {
+            if (const auto saved = cached.value(path); saved && path != probe) {
+                if (!inlineEdit) QMetaObject::invokeMethod(this, [this, stop, node = node, saved] {
+                    if (!stop.stop_requested() && selection_) review_.setVideoLabels(node, video::labelsFromPrefix(saved->labels));
+                }, Qt::QueuedConnection);
+                continue;
+            }
+            video::Metadata info;
+            try { info = video::read(path, stop); } catch (const std::exception&) {}
+            if (stop.stop_requested()) return;
+            const auto snapshot = video::snapshot(info);
+            QMetaObject::invokeMethod(this, [this, stop, node = node, path = path, selected = path == probe,
+                                            snapshot, info = std::move(info)]() mutable {
                 if (stop.stop_requested() || !selection_) return;
-                videoSelected_ = !info.text.isEmpty();
-                video_ = std::move(info);
-                emit metadataChanged();
+                review_.setVideoLabels(node, info.labels);
+                if (const auto previous = reports_.take(path))
+                    reportBytes_ -= static_cast<qsizetype>(previous->compressedReport.size());
+                const auto bytes = snapshot ? static_cast<qsizetype>(snapshot->compressedReport.size()) : 0;
+                if (snapshot && bytes <= 32 * 1024 * 1024 - reportBytes_) {
+                    reportBytes_ += bytes;
+                    reports_.insert(path, snapshot);
+                }
+                if (selected) {
+                    videoSelected_ = !info.text.isEmpty();
+                    video_ = std::move(info);
+                    emit metadataChanged();
+                }
             }, Qt::QueuedConnection);
         }
     });

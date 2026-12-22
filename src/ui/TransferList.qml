@@ -127,6 +127,7 @@ Rectangle {
 
                     VideoBadges {
                         id: videoBadges
+                        objectName: "historyVideoBadges" + transfer.index
                         labels: transfer.uploadDestination.videoLabels || []
                         visible: labels.length > 0
                         Layout.minimumWidth: 0

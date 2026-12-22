@@ -161,7 +161,6 @@ qt_add_qml_module(megabasterd2
         DialogParagraph.qml
         DownloadOptions.qml
         SelectionTree.qml
-        UploadReviewDialog.qml
         PublicFolderPage.qml
         TransferBadge.qml
         SettingStepper.qml

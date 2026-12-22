@@ -20,6 +20,7 @@ public:
     QVariant data(const QModelIndex& index, int role) const override;
     bool load(const mega_service::UploadSelection& original, const std::vector<bool>& checked);
     void clear();
+    void setVideoLabels(int node, QStringList labels);
     std::vector<bool> mask() const;
     static QString describe(int files, int folders, qint64 size);
     QString summary() const;
@@ -42,6 +43,8 @@ private:
         QVector<int> children{};
         int end = 0;
         bool expanded = false;
+        int row = -1;
+        QStringList labels{};
         Qt::CheckState check = Qt::Checked;
     };
     void rebuild();

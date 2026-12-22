@@ -501,7 +501,7 @@ RecordedHistory TransferStore::recordInTransaction(const HistoryEntry& entry, bo
             const bool validNode = target.node.size() == 8 && target.node.find_first_not_of(
                 "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_") == std::string::npos;
             bindText(add.get(), 3, validNode ? target.node : std::string{});
-            bindText(add.get(), 4, entry.outcome == Outcome::completed && validVideoLabels(target.videoLabels)
+            bindText(add.get(), 4, validVideoLabels(target.videoLabels)
                 ? target.videoLabels : std::string{});
             const int rc = sqlite3_step(add.get());
             if (rc != SQLITE_DONE) fail("Record upload target", rc);
@@ -653,7 +653,7 @@ static std::vector<HistoryEntry> readResults(sqlite3* db, std::int64_t limit, bo
         if (entry.direction == Direction::upload && sqlite3_column_bytes(query.get(), 11) == 32)
             entry.uploadTarget = UploadTarget{readText(query.get(), 11),
                 sqlite3_column_bytes(query.get(), 12) == 8 ? readText(query.get(), 12) : std::string{}, {}};
-        if (entry.uploadTarget && entry.outcome == Outcome::completed &&
+        if (entry.uploadTarget &&
             sqlite3_column_bytes(query.get(), 19) > 0 && sqlite3_column_bytes(query.get(), 19) <= 4096) {
             auto labels = readText(query.get(), 19);
             if (validVideoLabels(labels)) entry.uploadTarget->videoLabels = std::move(labels);

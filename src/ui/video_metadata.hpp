@@ -2,6 +2,7 @@
 
 #include "mega/upload_plan.hpp"
 #include <QTemporaryDir>
+#include <QHash>
 #include <QStringList>
 #include <QByteArray>
 
@@ -25,7 +26,9 @@ QStringList labelsFromPrefix(const std::string& labels);
 QString labelPrefix(const Metadata& info);
 [[nodiscard]] mega_service::UploadVideoInfo snapshot(const Metadata& info);
 [[nodiscard]] QString reportText(const mega_service::UploadVideoInfo& video);
-void addReports(mega_service::UploadPlan& plan, const Metadata& preview, core::StopToken stop, bool createText = true);
+using Reports = QHash<QString, mega_service::UploadVideoInfo>;
+void addReports(mega_service::UploadPlan& plan, const Metadata& preview, core::StopToken stop, bool createText = true,
+                const Reports& cached = {});
 [[nodiscard]] QString stage(const mega_service::UploadItem& report, const QTemporaryDir& workspace);
 [[nodiscard]] Metadata parse(const QString& fileName, const QByteArray& response);
 [[nodiscard]] QByteArray previewFrame(const QString& snapshot, const QString& name, core::StopToken stop);

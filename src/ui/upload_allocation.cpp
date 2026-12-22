@@ -308,6 +308,7 @@ void UploadQueue::allocate(const QList<QUrl>& files, const QVariantList& session
         }
     }
     const auto preview = selectedSources() == 1 && selectionFiles_ == files ? video_ : video::Metadata{};
+    const auto reports = selectionFiles_ == files ? reports_ : video::Reports{};
     std::optional<UploadSelection> inspected;
     if (request_.selection) inspected = *request_.selection;
     else if (selection_ && selectionFiles_ == files) {
@@ -325,7 +326,7 @@ void UploadQueue::allocate(const QList<QUrl>& files, const QVariantList& session
     if (inspected && !request_.selection) request_.selection = std::make_shared<const UploadSelection>(*inspected);
     const auto savedRequest = rememberRequest(run.get());
     planner_.start([this, run, savedRequest, paths = std::move(paths), inspected = std::move(inspected), splitFolder, partMiB,
-                    onlyPart, remotePath = std::move(remotePath), preview, includeMetadata, checksum, folderCap]() mutable {
+                    onlyPart, remotePath = std::move(remotePath), preview, reports, includeMetadata, checksum, folderCap]() mutable {
         UploadPlan plan{PlanError::unreadable};
         try {
             if (savedRequest.valid()) static_cast<void>(savedRequest.get());
@@ -335,7 +336,7 @@ void UploadQueue::allocate(const QList<QUrl>& files, const QVariantList& session
             plan = partMiB ? splitPlan(std::move(*inspected), partMiB, onlyPart, checksum, stop, remotePath, run->progress)
                            : prepareUploads(std::move(*inspected), splitFolder, stop, remotePath);
             if (splitFolder) plan = splitUploadFolders(std::move(plan), folderCap, stop);
-            video::addReports(plan, preview, stop, includeMetadata);
+            video::addReports(plan, preview, stop, includeMetadata, reports);
             if (!partMiB) (void)cleanup::prepare(plan, false, false, run->removeUploaded, stop);
         } catch (const std::exception&) { plan = {PlanError::unreadable}; }
         QMetaObject::invokeMethod(this, [this, run, plan = std::move(plan)]() mutable {
