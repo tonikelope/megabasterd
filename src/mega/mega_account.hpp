@@ -29,6 +29,7 @@ enum class AccountStatus {
     success,
     invalidInput,
     invalidState,
+    identityMismatch,
     mfaRequired,
     expiredSession,
     timedOut,
@@ -209,6 +210,8 @@ class MegaAccountSession {
     [[nodiscard]] bool isOpen() const;
     [[nodiscard]] std::uint64_t identity() const;
     [[nodiscard]] std::string accountEmail() const;
+    [[nodiscard]] AccountResult requestOwnEmail(std::uint64_t expected, std::string& email,
+                                                 core::StopToken stop);
     [[nodiscard]] platform::Secret recoveryKey(std::uint64_t expected, std::string_view password) const;
 
     [[nodiscard]] AccountResult login(std::string_view email, std::string_view password,

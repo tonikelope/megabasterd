@@ -59,6 +59,8 @@ QString displayFailure(AccountStatus status, std::optional<platform::CredentialS
         return {};
     case AccountStatus::invalidInput:
         return AccountController::tr("Check the email, password and verification code.");
+    case AccountStatus::identityMismatch:
+        return AccountController::tr("This session belongs to a different MEGA account.");
     case AccountStatus::invalidState:
         return AccountController::tr("This action is unavailable in the current session.");
     case AccountStatus::mfaRequired:
@@ -154,7 +156,6 @@ struct AccountController::Result
     std::optional<mega_service::AccountUploadResult> upload;
     std::optional<bool> sessionOpen;
     std::optional<mega_service::AccountResult> savedSession;
-    bool differentAccount = false;
     std::uint64_t identity = 0;
     std::optional<mega_service::MegaAccountSession::Storage> storage;
     std::optional<cache::Summary> snapshot;
@@ -1786,7 +1787,9 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                         const auto checked = admitAccount(session, id, expectedIdentity, stop,
                             action == Action::signIn && rememberSession, result.savedSession);
                         if (checked.status != AccountStatus::success) {
-                            result.differentAccount = checked.status == AccountStatus::invalidState;
+                            // A rejected password login owns a new server session.
+                            // A restored token may still be in use by another client.
+                            if (action == Action::signIn) session.endTemporarySession();
                             result.action = result.listing.emplace(checked);
                         } else result.sessionOpen = true;
                     } else if (action == Action::refresh) {
@@ -2143,7 +2146,6 @@ void AccountController::finish(Action action, Result result, QByteArray credenti
         message_ = success && result.listing && result.listing->status == AccountStatus::success
             ? report : report + QStringLiteral(" / ") + message_;
     }
-    if (result.differentAccount) message_ = tr("This session belongs to a different MEGA account.");
     if (success && result.savedSession) {
         const auto& saved = *result.savedSession;
         if (!message_.isEmpty()) message_ += QStringLiteral(" / ");

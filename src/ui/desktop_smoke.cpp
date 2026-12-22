@@ -1014,6 +1014,7 @@ struct AccountTest {
         void endTemporarySession() { ++closed; }
         quint64 identity() const { return 42; }
         std::string accountEmail() const { return wrongAccount ? "other@example.test" : address; }
+        Result requestOwnEmail(quint64, std::string&, core::StopToken) { return {Status::sdkError}; }
         Result fetchNodes(core::StopToken) { return {Status::success}; }
         mega_service::MegaAccountSession::Storage storage(core::StopToken) {
             return {{Status::success}, 42, 600, 400, 1000};
@@ -2713,6 +2714,15 @@ bool verifyPasswordUpdates()
             bool changed = false;
             quint64 identity() const { return handle; }
             std::string accountEmail() const { return address; }
+            int lookups = 0;
+            std::string remote;
+            AccountStatus lookup = AccountStatus::success;
+            AccountResult requestOwnEmail(quint64 id, std::string& email, core::StopToken) {
+                ++lookups;
+                if (id != handle) return {AccountStatus::invalidState};
+                email = remote;
+                return {lookup};
+            }
             AccountResult fetchNodes(core::StopToken) {
                 ++fetches;
                 if (changed) ++handle;
@@ -2733,16 +2743,28 @@ bool verifyPasswordUpdates()
         };
         core::StopSource halt;
         halt.request_stop();
-        if (tryLogin(12) != AccountStatus::invalidState || tryLogin(9, true, halt.get_token()) != AccountStatus::cancelled ||
+        if (tryLogin(12) != AccountStatus::identityMismatch || tryLogin(9, true, halt.get_token()) != AccountStatus::cancelled ||
             candidate.fetches) return false;
         candidate.address = "different@example.test";
-        if (tryLogin() != AccountStatus::invalidState) return false;
+        if (tryLogin() != AccountStatus::identityMismatch) return false;
+        if (candidate.lookups) return false;
+        candidate.address.clear();
+        if (tryLogin() != AccountStatus::sdkError) return false;
+        candidate.remote = "other@example.test";
+        if (tryLogin() != AccountStatus::identityMismatch) return false;
+        candidate.lookup = AccountStatus::timedOut;
+        if (tryLogin() != AccountStatus::timedOut || candidate.writes || candidate.grants) return false;
+        candidate.lookup = AccountStatus::success;
+        candidate.remote = "FIRST@example.test";
+        if (tryLogin(9, false) != AccountStatus::success || candidate.lookups != 4 ||
+            candidate.grants != 1 || candidate.writes) return false;
+        candidate.grants = 0;
         candidate.address = "FIRST@example.test";
         candidate.outcome = AccountStatus::timedOut;
         if (tryLogin() != AccountStatus::timedOut) return false;
         candidate.outcome = AccountStatus::success;
         candidate.changed = true;
-        if (tryLogin() != AccountStatus::invalidState || saved || candidate.writes || candidate.grants) return false;
+        if (tryLogin() != AccountStatus::identityMismatch || saved || candidate.writes || candidate.grants) return false;
         candidate.changed = false;
         candidate.handle = 9;
         if (tryLogin(0, false) != AccountStatus::success || saved || candidate.writes || candidate.grants != 1 ||

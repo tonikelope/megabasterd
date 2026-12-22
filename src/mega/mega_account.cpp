@@ -250,6 +250,7 @@ AccountResult vaultResult(platform::CredentialStatus status) {
 class AccountRequest final : public mega::MegaRequestListener {
   public:
     platform::Secret webLink;
+    std::string email;
     std::int64_t used = -1, capacity = -1;
     std::uint64_t created = mega::INVALID_HANDLE;
     void onRequestFinish(mega::MegaApi *, mega::MegaRequest *request, mega::MegaError *error) override {
@@ -273,6 +274,11 @@ class AccountRequest final : public mega::MegaRequestListener {
                 error->getErrorCode() == mega::MegaError::API_OK)
                 created = request->getType() == mega::MegaRequest::TYPE_COPY && request->getFlag()
                     ? mega::INVALID_HANDLE : request->getNodeHandle();
+            if (request && request->getType() == mega::MegaRequest::TYPE_GET_USER_EMAIL &&
+                error->getErrorCode() == mega::MegaError::API_OK && request->getEmail()) {
+                email = request->getEmail();
+                created = request->getNodeHandle();
+            }
             code_ = error->getErrorCode();
         }
         ready_.notify_one();
@@ -477,7 +483,7 @@ struct MegaAccountSession::Impl {
     template <typename Submit>
     AccountResult request(core::StopToken stop, Clock::time_point deadline, Submit &&submit,
                           MegaAccountSession::Storage* storage = nullptr, std::uint64_t* created = nullptr,
-                          platform::Secret* webLink = nullptr) {
+                          platform::Secret* webLink = nullptr, std::string* email = nullptr) {
         if (stop.stop_requested() || Clock::now() >= deadline) {
             return stopped(stop);
         }
@@ -516,6 +522,7 @@ struct MegaAccountSession::Impl {
             }
             if (created) *created = listener.created;
             if (webLink) *webLink = std::move(listener.webLink);
+            if (email) *email = std::move(listener.email);
             return nativeResult(*code);
         } catch (...) {
             // Destroy the SDK and join its callbacks before releasing the listener.
@@ -702,6 +709,32 @@ std::string MegaAccountSession::accountEmail() const {
         impl_->api->getMyUserHandleBinary() != impl_->accountHandle) return {};
     const SensitiveCString email(impl_->api->getMyEmail());
     return email ? std::string{email.get()} : std::string{};
+}
+
+// Some accounts have no email in either SDK cache even after fetchNodes.
+// Ask MEGA only for the authenticated user and bind the reply to that same handle.
+AccountResult MegaAccountSession::requestOwnEmail(std::uint64_t expected, std::string& email,
+                                                  core::StopToken stop) {
+    email.clear();
+    std::lock_guard lock(impl_->mutex);
+    const auto current = [&] {
+        return expected && expected != mega::INVALID_HANDLE && impl_->api &&
+               impl_->state == SessionState::nodesReady && impl_->accountHandle == expected &&
+               impl_->api->getMyUserHandleBinary() == expected;
+    };
+    if (!current()) return {AccountStatus::expiredSession};
+    std::string address;
+    std::uint64_t returned = mega::INVALID_HANDLE;
+    const auto result = impl_->request(stop, deadlineFor(std::chrono::seconds{30}),
+        [expected](auto& api, auto& listener) { api.getUserEmail(expected, &listener); },
+        nullptr, &returned, nullptr, &address);
+    if (result.status != AccountStatus::success) return result;
+    if (stop.stop_requested()) return {AccountStatus::cancelled};
+    if (!current()) return {AccountStatus::expiredSession};
+    if (address.empty()) return {AccountStatus::sdkError};
+    if (returned != expected) return {AccountStatus::identityMismatch};
+    email = std::move(address);
+    return result;
 }
 
 platform::Secret MegaAccountSession::recoveryKey(std::uint64_t expected, std::string_view password) const {

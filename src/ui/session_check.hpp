@@ -14,12 +14,22 @@ mega_service::AccountResult loadAccount(Session& session, const QByteArray& key,
     using mega_service::AccountStatus;
     const auto identity = session.identity();
     if (stop.stop_requested()) return {AccountStatus::cancelled};
-    if (!identity || (expected && expected != identity)) return {AccountStatus::invalidState};
+    if (!identity || identity == ~quint64{}) return {AccountStatus::expiredSession};
+    if (expected && expected != identity) return {AccountStatus::identityMismatch};
     const auto result = session.fetchNodes(stop);
     if (result.status != AccountStatus::success) return result;
     if (stop.stop_requested()) return {AccountStatus::cancelled};
-    if (!matchesSession(key, identity, QString::fromStdString(session.accountEmail()), session.identity()))
-        return {AccountStatus::invalidState};
+    if (identity != session.identity()) return {AccountStatus::identityMismatch};
+    auto email = session.accountEmail();
+    if (email.empty()) {
+        const auto lookup = session.requestOwnEmail(identity, email, stop);
+        if (lookup.status != AccountStatus::success) return lookup;
+    }
+    if (stop.stop_requested()) return {AccountStatus::cancelled};
+    const auto address = QString::fromStdString(email);
+    if (!validAccountEmail(address)) return {AccountStatus::sdkError};
+    if (!matchesSession(key, identity, address, session.identity()))
+        return {AccountStatus::identityMismatch};
     return result;
 }
 

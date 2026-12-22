@@ -139,7 +139,7 @@ AccountChecks::Reply AccountChecks::Check::run(Session& session, core::StopToken
         case AccountStatus::cancelled: return {State::stopped};
         case AccountStatus::mfaRequired: return {State::verification};
         case AccountStatus::timedOut: return {State::timeout};
-        case AccountStatus::invalidState: return {State::different};
+        case AccountStatus::identityMismatch: return {State::different};
         case AccountStatus::expiredSession: return {State::signIn};
         default: return {fallback};
         }
