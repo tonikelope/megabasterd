@@ -9,6 +9,7 @@
 #include "mega/upload_channels.hpp"
 #include "mega/mega_account.hpp"
 #include "mega/sdk_account_proxy.hpp"
+#include "mega/sdk_permissions.hpp"
 #include "mega/drive_batch.hpp"
 #include "mega/drive_links.hpp"
 #include "mega/import_tree.hpp"
@@ -539,6 +540,7 @@ struct MegaAccountSession::Impl {
 
         if (route && !route->valid()) return {AccountStatus::invalidInput};
         api = std::make_unique<mega::MegaApi>(nullptr, cache.c_str(), "MegaBasterd2");
+        detail::applyOutputPermissions(*api);
         api->addRequestListener(&audit::requests);
         // Finish configuring the SDK before either login or fastLogin may enqueue a command.
         const auto configured = request(stop, deadline, [this](auto& sdk, auto& listener) {

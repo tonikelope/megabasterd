@@ -6,6 +6,7 @@
 #include "core/recovery_permissions.hpp"
 #include "mega/private_download.hpp"
 #include "mega/sdk_account_proxy.hpp"
+#include "mega/sdk_permissions.hpp"
 #include "mega/transfer_wait.hpp"
 #include "mega/sdk_slot_window.hpp"
 #include "mega/download_transport.hpp"
@@ -233,6 +234,7 @@ FileResult runSdkFile(std::string_view appKey, std::string_view link,
     std::call_once(configureLogging, [] { mega::MegaApi::setLogToConsole(false); });
     mega::MegaApi api(appKey.empty() ? nullptr : std::string(appKey).c_str(), base.c_str(),
                       "MegaBasterd2");
+    detail::applyOutputPermissions(api);
     api.addRequestListener(&audit::requests);
 #ifdef MB2_SDK_ROUTE_PROVIDER
     // HTTPS is the pinned SDK's normal mode. CurlHttpIO checks the data URL scheme for each lease.

@@ -1,6 +1,7 @@
 #include "mega/sdk_audit.hpp"
 #include "mega/sdk_path.hpp"
 #include "mega/sdk_account_proxy.hpp"
+#include "mega/sdk_permissions.hpp"
 #include "mega/private_download.hpp"
 #include "mega/transfer_wait.hpp"
 #include "mega/sdk_slot_window.hpp"
@@ -247,6 +248,7 @@ PublicFolderOpen MegaPublicFolderSession::open(std::string_view httpsLink, core:
     }
 
     auto api = std::make_unique<mega::MegaApi>(nullptr, sdkPath(*cache).c_str(), "MegaBasterd2");
+    detail::applyOutputPermissions(*api);
     api->addRequestListener(&audit::requests);
     if (account || impl_->route || detail::dataProxy()) {
         const auto configured = request(api, deadline, stop, [&](auto& sdk, auto& listener) {
@@ -323,6 +325,7 @@ ImportGrant resolvePublicImport(std::string_view link, const fs::path& directory
         if (!cache) return {};
         const auto deadline = deadlineFor(std::chrono::seconds{60});
         auto api = std::make_unique<mega::MegaApi>(nullptr, sdkPath(*cache).c_str(), "MegaBasterd2");
+        detail::applyOutputPermissions(*api);
         api->addRequestListener(&audit::requests);
         const auto configured = request(api, deadline, stop, [&](auto& sdk, auto& listener) {
             detail::applyAccountProxy(sdk, listener, route);
