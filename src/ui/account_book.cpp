@@ -611,6 +611,7 @@ int AccountBook::uploadAccount(const QVariantMap& destination, const QVariantLis
     const auto email = destination.value("email").toString();
     if (key.isEmpty() && email.isEmpty()) return -1;
     int match = -1;
+    bool ambiguous = false;
     for (qsizetype i = 0; i < sessions.size(); ++i) {
         const auto* account = qobject_cast<AccountController*>(sessions.at(i).value<QObject*>());
         if (!account || (account != &owner_ && account->parent() != &owner_)) continue;
@@ -619,10 +620,12 @@ int AccountBook::uploadAccount(const QVariantMap& destination, const QVariantLis
             if (!id || LinkAccount::key(id) != key) continue;
             if (account->signedIn_) return static_cast<int>(i);
         } else if (account->accountName().compare(email, Qt::CaseInsensitive) != 0) continue;
-        if (match >= 0) return -1;
-        match = static_cast<int>(i);
+        // Two offline matches do not rule out a verified live owner later
+        // in the list. Never guess which cached account should sign in.
+        if (match >= 0) ambiguous = true;
+        else match = static_cast<int>(i);
     }
-    return match;
+    return ambiguous ? -1 : match;
 }
 
 void AccountBook::copyResolvedUpload(const QString& id, AccountController& account, quint64 node, const QString& link)

@@ -1404,6 +1404,36 @@ struct AccountTest {
             return target;
         };
     }
+    static bool historyOwners() {
+        AccountController owner;
+        AccountBook book(owner, {});
+        auto* offline = static_cast<AccountController*>(owner.createSession());
+        auto* online = static_cast<AccountController*>(owner.createSession());
+        auto* other = static_cast<AccountController*>(owner.createSession());
+        using namespace mega_service;
+        const MegaAccountSession::Storage quota{{AccountStatus::success}, 42, 700, 300, 1000};
+        const DriveSnapshot snapshot{1, 42, {{{9, RemoteNodeKind::file, "test.pdf", 700}, 1, {}}}};
+        const auto cache = cache::Location::temporary(quota, snapshot, {});
+        if (!cache.valid()) return false;
+        cachedLogin(owner, 41, cache, cache);
+        cachedLogin(*offline, 41, cache, cache);
+        setExample(*online, true, 41);
+        setExample(*other, true, 42);
+
+        const auto session = [](AccountController* a) { return QVariant::fromValue(static_cast<QObject*>(a)); };
+        const QVariantList sessions{session(&owner), session(offline), session(other), session(online)};
+        const auto destination = [](quint64 identity) {
+            return QVariantMap{{"key", QString::fromLatin1(LinkAccount::key(identity))},
+                               {"email", "user042@example.test"},
+                               {"node", QString::fromStdString(mega_service::MegaAccountSession::encodeNodeHandle(111))}};
+        };
+        // Same node, misleading email, two offline matches before the live owner.
+        if (book.uploadAccount(destination(42), sessions) != 3 ||
+            book.uploadAccount(destination(43), sessions) != 2 ||
+            book.uploadAccount(destination(44), sessions) != -1) return false;
+        cachedLogin(*online, 41, cache, cache);
+        return book.uploadAccount(destination(42), sessions) == -1;
+    }
     static bool idleTreeSessions() {
         using namespace mega_service;
         AccountController owner;
@@ -7803,6 +7833,7 @@ int main(int argc, char* argv[])
         if (legacy.start() != Instance::Result::differentVersion)
             return fail("A legacy instance without a version was not identified");
     }
+    if (!mb2::desktop::AccountTest::historyOwners()) return fail("History owner depends on session order");
     if (!verifyWorkCancellation()) return fail("Pending cancellation lost after overlapping work");
     if (!measureHistory()) return fail("History insertion order");
     if (!verifyMixedHistory()) return fail("Mixed history invariants failed");
