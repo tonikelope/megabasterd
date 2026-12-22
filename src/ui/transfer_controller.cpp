@@ -522,17 +522,36 @@ void HistoryModel::appendPage(persistence::HistoryPage page)
 {
     older_ = page.older;
     if (!older_) oldestLink_.clear();
-    if (page.entries.empty()) return;
-    if (owner_) owner_->restoreDownloadRetries(page.entries);
-    const int start = rowCount();
-    beginInsertRows({}, start, start + static_cast<int>(page.entries.size()) - 1);
-    for (auto& entry : page.entries) {
-        if (entry.transferId == oldestLink_) oldestLink_.clear();
-        if (hasOriginal(entry)) ++loadedLinks_;
-        history_.push_back(std::move(entry));
+    // A live completion can sort below the page cursor after a clock
+    // adjustment. SQLite will return it again when we reach that page.
+    std::erase_if(page.entries, [this](const auto& entry) {
+        return positions_.contains(entry.transferId);
+    });
+    if (page.entries.empty()) {
+        if (older_) fetchMore({});
+        return;
     }
-    indexRows(start, rowCount());
-    endInsertRows();
+    if (owner_) owner_->restoreDownloadRetries(page.entries);
+    // Usually this is one append. If live rows overlap the page, insert
+    // contiguous runs around them. Live rows win ties (higher DB sequence).
+    using Entry = persistence::HistoryEntry;
+    auto first = page.entries.begin();
+    while (first != page.entries.end()) {
+        const auto pos = std::ranges::upper_bound(history_, first->finishedAt, std::greater{}, &Entry::finishedAt);
+        const auto last = pos == history_.end() ? page.entries.end() :
+            std::ranges::lower_bound(first, page.entries.end(), pos->finishedAt, std::greater{}, &Entry::finishedAt);
+        const int start = static_cast<int>(pos - history_.begin());
+        const int count = static_cast<int>(last - first);
+        beginInsertRows({}, start, start + count - 1);
+        for (auto it = first; it != last; ++it) {
+            if (it->transferId == oldestLink_) oldestLink_.clear();
+            if (hasOriginal(*it)) ++loadedLinks_;
+        }
+        history_.insert(pos, std::make_move_iterator(first), std::make_move_iterator(last));
+        indexRows(start, rowCount());
+        endInsertRows();
+        first = last;
+    }
 }
 
 void HistoryModel::add(std::vector<persistence::HistoryEntry> history)

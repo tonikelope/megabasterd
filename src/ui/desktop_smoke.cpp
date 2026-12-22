@@ -5984,6 +5984,53 @@ bool verifyPagedHistory()
     return true;
 }
 
+bool verifyBackdatedHistory()
+{
+    using namespace mb2::desktop;
+    namespace store = mb2::persistence;
+    QTemporaryDir temp;
+    if (!temp.isValid()) return false;
+    const auto path = std::filesystem::path{temp.filePath("pages.sqlite").toStdU16String()};
+    store::TransferStore db{path};
+    const auto now = std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now());
+    std::vector<store::HistoryEntry> batch;
+    for (int i = 1; i <= 500; ++i) {
+        const auto id = QString("%1").arg(i, 32, 16, QChar('0')).toStdString();
+        store::HistoryEntry row{id, now - std::chrono::hours{i <= 250 ? 2 : 0},
+            store::Direction::download, store::Outcome::completed, 5, "old.bin"};
+        row.fileAction = store::FileAction::split;
+        batch.push_back(std::move(row));
+    }
+    db.recordFileOperations(batch);
+    TransferController queue(path);
+    auto* model = static_cast<HistoryModel*>(queue.history());
+    if (!waitForIdle(queue) || model->rowCount() != 250) return false;
+    // Both results arrive live below the current cursor. One sorts before
+    // the next page, the other after it. Both will also be read from SQLite.
+    const auto later = AccountTest::publishPart(queue, temp.filePath("a.bin"), 501, -std::chrono::hours{1});
+    const auto earlier = AccountTest::publishPart(queue, temp.filePath("b.bin"), 502, -std::chrono::hours{3});
+    if (!waitForIdle(queue) || model->rowCount() != 252) return false;
+    const auto matches = [&] {
+        const auto rows = db.recent(600);
+        if (static_cast<int>(rows.size()) != model->rowCount()) {
+            qWarning() << "Paged history rows: UI" << model->rowCount() << "SQLite" << rows.size();
+            return false;
+        }
+        for (int i = 0; i < model->rowCount(); ++i)
+            if (model->idAt(i) != rows[i].transferId || model->rowForId(rows[i].transferId) != i) return false;
+        return true;
+    };
+    for (int page = 0; page < 2; ++page) {
+        if (!model->canFetchMore({})) return false;
+        model->fetchMore({});
+        if (!waitForIdle(queue)) return false;
+    }
+    if (model->canFetchMore({}) || !matches() || model->rowCount() != 502) return false;
+    queue.removeHistoryById(QString::fromStdString(later.transferId));
+    return waitForIdle(queue) && matches() && model->rowCount() == 501 &&
+        model->rowForId(later.transferId) == -1 && model->rowForId(earlier.transferId) == 500;
+}
+
 bool verifyFileHistory(std::chrono::seconds offset = {})
 {
     using namespace mb2::desktop;
@@ -7572,6 +7619,7 @@ int main(int argc, char* argv[])
         if (legacy.start() != Instance::Result::differentVersion)
             return fail("A legacy instance without a version was not identified");
     }
+    if (!verifyBackdatedHistory()) return fail("Backdated history changed during paging");
     if (!verifyFileHistory() || !verifyFileHistory(std::chrono::hours{1}))
         return fail("File history or diagnostic privacy failed");
     if (testLargeFile && QStorageInfo(directory.path()).bytesAvailable() < 14LL * 1024 * 1024 * 1024)
