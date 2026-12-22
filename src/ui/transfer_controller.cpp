@@ -1085,6 +1085,7 @@ bool TransferController::queueFiles(const QUrl& directory, const QVector<FolderI
         return false;
     }
     QSet<QString> paths;
+    QHash<QString, int> nextSuffix;
     const auto key = [](const QString& name) {
 #ifdef Q_OS_WIN
         return name.toCaseFolded();
@@ -1112,8 +1113,15 @@ bool TransferController::queueFiles(const QUrl& directory, const QVector<FolderI
         const int cut = ext > full.lastIndexOf('/') + 1 ? ext : static_cast<int>(full.size());
         const auto prefix = full.left(cut);
         const auto suffix = full.mid(cut);
-        for (int n = 2; paths.contains(key(full)) || QFileInfo::exists(full); ++n)
-            full = prefix + QStringLiteral(" (%1)").arg(n) + suffix;
+        // Keep numbering local to this batch. Repeated filenames must not
+        // rescan all earlier candidates on the GUI thread.
+        if (paths.contains(key(full)) || QFileInfo::exists(full)) {
+            auto& next = nextSuffix[key(full)];
+            if (!next) next = 2;
+            do {
+                full = prefix + QStringLiteral(" (%1)").arg(next++) + suffix;
+            } while (paths.contains(key(full)) || QFileInfo::exists(full));
+        }
         paths.insert(key(full));
         targets.append(full);
     }

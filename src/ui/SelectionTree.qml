@@ -6,12 +6,32 @@ import QtQuick.Layouts
 
 ListView {
     id: tree
+    required property QtObject sourceModel
+    model: sourceModel
     required property AppTheme colors
     property string prefix: ""
     anchors.fill: parent
     anchors.margins: 7
     clip: true
     reuseItems: true
+
+    // A row number has meaning only in the tree that opened the menu.
+    function invalidateMenu() {
+        if (nodeActions && nodeActions.row >= 0) {
+            nodeActions.row = -1
+            nodeActions.close()
+        }
+    }
+    onModelChanged: invalidateMenu()
+    onCountChanged: invalidateMenu()
+    Connections {
+        target: tree.sourceModel
+        function onModelAboutToBeReset() { tree.invalidateMenu() }
+        function onRowsAboutToBeRemoved() { tree.invalidateMenu() }
+        function onRowsAboutToBeInserted() { tree.invalidateMenu() }
+        function onRowsAboutToBeMoved() { tree.invalidateMenu() }
+        function onLayoutAboutToBeChanged() { tree.invalidateMenu() }
+    }
 
     ActionMenu {
         id: nodeActions
@@ -24,12 +44,12 @@ ListView {
             objectName: tree.prefix + "keepBranch"
             colors: tree.colors
             text: qsTranslate("PublicFolderPage", "Keep only this")
-            onTriggered: tree.model.keepOnly(nodeActions.row)
+            onTriggered: if (nodeActions.row >= 0) tree.model.keepOnly(nodeActions.row)
         }
         ActionChoice {
             colors: tree.colors
             text: qsTranslate("PublicFolderPage", "Deselect")
-            onTriggered: tree.model.setSelected(nodeActions.row, false)
+            onTriggered: if (nodeActions.row >= 0) tree.model.setSelected(nodeActions.row, false)
         }
     }
 

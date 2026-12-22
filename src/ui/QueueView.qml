@@ -861,7 +861,7 @@ ColumnLayout {
         Layout.fillHeight: true
         Layout.minimumHeight: 60
         rowHeight: 88
-        model: view.uploadsModel
+        sourceModel: view.uploadsModel
         header: Column {
             width: jobs.width
             Repeater {
@@ -1150,7 +1150,7 @@ ColumnLayout {
         Layout.fillHeight: true
         Layout.minimumHeight: 40
         rowHeight: 90
-        model: view.transfers.downloads
+        sourceModel: view.transfers.downloads
         // Sections keep each file virtualized and preserve proxy/source row mapping.
         section.property: "folderRoot"
         section.criteria: ViewSection.FullString

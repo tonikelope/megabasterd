@@ -6730,6 +6730,20 @@ bool verifyWatchedQueue()
             !root.exists("inbox/invalid.txt") || !root.exists("inbox/partial.txt") || !root.exists("inbox/ignored.csv") ||
             QDir(processed).entryList(QDir::Files).size() != 2 || QFileInfo(processed + "/links.TXT").size() != 8)
             return failAt(__LINE__);
+        // Recreate an identical input, preserving the timestamp as a sync
+        // client can do. Both the original and the token suffix are occupied.
+        prefs.setWatchEnabled(false);
+        const auto archives = QDir(processed).entryInfoList({"links-*.TXT"}, QDir::Files);
+        if (archives.size() != 1 || !QFile::copy(archives.first().filePath(), original)) return failAt(__LINE__);
+        QFile duplicate(original);
+        if (!duplicate.open(QIODevice::ReadWrite) ||
+            !duplicate.setFileTime(archives.first().lastModified(), QFileDevice::FileModificationTime)) return failAt(__LINE__);
+        duplicate.close();
+        prefs.setWatchEnabled(true);
+        if (!until([&] { return !prefs.watchError().isEmpty(); }) || !waitForIdle(queue) ||
+            queue.queuedCount() != 6 || QFileInfo::exists(original) ||
+            QDir(processed).entryList(QDir::Files).size() != 3 || !archives.first().exists())
+            return failAt(__LINE__);
         const auto changing = root.filePath("inbox/changing.txt");
         prefs.setWatchEnabled(false);
         if (!writeFile(changing, link)) return failAt(__LINE__);
@@ -6738,6 +6752,16 @@ bool verifyWatchedQueue()
         if (!until([&] { return !prefs.watchError().isEmpty(); }) || !waitForIdle(queue) ||
             queue.queuedCount() != 12 || QFileInfo(changing).size() != 21 || root.exists("inbox/processed/changing.txt"))
             return failAt(__LINE__);
+        const auto taken = root.filePath("downloads/repeat (2).bin");
+        if (!writeFile(taken, "keep")) return failAt(__LINE__);
+        const auto first = queue.rowCount();
+        const auto source = QByteArrayLiteral("https://mega.nz/file/AbCdEfgh#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+        if (!queue.enqueueFolder(downloads, {{0, "repeat.bin", 0, source}, {0, "repeat.bin", 0, source},
+                {0, "repeat.bin", 0, source}}, false) || !waitForIdle(queue) ||
+            queue.index(first).data().toString() != "repeat.bin" ||
+            queue.index(first + 1).data().toString() != "repeat (3).bin" ||
+            queue.index(first + 2).data().toString() != "repeat (4).bin" ||
+            QFileInfo(taken).size() != 4) return failAt(__LINE__);
         prefs.restoreGeneralDefaults();
         if (prefs.watchEnabled() || prefs.watchInterval() != 30 || !prefs.watchPath().isEmpty()) return failAt(__LINE__);
         queue.requestShutdown();
@@ -11401,6 +11425,15 @@ int main(int argc, char* argv[])
             quickWindow->grabWindow();
             auto* checkFile = findItem(findItem, quickWindow->contentItem(), "nodeCheck2");
             if (!clickItem(checkFile, Qt::RightButton)) return fail("Cannot open folder tree menu");
+            auto* menu = window->findChild<QObject*>("folderActions");
+            if (!menu || menu->property("row").toInt() != 2) return fail("Folder menu lacks a row");
+            publicFolder.toggleExpanded(1);
+            if (menu->property("row").toInt() != -1) return fail("Stale tree menu survived collapse");
+            publicFolder.toggleExpanded(1);
+            QCoreApplication::processEvents();
+            quickWindow->grabWindow();
+            if (!clickItem(findItem(findItem, quickWindow->contentItem(), "nodeCheck2"), Qt::RightButton))
+                return fail("Cannot reopen folder tree menu");
             quickWindow->grabWindow();
             if (!clickItem(findItem(findItem, quickWindow->contentItem(), "keepBranch")) ||
                 publicFolder.fileCount() != 1 || publicFolder.rowCount() != 3)
@@ -12334,6 +12367,10 @@ int main(int argc, char* argv[])
                 !gesture("dragUpload0", "dragUpload1") ||
                 account.uploadQueue()->data(account.uploadQueue()->index(0), Qt::DisplayRole).toString() != QStringLiteral("Backup-2.zip"))
                 return fail("Switching tabs or reordering inline uploads with the mouse failed");
+            pending->setProperty("dragIndex", 0);
+            pending->setProperty("dropIndex", 1);
+            if (!account.uploadQueue()->move(0, 1) || pending->property("dragIndex").toInt() != -1 ||
+                !account.uploadQueue()->move(1, 0)) return fail("A queue move left a stale drag target");
             if (!gesture("dragUpload0", "dragUpload0", Qt::RightButton)) return fail("No pending row to right-click");
             auto* ownerMenu = window->findChild<QObject*>(QStringLiteral("uploadActions"));
             if (!ownerMenu || !ownerMenu->property("visible").toBool()) return fail("Upload menu did not open");

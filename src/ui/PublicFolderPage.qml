@@ -149,7 +149,7 @@ ColumnLayout {
             objectName: "folderTree"
             visible: page.folder.opened
             colors: page.colors
-            model: page.folder
+            sourceModel: page.folder
         }
     }
 

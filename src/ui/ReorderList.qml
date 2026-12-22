@@ -6,6 +6,8 @@ import QtQuick.Layouts
 
 ListView {
     id: list
+    required property QtObject sourceModel
+    model: sourceModel
     clip: true
     reuseItems: true
     boundsBehavior: Flickable.StopAtBounds
@@ -25,6 +27,15 @@ ListView {
     onModelChanged: endDrag()
     onVisibleChanged: if (!visible) endDrag()
     onCountChanged: if (dragIndex >= 0) endDrag()
+    // Moves and resets may replace the dragged row without changing count.
+    Connections {
+        target: list.sourceModel
+        function onModelAboutToBeReset() { list.endDrag() }
+        function onRowsAboutToBeRemoved() { list.endDrag() }
+        function onRowsAboutToBeInserted() { list.endDrag() }
+        function onRowsAboutToBeMoved() { list.endDrag() }
+        function onLayoutAboutToBeChanged() { list.endDrag() }
+    }
     function endDrag() {
         dragging = false
         dragIndex = dropIndex = -1

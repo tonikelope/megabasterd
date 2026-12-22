@@ -12,6 +12,7 @@
 #include <QFile>
 #include <QPointer>
 #include <QStringDecoder>
+#include <QUuid>
 
 namespace mb2::desktop {
 namespace {
@@ -61,6 +62,10 @@ bool archive(const QString& path, qint64 size, qint64 modified, const QByteArray
     if (QFileInfo::exists(target)) {
         const auto suffix = QString::fromLatin1(token.first(8).toHex());
         target = output.filePath(input.completeBaseName() + "-" + suffix + "." + input.suffix());
+        // A producer can resend the same bytes with the same timestamp.
+        // The import token must stay stable, but each archive name must be free.
+        if (QFileInfo::exists(target) || QFileInfo(target).fileName().toUtf8().size() > 255)
+            target = output.filePath(QUuid::createUuid().toString(QUuid::Id128) + "." + input.suffix());
     }
     return QFile::rename(path, target);
 }

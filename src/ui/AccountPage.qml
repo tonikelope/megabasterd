@@ -699,7 +699,7 @@ ColumnLayout {
                             id: draftTree
                             objectName: "draftUploadTree"
                             prefix: "draft"
-                            model: confirmUpload.queue.review
+                            sourceModel: confirmUpload.queue.review
                             visible: count > 0 && !confirmUpload.queue.importingLinks
                             enabled: !confirmUpload.queue.inspecting
                             colors: page.colors

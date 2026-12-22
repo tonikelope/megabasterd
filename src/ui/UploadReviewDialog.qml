@@ -64,7 +64,7 @@ Dialog {
                 id: entries
                 objectName: "uploadTree"
                 prefix: "upload"
-                model: dialog.review
+                sourceModel: dialog.review
                 colors: dialog.colors
             }
         }
