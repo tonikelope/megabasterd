@@ -87,7 +87,7 @@ export PATH="$qt/bin:$PATH"
 
 export VCPKG_ROOT="$work/vcpkg" VCPKG_DISABLE_METRICS=1 VCPKG_MAX_CONCURRENCY="$jobs"
 cmake -DMB2_DEPENDENCIES_DIR="$work" -P cmake/FetchDependencies.cmake
-for patch in "$root"/third_party/mega-sdk/{000[2-9],001[0123]}-*.patch; do
+for patch in "$root"/third_party/mega-sdk/{000[2-9],001[01234]}-*.patch; do
     if ! git -C "$work/sdk" apply --reverse --check "$patch" 2>/dev/null; then
         git -C "$work/sdk" apply --check "$patch"
         git -C "$work/sdk" apply "$patch"

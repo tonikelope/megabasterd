@@ -106,7 +106,7 @@ bash build-linux.sh
 
 On Ubuntu 24.04 x64 the script checks the [system package list](../build-linux.sh) and uses `sudo apt-get` only when packages are missing. Review the list printed before the password prompt. Compilation and tests run as your regular user. Other distributions need equivalent packages supplied separately.
 
-The [Linux build script](../build-linux.sh) creates an isolated Python environment and installs CMake 3.31.6, Ninja 1.13.2, aqtinstall 3.3.0 and PyCryptodome 3.23.0. It downloads the Qt 6.10.1 GCC kit with ICU, X11 and Wayland plugins, checks out the [pinned SDK and vcpkg](../cmake/DependencyRevisions.cmake), applies SDK patches 0002–0013, builds Release, runs local tests and creates a ZIP. It checks every language and reads video metadata from the extracted package. No MEGA account or transfer quota is required. Allow extra time and disk space on the first run.
+The [Linux build script](../build-linux.sh) creates an isolated Python environment and installs CMake 3.31.6, Ninja 1.13.2, aqtinstall 3.3.0 and PyCryptodome 3.23.0. It downloads the Qt 6.10.1 GCC kit with ICU, X11 and Wayland plugins, checks out the [pinned SDK and vcpkg](../cmake/DependencyRevisions.cmake), applies SDK patches 0002–0014, builds Release, runs local tests and creates a ZIP. It checks every language and reads video metadata from the extracted package. No MEGA account or transfer quota is required. Allow extra time and disk space on the first run.
 
 ### Compare a local Linux build with a release
 

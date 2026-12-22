@@ -1,0 +1,78 @@
+--- a/src/posix/fs.cpp
++++ b/src/posix/fs.cpp
+@@ -842,12 +842,6 @@
+         }
+     }
+ 
+-    mode_t mode = 0;
+-    if (write)
+-    {
+-        mode = umask(0);
+-    }
+-
+ #ifndef O_PATH
+ #define O_PATH 0
+ // Notice in systems were O_PATH is not available, open will fail for links with O_NOFOLLOW
+@@ -893,11 +887,6 @@
+     }
+     if (fd >= 0 || statok)
+     {
+-        if (write)
+-        {
+-            umask(mode);
+-        }
+-
+         if (!statok)
+         {
+             statok = !::fstat(fd, &statbuf);
+@@ -929,10 +918,6 @@
+         }
+ 
+         close(fd);
+-    }
+-    else if (write)
+-    {
+-        umask(mode);
+     }
+ 
+     return false;
+@@ -1237,10 +1222,8 @@
+     if ((sfd = open(oldnamestr.c_str(), O_RDONLY | O_DIRECT)) >= 0)
+     {
+         LOG_verbose << "Copying via sendfile";
+-        mode_t mode = umask(0);
+         if ((tfd = open(newnamestr.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_DIRECT, defaultfilepermissions)) >= 0)
+         {
+-            umask(mode);
+             while ((t = sendfile(tfd, sfd, NULL, 1024 * 1024 * 1024)) > 0);
+ #else
+     char buf[16384];
+@@ -1248,10 +1231,8 @@
+     if ((sfd = open(oldnamestr.c_str(), O_RDONLY)) >= 0)
+     {
+         LOG_verbose << "Copying via read/write";
+-        mode_t mode = umask(0);
+         if ((tfd = open(newnamestr.c_str(), O_WRONLY | O_CREAT | O_TRUNC, defaultfilepermissions)) >= 0)
+         {
+-            umask(mode);
+             while (((t = read(sfd, buf, sizeof buf)) > 0) &&
+                    write(tfd, buf, static_cast<size_t>(t)) == t)
+                 ;
+@@ -1260,7 +1241,6 @@
+         }
+         else
+         {
+-            umask(mode);
+             target_exists = errno == EEXIST;
+             target_name_too_long = errno == ENAMETOOLONG;
+             transient_error = isTransient(errno);
+@@ -1425,9 +1405,7 @@
+ {
+     AdjustBasePathResult nameStr = adjustBasePath(name);
+ 
+-    mode_t mode = umask(0);
+     bool r = !mkdir(nameStr.c_str(), static_cast<mode_t>(defaultfolderpermissions));
+-    umask(mode);
+ 
+     if (!r)
+     {

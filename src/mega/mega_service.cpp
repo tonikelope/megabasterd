@@ -5,6 +5,7 @@
 #include "core/temporary_folder.hpp"
 #include "core/recovery_permissions.hpp"
 #include "mega/private_download.hpp"
+#include "mega/output_permissions.hpp"
 #include "mega/sdk_account_proxy.hpp"
 #include "mega/transfer_wait.hpp"
 #include "mega/sdk_slot_window.hpp"
@@ -104,6 +105,29 @@ class PrivateDirectory {
   private:
     fs::path path_;
 };
+
+#ifndef _WIN32
+// Ask the kernel for the effective mode, group and ACL at the destination.
+// Reading umask via umask(0) races other threads and misses default ACLs.
+detail::Publication prepareOutput(detail::OutputPermissions& permissions,
+                                  const fs::path& staged, const fs::path& parent) {
+    std::optional<PrivateDirectory> scratch;
+    int sample = -1;
+#if defined(__linux__) && defined(O_TMPFILE)
+    sample = ::open(parent.c_str(), O_TMPFILE | O_RDWR | O_CLOEXEC, 0666);
+#endif
+    if (sample < 0) {
+        const auto& folder = scratch.emplace(parent).path();
+        if (folder.empty()) return detail::Publication::error;
+        const auto path = folder / "mode";
+        sample = ::open(path.c_str(), O_CREAT | O_EXCL | O_RDWR | O_CLOEXEC | O_NOFOLLOW, 0666);
+        if (sample < 0) return detail::Publication::error;
+    }
+    const auto action = permissions.prepare(staged, sample);
+    ::close(sample);
+    return action;
+}
+#endif
 
 struct ResolvedNode {
     int error;
@@ -382,6 +406,8 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
     }
 #ifdef __linux__
     if (mount.network()) {
+        if (!core::recoveryEntryAllowed(stagedPath, false))
+            return {Status::unsafeDestination};
         if (!mount.matches(destination.parent_path()))
             return {Status::sdkError, mega::MegaError::API_EWRITE};
         // An open directory handle keeps a lazy unmount from redirecting the copy
@@ -391,12 +417,28 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
         return published;
     }
 #endif
+#ifndef _WIN32
+#ifdef __APPLE__
+    // A rename across directories would retain the temporary volume's ACL.
+    if (parent != destination.parent_path())
+        return detail::copyAndPublish(stagedPath, destination, stop, std::move(result));
+#endif
+    detail::OutputPermissions permissions;
+    const auto action = prepareOutput(permissions, stagedPath, destination.parent_path());
+    if (action == detail::Publication::error)
+        return {Status::sdkError, mega::MegaError::API_EWRITE};
+    if (action == detail::Publication::copy)
+        return detail::copyAndPublish(stagedPath, destination, stop, std::move(result));
+#endif
     if (const auto publishError = detail::publishWithoutReplacement(stagedPath, destination)) {
         if ((custom || parent != destination.parent_path()) && publishError == std::errc::cross_device_link)
             return detail::copyAndPublish(stagedPath, destination, stop, std::move(result));
         return {publishError == std::errc::file_exists ? Status::unsafeDestination : Status::sdkError,
                 publishError == std::errc::file_exists ? 0 : mega::MegaError::API_EWRITE};
     }
+#ifndef _WIN32
+    permissions.committed();
+#endif
     result.path = destination;
     return result;
 }
