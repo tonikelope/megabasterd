@@ -1,6 +1,7 @@
 #pragma once
 #include "account_cache.hpp"
 #include "platform/credential_store.hpp"
+#include "core/cancellation.hpp"
 #include <QHash>
 #include <QSet>
 #include <memory>
@@ -19,6 +20,7 @@ struct Batch {
 };
 // Fixed data files only. No JVM, object instantiation, session tokens or network.
 struct PasswordRequired {};
-Batch read(const QString& directory, QSet<QString> existing, const platform::Secret* master = nullptr);
+Batch read(const QString& directory, QSet<QString> existing, const platform::Secret* master = nullptr,
+           core::StopToken stop = {});
 QByteArray fingerprint(const QString& directory);
 } // namespace mb2::desktop::doctor

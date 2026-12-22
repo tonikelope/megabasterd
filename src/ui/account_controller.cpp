@@ -836,7 +836,7 @@ bool AccountController::viewInBrowser(QObject* browser)
                     opened = openAccountBrowser(*web, url, AccountWeb::script(AccountWeb::Browse), false);
             }
             busy_ = false;
-            message_ = opened ? QString{} : tr("MEGA could not complete the account request.");
+            message_ = opened || stop.stop_requested() ? QString{} : tr("MEGA could not complete the account request.");
             emit stateChanged();
             emit browserStarted(opened);
         }, Qt::QueuedConnection);

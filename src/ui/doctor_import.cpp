@@ -254,13 +254,14 @@ QByteArray fingerprint(const QString& directory) {
     return scan(directory, [](size_t, const QByteArray&, qint64) {});
 }
 
-Batch read(const QString& directory, QSet<QString> existing, const platform::Secret* master) {
+Batch read(const QString& directory, QSet<QString> existing, const platform::Secret* master, core::StopToken stop) {
     Batch batch;
     LegacyKey keyMaterial;
     QHash<QString, int> rows;
     QList<std::shared_ptr<cache::Imported>> data;
     QHash<QPair<int,QString>, qsizetype> paths;
     batch.fingerprint = scan(directory, [&](size_t i, QByteArray& bytes, qint64 timestamp) {
+        require(!stop.stop_requested());
         const bool plain = QByteArrayView(bytes).startsWith(QByteArrayView("\xac\xed\0\x05", 4));
         if (!plain) {
             require(bytes.size() >= 16 && bytes.size() % 16 == 0);
@@ -272,6 +273,7 @@ Batch read(const QString& directory, QSet<QString> existing, const platform::Sec
         }
         Reader r(plain ? QByteArrayView(bytes) : keyMaterial.open(bytes));
         r.read(i == 4, [&](const QString& key, int h) {
+            require(!stop.stop_requested());
             if (!i) {
                 const auto email = key.trimmed();
                 const auto name = email.toCaseFolded();
@@ -332,7 +334,7 @@ Batch read(const QString& directory, QSet<QString> existing, const platform::Sec
             }
         });
     });
-    require(batch.fingerprint == fingerprint(directory));
+    require(!stop.stop_requested() && batch.fingerprint == fingerprint(directory));
     return batch;
 }
 } // namespace mb2::desktop::doctor

@@ -240,13 +240,14 @@ void AccountBook::exportBackup(const QUrl& file, const QString& password, const 
     }
     busy_ = true;
     emit changed();
-    pool_.start([this, path = file.toLocalFile(), pass = backupPassphrase(password), rows = std::move(rows)] {
+    const auto work = AppClipboard::beginWork(QCoreApplication::translate("AccountBackupDialog", "Export accounts"));
+    pool_.start([this, work, path = file.toLocalFile(), pass = backupPassphrase(password), rows = std::move(rows)] {
         bool ok = false;
-        try { ok = backup::save(path, rows, *pass); }
+        try { ok = backup::save(path, rows, *pass, work->stop.get_token()); }
         catch (const std::exception&) {}
-        QMetaObject::invokeMethod(this, [this, ok] {
+        QMetaObject::invokeMethod(this, [this, work, ok] {
             busy_ = false;
-            if (!ok) message_ = tr("Could not save the backup. Choose a new file name.");
+            if (!ok && !work->stop.stop_requested()) message_ = tr("Could not save the backup. Choose a new file name.");
             emit changed();
             if (ok) emit backupSaved();
         }, Qt::QueuedConnection);
@@ -269,13 +270,15 @@ void AccountBook::previewBackup(const QUrl& file, const QString& password, const
     busy_ = true;
     message_ = tr("Reading accounts…");
     emit changed();
-    pool_.start([this, seen, path = file.toLocalFile(), pass = backupPassphrase(password)] {
+    const auto work = AppClipboard::beginWork(message_);
+    pool_.start([this, work, seen, path = file.toLocalFile(), pass = backupPassphrase(password)] {
         std::optional<QList<backup::Account>> rows;
-        try { rows = backup::load(path, *pass); }
+        try { if (!work->stop.stop_requested()) rows = backup::load(path, *pass); }
         catch (const std::exception&) {}
-        QMetaObject::invokeMethod(this, [this, seen, rows = std::move(rows)] {
+        QMetaObject::invokeMethod(this, [this, work, seen, rows = std::move(rows)] {
             busy_ = false;
             message_.clear();
+            if (work->stop.stop_requested()) { emit changed(); return; }
             if (!rows) message_ = tr("Incorrect password or invalid backup.");
             else {
                 // Use the existing encrypted account book for persistence.
@@ -315,16 +318,18 @@ void AccountBook::readDoctor(QString directory, const QVariantList& sessions, st
     busy_ = true;
     message_ = tr("Reading accounts…");
     emit changed();
-    pool_.start([this, seen, directory, pass = std::move(pass)]() mutable {
+    const auto work = AppClipboard::beginWork(message_);
+    pool_.start([this, work, seen, directory, pass = std::move(pass)]() mutable {
         auto result = std::make_shared<doctor::Batch>();
         const bool supplied = bool(pass);
         bool ask = false;
-        try { *result = doctor::read(directory, seen, pass.get()); }
+        try { *result = doctor::read(directory, seen, pass.get(), work->stop.get_token()); }
         catch (const doctor::PasswordRequired&) { ask = true; }
         catch (const std::exception&) { result.reset(); }
         pass.reset();
-        QMetaObject::invokeMethod(this, [this, directory, result, supplied, ask] {
+        QMetaObject::invokeMethod(this, [this, work, directory, result, supplied, ask] {
             busy_ = false;
+            if (work->stop.stop_requested()) { message_.clear(); emit changed(); return; }
             if (ask || (!result && supplied)) {
                 doctorSource_ = directory;
                 message_ = ask ? QString{} : tr("Incorrect password or invalid backup.");

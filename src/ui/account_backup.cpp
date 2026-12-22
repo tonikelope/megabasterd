@@ -40,9 +40,10 @@ bool validPath(const QString& path)
 }
 } // namespace
 
-bool save(const QString& path, const QList<Account>& accounts, const platform::Secret& passphrase)
+bool save(const QString& path, const QList<Account>& accounts, const platform::Secret& passphrase,
+          core::StopToken stop)
 {
-    if (!validPath(path) || accounts.isEmpty() || accounts.size() > maxAccounts || sodium_init() < 0) return false;
+    if (stop.stop_requested() || !validPath(path) || accounts.isEmpty() || accounts.size() > maxAccounts || sodium_init() < 0) return false;
     const QFileInfo target{path};
     if (target.exists() || target.isSymLink()) return false;
     qsizetype length = 4;
@@ -79,7 +80,7 @@ bool save(const QString& path, const QList<Account>& accounts, const platform::S
     auto* nonce = salt + crypto_pwhash_SALTBYTES;
     randombytes_buf(salt, crypto_pwhash_SALTBYTES);
     randombytes_buf(nonce, crypto_secretbox_NONCEBYTES);
-    if (!derive(key, passphrase, salt) ||
+    if (stop.stop_requested() || !derive(key, passphrase, salt) || stop.stop_requested() ||
         crypto_secretbox_easy(nonce + crypto_secretbox_NONCEBYTES, clear.raw(), length, nonce, key.raw()) != 0)
         return false;
 
@@ -88,7 +89,7 @@ bool save(const QString& path, const QList<Account>& accounts, const platform::S
     QTemporaryFile file(target.dir().filePath(QStringLiteral(".mb2-accounts-XXXXXX")));
     if (!file.open() || file.write(payload) != payload.size() || !file.flush()) return false;
     file.close();
-    if (file.error() != QFile::NoError || !file.rename(path)) return false;
+    if (file.error() != QFile::NoError || stop.stop_requested() || !file.rename(path)) return false;
     file.setAutoRemove(false);
     return true;
 }

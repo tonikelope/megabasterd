@@ -12,6 +12,7 @@ RowLayout {
     required property bool ready
     property bool retryButton: false
     property bool waiting: false
+    property var startedAccount: null
     readonly property bool needsCode: !!account && !account.signedIn && account.mfaRequired
     readonly property bool canConnect: !!account && !waiting && !ready && !account.busy &&
         (account.signedIn || account.imported) && (!needsCode || code.text.trim().length > 0)
@@ -20,21 +21,27 @@ RowLayout {
     visible: !!account && !ready
 
     function reset() {
+        const owner = startedAccount
+        startedAccount = null
         waiting = false
+        if (owner && owner.busy && !owner.uploading) owner.cancel()
         code.clear()
     }
     onAccountChanged: reset()
     function connectAccount() {
         if (!canConnect) return
         waiting = true
+        startedAccount = account
         if (account.signedIn) account.refresh()
         else if (!book.connectOnDemand(account, code.text)) waiting = false
+        if (!waiting) startedAccount = null
         code.clear()
         if (waiting && !account.busy) finish()
     }
     function finish() {
         if (!waiting || !account || account.busy) return
         waiting = false
+        startedAccount = null
         if (ready) connected(account)
         else if (needsCode) code.forceActiveFocus()
     }
@@ -43,12 +50,11 @@ RowLayout {
         function onStateChanged() { access.finish() }
     }
 
-    BusyIndicator {
+    ProgressBar {
         objectName: "destinationProgress"
-        implicitWidth: 32
-        implicitHeight: 32
-        running: access.visible && (access.waiting || (!!access.account && access.account.busy))
-        visible: running
+        Layout.preferredWidth: Math.min(120, access.width * 0.3)
+        visible: access.waiting || (!!access.account && access.account.busy)
+        indeterminate: visible
     }
     Label {
         Layout.fillWidth: true

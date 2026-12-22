@@ -2662,6 +2662,9 @@ bool verifyAccountBackup()
         book.exportBackup(file, pass, {first, first});
         if (saved || QFile::exists(file.toLocalFile())) return bad(__LINE__);
         book.exportBackup(file, pass, rows);
+        AppClipboard::cancelWork();
+        if (!wait(book) || saved || QFile::exists(file.toLocalFile()) || !book.message().isEmpty()) return bad(__LINE__);
+        book.exportBackup(file, pass, rows);
         book.exportBackup(other, pass, rows);
         if (!wait(book) || saved != 1 || !book.message().isEmpty() || QFile::exists(other.toLocalFile())) return bad(__LINE__);
         original = read(file);
@@ -2677,6 +2680,9 @@ bool verifyAccountBackup()
         AccountBook book(root, path);
         QVariantList rows;
         QObject::connect(&book, &AccountBook::added, [&](QVariantList batch) { rows = batch; });
+        book.previewBackup(file, pass, {});
+        AppClipboard::cancelWork();
+        if (!wait(book) || book.count() || !rows.isEmpty() || !book.message().isEmpty()) return bad(__LINE__);
         book.previewBackup(file, "incorrect", {});
         if (!wait(book) || book.message().isEmpty() || book.count() || !rows.isEmpty()) return bad(__LINE__);
         for (const int offset : {0, 12, 31, 120, -1}) {

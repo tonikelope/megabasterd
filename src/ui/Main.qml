@@ -154,7 +154,7 @@ ApplicationWindow {
         width: Math.min(520, window.width - 40)
         modal: true
         focus: true
-        closePolicy: launching ? Popup.NoAutoClose : Popup.CloseOnEscape
+        closePolicy: Popup.CloseOnEscape
         background: Rectangle { radius: 12; color: theme.surface; border.color: theme.controlLine }
         function showAccount(row) {
             if (session || !row || row.busy) return
@@ -172,7 +172,14 @@ ApplicationWindow {
                 failed = true
             }
         }
-        onClosed: { browserAccess.reset(); session = null; launching = false }
+        onAboutToHide: {
+            browserAccess.reset()
+            if (launching && session) {
+                launching = false
+                session.cancel()
+            }
+        }
+        onClosed: session = null
         Connections {
             target: browserDialog.session
             function onBrowserStarted(success) {
@@ -202,7 +209,7 @@ ApplicationWindow {
                 onConnected: browserDialog.launch()
                 onAccepted: connectAccount()
             }
-            BusyIndicator { running: browserDialog.launching; visible: running; Layout.alignment: Qt.AlignHCenter }
+            ProgressBar { Layout.fillWidth: true; visible: browserDialog.launching; indeterminate: visible }
             Label {
                 visible: browserDialog.failed
                 text: qsTranslate("mb2::desktop::AccountController", "MEGA could not complete the account request.")
@@ -214,7 +221,6 @@ ApplicationWindow {
                 colors: theme
                 text: qsTr("Cancel")
                 Layout.alignment: Qt.AlignRight
-                enabled: !browserDialog.launching
                 onClicked: browserDialog.close()
             }
         }
