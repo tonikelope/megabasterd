@@ -1395,9 +1395,7 @@
         </message>
         <message>
             <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Se borrará todo el historial, incluidos los registros que no ves en pantalla. Perderás los enlaces de descarga guardados en este equipo y el progreso de las descargas fallidas o canceladas.
-
-Las transferencias en curso continuarán. Se conservarán los archivos de tu equipo y de MEGA que ya se hayan completado. Los enlaces públicos de MEGA seguirán activos.</translation>
+            <translation>Se borrará todo el historial, incluidos los enlaces de descarga guardados. Las descargas fallidas o canceladas tendrán que empezar desde cero. Se conservarán las transferencias en curso, los archivos ya descargados o subidos y los enlaces públicos.</translation>
         </message>
         <message>
             <source>Download folder</source>
