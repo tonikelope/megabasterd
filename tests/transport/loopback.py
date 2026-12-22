@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import ssl
 import subprocess
+import time
 
 from process_budget import process_timeout
 
@@ -36,6 +37,14 @@ def tls_context(openssl: str, folder: Path, *, name: str = "origin",
         capture_output=True,
         timeout=process_timeout(15),
     )
+    # On WSL, resynchronization with the host can move UTC backwards by
+    # just over a second after OpenSSL sets notBefore. Age only the local
+    # test certificate. Keep the client's normal TLS checks enabled.
+    if hasattr(os, "uname") and "microsoft" in os.uname().release.lower():
+        issued = time.time()
+        deadline = time.monotonic() + 6
+        while time.time() < issued + 2 and time.monotonic() < deadline:
+            time.sleep(0.05)
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.minimum_version = ssl.TLSVersion.TLSv1_2
     context.load_cert_chain(cert, key)

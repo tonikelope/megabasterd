@@ -16,10 +16,26 @@ from loopback import HOST, close, port, tls_context, tunnel
 async def run(folder):
     tls, ca = tls_context(sys.argv[2], folder, san="DNS:mega.nz,IP:127.0.0.1")
     counts = Counter()
+    failures = []
+
+    async def checked(handler, *args):
+        # asyncio otherwise only logs exceptions raised by server callbacks.
+        try:
+            await handler(*args)
+        except Exception as error:
+            failures.append(error)
 
     async def origin(reader, writer):
         try:
-            request = await reader.readuntil(b"\r\n\r\n")
+            try:
+                request = await reader.readuntil(b"\r\n\r\n")
+            except (asyncio.IncompleteReadError, ConnectionResetError) as error:
+                # The first client rejects the hostname before sending HTTP.
+                # Depending on TLS version, the server may already be connected.
+                if getattr(error, "partial", b"") or counts:
+                    raise
+                counts["empty_tls"] += 1
+                return
             assert b"proxy-authorization:" not in request.lower()
             method, path, _ = request.split(b" ", 2)
             if method == b"POST":
@@ -73,18 +89,21 @@ async def run(folder):
             await close(writer)
 
     async with AsyncExitStack() as stack:
-        target = await stack.enter_async_context(await asyncio.start_server(origin, HOST, 0, ssl=tls))
+        target = await stack.enter_async_context(await asyncio.start_server(
+            lambda r, w: checked(origin, r, w), HOST, 0, ssl=tls))
         ports = [str(port(target))]
         kinds = ["http", "socks5h", "https", "socks4a"]
         for kind in kinds:
             server = await stack.enter_async_context(await asyncio.start_server(
-                lambda r, w, k=kind: serve(k, r, w), HOST, 0, ssl=tls if kind == "https" else None))
+                lambda r, w, k=kind: checked(serve, k, r, w), HOST, 0, ssl=tls if kind == "https" else None))
             ports.append(str(port(server)))
         # Keep child management independent of the socket loop. A Windows
         # selector loop handles sockets but does not support subprocess pipes.
         process = await asyncio.to_thread(
             subprocess.run, [sys.argv[1], "--general-proxy", *ports], timeout=process_timeout(35),
             env=dict(os.environ, MB2_TEST_PROXY_CA=str(ca), NO_PROXY="*", no_proxy="*"))
+        if failures:
+            raise failures[0]
         assert process.returncode == 0, (process.returncode, counts)
         assert all(counts[kind] == 2 for kind in kinds), counts
         assert counts[b"HEAD"] == 4 and counts[b"POST"] == 4 and counts[b"GET"] == 3, counts
