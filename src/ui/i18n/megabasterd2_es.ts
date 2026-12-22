@@ -1391,11 +1391,13 @@
         </message>
         <message>
             <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>Se eliminarán el enlace guardado y los bloques de esta descarga incompleta.</translation>
+            <translation>Se quitará esta descarga del historial y se borrarán el enlace y el progreso guardados en este equipo. Para volver a intentarlo tendrás que añadir el enlace y empezar desde cero.</translation>
         </message>
         <message>
             <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Se eliminarán los enlaces de descarga guardados y los bloques de descargas incompletas. Se conservarán las transferencias en curso y los archivos terminados.</translation>
+            <translation>Se borrará todo el historial, incluidos los registros que no ves en pantalla. Perderás los enlaces de descarga guardados en este equipo y el progreso de las descargas fallidas o canceladas.
+
+Las transferencias en curso continuarán. Se conservarán los archivos de tu equipo y de MEGA que ya se hayan completado. Los enlaces públicos de MEGA seguirán activos.</translation>
         </message>
         <message>
             <source>Download folder</source>
