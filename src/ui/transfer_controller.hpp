@@ -32,6 +32,7 @@
 #include <deque>
 #include <map>
 #include <unordered_map>
+#include <unordered_set>
 #include <filesystem>
 #include <memory>
 #include <optional>
@@ -367,6 +368,8 @@ private:
                         bool wholeFolder = false, std::shared_ptr<InboxBatch> inbox = {}, std::string inboxId = {}, int folderDepth = 0);
     void setMessage(QString message, bool linkError = false);
     bool clearingHistory_ = false;
+    std::unordered_set<std::string> pendingHistoryRemovals_;
+    std::weak_ptr<AppClipboard::Work> historyCopy_;
     void removeUnreferencedResults();
     void changeHistory(std::string id);
     void finishHistoryRemoval(const std::string& id, bool saved);

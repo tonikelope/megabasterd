@@ -5814,6 +5814,49 @@ bool verifyCancelledHistoryFailure()
     return true;
 }
 
+bool measureHistory()
+{
+    using namespace mb2::desktop;
+    namespace store = mb2::persistence;
+    HistoryModel model;
+    store::HistoryPage page;
+    const auto entry = [](int id, int t) {
+        return store::HistoryEntry{QString("%1").arg(id, 32, 16, QChar('0')).toStdString(),
+            std::chrono::sys_seconds{std::chrono::seconds{t}}, store::Direction::download,
+            store::Outcome::completed, 5, "same.bin"};
+    };
+    for (int i = 50000; i > 0; --i) page.entries.push_back(entry(i, i));
+    model.restore(std::move(page));
+    const QPersistentModelIndex anchor{model.index(25000)};
+    const auto key = model.idAt(25000);
+    for (int t : {50001, 25000}) {
+        std::vector<store::HistoryEntry> live;
+        for (int i = 1; i <= 250; ++i) live.push_back(entry(50000 + model.rowCount() + i, t));
+        QElapsedTimer timer;
+        timer.start();
+        model.add(std::move(live));
+        qInfo() << "History insertion 250 at" << t << timer.nsecsElapsed() / 1000 << "us";
+        if (!anchor.isValid() || model.idAt(anchor.row()) != key) return false;
+        timer.restart();
+        for (int i = 0; i < model.rowCount(); ++i)
+            if (model.rowForId(model.idAt(i)) != i) return false;
+        qInfo() << "History round trips" << model.rowCount() << timer.nsecsElapsed() / 1000 << "us";
+    }
+    if (anchor.row() != 25500) return false;
+    // Unsorted batches span several insertion runs. Later writes win ties.
+    model.add({entry(200001, 2), entry(200002, 50002), entry(200003, 2),
+               entry(200004, 0), entry(200005, 24999)});
+    const int two = model.rowForId(entry(2, 2).transferId);
+    if (model.idAt(0) != entry(200002, 0).transferId ||
+        model.idAt(two - 2) != entry(200003, 0).transferId ||
+        model.idAt(two - 1) != entry(200001, 0).transferId ||
+        model.idAt(model.rowCount() - 1) != entry(200004, 0).transferId ||
+        model.idAt(anchor.row()) != key) return false;
+    for (int i = 0; i < model.rowCount(); ++i)
+        if (model.rowForId(model.idAt(i)) != i) return false;
+    return true;
+}
+
 bool verifyLargeDownloadHistory()
 {
     using namespace mb2::desktop;
@@ -5858,9 +5901,11 @@ bool verifyLargeDownloadHistory()
             !list->index(10, 0).data(retryRole).toBool() || list->index(1, 0).data(retryRole).toBool() ||
             !list->index(1, 0).data(copyRole).toBool() || list->index(1, 0).data(dirRole).toString().isEmpty())
             return false;
+        timer.restart();
         list->fetchMore({});
         if (!waitForIdle(queue) || list->rowCount() != 500 || queue.rowCount() != 49 ||
             !list->index(250, 0).data(retryRole).toBool() || queue.downloads()->rowCount()) return false;
+        qInfo() << "History page 2" << timer.nsecsElapsed() / 1000 << "us";
     }
     return true;
 }
@@ -5888,7 +5933,7 @@ bool verifyPagedHistory()
     std::vector<store::HistoryEntry> batch;
     for (int i = 1; i <= 1223; ++i) {
         const auto id = QString("%1").arg(i, 32, 16, QChar('0')).toStdString();
-        store::HistoryEntry entry{id, source.front().finishedAt, store::Direction::download,
+        store::HistoryEntry entry{id, source.front().finishedAt + std::chrono::hours{1}, store::Direction::download,
             store::Outcome::completed, 5, "local-" + std::to_string(i)};
         entry.fileAction = store::FileAction::merge;
         batch.push_back(std::move(entry));
@@ -5907,11 +5952,34 @@ bool verifyPagedHistory()
     }
     queue.copyHistoryDownloadLinks();
     if (!waitForIdle(queue) || QGuiApplication::clipboard()->text() != oldest) return false;
+    // A live completion older than an unloaded link must not jump ahead
+    // of it or be read twice when copying before scrolling.
+    const auto delayedId = QUuid::createUuid().toRfc4122().toHex().toStdString();
+    const auto delayedUrl = QStringLiteral("https://mega.nz/file/QbCdEfgh#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+    const auto bytes = delayedUrl.toStdString();
+    struct Cleanup {
+        mb2::platform::CredentialId id;
+        ~Cleanup() { static_cast<void>(mb2::platform::eraseCredential(id)); }
+    } cleanup{{mb2::platform::CredentialKind::transferLink, delayedId}};
+    store::HistoryEntry delayed{delayedId, source.front().finishedAt - std::chrono::hours{1},
+        store::Direction::download, store::Outcome::completed, 5, "older.bin", true};
+    if (!db.prepareDownload(delayedId, std::filesystem::path{temp.filePath("older.bin").toStdU16String()}) ||
+        mb2::platform::writeCredential(cleanup.id, std::as_bytes(std::span(bytes))) != mb2::platform::CredentialStatus::success ||
+        !db.setDownloadReady(delayedId) || !db.record(delayed, true).inserted) return false;
+    auto* model = static_cast<HistoryModel*>(history);
+    model->add({delayed});
+    queue.copyHistoryDownloadLinks();
+    if (!waitForIdle(queue) || QGuiApplication::clipboard()->text() != oldest + "\n\n" + delayedUrl) {
+        qWarning() << "Unloaded original did not precede the backdated live result";
+        return false;
+    }
+    queue.removeHistoryById(QString::fromStdString(delayedId));
+    if (!waitForIdle(queue) || history->rowCount() != 250) return false;
     // Removing the cursor itself and inserting a new result must not shift older pages.
     queue.removeHistory(249);
     if (!waitForIdle(queue)) return false;
     queue.recordUpload("new.bin", 8, true, false, 1);
-    if (!waitForIdle(queue) || name(0) != "new.bin") return false;
+    if (!waitForIdle(queue) || history->rowCount() != 250) return false;
     // Exercise the product ListView as well as the model API. Scroll once to
     // the end of the first page without calling fetchMore from the test.
     if (QGuiApplication::platformName() == "offscreen") {
@@ -5953,10 +6021,15 @@ bool verifyPagedHistory()
         if (more() || !waitForIdle(queue) || history->rowCount() <= before ||
             history->rowCount() > before + 250 || history->rowCount() > 1224) return false;
     }
-    if (history->rowCount() != 1224 || name(1223) != "retry.bin") return false;
-    for (int i = 1; i < 1223; ++i)
-        if (name(i) != "local-" + QString::number(1224 - i - (i >= 250))) return false;
-    const auto retry = history->index(1223, 0);
+    if (history->rowCount() != 1224) return false;
+    int row = 0;
+    for (int i = 1223; i >= 1; --i) {
+        if (i == 974) continue; // Removed cursor.
+        if (name(row++) != "local-" + QString::number(i)) return false;
+    }
+    const auto retry = history->index(model->rowForId(source.front().transferId), 0);
+    if (retry.row() < 1222 || name(retry.row()) != "retry.bin" ||
+        name(retry.row() == 1222 ? 1223 : 1222) != "new.bin") return false;
     if (!retry.data(history->roleNames().key("canRetry")).toBool()) return false;
     queue.retryHistory(retry.data(history->roleNames().key("resultId")).toString());
     if (!waitForIdle(queue) || queue.queuedCount() != 1 || queue.downloads()->rowCount() != 1) return false;
@@ -6009,6 +6082,90 @@ bool verifyWorkCancellation()
         return false;
     }
     return AppClipboard::workLabel().isEmpty();
+}
+
+bool verifyMixedHistory()
+{
+    using namespace mb2::desktop;
+    namespace store = mb2::persistence;
+    QTemporaryDir temp;
+    if (!temp.isValid()) return false;
+    const auto path = std::filesystem::path{temp.filePath("mixed.sqlite").toStdU16String()};
+    store::TransferStore db{path};
+    int sequence = 0;
+    const auto batch = [&](int count, int seconds) {
+        std::vector<store::HistoryEntry> rows;
+        for (int i = 0; i < count; ++i) {
+            const auto id = QString("%1").arg(++sequence, 32, 16, QChar('0')).toStdString();
+            store::HistoryEntry entry{id, std::chrono::sys_seconds{std::chrono::seconds{1700000000 + seconds}},
+                store::Direction::download, store::Outcome::completed, 5, "same.bin"};
+            entry.fileAction = store::FileAction::split;
+            rows.push_back(std::move(entry));
+        }
+        db.recordFileOperations(rows);
+        return rows;
+    };
+    batch(310, 0);
+    batch(250, 20);
+    const auto matches = [&](HistoryModel* model) {
+        const auto all = db.recent(1000);
+        int row = 0;
+        for (const auto& entry : all) {
+            const int pos = model->rowForId(entry.transferId);
+            if (pos < 0 && model->canFetchMore({})) continue;
+            if (pos != row || model->idAt(row) != entry.transferId) return false;
+            ++row;
+        }
+        return row == model->rowCount();
+    };
+    {
+        TransferController queue(path);
+        auto* model = static_cast<HistoryModel*>(queue.history());
+        if (!waitForIdle(queue) || model->rowCount() != 250) return false;
+        const QPersistentModelIndex anchor{model->index(123)};
+        const auto id = model->idAt(123);
+        // An entire page arrives live below the cursor. A single fetch must
+        // skip the overlap and continue to the first unseen records.
+        model->add(batch(250, 10));
+        if (model->rowCount() != 500 || !matches(model)) return false;
+        model->fetchMore({});
+        if (!waitForIdle(queue) || model->rowCount() != 750 || !matches(model)) return false;
+        for (int t : {20, -1, 21, 10, 0, 25, -5, 0}) {
+            model->add(batch(3, t));
+            if (!matches(model) || !anchor.isValid() || model->idAt(anchor.row()) != id) return false;
+        }
+        model->fetchMore({});
+        if (!waitForIdle(queue) || model->canFetchMore({}) || model->rowCount() != 834 || !matches(model))
+            return false;
+        for (int row : {0, 416, 831, -1}) {
+            const auto key = QString::fromStdString(model->idAt(row < 0 ? anchor.row() : row));
+            queue.removeHistoryById(key);
+            if (queue.canClearHistory()) return false;
+            queue.removeHistoryById(key);
+            if (!waitForIdle(queue) || !queue.historyMessage().isEmpty() || !matches(model)) return false;
+        }
+        if (anchor.isValid()) return false;
+    }
+    TransferController reopened(path);
+    auto* model = static_cast<HistoryModel*>(reopened.history());
+    if (!waitForIdle(reopened) || model->rowCount() != 250 || !matches(model)) return false;
+    model->fetchMore({});
+    const auto unrelated = AppClipboard::beginRequest("unrelated");
+    reopened.clearHistory();
+    if (!AppClipboard::current(unrelated)) return false;
+    AppClipboard::discard();
+    reopened.recordUpload("survives.bin", 1, true, false, 1);
+    if (!waitForIdle(reopened) || model->canFetchMore({}) || model->rowCount() != 1 ||
+        model->index(0).data().toString() != "survives.bin" || !matches(model)) return false;
+    const auto key = QString::fromStdString(model->idAt(0));
+    reopened.removeHistoryById(key);
+    const bool enabled = model->index(0).data(model->roleNames().key("canDismiss")).toBool();
+    reopened.removeHistoryById(key);
+    if (!waitForIdle(reopened) || enabled || !reopened.historyMessage().isEmpty() || model->rowCount()) {
+        qWarning() << "Repeated history removal" << enabled << reopened.historyMessage();
+        return false;
+    }
+    return true;
 }
 
 bool verifyBackdatedHistory()
@@ -7647,6 +7804,8 @@ int main(int argc, char* argv[])
             return fail("A legacy instance without a version was not identified");
     }
     if (!verifyWorkCancellation()) return fail("Pending cancellation lost after overlapping work");
+    if (!measureHistory()) return fail("History insertion order");
+    if (!verifyMixedHistory()) return fail("Mixed history invariants failed");
     if (!verifyBackdatedHistory()) return fail("Backdated history changed during paging");
     if (!verifyFileHistory() || !verifyFileHistory(std::chrono::hours{1}))
         return fail("File history or diagnostic privacy failed");

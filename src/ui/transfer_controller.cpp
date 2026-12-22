@@ -377,13 +377,15 @@ QVariant HistoryModel::data(const QModelIndex& index, int role) const
         if (entry.fileAction == persistence::FileAction::automaticMerge) return QStringLiteral("autoMerge");
         return entry.direction == persistence::Direction::upload ? QStringLiteral("up") : QStringLiteral("down");
     case CanDismiss: {
-        if (owner_ && owner_->clearingHistory_) return false;
+        if (owner_ && (owner_->clearingHistory_ || owner_->pendingHistoryRemovals_.contains(entry.transferId))) return false;
         if (entry.direction != persistence::Direction::download || !entry.hasLink ||
             entry.outcome == persistence::Outcome::completed) return true;
         const auto pos = result(entry.transferId);
         return !pos.isValid() || (!owner_->rows_.at(pos.row()).retrying && !owner_->rows_.at(pos.row()).removingHistory);
     }
-    case CanCopy: return hasOriginal(entry);
+    case CanCopy:
+        return hasOriginal(entry) && (!owner_ || (!owner_->clearingHistory_ &&
+            !owner_->pendingHistoryRemovals_.contains(entry.transferId)));
     case DownloadDirectory:
         return entry.visibleTarget ? QDir::toNativeSeparators(
             QString::fromStdU16String(entry.visibleTarget->destination.parent_path().u16string())) : QString{};
@@ -394,7 +396,7 @@ QVariant HistoryModel::data(const QModelIndex& index, int role) const
         return resultLabel(entry.direction == persistence::Direction::upload, entry.outcome);
     case ResultId: return QString::fromStdString(entry.transferId);
     case CanRetry:
-        if (owner_ && owner_->clearingHistory_) return false;
+        if (owner_ && (owner_->clearingHistory_ || owner_->pendingHistoryRemovals_.contains(entry.transferId))) return false;
         return entry.fileAction == persistence::FileAction::none && entry.outcome != persistence::Outcome::completed &&
                result(entry.transferId).data(CanRetry).toBool();
     case UploadDestination: {
@@ -569,18 +571,28 @@ void HistoryModel::add(std::vector<persistence::HistoryEntry> history)
         endInsertRows();
         return;
     }
-    for (auto& entry : history) {
-        const auto position = std::ranges::lower_bound(history_, entry.finishedAt, std::greater{},
-                                                        &persistence::HistoryEntry::finishedAt);
-        const auto row = static_cast<int>(position - history_.begin());
-        beginInsertRows({}, row, row);
-        if (hasOriginal(entry)) ++loadedLinks_;
-        history_.insert(history_.begin() + row, std::move(entry));
-        if (row < rowCount() / 2) {
-            --firstPosition_;
-            indexRows(0, row + 1);
+    // A delayed batch can land in the middle of a large loaded history.
+    // Insert each contiguous run once and reindex only the nearer end.
+    using Entry = persistence::HistoryEntry;
+    std::ranges::reverse(history);
+    std::ranges::stable_sort(history, std::greater{}, &Entry::finishedAt);
+    auto first = history.begin();
+    while (first != history.end()) {
+        const auto pos = std::ranges::lower_bound(history_, first->finishedAt, std::greater{}, &Entry::finishedAt);
+        const auto last = pos == history_.end() ? history.end() :
+            std::ranges::upper_bound(first, history.end(), pos->finishedAt, std::greater{}, &Entry::finishedAt);
+        const int row = static_cast<int>(pos - history_.begin());
+        const int count = static_cast<int>(last - first);
+        const bool front = row < rowCount() - row;
+        beginInsertRows({}, row, row + count - 1);
+        loadedLinks_ += static_cast<std::size_t>(std::count_if(first, last, hasOriginal));
+        history_.insert(pos, std::make_move_iterator(first), std::make_move_iterator(last));
+        if (front) {
+            firstPosition_ -= count;
+            indexRows(0, row + count);
         } else indexRows(row, rowCount());
         endInsertRows();
+        first = last;
     }
 }
 
@@ -3087,7 +3099,7 @@ void TransferController::viewHistoryLink(int row)
         const auto text = work->stop.stop_requested() ? QString{} : originalUrl(id, temporary);
         QMetaObject::invokeMethod(this, [this, pos, text, work] {
             --storageTasks_;
-            if (pos.isValid() && !shuttingDown_ && !work->stop.stop_requested()) {
+            if (pos.isValid() && pos.data(CanCopy).toBool() && !shuttingDown_ && !work->stop.stop_requested()) {
                 historyMessage_ = text.isEmpty() ? tr("The original link is unavailable.") : QString{};
                 emit historyMessageChanged();
                 if (!text.isEmpty()) emit originalLinkReady(pos.data(FileName).toString(), text);
@@ -3132,6 +3144,7 @@ void TransferController::copyHistorySelection(const QStringList& ids, QObject* b
     auto* accounts = qobject_cast<AccountBook*>(book);
     if (!accounts || missing.isEmpty()) { copySources({}, true, selected); return; }
     const auto request = AppClipboard::beginRequest();
+    historyCopy_ = request;
     accounts->resolvePublicBatch(std::move(missing), sessions,
         [owner = QPointer<TransferController>(this), selected, request](const auto& resolved) {
             if (owner && AppClipboard::current(request)) owner->copySources({}, true, selected, resolved, request);
@@ -3149,10 +3162,12 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
         std::shared_ptr<platform::Secret> temporary;
         QString publicUrl{};
         bool upload = false;
+        bool belowCursor = false;
     };
     std::vector<Source> sources;
     std::optional<persistence::HistoryCursor> older;
     if (fromHistory) {
+        historyCopy_ = request;
         // History has its own order, visibility and retention. A session-only
         // source may still live in the controller instead of the vault.
         std::map<std::string_view, std::shared_ptr<platform::Secret>> temporary;
@@ -3176,7 +3191,9 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
             }
             if (!hasOriginal(entry)) continue;
             const auto it = temporary.find(entry.transferId);
-            sources.push_back({entry.transferId, it == temporary.end() ? nullptr : it->second});
+            const bool below = history_.older_ &&
+                entry.finishedAt.time_since_epoch().count() < history_.older_->finishedAt;
+            sources.push_back({entry.transferId, it == temporary.end() ? nullptr : it->second, {}, false, below});
         }
         if (selected.isEmpty() && !history_.oldestLink_.empty()) older = history_.older_;
     } else {
@@ -3207,8 +3224,15 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
                 links.append(std::move(text));
             }
         };
+        // A live result below the cursor also occurs in the older SQLite
+        // stream. Resolve it there, once, in chronological order.
+        std::unordered_map<std::string_view, const Source*> delayed;
         for (const auto& source : sources) {
             if (request->stop.stop_requested()) break;
+            if (older && source.belowCursor) {
+                delayed.emplace(source.id, &source);
+                continue;
+            }
             appendLink(source.upload ? source.publicUrl : originalUrl(source.id, source.temporary));
         }
         // Keep the click-time boundary even if the UI loads more pages while the vault is busy.
@@ -3217,10 +3241,19 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
                 const auto ids = persistence::TransferStore{historyPath_}.olderLinkIds(*older);
                 for (const auto& id : ids) {
                     if (request->stop.stop_requested()) break;
-                    appendLink(originalUrl(id, nullptr));
+                    const auto found = delayed.find(id);
+                    appendLink(originalUrl(id, found == delayed.end() ? nullptr : found->second->temporary));
+                    if (found != delayed.end()) delayed.erase(found);
                 }
             } catch (const std::exception&) {
                 incomplete = true;
+            }
+        }
+        // Preserve session-only sources and the loaded subset on a store error.
+        if (!delayed.empty()) {
+            for (const auto& source : sources) {
+                if (request->stop.stop_requested()) break;
+                if (delayed.contains(source.id)) appendLink(originalUrl(source.id, source.temporary));
             }
         }
         QMetaObject::invokeMethod(this, [this, fromHistory, incomplete, batch, request, links = std::move(links)] {
@@ -3279,7 +3312,7 @@ void TransferController::removeHistoryById(const QString& id)
 
 bool TransferController::canClearHistory() const
 {
-    return !clearingHistory_ && std::ranges::none_of(rows_, [](const Row& row) {
+    return !clearingHistory_ && pendingHistoryRemovals_.empty() && std::ranges::none_of(rows_, [](const Row& row) {
         return row.retrying || row.removingHistory;
     });
 }
@@ -3295,16 +3328,18 @@ void TransferController::changeHistory(std::string id)
     // Mark only the results already finished at the time of this request.
     // A transfer can finish while the storage worker is talking to the vault.
     if (id.empty()) {
-        AppClipboard::discard(); // Discard pending history reads before the store clears.
+        if (AppClipboard::current(historyCopy_.lock())) AppClipboard::discard();
         clearingHistory_ = true;
         for (auto& row : rows_) row.removingHistory = row.finished();
     } else {
+        if (pendingHistoryRemovals_.contains(id)) return;
         const auto pos = history_.result(id);
         if (pos.isValid()) {
             auto& row = rows_[pos.row()];
             if (row.retrying || row.removingHistory) return;
             if (row.finished()) row.removingHistory = true;
         }
+        pendingHistoryRemovals_.insert(id);
     }
     ++storageTasks_;
     storagePool_.start([this, id] {
@@ -3326,6 +3361,7 @@ void TransferController::changeHistory(std::string id)
         } catch (const std::exception&) {}
         QMetaObject::invokeMethod(this, [this, id, saved, cleaned] {
             --storageTasks_;
+            pendingHistoryRemovals_.erase(id);
             finishHistoryRemoval(id, saved);
             if (!saved || !cleaned) {
                 historyMessage_ = saved ? tr("List updated. Cleanup will resume on the next start.")
@@ -3338,7 +3374,7 @@ void TransferController::changeHistory(std::string id)
     });
     if (id.empty()) {
         if (history_.rowCount()) emit history_.dataChanged(history_.index(0), history_.index(history_.rowCount() - 1),
-                                                            {CanDismiss, CanRetry});
+                                                            {CanDismiss, CanRetry, CanCopy});
     } else history_.refreshResult(id);
     emit queueChanged();
 }
@@ -3377,7 +3413,7 @@ void TransferController::finishHistoryRemoval(const std::string& id, bool saved)
         clearingHistory_ = false;
         if (saved) history_.restore({});
         else if (history_.rowCount())
-            emit history_.dataChanged(history_.index(0), history_.index(history_.rowCount() - 1), {CanDismiss, CanRetry});
+            emit history_.dataChanged(history_.index(0), history_.index(history_.rowCount() - 1), {CanDismiss, CanRetry, CanCopy});
     } else if (saved) history_.remove(id);
     else history_.refreshResult(id);
 }
