@@ -2,6 +2,9 @@
 #ifdef MB2_SDK_CHECKPOINTS
 #include <megaapi_impl.h>
 #include <mega/upload_resume.h>
+#ifdef MEGA_USE_WSUPLOAD
+#include <mega/transfer/ws/wsupload_engine.h>
+#endif
 #include "mega/upload_checkpoint_pump.hpp"
 #include "mega/sdk_checkpoint.hpp"
 #include "mega/sdk_download_listener.hpp"
@@ -515,6 +518,32 @@ int main() try {
         require(result.first == API_EOVERQUOTA && result.second == 1210, "Invalid quota duration");
     }
     checkCheckpoint(*client, directory.path);
+#ifdef MEGA_USE_WSUPLOAD
+    {
+        // No files or transport. Hold the engine lock while exercising the
+        // real SDK pool, so workers cannot start handshakes or race the test.
+        ws::UploadEngine::Impl engine(*client);
+        std::lock_guard lock(engine.uploadMutex);
+        auto& pools = engine.poolMgr.mPools;
+        pools.push_back(std::make_unique<ws::WsPool>(
+            std::make_pair(std::string("wss://127.0.0.1/unused"), m_off_t{0}), 0, &engine, 6));
+        auto& pool = *pools.back();
+        const auto now = ws::SteadyTime::ds();
+        const auto* last = pool.mActiveThreads.back().get();
+        pool.applyDispatchWindow(2, 6, now);
+        require(pool.mActiveThreads.size() == 6 && last->parkedSince == now &&
+                !pool.mActiveThreads[1]->parkedSince, "WS surplus did not park");
+        pool.applyDispatchWindow(6, 6, now + 30);
+        require(pool.mActiveThreads.back().get() == last && !last->parkedSince &&
+                pool.mExitingThreads.empty(), "WS refill replaced warm workers");
+        pool.applyDispatchWindow(2, 4, now + 31);
+        require(pool.mActiveThreads.size() == 4 && pool.mExitingThreads.size() == 2 &&
+                pool.mExitingThreads.back()->drainBeforeExit, "WS capacity not returned");
+        pool.applyDispatchWindow(2, 4, now + 81);
+        require(pool.mActiveThreads.size() == 2 && pool.mExitingThreads.size() == 4,
+                "WS idle workers retained beyond the reuse interval");
+    }
+#endif
     {
         auto budget = std::make_shared<mb2::core::SlotBudget>(40);
         mb2::core::SlotClaim first(budget), second(budget);

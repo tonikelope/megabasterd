@@ -52,7 +52,7 @@ auto waitForTransfer(Api& api, int direction, Completion& completion,
         const bool idle = manual || dispatch != DispatchState::running;
         share.include(!idle);
         const auto rate = share.rate();
-        if (rate != applied || requires { api.reconcile(direction); }) {
+        if (rate != applied || requires { api.reconcile(direction, 1); }) {
             setBandwidth(api, direction, rate);
             applied = rate;
         }

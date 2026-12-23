@@ -1808,18 +1808,19 @@ AccountUploadResult MegaAccountSession::uploadFile(const fs::path &localFile,
     std::optional<UploadTerminal> terminal;
     try {
 #ifdef MEGA_USE_WSUPLOAD
-        mega::activity::Registration activity(stagingName, {
-            recovery.memberConnections ? recovery.memberConnections(recovery.ordinal) : nullptr,
-            recovery.connections});
         detail::WsUploadWindow window(bandwidth ? bandwidth->slotBudget : nullptr, connections, uploadBytes, recovery.folderSlots);
         detail::UploadChannels::Channel<mega::MegaApi> channel(impl_->uploads, api, listener.stopTarget, window.ceiling());
+        mega::activity::Registration activity(stagingName, {
+            recovery.memberConnections ? recovery.memberConnections(recovery.ordinal) : nullptr,
+            recovery.connections, channel.window()});
         detail::SharedUploadWait wait{channel, listener.result, lock};
         const auto available = [&](bool paused) {
             const bool granted = window.poll(paused, [&](int grant) {
                 channel.grant(grant);
                 if (recovery.slotChanged) recovery.slotChanged(grant);
             });
-            channel.reconcile(mega::MegaTransfer::TYPE_UPLOAD);
+            channel.reconcile(mega::MegaTransfer::TYPE_UPLOAD,
+                              bandwidth && bandwidth->slotBudget ? bandwidth->slotBudget->limit() : connections);
             return granted ? detail::DispatchState::running : detail::DispatchState::pauseSdk;
         };
         // Do not enqueue a WS file before it owns at least one slot.

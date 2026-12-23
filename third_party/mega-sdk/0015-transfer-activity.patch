@@ -38,7 +38,7 @@
 +// A staging name is unique even for simultaneous uploads of the same path.
 +// Snapshot only numeric meters on the SDK thread, never the application's UI.
 +struct Upload {
-+    Count file, job;
++    Count file, job, budget;
 +};
 +class Registration {
 +    static auto& mutex() { static std::mutex m; return m; }
@@ -84,7 +84,7 @@
          mMtime = f->mtime;
 --- a/src/transfer/ws/ws_pool_mgr.cpp
 +++ b/src/transfer/ws/ws_pool_mgr.cpp
-@@ -570,4 +570,55 @@
+@@ -570,4 +570,76 @@
      }
  
 +    // uploadMutex protects fileByNo, mConns and chunks. Count each OPEN
@@ -128,37 +128,74 @@
 +    // Share the account's logical limit among working size classes. Keep
 +    // one bootstrap worker for admission. Retiring workers drain their ACKs.
 +    const auto working = [&](const WsPool& p) {
-+        return !p.mRetiring && (!poolHasNoWork(p) ||
-+            (p.mPinned && impl.pinnedAdmission().urlAdmitted(p.mUrl)));
++        if (p.mRetiring) return false;
++        if (!poolHasNoWork(p)) return true;
++        if (p.mPinned) return impl.pinnedAdmission().urlAdmitted(p.mUrl);
++        // Same eligibility test as the worker, before its first chunk.
++        return impl.hasEligibleFileForPool(p.mMinFileSize, p.mMaxFileSize, nullptr, &p);
 +    };
-+    const bool managed = std::any_of(impl.fileByNo.begin(), impl.fileByNo.end(),
-+        [](const auto& entry) { return entry.second && entry.second->activityMeter.job; });
++    // Every file on this engine belongs to the same account. Read one
++    // immutable snapshot of the account grant per scheduling pass.
++    const auto budgetOwner = std::find_if(impl.fileByNo.begin(), impl.fileByNo.end(),
++        [](const auto& entry) { return entry.second && entry.second->activityMeter.budget; });
++    const bool managed = budgetOwner != impl.fileByNo.end();
 +    unsigned groups = 0;
 +    for (const auto& p: mPools)
 +        if (p && working(*p)) ++groups;
 +    unsigned remaining = impl.poolConnectionLimit();
++    if (managed)
++    {
++        const auto grant = budgetOwner->second->activityMeter.budget->load();
++        remaining = std::min(remaining, static_cast<unsigned>(std::max(0, grant)));
++    }
++    // Spare warm sockets may bridge a short gap between files, but
++    // must not take capacity reserved for any working pool.
++    unsigned spare = impl.poolConnectionLimit() - (groups ? remaining : 0u);
++    const auto dispatch = [&](WsPool& p, unsigned lanes) {
++        const auto cap = static_cast<unsigned char>(std::min<unsigned>(
++            impl.poolConnectionLimit(), lanes + spare));
++        p.applyDispatchWindow(static_cast<unsigned char>(lanes), cap, impl.currentTime);
++        const unsigned kept = p.mNumberOfConnections - lanes;
++        spare -= std::min(spare, kept);
++    };
 +
      // trim connections / refresh stale or stalled pools
      for (std::size_t i = mPools.size(); i-- > 0;)
-@@ -660,5 +711,16 @@
+@@ -579,11 +651,5 @@
+         }
+ 
+-        const bool hasPoolWork = pool->mNumPoolFiles || pool->mUploadingFile ||
+-                                 pool->mNumChunksInFlight || !pool->mToResend.empty();
+-        // SDK-6775: a pinned pool without work scales up only while its URL is admitted (a
+-        // restored upload waiting for its turn keeps one parked thread).
+-        const bool shouldScaleUp =
+-            !pool->mRetiring &&
+-            (hasPoolWork || (pool->mPinned && impl.pinnedAdmission().urlAdmitted(pool->mUrl)));
++        const bool shouldScaleUp = working(*pool);
+         // Connection-count ceiling: a DATASET pool (>= 2 bound files, sticky across dispatcher
+         // trickle-feed flaps via mDatasetSeen) gets the dataset limit unconditionally (the WS
+@@ -660,5 +726,19 @@
          //     default un-ramped (the controller governs ONLY the region above the base; the base
          //     rise stays immediate).
 -        if (shouldScaleUp)
 +        if (managed && shouldScaleUp && groups)
 +        {
-+            const auto share = static_cast<unsigned char>(std::max(1u, remaining / groups));
++            const auto share = static_cast<unsigned char>(remaining / groups);
 +            --groups;
-+            remaining -= std::min<unsigned>(remaining, share);
-+            if (pool->mNumberOfConnections != share) pool->setPoolNumConn(share, true);
++            remaining -= share;
++            // Never strand admission behind a zero window. Individual
++            // zero-grant files are paused by tag by the application.
++            dispatch(*pool, std::max<unsigned>(1, share));
 +        }
-+        else if (managed && !shouldScaleUp && !pool->mRetiring && pool->mNumberOfConnections > 1)
++        else if ((managed || impl.fileByNo.empty()) && !shouldScaleUp && !pool->mRetiring &&
++                 pool->mNumberOfConnections > 1)
 +        {
-+            pool->setPoolNumConn(1, true);
++            dispatch(*pool, 1);
 +        }
 +        else if (shouldScaleUp)
          {
              const bool boostActive = (targetConnLimit > impl.poolConnectionLimit());
-@@ -1735,5 +1797,5 @@
+@@ -1735,5 +1815,5 @@
                                                     i ? apiSizeClasses[i - 1].second : 0,
                                                     mImpl,
 -                                                   mImpl->poolConnectionLimit()));
@@ -167,7 +204,34 @@
      }
 --- a/src/transfer/ws/wsupload_engine.cpp
 +++ b/src/transfer/ws/wsupload_engine.cpp
-@@ -1659,5 +1659,6 @@
+@@ -828,5 +828,5 @@
+                 continue;
+ 
+-            // Non-retiring pools always re-arm to the configured pool limit.
++            // Bootstrap with one worker. checkPools applies the live window.
+             // Retiring pools re-arm only if they still own work — otherwise they
+             // would be picked up by cleanupRetiringPools on the next manager-thread
+@@ -839,10 +839,6 @@
+                 pool->mRetiring && (pool->mUploadingFile || pool->mNumPoolFiles ||
+                                     pool->mNumChunksInFlight || !pool->mToResend.empty());
+-            // SDK-6775: a pinned pool with nothing to send whose URL is not admitted re-arms to
+-            // its one parked thread (stop() zeroed the count); the admission raises it.
+-            const bool pinnedWaiting = pool->mPinned && poolMgr.poolHasNoWork(*pool) &&
+-                                       !mPinnedAdmission.urlAdmitted(pool->mUrl);
+             if (!pool->mRetiring || retiringHasWork)
+-                pool->setPoolNumConn(pinnedWaiting ? 1 : mPoolConnectionLimit);
++                pool->setPoolNumConn(retiringHasWork ? mPoolConnectionLimit : 1);
+         }
+         poolMgr.refreshPools(WsRefreshReason::Start);
+@@ -1086,4 +1082,7 @@
+     inQueue.emplace(raw);
+     fileByNo.emplace(raw->fileno(), raw);
++    // Coalesce file arrivals into the next manager pass without waiting
++    // for the periodic curl timeout or reconfiguring the SDK.
++    if (raw->activityMeter.budget) mAdmissionPassWanted = true;
+ 
+     if (fileList.size() == 1)
+@@ -1659,5 +1658,6 @@
          }
  
 -        pool->setPoolNumConn(newLimit);
@@ -271,3 +335,63 @@
 +            activity::observe(client->httpio, w->meter);
  
      if (!fa || (transfer->size && transfer->progresscompleted == transfer->size)
+--- a/include/mega/transfer/ws/wsupload_internal.h
++++ b/include/mega/transfer/ws/wsupload_internal.h
+@@ -502,4 +502,6 @@
+     // the sliced backoff sleep polls with the lock released, this flag has no lock-free reader.
+     bool drainBeforeExit{false};
++    // Protected by uploadMutex. Parked workers still pump replies.
++    dstime parkedSince{};
+ 
+     explicit WsPoolThread(WsPool* pool); // defined after WsPool
+@@ -928,4 +930,24 @@
+     void checkThreads(bool drainShed = false);
+ 
++    void applyDispatchWindow(unsigned char allowed, unsigned char capacity, dstime now)
++    {
++        // Keep recently used sockets for the next file, but give up the
++        // physical capacity immediately when another pool needs it.
++        if (allowed > mNumberOfConnections) setPoolNumConn(allowed);
++        unsigned char keep = allowed;
++        for (size_t i = 0; i < mActiveThreads.size(); ++i)
++        {
++            auto& since = mActiveThreads[i]->parkedSince;
++            if (i < allowed) since = 0;
++            else
++            {
++                if (!since) since = now;
++                if (i < capacity && SteadyTime::difference(now, since) < secondsToDs(5))
++                    keep = static_cast<unsigned char>(i + 1);
++            }
++        }
++        if (keep < mNumberOfConnections) setPoolNumConn(keep, true);
++    }
++
+     void setPoolNumConn(const unsigned char n, const bool drainShed = false)
+     {
+--- a/src/transfer/ws/ws_pool.cpp
++++ b/src/transfer/ws/ws_pool.cpp
+@@ -1833,4 +1833,11 @@
+         // exactly as before. A pinned pool (SDK-6775) connects once its URL is admitted and
+         // one of its files may send.
++        // Never start or reconnect an unused lane. Existing sockets
++        // must continue receiving acknowledgements and completions.
++        if (th->parkedSince && (!ws || ws->readyState.load() == WsConn::ReadyState::CLOSED))
++        {
++            mImpl->workerWakeCv.wait_for(lk, std::chrono::milliseconds(100));
++            continue;
++        }
+         if (!ws)
+         {
+@@ -2332,5 +2339,11 @@
+                 continue; // next pass reconnects via the CLOSED path, then stages the chunk
+             }
++        }
++
++        if (th->parkedSince)
++        {
++            mImpl->workerWakeCv.wait_for(lk, std::chrono::milliseconds(100));
++            continue;
+         }
+ 
+         // fetch & enqueue next chunk (unlocks around disk I/O internally)
