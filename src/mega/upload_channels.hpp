@@ -2,7 +2,6 @@
 #include "mega/upload_cancellation.hpp"
 #include "core/slot_budget.hpp"
 #include <algorithm>
-#include <atomic>
 #include <limits>
 #include <map>
 #include <mutex>
@@ -15,9 +14,6 @@ namespace mb2::mega_service::detail {
 class UploadChannels {
     struct Entry { int grant{}, ceiling{}; };
     std::map<const void*, Entry> active_;
-    // A session owns one live window, shared by all its WS files. The
-    // SDK samples this atomically without acquiring the account mutex.
-    std::shared_ptr<std::atomic<int>> window_;
     int appliedSlots_ = 0;
     std::int64_t appliedSpeed_ = -1;
     std::uint64_t generation_ = 0;
@@ -27,8 +23,6 @@ public:
     void retire() noexcept {
         ++generation_;
         active_.clear();
-        if (window_) window_->store(0);
-        window_.reset();
         appliedSlots_ = 0;
         appliedSpeed_ = -1;
     }
@@ -42,14 +36,12 @@ public:
     public:
         Channel(UploadChannels& group, Api& api, UploadStopTarget& target, int ceiling)
             : group_(group), api_(api), target_(target), generation_(group.generation_) {
-            if (!group_.window_) group_.window_ = std::make_shared<std::atomic<int>>(0);
             group_.active_.emplace(this, Entry{0, ceiling});
         }
         Channel(const Channel&) = delete;
         Channel& operator=(const Channel&) = delete;
         ~Channel() {
             if (generation_ == group_.generation_) {
-                grant(0);
                 group_.active_.erase(this);
             }
         }
@@ -72,14 +64,9 @@ public:
         void retryPendingConnections(bool disconnect, bool includeTransfers) {
             if (group_.active_.size() == 1) api_.retryPendingConnections(disconnect, includeTransfers);
         }
-        const auto& window() const { return group_.window_; }
         void grant(int value) {
             auto& file = group_.active_.at(this);
-            const int next = std::clamp(value, 0, file.ceiling);
-            if (next != file.grant) {
-                group_.window_->fetch_add(next - file.grant);
-                file.grant = next;
-            }
+            file.grant = std::clamp(value, 0, file.ceiling);
         }
         void reconcile(int direction, int ceiling) {
             applyPause();

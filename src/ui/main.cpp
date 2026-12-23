@@ -73,11 +73,6 @@ void signalPortableReady()
 
 int main(int argc, char* argv[])
 {
-    // Keep WS loss recovery, but never let its optional connection boosts
-    // override the per-file grant from the shared upload budget.
-    qputenv("MEGA_WS_LOSS_CONN_BUMP", "0");
-    qputenv("MEGA_WS_DATASET_CONN_BUMP", "0");
-    qputenv("MEGA_WS_SINGLEFILE_CONN_BUMP", "0");
     QApplication application{argc, argv};
     // Keep the existing Qt profile identifier for settings and lock files.
     application.setApplicationName(QStringLiteral("MegaBasterd 2"));

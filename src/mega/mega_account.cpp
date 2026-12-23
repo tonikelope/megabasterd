@@ -1812,7 +1812,7 @@ AccountUploadResult MegaAccountSession::uploadFile(const fs::path &localFile,
         detail::UploadChannels::Channel<mega::MegaApi> channel(impl_->uploads, api, listener.stopTarget, window.ceiling());
         mega::activity::Registration activity(stagingName, {
             recovery.memberConnections ? recovery.memberConnections(recovery.ordinal) : nullptr,
-            recovery.connections, channel.window()});
+            recovery.connections});
         detail::SharedUploadWait wait{channel, listener.result, lock};
         const auto available = [&](bool paused) {
             const bool granted = window.poll(paused, [&](int grant) {
