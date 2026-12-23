@@ -808,8 +808,6 @@ struct AccountTest {
         int active = -1;
         QObject::connect(&poll, &QTimer::timeout, &loop, [&] {
             if (clock.elapsed() >= 50000 || !queue.busy()) return loop.quit();
-            // One global slot also limits queue admission to one file. Count
-            // all activity before inspecting either row or a pending grant.
             const auto bytes = [&](int row) -> qint64 {
                 const auto it = queue.active_.find(row);
                 return it == queue.active_.end() ? 0 : std::max<std::int64_t>(0, it->second.progress->sample()[0]);
@@ -819,8 +817,7 @@ struct AccountTest {
             if (a + b >= 80 * MiB || queue.history()->rowCount()) return loop.quit();
             const auto together = queue.active_.size() == 2;
             const auto one = queue.reconnectableCount() == 1;
-            const auto pair = together && queue.reconnectableCount() == 2 &&
-                              queue.rows_.at(0).connections == 1 && queue.rows_.at(1).connections == 1;
+            const auto pair = together && queue.reconnectableCount() == 2;
             const bool advanced = a >= markA + MiB && b >= markB + MiB;
             const auto prior = stage;
             if (stage == Stage::start && one && queue.queuedCount() == 1) {
@@ -830,18 +827,18 @@ struct AccountTest {
                 markA = a; markB = b;
                 stage = Stage::single;
             } else if (stage == Stage::single && (active ? b - markB : a - markA) >= MiB) {
-                prefs.setGlobalDownloadSlots(2);
+                prefs.setParallelDownloads(2);
                 stage = Stage::pair;
             } else if (stage == Stage::pair && pair && a > 0 && b > 0) {
                 if (queue.reconnectActiveDownloads() != 2) return loop.quit();
                 markA = a; markB = b;
                 stage = Stage::group;
             } else if (stage == Stage::group && advanced) {
-                prefs.setGlobalDownloadSlots(1);
+                queue.pause(0, true);
                 stage = Stage::draining;
             } else if (stage == Stage::draining && together && one) {
                 if (queue.reconnectDownload(queue.canReconnect(0) ? 1 : 0)) return loop.quit();
-                prefs.setGlobalDownloadSlots(2);
+                queue.pause(0, false);
                 markA = a; markB = b;
                 stage = Stage::restored;
             } else if (stage == Stage::restored && pair && advanced) {
@@ -5819,7 +5816,6 @@ bool verifySameAccountUploads(const QTemporaryDir& directory)
     }
     DesktopPreferences preferences{directory.filePath("parallel.ini")};
     preferences.setParallelUploads(6);
-    preferences.setUploadSlots(1);
     std::atomic_int started{0}, live{0};
     QSemaphore releases;
     int complete = 0, cancelled = 0;
@@ -5871,7 +5867,7 @@ bool verifySameAccountUploads(const QTemporaryDir& directory)
     const auto remaining = UploadJournal(path).restore();
     if (remaining.size() != 10 || std::ranges::count_if(remaining, [](const auto& job) { return job->started; }) != 5)
         return false;
-    std::cout << "One account: 12 files, 6 simultaneous tasks with one slot each, isolated pause and cancel, 5 interrupted and 5 pending after restart passed\n";
+    std::cout << "One account: 12 files, 6 simultaneous tasks, isolated pause and cancel, 5 interrupted and 5 pending after restart passed\n";
     return true;
 }
 
@@ -7991,12 +7987,10 @@ int main(int argc, char* argv[])
     if (qEnvironmentVariableIsSet("MB2_TEST_PUBLIC_FOLDER")) {
         using namespace mb2::desktop;
         DesktopPreferences runtime{settingsFile};
-        runtime.setDownloadSlots(5);
         const bool pair = qEnvironmentVariable("MB2_TEST_FOLDER_RECONNECT") == QStringLiteral("1");
         if (pair) {
-            runtime.setParallelDownloads(2);
+            runtime.setParallelDownloads(1);
             runtime.setDownloadLimit(2048);
-            runtime.setGlobalDownloadSlots(1);
             runtime.setKeepCrypterParts(false);
         }
         std::unique_ptr<ProxyController> relay;
@@ -8031,9 +8025,6 @@ int main(int argc, char* argv[])
                 if (!waitForIdle(*relay) || relay->directFirst() || relay->rowCount() != (routes ? 2 : 1) ||
                     !relay->routingAvailable()) return fail("Missing loopback data route");
                 transfers.setProxyController(*relay);
-                runtime.setAutoProxySlots(false);
-                runtime.setDownloadSlots(2);
-                runtime.setGlobalDownloadSlots(2);
                 runtime.setRecoverDownloads(true);
                 runtime.setDownloadIdleMinutes(1);
             }
@@ -8104,8 +8095,6 @@ int main(int argc, char* argv[])
         if (!waitForIdle(transfers) || !received || transfers.history()->rowCount() != 1 ||
             (displayStatus(transfers, 0) != QStringLiteral("Cancelled") && displayStatus(transfers, 0) != QStringLiteral("Complete")))
             return fail("Live SDK transfer did not receive data or finish cleanly");
-        const auto limit = transfers.roleNames().key("slotLimit");
-        if (transfers.data(transfers.index(0), limit).toInt() != 5) return fail("Slot limit missing");
         if (QGuiApplication::platformName() == QStringLiteral("offscreen")) {
             transfers.copyOriginal(0);
             if (!waitForIdle(transfers) || QGuiApplication::clipboard()->text() != qEnvironmentVariable("MB2_TEST_PUBLIC_FOLDER"))
@@ -9441,8 +9430,8 @@ int main(int argc, char* argv[])
                 mb2::desktop::AccountTest::setUploadRate(account, 1048576);
                 QCoreApplication::processEvents();
                 const auto capacity = visibleChild(visibleChild, quickWindow->contentItem(), "transferCapacity");
-                if (!capacity || capacity->property("text").toString() != "6 slots / 3 conexiones")
-                    return fail("Slot grant and observed connections not distinguished");
+                if (!capacity || capacity->property("text").toString() != "3 conexiones")
+                    return fail("Expected observed connection count only");
                 const auto badge = visibleChild(visibleChild, quickWindow->contentItem(), "uploadDeletionTag");
                 const auto speed = visibleChild(visibleChild, quickWindow->contentItem(), "transferSpeed");
                 if (!visibleChild(visibleChild, quickWindow->contentItem(), "activeVideoBadges") ||
@@ -11398,7 +11387,7 @@ int main(int argc, char* argv[])
                     return fail("Cannot open advanced settings with the SmartProxy button");
                 settle();
                 for (auto name : {"proxyRefresh", "proxyTimeout", "proxyBlock", "proxyShuffle",
-                                  "rotateProxyAfterSuccess", "autoProxySlots", "proxySlotLimitControl"}) {
+                                  "rotateProxyAfterSuccess"}) {
                     auto* field = window->findChild<QQuickItem*>(QString::fromLatin1(name));
                     if (!field || !field->isVisible() || field->width() <= 0 ||
                         settings->property("visible").toBool() || !advancedOptions->property("visible").toBool())
@@ -11982,14 +11971,11 @@ int main(int argc, char* argv[])
                             window->setProperty("settingsSection", section);
                             settle();
                             const bool up = section == 2;
-                            const auto* slotsLess = up ? "uploadSlotsLess" : "downloadSlotsLess";
-                            const auto* slotsMore = up ? "uploadSlotsMore" : "downloadSlotsMore";
-                            const auto row = control(up ? "uploadSlotsControl" : "downloadSlotsControl");
+                            const auto* less = up ? "parallelUploadsLess" : "parallelDownloadsLess";
+                            const auto row = control(up ? "parallelUploadsControl" : "parallelDownloadsControl");
                             if (!centeredGroup(up ? "uploadSettings" : "downloadSettings") ||
-                                !aligned(slotsLess, up ? "parallelUploadsLess" : "parallelDownloadsLess") ||
-                                !aligned(slotsMore, up ? "globalUploadSlotsMore" : "globalDownloadSlotsMore") ||
                                 row.isEmpty() || row.width() > 320 * factor ||
-                                std::abs(control(slotsLess).left() - control(up ? "uploadLimit" : "downloadLimit").left()) > 2)
+                                std::abs(control(less).left() - control(up ? "uploadLimit" : "downloadLimit").left()) > 2)
                                 return fail("Transfer controls are too spread out or no longer aligned");
                             if (!up && (!aligned("chooseTemporaryFolder", "chooseDownloadFolder") ||
                                 std::abs(control("chooseDownloadFolder").right() - control("defaultDownloadAccount").right()) > 2))
@@ -13146,12 +13132,9 @@ int main(int argc, char* argv[])
         if (!interval || preferences.directRecheckMinutes() != 60 || !setInterval("1", 1) ||
             !setInterval("0", 1) || !setInterval("1440", 1440) || !setInterval("1441", 1440) ||
             !setInterval("87", 87)) return fail("Direct recheck field limits or default incorrect");
-        if (!adjust || (preferences.languageCode(preferences.languageIndex()) == QStringLiteral("es") &&
-                        !adjust->property("text").toString().startsWith(QStringLiteral("Ajustar"))) ||
-            !adjust->property("checked").toBool() || !preferences.autoProxySlots() ||
-            !QMetaObject::invokeMethod(adjust, "click") || adjust->property("checked").toBool() ||
-            !preferences.autoProxySlots() || !QMetaObject::invokeMethod(advancedPanel, "close"))
-            return fail("Automatic SmartProxy slots must be on by default and switch independently");
+        if (adjust || window->findChild<QObject*>("proxySlotLimitControl") ||
+            !QMetaObject::invokeMethod(advancedPanel, "close"))
+            return fail("Obsolete SmartProxy slot controls remain");
         auto* forceProxy = window->findChild<QObject*>(QStringLiteral("requireSmartProxy"));
         auto* batchProxy = window->findChild<QObject*>(QStringLiteral("downloadSmartProxy"));
         auto* folderProxy = window->findChild<QObject*>(QStringLiteral("folderSmartProxy"));
@@ -13179,8 +13162,8 @@ int main(int argc, char* argv[])
                 return fail("Could not capture SmartProxy settings");
             }
         }
-        if (adjust->property("visible").toBool() || !QMetaObject::invokeMethod(options, "close") ||
-            !QMetaObject::invokeMethod(advancedButton, "clicked") || !adjust->property("checked").toBool() ||
+        if (!QMetaObject::invokeMethod(options, "close") ||
+            !QMetaObject::invokeMethod(advancedButton, "clicked") ||
             interval->property("text").toInt() != 60)
             return fail("List editor exposed advanced options or cancel retained unsaved changes");
         auto* rotation = window->findChild<QObject*>(QStringLiteral("rotateProxyAfterSuccess"));
@@ -13426,42 +13409,9 @@ int main(int argc, char* argv[])
             folderProxy->property("checked").toBool() || proxies.interval() != 0 || proxies.timeout() != 7
             || proxies.cooldown() != 45 || proxies.randomOrder() || !proxies.rotateAfterSuccess()) return fail("Proxy settings were lost");
         const auto backup = QUrl::fromLocalFile(directory.filePath(QStringLiteral("backup.json")));
-        auto* plus = window->findChild<QObject*>(QStringLiteral("downloadSlotsMore"));
-        if (preferences.downloadSlots() != 6 || preferences.uploadSlots() != 6)
-            return fail("New profiles should default to six download and upload slots");
-        if (!plus || !QMetaObject::invokeMethod(plus, "clicked") || preferences.downloadSlots() != 7)
-            return fail("Changing the download slot limit failed");
-        if (window->findChild<QObject*>("proxySlotsMore") || window->findChild<QObject*>("crypterSlotsMore"))
-            return fail("Separate download slot controls remain");
-        auto* downSlots = window->findChild<QObject*>("globalDownloadSlotsMore");
-        auto* upSlots = window->findChild<QObject*>("globalUploadSlotsLess");
-        if (!downSlots || !upSlots || preferences.globalDownloadSlots() != 32 || preferences.globalUploadSlots() != 32)
-            return fail("Separate global slot limits missing or wrong defaults");
-        {
-            mb2::core::SlotClaim down(preferences.downloadPool()->slotBudget);
-            mb2::core::SlotClaim up(preferences.uploadPool()->slotBudget);
-            if (!QMetaObject::invokeMethod(downSlots, "clicked") || !QMetaObject::invokeMethod(upSlots, "clicked") ||
-                down.update(64, 0) != 33 || up.update(64, 0) != 31)
-                return fail("Global slot steppers did not reach independent running pools");
-            auto* more = window->findChild<QObject*>("proxySlotLimitMore");
-            if (!more || preferences.proxySlotLimit() != 64 || !QMetaObject::invokeMethod(advancedButton, "clicked") ||
-                !QMetaObject::invokeMethod(more, "clicked") || preferences.proxySlotLimit() != 64 ||
-                !QMetaObject::invokeMethod(saveProxies, "clicked") || !waitForIdle(proxies) ||
-                preferences.proxySlotLimit() != 65) return fail("SmartProxy slot stepper");
-            preferences.setProxySlotLimit(101);
-            if (preferences.proxySlotLimit() != 100) return fail("SmartProxy slot ceiling");
-            preferences.setGlobalDownloadSlots(90);
-            preferences.setGlobalUploadSlots(0);
-            if (down.update(64, 0) != 64 || up.update(64, 0) != 1)
-                return fail("Global slot bounds were not enforced");
-            preferences.setGlobalDownloadSlots(40);
-            preferences.setGlobalUploadSlots(12);
-        }
-        preferences.setDownloadSlots(25);
-        if (preferences.downloadSlots() != 20) return fail("Download slot upper bound");
-        preferences.setDownloadSlots(0);
-        if (preferences.downloadSlots() != 1) return fail("Download slot lower bound");
-        preferences.setDownloadSlots(5);
+        for (auto name : {"downloadSlotsMore", "uploadSlotsMore", "globalDownloadSlotsMore",
+                          "globalUploadSlotsLess", "proxySlotsMore", "crypterSlotsMore"})
+            if (window->findChild<QObject*>(QString::fromLatin1(name))) return fail("Obsolete slot control");
         if (!preferences.recoverDownloads() || preferences.downloadIdleMinutes() != 10)
             return fail("Unexpected download recovery default");
         preferences.setRecoverDownloads(false);
@@ -13503,16 +13453,14 @@ int main(int argc, char* argv[])
         preferences.setKeepCrypterParts(false);
         preferences.setExitAfterTransfers(true);
         preferences.setUploadMetadata(true);
-        preferences.setUploadSlots(6);
         if (preferences.languageNames().size() != 31 ||
             preferences.matchLanguage({"pt-BR"}) != "pt_BR" || preferences.matchLanguage({"pt-PT"}) != "pt_PT" ||
             preferences.matchLanguage({"es-MX"}) != "es" || preferences.matchLanguage({"zh-Hans-CN"}) != "zh_CN" ||
             preferences.matchLanguage({"ja-JP"}) != "ja_JP" || preferences.matchLanguage({"en-US"}) != "en")
             return fail("Regional language matching failed");
         preferences.setLanguageIndex(13);
-        if (!preferences.setDestination(QUrl::fromLocalFile(directory.path())) ||
-            preferences.downloadSlots() != 5)
-            return fail("Download directory or slot bounds were incorrect");
+        if (!preferences.setDestination(QUrl::fromLocalFile(directory.path())))
+            return fail("Download directory was incorrect");
         const auto priorZoom = preferences.zoomPercent();
         if (!preferences.setTemporaryFolder(QUrl::fromLocalFile(directory.path())) ||
             preferences.setTemporaryFolder(QUrl::fromLocalFile(directory.filePath("missing-scratch"))) ||
@@ -13526,7 +13474,6 @@ int main(int argc, char* argv[])
         preferences.setTransferNotifications(false);
         if (!preferences.exportSettings(backup, &proxies)) return fail("Settings backup failed");
         const auto zip = QUrl::fromLocalFile(directory.filePath(QStringLiteral("preferences.zip")));
-        preferences.setAutoProxySlots(false);
         preferences.setDirectRecheckMinutes(87);
         if (!proxies.setDirectFirst(false) || !preferences.exportSettings(zip, &proxies)) return fail("Could not export settings ZIP");
         QFile packed(zip.toLocalFile());
@@ -13541,27 +13488,21 @@ int main(int argc, char* argv[])
             if (!fixture.open(QIODevice::WriteOnly) || fixture.write(zipBytes) != zipBytes.size() || !fixture.commit())
                 return fail("Could not save ZIP validation fixture");
         }
-        preferences.setAutoProxySlots(true);
         preferences.setDirectRecheckMinutes(12);
-        preferences.setProxySlotLimit(4);
-        preferences.setGlobalDownloadSlots(1);
-        preferences.setGlobalUploadSlots(2);
         preferences.setAutoMerge(true);
         preferences.setDeleteJoinedParts(true);
         preferences.setCopyNotifications(true);
         preferences.setTransferNotifications(true);
         if (!proxies.setDirectFirst(true) || !preferences.importSettings(zip, &proxies) ||
             preferences.copyNotifications() || preferences.transferNotifications() ||
-            preferences.globalDownloadSlots() != 40 || preferences.globalUploadSlots() != 12 || preferences.proxySlotLimit() != 100 ||
             preferences.autoMerge() || preferences.deleteJoinedParts() ||
-            !waitForIdle(proxies) || preferences.autoProxySlots() || proxies.directFirst() ||
+            !waitForIdle(proxies) || proxies.directFirst() ||
             preferences.directRecheckMinutes() != 87)
             return fail("ZIP did not restore SmartProxy preferences");
-        preferences.setAutoProxySlots(true);
         zipBytes[zipBytes.indexOf("smartProxy")] = 'S';
         if (!packed.open(QIODevice::WriteOnly) || packed.write(zipBytes) != zipBytes.size()) return fail("Cannot stage corrupt ZIP");
         packed.close();
-        if (preferences.importSettings(zip, &proxies) || !preferences.autoProxySlots())
+        if (preferences.importSettings(zip, &proxies) || preferences.directRecheckMinutes() != 87)
             return fail("Corrupt archive changed live settings");
         std::cout << "Verified settings ZIP round trip and rejection of altered data\n";
         preferences.resetTemporaryFolder();
@@ -13579,7 +13520,6 @@ int main(int argc, char* argv[])
         preferences.setUploadLimit(0);
         preferences.setRecoverUploads(false);
         preferences.setSlowUploadKiB(0);
-        preferences.setDownloadSlots(2);
         preferences.setRecoverDownloads(true);
         preferences.setDownloadIdleMinutes(59);
         preferences.setParallelDownloads(3);
@@ -13588,7 +13528,7 @@ int main(int argc, char* argv[])
         if (!waitForIdle(proxies) || !preferences.importSettings(backup, &proxies) || !waitForIdle(proxies) ||
             preferences.temporaryFolder() != configuredFolder ||
             preferences.languageIndex() != 13 || preferences.zoomPercent() != priorZoom || preferences.parallelDownloads() != 2 || preferences.parallelUploads() != 4 ||
-            preferences.uploadPublicLinks() || preferences.freezeUploads() || preferences.uploadPreviews() || !preferences.uploadMetadata() || !preferences.freezeDownloads() || preferences.keepCrypterParts() || !preferences.exitAfterTransfers() || !preferences.autoFolders() || !preferences.reloadFolders() || preferences.downloadSlots() != 5 || preferences.uploadSlots() != 6 || preferences.downloadLimit() != 3072 ||
+            preferences.uploadPublicLinks() || preferences.freezeUploads() || preferences.uploadPreviews() || !preferences.uploadMetadata() || !preferences.freezeDownloads() || preferences.keepCrypterParts() || !preferences.exitAfterTransfers() || !preferences.autoFolders() || !preferences.reloadFolders() || preferences.downloadLimit() != 3072 ||
             preferences.recoverDownloads() || preferences.downloadIdleMinutes() != 7 ||
             !preferences.recoverUploads() || preferences.slowUploadKiB() != 256 || *preferences.recoveryThreshold() != 256 * 1024 ||
             preferences.uploadLimit() != 512 || proxies.timeout() != 7 || proxies.cooldown() != 45 ||
@@ -13659,18 +13599,9 @@ int main(int argc, char* argv[])
         if (!replaceSettings() || preferences.importSettings(backup, &proxies))
             return fail("Invalid recovery toggle was accepted");
         desktop.remove("recoverDownloads");
-        desktop["globalDownloadSlots"] = 101;
-        desktop["globalUploadSlots"] = 1;
-        data["desktop"] = desktop;
-        if (!replaceSettings() || preferences.importSettings(backup, &proxies) ||
-            preferences.globalDownloadSlots() != 40 || preferences.globalUploadSlots() != 12)
-            return fail("Invalid global download slot limit changed live settings");
-        desktop.remove("globalDownloadSlots");
-        desktop["globalUploadSlots"] = 0;
-        data["desktop"] = desktop;
-        if (!replaceSettings() || preferences.importSettings(backup, &proxies) || preferences.globalUploadSlots() != 12)
-            return fail("Invalid global upload slot limit was accepted");
-        desktop.remove("globalUploadSlots");
+        for (auto key : {"globalDownloadSlots", "globalUploadSlots", "uploadSlots", "downloadSlots",
+                         "proxySlotLimit", "autoProxySlots"})
+            if (desktop.contains(QString::fromLatin1(key))) return fail("Obsolete slot setting exported");
         if (desktop.value("mailProvider").toString() != "mail.tm" ||
             preferences.mailProviderNames() != QStringList{"Mail.tm"}) return fail("Wrong email provider in backup");
         preferences.setMailProviderIndex(-1);
@@ -13748,7 +13679,6 @@ int main(int argc, char* argv[])
         net.remove("rotateAfterSuccess");
         if (!replaceSettings() || !preferences.importSettings(backup, &proxies) || !waitForIdle(proxies) ||
             preferences.watchEnabled() || preferences.watchUrl() != QUrl::fromLocalFile(legacyInbox.path()) ||
-            preferences.globalDownloadSlots() != 40 || preferences.globalUploadSlots() != 12 || preferences.proxySlotLimit() != 100 ||
             !preferences.copyNotifications() || !preferences.transferNotifications() ||
             !preferences.temporaryFolder().isEmpty() || proxies.rotateAfterSuccess() || preferences.uploadMetadata() || !preferences.uploadPreviews() || preferences.freezeDownloads() || !preferences.keepCrypterParts() || preferences.exitAfterTransfers() || preferences.autoFolders() || preferences.reloadFolders() ||
             preferences.recoverDownloads() || preferences.downloadIdleMinutes() != 7 ||
@@ -13801,37 +13731,31 @@ int main(int argc, char* argv[])
                 return fail("Advanced SmartProxy timeout validator mismatch");
         }
         if (!QMetaObject::invokeMethod(resetAdvanced, "clicked") || timeoutField->property("text").toString() != "15" ||
-            advanced->property("proxySlotLimit").toInt() != 64 || advanced->property("retryMinutes").toInt() != 60 ||
+            advanced->property("retryMinutes").toInt() != 60 ||
             !QMetaObject::invokeMethod(advanced, "close") || proxies.timeout() != oldTimeout)
             return fail("Advanced SmartProxy defaults must stay pending until Save");
         const auto beforeReset = proxies.sources();
-        preferences.setDownloadSlots(9);
         preferences.setDirectRecheckMinutes(123);
-        preferences.setAutoProxySlots(false);
         preferences.setUploadPublicLinks(false);
         if (!generalDefaults || !smartDefaults || !resetPrompt || !confirmDefaults ||
             !QMetaObject::invokeMethod(generalDefaults, "clicked") ||
-            !QMetaObject::invokeMethod(resetPrompt, "reject") || preferences.downloadSlots() != 9 ||
+            !QMetaObject::invokeMethod(resetPrompt, "reject") || preferences.directRecheckMinutes() != 123 ||
             !QMetaObject::invokeMethod(smartDefaults, "clicked") || !resetPrompt->property("proxyOnly").toBool() ||
             !QMetaObject::invokeMethod(confirmDefaults, "clicked") || !waitForIdle(proxies) ||
-            preferences.downloadSlots() != 9 || preferences.uploadPublicLinks() || !preferences.autoProxySlots() || preferences.proxySlotLimit() != 64 ||
+            preferences.uploadPublicLinks() ||
             preferences.directRecheckMinutes() != 60 ||
             !proxies.directFirst() || proxies.timeout() != 15 || proxies.cooldown() != 300 || proxies.requiredByDefault() ||
             !proxies.randomOrder() || proxies.sources() != beforeReset)
             return fail("SmartProxy reset changed unrelated preferences or cancellation failed");
-        preferences.setAutoProxySlots(false);
         if (!QMetaObject::invokeMethod(generalDefaults, "clicked") || resetPrompt->property("proxyOnly").toBool() ||
-            !QMetaObject::invokeMethod(confirmDefaults, "clicked") || preferences.autoProxySlots() ||
-            preferences.downloadSlots() != 6 || preferences.uploadSlots() != 6 ||
+            !QMetaObject::invokeMethod(confirmDefaults, "clicked") ||
             !preferences.recoverDownloads() || preferences.downloadIdleMinutes() != 10 ||
             !preferences.autoMerge() || !preferences.deleteJoinedParts() ||
-            preferences.globalDownloadSlots() != 32 || preferences.globalUploadSlots() != 32 ||
             preferences.downloadLimit() || preferences.uploadLimit() || !preferences.uploadPublicLinks() ||
             preferences.parallelDownloads() != 3 || preferences.parallelUploads() != 3 ||
             preferences.freezeDownloads() || preferences.freezeUploads() || preferences.zoomPercent() != 100 ||
             proxies.sources() != beforeReset)
             return fail("General defaults changed SmartProxy or failed to restore values");
-        preferences.setAutoProxySlots(true);
         std::cout << "Verified separate General and SmartProxy reset actions and cancellation\n";
         QFile list{directory.filePath(QStringLiteral("authorized-proxies.txt"))};
         proxies.configure(QStringLiteral("socks5://proxy.example.test:1080"), 0, 7, 45, false, false, true);

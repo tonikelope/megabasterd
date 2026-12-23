@@ -31,6 +31,7 @@ SDK_PATCHES = (
     "0013-legacy-folder-files",
     "0014-preserve-process-umask",
     "0015-transfer-activity",
+    "0016-native-connection-defaults",
 )
 
 

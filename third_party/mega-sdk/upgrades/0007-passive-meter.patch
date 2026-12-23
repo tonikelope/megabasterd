@@ -1,0 +1,11 @@
+--- a/src/transferslot.cpp
++++ b/src/transferslot.cpp
+@@ -173,7 +173,7 @@
+ {
+     const auto capacity = static_cast<unsigned>(connections);
+     const auto& window = transfer->client->transferSlotWindow[transfer->type];
+-    if (!window) return {capacity, 0u};
++    if (!window || window.target<activity::RangeWindow>()) return {capacity, 0u};
+     const auto occupied = [this](const unsigned i) {
+         return asyncIO[i] || (reqs[i] && reqs[i]->status != REQ_READY && reqs[i]->status != REQ_DONE);
+     };

@@ -35,7 +35,7 @@ endfunction()
 fetch_revision("${MB2_DEPENDENCIES_DIR}/sdk" "https://github.com/meganz/sdk.git" "${MB2_MEGA_SDK_REVISION}")
 # Upgrade only recognized revisions in development caches. A fresh SDK
 # receives the complete patches in the Windows or Linux build script.
-foreach(change IN ITEMS 0002-socks4 0002-proxy-timeout 0007-slot-occupancy)
+foreach(change IN ITEMS 0002-socks4 0002-proxy-timeout 0007-slot-occupancy 0007-passive-meter)
     set(upgrade "${CMAKE_CURRENT_LIST_DIR}/../third_party/mega-sdk/upgrades/${change}.patch")
     execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${MB2_DEPENDENCIES_DIR}/sdk" apply --check "${upgrade}"
                     RESULT_VARIABLE applicable ERROR_QUIET)

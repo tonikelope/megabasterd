@@ -20,11 +20,6 @@ public:
 
     explicit SlotBudget(int limit = initial) : limit_(std::clamp(limit, 1, maximum)) {}
 
-    int limit() {
-        std::lock_guard lock(mutex_);
-        return limit_;
-    }
-
     void setLimit(int limit) {
         std::lock_guard lock(mutex_);
         limit_ = std::clamp(limit, 1, maximum);

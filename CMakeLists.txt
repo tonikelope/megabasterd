@@ -247,6 +247,12 @@ if(MB2_BUILD_DESKTOP)
             message(FATAL_ERROR "Apply 0014-preserve-process-umask.patch to the desktop SDK checkout first")
         endif()
     endif()
+    set(native_patch "${CMAKE_CURRENT_SOURCE_DIR}/third_party/mega-sdk/0016-native-connection-defaults.patch")
+    execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${MB2_SDK_SOURCE}" apply --reverse --check "${native_patch}"
+                    RESULT_VARIABLE native_status)
+    if(NOT native_status EQUAL 0)
+        message(FATAL_ERROR "Apply 0016-native-connection-defaults.patch to the desktop SDK checkout first")
+    endif()
     set(activity_patch "${CMAKE_CURRENT_SOURCE_DIR}/third_party/mega-sdk/0015-transfer-activity.patch")
     execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${MB2_SDK_SOURCE}" apply --reverse --check "${activity_patch}"
                     RESULT_VARIABLE activity_status)

@@ -1975,22 +1975,6 @@ ApplicationWindow {
             setting: limits.uploading ? "parallelUploads" : "parallelDownloads"
             maximum: 10
         }
-        SettingStepper {
-            colors: theme
-            preferences: window.preferences
-            helpText: limits.uploading ? qsTr("Files in folders share the global upload slot limit.") :
-                qsTr("Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.")
-            title: limits.uploading ? qsTr("Slots per file") : qsTr("Slots per download")
-            setting: limits.uploading ? "uploadSlots" : "downloadSlots"
-        }
-        SettingStepper {
-            colors: theme
-            preferences: window.preferences
-            helpText: title + " (1–" + maximum + ")  /  " + (limits.uploading ? qsTr("Simultaneous uploads") : qsTr("Simultaneous downloads"))
-            title: qsTr("Maximum total slots")
-            setting: limits.uploading ? "globalUploadSlots" : "globalDownloadSlots"
-            maximum: window.preferences.slotMaximum
-        }
         NumericLimit {
             setting: limits.uploading ? "uploadLimit" : "downloadLimit"
             title: qsTr("Speed limit")
@@ -2001,14 +1985,6 @@ ApplicationWindow {
             wrapMode: Text.Wrap
             font.pixelSize: 13
             text: qsTr("Use 0 for unlimited speed. Active transfers share each limit.")
-        }
-        Label {
-            visible: !limits.uploading
-            Layout.fillWidth: true
-            color: theme.muted
-            wrapMode: Text.Wrap
-            font.pixelSize: 13
-            text: qsTr("Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.")
         }
     }
 

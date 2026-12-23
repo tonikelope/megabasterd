@@ -47,12 +47,6 @@ class DesktopPreferences final : public QObject
     Q_PROPERTY(int splitFolderMiB READ splitFolderMiB WRITE setSplitFolderMiB NOTIFY limitsChanged)
     Q_PROPERTY(int parallelUploads READ parallelUploads WRITE setParallelUploads NOTIFY limitsChanged)
     Q_PROPERTY(QString downloadAccount READ downloadAccount WRITE setDownloadAccount NOTIFY downloadAccountChanged)
-    Q_PROPERTY(int downloadSlots READ downloadSlots WRITE setDownloadSlots NOTIFY limitsChanged)
-    Q_PROPERTY(int uploadSlots READ uploadSlots WRITE setUploadSlots NOTIFY limitsChanged)
-    Q_PROPERTY(int globalUploadSlots READ globalUploadSlots WRITE setGlobalUploadSlots NOTIFY limitsChanged)
-    Q_PROPERTY(int slotMaximum READ slotMaximum CONSTANT)
-    Q_PROPERTY(int proxySlotLimit READ proxySlotLimit WRITE setProxySlotLimit NOTIFY limitsChanged)
-    Q_PROPERTY(int globalDownloadSlots READ globalDownloadSlots WRITE setGlobalDownloadSlots NOTIFY limitsChanged)
     Q_PROPERTY(QUrl destination READ destination NOTIFY destinationChanged)
     Q_PROPERTY(QString temporaryFolderText READ temporaryFolderText NOTIFY temporaryFolderChanged)
     Q_PROPERTY(QUrl temporaryFolderUrl READ temporaryFolderUrl NOTIFY temporaryFolderChanged)
@@ -72,7 +66,6 @@ class DesktopPreferences final : public QObject
     Q_PROPERTY(bool freezeDownloads READ freezeDownloads WRITE setFreezeDownloads NOTIFY freezeDownloadsChanged)
     Q_PROPERTY(bool keepFinishedDownloads READ keepFinishedDownloads WRITE setKeepFinishedDownloads NOTIFY keepFinishedDownloadsChanged)
     Q_PROPERTY(int directRecheckMinutes READ directRecheckMinutes WRITE setDirectRecheckMinutes NOTIFY directRecheckMinutesChanged)
-    Q_PROPERTY(bool autoProxySlots READ autoProxySlots WRITE setAutoProxySlots NOTIFY autoProxySlotsChanged)
     Q_PROPERTY(bool freezeUploads READ freezeUploads WRITE setFreezeUploads NOTIFY freezeUploadsChanged)
     Q_PROPERTY(bool keepFinishedUploads READ keepFinishedUploads WRITE setKeepFinishedUploads NOTIFY keepFinishedUploadsChanged)
     Q_PROPERTY(bool uploadPublicLinks READ uploadPublicLinks WRITE setUploadPublicLinks NOTIFY uploadPublicLinksChanged)
@@ -128,7 +121,6 @@ public:
     bool keepFinishedDownloads() const { return keepFinishedDownloads_; }
     static constexpr int defaultRecheckMinutes = 60;
     int directRecheckMinutes() const { return directRecheckMinutes_; }
-    bool autoProxySlots() const { return autoProxySlots_; }
     bool freezeUploads() const { return freezeUploads_; }
     bool keepFinishedUploads() const { return keepFinishedUploads_; }
     bool uploadPublicLinks() const { return uploadPublicLinks_; }
@@ -144,7 +136,6 @@ public:
     void setFreezeDownloads(bool enabled);
     void setKeepFinishedDownloads(bool enabled);
     void setDirectRecheckMinutes(int minutes);
-    void setAutoProxySlots(bool enabled);
     void setFreezeUploads(bool enabled);
     void setKeepFinishedUploads(bool enabled);
     void setUploadPublicLinks(bool enabled);
@@ -212,17 +203,6 @@ public:
     void setParallelUploads(int value);
     QString downloadAccount() const { return downloadAccount_; }
     void setDownloadAccount(QString value);
-    int downloadSlots() const noexcept { return downloadSlots_; }
-    void setDownloadSlots(int value);
-    int uploadSlots() const noexcept { return uploadSlots_; }
-    void setUploadSlots(int value);
-    int globalUploadSlots() const noexcept { return globalUploadSlots_; }
-    void setGlobalUploadSlots(int value);
-    int slotMaximum() const noexcept { return core::SlotBudget::maximum; }
-    int proxySlotLimit() const noexcept { return proxySlotLimit_; }
-    void setProxySlotLimit(int value);
-    int globalDownloadSlots() const noexcept { return globalDownloadSlots_; }
-    void setGlobalDownloadSlots(int value);
     QUrl destination() const { return QUrl::fromLocalFile(destination_); }
     QString destinationText() const;
     const QString& temporaryFolder() const { return temporaryFolder_; }
@@ -253,7 +233,6 @@ signals:
     void freezeDownloadsChanged();
     void keepFinishedDownloadsChanged();
     void directRecheckMinutesChanged();
-    void autoProxySlotsChanged();
     void freezeUploadsChanged();
     void keepFinishedUploadsChanged();
     void uploadPublicLinksChanged();
@@ -296,7 +275,6 @@ private:
     bool freezeDownloads_ = false;
     bool keepFinishedDownloads_ = false;
     int directRecheckMinutes_ = defaultRecheckMinutes;
-    bool autoProxySlots_ = true;
     bool freezeUploads_ = false;
     bool keepFinishedUploads_ = false;
     bool uploadPublicLinks_ = true;
@@ -325,11 +303,6 @@ private:
     int splitFolderMiB_ = defaultSplitFolderMiB;
     int parallelUploads_ = 3;
     QString downloadAccount_;
-    int downloadSlots_ = 6;
-    int uploadSlots_ = 6;
-    int globalUploadSlots_ = core::SlotBudget::initial;
-    int proxySlotLimit_ = core::SlotBudget::proxyInitial;
-    int globalDownloadSlots_ = core::SlotBudget::initial;
     QString destination_;
     QString temporaryFolder_;
     std::unique_ptr<TranslationPreview> preview_;

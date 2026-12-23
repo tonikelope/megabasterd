@@ -538,6 +538,9 @@ int main() try {
         TransferSlot slot(&transfer);
         slot.transferbuf.setIsRaid(&transfer, {"http://127.0.0.1/unused"}, 0, 40 * MiB, false);
         require(slot.createconnectionsonce() && slot.dispatchWindow().first == 100, "SDK baseline");
+        auto count = std::make_shared<std::atomic<int>>(0);
+        client->transferSlotWindow[GET] = activity::RangeWindow{{}, std::make_shared<activity::Downloads>(count)};
+        require(slot.dispatchWindow().first == 100, "Activity meter restricted SDK connections");
         client->transferSlotWindow[GET] = [&](unsigned maximum, unsigned occupied, long long) {
             return static_cast<unsigned>(first.update(static_cast<int>(maximum), static_cast<int>(occupied)));
         };

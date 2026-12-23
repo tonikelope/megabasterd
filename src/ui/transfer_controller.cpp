@@ -959,7 +959,7 @@ void TransferController::setPreferences(DesktopPreferences& preferences)
         checkQuotaConnection(incident, 1);
     });
     const auto update = [this] {
-        maxConcurrent = std::min(preferences_->parallelDownloads(), preferences_->globalDownloadSlots());
+        maxConcurrent = preferences_->parallelDownloads();
         pool_.setMaxThreadCount(maxConcurrent);
         startNext();
     };
@@ -1979,14 +1979,14 @@ void TransferController::startNext()
     task.routed = static_cast<bool>(routes);
     task.progress = std::make_shared<ActiveProgress>();
     auto options = proxyController_ ? proxyController_->routeOptions() : mega_service::SmartProxyOptions{};
-    options.connections = preferences_ ? preferences_->downloadSlots() : 6;
+    options.connections = 6; // Initial worker count for direct MegaCrypter requests.
     if (preferences_) options.bandwidth = preferences_->downloadPool();
     options.crypterWorkers = options.connections;
     if (routes) {
         options.trace.delivering = task.progress->delivering = std::make_shared<std::atomic_int>(0);
         options.trace.routeQuota = std::make_shared<std::atomic_bool>(false);
     }
-    options.autoSlots = routes && (!preferences_ || preferences_->autoProxySlots());
+    options.autoSlots = static_cast<bool>(routes);
     options.trace.connections = task.progress->connectionMeter = std::make_shared<std::atomic_int>(0);
     rows_[job.row].connections = 0;
     setState(job.row, State::running);

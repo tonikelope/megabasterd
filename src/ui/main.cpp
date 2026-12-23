@@ -395,7 +395,7 @@ int main(int argc, char* argv[])
                 };
                 auto* uploads = account.uploadQueue();
                 auto* queue = root->findChild<QObject*>(QStringLiteral("transferQueuePage"));
-                return queue && queue->property("multipleSlots").toString() == QCoreApplication::translate("QueueView", "%1 slots")
+                return queue && queue->property("multipleConnections").toString() == QCoreApplication::translate("QueueView", "%1 connections")
                     && matches(QStringLiteral("globalDownloadSpeed"), transfers.downloadSpeed())
                     && matches(QStringLiteral("globalUploadSpeed"), transfers.speedText(uploads->uploadRate()))
                     && matches(QStringLiteral("uploadSelectionSummary"), uploads->selectionText());

@@ -4,7 +4,6 @@
 #include "mega/sdk_path.hpp"
 #include "mega/private_download.hpp"
 #include "mega/transfer_wait.hpp"
-#include "mega/sdk_slot_window.hpp"
 #include "mega/upload_cancellation.hpp"
 #include "mega/upload_channels.hpp"
 #include "mega/mega_account.hpp"
@@ -1819,8 +1818,7 @@ AccountUploadResult MegaAccountSession::uploadFile(const fs::path &localFile,
                 channel.grant(grant);
                 if (recovery.slotChanged) recovery.slotChanged(grant);
             });
-            channel.reconcile(mega::MegaTransfer::TYPE_UPLOAD,
-                              bandwidth && bandwidth->slotBudget ? bandwidth->slotBudget->limit() : connections);
+            channel.applyPause();
             return granted ? detail::DispatchState::running : detail::DispatchState::pauseSdk;
         };
         // Do not enqueue a WS file before it owns at least one slot.
@@ -1838,10 +1836,8 @@ AccountUploadResult MegaAccountSession::uploadFile(const fs::path &localFile,
 #else
         auto& channel = api;
         auto& wait = listener.result;
-        detail::SdkSlotWindow window{api, mega::MegaTransfer::TYPE_UPLOAD, bandwidth,
-                                     uploadBytes, 0, recovery.slotChanged};
-        api.setMaxConnections(mega::MegaTransfer::TYPE_UPLOAD, std::clamp(connections, 1, 20));
-        const auto available = [&](bool paused) { return window.poll(paused); };
+        (void)connections;
+        const auto available = [](bool) { return detail::DispatchState::running; };
 #endif
         core::BandwidthShare share{bandwidth};
         if (!channel.setMaxUploadSpeed(share.rate()) && share.rate() > 0) {

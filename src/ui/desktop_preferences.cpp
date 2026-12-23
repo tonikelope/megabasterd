@@ -77,17 +77,6 @@ DesktopPreferences::DesktopPreferences(QString iniFile, QObject* parent)
     parallelUploads_ = std::clamp(settings->value(QStringLiteral("desktop/parallelUploads"), 3).toInt(), 1, 10);
     const auto key = settings->value(QStringLiteral("desktop/downloadAccount")).toString();
     if (validDownloadKey(key)) downloadAccount_ = key;
-    downloadSlots_ = std::clamp(settings->value(QStringLiteral("desktop/downloadSlots"), 6).toInt(), 1, 20);
-    uploadSlots_ = std::clamp(settings->value(QStringLiteral("desktop/uploadSlots"), 6).toInt(), 1, 20);
-    globalUploadSlots_ = std::clamp(settings->value(QStringLiteral("desktop/globalUploadSlots"),
-        core::SlotBudget::initial).toInt(), 1, core::SlotBudget::maximum);
-    uploads_->slotBudget->setLimit(globalUploadSlots_);
-    globalDownloadSlots_ = std::clamp(settings->value(QStringLiteral("desktop/globalDownloadSlots"),
-        core::SlotBudget::initial).toInt(), 1, core::SlotBudget::maximum);
-    downloads_->slotBudget->setLimit(globalDownloadSlots_);
-    proxySlotLimit_ = std::clamp(settings->value(QStringLiteral("desktop/proxySlotLimit"),
-        core::SlotBudget::proxyInitial).toInt(), 1, core::SlotBudget::maximum);
-    downloads_->slotBudget->setProxyLimit(proxySlotLimit_);
     destination_ = settings->value(QStringLiteral("desktop/downloadFolder"),
         QStandardPaths::writableLocation(QStandardPaths::DownloadLocation)).toString();
     if (destination_.isEmpty()) destination_ = QDir::homePath();
@@ -117,7 +106,6 @@ DesktopPreferences::DesktopPreferences(QString iniFile, QObject* parent)
     keepFinishedDownloads_ = settings->value(QStringLiteral("desktop/keepFinishedDownloads"), false).toBool();
     directRecheckMinutes_ = std::clamp(settings->value(QStringLiteral("desktop/directRecheckMinutes"),
                                                         defaultRecheckMinutes).toInt(), 1, 1440);
-    autoProxySlots_ = settings->value(QStringLiteral("desktop/autoProxySlots"), true).toBool();
     freezeUploads_ = settings->value(QStringLiteral("desktop/freezeUploads"), legacyFreeze).toBool();
     keepFinishedUploads_ = settings->value(QStringLiteral("desktop/keepFinishedUploads"), false).toBool();
     uploadPublicLinks_ = settings->value(QStringLiteral("desktop/uploadPublicLinks"), true).toBool();
@@ -359,45 +347,6 @@ void DesktopPreferences::setDownloadAccount(QString value)
     emit downloadAccountChanged();
 }
 
-void DesktopPreferences::setDownloadSlots(int value)
-{
-    value = std::clamp(value, 1, 20);
-    if (value == downloadSlots_) return;
-    downloadSlots_ = value;
-    save(QStringLiteral("desktop/downloadSlots"), value);
-    emit limitsChanged();
-}
-
-void DesktopPreferences::setProxySlotLimit(int value)
-{
-    value = std::clamp(value, 1, core::SlotBudget::maximum);
-    if (value == proxySlotLimit_) return;
-    proxySlotLimit_ = value;
-    downloads_->slotBudget->setProxyLimit(value);
-    save(QStringLiteral("desktop/proxySlotLimit"), value);
-    emit limitsChanged();
-}
-
-void DesktopPreferences::setGlobalDownloadSlots(int value)
-{
-    value = std::clamp(value, 1, core::SlotBudget::maximum);
-    if (value == globalDownloadSlots_) return;
-    globalDownloadSlots_ = value;
-    downloads_->slotBudget->setLimit(value);
-    save(QStringLiteral("desktop/globalDownloadSlots"), value);
-    emit limitsChanged();
-}
-
-void DesktopPreferences::setGlobalUploadSlots(int value)
-{
-    value = std::clamp(value, 1, core::SlotBudget::maximum);
-    if (value == globalUploadSlots_) return;
-    globalUploadSlots_ = value;
-    uploads_->slotBudget->setLimit(value);
-    save(QStringLiteral("desktop/globalUploadSlots"), value);
-    emit limitsChanged();
-}
-
 void DesktopPreferences::setUploadPreviews(bool enabled)
 {
     if (enabled == uploadPreviews_) return;
@@ -461,14 +410,6 @@ void DesktopPreferences::setDirectRecheckMinutes(int minutes)
     emit directRecheckMinutesChanged();
 }
 
-void DesktopPreferences::setAutoProxySlots(bool enabled)
-{
-    if (enabled == autoProxySlots_) return;
-    autoProxySlots_ = enabled;
-    save(QStringLiteral("desktop/autoProxySlots"), enabled);
-    emit autoProxySlotsChanged();
-}
-
 void DesktopPreferences::setFreezeUploads(bool enabled)
 {
     if (enabled == freezeUploads_) return;
@@ -524,15 +465,6 @@ void DesktopPreferences::setUploadMetadata(bool enabled)
     emit uploadMetadataChanged();
 }
 
-
-void DesktopPreferences::setUploadSlots(int value)
-{
-    value = std::clamp(value, 1, 20);
-    if (value == uploadSlots_) return;
-    uploadSlots_ = value;
-    save(QStringLiteral("desktop/uploadSlots"), value);
-    emit limitsChanged();
-}
 
 QString DesktopPreferences::temporaryFolderText() const { return QDir::toNativeSeparators(temporaryFolder_); }
 
@@ -605,10 +537,6 @@ void DesktopPreferences::restoreGeneralDefaults()
     setParallelDownloads(3);
     setSplitFolderMiB(defaultSplitFolderMiB);
     setParallelUploads(3);
-    setDownloadSlots(6);
-    setUploadSlots(6);
-    setGlobalUploadSlots(core::SlotBudget::initial);
-    setGlobalDownloadSlots(core::SlotBudget::initial);
     setUploadPreviews(true);
     setReloadFolders(false);
     setAutoFolders(false);
@@ -634,8 +562,6 @@ bool DesktopPreferences::restoreSmartProxyDefaults(QObject* proxyController)
     auto* proxy = qobject_cast<ProxyController*>(proxyController);
     if (!proxy || !proxy->restoreDefaults()) return false;
     setDirectRecheckMinutes(defaultRecheckMinutes);
-    setProxySlotLimit(core::SlotBudget::proxyInitial);
-    setAutoProxySlots(true);
     return true;
 }
 
@@ -668,14 +594,6 @@ bool DesktopPreferences::exportSettings(const QUrl& target, QObject* proxyContro
                                {"downKiB", downloadLimit()}, {"upKiB", uploadLimit()},
                                {"recoverDownloads", recoverDownloads_}, {"downloadIdleMinutes", downloadIdleMinutes_},
                                {"recoverUploads", recoverUploads_}, {"slowUploadKiB", slowUploadKiB_},
-                               {"downloadSlots", downloadSlots_},
-                               {"globalUploadSlots", globalUploadSlots_},
-                               {"globalDownloadSlots", globalDownloadSlots_},
-                               {"proxySlotLimit", proxySlotLimit_},
-                               // Older readers still expect both aliases.
-                               {"proxySlots", downloadSlots_},
-                               {"crypterSlots", downloadSlots_},
-                               {"uploadSlots", uploadSlots_},
                                {"uploadPreviews", uploadPreviews_},
                                {"reloadFolders", reloadFolders_},
                                {"autoFolders", autoFolders_},
@@ -684,7 +602,6 @@ bool DesktopPreferences::exportSettings(const QUrl& target, QObject* proxyContro
                                {"freezeDownloads", freezeDownloads_},
                                {"keepFinishedDownloads", keepFinishedDownloads_},
                                {"directRecheckMinutes", directRecheckMinutes_},
-                               {"autoProxySlots", autoProxySlots_},
                                {"debugLog", diagnostics_.recording()},
                                {"freezeUploads", freezeUploads_},
                                {"keepFinishedUploads", keepFinishedUploads_},
@@ -778,18 +695,6 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     const auto parallelUploads = ui.contains("parallelUploads") ? ui.value("parallelUploads").toInt(-1) : parallelUploads_;
     if (parallelDownloads < 1 || parallelDownloads > 10) return false;
     if (parallelUploads < 1 || parallelUploads > 10) return false;
-    const auto downloadSlots = ui.value("downloadSlots").toInt(-1);
-    if (downloadSlots < 1 || downloadSlots > 20) return false;
-    const auto globalUploadSlots = ui.contains("globalUploadSlots") ? ui.value("globalUploadSlots").toInt(-1) : globalUploadSlots_;
-    if (globalUploadSlots < 1 || globalUploadSlots > core::SlotBudget::maximum) return false;
-    const auto proxySlotLimit = ui.value("proxySlotLimit").toInt(ui.contains("proxySlotLimit") ? -1 : core::SlotBudget::proxyInitial);
-    if (proxySlotLimit < 1 || proxySlotLimit > core::SlotBudget::maximum) return false;
-    const auto globalDownloadSlots = ui.contains("globalDownloadSlots") ? ui.value("globalDownloadSlots").toInt(-1) : globalDownloadSlots_;
-    if (globalDownloadSlots < 1 || globalDownloadSlots > core::SlotBudget::maximum) return false;
-    const auto proxySlots = ui.value("proxySlots").toInt(-1);
-    if (proxySlots < 1 || proxySlots > 20) return false;
-    const auto crypterSlots = ui.value("crypterSlots").toInt(-1);
-    if (crypterSlots < 1 || crypterSlots > 20) return false;
     if (ui.contains("uploadPreviews") && !ui.value("uploadPreviews").isBool()) return false;
     if (ui.contains("reloadFolders") && !ui.value("reloadFolders").isBool()) return false;
     if (ui.contains("autoFolders") && !ui.value("autoFolders").isBool()) return false;
@@ -802,7 +707,6 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     const int recheck = ui.contains("directRecheckMinutes")
         ? ui.value("directRecheckMinutes").toInt(-1) : defaultRecheckMinutes;
     if (recheck < 1 || recheck > 1440) return false;
-    if (ui.contains("autoProxySlots") && !ui.value("autoProxySlots").isBool()) return false;
     if (ui.contains("freezeUploads") && !ui.value("freezeUploads").isBool()) return false;
     if (ui.contains("keepFinishedUploads") && !ui.value("keepFinishedUploads").isBool()) return false;
     if (ui.contains("uploadPublicLinks") && !ui.value("uploadPublicLinks").isBool()) return false;
@@ -812,8 +716,6 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     if (ui.contains("keepCrypterParts") && !ui.value("keepCrypterParts").isBool()) return false;
     if (ui.contains("uploadMetadata") && !ui.value("uploadMetadata").isBool()) return false;
     if (ui.contains("verifySplitParts") && !ui.value("verifySplitParts").isBool()) return false;
-    const auto uploadSlots = ui.value("uploadSlots").toInt(-1);
-    if (uploadSlots < 1 || uploadSlots > 20) return false;
     const auto temporary = ui.value("temporaryFolder").toString();
     if (ui.contains("temporaryFolder") && (!ui.value("temporaryFolder").isString() ||
         (!temporary.isEmpty() && !core::validTemporaryFolder(std::filesystem::path{temporary.toStdU16String()}))))
@@ -850,11 +752,6 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     setParallelDownloads(parallelDownloads);
     setSplitFolderMiB(splitFolderMiB);
     setParallelUploads(parallelUploads);
-    setDownloadSlots(downloadSlots);
-    setUploadSlots(uploadSlots);
-    setGlobalUploadSlots(globalUploadSlots);
-    setProxySlotLimit(proxySlotLimit);
-    setGlobalDownloadSlots(globalDownloadSlots);
     setUploadPreviews(ui.value("uploadPreviews").toBool(true));
     setReloadFolders(ui.value("reloadFolders").toBool(false));
     setAutoFolders(ui.value("autoFolders").toBool(false));
@@ -864,7 +761,6 @@ bool DesktopPreferences::importSettings(const QUrl& source, QObject* proxyContro
     setKeepFinishedDownloads(ui.value("keepFinishedDownloads").toBool(false));
     diagnostics_.setRecording(ui.value("debugLog").toBool(diagnostics_.recording()));
     setDirectRecheckMinutes(recheck);
-    setAutoProxySlots(ui.value("autoProxySlots").toBool(true));
     setFreezeUploads(ui.value("freezeUploads").toBool(ui.value("freezeNew").toBool(false)));
     setKeepFinishedUploads(ui.value("keepFinishedUploads").toBool(false));
     setUploadPublicLinks(ui.value("uploadPublicLinks").toBool(uploadPublicLinks_));

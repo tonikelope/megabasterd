@@ -119,16 +119,10 @@ ColumnLayout {
             }
         }
     }
-    readonly property string singleSlot: qsTr("1 slot")
-    readonly property string multipleSlots: qsTr("%1 slots")
-    function slotLabel(count) {
-        return count === 1 ? singleSlot : count > 0 ? multipleSlots.arg(count) : ""
-    }
-    function capacityLabel(granted, connected) {
-        const label = slotLabel(granted)
-        if (!(connected >= 0)) return label
-        const live = connected === 1 ? qsTr("1 connection") : qsTr("%1 connections").arg(connected)
-        return (label || multipleSlots.arg(0)) + " / " + live
+    readonly property string multipleConnections: qsTr("%1 connections")
+    function connectionLabel(connected) {
+        if (!(connected >= 0)) return ""
+        return connected === 1 ? qsTr("1 connection") : multipleConnections.arg(connected)
     }
     readonly property var activeUploads: uploadsModel.activeWorkers
     // Keep indexes stable and update saved rows when a session authenticates in place.
@@ -923,7 +917,7 @@ ColumnLayout {
                             account: upload.modelData.accountName
                             path: upload.modelData.uploadDestinationFolder
                             status: upload.modelData.message
-                            capacity: view.capacityLabel(upload.modelData.uploadSlots, upload.modelData.uploadConnections)
+                            capacity: view.connectionLabel(upload.modelData.uploadConnections)
                             speed: upload.modelData.uploadSlots > 0 && !upload.modelData.uploadPaused && upload.modelData.uploadProgress >= 0
                                    ? view.transfers.speedText(upload.modelData.uploadRate) : ""
                             progress: upload.modelData.uploadProgress
@@ -1006,7 +1000,7 @@ ColumnLayout {
                                         }
                                         Label {
                                             visible: !upload.modelData.uploadPaused && text.length > 0
-                                            text: member.file && member.file.active ? view.capacityLabel(member.file.grantedSlots || 0, member.file.activeConnections) : ""
+                                            text: member.file && member.file.active ? view.connectionLabel(member.file.activeConnections) : ""
                                             font.pixelSize: 12
                                             color: view.colors.muted
                                         }
@@ -1279,7 +1273,6 @@ ColumnLayout {
             required property string transferSize
             required property int proxyCount
             required property int activeConnections
-            required property int slotLimit
             required property string transferStatus
             required property string transferDetail
             required property real transferProgress
@@ -1336,7 +1329,7 @@ ColumnLayout {
                     origin: row.downloadOrigin
                     sizeLabel: row.transferSize
                     proxies: row.proxyCount
-                    capacity: row.activeTransfer ? view.capacityLabel(row.slotLimit, row.activeConnections) : ""
+                    capacity: row.activeTransfer ? view.connectionLabel(row.activeConnections) : ""
                     status: [row.transferStatus, row.transferDetail].filter(Boolean).join("  /  ")
                     speed: [row.rateText, view.compact ? "" : row.remainingText].filter(Boolean).join("  /  ")
                     progress: row.transferProgress

@@ -101,7 +101,7 @@ inline bool loadBeta27(const QString& fixture)
             files->front().path != QStringLiteral("/Fotos/Árbol.jpg") || files->front().sdkId != 3 ||
             files->front().link != "abcdEF12") return fail("encrypted drive");
         DesktopPreferences prefs(settings);
-        if (prefs.directRecheckMinutes() != (pass ? 95 : 60) || prefs.downloadSlots() != 7 || prefs.uploadSlots() != 5 || prefs.autoMerge() ||
+        if (prefs.directRecheckMinutes() != (pass ? 95 : 60) || prefs.autoMerge() ||
             !prefs.freezeUploads() || !prefs.copyNotifications() || !prefs.transferNotifications()) return fail("preferences");
         TransferStore transfers(std::filesystem::path{historyPath.toStdU16String()});
         const auto history = transfers.recent(10);

@@ -226,9 +226,9 @@ AccountController::AccountController(QObject* parent)
 void AccountController::setPreferences(DesktopPreferences& preferences)
 {
     preferences_ = &preferences;
-    queue_->setLimit(preferences.parallelUploads(), preferences.globalUploadSlots());
+    queue_->setLimit(preferences.parallelUploads());
     connect(&preferences, &DesktopPreferences::limitsChanged, this, [this] {
-        queue_->setLimit(preferences_->parallelUploads(), preferences_->globalUploadSlots());
+        queue_->setLimit(preferences_->parallelUploads());
     });
 }
 
@@ -1435,7 +1435,7 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
     const bool remote = uploading_ && uploadRecord_->file.remote;
     if (uploading_ && !remote) uploadMeter_ = std::make_shared<TransferMeter>();
     if (uploading_ && !uploadRecord_->file.tree.empty()) folderMeters_ = std::make_shared<FolderMeters>();
-    const int fileSlots = preferences_ ? preferences_->uploadSlots() : 6;
+    constexpr int fileSlots = 6; // Folder preparation bound, independent of SDK connections.
     uploadConnections_ = -1;
     connectionMeter_ = uploading_ && !remote ? std::make_shared<std::atomic<int>>(0) : nullptr;
     if (uploading_) peakSlots_ = uploadSlots_ = 0;

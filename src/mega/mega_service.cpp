@@ -331,9 +331,8 @@ FileResult runSdkFile(std::string_view appKey, std::string_view link,
         return stopped(stop);
     }
 
-    detail::SdkSlotWindow window{api, bandwidth, size, control};
-    api.setMaxConnections(mega::MegaTransfer::TYPE_DOWNLOAD,
-                          std::clamp(connections, 1, core::SlotBudget::maximum));
+    (void)connections;
+    detail::observeDownload(api, control);
     const auto path = sdkPath(stagedPath);
     core::StopCallback stopDownload(stop, [&cancel] { cancel->cancel(); });
     core::BandwidthShare share{bandwidth};
@@ -345,8 +344,7 @@ FileResult runSdkFile(std::string_view appKey, std::string_view link,
                       mega::MegaTransfer::COLLISION_CHECK_ALWAYSERROR,
                       mega::MegaTransfer::COLLISION_RESOLUTION_NEW_WITH_N, false, &download);
     auto result = detail::waitForTransfer(api, mega::MegaTransfer::TYPE_DOWNLOAD, download.result,
-                                          deadline, stop, control, share, nullptr, {},
-                                         [&window](bool paused) { return window.poll(paused); });
+                                          deadline, stop, control, share);
     if (!result) {
         cancel->cancel();
         return stopped(stop);
@@ -758,7 +756,6 @@ FileResult downloadPublicFileViaSmartProxy(
     if (stop.stop_requested()) {
         return stopped(stop);
     }
-    if (options.autoSlots) control.adaptiveStart = options.connections > 0 ? options.connections : 6;
     if (control.account) return {Status::invalidInput};
     auto [provider, status] = detail::prepareAuthorizedRoutes(authorizedRoutes, stop, options);
     if (stop.stop_requested()) return stopped(stop);
@@ -777,7 +774,6 @@ PublicFolderDownload downloadPublicFolderFile(MegaPublicFolderSession &folder, s
     RouteProvider provider;
     if (routes && control.account) return {{Status::invalidInput}, folder.isOpen()};
     if (routes) {
-        if (options.autoSlots) control.adaptiveStart = options.connections > 0 ? options.connections : 6;
         auto prepared = detail::prepareAuthorizedRoutes(*routes, stop, options);
         if (!prepared.provider && !stop.stop_requested()) return {{prepared.status}, folder.isOpen()};
         provider = std::move(prepared.provider);

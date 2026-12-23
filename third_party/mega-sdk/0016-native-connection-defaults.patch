@@ -1,0 +1,19 @@
+--- a/src/megaclient.cpp
++++ b/src/megaclient.cpp
+@@ -2117,14 +2117,7 @@
+     connections[GET] = 8;
+ #endif
+ 
+-    const auto persistedTransferPreferences = mClientPrefsStore->loadTransferPreferences();
+-    for (const auto direction: std::array<direction_t, 2>{GET, PUT})
+-    {
+-        if (const auto& persistedConnections = persistedTransferPreferences.connection(direction))
+-        {
+-            connections[direction] = *persistedConnections;
+-        }
+-    }
+-
++    // MegaBasterd2 previously persisted session overrides. Keep the platform
++    // defaults above for both directions without changing existing cache data.
+     LOG_debug << clientname << "MegaClient max connections: uploads = " << +connections[PUT]
+               << ", downloads = " << +connections[GET];

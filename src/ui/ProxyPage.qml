@@ -466,13 +466,10 @@ ColumnLayout {
         font.family: page.fontFamily
         font.pixelSize: 15
         background: Rectangle { radius: 15; color: page.colors.surface; border.color: page.colors.line }
-        property int proxySlotLimit: 1
         property int retryMinutes: 60
         onAboutToShow: {
             retryMinutes = page.preferences.directRecheckMinutes
             recheck.text = String(retryMinutes)
-            autoSlots.checked = page.preferences.autoProxySlots
-            proxySlotLimit = page.preferences.proxySlotLimit
             minutes.text = page.proxies.interval.toString()
             seconds.text = page.proxies.timeout.toString()
             cooldown.text = page.proxies.cooldown.toString()
@@ -624,30 +621,6 @@ ColumnLayout {
                         colors: page.colors
                         text: qsTr("Rotate after each successful block")
                     }
-                    AppSwitch {
-                        id: autoSlots
-                        objectName: "autoProxySlots"
-                        colors: page.colors
-                        visible: page.proxies.routingSupported
-                        Layout.fillWidth: true
-                        wrapLabel: true
-                        text: qsTranslate("Main", "Adjust SmartProxy slots automatically")
-                        helpText: qsTranslate("Main", "SmartProxy can use extra slots within the total download limit.")
-                    }
-
-                    SettingStepper {
-                        colors: page.colors
-                        preferences: advanced
-                        visible: page.proxies.routingSupported
-                        enabled: autoSlots.checked
-                        opacity: enabled ? 1 : 0.6
-                        Layout.fillWidth: true
-                        Layout.alignment: Qt.AlignLeft
-                        Layout.leftMargin: 54
-                        title: qsTranslate("Main", "Maximum total slots")
-                        setting: "proxySlotLimit"
-                        maximum: page.preferences.slotMaximum
-                    }
                 }
             }
             GridLayout {
@@ -674,8 +647,6 @@ ColumnLayout {
                         recheck.text = String(advanced.retryMinutes)
                         shuffle.checked = true
                         rotate.checked = false
-                        autoSlots.checked = true
-                        advanced.proxySlotLimit = 64
                     }
                 }
                 RowLayout {
@@ -707,8 +678,6 @@ ColumnLayout {
                             if (!page.proxies.saveAdvanced(Number(minutes.text), Number(seconds.text),
                                     Number(cooldown.text), shuffle.checked, rotate.checked)) return
                             if (page.proxies.directFirst) page.preferences.directRecheckMinutes = advanced.retryMinutes
-                            page.preferences.proxySlotLimit = advanced.proxySlotLimit
-                            page.preferences.autoProxySlots = autoSlots.checked
                             advanced.close()
                         }
                     }

@@ -491,9 +491,8 @@ PublicFolderDownload MegaPublicFolderSession::downloadFile(
 #else
         if (provider) return outcome({Status::routeUnavailable});
 #endif
-        detail::SdkSlotWindow window{*impl_->api, bandwidth, expectedSize, control};
-        impl_->api->setMaxConnections(mega::MegaTransfer::TYPE_DOWNLOAD,
-            connections ? std::clamp(connections, 1, core::SlotBudget::maximum) : (provider ? 2 : 4));
+        (void)connections;
+        detail::observeDownload(*impl_->api, control);
         core::BandwidthShare share{bandwidth};
         if (!impl_->api->setMaxDownloadSpeed(share.rate()) && share.rate() > 0)
             return outcome({Status::sdkError});
@@ -502,8 +501,7 @@ PublicFolderDownload MegaPublicFolderSession::downloadFile(
                                   mega::MegaTransfer::COLLISION_RESOLUTION_NEW_WITH_N, false,
                                   &listener);
         result = detail::waitForTransfer(*impl_->api, mega::MegaTransfer::TYPE_DOWNLOAD,
-                                         listener.result, deadline, stop, control, share, nullptr, {},
-                                         [&window](bool paused) { return window.poll(paused); });
+                                         listener.result, deadline, stop, control, share);
         if (!result) {
             // The caller may remove staging immediately. Join the SDK before releasing it.
             cancel->cancel();

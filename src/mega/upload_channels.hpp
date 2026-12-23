@@ -1,6 +1,5 @@
 #pragma once
 #include "mega/upload_cancellation.hpp"
-#include "core/slot_budget.hpp"
 #include <algorithm>
 #include <limits>
 #include <map>
@@ -14,7 +13,6 @@ namespace mb2::mega_service::detail {
 class UploadChannels {
     struct Entry { int grant{}, ceiling{}; };
     std::map<const void*, Entry> active_;
-    int appliedSlots_ = 0;
     std::int64_t appliedSpeed_ = -1;
     std::uint64_t generation_ = 0;
 public:
@@ -23,7 +21,6 @@ public:
     void retire() noexcept {
         ++generation_;
         active_.clear();
-        appliedSlots_ = 0;
         appliedSpeed_ = -1;
     }
     template<class Api>
@@ -67,17 +64,6 @@ public:
         void grant(int value) {
             auto& file = group_.active_.at(this);
             file.grant = std::clamp(value, 0, file.ceiling);
-        }
-        void reconcile(int direction, int ceiling) {
-            applyPause();
-            // The public setter persists a preference and resizes live pools.
-            // Only a configuration change belongs here, never a transient
-            // grant while another worker is returning or claiming slots.
-            const int limit = std::clamp(ceiling, 1, core::SlotBudget::maximum);
-            if (limit != group_.appliedSlots_) {
-                api_.setMaxConnections(direction, limit);
-                group_.appliedSlots_ = limit;
-            }
         }
         bool setMaxUploadSpeed(std::int64_t rate) {
             const auto count = std::max<std::int64_t>(1, std::count_if(group_.active_.begin(), group_.active_.end(),
