@@ -42,6 +42,7 @@ class UploadQueue final : public QAbstractListModel {
     Q_PROPERTY(QList<QUrl> draftFiles READ draftFiles NOTIFY selectionChanged)
     Q_PROPERTY(bool selectionReady READ selectionReady NOTIFY selectionChanged)
     Q_PROPERTY(qint64 selectionBytes READ selectionBytes NOTIFY selectionChanged)
+    Q_PROPERTY(qint64 smallestFile READ smallestFile NOTIFY selectionChanged)
     Q_PROPERTY(qint64 largestFile READ largestFile NOTIFY selectionChanged)
     Q_PROPERTY(UploadReview* review READ review CONSTANT)
     Q_PROPERTY(bool canReview READ canReview NOTIFY selectionChanged)
@@ -83,6 +84,7 @@ public:
     Q_INVOKABLE bool selectionFits(QObject* target, qint64 bytes);
     bool selectionReady() const { return selection_.has_value(); }
     qint64 selectionBytes() const { return selection_ ? selection_->bytes : 0; }
+    qint64 smallestFile() const;
     qint64 largestFile() const;
     bool completeSelection() const;
     bool foldersSelected() const { return selection_ && selection_->folders > 0; }

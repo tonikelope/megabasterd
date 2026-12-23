@@ -2562,6 +2562,10 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Nem jönnek létre részek. Csökkentse a részek méretét.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Az eredetik törlése darabolás után, a többi fájlé sikeres feltöltés után</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Az eredeti törlése darabolás után</translation>
         </message>

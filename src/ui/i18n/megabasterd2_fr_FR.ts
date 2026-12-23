@@ -2562,6 +2562,10 @@ Pour utiliser MegaBasterd2, vous devez respecter les conditions d’utilisation 
             <translation>Aucune partie ne sera créée. Réduisez la taille des parties.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Supprimer les originaux après découpage et les autres fichiers après un envoi réussi</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Supprimer l’original après le découpage</translation>
         </message>

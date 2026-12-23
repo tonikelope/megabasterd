@@ -19,6 +19,8 @@ ColumnLayout {
         Math.ceil(queue.largestFile / (Number(partSize.text) * 1048576))
     readonly property bool splitMode: split.visible && split.checked
     readonly property bool createsParts: splitMode && parts > 1
+    readonly property double splitBytes: createsParts && /^[0-9]+$/.test(partSize.text) ? Number(partSize.text) * 1048576 : 0
+    readonly property bool mixed: splitBytes > 0 && queue.smallestFile <= splitBytes
     readonly property bool allParts: !onePart.visible || !onePart.checked
     readonly property bool valid: (!split.checked || (partSize.acceptableInput && /^[0-9]+$/.test(partSize.text))) &&
         (!onePart.visible || !onePart.checked ||
@@ -51,7 +53,7 @@ ColumnLayout {
     function draft() {
         return { verifyParts: verifyParts.checked, removeOriginal: removeOriginal.visible && removeOriginal.enabled && removeOriginal.checked,
                  removeUploaded: removeUploaded.visible && removeUploaded.enabled && removeUploaded.checked,
-                 split: split.checked, size: partSize.text, single: onePart.checked,
+                 mixed: mixed, together: together.checked, split: split.checked, size: partSize.text, single: onePart.checked,
                  number: selectedPart.text, children: distribute.checked, metadata: metadata.checked, checksum: checksum.checked }
     }
     function submit(target, files, share, directory) {
@@ -81,13 +83,14 @@ ColumnLayout {
                 checksum.checked = !!draft.checksum
                 partSize.text = draft.size
                 selectedPart.text = draft.number
-                onePart.checked = draft.single
+                together.checked = !!draft.together
+                onePart.checked = options.fileCount === 1 && draft.single
                 distribute.checked = options.folders && draft.children
                 split.checked = !options.folders && draft.split
                 // A restored part cleanup choice must never become permission to delete a whole file.
                 removeUploaded.checked = !!draft.removeUploaded && draft.split === split.checked &&
                     removeUploaded.visible && removeUploaded.enabled
-                removeOriginal.checked = !!draft.removeOriginal && removeOriginal.visible && removeOriginal.enabled
+                removeOriginal.checked = !!draft.removeOriginal && draft.mixed === options.mixed && removeOriginal.visible && removeOriginal.enabled
             } else {
                 distribute.checked = options.automatic && options.folders && options.queue.selectionBytes > options.splitFolderMiB * 1048576
                 split.checked = !options.folders && options.queue.largestFile > Number(partSize.text) * 1048576
@@ -207,7 +210,8 @@ ColumnLayout {
         visible: options.splitMode
         enabled: options.createsParts && options.allParts
         onEnabledChanged: if (!enabled) checked = false
-        text: qsTr("Delete the original after splitting")
+        text: options.mixed ? qsTr("Delete split originals after cutting and other files after successful upload")
+                            : qsTr("Delete the original after splitting")
         colors: options.colors
         onVisibleChanged: if (!visible) checked = false
     }

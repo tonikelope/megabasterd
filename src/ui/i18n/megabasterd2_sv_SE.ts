@@ -2562,6 +2562,10 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Inga delar kommer att skapas. Minska storleken på varje del.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Ta bort originalen efter delning och övriga filer efter lyckad uppladdning</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Ta bort originalet efter uppdelning</translation>
         </message>

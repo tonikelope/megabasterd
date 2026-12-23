@@ -2562,6 +2562,10 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
             <translation>Non se crearán partes. Reduce o tamaño de cada parte.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Borrar os orixinais despois de dividilos e os demais ficheiros tras subilos correctamente</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Borrar o orixinal despois de dividilo</translation>
         </message>

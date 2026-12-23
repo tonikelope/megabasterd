@@ -31,11 +31,22 @@ namespace {
 // Run on the existing cancellable planner. Keep only the 40-byte digest
 // in the upload journal and stage it like the optional metadata TXT.
 mega_service::UploadPlan splitPlan(mega_service::UploadSelection selection, int partMiB,
-                                   int onlyPart, bool checksum, core::StopToken stop, std::string_view path,
+                                   int onlyPart, bool checksum, bool removeUnsplit, core::StopToken stop, std::string_view path,
                                    const cleanup::Progress& progress)
 {
     using namespace mega_service;
     auto plan = prepareUploadParts(std::move(selection), std::int64_t{partMiB} * 1048576, onlyPart, stop, path);
+    // Capture whole-file identities before saving the cut. Recovery uses the
+    // saved permissions, never a new interpretation of an old deletion flag.
+    if (removeUnsplit && plan.error == PlanError::none &&
+        std::ranges::any_of(plan.items, [](const auto& file) { return file.part.count > 1; })) {
+        for (auto& file : plan.items) {
+            if (file.part.count > 1) continue;
+            file.removeVersion = cleanup::sourceVersion(file, stop);
+            if (file.removeVersion.empty() || !uploadSelectionUnchanged(file, stop))
+                return {stop.stop_requested() ? PlanError::cancelled : PlanError::unreadable};
+        }
+    }
     if (plan.error == PlanError::none && progress)
         for (const auto& item : plan.items)
             if (item.part.count > 1) progress(item, cleanup::Phase::waiting, -1);
@@ -104,6 +115,7 @@ void AccountController::uploadBatch(const QList<QUrl>& files, const QVariantList
         request.metadata = includeMetadata;
         request.checksum = checksum;
         request.removeOriginal = removeOriginal;
+        request.removeUnsplit = removeOriginal && files.size() > 1;
         request.verifyParts = verifyParts;
         request.removeUploaded = removeUploaded;
         request.createParts = createParts;
@@ -119,14 +131,14 @@ void AccountController::uploadBatch(const QList<QUrl>& files, const QVariantList
         return;
     }
     prepareBatch(files, shareAfterUpload, remotePath, includeMetadata,
-        [partMiB, onlyPart, checksum, distribute, folderCap](mega_service::UploadSelection selection, core::StopToken stop, std::string_view path,
+        [partMiB, onlyPart, checksum, distribute, folderCap, removeUnsplit = request.removeUnsplit](mega_service::UploadSelection selection, core::StopToken stop, std::string_view path,
                                                                const cleanup::Progress& progress) {
             if (!partMiB) {
                 auto plan = mega_service::prepareUploads(std::move(selection), distribute, stop, path);
                 if (distribute) return mega_service::splitUploadFolders(std::move(plan), folderCap, stop);
                 return plan;
             }
-            return splitPlan(std::move(selection), partMiB, onlyPart, checksum, stop, path, progress);
+            return splitPlan(std::move(selection), partMiB, onlyPart, checksum, removeUnsplit, stop, path, progress);
         }, partMiB > 0 && (createParts || removeOriginal || removeUploaded), removeOriginal, removeUploaded, verifyParts);
 }
 
@@ -201,7 +213,9 @@ UploadStart UploadQueue::reserveParts(const void* batch, const std::vector<mega_
     const auto cut = draft.records.front()->id;
     const auto replace = activeCuts_.value(batch);
     activeCuts_.insert(batch, cut);
-    if (size_t(draft.frozen.size()) < draft.records.size()) {
+    // An early successful upload could delete a piece before retirement
+    // checks the complete local set. Commit both cleanup choices together.
+    if (!(removeOriginal && removeUploaded) && size_t(draft.frozen.size()) < draft.records.size()) {
         QList<QPointer<AccountController>> owners;
         for (auto* account : accounts) owners.append(QPointer<AccountController>(account));
         ready = [this, batch, owners, cut, records = draft.records, frozen = draft.frozen]
@@ -326,14 +340,14 @@ void UploadQueue::allocate(const QList<QUrl>& files, const QVariantList& session
     if (inspected && !request_.selection) request_.selection = std::make_shared<const UploadSelection>(*inspected);
     const auto savedRequest = rememberRequest(run.get());
     planner_.start([this, run, savedRequest, paths = std::move(paths), inspected = std::move(inspected), splitFolder, partMiB,
-                    onlyPart, remotePath = std::move(remotePath), preview, reports, includeMetadata, checksum, folderCap]() mutable {
+                    onlyPart, remotePath = std::move(remotePath), preview, reports, includeMetadata, checksum, folderCap, removeUnsplit = request_.removeUnsplit]() mutable {
         UploadPlan plan{PlanError::unreadable};
         try {
             if (savedRequest.valid()) static_cast<void>(savedRequest.get());
             const auto stop = run->stop.get_token();
             if (!inspected) inspected = inspectUploads(paths, stop);
             // Materialise the immutable file/part manifests once. Resolve accounts lazily on the GUI thread.
-            plan = partMiB ? splitPlan(std::move(*inspected), partMiB, onlyPart, checksum, stop, remotePath, run->progress)
+            plan = partMiB ? splitPlan(std::move(*inspected), partMiB, onlyPart, checksum, removeUnsplit, stop, remotePath, run->progress)
                            : prepareUploads(std::move(*inspected), splitFolder, stop, remotePath);
             if (splitFolder) plan = splitUploadFolders(std::move(plan), folderCap, stop);
             video::addReports(plan, preview, stop, includeMetadata, reports);

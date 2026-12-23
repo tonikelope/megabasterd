@@ -6,7 +6,7 @@
 
 namespace mb2::desktop {
 namespace {
-enum Role { Name = Qt::UserRole + 1, Size, Folder, Depth, Expanded, Expandable, Check, Selectable, VideoLabels };
+enum Role { Name = Qt::UserRole + 1, Size, Folder, Depth, Expanded, Expandable, Check, Selectable, Bytes, VideoLabels };
 }
 
 int UploadReview::rowCount(const QModelIndex& parent) const
@@ -17,7 +17,7 @@ int UploadReview::rowCount(const QModelIndex& parent) const
 QHash<int, QByteArray> UploadReview::roleNames() const
 {
     return {{Name, "nodeName"}, {Size, "nodeSize"}, {Folder, "isFolder"}, {Depth, "level"},
-            {Expanded, "expanded"}, {Expandable, "expandable"}, {Check, "selection"}, {Selectable, "selectableNode"}, {VideoLabels, "nodeVideoLabels"}};
+            {Expanded, "expanded"}, {Expandable, "expandable"}, {Check, "selection"}, {Selectable, "selectableNode"}, {Bytes, "nodeBytes"}, {VideoLabels, "nodeVideoLabels"}};
 }
 
 QVariant UploadReview::data(const QModelIndex& index, int role) const
@@ -27,6 +27,7 @@ QVariant UploadReview::data(const QModelIndex& index, int role) const
     switch (role) {
     case Qt::DisplayRole:
     case Name: return node.name;
+    case Bytes: return node.size;
     case VideoLabels: return node.labels;
     case Size: {
         const QLocale locale;

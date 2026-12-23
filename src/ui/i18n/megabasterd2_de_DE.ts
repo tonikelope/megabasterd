@@ -2562,6 +2562,10 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Es werden keine Teile erstellt. Verringere die Teilgröße.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Originale nach dem Aufteilen und übrige Dateien nach erfolgreichem Hochladen löschen</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Original nach dem Aufteilen löschen</translation>
         </message>

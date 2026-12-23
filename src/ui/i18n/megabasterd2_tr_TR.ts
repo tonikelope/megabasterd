@@ -2562,6 +2562,10 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Parça oluşturulmayacak. Parça boyutunu küçültün.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Orijinalleri bölündükten sonra, diğer dosyaları başarıyla yüklendikten sonra sil</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Böldükten sonra özgün dosyayı sil</translation>
         </message>

@@ -10,6 +10,7 @@ ListView {
     model: sourceModel
     required property AppTheme colors
     property string prefix: ""
+    property double splitBytes: 0
     anchors.fill: parent
     anchors.margins: 7
     clip: true
@@ -123,8 +124,11 @@ ListView {
                 }
             }
             AppIcon {
-                symbol: branch.isFolder ? "folder" : "document"
-                ink: branch.isFolder ? tree.colors.download : tree.colors.muted
+                objectName: tree.prefix + "FileIcon" + branch.index
+                readonly property bool cutting: tree.splitBytes > 0 && !branch.isFolder &&
+                    branch.selection === Qt.Checked && branch.model.nodeBytes > tree.splitBytes
+                symbol: branch.isFolder ? "folder" : cutting ? "scissors" : "document"
+                ink: branch.isFolder || cutting ? tree.colors.download : tree.colors.muted
             }
             VideoBadges {
                 objectName: tree.prefix + "VideoLabels" + branch.index

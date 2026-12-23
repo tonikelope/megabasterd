@@ -5192,6 +5192,35 @@ bool verifySplitChecksums()
         }
         return condition();
     };
+    // A mixed batch has two independent permissions. Include the exact
+    // boundary, a smaller input and a generated companion in both modes.
+    for (const bool automatic : {true, false}) for (int mask = 0; mask < 4; ++mask) {
+        QTemporaryDir scratch;
+        const auto big = scratch.filePath("large.bin");
+        const auto exact = scratch.filePath("exact.bin");
+        const auto tiny = scratch.filePath("tiny.bin");
+        if (!scratch.isValid() || !QFile::copy(path, big) || !QFile::copy(path, exact) ||
+            !QFile::resize(exact, unit) || !QFile::copy(path, tiny) || !QFile::resize(tiny, 7)) return false;
+        AccountController first;
+        auto* queue = first.uploadQueue();
+        queue->suspend(true);
+        AccountTest::setUploadFixture(first, 1, [](const QString&, core::StopToken) { return true; });
+        AccountTest::freeSpace(first, 5 * unit);
+        const bool originals = mask & 1, parts = mask & 2;
+        first.uploadBatch({QUrl::fromLocalFile(tiny), QUrl::fromLocalFile(big), QUrl::fromLocalFile(exact)},
+                          {QVariant::fromValue(&first)}, automatic, 1, false, false, false, 0,
+                          "/Files/", false, true, originals, parts, true);
+        if (!wait([&] { return queue->count() == 6 && !queue->allocating() && !first.property("preparing").toBool(); }) ||
+            !QFile::exists(tiny) || !QFile::exists(exact)) return false;
+        for (int i = 0; i < 6; ++i) {
+            const auto row = queue->index(i);
+            const auto leaf = row.data().toString();
+            const auto cleanup = row.data(queue->roleNames().key("uploadCleanup")).toMap();
+            if (leaf.endsWith(".sha1") ? !cleanup.isEmpty() :
+                (cleanup.isEmpty() || cleanup.value("enabled").toBool() != (leaf.contains(".part") ? parts : originals)))
+                return false;
+        }
+    }
     // A one-byte shortage, including the companion, must not leave .part
     // files beside the source or a runnable job in either destination mode.
     for (const bool automatic : {true, false}) {
@@ -9967,6 +9996,20 @@ int main(int argc, char* argv[])
                     allocation->property("checked").toBool()) return fail("Explicit upload destination was replaced by auto allocation");
                 if (queue->selectedSources() != 3 || queue->review()->rowCount() != 3)
                     return fail("Adding files replaced the existing upload draft");
+                settle();
+                const auto scissors = [&] {
+                    int count = 0;
+                    for (int i = 0; i < 3; ++i) {
+                        auto* icon = visibleChild(visibleChild, quickWindow->contentItem(), "draftFileIcon" + QString::number(i));
+                        if (!icon) return -1;
+                        if (icon->property("symbol").toString() == "scissors") ++count;
+                    }
+                    return count;
+                };
+                if (scissors() != 1 || !deleteInput->property("text").toString().contains("demás") ||
+                    !size->setProperty("text", QStringLiteral("4")) || scissors() != 0 ||
+                    !size->setProperty("text", QStringLiteral("1")) || scissors() != 1)
+                    return fail("Mixed upload indicators did not follow the part threshold");
                 // Start a fresh selection for the single-part checks.
                 QMetaObject::invokeMethod(batch, "close");
                 settle();

@@ -2562,6 +2562,10 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Cha dèanar pàirtean. Lùghdaich meud gach pàirt.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Sguab às na tùs-fhaidhlichean às dèidh an roinneadh agus na faidhlichean eile às dèidh an luchdadh suas gu soirbheachail</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Sguab às am faidhle tùsail às dèidh a roinneadh</translation>
         </message>

@@ -2562,6 +2562,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>不会生成分卷。请减小分卷大小。</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>拆分后删除已拆分文件的原件，其他文件在上传成功后删除</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>拆分后删除原文件</translation>
         </message>

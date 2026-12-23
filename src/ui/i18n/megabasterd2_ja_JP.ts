@@ -2562,6 +2562,10 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>ファイルは分割されません。分割サイズを小さくしてください。</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>分割した元ファイルは分割後に、それ以外のファイルはアップロード成功後に削除</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>分割後に元のファイルを削除する</translation>
         </message>

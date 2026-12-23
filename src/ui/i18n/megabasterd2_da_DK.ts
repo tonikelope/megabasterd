@@ -2562,6 +2562,10 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Der oprettes ingen dele. Gør delene mindre.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Slet originalerne efter opdeling og de øvrige filer efter vellykket upload</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Slet originalen efter opdeling</translation>
         </message>

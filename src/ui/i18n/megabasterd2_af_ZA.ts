@@ -2562,6 +2562,10 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Geen dele sal geskep word nie. Verklein die deelgrootte.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Verwyder oorspronklikes ná verdeling en ander lêers ná suksesvolle oplaai</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Verwyder die oorspronklike ná verdeling</translation>
         </message>

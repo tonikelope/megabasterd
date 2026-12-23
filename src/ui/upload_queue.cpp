@@ -128,6 +128,14 @@ bool UploadQueue::selectionFits(QObject* target, qint64 bytes)
     return account->available_ < 0 || account->available_ - reserved(account->identity_) >= bytes;
 }
 
+qint64 UploadQueue::smallestFile() const
+{
+    if (!selection_ || selection_->sources.empty() || selection_->folders || importingLinks()) return 0;
+    qint64 smallest = selection_->sources.front().part.sourceBytes;
+    for (const auto& source : selection_->sources) smallest = std::min<qint64>(smallest, source.part.sourceBytes);
+    return smallest;
+}
+
 qint64 UploadQueue::largestFile() const
 {
     if (!selection_ || selection_->folders || importingLinks()) return 0;

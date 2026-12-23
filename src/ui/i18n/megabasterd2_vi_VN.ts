@@ -2562,6 +2562,10 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Sẽ không tạo phần nào. Hãy giảm kích thước mỗi phần.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Xóa bản gốc sau khi chia và các tệp khác sau khi tải lên thành công</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Xóa bản gốc sau khi chia</translation>
         </message>

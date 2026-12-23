@@ -533,6 +533,8 @@ void UploadJournal::saveRequest(UploadRequest r)
             require(out.status() == QDataStream::Ok && clear.data.size() < 256 * 1024 * 1024);
         }
     }
+    // Legacy requests granted deletion only for sources actually cut.
+    if (r.removeUnsplit) out << true;
     const auto blob = sealBuffer(clear, key);
     auto stmt = db::prepare(state_->handle(), "INSERT INTO pending_cuts(id,data) VALUES(?,?)");
     db::bindText(stmt.get(), 1, view(r.id));
@@ -636,6 +638,7 @@ std::vector<SplitDraft> UploadJournal::cuts()
                 }
                 r.selection = selected;
             }
+            if (!in.atEnd()) in >> r.removeUnsplit;
             require(in.status() == QDataStream::Ok && in.atEnd() && !r.files.empty() &&
                     r.files.size() == r.versions.size() && batch.toStdString() == db::readText(query.get(), 0));
             continue;

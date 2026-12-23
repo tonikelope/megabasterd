@@ -2562,6 +2562,10 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Nevytvoří se žádné části. Zmenšete velikost částí.</translation>
         </message>
         <message>
+            <source>Delete split originals after cutting and other files after successful upload</source>
+            <translation>Odstranit rozdělené originály po rozdělení a ostatní soubory po úspěšném nahrání</translation>
+        </message>
+        <message>
             <source>Delete the original after splitting</source>
             <translation>Smazat originál po rozdělení</translation>
         </message>
