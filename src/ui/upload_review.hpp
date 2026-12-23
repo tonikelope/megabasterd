@@ -53,7 +53,8 @@ private:
     QVector<Node> nodes_;
     QVector<int> roots_, visible_;
     int selected_ = 0, folders_ = 0;
-    qint64 bytes_ = 0;
+    qint64 bytes_ = 0, totalBytes_ = 0;
+    int totalFiles_ = 0, totalFolders_ = 0;
 };
 
 } // namespace mb2::desktop

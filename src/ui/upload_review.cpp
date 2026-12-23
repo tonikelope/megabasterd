@@ -54,12 +54,25 @@ QString UploadReview::describe(int files, int folders, qint64 size)
         sep + QCoreApplication::translate("mb2::desktop::UploadQueue", "Total size") + u' ' + locale.formattedDataSize(size);
 }
 
-QString UploadReview::summary() const { return describe(selected_ - folders_, folders_, bytes_); }
+QString UploadReview::summary() const
+{
+    const QLocale locale;
+    const auto value = [this](const QString& checked, const QString& total) {
+        return all() ? total : checked + QStringLiteral(" / ") + total;
+    };
+    const auto gap = QStringLiteral("     ");
+    return QCoreApplication::translate("mb2::desktop::UploadQueue", "Total size") + u' ' +
+        value(locale.formattedDataSize(bytes_), locale.formattedDataSize(totalBytes_)) + gap +
+        QCoreApplication::translate("mb2::desktop::UploadQueue", "Files") + u' ' +
+        value(locale.toString(selected_ - folders_), locale.toString(totalFiles_)) + gap +
+        QCoreApplication::translate("mb2::desktop::UploadQueue", "Folders") + u' ' +
+        value(locale.toString(folders_), locale.toString(totalFolders_));
+}
 
 bool UploadReview::load(const mega_service::UploadSelection& original, const std::vector<bool>& checked)
 {
     const auto count = original.files + original.folders;
-    if (!count || count > mega_service::uploadEntryLimit || (!checked.empty() && checked.size() != count))
+    if (!count || count > mega_service::uploadTreeLimit || (!checked.empty() && checked.size() != count))
         return false;
     QVector<Node> nodes;
     QVector<int> roots, parents;
@@ -104,6 +117,9 @@ bool UploadReview::load(const mega_service::UploadSelection& original, const std
         std::ranges::sort(node.children, before);
     }
     beginResetModel();
+    totalBytes_ = original.bytes;
+    totalFiles_ = static_cast<int>(original.files);
+    totalFolders_ = static_cast<int>(original.folders);
     nodes_ = std::move(nodes);
     roots_ = std::move(roots);
     rebuild();
@@ -117,6 +133,7 @@ void UploadReview::clear()
 {
     if (nodes_.empty()) return;
     beginResetModel();
+    totalBytes_ = totalFiles_ = totalFolders_ = 0;
     nodes_ = {};
     roots_ = visible_ = {};
     selected_ = folders_ = 0;

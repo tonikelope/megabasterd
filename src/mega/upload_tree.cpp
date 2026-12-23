@@ -135,7 +135,7 @@ AccountUploadResult upload(const fs::path& source, const std::vector<UploadTreeE
 {
     AccountUploadResult result{{AccountStatus::invalidInput}};
     if (!source.is_absolute() || destination >= invalidHandle || bytes < 0 || !inspect || !publish ||
-        entries.empty() || entries.size() > uploadEntryLimit || receipts.size() > entries.size() ||
+        entries.empty() || entries.size() > uploadTreeLimit || receipts.size() > entries.size() ||
         !entries.front().directory || !entries.front().relative.empty()) return result;
     const auto mismatch = [&] {
         AccountUploadResult error{{stop.stop_requested() ? AccountStatus::cancelled : AccountStatus::invalidState}};

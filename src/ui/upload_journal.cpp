@@ -120,7 +120,7 @@ QByteArray pack(const SavedUpload& record, const QByteArray& id, const unsigned 
     require(validUploadRoot(record.file.remoteRoot) && (record.file.remoteRoot.empty() || !record.file.tree.empty()));
     require(validId(id) && record.identity && imports::valid(record.file) &&
         (!record.file.remote || !record.shareAfterUpload) &&
-        video::validReport(record.file) && record.file.tree.size() <= maxEntries && validUploadDirectory(record.file.remoteDirectory));
+        video::validReport(record.file) && record.file.tree.size() <= uploadTreeLimit && validUploadDirectory(record.file.remoteDirectory));
     Buffer clear;
     QDataStream stream(&clear.data, QIODevice::WriteOnly);
     stream.setVersion(QDataStream::Qt_6_0);
@@ -225,7 +225,7 @@ std::shared_ptr<SavedUpload> unpack(const QByteArray& id, const unsigned char* b
         }
     }
     stream >> count;
-    require(imports::valid(file) && (!count || !file.remote) && count <= maxEntries && (!count || file.generatedText.empty()) && video::validReport(file));
+    require(imports::valid(file) && (!count || !file.remote) && count <= uploadTreeLimit && (!count || file.generatedText.empty()) && video::validReport(file));
     file.tree.reserve(count);
     qint64 total = 0;
     for (quint32 i = 0; i < count; ++i) {
@@ -800,10 +800,10 @@ void UploadJournal::markStarted(const QByteArray& id, bool resetProgress)
 mega_service::SaveUploadReceipt UploadJournal::receiptWriter(const SavedUpload& record, bool parallel)
 {
     if (!record.receiptLimit()) return {};
-    require(validId(record.id) && record.file.tree.size() <= maxEntries);
+    require(validId(record.id) && record.file.tree.size() <= uploadTreeLimit);
     validateReceipts(record);
     // Append one authenticated row per confirmed node, rather than rewriting
-    // a folder manifest of up to 10,000 entries after every small file.
+    // a large folder manifest after every small file.
     const auto tag = record.file.tree.empty() ? fileReceiptTag : receiptTag;
     return [state = state_, id = record.id, count = record.receiptLimit(), next = record.receipts.size(),
             destination = record.destination, tag, parallel]
@@ -840,7 +840,7 @@ mega_service::SaveUploadReceipt UploadJournal::receiptWriter(const SavedUpload& 
 mega_service::UploadCheckpoints UploadJournal::checkpoints(const SavedUpload& record)
 {
     if (!record.receiptLimit()) return {};
-    require(validId(record.id) && record.identity && record.receiptLimit() <= maxEntries);
+    require(validId(record.id) && record.identity && record.receiptLimit() <= uploadTreeLimit);
     // The pinned SDK cache format is architecture-dependent. Bump this tag
     // when changing the SDK serialization or the digest scheme.
     const auto context = [id = record.id, account = record.identity, target = record.destination,

@@ -3218,6 +3218,59 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
         return false;
     journal.append(batch);
     {
+        // Exercise the dialog and encrypted queue with one folder larger than
+        // the job limit. An optional local source is inspected read-only.
+        const auto input = qEnvironmentVariable("MB2_TEST_UPLOAD_MANIFEST");
+        auto selection = inspectUploads({input.isEmpty() ? fs::path{root.toStdU16String()} : fs::path{input.toStdU16String()}});
+        if (selection.error != PlanError::none || selection.sources.size() != 1) return false;
+        if (input.isEmpty()) {
+            auto& synthetic = selection.sources.front();
+            for (std::size_t i = 0; i < uploadEntryLimit; ++i) {
+                UploadBranch branch;
+                branch.entries.push_back({fs::path{"entry-" + std::to_string(i)}, false});
+                synthetic.branches.push_back(std::move(branch));
+                ++selection.files;
+            }
+        }
+        const auto nodes = selection.files + selection.folders;
+        UploadReview review;
+        if (nodes <= uploadEntryLimit || !review.load(selection, {}) || !review.all()) return false;
+        auto filtered = filterUploads(selection, review.mask());
+        auto whole = prepareUploads(std::move(filtered), false);
+        if (whole.items.size() != 1 || whole.items.front().tree.size() != nodes) return false;
+        auto entry = std::make_shared<SavedUpload>(*batch.front());
+        entry->id = QUuid::createUuid().toRfc4122().toHex();
+        entry->file = std::move(whole.items.front());
+        journal.append({entry});
+        const auto restored = UploadJournal(path).restore();
+        if (restored.size() != batch.size() + 1 || restored.back()->id != entry->id ||
+            restored.back()->file.tree.size() != nodes || restored.back()->file.part.bytes != selection.bytes)
+            return false;
+        journal.erase({entry->id});
+        std::cout << "Folder review and journal verified: " << selection.files << " files, "
+                  << selection.folders << " folders, " << selection.bytes << " bytes in one job" << std::endl;
+        if (input.isEmpty()) {
+            if (prepareUploads(std::move(selection), true).error != PlanError::tooMany) return false;
+        } else {
+            AccountController owner;
+            auto* queue = owner.uploadQueue();
+            queue->suspend(true);
+            QElapsedTimer timer;
+            timer.start();
+            queue->inspect({QUrl::fromLocalFile(input)});
+            while (queue->inspecting() && timer.elapsed() < 120000) {
+                QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
+                QThread::msleep(10);
+            }
+            if (!queue->selectionReady() || !queue->canReview() || !queue->review()->all() ||
+                queue->review()->mask().size() != nodes || queue->selectionBytes() != selection.bytes ||
+                !queue->review()->rowCount() || queue->count()) return false;
+            std::cout << "New upload preload: " << nodes << " nodes in " << timer.elapsed()
+                      << " ms, no uploads enqueued" << std::endl;
+            queue->clearSelection();
+        }
+    }
+    {
         QTemporaryDir scratch;
         if (!scratch.isValid()) return false;
         {
@@ -5215,7 +5268,15 @@ bool verifySplitChecksums()
                           "/Files/", false, true, originals, parts, true);
         if (!wait([&] { return queue->count() == 6 && !queue->allocating() && !queue->draining() &&
                               !first.property("preparing").toBool() &&
-                              !queue->index(0).data(queue->roleNames().key("uploadCleanup")).toMap().isEmpty(); }) ||
+                              [&] {
+                                  // The last journal callback can still be queued after the worker exits.
+                                  for (int i = 0; i < queue->count(); ++i) {
+                                      const auto row = queue->index(i);
+                                      if (!row.data().toString().endsWith(".sha1") &&
+                                          row.data(queue->roleNames().key("uploadCleanup")).toMap().isEmpty()) return false;
+                                  }
+                                  return true;
+                              }(); }) ||
             QFile::exists(big) == originals || !QFile::exists(tiny) || !QFile::exists(exact)) return false;
         for (int i = 0; i < 6; ++i) {
             const auto row = queue->index(i);
@@ -5230,7 +5291,7 @@ bool verifySplitChecksums()
         for (const auto& job : savedJobs) {
             const auto& file = job->file;
             if (file.generatedText.empty()) {
-                const auto savedPath = QString::fromStdU16String(file.source.u16string());
+                const auto savedPath = QDir::fromNativeSeparators(QString::fromStdU16String(file.source.u16string()));
                 const bool remove = savedPath == tiny || savedPath == exact ? originals : parts;
                 if (cleanup::removePublished(file, false, {}) || !QFile::exists(savedPath) ||
                     cleanup::removePublished(file, true, {}) != remove || QFile::exists(savedPath) == remove)

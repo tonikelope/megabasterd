@@ -757,11 +757,14 @@ ColumnLayout {
                             Label {
                                 objectName: "uploadSelectionSummary"
                                 Layout.fillWidth: true
+                                font.weight: draftTree.visible ? Font.DemiBold : Font.Normal
+                                fontSizeMode: draftTree.visible ? Text.HorizontalFit : Text.FixedSize
+                                minimumPixelSize: 11
                                 text: draftTree.visible ? confirmUpload.queue.review.summary : confirmUpload.queue.selectionText
                                 visible: text.length > 0
                                 textFormat: Text.PlainText
                                 elide: Text.ElideRight
-                                color: confirmUpload.queue.selectionReady || confirmUpload.queue.inspecting ? page.colors.muted : page.colors.accent
+                                color: draftTree.visible ? page.colors.text : confirmUpload.queue.selectionReady || confirmUpload.queue.inspecting ? page.colors.muted : page.colors.accent
                             }
                         }
                     }

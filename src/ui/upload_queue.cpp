@@ -202,7 +202,7 @@ void UploadQueue::appendDraft(const QList<QUrl>& files)
         try {
             auto extra = inspectUploads(paths, stop);
             if (extra.error == PlanError::none &&
-                extra.files + extra.folders + original->files + original->folders <= uploadEntryLimit &&
+                extra.files + extra.folders + original->files + original->folders <= uploadTreeLimit &&
                 extra.bytes <= std::numeric_limits<qint64>::max() - original->bytes) {
                 merged = std::make_shared<UploadSelection>(*original);
                 merged->files += extra.files;

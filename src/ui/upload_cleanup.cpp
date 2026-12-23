@@ -329,7 +329,7 @@ std::string treeVersion(const UploadItem& item, core::StopToken stop,
                         std::vector<std::string>* versions = nullptr) {
     const auto& base = item.source;
     if (!base.is_absolute() || !base.has_filename() || base.lexically_normal() != base ||
-        base == base.root_path() || item.tree.size() > uploadEntryLimit) return {};
+        base == base.root_path() || item.tree.size() > uploadTreeLimit) return {};
     QCryptographicHash digest(QCryptographicHash::Sha256);
     std::size_t members = 1; // Root has no parent in this manifest.
     std::int64_t remaining = item.part.bytes;

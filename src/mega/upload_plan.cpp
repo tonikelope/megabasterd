@@ -132,11 +132,11 @@ PlanError scanTree(const fs::path& root, std::vector<UploadBranch>& groups,
                    std::size_t& count, core::StopToken stop) {
     std::error_code ec;
     fs::recursive_directory_iterator cursor(root, fs::directory_options::none, ec), end;
-    if (ec || ++count > limit) return ec ? PlanError::unreadable : PlanError::tooMany;
+    if (ec || ++count > uploadTreeLimit) return ec ? PlanError::unreadable : PlanError::tooMany;
     groups.emplace_back();
     while (cursor != end) {
         if (stop.stop_requested()) return PlanError::cancelled;
-        if (++count > limit || cursor.depth() >= 256) return PlanError::tooMany;
+        if (++count > uploadTreeLimit || cursor.depth() >= 256) return PlanError::tooMany;
         const auto& path = cursor->path();
         bool dir = false;
         if (!safeEntry(path, dir)) return PlanError::unreadable;
@@ -235,7 +235,7 @@ UploadSelection inspectUploads(const std::vector<fs::path>& files, core::StopTok
                 }
             }
         } else {
-            if (++count > limit) return {PlanError::tooMany};
+            if (++count > uploadTreeLimit) return {PlanError::tooMany};
             if (!measure(file, source.part)) return {PlanError::unreadable};
             ++result.files;
         }
@@ -253,7 +253,7 @@ bool UploadSelection::validRoot() const {
 
 UploadSelection filterUploads(const UploadSelection& inspected, const std::vector<bool>& keep, core::StopToken stop) {
     if (inspected.error != PlanError::none) return {inspected.error};
-    if (!inspected.validRoot() || keep.empty() || keep.size() > limit || keep.size() != inspected.folders + inspected.files)
+    if (!inspected.validRoot() || keep.empty() || keep.size() > uploadTreeLimit || keep.size() != inspected.folders + inspected.files)
         return {PlanError::unreadable};
     UploadSelection result;
     result.remoteRoot = inspected.remoteRoot;

@@ -14,7 +14,10 @@
 
 namespace mb2::mega_service {
 struct ImportSource;
+// Queue rows (including generated parts) and nodes inside a folder have
+// different costs. A folder manifest occupies one row, regardless of depth.
 inline constexpr std::size_t uploadEntryLimit = 10000;
+inline constexpr std::size_t uploadTreeLimit = 250000;
 struct UploadPart {
     std::int64_t sourceBytes = 0;
     std::int64_t offset = 0;
