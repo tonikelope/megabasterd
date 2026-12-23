@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>MEGA から削除</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>MEGA から削除済み</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>フォルダとその中身がすべて削除されます。</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>アカウント、パスワード、プロキシ、キュー、履歴、自動化を含む暗号化プロファイルです。ファイルは含まれません。アプリが再起動します。</translation>
         </message>

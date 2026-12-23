@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>MEGA இலிருந்து நீக்கு</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>MEGA இலிருந்து நீக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>கோப்புறையும் அதன் உள்ளடக்கம் அனைத்தும் நீக்கப்படும்.</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>கணக்குகள், கடவுச்சொற்கள், ப்ராக்ஸிகள், வரிசைகள், வரலாறு மற்றும் தானியக்கத்துடன் மறையாக்கப்பட்ட சுயவிவரம். கோப்புகள் சேர்க்கப்படாது. பயன்பாடு மீண்டும் தொடங்கும்.</translation>
         </message>

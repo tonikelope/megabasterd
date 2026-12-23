@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>Odstrániť z MEGA</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>Odstránené z MEGA</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>Priečinok aj celý jeho obsah sa odstránia.</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>Šifrovaný profil s účtami, heslami, proxy, frontmi, históriou a automatizáciou. Bez súborov. Aplikácia sa reštartuje.</translation>
         </message>

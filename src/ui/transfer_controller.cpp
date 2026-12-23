@@ -99,6 +99,7 @@ QVariantMap destinationInfo(const persistence::HistoryEntry& entry)
     const auto& target = *entry.uploadTarget;
     QVariantMap result{{"key", QString::fromStdString(target.ownerKey)}, {"email", QString::fromStdString(target.label)},
             {"node", QString::fromStdString(target.node)}, {"id", QString::fromStdString(entry.transferId)}};
+    result.insert("deletedFromMega", target.deletedFromMega);
     if (!target.videoLabels.empty()) {
         result.insert("videoLabels", video::labelsFromPrefix(target.videoLabels));
     }
@@ -2943,6 +2944,53 @@ void TransferController::openDestination(const QPersistentModelIndex& pos, const
     emit queueChanged();
 }
 
+bool TransferController::canDeleteUpload(const QString& id, const QByteArray& owner, const QString& node) const
+{
+    const auto key = id.toStdString();
+    const auto row = history_.rowForId(key);
+    if (shuttingDown_ || clearingHistory_ || pendingHistoryRemovals_.contains(key) ||
+        row < 0 || owner.size() != 32 || node.size() != 8) return false;
+    const auto& item = history_.history_[row];
+    return item.direction == persistence::Direction::upload && item.outcome == persistence::Outcome::completed &&
+        item.uploadTarget && !item.uploadTarget->deletedFromMega &&
+        item.uploadTarget->ownerKey == owner.toStdString() && item.uploadTarget->node == node.toStdString();
+}
+
+void TransferController::markUploadDeleted(const QString& id, const QByteArray& owner, const QString& node)
+{
+    const auto key = id.toStdString();
+    const auto row = history_.rowForId(key);
+    if (row >= 0) {
+        auto& target = history_.history_[row].uploadTarget;
+        if (target && target->ownerKey == owner.toStdString() && target->node == node.toStdString())
+            target->deletedFromMega = true;
+    }
+    const auto pos = resultRow(key);
+    if (pos >= 0) {
+        rows_[pos].uploadDestination.insert("deletedFromMega", true);
+        emit dataChanged(index(pos), index(pos), {UploadDestination, CanCopy});
+    }
+    history_.refreshResult(key);
+    ++storageTasks_;
+    storagePool_.start([this, key, owner, node] {
+        bool saved = false;
+        try {
+            persistence::TransferStore store{historyPath_};
+            saved = store.markUploadDeleted(key, owner.toStdString(), node.toStdString());
+        } catch (const std::exception&) {}
+        QMetaObject::invokeMethod(this, [this, saved, key] {
+            --storageTasks_;
+            if (!saved && history_.rowForId(key) >= 0) {
+                historyMessage_ = tr("Transfer history could not be opened.");
+                emit historyMessageChanged();
+            }
+            emit queueChanged();
+            signalIfIdle();
+        }, Qt::QueuedConnection);
+    });
+    emit queueChanged();
+}
+
 void TransferController::copyResultEmail(const QString& address)
 {
     if (validAccountEmail(address)) AppClipboard::copy(address);
@@ -3160,7 +3208,7 @@ QStringList TransferController::selectableHistoryIds() const
     QStringList ids;
     for (const auto& entry : history_.history_) {
         if (entry.outcome != persistence::Outcome::completed || entry.fileAction != persistence::FileAction::none) continue;
-        if (hasOriginal(entry) || (entry.direction == persistence::Direction::upload && entry.uploadTarget))
+        if (hasOriginal(entry) || (entry.direction == persistence::Direction::upload && entry.uploadTarget && !entry.uploadTarget->deletedFromMega))
             ids.append(QString::fromStdString(entry.transferId));
     }
     return ids;
@@ -3173,7 +3221,7 @@ void TransferController::copyHistorySelection(const QStringList& ids, QObject* b
     QList<QVariantMap> missing;
     for (const auto& entry : history_.history_) {
         if (entry.direction != persistence::Direction::upload || entry.outcome != persistence::Outcome::completed ||
-            entry.fileAction != persistence::FileAction::none || !entry.uploadTarget ||
+            entry.fileAction != persistence::FileAction::none || !entry.uploadTarget || entry.uploadTarget->deletedFromMega ||
             !selected.contains(QString::fromStdString(entry.transferId))) continue;
         const int row = resultRow(entry.transferId);
         if (row < 0 || !rows_.at(row).shared.url) missing.append(destinationInfo(entry));
@@ -3217,6 +3265,7 @@ void TransferController::copySources(std::optional<int> row, bool fromHistory,
                 if (!selected.contains(id) || entry.outcome != persistence::Outcome::completed ||
                     entry.fileAction != persistence::FileAction::none) continue;
                 if (entry.direction == persistence::Direction::upload) {
+                    if (entry.uploadTarget && entry.uploadTarget->deletedFromMega) continue;
                     auto link = uploaded.value(id);
                     const int index = resultRow(entry.transferId);
                     if (index >= 0 && rows_.at(index).shared.url && rows_.at(index).state == State::complete) {

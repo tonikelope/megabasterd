@@ -38,6 +38,7 @@ struct UploadTarget {
     std::string ownerKey, node;
     std::string label; // In-memory only. Never write an email address to the history table.
     std::string videoLabels{};
+    bool deletedFromMega = false;
 };
 
 struct HistoryEntry {
@@ -161,6 +162,7 @@ public:
     bool hasUploadResult(std::string_view id) const;
     void dismissResults(std::optional<Direction> direction = {}, std::optional<Outcome> outcome = {});
     bool dismissResult(std::string_view id);
+    bool markUploadDeleted(std::string_view id, std::string_view owner, std::string_view node);
     // When History is the only view of finished downloads, their retry data
     // has no remaining owner after removal.
     enum class DownloadRetention { keepForQueue, removeWithHistory };

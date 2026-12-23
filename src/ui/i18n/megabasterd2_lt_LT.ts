@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>Pašalinti iš MEGA</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>Pašalinta iš MEGA</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>Aplankas ir visas jo turinys bus pašalinti.</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>Šifruotas profilis su paskyromis, slaptažodžiais, tarpiniais serveriais, eilėmis, istorija ir automatizavimu. Failai neįtraukiami. Programa bus paleista iš naujo.</translation>
         </message>

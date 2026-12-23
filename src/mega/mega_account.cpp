@@ -1314,7 +1314,7 @@ std::optional<LinkTarget> MegaAccountSession::uploadedTarget(std::uint64_t ident
     if (!node || !node->getName() || node->getHandle() != handle || (!node->isFile() && !node->isFolder()) ||
         !impl_->api->isInCloud(node.get()) || impl_->api->getAccess(node.get()) != mega::MegaShare::ACCESS_OWNER ||
         node->isTakenDown() || node->isExpired()) return {};
-    LinkTarget target{node->getParentHandle(), handle, node->getName(), {}};
+    LinkTarget target{node->getParentHandle(), handle, node->getName(), {}, node->isFolder()};
     if (node->isExported()) {
         if (!nodeHandleValid(node->getPublicHandle())) return {};
         target.publicHandle = node->getPublicHandle();

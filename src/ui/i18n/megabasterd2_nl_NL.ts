@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>Verwijderen uit MEGA</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>Verwijderd uit MEGA</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>De map en de volledige inhoud worden verwijderd.</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>Versleuteld profiel met accounts, wachtwoorden, proxy’s, wachtrijen, geschiedenis en automatisering. Zonder bestanden. De app start opnieuw.</translation>
         </message>

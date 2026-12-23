@@ -251,6 +251,13 @@ public:
                 execute(db, "ALTER TABLE upload_target ADD COLUMN video_labels TEXT NOT NULL DEFAULT ''");
             else if (rc != SQLITE_ROW) fail("Inspect upload labels", rc);
         }
+        {
+            auto column = prepare(db, "SELECT 1 FROM pragma_table_info('upload_target') WHERE name='deleted_from_mega'");
+            const int rc = sqlite3_step(column.get());
+            if (rc == SQLITE_DONE)
+                execute(db, "ALTER TABLE upload_target ADD COLUMN deleted_from_mega INTEGER NOT NULL DEFAULT 0");
+            else if (rc != SQLITE_ROW) fail("Inspect upload deletion status", rc);
+        }
         execute(db, "CREATE INDEX IF NOT EXISTS terminal_upload_recent "
                     "ON terminal_transfer(finished_at DESC,sequence DESC) WHERE direction=1;");
         sqlite::ensureBlobUsage(db, sqlite::BlobTable::retries);
@@ -606,7 +613,7 @@ static std::vector<HistoryEntry> readResults(sqlite3* db, std::int64_t limit, bo
                dest.owner_key, dest.node, (SELECT origin FROM result_origin WHERE transfer_id=terminal_transfer.transfer_id),
                op.action, op.status, terminal_transfer.sequence, h.in_history,
                NOT COALESCE(h.in_queue,0) AND terminal_transfer.sequence >
-                   COALESCE((SELECT dismissed_through FROM queue_display WHERE id=1),0), dest.video_labels
+                   COALESCE((SELECT dismissed_through FROM queue_display WHERE id=1),0), dest.video_labels, dest.deleted_from_mega
         FROM terminal_transfer LEFT JOIN download_target r
           ON r.transfer_id = terminal_transfer.transfer_id
         LEFT JOIN history_location loc ON loc.transfer_id = terminal_transfer.transfer_id
@@ -653,6 +660,7 @@ static std::vector<HistoryEntry> readResults(sqlite3* db, std::int64_t limit, bo
         if (entry.direction == Direction::upload && sqlite3_column_bytes(query.get(), 11) == 32)
             entry.uploadTarget = UploadTarget{readText(query.get(), 11),
                 sqlite3_column_bytes(query.get(), 12) == 8 ? readText(query.get(), 12) : std::string{}, {}};
+        if (entry.uploadTarget) entry.uploadTarget->deletedFromMega = sqlite3_column_int(query.get(), 20) != 0;
         if (entry.uploadTarget &&
             sqlite3_column_bytes(query.get(), 19) > 0 && sqlite3_column_bytes(query.get(), 19) <= 4096) {
             auto labels = readText(query.get(), 19);
@@ -771,6 +779,18 @@ static bool hideResult(sqlite3* db, const char* statement, std::string_view id)
     pruneResults(db, id);
     tx.commit();
     return true;
+}
+
+bool TransferStore::markUploadDeleted(std::string_view id, std::string_view owner, std::string_view node)
+{
+    if (id.empty() || owner.size() != 32 || node.size() != 8) return false;
+    auto* db = database_->get();
+    auto query = prepare(db, "UPDATE upload_target SET deleted_from_mega=1 "
+                             "WHERE transfer_id=? AND owner_key=? AND node=?");
+    bindText(query.get(), 1, id);
+    bindText(query.get(), 2, owner);
+    bindText(query.get(), 3, node);
+    return sqlite3_step(query.get()) == SQLITE_DONE && sqlite3_changes(db) == 1;
 }
 
 bool TransferStore::dismissResult(std::string_view id)

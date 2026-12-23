@@ -48,6 +48,7 @@
 ### History and retries
 
 - **Keep finished transfers in the list** is off by default in both **Settings → Downloads** and **Settings → Uploads**. Enable either independently to keep completed, failed and cancelled items visible for the session. **Clear finished transfers** clears only the current tab. History and retry actions stay available.
+- Right-click a completed upload and choose **Delete from MEGA**. The app connects to the owning account if necessary and shows the current name for confirmation. Deleting a folder permanently removes its contents. A red **Deleted from MEGA** label remains in History after verified deletion. Local files are untouched.
 - History shows final outcomes with direction, provider and retry actions. Scroll to load older results in groups of 250.
 - When a link lookup takes longer than 300 ms, a single progress dialog covers the entire selection, including any required sign-in. Cancel or press Escape to stop the lookup and keep the clipboard unchanged. A login already in progress continues. Cancelling cannot undo a publication already accepted by MEGA.
 - Select completed uploads and downloads in History and press **Copy** to collect their available public links in history order. Each selected entry keeps the same details as its individual copy action, even for repeated links. A private upload is never made public by batch copying. The selection checkbox covers loaded entries. With no selection, copying all download links includes available originals from older pages, even before scrolling.

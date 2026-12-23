@@ -99,7 +99,7 @@ Rectangle {
                     colors: panel.colors
                     visible: transfer.completedTransfer && transfer.resultId.length > 0 &&
                         (transfer.directionName === "down" ? transfer.canCopyOriginal :
-                         transfer.directionName === "up" && !!transfer.uploadDestination.id)
+                         transfer.directionName === "up" && !!transfer.uploadDestination.id && !transfer.uploadDestination.deletedFromMega)
                     checked: panel.selectedIds.indexOf(transfer.resultId) >= 0
                     Accessible.name: transfer.fileName
                     onClicked: panel.toggleResult(transfer.resultId)
@@ -143,6 +143,12 @@ Rectangle {
                             colors: panel.colors
                             text: transfer.resultLabel
                             succeeded: transfer.completedTransfer
+                        }
+                        CompletionTag {
+                            objectName: "historyDeletedFromMega" + transfer.index
+                            colors: panel.colors
+                            text: transfer.uploadDestination.deletedFromMega ? qsTranslate("Main", "Deleted from MEGA") : ""
+                            succeeded: false
                         }
                         SizeTag { colors: panel.colors; text: transfer.transferSize }
                         Label {

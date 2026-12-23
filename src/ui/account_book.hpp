@@ -59,6 +59,8 @@ public:
     Q_INVOKABLE QVariantMap uploadOwners(const QVariantList& sessions) const;
     void resolvePublicBatch(QList<QVariantMap> targets, const QVariantList& sessions,
                             std::function<void(QHash<QString, QString>)> complete);
+    Q_INVOKABLE void requestUploadDeletion(const QVariantMap& destination, const QVariantList& sessions);
+    Q_INVOKABLE void confirmUploadDeletion(bool approved);
     Q_INVOKABLE void copyUploadLink(const QVariantMap& destination, const QVariantList& sessions);
     Q_INVOKABLE void confirmUploadLink(bool approved);
     Q_INVOKABLE int uploadAccount(const QVariantMap& destination, const QVariantList& sessions) const;
@@ -105,6 +107,7 @@ signals:
     void driveChanged();
     void revealNode(const QModelIndex& item);
     void uploadLocated(bool found);
+    void uploadDeletionReady(QString email, QString name, bool folder);
     void uploadLinkProblem(QString message);
     void uploadLinkPrivate(QString name);
     void selectionRefreshed(const QVariantMap& request);
@@ -131,6 +134,15 @@ private:
         std::shared_ptr<const cache::Imported> imported{};
         bool excluded = false;
     };
+    struct PendingDeletion {
+        QPointer<AccountController> account;
+        quint64 identity;
+        QString id, node;
+        mega_service::LinkTarget target;
+    };
+    std::optional<PendingDeletion> deletion_;
+    QMetaObject::Connection deletionLogin_;
+    quint64 deletionSerial_{};
     QMetaObject::Connection linkLogin_;
     quint64 linkSerial_{};
     QPointer<AccountController> privateOwner_;

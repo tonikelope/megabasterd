@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>Sguab às ann am MEGA</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>Air a sguabadh às ann am MEGA</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>Thèid am pasgan agus na tha na bhroinn a sguabadh às.</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>Pròifil chrioptaichte le cunntasan, faclan-faire, progsaidhean, ciudhaichean, eachdraidh is fèin-obrachadh. Chan eil faidhlichean ann. Tòisichidh an aplacaid às ùr.</translation>
         </message>

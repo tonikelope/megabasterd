@@ -102,6 +102,7 @@ struct LinkTarget {
     std::uint64_t handle;
     std::string name;
     std::optional<std::uint64_t> publicHandle;
+    bool folder = false;
 };
 
 struct LinkResult {

@@ -44,6 +44,7 @@ public:
         fs::remove(path / "pages.sqlite", error);
         fs::remove(path / "frozen.sqlite", error);
         fs::remove(path / "history.sqlite", error);
+        fs::remove(path / "deletion.sqlite", error);
         fs::remove(path / "retries.sqlite", error);
         fs::remove(path / "partials.sqlite", error);
         fs::remove(path / "recovered-session.db", error);
@@ -67,6 +68,27 @@ void require(bool condition, const char* message)
     if (!condition) {
         throw std::runtime_error(message);
     }
+}
+
+void verifyUploadDeletion(const fs::path& path)
+{
+    const std::string owner(32, 'a'), other(32, 'b');
+    HistoryEntry item{std::string(32,'1'), std::chrono::sys_seconds{202s}, Direction::upload,
+                      Outcome::completed, 700, "test.zip"};
+    item.uploadTarget = UploadTarget{owner, "abcDEF12", {}};
+    {
+        TransferStore store(path);
+        require(store.record(item).inserted, "Cannot store upload location");
+        require(!store.markUploadDeleted(item.transferId, other, "abcDEF12") &&
+                !store.markUploadDeleted(item.transferId, owner, "abcDEF13") &&
+                !store.markUploadDeleted(item.transferId, owner, "") &&
+                !store.recent(1).front().uploadTarget->deletedFromMega, "Wrong account or node marked");
+        require(store.markUploadDeleted(item.transferId, owner, "abcDEF12"), "Mark deletion");
+    }
+    const auto history = TransferStore(path).recent(2);
+    require(history.size() == 1 && history.front().outcome == Outcome::completed &&
+            history.front().uploadTarget && history.front().uploadTarget->deletedFromMega,
+            "Deletion must preserve the upload result across restart");
 }
 
 void verifyUploadRetries(const fs::path& path)
@@ -661,6 +683,7 @@ int main()
         verifyLifecycle(scratch.path / "stress.sqlite");
         verifyPages(scratch.path / "pages.sqlite");
         verifyHistory(scratch.path / "history.sqlite");
+        verifyUploadDeletion(scratch.path / "deletion.sqlite");
         verifyUploadRetries(scratch.path / "retries.sqlite");
         verifyLegacyUpgrade(scratch.path / "legacy.sqlite");
         verifyRouteUpgrade(scratch.path / "legacy-route.sqlite");

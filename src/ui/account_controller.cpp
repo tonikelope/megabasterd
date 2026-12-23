@@ -611,12 +611,12 @@ void AccountController::createProxyTestFile(core::StopSource stop, core::StopSou
 
 
 void AccountController::readUploadLink(quint64 node, core::StopToken stop, std::function<void(std::optional<mega_service::LinkTarget>,
-                                       std::shared_ptr<const platform::Secret>)> done)
+                                       std::shared_ptr<const platform::Secret>)> done, bool lookupOnly)
 {
     // Use this account's serialized SDK worker, independently of the visible
     // folder, selected row, cache age and the user's current page.
     const auto identity = identity_;
-    pool_.start([this, identity, node, stop, done = std::move(done)] {
+    pool_.start([this, identity, node, stop, lookupOnly, done = std::move(done)] {
         if (stop.stop_requested()) return;
         std::optional<mega_service::LinkTarget> target;
         std::shared_ptr<const platform::Secret> url;
@@ -624,7 +624,7 @@ void AccountController::readUploadLink(quint64 node, core::StopToken stop, std::
 #ifdef MB2_DESKTOP_TEST
             if (uploadedTargetFixture_) {
                 target = uploadedTargetFixture_(identity, node);
-                if (target && target->publicHandle) {
+                if (!lookupOnly && target && target->publicHandle) {
                     const QByteArray text("https://example.test/fixture-only");
                     url = std::make_shared<platform::Secret>(
                         std::as_bytes(std::span(text.constData(), static_cast<std::size_t>(text.size()))));
@@ -633,7 +633,7 @@ void AccountController::readUploadLink(quint64 node, core::StopToken stop, std::
 #else
             if (backend_ && backend_->session) {
                 target = backend_->session->uploadedTarget(identity, node);
-                if (target && target->publicHandle) {
+                if (!lookupOnly && target && target->publicHandle) {
                     auto result = backend_->session->manageLinks(LinkAction::copy, std::span(&*target, 1), stop);
                     if (result.result.status == AccountStatus::success && result.links.size() == 1)
                         url = std::make_shared<platform::Secret>(std::move(result.links.front()));
@@ -900,7 +900,8 @@ bool AccountController::confirmEmpty(int step)
 }
 
 bool AccountController::transferSelection(mega_service::DriveSelection selection, AccountController* destination,
-                                          const mega_service::DriveDestination& folder, bool permanentDelete)
+                                          const mega_service::DriveDestination& folder, bool permanentDelete,
+                                          std::function<void(bool, QString)> completed)
 {
     using namespace mega_service;
     if (!canUpload() || selection.identity != identity_ || selection.items.empty() ||
@@ -923,16 +924,25 @@ bool AccountController::transferSelection(mega_service::DriveSelection selection
     emit stateChanged();
     // Pin both SDK sessions until the job finishes, even during simultaneous app shutdown.
     pool_.start([this, source = backend_, target, peer, selection = std::move(selection), folder,
-                 stop = stop_.get_token(), permanentDelete, move] {
+                 stop = stop_.get_token(), permanentDelete, move, completed = std::move(completed)] {
         DriveResult outcome{DriveFailure::sdk};
         try {
+#ifdef MB2_DESKTOP_TEST
+            if (completed && permanentDelete && uploadedTargetFixture_ && selection.items.size() == 1) {
+                const auto& item = selection.items.front();
+                const auto current = uploadedTargetFixture_(selection.identity, item.handle);
+                if (current && current->parent == selection.parent && current->handle == item.handle &&
+                    current->name == item.name && current->folder == item.folder)
+                    outcome = {DriveFailure::none, 0, 0, 1};
+            } else
+#endif
             if (source && source->session) {
                 if (permanentDelete) outcome = source->session->deleteNodes(selection, stop);
                 else if (target && target->session)
                     outcome = source->session->transferNodes(*target->session, selection, folder, stop);
             }
         } catch (const std::exception&) {}
-        QMetaObject::invokeMethod(this, [this, peer, outcome, permanentDelete, move] {
+        QMetaObject::invokeMethod(this, [this, peer, outcome, permanentDelete, move, completed] {
             const bool success = outcome.failure == DriveFailure::none;
             const auto report = [&]() -> QString {
                 if (success) return permanentDelete ? tr("Deleted permanently.") :
@@ -957,6 +967,10 @@ bool AccountController::transferSelection(mega_service::DriveSelection selection
                 }
             };
             if (permanentDelete || outcome.trashed) emit linksInvalidated(identity_, {});
+            if (completed) completed(success && outcome.deleted == 1, report);
+#ifdef MB2_DESKTOP_TEST
+            if (completed && uploadedTargetFixture_) { update(this, false); return; }
+#endif
             update(peer, true);
             update(this, permanentDelete || move || !peer);
         }, Qt::QueuedConnection);

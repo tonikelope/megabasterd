@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>Διαγραφή από το MEGA</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>Διαγράφηκε από το MEGA</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>Θα διαγραφεί ο φάκελος και όλα τα περιεχόμενά του.</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>Κρυπτογραφημένο προφίλ με λογαριασμούς, κωδικούς, proxy, ουρές, ιστορικό και αυτοματισμούς. Χωρίς αρχεία. Η εφαρμογή θα επανεκκινηθεί.</translation>
         </message>

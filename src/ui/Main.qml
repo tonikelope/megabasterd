@@ -817,19 +817,20 @@ ApplicationWindow {
             window.selectedAccount = row
             window.page = 2
             accountList.reveal()
-            if (target.node) doctorTree.revealUpload(target.node)
+            if (target.node && !target.deletedFromMega) doctorTree.revealUpload(target.node)
         }
         ActionChoice {
             objectName: "showUploadedItem"
             colors: theme
-            text: resultMenu.target.node ? qsTranslate("SavedFilesDialog", "Show in tree") + " / MegaDoctor"
+            text: resultMenu.target.node && !resultMenu.target.deletedFromMega ? qsTranslate("SavedFilesDialog", "Show in tree") + " / MegaDoctor"
                                          : qsTranslate("QueueView", "Show account")
             onTriggered: resultMenu.locate()
         }
         ActionChoice {
             objectName: "copyUploadedItem"
             colors: theme
-            visible: !!resultMenu.target.node
+            visible: !!resultMenu.target.node && !resultMenu.target.deletedFromMega
+            enabled: visible
             text: qsTranslate("AccountPage", "Copy public link")
             onTriggered: resultMenu.copyLink()
         }
@@ -848,6 +849,14 @@ ApplicationWindow {
             enabled: !!(resultMenu.target.email || window.uploadNames[resultMenu.target.key])
             onTriggered: window.transferController.copyResultEmail(resultMenu.target.email || window.uploadNames[resultMenu.target.key])
         }
+        ActionChoice {
+            objectName: "deleteUploadedItem"
+            colors: theme
+            visible: !!resultMenu.target.node && !!resultMenu.target.key && !resultMenu.target.deletedFromMega
+            enabled: visible
+            text: qsTr("Delete from MEGA")
+            onTriggered: window.accountBook.requestUploadDeletion(resultMenu.target, window.sessions)
+        }
     }
 
     Connections {
@@ -856,6 +865,12 @@ ApplicationWindow {
         function onUploadLinkProblem(message) {
             copyNotice.feedback = message
             copyTimer.restart()
+        }
+        function onUploadDeletionReady(email, name, folder) {
+            deleteUpload.email = email
+            deleteUpload.name = name
+            deleteUpload.folder = folder
+            deleteUpload.open()
         }
         function onUploadLinkPrivate(name) {
             publishUpload.name = name
@@ -914,6 +929,65 @@ ApplicationWindow {
                     text: qsTranslate("LinkConfirmation", "Create and copy")
                     primary: true
                     onClicked: publishUpload.accept()
+                }
+            }
+        }
+    }
+
+    Dialog {
+        id: deleteUpload
+        objectName: "deleteUpload"
+        property string name
+        property string email
+        property bool folder
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(700, window.layoutWidth - 36)
+        scale: window.interfaceScale
+        padding: 20
+        modal: true
+        focus: true
+        closePolicy: Popup.CloseOnEscape
+        background: Rectangle { radius: 14; color: theme.surface; border.color: theme.line }
+        onAccepted: window.accountBook.confirmUploadDeletion(true)
+        onRejected: window.accountBook.confirmUploadDeletion(false)
+        onOpened: declineDeletion.forceActiveFocus()
+        contentItem: ColumnLayout {
+            spacing: 14
+            Label {
+                Layout.fillWidth: true
+                color: theme.text
+                font.weight: Font.DemiBold
+                text: qsTr("Delete from MEGA")
+                wrapMode: Text.Wrap
+            }
+            Label {
+                Layout.fillWidth: true
+                color: theme.text
+                textFormat: Text.PlainText
+                text: deleteUpload.email + "\n" + deleteUpload.name
+                wrapMode: Text.WrapAnywhere
+            }
+            Label {
+                Layout.fillWidth: true
+                color: theme.attention
+                wrapMode: Text.Wrap
+                text: (deleteUpload.folder ? qsTr("This will delete the folder and all its contents.") + "\n" : "") +
+                      qsTranslate("DoctorTree", "This cannot be undone. Confirm permanent deletion.")
+            }
+            RowLayout {
+                Layout.alignment: Qt.AlignRight
+                AppButton {
+                    id: declineDeletion
+                    colors: theme
+                    text: qsTr("Cancel")
+                    onClicked: deleteUpload.reject()
+                }
+                AppButton {
+                    colors: theme
+                    text: qsTr("Delete from MEGA")
+                    objectName: "confirmDeleteUpload"
+                    onClicked: deleteUpload.accept()
                 }
             }
         }
@@ -2773,7 +2847,9 @@ ApplicationWindow {
                     Connections {
                         target: historyList.transferModel
                         function onModelReset() { historyList.selectedIds = [] }
-                        function onRowsRemoved() {
+                        function onDataChanged() { pruneSelection() }
+                        function onRowsRemoved() { pruneSelection() }
+                        function pruneSelection() {
                             if (!historyList.selectedIds.length) return
                             const kept = new Set(window.transferController.selectableHistoryIds())
                             historyList.selectedIds = historyList.selectedIds.filter(id => kept.has(id))

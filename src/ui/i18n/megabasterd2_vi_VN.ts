@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>Xóa khỏi MEGA</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>Đã xóa khỏi MEGA</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>Thư mục và toàn bộ nội dung sẽ bị xóa.</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>Hồ sơ mã hóa gồm tài khoản, mật khẩu, proxy, hàng đợi, lịch sử và tự động hóa. Không gồm tệp. Ứng dụng sẽ khởi động lại.</translation>
         </message>

@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>Poista MEGAsta</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>Poistettu MEGAsta</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>Kansio ja sen koko sisältö poistetaan.</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>Salattu profiili sisältää tilit, salasanat, välityspalvelimet, jonot, historian ja automaatiot. Ei tiedostoja. Sovellus käynnistyy uudelleen.</translation>
         </message>

@@ -633,6 +633,88 @@ void AccountBook::copyResolvedUpload(const QString& id, AccountController& accou
     AppClipboard::copyPublicLinks(transfers_ ? transfers_->resolvedUploadText(id, link, account.downloadAccount(), node) : link);
 }
 
+void AccountBook::requestUploadDeletion(const QVariantMap& destination, const QVariantList& sessions)
+{
+    if (deletion_) return;
+    disconnect(deletionLogin_);
+    const auto serial = ++deletionSerial_;
+    const auto row = uploadAccount(destination, sessions);
+    const auto id = destination.value("id").toString();
+    const auto key = destination.value("key").toString().toLatin1();
+    const auto node = destination.value("node").toString();
+    const auto handle = mega_service::MegaAccountSession::decodePublicHandle(node.toStdString());
+    const auto missing = AccountController::tr("The selected item has changed. Refresh and try again.");
+    if (row < 0 || !handle || !transfers_ || !transfers_->canDeleteUpload(id, key, node)) {
+        emit uploadLinkProblem(missing);
+        return;
+    }
+    auto* a = qobject_cast<AccountController*>(sessions.at(row).value<QObject*>());
+    auto work = AppClipboard::beginWork(AccountController::tr("Working with MEGA…"));
+    const auto resolve = [this, serial, work, a, key, id, node, handle = *handle, missing] {
+        if (serial != deletionSerial_) return;
+        disconnect(deletionLogin_);
+        work->ownedJob.reset();
+        if (work->stop.stop_requested()) return;
+        if (!a->canUpload() || !a->identity_ || LinkAccount::key(a->identity_) != key) {
+            emit uploadLinkProblem(!a->signedIn_ && !a->message().isEmpty() ? a->message() : missing);
+            return;
+        }
+        a->readUploadLink(handle, work->stop.get_token(),
+            [book = QPointer<AccountBook>(this), serial, work, a, key, id, node, missing](auto target, auto) {
+                if (!book || book->deletionSerial_ != serial || work->stop.stop_requested()) return;
+                if (!target || !book->transfers_ || !book->transfers_->canDeleteUpload(id, key, node) ||
+                    LinkAccount::key(a->identity_) != key) {
+                    emit book->uploadLinkProblem(missing);
+                    return;
+                }
+                book->deletion_ = PendingDeletion{a, a->identity_, id, node, *target};
+                emit book->uploadDeletionReady(a->accountName(), QString::fromStdString(target->name), target->folder);
+            }, true);
+    };
+    if (a->signedIn_) { resolve(); return; }
+    if (!a->busy()) {
+        if (a->imported()) connectOnDemand(a);
+        else if (!a->accountName().isEmpty()) {
+            a->restore(a->accountName());
+            trackOnDemandSession(a);
+        }
+        if (a->busy_) work->ownedJob = a->stop_;
+    }
+    if (!a->busy()) { resolve(); return; }
+    deletionLogin_ = connect(a, &AccountController::stateChanged, this, [a, resolve] {
+        if (!a->busy()) resolve();
+    });
+}
+
+void AccountBook::confirmUploadDeletion(bool approved)
+{
+    const auto pending = std::exchange(deletion_, std::nullopt);
+    if (!approved || !pending) return;
+    const auto& [a, identity, id, node, target] = *pending;
+    const auto key = LinkAccount::key(identity);
+    const auto missing = AccountController::tr("The selected item has changed. Refresh and try again.");
+    if (!a || !a->canUpload() || a->identity_ != identity || !transfers_ ||
+        !transfers_->canDeleteUpload(id, key, node)) {
+        emit uploadLinkProblem(missing);
+        return;
+    }
+    const auto work = AppClipboard::beginWork(AccountController::tr("Deleting…"));
+    mega_service::DriveSelection selection{identity, target.parent, {{target.handle, target.name, target.folder}}, false};
+    if (!a->transferSelection(std::move(selection), nullptr, {}, true,
+            [book = QPointer<AccountBook>(this), transfers = transfers_, work, id, key, node,
+             identity, handle = target.handle](bool ok, const QString& report) {
+                if (ok && transfers) {
+                    transfers->invalidateUploadLinks(identity, {handle});
+                    transfers->markUploadDeleted(id, key, node);
+                }
+                if (book && !ok) emit book->uploadLinkProblem(report);
+            })) {
+        emit uploadLinkProblem(missing);
+        return;
+    }
+    work->ownedJob = a->stop_;
+}
+
 void AccountBook::copyUploadLink(const QVariantMap& destination, const QVariantList& sessions)
 {
     resolveUploadLink(destination, sessions, {});

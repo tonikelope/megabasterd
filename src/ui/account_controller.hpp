@@ -283,7 +283,7 @@ private:
         std::function<bool(const QString&)> deliverUploadLink{};
     };
     void readUploadLink(quint64 node, core::StopToken stop, std::function<void(std::optional<mega_service::LinkTarget>,
-                        std::shared_ptr<const platform::Secret>)> done);
+                        std::shared_ptr<const platform::Secret>)> done, bool lookupOnly = false);
     void reviewDriveLinks(mega_service::LinkAction action,
         std::function<void(std::optional<mega_service::DriveLinkReview>)> done);
     bool managingLinks_ = false;
@@ -335,7 +335,8 @@ private:
     std::shared_ptr<Backend> backend_;
     std::shared_ptr<mega_service::DriveDownloads> downloads_;
     bool transferSelection(mega_service::DriveSelection selection, AccountController* destination,
-                           const mega_service::DriveDestination& folder, bool permanentDelete);
+                           const mega_service::DriveDestination& folder, bool permanentDelete,
+                           std::function<void(bool, QString)> completed = {});
     QString afterRefresh_;
     std::shared_ptr<const mega_service::EmptyDrivePreview> erase_;
     std::uint64_t eraseRevision_ = 0, reviewEpoch_ = 0;

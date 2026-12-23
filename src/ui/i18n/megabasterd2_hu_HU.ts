@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>Törlés a MEGA tárhelyről</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>Törölve a MEGA tárhelyről</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>A mappa teljes tartalmával együtt törlődik.</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>Titkosított profil fiókokkal, jelszavakkal, proxykkal, várólistákkal, előzményekkel és automatizálással. Fájlok nélkül. Az alkalmazás újraindul.</translation>
         </message>

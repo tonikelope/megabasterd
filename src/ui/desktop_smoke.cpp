@@ -1399,11 +1399,11 @@ struct AccountTest {
             });
         };
     }
-    static void uploadLookup(AccountController& account, bool renamed = false, int delay = 0) {
-        account.uploadedTargetFixture_ = [renamed, delay](quint64 identity, quint64 node) -> std::optional<mega_service::LinkTarget> {
+    static void uploadLookup(AccountController& account, bool renamed = false, int delay = 0, bool folder = false) {
+        account.uploadedTargetFixture_ = [renamed, delay, folder](quint64 identity, quint64 node) -> std::optional<mega_service::LinkTarget> {
             if (delay) QThread::msleep(delay);
             if (identity != 42 || (node != 111 && node != 112)) return {};
-            mega_service::LinkTarget target{1, node, renamed ? "renamed.zip" : "test.zip", {}};
+            mega_service::LinkTarget target{1, node, renamed ? "renamed.zip" : "test.zip", {}, folder};
             if (node == 111) target.publicHandle = 45;
             return target;
         };
@@ -8626,6 +8626,55 @@ int main(int argc, char* argv[])
                     problem != AccountController::tr("The selected item has changed. Refresh and try again.") ||
                     QGuiApplication::clipboard()->text() != "unchanged")
                     return fail("Stale private upload did not report failure to the original page");
+                bool offered = false, offeredFolder = false;
+                QObject::connect(&book, &AccountBook::uploadDeletionReady, &book,
+                    [&](QString, QString name, bool folder) { offered = name == "test.zip"; offeredFolder = folder; });
+                const auto offer = [&](const QVariantMap& dest, bool folder) {
+                    AccountTest::uploadLookup(owner, false, 0, folder);
+                    offered = false;
+                    problem.clear();
+                    book.requestUploadDeletion(dest, {QVariant::fromValue(&owner)});
+                    QElapsedTimer timer;
+                    timer.start();
+                    while (!offered && problem.isEmpty() && timer.elapsed() < 3000) {
+                        QCoreApplication::processEvents();
+                        QThread::msleep(2);
+                    }
+                    return offered && offeredFolder == folder;
+                };
+                const auto marked = [&](const QVariantMap& dest) {
+                    const auto id = dest.value("id").toString().toStdString();
+                    auto* history = reopened.history();
+                    const auto role = history->roleNames().key("uploadDestination");
+                    for (int i = 0; i < history->rowCount(); ++i) {
+                        const auto value = history->index(i, 0).data(role).toMap();
+                        if (value.value("id").toString().toStdString() == id) return value.value("deletedFromMega").toBool();
+                    }
+                    return false;
+                };
+                auto mismatched = privateResult;
+                mismatched.insert("node", saved.value("node"));
+                if (offer(mismatched, false) || problem.isEmpty()) return fail("Mismatched history node accepted");
+                if (!offer(privateResult, false)) return fail("File deletion not offered");
+                book.confirmUploadDeletion(false);
+                if (owner.busy() || marked(privateResult)) return fail("Cancelled deletion changed history");
+                if (!offer(privateResult, false)) return fail("Cannot recheck deletion");
+                AccountTest::uploadLookup(owner, true);
+                book.confirmUploadDeletion(true);
+                if (!finish() || problem.isEmpty() || marked(privateResult)) return fail("Stale deletion marked successful");
+                if (!offer(privateResult, false)) return fail("Cannot offer verified file deletion");
+                book.confirmUploadDeletion(true);
+                if (!finish() || !waitForIdle(reopened) || !marked(privateResult) || marked(saved))
+                    return fail("Wrong deletion badge for file");
+                if (!offer(saved, true)) return fail("Missing history-only folder confirmation");
+                book.confirmUploadDeletion(true);
+                if (!finish() || !waitForIdle(reopened) || !marked(saved) || offer(saved, true) || !reopened.selectableHistoryIds().isEmpty())
+                    return fail("Deleted folder can be deleted again");
+                const auto stored = TransferStore(path).recent(10);
+                if (stored.size() != 2 || !std::ranges::all_of(stored, [](const auto& item) {
+                    return item.uploadTarget && item.uploadTarget->deletedFromMega;
+                })) return fail("Deleted status lost after restart");
+                std::cout << "History deletion: ownership, cancellation, stale name, file, folder and restart passed" << std::endl;
                 preferences.setCopyNotifications(false);
                 preferences.setCopyNotifications(true);
             }

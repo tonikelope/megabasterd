@@ -1086,6 +1086,18 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Delete from MEGA</source>
+            <translation>从 MEGA 删除</translation>
+        </message>
+        <message>
+            <source>Deleted from MEGA</source>
+            <translation>已从 MEGA 删除</translation>
+        </message>
+        <message>
+            <source>This will delete the folder and all its contents.</source>
+            <translation>将删除该文件夹及其全部内容。</translation>
+        </message>
+        <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
             <translation>加密配置包含账户、密码、代理、队列、历史记录和自动化设置。不包含文件。应用将重启。</translation>
         </message>

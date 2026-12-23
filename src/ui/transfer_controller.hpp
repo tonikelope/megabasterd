@@ -181,6 +181,8 @@ public:
     Q_INVOKABLE void copyResultVideo(const QString& resultId) const;
     Q_INVOKABLE bool copyResultLink(const QString& resultId);
     Q_INVOKABLE void copyText(const QString& text) const;
+    bool canDeleteUpload(const QString& id, const QByteArray& owner, const QString& node) const;
+    void markUploadDeleted(const QString& id, const QByteArray& owner, const QString& node);
     void invalidateUploadLinks(quint64 identity, const QList<quint64>& nodes);
     Q_INVOKABLE void cancelDownloads();
     QAbstractItemModel* downloads() { return &downloadRows_; }
