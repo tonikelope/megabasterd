@@ -31,6 +31,21 @@ QString sourceName(const QString& path)
     return QFileInfo(path).fileName().remove(part);
 }
 
+// Match the entire suffix, including the total. Never borrow a header
+// from another directory, another set size or a similarly named video.
+QString firstVideoPart(const QString& path)
+{
+    static const QRegularExpression suffix(QStringLiteral(R"(\.part([1-9][0-9]{0,4})-([1-9][0-9]{0,4})\z)"),
+                                           QRegularExpression::CaseInsensitiveOption);
+    const auto match = suffix.match(path);
+    if (!match.hasMatch() || !likelyVideo(path)) return {};
+    const int count = match.captured(2).toInt();
+    if (count < 2 || match.captured(1).toInt() > count) return {};
+    auto first = path;
+    first.replace(match.capturedStart(1), match.capturedLength(1), QStringLiteral("1"));
+    return first;
+}
+
 QString resolution(int width, int height)
 {
     // Match MegaDoctor's tiers, including cropped cinema frames and rotated recordings.
@@ -190,12 +205,18 @@ void addReports(mega_service::UploadPlan& plan, const Metadata& preview, core::S
     // Probe a split source only once, before it can be replaced by real parts.
     // Regular files without a preview need not wait for FFprobe to start uploading.
     std::map<std::filesystem::path, UploadVideoInfo> videos;
+    HeaderCache headers(16 * 1024 * 1024);
     const auto selectedVideo = snapshot(preview);
     for (auto& item : plan.items) {
         if (item.remote || !item.tree.empty() || !item.generatedText.empty()) continue;
+        const auto path = QString::fromStdU16String(item.source.u16string());
         if (selectedVideo) item.video = selectedVideo;
-        else if (auto info = cached.value(QString::fromStdU16String(item.source.u16string()))) item.video = std::move(info);
-        else if (!createText && item.part.count > 1 && !stop.stop_requested()) {
+        else if (auto info = cached.value(path)) item.video = std::move(info);
+        else if (const auto header = firstVideoPart(path); !header.isEmpty()) {
+            // Capture before dispatch: part 1 may be deleted by its own upload.
+            item.video = cached.value(header);
+            if (!item.video) item.video = snapshot(read(path, stop, &headers));
+        } else if (!createText && item.part.count > 1 && !stop.stop_requested()) {
             auto [entry, first] = videos.try_emplace(item.source);
             if (first) entry->second = snapshot(read(QString::fromStdU16String(item.source.u16string()), stop));
             item.video = entry->second;
@@ -428,13 +449,26 @@ QByteArray previewFrame(const QString& snapshot, const QString& name, core::Stop
     return runTool(encoder, args, 4 * 1024 * 1024, stop);
 }
 
-Metadata read(const QString& source, core::StopToken stop)
+Metadata read(const QString& source, core::StopToken stop, HeaderCache* headers)
 {
     const QFileInfo original(source);
     if (stop.stop_requested() || !likelyVideo(source) || !original.isAbsolute() || !original.isFile() ||
         original.isSymLink() || !original.size()) return {};
     const auto program = probeExecutable();
     if (program.isEmpty()) return {};
+    const auto header = firstVideoPart(source);
+    if (!header.isEmpty()) {
+        const auto* saved = headers ? headers->object(header) : nullptr;
+        Metadata info;
+        if (saved) info = *saved;
+        else {
+            const QFileInfo first(header);
+            if (first.isFile() && !first.isSymLink() && first.size() > 0)
+                info = inspectVideo(program, header, first.fileName(), stop);
+            if (headers) headers->insert(header, new Metadata(info), 512 + 2 * info.text.size());
+        }
+        if (!info.text.isEmpty() || header == source || stop.stop_requested()) return info;
+    }
     return inspectVideo(program, source, original.fileName(), stop);
 }
 

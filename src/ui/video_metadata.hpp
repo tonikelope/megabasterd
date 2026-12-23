@@ -3,6 +3,7 @@
 #include "mega/upload_plan.hpp"
 #include <QTemporaryDir>
 #include <QHash>
+#include <QCache>
 #include <QStringList>
 #include <QByteArray>
 
@@ -32,6 +33,7 @@ void addReports(mega_service::UploadPlan& plan, const Metadata& preview, core::S
 [[nodiscard]] QString stage(const mega_service::UploadItem& report, const QTemporaryDir& workspace);
 [[nodiscard]] Metadata parse(const QString& fileName, const QByteArray& response);
 [[nodiscard]] QByteArray previewFrame(const QString& snapshot, const QString& name, core::StopToken stop);
-[[nodiscard]] Metadata read(const QString& source, core::StopToken stop);
+using HeaderCache = QCache<QString, Metadata>;
+[[nodiscard]] Metadata read(const QString& source, core::StopToken stop, HeaderCache* headers = nullptr);
 
 } // namespace mb2::desktop::video

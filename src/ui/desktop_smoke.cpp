@@ -5402,6 +5402,30 @@ bool verifyVideoUploads()
         const auto movie = writeContainer(directory);
         const auto bytes = QFileInfo(movie).size();
         if (movie.isEmpty() || bytes <= 0) return bad("HDR fixture");
+        {
+            QTemporaryDir pieces;
+            const auto head = pieces.filePath("film.mkv.part1-2");
+            const auto tail = pieces.filePath("film.mkv.part2-2");
+            QFile fragment(tail);
+            if (!pieces.isValid() || !QFile::copy(movie, head) || !fragment.open(QIODevice::NewOnly | QIODevice::WriteOnly) ||
+                fragment.write("no media header") != 15) return bad("physical video parts");
+            fragment.close();
+            const QStringList expectedTags{"1080p", "HDR10"};
+            const auto later = std::filesystem::path(tail.toStdU16String());
+            const auto earlier = std::filesystem::path(head.toStdU16String());
+            for (const bool txtEnabled : {false, true}) {
+                auto set = prepareUploads(inspectUploads({later, earlier}));
+                video::addReports(set, {}, {}, txtEnabled);
+                if (set.items.size() != (txtEnabled ? 3u : 2u)) return bad("duplicate part TXT");
+                for (const auto& member : set.items) {
+                    if (member.generatedText.empty() &&
+                        (!member.video || video::labelsFromPrefix(member.video->labels) != expectedTags))
+                        return bad("headerless part lost its sibling labels");
+                }
+            }
+            if (video::read(tail, {}).labels != expectedTags || !QFile::rename(head, head + ".other") ||
+                !video::read(tail, {}).labels.empty()) return bad("physical part header isolation");
+        }
         AccountController active;
         auto* jobs = active.uploadQueue();
         AccountTest::setUploadFixture(active, 3, [](const QString&, core::StopToken stop) {

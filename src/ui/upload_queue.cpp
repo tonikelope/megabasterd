@@ -390,6 +390,7 @@ void UploadQueue::inspectSelection(const QList<QUrl>& files, Reviewed review, bo
             emit selectionChanged();
         }, Qt::QueuedConnection);
         // Keep optional metadata independent from file selection, split defaults and upload readiness.
+        video::HeaderCache headers(16 * 1024 * 1024);
         for (const auto& [node, path] : probes) {
             if (stop.stop_requested()) return;
             if (const auto saved = cached.value(path); saved && path != probe) {
@@ -399,7 +400,7 @@ void UploadQueue::inspectSelection(const QList<QUrl>& files, Reviewed review, bo
                 continue;
             }
             video::Metadata info;
-            try { info = video::read(path, stop); } catch (const std::exception&) {}
+            try { info = video::read(path, stop, &headers); } catch (const std::exception&) {}
             if (stop.stop_requested()) return;
             const auto snapshot = video::snapshot(info);
             QMetaObject::invokeMethod(this, [this, stop, node = node, path = path, selected = path == probe,
