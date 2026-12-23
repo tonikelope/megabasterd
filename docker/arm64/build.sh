@@ -16,7 +16,7 @@ aqt install-qt linux desktop 6.10.1 linux_gcc_64 -O host --archives icu qtbase q
 ln -s host/6.10.1/gcc_64 hostqt
 aqt install-qt linux_arm64 desktop 6.10.1 linux_gcc_arm64 -O qt --archives icu qtbase qtdeclarative qtsvg qttranslations qttools
 cmake -DMB2_DEPENDENCIES_DIR=/arm -P src/cmake/FetchDependencies.cmake
-for patch in /arm/src/third_party/mega-sdk/{000[2-9],001[01234]}-*.patch; do
+for patch in /arm/src/third_party/mega-sdk/{000[2-9],001[0123456]}-*.patch; do
     git -C sdk apply --reverse --check "$patch" 2>/dev/null || git -C sdk apply "$patch"
 done
 cp src/docker/arm64/toolchain.cmake tool.cmake
