@@ -10593,6 +10593,22 @@ int main(int argc, char* argv[])
                         auto* badges = visibleChild(visibleChild, row, "historyVideoBadges" + suffix);
                         if (!badges || badges->property("labels").toStringList() != QStringList{"2160p", "Dolby Vision"})
                             return fail("Cancelled video row did not display its badges");
+                        const auto originalWidth = quickWindow->width();
+                        for (const int width : {960, 1440, originalWidth}) {
+                            quickWindow->setWidth(width);
+                            settle();
+                            auto* group = visibleChild(visibleChild, scene, "historyVideoBadges" + suffix);
+                            if (!group) return fail("History badges vanished on resize");
+                            int seen = 0;
+                            qreal right = 0;
+                            for (auto* chipItem : group->childItems()) {
+                                if (!chipItem->property("modelData").isValid()) continue;
+                                if (chipItem->y() != 0 || chipItem->x() < right) return fail("History chipItems wrapped or overlapped");
+                                right = chipItem->x() + chipItem->width();
+                                ++seen;
+                            }
+                            if (seen != 2 || right > group->width() + 0.5) return fail("History badge width clipped");
+                        }
                     }
                     if (historyName == "Panorama.jpg") completedSuffix = suffix;
                     if (historyName == "Archivo.zip") failedSuffix = suffix;

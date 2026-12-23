@@ -4,12 +4,12 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-Flow {
+Row {
     id: badges
     required property var labels
     property bool compact: false
     Layout.fillWidth: !compact
-    Layout.minimumWidth: compact ? implicitWidth : 0
+    Layout.minimumWidth: compact ? Math.ceil(implicitWidth) : 0
     ToolTip.visible: compact && labels.length > 2 && hover.hovered
     ToolTip.text: compact ? labels.join(" / ") : ""
     HoverHandler { id: hover; enabled: badges.compact && badges.labels.length > 2 }
@@ -21,7 +21,7 @@ Flow {
             id: badge
             required property string modelData
             radius: 6
-            implicitWidth: caption.implicitWidth + 16
+            implicitWidth: Math.ceil(caption.implicitWidth) + 16
             implicitHeight: caption.implicitHeight + (badges.compact ? 4 : 9)
             color: modelData === "Dolby Vision" ? "#704caa" : modelData === "HLG" ? "#18704a"
                  : modelData.startsWith("HDR") ? "#8f5100" : "#1d619e"
