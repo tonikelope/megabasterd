@@ -5206,12 +5206,17 @@ bool verifySplitChecksums()
         queue->suspend(true);
         AccountTest::setUploadFixture(first, 1, [](const QString&, core::StopToken) { return true; });
         AccountTest::freeSpace(first, 5 * unit);
+        const auto journalPath = scratch.filePath("mixed.sqlite");
+        queue->openJournal(journalPath);
+        if (!wait([&] { return !queue->restoring(); })) return false;
         const bool originals = mask & 1, parts = mask & 2;
         first.uploadBatch({QUrl::fromLocalFile(tiny), QUrl::fromLocalFile(big), QUrl::fromLocalFile(exact)},
                           {QVariant::fromValue(&first)}, automatic, 1, false, false, false, 0,
                           "/Files/", false, true, originals, parts, true);
-        if (!wait([&] { return queue->count() == 6 && !queue->allocating() && !first.property("preparing").toBool(); }) ||
-            !QFile::exists(tiny) || !QFile::exists(exact)) return false;
+        if (!wait([&] { return queue->count() == 6 && !queue->allocating() && !queue->draining() &&
+                              !first.property("preparing").toBool() &&
+                              !queue->index(0).data(queue->roleNames().key("uploadCleanup")).toMap().isEmpty(); }) ||
+            QFile::exists(big) == originals || !QFile::exists(tiny) || !QFile::exists(exact)) return false;
         for (int i = 0; i < 6; ++i) {
             const auto row = queue->index(i);
             const auto leaf = row.data().toString();
@@ -5219,6 +5224,18 @@ bool verifySplitChecksums()
             if (leaf.endsWith(".sha1") ? !cleanup.isEmpty() :
                 (cleanup.isEmpty() || cleanup.value("enabled").toBool() != (leaf.contains(".part") ? parts : originals)))
                 return false;
+        }
+        const auto savedJobs = UploadJournal(journalPath).restore();
+        if (savedJobs.size() != 6) return false;
+        for (const auto& job : savedJobs) {
+            const auto& file = job->file;
+            if (file.generatedText.empty()) {
+                const auto savedPath = QString::fromStdU16String(file.source.u16string());
+                const bool remove = savedPath == tiny || savedPath == exact ? originals : parts;
+                if (cleanup::removePublished(file, false, {}) || !QFile::exists(savedPath) ||
+                    cleanup::removePublished(file, true, {}) != remove || QFile::exists(savedPath) == remove)
+                    return false;
+            }
         }
     }
     // A one-byte shortage, including the companion, must not leave .part
