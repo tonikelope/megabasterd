@@ -1378,8 +1378,12 @@
             <translation>Sloty na sťahovanie</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Sloty na nahrávanie</translation>
+            <source>Slots per file</source>
+            <translation>Sloty na súbor</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Súbory v priečinkoch zdieľajú celkový limit nahrávania.</translation>
         </message>
         <message>
             <source>Speed limit</source>

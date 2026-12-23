@@ -1378,8 +1378,12 @@
             <translation>ダウンロードごとのスロット数</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>アップロードごとのスロット数</translation>
+            <source>Slots per file</source>
+            <translation>ファイルごとのスロット数</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>フォルダー内のファイルはアップロードの全体上限を共有します。</translation>
         </message>
         <message>
             <source>Speed limit</source>

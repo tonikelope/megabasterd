@@ -27,6 +27,7 @@ struct UploadRecovery {
     std::size_t ordinal{};
     std::function<void(UploadEvent)> trace{};
     std::shared_ptr<core::SlotBudget> folderSlots{};
+    std::function<void(std::size_t, int)> memberSlots{};
     std::function<void(std::size_t, const DownloadProgress*)> memberProgress{};
 };
 

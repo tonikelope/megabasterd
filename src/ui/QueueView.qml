@@ -989,7 +989,13 @@ ColumnLayout {
                                             ToolTip.text: text
                                         }
                                         Label {
-                                            visible: member.width > 420
+                                            visible: !upload.modelData.uploadPaused && text.length > 0
+                                            text: member.file && member.file.active ? view.slotLabel(member.file.grantedSlots || 0) : ""
+                                            font.pixelSize: 12
+                                            color: view.colors.muted
+                                        }
+                                        Label {
+                                            visible: member.width > 490
                                             text: member.file ? member.file.size : ""
                                             font.pixelSize: 12
                                             color: view.colors.muted

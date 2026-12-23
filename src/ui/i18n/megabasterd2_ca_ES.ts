@@ -1378,8 +1378,12 @@
             <translation>Slots per baixada</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Slots per pujada</translation>
+            <source>Slots per file</source>
+            <translation>Connexions per fitxer</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Els fitxers de les carpetes comparteixen el límit global de pujada.</translation>
         </message>
         <message>
             <source>Speed limit</source>

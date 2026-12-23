@@ -1378,8 +1378,12 @@
             <translation>Slots por descarga</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Slots por envio</translation>
+            <source>Slots per file</source>
+            <translation>Slots por ficheiro</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Os ficheiros das pastas partilham o limite global de envio.</translation>
         </message>
         <message>
             <source>Speed limit</source>

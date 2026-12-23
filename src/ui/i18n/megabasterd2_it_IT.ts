@@ -1378,8 +1378,12 @@
             <translation>Slot per download</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Slot per caricamento</translation>
+            <source>Slots per file</source>
+            <translation>Slot per file</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>I file nelle cartelle condividono il limite globale di caricamento.</translation>
         </message>
         <message>
             <source>Speed limit</source>

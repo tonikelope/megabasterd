@@ -1378,8 +1378,12 @@
             <translation>ஒரு பதிவிறக்கத்திற்கான இடங்கள்</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>ஒரு பதிவேற்றத்திற்கான இடங்கள்</translation>
+            <source>Slots per file</source>
+            <translation>கோப்புக்கான இணைப்புகள்</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>கோப்புறைகளில் உள்ள கோப்புகள் மொத்தப் பதிவேற்ற வரம்பைப் பகிர்கின்றன.</translation>
         </message>
         <message>
             <source>Speed limit</source>

@@ -1378,8 +1378,12 @@
             <translation>Слоти на завантаження</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Слоти на відправлення</translation>
+            <source>Slots per file</source>
+            <translation>Слотів на файл</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Файли в папках ділять загальний ліміт слотів передавання.</translation>
         </message>
         <message>
             <source>Speed limit</source>

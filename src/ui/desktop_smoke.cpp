@@ -9543,6 +9543,7 @@ int main(int argc, char* argv[])
                         for (const auto& value : uploadJobs->activeWorkers()) {
                             const auto* job = value.value<AccountController*>();
                             if (!job || job->uploadMembers().size() != 2 || job->memberCount() != 10 ||
+                                job->uploadMembers().front().toMap().value("grantedSlots").toInt() < 1 ||
                                 job->folderMember(9).value("active").toBool() || job->uploadProgress() <= 0) return false;
                         }
                         return true;

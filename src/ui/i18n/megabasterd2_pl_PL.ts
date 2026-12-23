@@ -1378,8 +1378,12 @@
             <translation>Sloty na pobieranie</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Sloty na wysyłanie</translation>
+            <source>Slots per file</source>
+            <translation>Połączenia na plik</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Pliki w folderach współdzielą globalny limit wysyłania.</translation>
         </message>
         <message>
             <source>Speed limit</source>

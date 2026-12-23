@@ -1978,9 +1978,9 @@ ApplicationWindow {
         SettingStepper {
             colors: theme
             preferences: window.preferences
-            helpText: limits.uploading ? qsTr("Slots per transfer") + " (1–20)" :
+            helpText: limits.uploading ? qsTr("Files in folders share the global upload slot limit.") :
                 qsTr("Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.")
-            title: limits.uploading ? qsTr("Slots per upload") : qsTr("Slots per download")
+            title: limits.uploading ? qsTr("Slots per file") : qsTr("Slots per download")
             setting: limits.uploading ? "uploadSlots" : "downloadSlots"
         }
         SettingStepper {

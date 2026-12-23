@@ -1378,8 +1378,12 @@
             <translation>Platser per hämtning</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Platser per uppladdning</translation>
+            <source>Slots per file</source>
+            <translation>Anslutningar per fil</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Filer i mappar delar den globala uppladdningsgränsen.</translation>
         </message>
         <message>
             <source>Speed limit</source>

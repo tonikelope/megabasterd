@@ -1378,8 +1378,12 @@
             <translation>Khe cho mỗi lượt tải xuống</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Khe cho mỗi lượt tải lên</translation>
+            <source>Slots per file</source>
+            <translation>Kết nối mỗi tệp</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Các tệp trong thư mục dùng chung giới hạn tải lên toàn cục.</translation>
         </message>
         <message>
             <source>Speed limit</source>

@@ -1378,8 +1378,12 @@
             <translation>Szálak letöltésenként</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Szálak feltöltésenként</translation>
+            <source>Slots per file</source>
+            <translation>Kapcsolatok fájlonként</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>A mappákban lévő fájlok a globális feltöltési kereten osztoznak.</translation>
         </message>
         <message>
             <source>Speed limit</source>

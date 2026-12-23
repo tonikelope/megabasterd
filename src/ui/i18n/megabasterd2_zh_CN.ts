@@ -1378,8 +1378,12 @@
             <translation>每个下载的连接数</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>每个上传的连接数</translation>
+            <source>Slots per file</source>
+            <translation>每个文件的连接数</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>文件夹中的文件共用全局上传连接数上限。</translation>
         </message>
         <message>
             <source>Speed limit</source>

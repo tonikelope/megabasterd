@@ -1378,8 +1378,12 @@
             <translation>Slots por descarga</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Slots por subida</translation>
+            <source>Slots per file</source>
+            <translation>Conexións por ficheiro</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Os ficheiros dos cartafoles comparten o límite global de subida.</translation>
         </message>
         <message>
             <source>Speed limit</source>

@@ -1378,8 +1378,12 @@
             <translation>Atsisiuntimo jungtys</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Įkėlimo jungtys</translation>
+            <source>Slots per file</source>
+            <translation>Jungtys vienam failui</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Aplankų failams taikomas bendras įkėlimo limitas.</translation>
         </message>
         <message>
             <source>Speed limit</source>

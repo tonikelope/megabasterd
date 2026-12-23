@@ -1616,14 +1616,19 @@ AccountUploadResult MegaAccountSession::uploadTree(const fs::path& source,
     UploadCapacity standalone{std::clamp(connections, 1, 20)};
     files.capacity = capacity ? capacity : &standalone;
     files.connections = connections;
-    recovery.folderSlots = std::make_shared<core::SlotBudget>(std::clamp(connections, 1, 20));
+    // Every member claims from the same live upload budget as loose files.
+    // Standalone callers without a bandwidth pool still need a shared cap.
+    if (!bandwidth) recovery.folderSlots = std::make_shared<core::SlotBudget>(std::clamp(connections, 1, 20));
     files.slotsChanged = recovery.slotChanged;
     files.send = [&](std::size_t index, std::uint64_t parent, core::StopToken token,
                      UploadProgressObserver update, std::function<void(int)> notify) {
         const auto& entry = entries[index];
         auto member = recovery;
         member.ordinal = index;
-        member.slotChanged = std::move(notify);
+        member.slotChanged = [index, notify = std::move(notify), reportSlots = recovery.memberSlots](int count) {
+            if (reportSlots) reportSlots(index, count);
+            notify(count);
+        };
         while (pause && pause->load() && !token.stop_requested())
             std::this_thread::sleep_for(std::chrono::milliseconds{50});
         if (token.stop_requested()) return AccountUploadResult{{AccountStatus::cancelled}};

@@ -1378,8 +1378,12 @@
             <translation>Gleuwe per aflaai</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Gleuwe per oplaai</translation>
+            <source>Slots per file</source>
+            <translation>Gleuwe per lêer</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Lêers in vouers deel die globale oplaailimiet.</translation>
         </message>
         <message>
             <source>Speed limit</source>

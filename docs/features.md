@@ -31,7 +31,7 @@
 
 - Freeze new downloads and uploads independently under Settings → Downloads and Settings → Uploads to review them before dispatch. Start an individual frozen item from its row or choose **Unfreeze all** to release frozen jobs in the current tab. Active transfers keep running. Manual holds, global pauses and saved uploads waiting for confirmation stay in place. Frozen uploads retain their individual holds across session loss, reordering and restarts. Resuming pending jobs for an account skips frozen and interrupted siblings. If saving the release fails, the affected uploads remain frozen. Older profiles without per-upload flags still require explicit confirmation to resume saved uploads. Both switches start off on a new profile.
 - Queue up to ten concurrent downloads, with three by default. Pause an active transfer or all downloads, hold individual jobs, drag a row to preview its new position before dropping it and keep the order of stored pending downloads across restarts. Active downloads keep running. Moving finished results changes their order for this session. Pending links use the system credential vault when available.
-- Choose slots per download and per upload (1–20, default 6). Global slot limits are independent for downloads and uploads (1–100, default 32). Automatic SmartProxy downloads can use a higher ceiling (default 64, maximum 100). Direct and routed downloads share capacity, so their limits do not add together. Active files share their direction's budget. A change to the total takes effect during transfers as outstanding blocks finish. Per-file changes apply to new transfers. The row shows the dispatch limit. The SDK manages RAID internally, so logical slots and individual HTTP requests can differ.
+- Choose slots per download and per uploaded file (1–20, default 6). Global slot limits are independent for downloads and uploads (1–100, default 32). Automatic SmartProxy downloads can use a higher ceiling (default 64, maximum 100). Direct and routed downloads share capacity, so their limits do not add together. Active files share their direction's budget. A change to the total takes effect during transfers as outstanding blocks finish. Per-file changes apply to new transfers. The row shows the dispatch limit. The SDK manages RAID internally, so logical slots and individual HTTP requests can differ.
 - Both transfer tabs display aggregate speeds. Individual rates smooth short bursts, and the totals add those same rates. Paused and completed transfers stop contributing immediately. Each direction has its own global speed limit in KiB/s. Use zero for unlimited throughput.
 
 ### Reconnect or restart
@@ -61,11 +61,11 @@
 | Setting | What it controls |
 | :--- | :--- |
 | **Simultaneous uploads** | Run 1–10 jobs at once (default 3), including jobs on the same account. |
-| **Slots per upload** | The connection budget for each active upload. A small file may need fewer connections. |
+| **Slots per file** | The maximum per uploaded file, whether queued individually or inside a folder. A small file may need fewer connections. |
 | **Total upload slots** | The connection budget shared by all uploads. Allow at least one slot for each job you want to run simultaneously. |
 | **Automatic allocation** | Which accounts have enough room. Space checks can run concurrently, independently of the transfer limits. |
 
-An **unsplit folder** occupies one queue position. Its files can upload in parallel within the slot limits. The transfer card shows overall progress and each active file.
+An **unsplit folder** occupies one queue position. Its files can upload in parallel within the slot limits. The transfer card shows overall progress and the logical slots assigned to each active file. Files in a folder and its subfolders share the global upload budget with other jobs. With six slots per file and a global limit of 32, six large videos can use all 32 slots (6, 6, 5, 5, 5, 5) when nothing else is uploading. A single video still gets at most six. Changing the global limit redistributes slots during uploads. The SDK manages the underlying network connections.
 
 To distribute a folder across accounts, enable **Automatic allocation** and **Split folder**, then turn off **Keep all items in one account**. MegaDoctor preserves relative paths. Adjust the subfolder size limit in **Settings → Uploads**. Use **Split file** for individual files that exceed the space available on any one account.
 

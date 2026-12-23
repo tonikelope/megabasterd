@@ -91,7 +91,16 @@ QString displayFailure(AccountStatus status, std::optional<platform::CredentialS
 // the active members of each folder; it never rescans the source tree.
 struct AccountController::FolderMeters {
     std::mutex mutex;
-    std::map<std::size_t, TransferMeter> active;
+    struct Member {
+        TransferMeter meter;
+        int granted = 0;
+    };
+    std::map<std::size_t, Member> active;
+
+    void grant(std::size_t id, int count) {
+        std::lock_guard guard(mutex);
+        if (auto it = active.find(id); it != active.end()) it->second.granted = count;
+    }
     QSet<size_t> completed;
     std::atomic_bool dirty{false};
 
@@ -103,20 +112,22 @@ struct AccountController::FolderMeters {
 
     void update(std::size_t id, const mega_service::DownloadProgress* sample) {
         std::lock_guard guard(mutex);
-        if (sample) active[id].update(*sample);
+        if (sample) active[id].meter.update(*sample);
         else active.erase(id);
     }
 
     QVariantList sample(const SavedUpload& record, TransferMeter::Clock::time_point now, bool paused) {
         QVariantList result;
         std::lock_guard guard(mutex);
-        for (auto& [id, meter] : active) {
+        for (auto& [id, member] : active) {
+            auto& meter = member.meter;
             if (id >= record.file.tree.size()) continue;
             const auto stats = meter.sample();
             const auto& file = record.file.tree[id];
             const auto fraction = stats[1] > 0 ? std::clamp(double(stats[0]) / double(stats[1]), 0.0, 1.0) : 0.;
             result.append(QVariantMap{
                 {QStringLiteral("ordinal"), int(id)},
+                {QStringLiteral("grantedSlots"), paused ? 0 : member.granted},
                 {QStringLiteral("name"), QString::fromStdU16String(file.relative.generic_u16string())},
                 {QStringLiteral("size"), QLocale{}.formattedDataSize(file.part.bytes)},
                 {QStringLiteral("progress"), fraction},
@@ -1411,7 +1422,8 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
     const bool remote = uploading_ && uploadRecord_->file.remote;
     if (uploading_ && !remote) uploadMeter_ = std::make_shared<TransferMeter>();
     if (uploading_ && !uploadRecord_->file.tree.empty()) folderMeters_ = std::make_shared<FolderMeters>();
-    if (uploading_) uploadSlots_ = remote ? 0 : (preferences_ ? preferences_->uploadSlots() : 6);
+    const int fileSlots = preferences_ ? preferences_->uploadSlots() : 6;
+    if (uploading_) uploadSlots_ = remote || uploadingFolder() ? 0 : fileSlots;
     uploadName_ = uploading_ ? video::uploadName(uploadRecord_->file) : QString{};
     progress_ = -1;
     needsShutdown_ = true;
@@ -1444,7 +1456,7 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                                    minimum = preferences_ ? preferences_->recoveryThreshold() : nullptr,
                                    resolve = remote ? queue_->importResolver() : imports::Resolver{},
                                    previews = preferences_ && preferences_->uploadPreviews() ? writeUploadPreviews : nullptr,
-                                   members = folderMeters_, meter = uploadMeter_, connections = uploadSlots_, file = std::move(uploadPath), record = uploadRecord_, saved = std::move(uploadSaved_),
+                                   members = folderMeters_, meter = uploadMeter_, connections = fileSlots, file = std::move(uploadPath), record = uploadRecord_, saved = std::move(uploadSaved_),
                                    lastFile = !queuedUploads_ && !parallelOwner_ && parallel_.isEmpty() && !refreshAfterBatch_, location = cacheLocation_, rememberSession,
                                    expectedIdentity = snapshot_ ? snapshot_->identity : 0,
                                    stop = stop_.get_token()]() mutable {
@@ -1596,6 +1608,7 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                     const auto total = entry.part.bytes;
                     const mega_service::DownloadProgress sample{total / static_cast<std::int64_t>(i + 1), total, 524288};
                     members->update(i, &sample);
+                    members->grant(i, std::max(1, connections / 2));
                     received += sample.transferredBytes;
                 }
                 meter->update({received, record->file.part.bytes, 1048576});
@@ -1750,7 +1763,10 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                             if (preferences_) preferences_->diagnostics()->uploadActivity(event);
                         }, Qt::QueuedConnection);
                     };
-                    if (members) recovery.memberProgress = [members](std::size_t i, const auto* p) { members->update(i, p); };
+                    if (members) {
+                        recovery.memberProgress = [members](std::size_t i, const auto* p) { members->update(i, p); };
+                        recovery.memberSlots = [members](std::size_t i, int count) { members->grant(i, count); };
+                    }
                     if (saved.valid()) recovery.checkpoints = saved.get().checkpoints;
                     if (item.remote) {
                         result.upload = uploader.importPublic(grant, parent, stop);

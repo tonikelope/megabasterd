@@ -1378,8 +1378,12 @@
             <translation>Yhteyksiä latausta kohti</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Yhteyksiä lähetystä kohti</translation>
+            <source>Slots per file</source>
+            <translation>Yhteyksiä tiedostoa kohti</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Kansioiden tiedostot jakavat lähetysten kokonaisrajan.</translation>
         </message>
         <message>
             <source>Speed limit</source>

@@ -1378,8 +1378,12 @@
             <translation>Sliotan gach luchdadh a-nuas</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Sliotan gach luchdadh suas</translation>
+            <source>Slots per file</source>
+            <translation>Slotan gach faidhle</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Tha faidhlichean nam pasganan a’ co-roinn crìoch iomlan an luchdaidh suas.</translation>
         </message>
         <message>
             <source>Speed limit</source>

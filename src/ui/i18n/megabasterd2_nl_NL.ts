@@ -1378,8 +1378,12 @@
             <translation>Slots per download</translation>
         </message>
         <message>
-            <source>Slots per upload</source>
-            <translation>Slots per upload</translation>
+            <source>Slots per file</source>
+            <translation>Verbindingen per bestand</translation>
+        </message>
+        <message>
+            <source>Files in folders share the global upload slot limit.</source>
+            <translation>Bestanden in mappen delen de algemene uploadlimiet.</translation>
         </message>
         <message>
             <source>Speed limit</source>

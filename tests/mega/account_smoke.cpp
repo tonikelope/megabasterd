@@ -927,6 +927,17 @@ bool liveUploadSlots() {
     if (poll(c, cc) || poll(b, bc) != 1 || poll(a, ac) || poll(b, bc) || poll(a, ac) != 1) return false;
     pool->setLimit(32);
     if (poll(b, bc) != 6 || poll(a, ac) != 6 || poll(c, cc) != 1) return false;
+    for (const int count : {1, 2, 3, 4, 6}) {
+        auto budget = std::make_shared<mb2::core::SlotBudget>(6);
+        std::vector<std::unique_ptr<detail::WsUploadWindow>> files;
+        std::array<int, 6> grants{};
+        for (int i = 0; i < count; ++i)
+            files.emplace_back(std::make_unique<detail::WsUploadWindow>(pool, 6, big, budget));
+        for (int pass = 0; pass < 4; ++pass)
+            for (int i = 0; i < count; ++i) poll(*files[i], grants[i]);
+        for (int i = 0; i < count; ++i)
+            if (grants[i] != 6 / count + int(i < 6 % count)) return false;
+    }
     detail::WsUploadWindow small(pool, 20, 200);
     int limit = 0;
     if (poll(small, limit) != 1) return false;
@@ -934,9 +945,8 @@ bool liveUploadSlots() {
         auto global = std::make_shared<mb2::core::SlotBudget>(32);
         std::vector<std::unique_ptr<detail::WsUploadWindow>> windows;
         for (int group = 0; group < 3; ++group) {
-            auto budget = std::make_shared<mb2::core::SlotBudget>(6);
             for (int i = 0; i < 6; ++i)
-                windows.emplace_back(std::make_unique<detail::WsUploadWindow>(global, 6, 8 * 1048576, budget));
+                windows.emplace_back(std::make_unique<detail::WsUploadWindow>(global, 6, 8 * 1048576));
         }
         std::array<int, 18> grants{};
         auto check = [&](int cap, bool pauseMiddle) {
@@ -949,13 +959,31 @@ bool liveUploadSlots() {
             for (int group = 0; group < 3; ++group) {
                 int sum = 0;
                 for (int i = 0; i < 6; ++i) sum += grants[group * 6 + i];
-                if (sum > 6 || (pauseMiddle && group == 1 && sum != 0)) return false;
+                if (sum > 36 || (pauseMiddle && group == 1 && sum != 0)) return false;
                 total += sum;
             }
-            return total == std::min(cap, pauseMiddle ? 12 : 18);
+            return total == std::min(cap, pauseMiddle ? 72 : 108);
         };
-        if (!check(32, false) || !check(32, true) || !check(4, false) ||
+        if (!check(32, false) || !check(32, true) || !check(100, false) || !check(4, false) ||
             !check(1, false) || !check(32, false)) return false;
+        // A single large folder can now use all 32 global slots. The
+        // standalone video competes for the same budget, even on live edits.
+        windows.resize(6);
+        for (int pass = 0; pass < 4; ++pass)
+            for (int i = 0; i < 6; ++i) poll(*windows[i], grants[i]);
+        for (int i = 0; i < 6; ++i) if (grants[i] != (i < 2 ? 6 : 5)) return false;
+        detail::WsUploadWindow loose(global, 6, big);
+        int looseGrant = 0;
+        for (int cap : {32, 7, 3, 32}) {
+            global->setLimit(cap);
+            for (int pass = 0; pass < 4; ++pass) {
+                for (int i = 0; i < 6; ++i) poll(*windows[i], grants[i]);
+                poll(loose, looseGrant);
+            }
+            int total = looseGrant;
+            for (int i = 0; i < 6; ++i) total += grants[i];
+            if (total != cap || (cap >= 7 && looseGrant < 1)) return false;
+        }
         std::cout << "Three folder windows: 18 parallel files, independent pause, live caps 4/1/32 passed\n";
     }
     using P = UploadEvent::Phase;
