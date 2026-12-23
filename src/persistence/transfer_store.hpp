@@ -14,6 +14,10 @@
 
 namespace mb2::persistence {
 
+// Separate budgets for pending uploads and history retries. One large
+// folder may use the remaining capacity of its store.
+inline constexpr std::int64_t uploadManifestBudget = 256LL * 1024 * 1024;
+
 enum class Direction { download = 0, upload = 1 };
 enum class Outcome { completed = 0, failed = 1, cancelled = 2 };
 

@@ -17,6 +17,7 @@
 #include <limits>
 #include <mutex>
 #include <set>
+#include <utility>
 #include <stdexcept>
 
 namespace mb2::desktop {
@@ -25,7 +26,8 @@ namespace db = persistence::sqlite;
 namespace fs = std::filesystem;
 using namespace mega_service;
 constexpr int nonceBytes = crypto_secretbox_NONCEBYTES, tagBytes = crypto_secretbox_MACBYTES;
-constexpr int maxSize = 32 * 1024 * 1024;
+constexpr int checkpointLimit = 32 * 1024 * 1024;
+constexpr auto manifestLimit = persistence::uploadManifestBudget - nonceBytes - tagBytes;
 constexpr quint32 originalVersion = 0x4d425501, shareVersion = 0x4d425502;
 constexpr quint32 directoryVersion = 0x4d425503, metadataVersion = 0x4d425504, importVersion = 0x4d425505;
 constexpr quint32 receiptVersion = 0x4d425506, rootVersion = 0x4d425507, fileReceiptVersion = 0x4d425508;
@@ -120,7 +122,7 @@ QByteArray pack(const SavedUpload& record, const QByteArray& id, const unsigned 
     require(validUploadRoot(record.file.remoteRoot) && (record.file.remoteRoot.empty() || !record.file.tree.empty()));
     require(validId(id) && record.identity && imports::valid(record.file) &&
         (!record.file.remote || !record.shareAfterUpload) &&
-        video::validReport(record.file) && record.file.tree.size() <= uploadTreeLimit && validUploadDirectory(record.file.remoteDirectory));
+        video::validReport(record.file) && std::in_range<quint32>(record.file.tree.size()) && validUploadDirectory(record.file.remoteDirectory));
     Buffer clear;
     QDataStream stream(&clear.data, QIODevice::WriteOnly);
     stream.setVersion(QDataStream::Qt_6_0);
@@ -141,7 +143,7 @@ QByteArray pack(const SavedUpload& record, const QByteArray& id, const unsigned 
     for (const auto& entry : record.file.tree) {
         stream << QString::fromStdU16String(entry.relative.u16string()) << entry.directory;
         writePart(stream, entry.part);
-        require(clear.data.size() <= maxSize);
+        require(clear.data.size() <= manifestLimit);
     }
     // A retry gets a new job ID. Seal the verified prefix into its new
     // manifest along with the exact source, account and destination.
@@ -159,12 +161,12 @@ QByteArray pack(const SavedUpload& record, const QByteArray& id, const unsigned 
         require(!record.file.remote && record.file.tree.empty() && record.file.generatedText.empty());
         writeVideo(stream, record.file.video);
     }
-    require(stream.status() == QDataStream::Ok && clear.data.size() <= maxSize);
+    require(stream.status() == QDataStream::Ok && clear.data.size() <= manifestLimit);
     return sealBuffer(clear, key);
 }
 std::shared_ptr<SavedUpload> unpack(const QByteArray& id, const unsigned char* blob, int length, bool started, const unsigned char* key)
 {
-    require(validId(id) && blob && length > nonceBytes + tagBytes && length <= maxSize + nonceBytes + tagBytes);
+    require(validId(id) && blob && length > nonceBytes + tagBytes && length <= manifestLimit + nonceBytes + tagBytes);
     Buffer clear;
     clear.data.resize(length - nonceBytes - tagBytes);
     require(!crypto_secretbox_open_easy(clear.raw(), blob + nonceBytes, length - nonceBytes, blob, key));
@@ -225,7 +227,10 @@ std::shared_ptr<SavedUpload> unpack(const QByteArray& id, const unsigned char* b
         }
     }
     stream >> count;
-    require(imports::valid(file) && (!count || !file.remote) && count <= uploadTreeLimit && (!count || file.generatedText.empty()) && video::validReport(file));
+    require(imports::valid(file) && (!count || !file.remote) && (!count || file.generatedText.empty()) && video::validReport(file));
+    // A name length, directory flag and fixed-width UploadPart occupy at
+    // least 45 bytes. Reject impossible counts before allocating memory.
+    require(stream.status() == QDataStream::Ok && count <= stream.device()->bytesAvailable() / 45);
     file.tree.reserve(count);
     qint64 total = 0;
     for (quint32 i = 0; i < count; ++i) {
@@ -248,6 +253,7 @@ std::shared_ptr<SavedUpload> unpack(const QByteArray& id, const unsigned char* b
         stream >> confirmed;
         if (format == fileReceiptVersion) require(!count && confirmed == 1 && record->receiptLimit() == 1);
         else require(confirmed <= count);
+        require(stream.status() == QDataStream::Ok && confirmed <= stream.device()->bytesAvailable() / 8);
         record->receipts.reserve(confirmed);
         for (quint32 i = 0; i < confirmed; ++i) {
             quint64 handle = 0;
@@ -438,7 +444,7 @@ std::vector<UploadRecord> UploadJournal::restore(QSet<QByteArray>* frozen)
     while ((rc = sqlite3_step(query.get())) == SQLITE_ROW) {
         const auto size = sqlite3_column_bytes(query.get(), 1);
         bytes += size;
-        require(entries.size() < maxEntries + 10 && bytes <= 256 * 1024 * 1024);
+        require(entries.size() < maxEntries + 10 && bytes <= persistence::uploadManifestBudget);
         auto record = unpack(QByteArray::fromStdString(db::readText(query.get(), 0)),
             static_cast<const unsigned char*>(sqlite3_column_blob(query.get(), 1)), size,
             sqlite3_column_int(query.get(), 2) != 0, key);
@@ -495,12 +501,13 @@ static QByteArray sourceStamp(const QUrl& url)
 
 void UploadJournal::saveRequest(UploadRequest r)
 {
-    require(validId(r.id) && !r.files.empty() && size_t(r.files.size()) <= maxEntries);
+    require(validId(r.id) && !r.files.empty());
     if (r.selection && !r.selection->sources.empty() && !r.selection->sources.front().remote) {
         r.files.clear();
         for (const auto& source : r.selection->sources)
             r.files.append(QUrl::fromLocalFile(QString::fromStdU16String(source.path.u16string())));
     }
+    require(!r.files.empty() && size_t(r.files.size()) <= maxEntries);
     for (const auto& file : r.files) {
         if (!file.isLocalFile() && r.selection && r.selection->sources.front().remote) {
             r.versions.append(QByteArray{});
@@ -722,7 +729,7 @@ void UploadJournal::append(const std::vector<UploadRecord>& entries, const QSet<
     for (const auto& record : entries) {
         const auto blob = pack(*record, record->id, key);
         bytes += blob.size();
-        require(bytes <= 256 * 1024 * 1024);
+        require(bytes <= persistence::uploadManifestBudget);
         db::bindText(insert.get(), 1, view(record->id));
         db::check(sqlite3_bind_blob(insert.get(), 2, blob.constData(), static_cast<int>(blob.size()), SQLITE_TRANSIENT), "Bind upload");
         done(insert.get());
@@ -754,6 +761,11 @@ void UploadJournal::setRemoval(const QByteArray& id, const std::string& version)
     require(!current->publishedFile() && cleanup::eligible(current->file));
     current->file.removeVersion = version;
     const auto blob = pack(*current, id, key);
+    auto capacity = db::prepare(handle, "SELECT bytes - length(data) FROM blob_usage, jobs WHERE name='jobs' AND id=?");
+    db::bindText(capacity.get(), 1, view(id));
+    require(sqlite3_step(capacity.get()) == SQLITE_ROW &&
+            sqlite3_column_int64(capacity.get(), 0) <= persistence::uploadManifestBudget - blob.size());
+    capacity.reset();
     auto update = db::prepare(handle, "UPDATE jobs SET data=? WHERE id=?");
     db::check(sqlite3_bind_blob(update.get(), 1, blob.constData(), static_cast<int>(blob.size()), SQLITE_TRANSIENT), "Update upload");
     db::bindText(update.get(), 2, view(id));
@@ -800,7 +812,7 @@ void UploadJournal::markStarted(const QByteArray& id, bool resetProgress)
 mega_service::SaveUploadReceipt UploadJournal::receiptWriter(const SavedUpload& record, bool parallel)
 {
     if (!record.receiptLimit()) return {};
-    require(validId(record.id) && record.file.tree.size() <= uploadTreeLimit);
+    require(validId(record.id) && std::in_range<quint32>(record.file.tree.size()));
     validateReceipts(record);
     // Append one authenticated row per confirmed node, rather than rewriting
     // a large folder manifest after every small file.
@@ -840,7 +852,7 @@ mega_service::SaveUploadReceipt UploadJournal::receiptWriter(const SavedUpload& 
 mega_service::UploadCheckpoints UploadJournal::checkpoints(const SavedUpload& record)
 {
     if (!record.receiptLimit()) return {};
-    require(validId(record.id) && record.identity && record.receiptLimit() <= uploadTreeLimit);
+    require(validId(record.id) && record.identity && std::in_range<quint32>(record.receiptLimit()));
     // The pinned SDK cache format is architecture-dependent. Bump this tag
     // when changing the SDK serialization or the digest scheme.
     const auto context = [id = record.id, account = record.identity, target = record.destination,
@@ -870,7 +882,7 @@ mega_service::UploadCheckpoints UploadJournal::checkpoints(const SavedUpload& re
         require(result == SQLITE_ROW);
         const int length = sqlite3_column_bytes(query.get(), 0);
         const auto* blob = static_cast<const unsigned char*>(sqlite3_column_blob(query.get(), 0));
-        if (!blob || length <= nonceBytes + tagBytes + 4 || length > maxSize) return false;
+        if (!blob || length <= nonceBytes + tagBytes + 4 || length > checkpointLimit) return false;
         clear.data.resize(length - nonceBytes - tagBytes);
         if (crypto_secretbox_open_easy(clear.raw(), blob + nonceBytes, length - nonceBytes,
                                        blob, state->key())) return false;
@@ -888,7 +900,7 @@ mega_service::UploadCheckpoints UploadJournal::checkpoints(const SavedUpload& re
             Buffer clear;
             clear.data = context(scope);
             require(!data.empty() && data.size() <= static_cast<std::size_t>(
-                maxSize - nonceBytes - tagBytes - clear.data.size()));
+                checkpointLimit - nonceBytes - tagBytes - clear.data.size()));
             clear.data.append(data.data(), static_cast<qsizetype>(data.size()));
             std::lock_guard lock(state->mutex);
             require(!state->empty());

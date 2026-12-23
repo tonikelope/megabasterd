@@ -18,6 +18,10 @@ public:
     int rowCount(const QModelIndex& parent = {}) const override;
     QHash<int, QByteArray> roleNames() const override;
     QVariant data(const QModelIndex& index, int role) const override;
+    struct Prepared;
+    static std::shared_ptr<Prepared> prepare(const mega_service::UploadSelection& original,
+        const std::vector<bool>& checked, core::StopToken stop = {});
+    void install(std::shared_ptr<Prepared> prepared);
     bool load(const mega_service::UploadSelection& original, const std::vector<bool>& checked);
     void clear();
     void setVideoLabels(int node, QStringList labels);
@@ -35,23 +39,23 @@ signals:
     void edited();
 private:
     struct Node {
-        QString name;
-        int parent, depth;
-        bool folder;
-        qint64 size;
-        qint64 selectedBytes = 0;
-        QVector<int> children{};
-        int end = 0;
-        bool expanded = false;
-        int row = -1;
-        QStringList labels{};
-        Qt::CheckState check = Qt::Checked;
+        qsizetype start;
+        int length, parent, depth, end;
+        qint64 size, selectedBytes = 0;
+        int selected = 0, row = -1;
+        bool folder, expanded;
+        Qt::CheckState check(int i) const {
+            return !selected ? Qt::Unchecked : selected == end - i ? Qt::Checked : Qt::PartiallyChecked;
+        }
     };
-    void rebuild();
-    void recount();
     void mark(int index, bool include);
+    void update(int row, bool include, bool exclusive);
+    QString names_;
     QVector<Node> nodes_;
-    QVector<int> roots_, visible_;
+    std::vector<bool> included_;
+    QVector<int> visible_;
+    QHash<int, QStringList> labels_;
+    QHash<int, QVector<int>> children_;
     int selected_ = 0, folders_ = 0;
     qint64 bytes_ = 0, totalBytes_ = 0;
     int totalFiles_ = 0, totalFolders_ = 0;

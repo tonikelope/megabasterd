@@ -129,26 +129,45 @@ void sortBranches(std::vector<UploadBranch>& groups) {
 }
 
 PlanError scanTree(const fs::path& root, std::vector<UploadBranch>& groups,
-                   std::size_t& count, core::StopToken stop) {
+                   UploadSelection& result, core::StopToken stop, const ScanProgress& progress) {
     std::error_code ec;
     fs::recursive_directory_iterator cursor(root, fs::directory_options::none, ec), end;
-    if (ec || ++count > uploadTreeLimit) return ec ? PlanError::unreadable : PlanError::tooMany;
+    if (ec) return PlanError::unreadable;
+    ++result.folders;
     groups.emplace_back();
     while (cursor != end) {
         if (stop.stop_requested()) return PlanError::cancelled;
-        if (++count > uploadTreeLimit || cursor.depth() >= 256) return PlanError::tooMany;
+        if (cursor.depth() >= 256) return PlanError::tooMany;
         const auto& path = cursor->path();
         bool dir = false;
-        if (!safeEntry(path, dir)) return PlanError::unreadable;
+        // Use the iterator's cached metadata where available. Never descend
+        // through a link or a Windows reparse point.
+#ifdef _WIN32
+        const auto attributes = GetFileAttributesW(path.c_str());
+        if (attributes == INVALID_FILE_ATTRIBUTES || (attributes & FILE_ATTRIBUTE_REPARSE_POINT))
+            return PlanError::unreadable;
+#endif
+        const auto status = cursor->symlink_status(ec);
+        dir = fs::is_directory(status);
+        if (ec || (!dir && !fs::is_regular_file(status)) || !validUploadName(uploadBaseName(path)))
+            return PlanError::unreadable;
         if (cursor.depth() == 0 && !groups.back().entries.empty()) groups.emplace_back();
         auto& branch = groups.back();
         auto& entry = branch.entries.emplace_back(UploadTreeEntry{path.lexically_relative(root), dir});
-        if (!dir) {
-            if (!measure(path, entry.part) ||
-                entry.part.bytes > std::numeric_limits<std::int64_t>::max() - branch.bytes)
+        if (dir) ++result.folders;
+        else {
+            const auto bytes = cursor->file_size(ec);
+            if (ec || bytes > static_cast<std::uintmax_t>(std::numeric_limits<std::int64_t>::max() - result.bytes))
                 return PlanError::unreadable;
+            entry.part.modified = cursor->last_write_time(ec);
+            if (ec) return PlanError::unreadable;
+            entry.part.sourceBytes = entry.part.bytes = static_cast<std::int64_t>(bytes);
             branch.bytes += entry.part.bytes;
+            result.bytes += entry.part.bytes;
+            ++result.files;
         }
+        if (progress && (result.files + result.folders) % 512 == 0)
+            progress(result.files, result.folders, result.bytes);
         cursor.increment(ec);
         if (ec) return PlanError::unreadable;
     }
@@ -206,12 +225,10 @@ bool uploadSelectionUnchanged(const UploadItem& item, core::StopToken stop) {
            current.sourceBytes == item.part.sourceBytes && current.modified == item.part.modified;
 }
 
-UploadSelection inspectUploads(const std::vector<fs::path>& files, core::StopToken stop) {
+UploadSelection inspectUploads(const std::vector<fs::path>& files, core::StopToken stop, const ScanProgress& progress) {
     if (files.empty()) return {PlanError::unreadable};
-    if (files.size() > limit) return {PlanError::tooMany};
     UploadSelection result;
     std::set<fs::path> unique;
-    std::size_t count = 0;
     for (auto file : files) {
         if (stop.stop_requested()) return {PlanError::cancelled};
         if (!file.is_absolute()) return {PlanError::unreadable};
@@ -222,20 +239,12 @@ UploadSelection inspectUploads(const std::vector<fs::path>& files, core::StopTok
         if (!safeEntry(file, directory)) return {PlanError::unreadable};
         auto& source = result.sources.emplace_back(UploadSelection::Source{file});
         if (directory) {
-            const auto error = scanTree(file, source.branches, count, stop);
+            const auto before = result.bytes;
+            const auto error = scanTree(file, source.branches, result, stop, progress);
             if (error != PlanError::none) return {error};
-            ++result.folders;
-            for (const auto& branch : source.branches) {
-                if (branch.bytes > std::numeric_limits<std::int64_t>::max() - source.part.bytes)
-                    return {PlanError::unreadable};
-                source.part.bytes += branch.bytes;
-                for (const auto& entry : branch.entries) {
-                    if (entry.directory) ++result.folders;
-                    else ++result.files;
-                }
-            }
+            source.part.bytes = result.bytes - before;
+            continue;
         } else {
-            if (++count > uploadTreeLimit) return {PlanError::tooMany};
             if (!measure(file, source.part)) return {PlanError::unreadable};
             ++result.files;
         }
@@ -253,7 +262,7 @@ bool UploadSelection::validRoot() const {
 
 UploadSelection filterUploads(const UploadSelection& inspected, const std::vector<bool>& keep, core::StopToken stop) {
     if (inspected.error != PlanError::none) return {inspected.error};
-    if (!inspected.validRoot() || keep.empty() || keep.size() > uploadTreeLimit || keep.size() != inspected.folders + inspected.files)
+    if (!inspected.validRoot() || keep.empty() || keep.size() != inspected.folders + inspected.files)
         return {PlanError::unreadable};
     UploadSelection result;
     result.remoteRoot = inspected.remoteRoot;
@@ -325,6 +334,7 @@ UploadPlan prepareUploads(UploadSelection selection, bool splitFolder, core::Sto
     if ((!relativeUploadPath(remotePath).empty() && prefix.empty()) || !validUploadDirectory(prefix))
         return {PlanError::unreadable};
     UploadPlan result{PlanError::none};
+    if (selection.sources.size() > limit) return {PlanError::tooMany};
     result.items.reserve(selection.sources.size());
     std::set<std::pair<std::string, std::string>> names;
     std::size_t count = 0;
@@ -381,6 +391,9 @@ UploadPlan prepareUploads(UploadSelection selection, bool splitFolder, core::Sto
         item.remoteRoot = selection.remoteRoot;
         if (!source.branches.empty()) {
             item.part.sourceBytes = item.part.bytes;
+            std::size_t members = 1;
+            for (const auto& branch : source.branches) members += branch.entries.size();
+            item.tree.reserve(members);
             item.tree.push_back({{}, true});
             for (auto& branch : source.branches) {
                 if (stop.stop_requested()) return {PlanError::cancelled};

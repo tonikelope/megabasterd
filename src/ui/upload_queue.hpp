@@ -89,7 +89,7 @@ public:
     bool completeSelection() const;
     bool foldersSelected() const { return selection_ && selection_->folders > 0; }
     QString selectionText() const {
-        if (inspecting_) return tr("Preparing files…");
+        if (inspecting_) return selectionText_;
         return selection_ ? UploadReview::describe(static_cast<int>(selection_->files),
             static_cast<int>(selection_->folders), selection_->bytes) : selectionText_;
     }

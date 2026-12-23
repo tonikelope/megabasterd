@@ -17,7 +17,6 @@ struct ImportSource;
 // Queue rows (including generated parts) and nodes inside a folder have
 // different costs. A folder manifest occupies one row, regardless of depth.
 inline constexpr std::size_t uploadEntryLimit = 10000;
-inline constexpr std::size_t uploadTreeLimit = 250000;
 struct UploadPart {
     std::int64_t sourceBytes = 0;
     std::int64_t offset = 0;
@@ -85,8 +84,9 @@ struct UploadSelection {
     std::string remoteRoot{};
     [[nodiscard]] bool validRoot() const;
 };
+using ScanProgress = std::function<void(std::size_t, std::size_t, std::int64_t)>;
 [[nodiscard]] UploadSelection inspectUploads(const std::vector<std::filesystem::path>& files,
-                                             core::StopToken stop = {});
+                                             core::StopToken stop = {}, const ScanProgress& progress = {});
 // One flag per source followed by its entries in inspection order.
 // A partially selected directory is included along with its checked children.
 // No directory is enumerated again while applying or planning this selection.

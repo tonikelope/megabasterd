@@ -3225,9 +3225,12 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
         if (selection.error != PlanError::none || selection.sources.size() != 1) return false;
         if (input.isEmpty()) {
             auto& synthetic = selection.sources.front();
-            for (std::size_t i = 0; i < uploadEntryLimit; ++i) {
+            const bool stress = qEnvironmentVariableIsSet("MB2_TEST_LARGE_MANIFEST");
+            const auto prefix = stress ? std::string(56, 'x') : std::string("entry-");
+            const auto amount = stress ? std::size_t{250001} : uploadEntryLimit;
+            for (std::size_t i = 0; i < amount; ++i) {
                 UploadBranch branch;
-                branch.entries.push_back({fs::path{"entry-" + std::to_string(i)}, false});
+                branch.entries.push_back({fs::path{prefix + std::to_string(i)}, false});
                 synthetic.branches.push_back(std::move(branch));
                 ++selection.files;
             }
@@ -3235,6 +3238,14 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
         const auto nodes = selection.files + selection.folders;
         UploadReview review;
         if (nodes <= uploadEntryLimit || !review.load(selection, {}) || !review.all()) return false;
+        review.toggleExpanded(0);
+        if (review.rowCount() != 1) return false;
+        review.toggleExpanded(0);
+        if (review.rowCount() < 2) return false;
+        review.setSelected(1, false);
+        if (review.all()) return false;
+        review.setSelected(1, true);
+        if (!review.all()) return false;
         auto filtered = filterUploads(selection, review.mask());
         auto whole = prepareUploads(std::move(filtered), false);
         if (whole.items.size() != 1 || whole.items.front().tree.size() != nodes) return false;
@@ -3247,6 +3258,20 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             restored.back()->file.tree.size() != nodes || restored.back()->file.part.bytes != selection.bytes)
             return false;
         journal.erase({entry->id});
+        if (input.isEmpty() && qEnvironmentVariableIsSet("MB2_TEST_LARGE_MANIFEST")) {
+            persistence::TransferStore retries{fs::path{directory.filePath("large-retry.sqlite").toStdU16String()}};
+            const auto id = entry->id.toStdString();
+            const auto blob = UploadRetries::seal(retries, id, *entry);
+            Eraser cleanupKey{{platform::CredentialKind::uploadRetry, retries.uploadVault().keyId}};
+            const auto data = std::as_bytes(std::span(blob.constData(), size_t(blob.size())));
+            if (blob.size() <= 32 * 1024 * 1024 ||
+                !retries.record({id, std::chrono::sys_seconds{std::chrono::seconds{100}}, persistence::Direction::upload,
+                    persistence::Outcome::failed, 0, "folder"}, false, data).inserted) return false;
+            const auto recovered = UploadRetries::load(retries);
+            if (!recovered.complete || !recovered.records.contains(id) ||
+                recovered.records.at(id)->file.tree.size() != nodes) return false;
+            std::cout << "Encrypted retry restored: " << blob.size() << " bytes" << std::endl;
+        }
         std::cout << "Folder review and journal verified: " << selection.files << " files, "
                   << selection.folders << " folders, " << selection.bytes << " bytes in one job" << std::endl;
         if (input.isEmpty()) {

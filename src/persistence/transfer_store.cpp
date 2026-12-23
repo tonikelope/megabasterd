@@ -22,8 +22,7 @@ namespace {
 
 constexpr std::size_t maxPageSize = 1000;
 constexpr int schemaVersion = 4;
-constexpr std::int64_t maxRetryBytes = 256LL * 1024 * 1024;
-constexpr std::int64_t maxManifest = 32LL * 1024 * 1024 + 40;
+constexpr auto maxRetryBytes = uploadManifestBudget;
 constexpr int maxRetries = 10000;
 
 // Only generated badges belong in history, never paths or probe reports.
@@ -339,7 +338,7 @@ void TransferStore::visitUploadData(
         bytes += size;
         if (++count > maxRetries || bytes > maxRetryBytes)
             throw std::runtime_error("Invalid upload storage size");
-        if (size <= 0 || size > maxManifest) {
+        if (size <= 0 || size > maxRetryBytes) {
             visit(readText(query.get(), 0), {});
             continue;
         }
@@ -475,7 +474,7 @@ RecordedHistory TransferStore::recordInTransaction(const HistoryEntry& entry, bo
                                                     std::span<const std::byte> encryptedRetry, bool retainPartial)
 {
     if (!valid(entry) || entry.fileAction != FileAction::none || (!encryptedRetry.empty() && (entry.direction != Direction::upload ||
-            entry.outcome == Outcome::completed || encryptedRetry.size() > maxManifest))) {
+            entry.outcome == Outcome::completed || encryptedRetry.size() > maxRetryBytes))) {
         throw std::invalid_argument("Invalid transfer history record");
     }
 
