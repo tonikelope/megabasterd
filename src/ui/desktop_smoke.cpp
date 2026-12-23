@@ -3223,11 +3223,12 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
         const auto input = qEnvironmentVariable("MB2_TEST_UPLOAD_MANIFEST");
         auto selection = inspectUploads({input.isEmpty() ? fs::path{root.toStdU16String()} : fs::path{input.toStdU16String()}});
         if (selection.error != PlanError::none || selection.sources.size() != 1) return false;
+        const bool huge = input.isEmpty() && qEnvironmentVariableIsSet("MB2_TEST_HUGE_MANIFEST");
+        const bool stress = huge || (input.isEmpty() && qEnvironmentVariableIsSet("MB2_TEST_LARGE_MANIFEST"));
         if (input.isEmpty()) {
             auto& synthetic = selection.sources.front();
-            const bool stress = qEnvironmentVariableIsSet("MB2_TEST_LARGE_MANIFEST");
-            const auto prefix = stress ? std::string(56, 'x') : std::string("entry-");
-            const auto amount = stress ? std::size_t{250001} : uploadEntryLimit;
+            const auto prefix = std::string(huge ? 234 : stress ? 56 : 36, 'x');
+            const auto amount = huge ? std::size_t{530001} : stress ? std::size_t{250001} : uploadEntryLimit;
             for (std::size_t i = 0; i < amount; ++i) {
                 UploadBranch branch;
                 branch.entries.push_back({fs::path{prefix + std::to_string(i)}, false});
@@ -3247,30 +3248,75 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
         review.setSelected(1, true);
         if (!review.all()) return false;
         auto filtered = filterUploads(selection, review.mask());
+        review.clear();
+        if (input.isEmpty() && !huge) {
+            UploadRequest request;
+            request.id = QUuid::createUuid().toRfc4122().toHex();
+            request.files = {QUrl::fromLocalFile(root)};
+            request.selection = std::make_shared<const UploadSelection>(selection);
+            journal.saveRequest(request);
+            const auto pending = UploadJournal(path).cuts();
+            if (pending.size() != 1 || !pending.front().request.selection ||
+                pending.front().request.selection->sources.front().branches.size() != selection.sources.front().branches.size())
+                return false;
+            journal.forgetCut(request.id);
+            auto count = sql::prepare(db.get(), "SELECT count(*) FROM draft_blocks");
+            if (sqlite3_step(count.get()) != SQLITE_ROW || sqlite3_column_int(count.get(), 0)) return false;
+        }
         auto whole = prepareUploads(std::move(filtered), false);
         if (whole.items.size() != 1 || whole.items.front().tree.size() != nodes) return false;
         auto entry = std::make_shared<SavedUpload>(*batch.front());
         entry->id = QUuid::createUuid().toRfc4122().toHex();
         entry->file = std::move(whole.items.front());
+        const auto noBlocks = [&] {
+            auto count = sql::prepare(db.get(), "SELECT count(*) FROM job_blocks");
+            return sqlite3_step(count.get()) == SQLITE_ROW && !sqlite3_column_int(count.get(), 0);
+        };
+        if (input.isEmpty()) {
+            sql::execute(db.get(), "CREATE TRIGGER reject_block BEFORE INSERT ON job_blocks WHEN new.ordinal=1 "
+                                    "BEGIN SELECT RAISE(ABORT,'simulate full disk'); END;");
+            bool refused = false;
+            try { journal.append({entry}); } catch (const std::exception&) { refused = true; }
+            sql::execute(db.get(), "DROP TRIGGER reject_block");
+            if (!refused || !noBlocks() || journal.restore().size() != batch.size()) return false;
+        }
         journal.append({entry});
-        const auto restored = UploadJournal(path).restore();
-        if (restored.size() != batch.size() + 1 || restored.back()->id != entry->id ||
-            restored.back()->file.tree.size() != nodes || restored.back()->file.part.bytes != selection.bytes)
-            return false;
+        if (input.isEmpty() && !huge) {
+            journal.setRemoval(entry->id, {});
+            sql::execute(db.get(), "DELETE FROM job_blocks WHERE ordinal=1");
+            bool refused = false;
+            try { (void)journal.restore(); } catch (const std::exception&) { refused = true; }
+            if (!refused) return false;
+            journal.erase({entry->id});
+            journal.append({entry});
+        }
+        {
+            const auto restored = UploadJournal(path).restore();
+            if (restored.size() != batch.size() + 1 || restored.back()->id != entry->id ||
+                restored.back()->file.tree.size() != nodes || restored.back()->file.part.bytes != selection.bytes ||
+                restored.back()->file.tree.back().relative != entry->file.tree.back().relative) return false;
+        }
         journal.erase({entry->id});
-        if (input.isEmpty() && qEnvironmentVariableIsSet("MB2_TEST_LARGE_MANIFEST")) {
+        if (!noBlocks()) return false;
+        if (input.isEmpty()) {
             persistence::TransferStore retries{fs::path{directory.filePath("large-retry.sqlite").toStdU16String()}};
             const auto id = entry->id.toStdString();
-            const auto blob = UploadRetries::seal(retries, id, *entry);
+            if (!UploadRetries::save(retries, {id, std::chrono::sys_seconds{std::chrono::seconds{100}},
+                    persistence::Direction::upload, persistence::Outcome::failed, 0, "folder"}, *entry).inserted) return false;
             Eraser cleanupKey{{platform::CredentialKind::uploadRetry, retries.uploadVault().keyId}};
-            const auto data = std::as_bytes(std::span(blob.constData(), size_t(blob.size())));
-            if (blob.size() <= 32 * 1024 * 1024 ||
-                !retries.record({id, std::chrono::sys_seconds{std::chrono::seconds{100}}, persistence::Direction::upload,
-                    persistence::Outcome::failed, 0, "folder"}, false, data).inserted) return false;
+            auto retryDb = sql::open(fs::path{directory.filePath("large-retry.sqlite").toStdU16String()});
+            auto stats = sql::prepare(retryDb.get(), "SELECT sum(length(data)),max(length(data)) FROM retry_blocks");
+            if (sqlite3_step(stats.get()) != SQLITE_ROW || sqlite3_column_int64(stats.get(), 0) <= (huge ? 256 : stress ? 32 : 1) * 1024 * 1024 ||
+                sqlite3_column_int64(stats.get(), 1) > 1024 * 1024 + 17) return false;
+            const auto stored = sqlite3_column_int64(stats.get(), 0);
+            stats.reset();
             const auto recovered = UploadRetries::load(retries);
             if (!recovered.complete || !recovered.records.contains(id) ||
                 recovered.records.at(id)->file.tree.size() != nodes) return false;
-            std::cout << "Encrypted retry restored: " << blob.size() << " bytes" << std::endl;
+            sql::execute(retryDb.get(), "UPDATE retry_blocks SET data=zeroblob(length(data)) WHERE ordinal=0");
+            const auto damaged = UploadRetries::load(retries);
+            if (damaged.complete || !damaged.records.empty()) return false;
+            std::cout << "Encrypted retry restored: " << stored << " bytes. Rollback, corruption and cascade checks passed" << std::endl;
         }
         std::cout << "Folder review and journal verified: " << selection.files << " files, "
                   << selection.folders << " folders, " << selection.bytes << " bytes in one job" << std::endl;

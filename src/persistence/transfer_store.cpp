@@ -2,6 +2,7 @@
 #include "core/temporary_folder.hpp"
 #include "persistence/sqlite_support.hpp"
 #include "persistence/blob_usage.hpp"
+#include "persistence/manifest_blocks.hpp"
 
 #include <algorithm>
 #include <limits>
@@ -22,7 +23,6 @@ namespace {
 
 constexpr std::size_t maxPageSize = 1000;
 constexpr int schemaVersion = 4;
-constexpr auto maxRetryBytes = uploadManifestBudget;
 constexpr int maxRetries = 10000;
 
 // Only generated badges belong in history, never paths or probe reports.
@@ -259,6 +259,7 @@ public:
         }
         execute(db, "CREATE INDEX IF NOT EXISTS terminal_upload_recent "
                     "ON terminal_transfer(finished_at DESC,sequence DESC) WHERE direction=1;");
+        sqlite::ManifestBlocks::ensure(db, sqlite::ManifestBlocks::Store::retries);
         sqlite::ensureBlobUsage(db, sqlite::BlobTable::retries);
         upgrade.commit();
     }
@@ -324,6 +325,12 @@ void TransferStore::removeEmptyUploadVault(std::string_view keyId)
 void TransferStore::visitUploadData(
     const std::function<void(std::string_view, std::span<const std::byte>)>& visit) const
 {
+    visitUploadManifests([&](auto id, auto data, auto&) { visit(id, data); });
+}
+
+void TransferStore::visitUploadManifests(const std::function<void(std::string_view, std::span<const std::byte>,
+                                                                 sqlite::ManifestBlocks&)>& visit) const
+{
     const auto select = std::string{"SELECT r.transfer_id,r.data FROM upload_retry r"} + R"sql(
         JOIN terminal_transfer t ON t.transfer_id=r.transfer_id
         WHERE t.direction=1 AND t.outcome IN (1,2)
@@ -332,19 +339,19 @@ void TransferStore::visitUploadData(
     )sql";
     auto query = prepare(database_->get(), select.c_str());
     int rc, count = 0;
-    std::int64_t bytes = 0;
     while ((rc = sqlite3_step(query.get())) == SQLITE_ROW) {
         const auto size = sqlite3_column_bytes(query.get(), 1);
-        bytes += size;
-        if (++count > maxRetries || bytes > maxRetryBytes)
+        if (++count > maxRetries)
             throw std::runtime_error("Invalid upload storage size");
-        if (size <= 0 || size > maxRetryBytes) {
-            visit(readText(query.get(), 0), {});
+        const auto id = readText(query.get(), 0);
+        sqlite::ManifestBlocks blocks(database_->get(), sqlite::ManifestBlocks::Store::retries, id);
+        if (size <= 0) {
+            visit(id, {}, blocks);
             continue;
         }
         const auto* data = static_cast<const std::byte*>(sqlite3_column_blob(query.get(), 1));
         if (!data) throw std::runtime_error("Unreadable upload data");
-        visit(readText(query.get(), 0), {data, static_cast<std::size_t>(size)});
+        visit(id, {data, static_cast<std::size_t>(size)}, blocks);
     }
     if (rc != SQLITE_DONE) fail("Read upload data", rc);
 }
@@ -446,6 +453,15 @@ void TransferStore::recordFileOperations(std::span<const HistoryEntry> entries)
     tx.commit();
 }
 
+RecordedHistory TransferStore::recordUploadRetry(const HistoryEntry& entry, const RetryWriter& writer)
+{
+    if (!writer) throw std::invalid_argument("Missing upload writer");
+    Transaction terminal(database_->get());
+    const auto saved = recordInTransaction(entry, true, {}, true, writer);
+    terminal.commit();
+    return saved;
+}
+
 RecordedHistory TransferStore::record(const HistoryEntry& entry, bool retainLink,
                                       std::span<const std::byte> encryptedRetry, bool retainPartial)
 {
@@ -471,10 +487,10 @@ std::vector<RecordedHistory> TransferStore::recordCancelledDownloads(std::span<c
 }
 
 RecordedHistory TransferStore::recordInTransaction(const HistoryEntry& entry, bool retainLink,
-                                                    std::span<const std::byte> encryptedRetry, bool retainPartial)
+                                                    std::span<const std::byte> encryptedRetry, bool retainPartial, const RetryWriter& writer)
 {
-    if (!valid(entry) || entry.fileAction != FileAction::none || (!encryptedRetry.empty() && (entry.direction != Direction::upload ||
-            entry.outcome == Outcome::completed || encryptedRetry.size() > maxRetryBytes))) {
+    if (!valid(entry) || entry.fileAction != FileAction::none || ((writer || !encryptedRetry.empty()) && (entry.direction != Direction::upload ||
+            entry.outcome == Outcome::completed))) {
         throw std::invalid_argument("Invalid transfer history record");
     }
 
@@ -517,19 +533,23 @@ RecordedHistory TransferStore::recordInTransaction(const HistoryEntry& entry, bo
         if (!inserted || blob.empty()) return;
         auto save = prepare(database, R"sql(
             INSERT INTO upload_retry(transfer_id,data)
-            SELECT ?,? FROM blob_usage WHERE name='upload_retry' AND items < ? AND bytes <= ?
+            SELECT ?,? FROM blob_usage WHERE name='upload_retry' AND items < ?
               AND EXISTS(SELECT 1 FROM upload_retry_vault)
         )sql");
         bindText(save.get(), 1, entry.transferId);
         sqlite::check(sqlite3_bind_blob(save.get(), 2, blob.data(),
                                        static_cast<int>(blob.size()), SQLITE_STATIC), "Bind upload details");
         bindInteger(save.get(), 3, maxRetries);
-        bindInteger(save.get(), 4, maxRetryBytes - static_cast<std::int64_t>(blob.size()));
         const auto rc = sqlite3_step(save.get());
         if (rc != SQLITE_DONE) fail("Save upload details", rc);
         if (!sqlite3_changes(database)) throw std::runtime_error("Upload storage unavailable or full");
     };
-    saveData(encryptedRetry);
+    if (inserted && writer) {
+        sqlite::ManifestBlocks blocks(database, sqlite::ManifestBlocks::Store::retries, entry.transferId);
+        const auto header = writer(blocks);
+        if (header.empty()) throw std::runtime_error("Missing upload manifest");
+        saveData(std::as_bytes(std::span(header)));
+    } else saveData(encryptedRetry);
     // The link stays in the vault. A visible result can open its original folder after a restart.
     // Moving the reference and finishing the queue item are one SQLite transaction.
     const bool kept = inserted && retainLink && entry.direction == Direction::download &&

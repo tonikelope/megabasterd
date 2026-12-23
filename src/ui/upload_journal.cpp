@@ -5,6 +5,8 @@
 #include "video_metadata.hpp"
 #include "persistence/sqlite_support.hpp"
 #include "persistence/blob_usage.hpp"
+#include "persistence/manifest_blocks.hpp"
+#include <cstring>
 #include "persistence/transfer_store.hpp"
 #include "platform/credential_store.hpp"
 
@@ -27,7 +29,8 @@ namespace fs = std::filesystem;
 using namespace mega_service;
 constexpr int nonceBytes = crypto_secretbox_NONCEBYTES, tagBytes = crypto_secretbox_MACBYTES;
 constexpr int checkpointLimit = 32 * 1024 * 1024;
-constexpr auto manifestLimit = persistence::uploadManifestBudget - nonceBytes - tagBytes;
+using Blocks = db::ManifestBlocks;
+using Store = Blocks::Store;
 constexpr quint32 originalVersion = 0x4d425501, shareVersion = 0x4d425502;
 constexpr quint32 directoryVersion = 0x4d425503, metadataVersion = 0x4d425504, importVersion = 0x4d425505;
 constexpr quint32 receiptVersion = 0x4d425506, rootVersion = 0x4d425507, fileReceiptVersion = 0x4d425508;
@@ -79,6 +82,134 @@ QByteArray sealBuffer(Buffer& clear, const unsigned char* key)
     require(!crypto_secretbox_easy(out + nonceBytes, clear.raw(), clear.data.size(), out, key));
     return blob;
 }
+// Keep small and legacy envelopes intact. Larger records stream into
+// ordered SQLite rows. The authenticated envelope carries the exact length
+// and libsodium stream header. Never publish a partial stream to callers.
+class ManifestDevice final : public QIODevice {
+    static constexpr int blockBytes = 1024 * 1024;
+    static constexpr quint32 signature = 0x4d424c01;
+    static constexpr int overhead = crypto_secretstream_xchacha20poly1305_ABYTES;
+    static constexpr int headerBytes = crypto_secretstream_xchacha20poly1305_HEADERBYTES;
+    static_assert(crypto_secretstream_xchacha20poly1305_KEYBYTES == crypto_secretbox_KEYBYTES);
+    struct State {
+        crypto_secretstream_xchacha20poly1305_state stream{};
+        ~State() { sodium_memzero(&stream, sizeof(stream)); }
+    } state_;
+    Blocks& blocks_;
+    const unsigned char* key_;
+    Buffer buffer_;
+    QByteArray header_;
+    qint64 remaining_ = 0;
+    qsizetype offset_ = 0;
+
+    void push(bool final)
+    {
+        if (header_.isEmpty()) {
+            header_.resize(headerBytes);
+            require(!crypto_secretstream_xchacha20poly1305_init_push(&state_.stream,
+                reinterpret_cast<unsigned char*>(header_.data()), key_));
+        }
+        const auto size = buffer_.data.size();
+        QByteArray encrypted(size + overhead, Qt::Uninitialized);
+        auto* output = reinterpret_cast<unsigned char*>(encrypted.data());
+        require(!crypto_secretstream_xchacha20poly1305_push(&state_.stream, output, nullptr,
+            buffer_.raw(), size, nullptr, 0, final ? crypto_secretstream_xchacha20poly1305_TAG_FINAL :
+                                                     crypto_secretstream_xchacha20poly1305_TAG_MESSAGE));
+        blocks_.append({output, static_cast<std::size_t>(encrypted.size())});
+        sodium_memzero(buffer_.raw(), size);
+        buffer_.data.resize(0);
+    }
+
+    void pull()
+    {
+        require(!header_.isEmpty());
+        const auto size = std::min<qint64>(remaining_, blockBytes);
+        const auto encrypted = blocks_.read(static_cast<std::size_t>(size) + overhead);
+        if (!buffer_.data.isEmpty()) sodium_memzero(buffer_.raw(), buffer_.data.size());
+        buffer_.data.resize(size);
+        unsigned char tag = 0;
+        require(!crypto_secretstream_xchacha20poly1305_pull(&state_.stream, buffer_.raw(), nullptr,
+            &tag, encrypted.data(), encrypted.size(), nullptr, 0));
+        const bool final = remaining_ == size;
+        require(tag == (final ? crypto_secretstream_xchacha20poly1305_TAG_FINAL :
+                                crypto_secretstream_xchacha20poly1305_TAG_MESSAGE));
+        if (final) blocks_.finish();
+        offset_ = 0;
+    }
+
+    qint64 writeData(const char* data, qint64 length) override
+    {
+        require(length >= 0 && length <= std::numeric_limits<qint64>::max() - remaining_);
+        for (qint64 pos = 0; pos < length;) {
+            if (buffer_.data.size() == blockBytes) push(false);
+            const auto part = std::min<qint64>(length - pos, blockBytes - buffer_.data.size());
+            buffer_.data.append(data + pos, part);
+            pos += part;
+        }
+        remaining_ += length;
+        return length;
+    }
+
+    qint64 readData(char* data, qint64 length) override
+    {
+        const auto size = std::min(length, remaining_);
+        for (qint64 pos = 0; pos < size;) {
+            if (offset_ == buffer_.data.size()) pull();
+            const auto part = std::min<qint64>(size - pos, buffer_.data.size() - offset_);
+            std::memcpy(data + pos, buffer_.data.constData() + offset_, static_cast<std::size_t>(part));
+            pos += part;
+            offset_ += part;
+            remaining_ -= part;
+        }
+        return size;
+    }
+
+public:
+    ManifestDevice(Blocks& blocks, const unsigned char* key) : blocks_(blocks), key_(key)
+    {
+        require(open(WriteOnly | Unbuffered));
+    }
+
+    QByteArray seal()
+    {
+        require(isWritable() && remaining_ > 0);
+        close();
+        if (header_.isEmpty()) return sealBuffer(buffer_, key_);
+        push(true);
+        Buffer descriptor;
+        QDataStream out(&descriptor.data, WriteOnly);
+        out.setVersion(QDataStream::Qt_6_0);
+        out << signature << remaining_ << header_;
+        require(out.status() == QDataStream::Ok);
+        return sealBuffer(descriptor, key_);
+    }
+
+    ManifestDevice(Blocks& blocks, const unsigned char* key, const unsigned char* blob, int length)
+        : blocks_(blocks), key_(key)
+    {
+        require(blob && length > nonceBytes + tagBytes);
+        buffer_.data.resize(length - nonceBytes - tagBytes);
+        require(!crypto_secretbox_open_easy(buffer_.raw(), blob + nonceBytes, length - nonceBytes, blob, key_));
+        remaining_ = buffer_.data.size();
+        if (remaining_ >= 4 && qFromBigEndian<quint32>(buffer_.data.constData()) == signature) {
+            QDataStream in(buffer_.data);
+            in.setVersion(QDataStream::Qt_6_0);
+            quint32 magic = 0;
+            in >> magic >> remaining_ >> header_;
+            require(in.status() == QDataStream::Ok && in.atEnd() && magic == signature &&
+                    remaining_ > blockBytes && header_.size() == headerBytes);
+            require(!crypto_secretstream_xchacha20poly1305_init_pull(&state_.stream,
+                reinterpret_cast<const unsigned char*>(header_.constData()), key_));
+            offset_ = buffer_.data.size();
+        }
+        require(open(ReadOnly | Unbuffered));
+    }
+
+    bool isSequential() const override { return true; }
+    qint64 bytesAvailable() const override { return remaining_; }
+    bool atEnd() const override { return !remaining_; }
+};
+
 void validateReceipts(const SavedUpload& record)
 {
     require(record.receipts.size() <= record.receiptLimit());
@@ -117,14 +248,14 @@ UploadVideoInfo readVideo(QDataStream& in)
     return std::make_shared<const UploadVideo>(labels.toStdString(), report.toStdString());
 }
 
-QByteArray pack(const SavedUpload& record, const QByteArray& id, const unsigned char* key)
+QByteArray pack(const SavedUpload& record, const QByteArray& id, const unsigned char* key, Blocks& blocks)
 {
     require(validUploadRoot(record.file.remoteRoot) && (record.file.remoteRoot.empty() || !record.file.tree.empty()));
     require(validId(id) && record.identity && imports::valid(record.file) &&
         (!record.file.remote || !record.shareAfterUpload) &&
         video::validReport(record.file) && std::in_range<quint32>(record.file.tree.size()) && validUploadDirectory(record.file.remoteDirectory));
-    Buffer clear;
-    QDataStream stream(&clear.data, QIODevice::WriteOnly);
+    ManifestDevice output(blocks, key);
+    QDataStream stream(&output);
     stream.setVersion(QDataStream::Qt_6_0);
     stream << (record.publishedFile() ? fileReceiptVersion : rootVersion) << id << record.identity << record.destination << record.importId << record.folder
            << QString::fromStdU16String(record.file.source.u16string());
@@ -143,7 +274,7 @@ QByteArray pack(const SavedUpload& record, const QByteArray& id, const unsigned 
     for (const auto& entry : record.file.tree) {
         stream << QString::fromStdU16String(entry.relative.u16string()) << entry.directory;
         writePart(stream, entry.part);
-        require(clear.data.size() <= manifestLimit);
+        require(stream.status() == QDataStream::Ok);
     }
     // A retry gets a new job ID. Seal the verified prefix into its new
     // manifest along with the exact source, account and destination.
@@ -161,16 +292,15 @@ QByteArray pack(const SavedUpload& record, const QByteArray& id, const unsigned 
         require(!record.file.remote && record.file.tree.empty() && record.file.generatedText.empty());
         writeVideo(stream, record.file.video);
     }
-    require(stream.status() == QDataStream::Ok && clear.data.size() <= manifestLimit);
-    return sealBuffer(clear, key);
+    require(stream.status() == QDataStream::Ok);
+    return output.seal();
 }
-std::shared_ptr<SavedUpload> unpack(const QByteArray& id, const unsigned char* blob, int length, bool started, const unsigned char* key)
+std::shared_ptr<SavedUpload> unpack(const QByteArray& id, const unsigned char* blob, int length, bool started,
+                                    const unsigned char* key, Blocks& blocks)
 {
-    require(validId(id) && blob && length > nonceBytes + tagBytes && length <= manifestLimit + nonceBytes + tagBytes);
-    Buffer clear;
-    clear.data.resize(length - nonceBytes - tagBytes);
-    require(!crypto_secretbox_open_easy(clear.raw(), blob + nonceBytes, length - nonceBytes, blob, key));
-    QDataStream stream(clear.data);
+    require(validId(id));
+    ManifestDevice input(blocks, key, blob, length);
+    QDataStream stream(&input);
     stream.setVersion(QDataStream::Qt_6_0);
     auto record = std::make_shared<SavedUpload>();
     auto& file = record->file;
@@ -334,10 +464,14 @@ bool purgeArchive(persistence::TransferStore& store)
 
 } // namespace
 
-QByteArray UploadRetries::seal(persistence::TransferStore& store, const std::string& id, const SavedUpload& record)
+persistence::RecordedHistory UploadRetries::save(persistence::TransferStore& store,
+    const persistence::HistoryEntry& entry, const SavedUpload& record)
 {
     const auto key = archiveKey(store);
-    return pack(record, QByteArray::fromStdString(id), reinterpret_cast<const unsigned char*>(key.bytes().data()));
+    return store.recordUploadRetry(entry, [&](Blocks& blocks) {
+        return pack(record, QByteArray::fromStdString(entry.transferId),
+                    reinterpret_cast<const unsigned char*>(key.bytes().data()), blocks).toStdString();
+    });
 }
 
 bool UploadRetries::purgeEmpty(persistence::TransferStore& store)
@@ -358,11 +492,11 @@ UploadRetries UploadRetries::load(persistence::TransferStore& store)
         }
         require(sodium_init() >= 0);
         const auto key = uploadKey({platform::CredentialKind::uploadRetry, vault.keyId}, false);
-        store.visitUploadData([&](std::string_view id, std::span<const std::byte> data) {
+        store.visitUploadManifests([&](std::string_view id, std::span<const std::byte> data, Blocks& blocks) {
             try {
                 auto record = unpack(QByteArray(id.data(), static_cast<qsizetype>(id.size())),
                     reinterpret_cast<const unsigned char*>(data.data()), static_cast<int>(data.size()), false,
-                    reinterpret_cast<const unsigned char*>(key.bytes().data()));
+                    reinterpret_cast<const unsigned char*>(key.bytes().data()), blocks);
                 retries.records.emplace(id, std::move(record));
             } catch (const std::exception&) {
                 // One damaged manifest must not hide another attempt or prevent downloads from loading.
@@ -400,6 +534,8 @@ struct UploadJournal::State {
             " ordinal INTEGER NOT NULL CHECK(ordinal>0),data BLOB NOT NULL,PRIMARY KEY(job,ordinal)) WITHOUT ROWID;"
             "CREATE TABLE IF NOT EXISTS receipts(job TEXT NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,"
             " ordinal INTEGER NOT NULL CHECK(ordinal>=0),data BLOB NOT NULL,PRIMARY KEY(job,ordinal)) WITHOUT ROWID;");
+        Blocks::ensure(handle(), Store::jobs);
+        Blocks::ensure(handle(), Store::drafts);
         db::ensureBlobUsage(handle(), db::BlobTable::jobs);
         auto keyRow = db::prepare(handle(), "SELECT key_id FROM vault WHERE id=1");
         const int result = sqlite3_step(keyRow.get());
@@ -440,14 +576,14 @@ std::vector<UploadRecord> UploadJournal::restore(QSet<QByteArray>* frozen)
         " EXISTS(SELECT 1 FROM frozen_uploads WHERE job=jobs.id) FROM jobs ORDER BY position,rowid");
     auto parts = db::prepare(state_->handle(), "SELECT ordinal,data FROM receipts WHERE job=? ORDER BY ordinal");
     int rc;
-    qint64 bytes = 0;
     while ((rc = sqlite3_step(query.get())) == SQLITE_ROW) {
         const auto size = sqlite3_column_bytes(query.get(), 1);
-        bytes += size;
-        require(entries.size() < maxEntries + 10 && bytes <= persistence::uploadManifestBudget);
-        auto record = unpack(QByteArray::fromStdString(db::readText(query.get(), 0)),
+        require(entries.size() < maxEntries + 10);
+        const auto id = db::readText(query.get(), 0);
+        Blocks blocks(state_->handle(), Store::jobs, id);
+        auto record = unpack(QByteArray::fromStdString(id),
             static_cast<const unsigned char*>(sqlite3_column_blob(query.get(), 1)), size,
-            sqlite3_column_int(query.get(), 2) != 0, key);
+            sqlite3_column_int(query.get(), 2) != 0, key, blocks);
         if (frozen && !record->started && sqlite3_column_int(query.get(), 3))
             frozen->insert(record->id);
         if (record->started && record->receiptLimit()) {
@@ -517,36 +653,42 @@ void UploadJournal::saveRequest(UploadRequest r)
         r.versions.append(sourceStamp(file));
         require(!r.versions.back().isEmpty());
     }
-    Buffer clear;
-    QDataStream out(&clear.data, QIODevice::WriteOnly);
+    std::lock_guard lock(state_->mutex);
+    const auto* key = state_->key();
+    db::Transaction tx(state_->handle());
+    Blocks blocks(state_->handle(), Store::drafts, view(r.id));
+    ManifestDevice output(blocks, key);
+    QDataStream out(&output);
     out.setVersion(QDataStream::Qt_6_0);
     // Keep the original format unless this operation explicitly skips the reread.
     out << quint32(r.verifyParts ? 0x50524531 : 0x50524532) << r.id << r.account << r.identity << r.folder << r.destinationPath << r.files << r.candidates
         << r.versions << r.directory << r.part << r.only << r.automatic << r.distribute << r.together
         << r.share << r.metadata << r.checksum << r.removeOriginal << r.removeUploaded << r.createParts << r.simple;
-    require(out.status() == QDataStream::Ok && clear.data.size() < 256 * 1024 * 1024);
-    std::lock_guard lock(state_->mutex);
-    const auto* key = state_->key();
+    require(out.status() == QDataStream::Ok);
     out << bool(r.selection);
     if (r.selection) {
         // Preserve the filtered tree, including unchecked siblings and the
         // edited remote name. Never re-enumerate a reviewed directory.
-        const auto plan = prepareUploads(*r.selection, false, {}, {});
+        auto plan = prepareUploads(*r.selection, false, {}, {});
         require(plan.error == PlanError::none && plan.items.size() == size_t(r.files.size()));
         out << quint64(r.selection->files) << quint64(r.selection->folders) << qint64(r.selection->bytes);
-        for (const auto& item : plan.items) {
-            SavedUpload snapshot{r.id, 1, 1, {}, "/", item};
-            out << pack(snapshot, r.id, key);
-            require(out.status() == QDataStream::Ok && clear.data.size() < 256 * 1024 * 1024);
+        std::int64_t member = 0;
+        for (auto& item : plan.items) {
+            SavedUpload snapshot{r.id, 1, 1, {}, "/", std::move(item)};
+            Blocks child(state_->handle(), Store::drafts, view(r.id), ++member);
+            out << pack(snapshot, r.id, key, child);
+            require(out.status() == QDataStream::Ok);
         }
     }
     // Legacy requests granted deletion only for sources actually cut.
     if (r.removeUnsplit) out << true;
-    const auto blob = sealBuffer(clear, key);
+    require(out.status() == QDataStream::Ok);
+    const auto blob = output.seal();
     auto stmt = db::prepare(state_->handle(), "INSERT INTO pending_cuts(id,data) VALUES(?,?)");
     db::bindText(stmt.get(), 1, view(r.id));
     db::check(sqlite3_bind_blob(stmt.get(), 2, blob.constData(), int(blob.size()), SQLITE_TRANSIENT), "Save request");
     done(stmt.get());
+    tx.commit();
 }
 
 static void deleteCut(sqlite3* handle, const QByteArray& id);
@@ -560,8 +702,10 @@ void UploadJournal::saveCut(const SplitDraft& draft, const QByteArray& replace)
     if (!replace.isEmpty()) deleteCut(state_->handle(), replace);
     const auto id = draft.records.front()->id;
     std::map<std::filesystem::path, std::string> versions;
-    Buffer clear;
-    QDataStream out(&clear.data, QIODevice::WriteOnly);
+    Blocks blocks(state_->handle(), Store::drafts, view(id));
+    ManifestDevice output(blocks, key);
+    std::int64_t member = 0;
+    QDataStream out(&output);
     out.setVersion(QDataStream::Qt_6_0);
     out << quint32(draft.verifyParts ? 0x43555431 : 0x43555432) << id << draft.removeOriginal << draft.removeUploaded << quint32(draft.records.size());
     for (const auto& job : draft.records) {
@@ -574,10 +718,11 @@ void UploadJournal::saveCut(const SplitDraft& draft, const QByteArray& replace)
         } else {
             out << QByteArray{};
         }
-        out << job->id << draft.frozen.contains(job->id) << pack(*job, job->id, key);
-        require(out.status() == QDataStream::Ok && clear.data.size() <= 256 * 1024 * 1024);
+        Blocks child(state_->handle(), Store::drafts, view(id), ++member);
+        out << job->id << draft.frozen.contains(job->id) << pack(*job, job->id, key, child);
+        require(out.status() == QDataStream::Ok);
     }
-    const auto blob = sealBuffer(clear, key);
+    const auto blob = output.seal();
     auto stmt = db::prepare(state_->handle(), "INSERT INTO pending_cuts(id,data) VALUES(?,?)");
     db::bindText(stmt.get(), 1, view(id));
     db::check(sqlite3_bind_blob(stmt.get(), 2, blob.constData(), int(blob.size()), SQLITE_TRANSIENT), "Save cut");
@@ -595,11 +740,10 @@ std::vector<SplitDraft> UploadJournal::cuts()
         const auto* key = state_->key();
         const auto size = sqlite3_column_bytes(query.get(), 1);
         const auto* blob = static_cast<const unsigned char*>(sqlite3_column_blob(query.get(), 1));
-        require(blob && size > nonceBytes + tagBytes && size <= 256 * 1024 * 1024 + nonceBytes + tagBytes);
-        Buffer clear;
-        clear.data.resize(size - nonceBytes - tagBytes);
-        require(!crypto_secretbox_open_easy(clear.raw(), blob + nonceBytes, size - nonceBytes, blob, key));
-        QDataStream in(clear.data);
+        const auto owner = db::readText(query.get(), 0);
+        Blocks blocks(state_->handle(), Store::drafts, owner);
+        ManifestDevice input(blocks, key, blob, size);
+        QDataStream in(&input);
         in.setVersion(QDataStream::Qt_6_0);
         auto& draft = drafts.emplace_back();
         quint32 tag = 0, count = 0;
@@ -625,7 +769,8 @@ std::vector<SplitDraft> UploadJournal::cuts()
                 for (qsizetype i = 0; i < r.files.size(); ++i) {
                     QByteArray data;
                     in >> data;
-                    const auto saved = unpack(batch, reinterpret_cast<const unsigned char*>(data.constData()), int(data.size()), false, key);
+                    Blocks child(state_->handle(), Store::drafts, owner, i + 1);
+                    const auto saved = unpack(batch, reinterpret_cast<const unsigned char*>(data.constData()), int(data.size()), false, key, child);
                     auto& item = saved->file;
                     auto& source = selected->sources.emplace_back();
                     source.path = item.source;
@@ -659,7 +804,8 @@ std::vector<SplitDraft> UploadJournal::cuts()
             QByteArray version;
             in >> version >> id >> frozen >> data;
             require(in.status() == QDataStream::Ok && (i || id == batch));
-            draft.records.push_back(unpack(id, reinterpret_cast<const unsigned char*>(data.constData()), int(data.size()), false, key));
+            Blocks child(state_->handle(), Store::drafts, owner, i + 1);
+            draft.records.push_back(unpack(id, reinterpret_cast<const unsigned char*>(data.constData()), int(data.size()), false, key, child));
             const auto& file = draft.records.back()->file;
             if (file.generatedText.empty()) {
                 require(!version.isEmpty());
@@ -721,15 +867,14 @@ void UploadJournal::append(const std::vector<UploadRecord>& entries, const QSet<
         done(retire.get());
     }
     const auto* key = state_->key();
-    auto size = db::prepare(handle, "SELECT items,bytes FROM blob_usage WHERE name='jobs'");
+    auto size = db::prepare(handle, "SELECT items FROM blob_usage WHERE name='jobs'");
     require(sqlite3_step(size.get()) == SQLITE_ROW &&
             sqlite3_column_int64(size.get(), 0) + qint64(entries.size()) <= maxEntries + 10);
-    auto bytes = sqlite3_column_int64(size.get(), 1);
+    size.reset();
     auto insert = db::prepare(handle, "INSERT INTO jobs(id,position,data) SELECT ?,coalesce(max(position),0)+1,? FROM jobs");
     for (const auto& record : entries) {
-        const auto blob = pack(*record, record->id, key);
-        bytes += blob.size();
-        require(bytes <= persistence::uploadManifestBudget);
+        Blocks blocks(handle, Store::jobs, view(record->id));
+        const auto blob = pack(*record, record->id, key, blocks);
         db::bindText(insert.get(), 1, view(record->id));
         db::check(sqlite3_bind_blob(insert.get(), 2, blob.constData(), static_cast<int>(blob.size()), SQLITE_TRANSIENT), "Bind upload");
         done(insert.get());
@@ -755,17 +900,14 @@ void UploadJournal::setRemoval(const QByteArray& id, const std::string& version)
     db::bindText(read.get(), 1, view(id));
     require(sqlite3_step(read.get()) == SQLITE_ROW);
     const auto* key = state_->key();
+    Blocks blocks(handle, Store::jobs, view(id));
     auto current = unpack(id, static_cast<const unsigned char*>(sqlite3_column_blob(read.get(), 0)),
-                          sqlite3_column_bytes(read.get(), 0), sqlite3_column_int(read.get(), 1) != 0, key);
+                          sqlite3_column_bytes(read.get(), 0), sqlite3_column_int(read.get(), 1) != 0, key, blocks);
     read.reset();
     require(!current->publishedFile() && cleanup::eligible(current->file));
     current->file.removeVersion = version;
-    const auto blob = pack(*current, id, key);
-    auto capacity = db::prepare(handle, "SELECT bytes - length(data) FROM blob_usage, jobs WHERE name='jobs' AND id=?");
-    db::bindText(capacity.get(), 1, view(id));
-    require(sqlite3_step(capacity.get()) == SQLITE_ROW &&
-            sqlite3_column_int64(capacity.get(), 0) <= persistence::uploadManifestBudget - blob.size());
-    capacity.reset();
+    blocks.erase();
+    const auto blob = pack(*current, id, key, blocks);
     auto update = db::prepare(handle, "UPDATE jobs SET data=? WHERE id=?");
     db::check(sqlite3_bind_blob(update.get(), 1, blob.constData(), static_cast<int>(blob.size()), SQLITE_TRANSIENT), "Update upload");
     db::bindText(update.get(), 2, view(id));

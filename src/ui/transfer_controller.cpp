@@ -3658,18 +3658,13 @@ void TransferController::recordHistory(std::vector<persistence::HistoryEntry> en
                     if (!batch.empty()) {
                         result = batch[offset];
                     } else if (retry) {
-                        QByteArray manifest;
-                        try { manifest = UploadRetries::seal(history, entry.transferId, *retry); }
-                        catch (const std::exception&) {}
                         const bool requireRetry = handoff && entry.outcome == persistence::Outcome::failed;
                         bool stored = false;
-                        if (!manifest.isEmpty()) {
-                            try {
-                                result = history.record(entry, true, std::as_bytes(std::span(manifest.constData(), manifest.size())));
-                                if (result.inserted) unsaved.clear();
-                                stored = true;
-                            } catch (const std::exception&) {}
-                        }
+                        try {
+                            result = UploadRetries::save(history, entry, *retry);
+                            if (result.inserted) unsaved.clear();
+                            stored = true;
+                        } catch (const std::exception&) {}
                         if (!stored && !requireRetry) result = history.record(entry, true);
                         if (!unsaved.empty()) UploadRetries::purgeEmpty(history);
                         if (!stored && requireRetry) throw std::runtime_error("Cannot commit upload retry");

@@ -14,9 +14,7 @@
 
 namespace mb2::persistence {
 
-// Separate budgets for pending uploads and history retries. One large
-// folder may use the remaining capacity of its store.
-inline constexpr std::int64_t uploadManifestBudget = 256LL * 1024 * 1024;
+namespace sqlite { class ManifestBlocks; }
 
 enum class Direction { download = 0, upload = 1 };
 enum class Outcome { completed = 0, failed = 1, cancelled = 2 };
@@ -149,6 +147,11 @@ public:
     RecordedHistory record(const HistoryEntry& entry, bool retainLink = false,
                            std::span<const std::byte> encryptedRetry = {}, bool retainPartial = true);
 
+    using RetryWriter = std::function<std::string(sqlite::ManifestBlocks&)>;
+    RecordedHistory recordUploadRetry(const HistoryEntry& entry, const RetryWriter& writer);
+    void visitUploadManifests(const std::function<void(std::string_view, std::span<const std::byte>,
+                                                       sqlite::ManifestBlocks&)>& visit) const;
+
     struct UploadVault { std::string keyId; bool empty; };
     UploadVault uploadVault() const;
     void retireLegacyDetails(const std::function<bool(std::string_view)>& eraseKey);
@@ -201,7 +204,7 @@ public:
 
 private:
     RecordedHistory recordInTransaction(const HistoryEntry& entry, bool retainLink,
-                                        std::span<const std::byte> encryptedRetry, bool retainPartial);
+                                        std::span<const std::byte> encryptedRetry, bool retainPartial, const RetryWriter& writer = {});
     class Database;
     std::unique_ptr<Database> database_;
 };

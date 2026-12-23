@@ -12,7 +12,7 @@
 #include <memory>
 #include <string>
 
-namespace mb2::persistence { class TransferStore; struct HistoryEntry; }
+namespace mb2::persistence { class TransferStore; struct HistoryEntry; struct RecordedHistory; }
 
 namespace mb2::desktop {
 
@@ -64,7 +64,7 @@ struct UploadRetries {
     std::map<std::string, UploadRecord, std::less<>> records;
     bool complete = true;
     static UploadRetries load(persistence::TransferStore& store);
-    static QByteArray seal(persistence::TransferStore& store, const std::string& id, const SavedUpload& record);
+    static persistence::RecordedHistory save(persistence::TransferStore& store, const persistence::HistoryEntry& entry, const SavedUpload& record);
     static bool purgeEmpty(persistence::TransferStore& store);
 };
 
