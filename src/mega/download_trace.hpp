@@ -31,6 +31,7 @@ struct DownloadTrace {
     // Per transfer, not the number of credentials, sockets or configured slots.
     std::shared_ptr<std::atomic_int> delivering{};
     std::shared_ptr<std::atomic_bool> routeQuota{};
+    std::shared_ptr<std::atomic_int> connections{};
     void operator()(const DownloadEvent& event) const noexcept {
         if (sink) {
             try { sink(event); } catch (...) { /* Reporting cannot interrupt the transfer. */ }

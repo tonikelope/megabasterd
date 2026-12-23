@@ -2257,6 +2257,14 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Kopiera ursprungliga länken</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 anslutning</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 anslutningar</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

@@ -2257,6 +2257,14 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Orijinal bağlantıyı kopyalayın</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 bağlantı</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 bağlantı</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

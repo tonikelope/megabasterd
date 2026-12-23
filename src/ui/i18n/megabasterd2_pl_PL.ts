@@ -2257,6 +2257,14 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
             <translation>Kopiować oryginalny link</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 połączenie</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 połączeń</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

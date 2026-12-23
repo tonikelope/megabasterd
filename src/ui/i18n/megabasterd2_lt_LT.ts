@@ -2257,6 +2257,14 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Kopiruokite originalią nuorodą</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 ryšys</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 ryšiai</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

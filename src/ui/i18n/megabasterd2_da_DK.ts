@@ -2257,6 +2257,14 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Kopier det oprindelige link</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 forbindelse</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 forbindelser</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

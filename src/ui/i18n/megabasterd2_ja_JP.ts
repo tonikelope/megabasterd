@@ -2257,6 +2257,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>オリジナルリンクをコピー</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 接続</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 接続</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

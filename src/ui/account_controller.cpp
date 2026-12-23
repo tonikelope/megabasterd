@@ -94,6 +94,7 @@ struct AccountController::FolderMeters {
     struct Member {
         TransferMeter meter;
         int granted = 0;
+        std::shared_ptr<std::atomic<int>> connections = std::make_shared<std::atomic<int>>(0);
     };
     std::map<std::size_t, Member> active;
 
@@ -127,6 +128,7 @@ struct AccountController::FolderMeters {
             const auto fraction = stats[1] > 0 ? std::clamp(double(stats[0]) / double(stats[1]), 0.0, 1.0) : 0.;
             result.append(QVariantMap{
                 {QStringLiteral("ordinal"), int(id)},
+                {QStringLiteral("activeConnections"), member.connections->load()},
                 {QStringLiteral("grantedSlots"), paused ? 0 : member.granted},
                 {QStringLiteral("name"), QString::fromStdU16String(file.relative.generic_u16string())},
                 {QStringLiteral("size"), QLocale{}.formattedDataSize(file.part.bytes)},
@@ -1282,13 +1284,24 @@ void AccountController::pauseUpload(bool paused)
 void AccountController::refreshUploadProgress(TransferMeter::Clock::time_point now)
 {
     if (!uploading_ || !uploadMeter_) return;
+    int memberTotal = 0;
     if (folderMeters_ && uploadRecord_) {
         auto members = folderMeters_->sample(*uploadRecord_, now, paused_.load() || stop_.stop_requested());
+        for (const auto& member : members) memberTotal += member.toMap().value("activeConnections").toInt();
         if (folderMeters_->dirty.exchange(false) || members != uploadMembers_) {
             ++memberRevision_;
             uploadMembers_ = std::move(members);
             emit uploadMembersChanged();
         }
+    }
+    // A folder may be between files while its previews are attached.
+    // The last pool snapshot then has no remaining owner to clear its total.
+    int count = connectionMeter_ ? connectionMeter_->load() : -1;
+    if (folderMeters_) count = std::min(count, memberTotal);
+    if (!uploadSlots_) count = 0;
+    if (count != uploadConnections_) {
+        uploadConnections_ = count;
+        emit progressChanged();
     }
     const auto sample = uploadMeter_->sample();
     if (sample[1] <= 0 || sample[0] < 0) return;
@@ -1423,7 +1436,9 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
     if (uploading_ && !remote) uploadMeter_ = std::make_shared<TransferMeter>();
     if (uploading_ && !uploadRecord_->file.tree.empty()) folderMeters_ = std::make_shared<FolderMeters>();
     const int fileSlots = preferences_ ? preferences_->uploadSlots() : 6;
-    if (uploading_) uploadSlots_ = remote || uploadingFolder() ? 0 : fileSlots;
+    uploadConnections_ = -1;
+    connectionMeter_ = uploading_ && !remote ? std::make_shared<std::atomic<int>>(0) : nullptr;
+    if (uploading_) peakSlots_ = uploadSlots_ = 0;
     uploadName_ = uploading_ ? video::uploadName(uploadRecord_->file) : QString{};
     progress_ = -1;
     needsShutdown_ = true;
@@ -1456,7 +1471,7 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                                    minimum = preferences_ ? preferences_->recoveryThreshold() : nullptr,
                                    resolve = remote ? queue_->importResolver() : imports::Resolver{},
                                    previews = preferences_ && preferences_->uploadPreviews() ? writeUploadPreviews : nullptr,
-                                   members = folderMeters_, meter = uploadMeter_, connections = fileSlots, file = std::move(uploadPath), record = uploadRecord_, saved = std::move(uploadSaved_),
+                                   connectionsMeter = connectionMeter_, members = folderMeters_, meter = uploadMeter_, connections = fileSlots, file = std::move(uploadPath), record = uploadRecord_, saved = std::move(uploadSaved_),
                                    lastFile = !queuedUploads_ && !parallelOwner_ && parallel_.isEmpty() && !refreshAfterBatch_, location = cacheLocation_, rememberSession,
                                    expectedIdentity = snapshot_ ? snapshot_->identity : 0,
                                    stop = stop_.get_token()]() mutable {
@@ -1755,9 +1770,11 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                         QMetaObject::invokeMethod(this, [this, record, limit] {
                             if (!uploading_ || !uploadRecord_ || uploadRecord_->id != record->id || limit < 0 || limit == uploadSlots_) return;
                             uploadSlots_ = limit;
+                            peakSlots_ = std::max(peakSlots_, limit);
                             emit stateChanged();
                         }, Qt::QueuedConnection);
                     }};
+                    recovery.connections = connectionsMeter;
                     recovery.trace = [this](mega_service::UploadEvent event) {
                         QMetaObject::invokeMethod(this, [this, event] {
                             if (preferences_) preferences_->diagnostics()->uploadActivity(event);
@@ -1765,6 +1782,10 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                     };
                     if (members) {
                         recovery.memberProgress = [members](std::size_t i, const auto* p) { members->update(i, p); };
+                        recovery.memberConnections = [members](std::size_t i) {
+                            std::lock_guard guard(members->mutex);
+                            return members->active.at(i).connections;
+                        };
                         recovery.memberSlots = [members](std::size_t i, int count) { members->grant(i, count); };
                     }
                     if (saved.valid()) recovery.checkpoints = saved.get().checkpoints;
@@ -1949,7 +1970,7 @@ std::shared_future<bool> AccountController::reportUpload(Result& result, UploadR
         saved = handoff->stored.get_future().share();
     }
     emit uploadEnded(uploadName_, published ? result.upload->bytes : 0, published, cancelled,
-                     uploadSlots_, detail, std::move(result.shared), published ? UploadRecord{} : std::move(original),
+                     peakSlots_, detail, std::move(result.shared), published ? UploadRecord{} : std::move(original),
                      std::move(summary), std::move(handoff));
     return saved;
 }
@@ -2003,6 +2024,8 @@ void AccountController::finish(Action action, Result result, QByteArray credenti
             queue_->finished(this, published, false, {}, std::move(saved));
             uploadRecord_.reset();
         }
+        uploadConnections_ = -1;
+        connectionMeter_.reset();
         uploadMeter_.reset();
         folderMeters_.reset();
         memberRows_.clear();

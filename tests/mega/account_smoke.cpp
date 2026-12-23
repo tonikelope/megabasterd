@@ -1146,14 +1146,14 @@ bool cancelledUploads()
     a.grant(6);
     b.grant(3);
     b.reconcile(1);
-    if (client.slots != 3 || !a.setMaxUploadSpeed(400) || client.speed != 800) return false;
+    if (client.slots != 9 || !a.setMaxUploadSpeed(400) || client.speed != 800) return false;
     a.pauseTransfers(true, 1);
     if (client.paused != -1) return false;
     first.started(17);
     a.grant(0);
     a.reconcile(1);
     a.retryPendingConnections(true, false);
-    if (client.paused != 17 || client.reconnects || !b.setMaxUploadSpeed(400) || client.speed != 400)
+    if (client.slots != 3 || client.paused != 17 || client.reconnects || !b.setMaxUploadSpeed(400) || client.speed != 400)
         return false;
     a.pauseTransfers(false, 1);
     if (client.paused != -1 || second.tag() != 29) return false;

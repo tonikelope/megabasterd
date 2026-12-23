@@ -2257,6 +2257,14 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Kopieer oorspronklike skakel</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 verbinding</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 verbindings</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

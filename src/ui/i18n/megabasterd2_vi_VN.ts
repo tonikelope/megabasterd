@@ -2257,6 +2257,14 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Sao chép liên kết gốc</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 kết nối</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 kết nối</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

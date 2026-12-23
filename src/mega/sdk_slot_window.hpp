@@ -4,6 +4,9 @@
 #include "core/slot_ramp.hpp"
 #include "mega/transfer_control.hpp"
 #include <megaapi.h>
+#ifdef MB2_LIVE_SLOT_WINDOW
+#include <mega/transfer_activity.h>
+#endif
 #include <functional>
 #include <mutex>
 
@@ -68,14 +71,15 @@ public:
     }
 
     SdkSlotWindow(mega::MegaApi& api, int direction, const core::Bandwidth& pool,
-                  std::int64_t size, int start, std::function<void(int)> notify, int retrySlots = 0) {
+                  std::int64_t size, int start, std::function<void(int)> notify, int retrySlots = 0,
+                  std::shared_ptr<std::atomic_int> connections = {}) {
 #ifdef MB2_LIVE_SLOT_WINDOW
-        if (!pool && !start && !notify && !retrySlots) {
+        if (!pool && !start && !notify && !retrySlots && !connections) {
             api.setTransferSlotWindow(direction, {});
             return;
         }
         state_ = std::make_shared<State>(pool, size, start, std::move(notify), retrySlots);
-        api.setTransferSlotWindow(direction, [ref = std::weak_ptr<State>(state_)](
+        auto claim = [ref = std::weak_ptr<State>(state_)](
             unsigned maximum, unsigned busy, long long completed) noexcept {
             if (const auto state = ref.lock()) {
                 try { return state->request(static_cast<int>(maximum), static_cast<int>(busy), completed); }
@@ -84,9 +88,14 @@ public:
             // Cancellation may race the last SDK callback. An expired
             // transfer must never acquire a fresh set of ranges.
             return 0u;
-        });
+        };
+        if (connections) {
+            connections->store(0);
+            api.setTransferSlotWindow(direction, mega::activity::RangeWindow{
+                claim, std::make_shared<mega::activity::Downloads>(std::move(connections))});
+        } else api.setTransferSlotWindow(direction, claim);
 #else
-        (void)api; (void)direction; (void)pool; (void)size; (void)start; (void)notify; (void)retrySlots;
+        (void)api; (void)direction; (void)pool; (void)size; (void)start; (void)notify; (void)retrySlots; (void)connections;
 #endif
     }
 
@@ -94,7 +103,7 @@ public:
         : SdkSlotWindow(api, mega::MegaTransfer::TYPE_DOWNLOAD, pool, size, control.adaptiveStart,
                         [trace = control.slotTrace ? *control.slotTrace : DownloadTrace{}](int count) {
                             trace({.phase = DownloadEvent::Phase::concurrency, .count = count});
-                        }, control.retrySlots) {}
+                        }, control.retrySlots, control.slotTrace ? control.slotTrace->connections : nullptr) {}
 };
 
 } // namespace mb2::mega_service::detail

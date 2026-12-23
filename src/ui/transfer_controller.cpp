@@ -60,7 +60,7 @@ namespace mb2::desktop {
 namespace {
 
 enum Role { FileName = Qt::UserRole + 1, TransferStatus, TransferDetail, CanCancel, TransferProgress,
-            CanRetry, CanSchedule, QueueHeld, QueuePrioritized, Active, Suspended, Rate, Remaining, SlotLimit, CanCopy, DirectionRole, CanDismiss, DownloadDirectory, RetryResult, CanReconnect, Completed, UploadDestination, Origin, FileOperationFailed, ResultLabel, ResultId, QueueDirection, TransferSize, ProxyCount, FolderRoot, FolderMember };
+            CanRetry, CanSchedule, QueueHeld, QueuePrioritized, Active, Suspended, Rate, Remaining, SlotLimit, CanCopy, DirectionRole, CanDismiss, DownloadDirectory, RetryResult, CanReconnect, Completed, UploadDestination, Origin, FileOperationFailed, ResultLabel, ResultId, QueueDirection, TransferSize, ProxyCount, FolderRoot, FolderMember, ActiveConnections };
 constexpr std::size_t queueCapacity = persistence::TransferStore::maxQueueRows;
 constexpr std::size_t historyPageSize = 250;
 
@@ -83,7 +83,7 @@ QHash<int, QByteArray> transferRoles()
 {
     return {{FileName, "fileName"}, {TransferStatus, "transferStatus"},
             {TransferDetail, "transferDetail"}, {CanCancel, "canCancel"},
-            {TransferSize, "transferSize"}, {ProxyCount, "proxyCount"},
+            {TransferSize, "transferSize"}, {ProxyCount, "proxyCount"}, {ActiveConnections, "activeConnections"},
             {TransferProgress, "transferProgress"}, {CanRetry, "canRetry"},
             {CanSchedule, "canSchedule"}, {QueueHeld, "queueHeld"}, {QueuePrioritized, "queuePrioritized"},
             {Active, "activeTransfer"}, {Suspended, "suspendedTransfer"}, {Rate, "rateText"},
@@ -752,6 +752,7 @@ QVariant TransferController::data(const QModelIndex& index, int role) const
     case CanCopy: return row.canCopy();
     case SlotLimit: return row.connections;
     case TransferSize: return row.totalBytes < 0 ? QString{} : QLocale{}.formattedDataSize(row.totalBytes);
+    case ActiveConnections: return row.activeConnections;
     case ProxyCount: return row.proxyCount;
     case Active: return row.state == State::running;
     case CanReconnect: return canReconnect(index.row());
@@ -1547,7 +1548,7 @@ void TransferController::setState(int row, State state, QString detail)
                                               item.connections, item.requireProxy && !item.directFirst);
     const bool wasFinished = item.finished();
     item.state = state;
-    if (state != State::running) item.proxyCount = 0;
+    if (state != State::running) { item.proxyCount = 0; item.activeConnections = -1; }
     if (item.finished() != wasFinished && !item.upload && item.canCopy())
         downloadLinks_ += wasFinished ? 1 : -1;
     item.detail = std::move(detail);
@@ -1555,7 +1556,7 @@ void TransferController::setState(int row, State state, QString detail)
     item.speed = 0;
     item.seconds = -1;
     if (state == State::cancelling) emit throughputChanged();
-    emit dataChanged(index(row), index(row), {SlotLimit, ProxyCount, TransferStatus, TransferDetail, CanCancel, CanDismiss, Completed, QueueDirection, RetryResult, TransferProgress,
+    emit dataChanged(index(row), index(row), {SlotLimit, ActiveConnections, ProxyCount, TransferStatus, TransferDetail, CanCancel, CanDismiss, Completed, QueueDirection, RetryResult, TransferProgress,
                                              CanRetry, CanSchedule, QueueHeld, QueuePrioritized, Active, Suspended, Rate, Remaining, CanReconnect});
 }
 
@@ -1986,7 +1987,8 @@ void TransferController::startNext()
         options.trace.routeQuota = std::make_shared<std::atomic_bool>(false);
     }
     options.autoSlots = routes && (!preferences_ || preferences_->autoProxySlots());
-    rows_[job.row].connections = job.retrySlots ? std::min(options.connections, job.retrySlots) : options.connections;
+    options.trace.connections = task.progress->connectionMeter = std::make_shared<std::atomic_int>(0);
+    rows_[job.row].connections = 0;
     setState(job.row, State::running);
     if (!progressTimer_.isActive()) progressTimer_.start();
     emit queueChanged();
@@ -2541,6 +2543,11 @@ void TransferController::sampleActiveProgress(ActiveProgress::Clock::time_point 
         // bytes between writes without ever advancing the verified file offset.
         sample[2] = current.display(now, sample, current.paused.load() || current.sdkWaiting || current.limit.get(),
                                     current.reconnect.payload());
+        const int connected = current.connectionMeter ? current.connectionMeter->load() : -1;
+        if (rows_[id].activeConnections != connected && rows_[id].state == State::running) {
+            rows_[id].activeConnections = connected;
+            emit dataChanged(index(id), index(id), {ActiveConnections});
+        }
         const int delivering = current.delivering && !current.paused.load() && !current.sdkWaiting && !current.limit.get()
             ? std::max(0, current.delivering->load(std::memory_order_relaxed)) : 0;
         if (rows_[id].proxyCount != delivering && rows_[id].state == State::running) {

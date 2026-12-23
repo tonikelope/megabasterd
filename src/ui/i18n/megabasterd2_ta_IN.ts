@@ -2257,6 +2257,14 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>அசல் இணைப்பை நகலெடு</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 இணைப்பு</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 இணைப்புகள்</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

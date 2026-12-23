@@ -2257,6 +2257,14 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Clàraich ceangal tùsail</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 cheangal</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 ceanglaichean</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

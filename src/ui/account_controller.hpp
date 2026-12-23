@@ -47,6 +47,7 @@ class AccountController final : public QAbstractListModel
     Q_PROPERTY(QVariantMap uploadCleanup READ uploadCleanup NOTIFY stateChanged)
     Q_PROPERTY(qint64 uploadRate READ uploadRate NOTIFY progressChanged)
     Q_PROPERTY(bool canPauseUpload READ canPauseUpload NOTIFY stateChanged)
+    Q_PROPERTY(int uploadConnections READ uploadConnections NOTIFY progressChanged)
     Q_PROPERTY(int uploadSlots READ uploadSlots NOTIFY stateChanged)
     Q_PROPERTY(QVariantMap activeRestart READ activeRestart NOTIFY stateChanged)
     Q_PROPERTY(int queuedUploads READ queuedUploads NOTIFY stateChanged)
@@ -100,6 +101,7 @@ public:
     qint64 uploadRate() const { return uploading_ && !paused_.load() ? uploadRate_ : 0; }
     bool uploadingFolder() const { return uploadRecord_ && !uploadRecord_->file.tree.empty(); }
     bool canPauseUpload() const { return uploading_ && uploadRecord_ && !uploadRecord_->file.remote; }
+    int uploadConnections() const { return uploadConnections_; }
     int uploadSlots() const { return uploadSlots_; }
     qint64 freeBytes() const { return available_; }
     Q_INVOKABLE QObject* createSession() {
@@ -353,7 +355,10 @@ private:
     QString accountName_;
     QString uploadName_;
     class DesktopPreferences* preferences_ = nullptr;
-    int uploadSlots_ = 6;
+    int peakSlots_ = 0;
+    int uploadSlots_ = 0;
+    int uploadConnections_ = -1;
+    std::shared_ptr<std::atomic<int>> connectionMeter_;
     int reconnectAttempt_ = 0;
     qint64 reconnectSpeed_ = 0;
     QString reconnectDetail_;

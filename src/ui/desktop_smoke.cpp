@@ -197,6 +197,9 @@ struct AccountTest {
 
     static void setUploadRate(AccountController& owner, qint64 rate) {
         if (!owner.uploadMeter_) return;
+        owner.uploadSlots_ = 6;
+        owner.connectionMeter_->store(3);
+        emit owner.stateChanged();
         owner.uploadMeter_->update({1048576, 4194304, rate});
         owner.refreshUploadProgress(TransferMeter::Clock::now());
     }
@@ -5843,7 +5846,7 @@ bool verifySameAccountUploads(const QTemporaryDir& directory)
         QSet<QString> names;
         for (const auto& entry : workers) {
             auto* worker = entry.value<AccountController*>();
-            if (!worker || worker->uploadAccount() != &owner || worker->uploadSlots() != 1) return false;
+            if (!worker || worker->uploadAccount() != &owner || worker->uploadSlots() != 0) return false;
             names.insert(worker->uploadName());
         }
         if (names.size() != 6) return false;
@@ -9437,6 +9440,9 @@ int main(int argc, char* argv[])
                     QCoreApplication::processEvents();
                 mb2::desktop::AccountTest::setUploadRate(account, 1048576);
                 QCoreApplication::processEvents();
+                const auto capacity = visibleChild(visibleChild, quickWindow->contentItem(), "transferCapacity");
+                if (!capacity || capacity->property("text").toString() != "6 slots / 3 conexiones")
+                    return fail("Slot grant and observed connections not distinguished");
                 const auto badge = visibleChild(visibleChild, quickWindow->contentItem(), "uploadDeletionTag");
                 const auto speed = visibleChild(visibleChild, quickWindow->contentItem(), "transferSpeed");
                 if (!visibleChild(visibleChild, quickWindow->contentItem(), "activeVideoBadges") ||

@@ -17,6 +17,9 @@
 #include "mega/sdk_download_listener.hpp"
 
 #include <megaapi.h>
+#ifdef MEGA_USE_WSUPLOAD
+#include <mega/transfer_activity.h>
+#endif
 
 #include <algorithm>
 #include <array>
@@ -483,7 +486,8 @@ struct MegaAccountSession::Impl {
     template <typename Submit>
     AccountResult request(core::StopToken stop, Clock::time_point deadline, Submit &&submit,
                           MegaAccountSession::Storage* storage = nullptr, std::uint64_t* created = nullptr,
-                          platform::Secret* webLink = nullptr, std::string* email = nullptr) {
+                          platform::Secret* webLink = nullptr, std::string* email = nullptr,
+                          std::unique_lock<std::mutex>* previewLock = nullptr) {
         if (stop.stop_requested() || Clock::now() >= deadline) {
             return stopped(stop);
         }
@@ -508,7 +512,15 @@ struct MegaAccountSession::Impl {
                 }
             }
             std::forward<Submit>(submit)(*api, listener);
+            // Only independent preview attachments can yield here. A reset
+            // joins the callbacks and invalidates the borrowed SDK instance.
+            const auto generation = uploads.generation();
+            if (previewLock) previewLock->unlock();
             const auto code = listener.wait(deadline, stop);
+            if (previewLock) {
+                previewLock->lock();
+                if (generation != uploads.generation()) return {AccountStatus::expiredSession};
+            }
             if (!code) {
                 // A request without an SDK cancel token must not finish on a reused session.
                 reset();
@@ -525,6 +537,7 @@ struct MegaAccountSession::Impl {
             if (email) *email = std::move(listener.email);
             return nativeResult(*code);
         } catch (...) {
+            if (previewLock && !previewLock->owns_lock()) previewLock->lock();
             // Destroy the SDK and join its callbacks before releasing the listener.
             reset();
             throw;
@@ -1795,6 +1808,9 @@ AccountUploadResult MegaAccountSession::uploadFile(const fs::path &localFile,
     std::optional<UploadTerminal> terminal;
     try {
 #ifdef MEGA_USE_WSUPLOAD
+        mega::activity::Registration activity(stagingName, {
+            recovery.memberConnections ? recovery.memberConnections(recovery.ordinal) : nullptr,
+            recovery.connections});
         detail::WsUploadWindow window(bandwidth ? bandwidth->slotBudget : nullptr, connections, uploadBytes, recovery.folderSlots);
         detail::UploadChannels::Channel<mega::MegaApi> channel(impl_->uploads, api, listener.stopTarget, window.ceiling());
         detail::SharedUploadWait wait{channel, listener.result, lock};
@@ -1858,6 +1874,10 @@ AccountUploadResult MegaAccountSession::uploadFile(const fs::path &localFile,
             return outcome;
         }
         api.removeTransferListener(&listener);
+        if (recovery.slotChanged) recovery.slotChanged(0);
+        if (recovery.memberConnections) {
+            if (auto meter = recovery.memberConnections(recovery.ordinal)) meter->store(0);
+        } else if (recovery.connections) recovery.connections->store(0);
         listener.activity.sample(Clock::now(), false, recovery);
         if (terminal->sdkError != mega::MegaError::API_OK) listener.flush();
     } catch (const detail::UploadChannels::Retired&) {
@@ -1972,7 +1992,18 @@ AccountUploadResult MegaAccountSession::uploadFile(const fs::path &localFile,
             published->getParentHandle() == folderHandle && published->getSize() == uploadBytes &&
             (!published->hasThumbnail() || !published->hasPreview()) && !stop.stop_requested()) {
             try {
-                if (previews(input, fileName, snapshot.thumbnail(), snapshot.preview(), stop)) {
+                // FFmpeg uses local files only. Siblings can submit and collect
+                // transfers while it runs. Never reuse a replaced session.
+                lock.unlock();
+                bool ready = false;
+                try { ready = previews(input, fileName, snapshot.thumbnail(), snapshot.preview(), stop); }
+                catch (...) { lock.lock(); throw; }
+                lock.lock();
+                if (generation != impl_->uploads.generation()) {
+                    outcome.sessionOpen = false;
+                    return outcome;
+                }
+                if (ready) {
                     const auto until = std::min(deadline, deadlineFor(std::chrono::seconds{30}));
                     for (const bool isThumbnail : {true, false}) {
                         if (stop.stop_requested() || Clock::now() >= until) break;
@@ -1985,7 +2016,8 @@ AccountUploadResult MegaAccountSession::uploadFile(const fs::path &localFile,
                         const auto attached = impl_->request(stop, until, [&](auto& sdk, auto& listener) {
                             if (isThumbnail) sdk.setThumbnail(target.get(), path.c_str(), &listener);
                             else sdk.setPreview(target.get(), path.c_str(), &listener);
-                        });
+                        }, nullptr, nullptr, nullptr, nullptr, &lock);
+                        if (generation != impl_->uploads.generation()) break;
                         if (attached.status == AccountStatus::expiredSession) impl_->reset();
                         if (!impl_->api || attached.status != AccountStatus::success) break;
                     }

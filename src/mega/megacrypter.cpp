@@ -654,7 +654,31 @@ public:
         if (stream) reply.request.emplace(control.transfer.reconnect);
         const auto began = Clock::now();
         audit::event(audit::Service::crypter, post ? 1 : 0);
+        // Each worker owns a separate multi handle and issues one data
+        // request at a time. Count only after curl establishes/reuses a
+        // connection, excluding URL resolution, backoff and disk work.
+        struct Connected {
+            std::atomic_int* count;
+            bool live = false;
+            void release() {
+                if (live) { --*count; live = false; }
+            }
+            ~Connected() { release(); }
+        } connected{stream ? control.trace.connections.get() : nullptr};
+        if (connected.count) {
+#if LIBCURL_VERSION_NUM >= 0x075000
+            set(CURLOPT_PREREQDATA, &connected);
+            set(CURLOPT_PREREQFUNCTION, +[](void* data, char*, char*, int, int) -> int {
+                auto& link = *static_cast<Connected*>(data);
+                if (!link.live) { ++*link.count; link.live = true; }
+                return CURL_PREREQFUNC_OK;
+            });
+#else
+            connected.count->store(-1);
+#endif
+        }
         auto result = perform();
+        connected.release();
         if (result == CURLE_ABORTED_BY_CALLBACK && reply.idle) result = CURLE_OPERATION_TIMEDOUT;
         reply.request.reset();
         long status = 0;

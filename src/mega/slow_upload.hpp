@@ -29,6 +29,8 @@ struct UploadRecovery {
     std::shared_ptr<core::SlotBudget> folderSlots{};
     std::function<void(std::size_t, int)> memberSlots{};
     std::function<void(std::size_t, const DownloadProgress*)> memberProgress{};
+    std::shared_ptr<std::atomic<int>> connections{};
+    std::function<std::shared_ptr<std::atomic<int>>(std::size_t)> memberConnections{};
 };
 
 namespace detail {

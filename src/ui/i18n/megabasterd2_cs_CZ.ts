@@ -2257,6 +2257,14 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Kopírovat původní odkaz</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 spojení</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 spojení</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

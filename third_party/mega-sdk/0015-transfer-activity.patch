@@ -1,0 +1,273 @@
+--- /dev/null
++++ b/include/mega/transfer_activity.h
+@@ -0,0 +1,61 @@
++#pragma once
++#include <atomic>
++#include <functional>
++#include <map>
++#include <memory>
++#include <mutex>
++#include <string>
++
++namespace mega {
++struct HttpIO;
++namespace activity {
++using Count = std::shared_ptr<std::atomic<int>>;
++
++// A range consumes a slot during DNS, connection setup, retries and disk I/O.
++// Only a successful curl prerequisite callback owns a connection reference.
++struct Downloads {
++    Count count;
++    std::map<long long, unsigned> users;
++    explicit Downloads(Count value): count(std::move(value)) {}
++    void release(long long id) {
++        auto it = users.find(id);
++        if (it != users.end() && !--it->second) users.erase(it);
++        count->store(static_cast<int>(users.size()));
++    }
++};
++struct RangeWindow {
++    std::function<unsigned(unsigned, unsigned, long long)> claim;
++    std::shared_ptr<Downloads> meter;
++    unsigned operator()(unsigned limit, unsigned busy, long long bytes) const {
++        return claim(limit, busy, bytes);
++    }
++};
++void observe(HttpIO*, const std::shared_ptr<Downloads>&);
++
++// A staging name is unique even for simultaneous uploads of the same path.
++// Snapshot only numeric meters on the SDK thread, never the application's UI.
++struct Upload {
++    Count file, job;
++};
++class Registration {
++    static auto& mutex() { static std::mutex m; return m; }
++    static auto& entries() { static std::map<std::string, Upload> e; return e; }
++    std::string key;
++public:
++    Registration(const std::string& stage, Upload value): key(stage) {
++        std::lock_guard<std::mutex> guard(mutex());
++        entries().emplace(key, std::move(value));
++    }
++    Registration(const Registration&) = delete;
++    ~Registration() {
++        std::lock_guard<std::mutex> guard(mutex());
++        entries().erase(key);
++    }
++    static Upload lookup(const std::string& stage) {
++        std::lock_guard<std::mutex> guard(mutex());
++        auto it = entries().find(stage);
++        return it == entries().end() ? Upload{} : it->second;
++    }
++};
++} // activity
++} // mega
+--- a/include/mega/transfer/ws/ws_upload_file.h
++++ b/include/mega/transfer/ws/ws_upload_file.h
+@@ -42,4 +42,5 @@
+ #include "mega/transfer/ws/wsupload_internal.h"
+ 
++#include "mega/transfer_activity.h"
+ #include "mega/file.h" // File (for frontFile())
+ #include "mega/testhooks.h" // DEBUG_TEST_HOOK_WS_CONFIRMED_MACS_QUEUED (S16 Gate-3 seam)
+@@ -76,4 +77,5 @@
+ 
+ public:
++    activity::Upload activityMeter;
+     static constexpr dstime RETRYINTERVAL{60 * 10};
+ 
+@@ -90,4 +92,5 @@
+         File* const f = frontFile(t);
+         assert(f); // Transfer::files.front() must exist for PUT uploads
++        activityMeter = activity::Registration::lookup(f->name);
+         mSize = f->size;
+         mMtime = f->mtime;
+--- a/src/transfer/ws/ws_pool_mgr.cpp
++++ b/src/transfer/ws/ws_pool_mgr.cpp
+@@ -570,4 +570,55 @@
+     }
+ 
++    // uploadMutex protects fileByNo, mConns and chunks. Count each OPEN
++    // connection once per job and once per file with unacknowledged data.
++    {
++        struct Sample { int busy = 0; const WsConn* last = nullptr; };
++        std::map<std::atomic<int>*, Sample> samples;
++        for (const auto& entry: impl.fileByNo)
++        {
++            const auto& meter = entry.second->activityMeter;
++            if (meter.job) samples[meter.job.get()];
++            if (meter.file) samples[meter.file.get()];
++        }
++        if (!samples.empty())
++        {
++            for (const auto& pool: mPools)
++            {
++                if (!pool) continue;
++                for (const auto* c: pool->mConns)
++                {
++                    if (!c || c->readyState.load() != WsConn::ReadyState::OPEN) continue;
++                    for (const auto& chunk: c->mChunksInFlight)
++                    {
++                        const auto it = impl.fileByNo.find(chunk.first.fileno);
++                        if (it == impl.fileByNo.end()) continue;
++                        const auto& meter = it->second->activityMeter;
++                        for (auto* key: {meter.file.get(), meter.job.get()})
++                        {
++                            if (!key) continue;
++                            auto& sample = samples[key];
++                            if (sample.last != c) ++sample.busy;
++                            sample.last = c;
++                        }
++                    }
++                }
++            }
++            for (const auto& sample: samples) sample.first->store(sample.second.busy);
++        }
++    }
++
++    // Share the account's logical limit among working size classes. Keep
++    // one bootstrap worker for admission. Retiring workers drain their ACKs.
++    const auto working = [&](const WsPool& p) {
++        return !p.mRetiring && (!poolHasNoWork(p) ||
++            (p.mPinned && impl.pinnedAdmission().urlAdmitted(p.mUrl)));
++    };
++    const bool managed = std::any_of(impl.fileByNo.begin(), impl.fileByNo.end(),
++        [](const auto& entry) { return entry.second && entry.second->activityMeter.job; });
++    unsigned groups = 0;
++    for (const auto& p: mPools)
++        if (p && working(*p)) ++groups;
++    unsigned remaining = impl.poolConnectionLimit();
++
+     // trim connections / refresh stale or stalled pools
+     for (std::size_t i = mPools.size(); i-- > 0;)
+@@ -660,5 +711,16 @@
+         //     default un-ramped (the controller governs ONLY the region above the base; the base
+         //     rise stays immediate).
+-        if (shouldScaleUp)
++        if (managed && shouldScaleUp && groups)
++        {
++            const auto share = static_cast<unsigned char>(std::max(1u, remaining / groups));
++            --groups;
++            remaining -= std::min<unsigned>(remaining, share);
++            if (pool->mNumberOfConnections != share) pool->setPoolNumConn(share, true);
++        }
++        else if (managed && !shouldScaleUp && !pool->mRetiring && pool->mNumberOfConnections > 1)
++        {
++            pool->setPoolNumConn(1, true);
++        }
++        else if (shouldScaleUp)
+         {
+             const bool boostActive = (targetConnLimit > impl.poolConnectionLimit());
+@@ -1735,5 +1797,5 @@
+                                                    i ? apiSizeClasses[i - 1].second : 0,
+                                                    mImpl,
+-                                                   mImpl->poolConnectionLimit()));
++                                                   1));
+         }
+     }
+--- a/src/transfer/ws/wsupload_engine.cpp
++++ b/src/transfer/ws/wsupload_engine.cpp
+@@ -1659,5 +1659,6 @@
+         }
+ 
+-        pool->setPoolNumConn(newLimit);
++        // Let outstanding acknowledgements drain on a smaller application budget.
++        if (pool->mNumberOfConnections > newLimit) pool->setPoolNumConn(newLimit, true);
+     }
+ }
+--- a/src/transfer/ws/ws_pinned_admission.cpp
++++ b/src/transfer/ws/ws_pinned_admission.cpp
+@@ -976,7 +976,7 @@
+             {
+                 pool->mPinStall.resetAt(SteadyTime::ds(), pool->mCreditBytes);
+-                if (pool->mNumberOfConnections < mPoolConnectionLimit)
++                if (!pool->mNumberOfConnections)
+                 {
+-                    pool->setPoolNumConn(mPoolConnectionLimit);
++                    pool->setPoolNumConn(1); // checkPools shares the live budget.
+                 }
+             }
+--- a/include/mega/posix/meganet.h
++++ b/include/mega/posix/meganet.h
+@@ -30,4 +30,5 @@
+ #include <curl/curl.h>
+ 
++#include "mega/transfer_activity.h"
+ #include <atomic>
+ 
+@@ -288,4 +289,5 @@
+                           const int port);
+ 
++    std::weak_ptr<activity::Downloads> downloadMeter;
+     CurlHttpIO();
+     ~CurlHttpIO();
+@@ -389,4 +391,9 @@
+     string hostip;
+     int port;
++    struct Active {
++        std::shared_ptr<activity::Downloads> meter;
++        long long connectionId = -1;
++        ~Active() { if (meter && connectionId >= 0) meter->release(connectionId); }
++    } active;
+     string hostheader;
+     string posturl;
+--- a/src/posix/net.cpp
++++ b/src/posix/net.cpp
+@@ -1177,4 +1177,31 @@
+         curl_easy_setopt(curl, CURLOPT_HEADERDATA, (void*)req);
+         curl_easy_setopt(curl, CURLOPT_PRIVATE, (void*)req);
++#if LIBCURL_VERSION_NUM >= 0x080200
++        if (httpctx->d == GET && (httpctx->active.meter = httpio->downloadMeter.lock()))
++        {
++            curl_easy_setopt(curl, CURLOPT_PREREQDATA, httpctx);
++            curl_easy_setopt(curl, CURLOPT_PREREQFUNCTION,
++                +[](void* data, char*, char*, int, int) -> int {
++                    auto& ctx = *static_cast<CurlHttpContext*>(data);
++                    curl_off_t id = -1;
++                    if (curl_easy_getinfo(ctx.curl, CURLINFO_CONN_ID, &id) == CURLE_OK &&
++                        id >= 0 && id != ctx.active.connectionId)
++                    {
++                        try
++                        {
++                            auto& meter = *ctx.active.meter;
++                            ++meter.users[id];
++                            if (ctx.active.connectionId >= 0) meter.release(ctx.active.connectionId);
++                            ctx.active.connectionId = id;
++                            meter.count->store(static_cast<int>(meter.users.size()));
++                        }
++                        catch (...) {} // Telemetry must not interrupt a request.
++                    }
++                    return CURL_PREREQFUNC_OK;
++                });
++        }
++#else
++        if (auto meter = httpio->downloadMeter.lock()) meter->count->store(-1);
++#endif
+         // Require TLS 1.2 as a minimum, but leave the maximum unset so TLS 1.3 can be
+         // negotiated: on hardened Windows systems the Schannel cipher suite policy may
+@@ -2390,4 +2417,9 @@
+     LOG_debug << "Successful seek to position " << newoffset << " of " << totalsize;
+     return CURL_SEEKFUNC_OK;
++}
++
++void activity::observe(HttpIO* io, const std::shared_ptr<activity::Downloads>& meter)
++{
++    if (auto* curl = dynamic_cast<CurlHttpIO*>(io)) curl->downloadMeter = meter;
+ }
+ 
+--- a/src/transferslot.cpp
++++ b/src/transferslot.cpp
+@@ -21,4 +21,5 @@
+ 
+ #include "mega/transferslot.h"
++#include "mega/transfer_activity.h"
+ #include "mega/node.h"
+ #include "mega/transfer.h"
+@@ -661,4 +662,7 @@
+ {
+     CodeCounter::ScopeTimer pbt(client->performanceStats.transferslotDoio);
++    if (transfer->type == GET)
++        if (const auto* w = client->transferSlotWindow[GET].target<activity::RangeWindow>())
++            activity::observe(client->httpio, w->meter);
+ 
+     if (!fa || (transfer->size && transfer->progresscompleted == transfer->size)

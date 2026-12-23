@@ -2257,6 +2257,14 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Másolja meg az eredeti linket</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 kapcsolat</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 kapcsolat</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

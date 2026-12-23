@@ -511,6 +511,7 @@ int main(int argc, char** argv)
         mega_service::DownloadReconnect monitor;
         auto settings = opts;
         settings.crypterWorkers = 2;
+        settings.trace.connections = std::make_shared<std::atomic_int>(0);
         settings.trace.delivering = std::make_shared<std::atomic_int>(0);
         const auto target = path.parent_path() / "abortstall.bin";
         auto pending = std::async(std::launch::async, [&] {
@@ -522,13 +523,14 @@ int main(int argc, char** argv)
         while ((monitor.payload() < 32768 || *settings.trace.delivering != 2) && steady_clock::now() < deadline)
             std::this_thread::sleep_for(milliseconds(5));
         const auto payload = monitor.payload();
+        const int connected = *settings.trace.connections;
         const int delivering = *settings.trace.delivering;
         const auto begin = steady_clock::now();
         halt.request_stop();
         const auto cancelled = pending.get();
         const auto delay = duration_cast<milliseconds>(steady_clock::now() - begin);
         std::cout << "Cancel two stalled tunnels: " << payload << " bytes, " << delay.count() << " ms" << std::endl;
-        if (delivering != 2 || *settings.trace.delivering || payload != 32768 || cancelled.file.status != Status::cancelled || delay > milliseconds(350) ||
+        if (connected != 2 || *settings.trace.connections || delivering != 2 || *settings.trace.delivering || payload != 32768 || cancelled.file.status != Status::cancelled || delay > milliseconds(350) ||
             monitor.active() || std::filesystem::exists(target)) return 115;
         for (const auto& entry : proxies) {
             const auto stats = entry.statistics->sample();

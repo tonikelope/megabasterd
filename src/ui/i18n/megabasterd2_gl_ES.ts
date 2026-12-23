@@ -2257,6 +2257,14 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
             <translation>Copiar o enlace orixinal</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 conexión</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 conexións</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

@@ -30,6 +30,7 @@ SDK_PATCHES = (
     "0012-general-proxy-protocols",
     "0013-legacy-folder-files",
     "0014-preserve-process-umask",
+    "0015-transfer-activity",
 )
 
 

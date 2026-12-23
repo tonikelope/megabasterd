@@ -1,5 +1,6 @@
 #pragma once
 #include "mega/upload_cancellation.hpp"
+#include "core/slot_budget.hpp"
 #include <algorithm>
 #include <limits>
 #include <map>
@@ -61,17 +62,15 @@ public:
         void retryPendingConnections(bool disconnect, bool includeTransfers) {
             if (group_.active_.size() == 1) api_.retryPendingConnections(disconnect, includeTransfers);
         }
-        void grant(int value) { group_.active_.at(this).grant = value; }
+        void grant(int value) { auto& file = group_.active_.at(this); file.grant = std::clamp(value, 0, file.ceiling); }
         void reconcile(int direction) {
             applyPause();
-            int requested = 0, cap = 20;
-            for (const auto& pair : group_.active_) {
-                const auto& file = pair.second;
-                if (file.grant <= 0) continue;
-                requested = std::max(requested, file.grant);
-                if (file.grant < file.ceiling) cap = std::min(cap, file.grant);
+            // The SDK multiplexes PUT files on shared WS pools. A partial
+            // claim must never throttle every sibling to the smallest grant.
+            int limit = 0;
+            for (const auto& [key, file] : group_.active_) {
+                limit = std::min(core::SlotBudget::maximum, limit + file.grant);
             }
-            const auto limit = std::min(requested, cap);
             if (limit && limit != group_.appliedSlots_) {
                 api_.setMaxConnections(direction, limit);
                 group_.appliedSlots_ = limit;

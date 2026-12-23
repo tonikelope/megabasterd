@@ -2257,6 +2257,14 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Kopioida alkuperäinen linkki</translation>
         </message>
         <message>
+            <source>1 connection</source>
+            <translation>1 yhteys</translation>
+        </message>
+        <message>
+            <source>%1 connections</source>
+            <translation>%1 yhteyttä</translation>
+        </message>
+        <message>
             <source>1 slot</source>
             <translation>1 slot</translation>
         </message>

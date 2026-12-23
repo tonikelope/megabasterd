@@ -244,6 +244,7 @@ private:
         bool reconnectDisplayed = false;
         unsigned traceId = 0;
         std::shared_ptr<std::atomic_int> delivering{};
+        std::shared_ptr<std::atomic_int> connectionMeter{};
         // Only the UI timer updates these. The workers just publish byte counts.
         using Clock = std::chrono::steady_clock;
         std::optional<Clock::time_point> lastActivity;
@@ -285,6 +286,7 @@ private:
         bool removingHistory = false;
         bool historyRemoved = false;
         int proxyCount = 0;
+        int activeConnections = -1;
         qint64 totalBytes = -1;
         QString folderRoot{};
         int folderDepth = 0;
