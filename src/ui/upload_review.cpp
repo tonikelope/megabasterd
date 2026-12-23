@@ -301,7 +301,9 @@ void UploadReview::toggleExpanded(int row)
             children_.insert(i, Prepared::siblings(nodes_, names_, i + 1, node.end));
         QVector<int> added;
         const auto visit = [&](auto& self, int parent) -> void {
-            for (int child : children_.constFind(parent).value()) {
+            const auto siblings = children_.constFind(parent);
+            if (siblings == children_.cend()) return;
+            for (int child : siblings.value()) {
                 added.append(child);
                 if (nodes_.at(child).expanded) self(self, child);
             }
