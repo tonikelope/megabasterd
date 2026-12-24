@@ -14,7 +14,8 @@ public:
     {
         POINT point{};
         GetCursorPos(&point);
-        MONITORINFO screen{sizeof(MONITORINFO)};
+        MONITORINFO screen{};
+        screen.cbSize = sizeof(screen);
         if (!GetMonitorInfoW(MonitorFromPoint(point, MONITOR_DEFAULTTOPRIMARY), &screen)) return;
         const auto& rect = screen.rcWork;
         window_ = CreateWindowExW(WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TRANSPARENT,
