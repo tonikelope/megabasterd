@@ -3211,10 +3211,12 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
     const auto keyId = sql::readText(key.get(), 0);
     key.reset();
     struct Eraser {
-        platform::CredentialId id;
-        ~Eraser() { (void)platform::eraseCredential(id); }
-    } eraser{{platform::CredentialKind::uploadQueue, keyId}};
-    if (!journal.restore().empty() || platform::readCredential(eraser.id).status != platform::CredentialStatus::notFound)
+        platform::CredentialKind kind;
+        std::string key;
+        platform::CredentialId id() const { return {kind, key}; }
+        ~Eraser() { (void)platform::eraseCredential(id()); }
+    } eraser{platform::CredentialKind::uploadQueue, keyId};
+    if (!journal.restore().empty() || platform::readCredential(eraser.id()).status != platform::CredentialStatus::notFound)
         return false;
     journal.append(batch);
     {
@@ -3303,7 +3305,7 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             const auto id = entry->id.toStdString();
             if (!UploadRetries::save(retries, {id, std::chrono::sys_seconds{std::chrono::seconds{100}},
                     persistence::Direction::upload, persistence::Outcome::failed, 0, "folder"}, *entry).inserted) return false;
-            Eraser cleanupKey{{platform::CredentialKind::uploadRetry, retries.uploadVault().keyId}};
+            Eraser cleanupKey{platform::CredentialKind::uploadRetry, retries.uploadVault().keyId};
             auto retryDb = sql::open(fs::path{directory.filePath("large-retry.sqlite").toStdU16String()});
             auto stats = sql::prepare(retryDb.get(), "SELECT sum(length(data)),max(length(data)) FROM retry_blocks");
             if (sqlite3_step(stats.get()) != SQLITE_ROW || sqlite3_column_int64(stats.get(), 0) <= (huge ? 256 : stress ? 32 : 1) * 1024 * 1024 ||
@@ -3751,7 +3753,7 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             return false;
         };
         const auto retryKey = store.uploadVault().keyId;
-        Eraser retryCleanup{{platform::CredentialKind::uploadRetry, retryKey}};
+        Eraser retryCleanup{platform::CredentialKind::uploadRetry, retryKey};
         if (retryKey.empty() || retryKey == keyId || cancelled.isEmpty() || failed.isEmpty()) return false;
         int blobs = 0;
         store.visitUploadData([&](auto, std::span<const std::byte> bytes) {
@@ -3785,15 +3787,15 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             results.dismissFinished(2, 1);
             if (!waitForIdle(results) || results.rowCount() != 2 || store.uploadVault().empty) return false;
         }
-        auto backup = platform::readCredential(retryCleanup.id);
+        auto backup = platform::readCredential(retryCleanup.id());
         if (backup.status != platform::CredentialStatus::success ||
-            platform::eraseCredential(retryCleanup.id) != platform::CredentialStatus::success) return false;
+            platform::eraseCredential(retryCleanup.id()) != platform::CredentialStatus::success) return false;
         {
             TransferController results{testDb};
             if (!waitForIdle(results) || results.rowCount() != 2 || results.retryUploadRecord(cancelled) ||
                 !hasWarning(results) || store.uploadVault().keyId != retryKey) return false;
         }
-        if (platform::writeCredential(retryCleanup.id, backup.secret.bytes()) != platform::CredentialStatus::success)
+        if (platform::writeCredential(retryCleanup.id(), backup.secret.bytes()) != platform::CredentialStatus::success)
             return false;
         {
             TransferController results{testDb};
@@ -3801,7 +3803,7 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
             results.dismissFinished(2, 2);
             if (!waitForIdle(results) || results.rowCount() != 1 || results.history()->rowCount() != 3 ||
                 !store.uploadVault().keyId.empty() ||
-                platform::readCredential(retryCleanup.id).status != platform::CredentialStatus::notFound) return false;
+                platform::readCredential(retryCleanup.id()).status != platform::CredentialStatus::notFound) return false;
         }
         std::cout << "Terminal retries: import, folder, swapped ciphertext, lost key, recovery and cleanup passed\n";
     }
@@ -3899,7 +3901,7 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
     read.reset();
     // Recreate all legacy envelopes with the fixture vault's key. Versions 1 and 2 targeted
     // the saved parent. Version 3 added a relative directory and version 4 added report text.
-    const auto testKey = platform::readCredential(eraser.id);
+    const auto testKey = platform::readCredential(eraser.id());
     if (testKey.secret.bytes().size() != crypto_secretbox_KEYBYTES) return false;
     for (quint32 format : {0x4d425501u, 0x4d425502u, 0x4d425503u, 0x4d425504u, 0x4d425505u, 0x4d425506u}) {
         const auto& job = *items.front();
@@ -3942,12 +3944,12 @@ bool verifyUploadJournal(const QTemporaryDir& directory)
         } catch (const std::exception&) {}
     }
     journal.erase({batch[0]->id, batch[2]->id, batch[3]->id});
-    if (!journal.restore().empty() || platform::readCredential(eraser.id).status != platform::CredentialStatus::notFound)
+    if (!journal.restore().empty() || platform::readCredential(eraser.id()).status != platform::CredentialStatus::notFound)
         return false;
     if (!refusal([&] { continued(2, 103); })) return false;
     auto remains = sql::prepare(db.get(), "SELECT count(*) FROM receipts");
     if (sqlite3_step(remains.get()) != SQLITE_ROW || sqlite3_column_int(remains.get(), 0) != 0 ||
-        platform::readCredential(eraser.id).status != platform::CredentialStatus::notFound) return false;
+        platform::readCredential(eraser.id()).status != platform::CredentialStatus::notFound) return false;
     std::cout << "Encrypted upload journal: folder checkpoints, retries, formats 1-6, rollback, tampering and key cleanup passed\n";
     return true;
 }

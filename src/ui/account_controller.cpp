@@ -527,7 +527,11 @@ void AccountController::createProxyTestFile(core::StopSource stop, core::StopSou
     emit stateChanged();
     // Keep this session reserved until the last probe releases the file. The
     // account shutdown path also requests stop, even without a GUI event loop.
-    pool_.start([this, root = *cloudRoot_, identity = identity_, token = stop.get_token(), release,
+    pool_.start([this,
+#ifndef MB2_DESKTOP_TEST
+                 root = *cloudRoot_, identity = identity_,
+#endif
+                 token = stop.get_token(), release,
                  ready = std::move(ready), done = std::move(done)]() mutable {
         const auto name = QStringLiteral("smart_proxy_test_do_not_remove_") +
                           QUuid::createUuid().toString(QUuid::WithoutBraces);
