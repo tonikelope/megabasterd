@@ -327,7 +327,7 @@ The two removal actions require an idle app and confirmation by typing `MegaBast
 
 - The Windows portable launcher shows the app icon while extracting the runtime and dismisses it when the application draws its first frame.
 - Reopen the current window on a second launch of the same version. A different running build shows an exit prompt. Enable **Settings → General → Show icon in system tray** on supported desktops. Minimize or close to the tray and exit from its menu. Quitting with jobs in progress or on hold shows the download and upload counts. Cancel to leave both queues untouched or confirm to stop work and close after the workers finish.
-- When the app is hidden in the tray, receive a single completion notification after both queues settle. Click the notification to reopen the window. **Exit when all transfers finish successfully** is off by default. It leaves the app open after failures or cancellations, during account checks and while links or dialogs are awaiting review.
+- When the app is hidden in the tray, receive a notification when a queue finishes. Nearby completions share one notification. If any transfer failed, the notification identifies the affected queue. Click the notification to reopen the window. **Exit when all transfers finish successfully** is off by default. It leaves the app open after failures or cancellations, during account checks and while links or dialogs are awaiting review.
 - Open **About → Check for updates** to check manually. A yellow bell signals a new release. Choose **Install and restart** where supported or **Open release** for manual installation. Stop streaming and let pending work finish before restarting. See [updates](getting-started.md#updates).
 
 ### Preferences and diagnostics
