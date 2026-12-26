@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Other users with access to this folder may be able to read partial downloads.</source>
+            <translation>Inni użytkownicy z dostępem do tego folderu mogą mieć możliwość odczytu częściowo pobranych plików.</translation>
+        </message>
+        <message>
+            <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
+            <translation>Gdy korzystasz z konta, upoważnione witryny mogą używać Twojej sesji i limitu transferu MEGA.</translation>
+        </message>
+        <message>
             <source>Delete from MEGA</source>
             <translation>Usuń z MEGA</translation>
         </message>

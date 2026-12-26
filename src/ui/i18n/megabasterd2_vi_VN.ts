@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Other users with access to this folder may be able to read partial downloads.</source>
+            <translation>Người dùng khác có quyền truy cập thư mục này có thể đọc các tệp đang tải dở.</translation>
+        </message>
+        <message>
+            <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
+            <translation>Khi bạn dùng tài khoản, các trang đã được cấp phép có thể dùng phiên và hạn mức MEGA của bạn.</translation>
+        </message>
+        <message>
             <source>Delete from MEGA</source>
             <translation>Xóa khỏi MEGA</translation>
         </message>

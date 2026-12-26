@@ -48,6 +48,7 @@ class DesktopPreferences final : public QObject
     Q_PROPERTY(int parallelUploads READ parallelUploads WRITE setParallelUploads NOTIFY limitsChanged)
     Q_PROPERTY(QString downloadAccount READ downloadAccount WRITE setDownloadAccount NOTIFY downloadAccountChanged)
     Q_PROPERTY(QUrl destination READ destination NOTIFY destinationChanged)
+    Q_PROPERTY(bool sharedDownloadFolder READ sharedDownloadFolder NOTIFY folderAccessChanged)
     Q_PROPERTY(QString temporaryFolderText READ temporaryFolderText NOTIFY temporaryFolderChanged)
     Q_PROPERTY(QUrl temporaryFolderUrl READ temporaryFolderUrl NOTIFY temporaryFolderChanged)
     Q_PROPERTY(QString destinationText READ destinationText NOTIFY destinationChanged)
@@ -206,6 +207,8 @@ public:
     QUrl destination() const { return QUrl::fromLocalFile(destination_); }
     QString destinationText() const;
     const QString& temporaryFolder() const { return temporaryFolder_; }
+    bool sharedDownloadFolder() const { return sharedDownloadFolder_; }
+    Q_INVOKABLE void checkFolderAccess();
     QString temporaryFolderText() const;
     QUrl temporaryFolderUrl() const { return QUrl::fromLocalFile(temporaryFolder_); }
     Q_INVOKABLE bool setTemporaryFolder(const QUrl& folder);
@@ -249,6 +252,7 @@ signals:
     void limitsChanged();
     void destinationChanged();
     void temporaryFolderChanged();
+    void folderAccessChanged();
     void appearanceChanged();
     void zoomChanged();
     void copyNotificationsChanged();
@@ -305,6 +309,7 @@ private:
     QString downloadAccount_;
     QString destination_;
     QString temporaryFolder_;
+    bool sharedDownloadFolder_ = false;
     std::unique_ptr<TranslationPreview> preview_;
     int languageIndex_ = 0;
     int appearance_ = 0;

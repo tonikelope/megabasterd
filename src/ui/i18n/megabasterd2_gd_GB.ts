@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Other users with access to this folder may be able to read partial downloads.</source>
+            <translation>Dh'fhaodadh gun leugh cleachdaichean eile aig a bheil cothrom air a' phasgan seo faidhlichean nach deach a luchdadh a-nuas gu tur.</translation>
+        </message>
+        <message>
+            <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
+            <translation>Ma chleachdas tu cunntas, faodaidh làraichean ùghdarraichte an seisean agus an cuota MEGA agad a chleachdadh.</translation>
+        </message>
+        <message>
             <source>Delete from MEGA</source>
             <translation>Sguab às ann am MEGA</translation>
         </message>

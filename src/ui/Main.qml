@@ -2033,6 +2033,22 @@ ApplicationWindow {
         color: theme.line
     }
 
+    component PrivacyNote: Label {
+        Layout.fillWidth: true
+        Layout.maximumWidth: theme.settingsLaneWidth
+        Layout.minimumWidth: 0
+        Layout.alignment: Qt.AlignLeft
+        padding: 10
+        color: theme.text
+        wrapMode: Text.Wrap
+        textFormat: Text.PlainText
+        background: Rectangle {
+            color: theme.surfaceRaised
+            border.color: theme.controlLine
+            radius: 8
+        }
+    }
+
     component SettingsLine: Rectangle {
         Layout.fillWidth: true
         Layout.topMargin: 6
@@ -3830,6 +3846,17 @@ ApplicationWindow {
                                             onClicked: downloadDirectory.open()
                                         }
                                     }
+                                    PrivacyNote {
+                                        id: folderAccessNote
+                                        objectName: "destinationPrivacyNote"
+                                        readonly property bool custom: window.preferences.temporaryFolderText.length > 0
+                                        readonly property bool inspecting: window.page === 4 && window.settingsSection === 1
+                                        readonly property string currentPath: custom ? window.preferences.temporaryFolderText : window.preferences.destinationText
+                                        onInspectingChanged: if (inspecting) window.preferences.checkFolderAccess()
+                                        onCurrentPathChanged: if (inspecting) window.preferences.checkFolderAccess()
+                                        visible: !custom && window.preferences.sharedDownloadFolder
+                                        text: qsTr("Other users with access to this folder may be able to read partial downloads.")
+                                    }
                                     RowLayout {
                                         Layout.fillWidth: true
                                         Layout.maximumWidth: theme.settingsLaneWidth
@@ -3889,6 +3916,11 @@ ApplicationWindow {
                                         text: qsTr("Choose a writable local folder.")
                                         color: theme.accent
                                     }
+                                    PrivacyNote {
+                                        objectName: "temporaryPrivacyNote"
+                                        visible: folderAccessNote.custom && window.preferences.sharedDownloadFolder
+                                        text: folderAccessNote.text
+                                    }
                                     AppSwitch {
                                         objectName: "trustRecoveryGroup"
                                         colors: theme
@@ -3899,6 +3931,12 @@ ApplicationWindow {
                                         text: qsTr("Allow group access to decrypted partial downloads (trusted groups only)")
                                         checked: window.preferences.trustRecoveryGroup
                                         onToggled: window.preferences.trustRecoveryGroup = checked
+                                    }
+                                    PrivacyNote {
+                                        objectName: "groupPrivacyNote"
+                                        visible: Qt.platform.os !== "windows" && window.preferences.trustRecoveryGroup &&
+                                                 !window.preferences.sharedDownloadFolder
+                                        text: folderAccessNote.text
                                     }
                                     DownloadAccountPicker {
                                         batch: false
@@ -4190,6 +4228,11 @@ ApplicationWindow {
                                         }
                                     }
                                 }
+                                PrivacyNote {
+                                    objectName: "sidPrivacyNote"
+                                    visible: (window.streaming && window.streaming.sidDomains || []).length > 0
+                                    text: qsTr("When you use an account, authorized sites can use your MEGA session and quota.")
+                                }
                             }
                         }
 
@@ -4292,6 +4335,11 @@ ApplicationWindow {
                                         helpText: qsTranslate("AccountPage", "Anyone with a link can access the corresponding file or folder.")
                                         checked: window.preferences.uploadPublicLinks
                                         onToggled: window.preferences.uploadPublicLinks = checked
+                                    }
+                                    PrivacyNote {
+                                        objectName: "publicLinkPrivacyNote"
+                                        visible: window.preferences.uploadPublicLinks
+                                        text: qsTranslate("AccountPage", "Anyone with a link can access the corresponding file or folder.")
                                     }
                                     AppSwitch {
                                         objectName: "uploadPreviews"

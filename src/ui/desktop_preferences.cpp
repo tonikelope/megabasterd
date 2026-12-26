@@ -3,6 +3,9 @@
 #include "smartproxy/proxy_list_import.hpp"
 #include "core/temporary_folder.hpp"
 #include "core/recovery_permissions.hpp"
+#ifndef _WIN32
+#include "mega/volume_staging.hpp"
+#endif
 #include "mail_provider.hpp"
 #include "account_email.hpp"
 #include "link_clipboard.hpp"
@@ -465,6 +468,30 @@ void DesktopPreferences::setUploadMetadata(bool enabled)
     emit uploadMetadataChanged();
 }
 
+
+void DesktopPreferences::checkFolderAccess()
+{
+#ifndef _WIN32
+    const auto selected = temporaryFolder_.isEmpty() ? destination_ : temporaryFolder_;
+    if (sharedDownloadFolder_) {
+        sharedDownloadFolder_ = false;
+        Q_EMIT folderAccessChanged();
+    }
+    // Query only the active location, off the UI thread. Never create a probe file.
+    storage_.start([this, selected] {
+        const std::filesystem::path path(selected.toStdU16String());
+        struct stat info{};
+        if (!path.is_absolute() || ::stat(path.c_str(), &info) || !S_ISDIR(info.st_mode) ||
+            ((info.st_mode & 0050) != 0050 && (info.st_mode & 0005) != 0005) ||
+            !mega_service::staging::syntheticPermissions(path)) return;
+        QMetaObject::invokeMethod(this, [this, selected] {
+            if (selected != (temporaryFolder_.isEmpty() ? destination_ : temporaryFolder_)) return;
+            sharedDownloadFolder_ = true;
+            Q_EMIT folderAccessChanged();
+        }, Qt::QueuedConnection);
+    });
+#endif
+}
 
 QString DesktopPreferences::temporaryFolderText() const { return QDir::toNativeSeparators(temporaryFolder_); }
 

@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Other users with access to this folder may be able to read partial downloads.</source>
+            <translation>Kiti naudotojai, turintys prieigą prie šio aplanko, gali perskaityti iš dalies atsisiųstus failus.</translation>
+        </message>
+        <message>
+            <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
+            <translation>Kai naudojate paskyrą, įgaliotos svetainės gali naudoti jūsų MEGA seansą ir kvotą.</translation>
+        </message>
+        <message>
             <source>Delete from MEGA</source>
             <translation>Pašalinti iš MEGA</translation>
         </message>

@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Other users with access to this folder may be able to read partial downloads.</source>
+            <translation>Andere gebruikers met toegang tot deze map kunnen mogelijk gedeeltelijk gedownloade bestanden lezen.</translation>
+        </message>
+        <message>
+            <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
+            <translation>Als je een account gebruikt, kunnen toegestane sites je MEGA-sessie en je quotum gebruiken.</translation>
+        </message>
+        <message>
             <source>Delete from MEGA</source>
             <translation>Verwijderen uit MEGA</translation>
         </message>

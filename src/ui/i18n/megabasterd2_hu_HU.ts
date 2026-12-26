@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Other users with access to this folder may be able to read partial downloads.</source>
+            <translation>A mappához hozzáférő más felhasználók olvashatják a részben letöltött fájlokat.</translation>
+        </message>
+        <message>
+            <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
+            <translation>Fiók használatakor az engedélyezett webhelyek használhatják a MEGA-munkamenetet és az adatátviteli keretet.</translation>
+        </message>
+        <message>
             <source>Delete from MEGA</source>
             <translation>Törlés a MEGA tárhelyről</translation>
         </message>

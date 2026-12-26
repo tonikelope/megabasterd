@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Other users with access to this folder may be able to read partial downloads.</source>
+            <translation>其他有权访问此文件夹的用户可能可以读取尚未下载完成的文件。</translation>
+        </message>
+        <message>
+            <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
+            <translation>使用账户时，已授权的网站可以使用你的 MEGA 会话和传输配额。</translation>
+        </message>
+        <message>
             <source>Delete from MEGA</source>
             <translation>从 MEGA 删除</translation>
         </message>

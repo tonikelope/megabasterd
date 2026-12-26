@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Other users with access to this folder may be able to read partial downloads.</source>
+            <translation>Άλλοι χρήστες με πρόσβαση σε αυτόν τον φάκελο ενδέχεται να μπορούν να διαβάσουν ημιτελείς λήψεις.</translation>
+        </message>
+        <message>
+            <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
+            <translation>Όταν χρησιμοποιείτε λογαριασμό, οι εξουσιοδοτημένοι ιστότοποι μπορούν να χρησιμοποιούν τη συνεδρία και το όριό σας στο MEGA.</translation>
+        </message>
+        <message>
             <source>Delete from MEGA</source>
             <translation>Διαγραφή από το MEGA</translation>
         </message>

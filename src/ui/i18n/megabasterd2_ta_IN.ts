@@ -1086,6 +1086,14 @@
     <context>
         <name>Main</name>
         <message>
+            <source>Other users with access to this folder may be able to read partial downloads.</source>
+            <translation>இந்தக் கோப்புறையை அணுகக்கூடிய பிற பயனர்கள் பகுதியளவு பதிவிறக்கிய கோப்புகளைப் படிக்கக்கூடும்.</translation>
+        </message>
+        <message>
+            <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
+            <translation>கணக்கைப் பயன்படுத்தும்போது அனுமதிக்கப்பட்ட தளங்கள் உங்கள் MEGA அமர்வையும் ஒதுக்கீட்டையும் பயன்படுத்தலாம்.</translation>
+        </message>
+        <message>
             <source>Delete from MEGA</source>
             <translation>MEGA இலிருந்து நீக்கு</translation>
         </message>
