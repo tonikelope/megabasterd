@@ -421,15 +421,25 @@ void DesktopTray::notifyUpdate(const QString& version)
     tray_->showMessage(tr("MegaBasterd2"), QCoreApplication::translate("AboutDialog", "New version %1").arg(version));
 }
 
-void DesktopTray::transfersFinished(bool quit, bool downloads, bool uploads)
+void DesktopTray::transfersFinished(bool quit, bool downloads, bool uploads, bool downloadFailed, bool uploadFailed)
 {
     if (!window_ || quitting_ || window_->property("closingAfterWork").toBool()) return;
     if (quit) {
         requestExit();
     } else if ((downloads || uploads) && tray_ && tray_->isVisible() && available() &&
                QSystemTrayIcon::supportsMessages()) {
-        const auto message = downloads && uploads ? tr("All transfers have finished.") :
-            downloads ? tr("Downloads have finished.") : tr("Uploads have finished.");
+        QStringList lines;
+        if (downloads && uploads && !downloadFailed && !uploadFailed) {
+            lines << tr("All transfers have finished.");
+        } else {
+            if (downloads) lines << (downloadFailed
+                ? QCoreApplication::translate("mb2::desktop::TransferController", "Download failed")
+                : tr("Downloads have finished."));
+            if (uploads) lines << (uploadFailed
+                ? QCoreApplication::translate("mb2::desktop::TransferController", "Upload failed")
+                : tr("Uploads have finished."));
+        }
+        const auto message = lines.join(QLatin1Char('\n'));
         tray_->showMessage(tr("MegaBasterd2"), message);
     }
 }

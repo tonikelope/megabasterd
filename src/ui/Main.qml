@@ -1151,6 +1151,8 @@ ApplicationWindow {
     // successful, fully idle batch may request application exit.
     Timer {
         id: completion
+        property bool downloadFailed: false
+        property bool uploadFailed: false
         property bool armed: false
         property bool successful: true
         property bool downloads: false
@@ -1172,10 +1174,12 @@ ApplicationWindow {
             actions.drained(down, up, idle, successful)
             // Let the final command start and the webhook finish before auto-exit.
             if (idle && successful && window.preferences.exitAfterTransfers && actions.pending) return
-            if (down) downloads = false
-            if (up) uploads = false
+            const downError = down && downloadFailed
+            const upError = up && uploadFailed
+            if (down) { downloads = false; downloadFailed = false }
+            if (up) { uploads = false; uploadFailed = false }
             if (!idle) {
-                if (notify && (down || up)) window.transferController.transfersFinished(false, down, up)
+                if (notify && (down || up)) window.transferController.transfersFinished(false, down, up, downError, upError)
                 return
             }
             const clean = successful
@@ -1188,7 +1192,7 @@ ApplicationWindow {
                 for (const child of window.Overlay.overlay.children)
                     if (child !== copyNotice && child.visible) { quit = false; break }
             }
-            window.transferController.transfersFinished(quit, notify && down, notify && up)
+            window.transferController.transfersFinished(quit, notify && down, notify && up, downError, upError)
         }
     }
 
@@ -1198,7 +1202,9 @@ ApplicationWindow {
             if (window.preferences.autoMerge && !window.closingAfterWork)
                 window.fileTools.queueMerge(path, receipts, window.preferences.deleteJoinedParts)
         }
-        function onTransfersRecorded(successful, downloads, uploads) {
+        function onTransfersRecorded(successful, downloads, uploads, downloadFailed, uploadFailed) {
+            completion.downloadFailed = completion.downloadFailed || downloadFailed
+            completion.uploadFailed = completion.uploadFailed || uploadFailed
             completion.downloads = completion.downloads || downloads
             completion.uploads = completion.uploads || uploads
             completion.successful = completion.successful && successful

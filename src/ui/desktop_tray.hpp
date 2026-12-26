@@ -31,7 +31,7 @@ public:
     void showWindow();
     void notifyUpdate(const QString& version);
     void requestExit();
-    void transfersFinished(bool quit, bool downloads, bool uploads);
+    void transfersFinished(bool quit, bool downloads, bool uploads, bool downloadFailed, bool uploadFailed);
 
 signals:
     void maximizedChanged(bool maximized);

@@ -228,9 +228,9 @@ signals:
     void shutdownReady();
     void accountNeeded(quint64 identity, QString email);
     void finishedForList(bool upload, const QString& name, const QString& size, int outcome, const QString& labels = {});
-    void transfersRecorded(bool successful, bool downloads, bool uploads);
+    void transfersRecorded(bool successful, bool downloads, bool uploads, bool downloadFailed, bool uploadFailed);
     void partsReady(QString path, QStringList receipts);
-    void transfersFinished(bool quit, bool downloads, bool uploads);
+    void transfersFinished(bool quit, bool downloads, bool uploads, bool downloadFailed, bool uploadFailed);
     void systemPaletteChanged();
 
 private:

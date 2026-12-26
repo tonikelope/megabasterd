@@ -200,7 +200,7 @@ struct TrayTest {
         tray.setEnabled(true);
         if (!icon->isVisible()) return fail(__LINE__);
         host.ignoreExit = false;
-        tray.transfersFinished(true, true, true);
+        tray.transfersFinished(true, true, true, false, false);
         if (!waitVisible(host, false) || host.attempts != 2) return fail(__LINE__);
         std::cout << "System tray available. Menu, minimize, activate, close, message click, cancelled quit, "
                      "disable while hidden, enable and exit after transfers passed.\n";

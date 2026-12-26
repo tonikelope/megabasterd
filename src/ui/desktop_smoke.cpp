@@ -8763,9 +8763,12 @@ int main(int argc, char* argv[])
             preferences.setCopyNotifications(true);
             QList<bool> batch;
             QStringList notifications;
+            QStringList failures;
             QEventLoop loop;
             QObject::connect(&controller, &mb2::desktop::TransferController::transfersFinished, &loop,
-                [&](bool quit, bool downloads, bool uploads) {
+                [&](bool quit, bool downloads, bool uploads, bool downFailed, bool upFailed) {
+                    if (downFailed) failures.append("down");
+                    if (upFailed) failures.append("up");
                     batch.append(quit);
                     if (downloads || uploads) notifications.append(downloads && uploads ? "both" : downloads ? "down" : "up");
                 });
@@ -8808,12 +8811,18 @@ int main(int argc, char* argv[])
             }
             preferences.setExitAfterTransfers(false);
             preferences.setTransferNotifications(true);
-            controller.transfersRecorded(true, true, false);
+            controller.transfersRecorded(true, true, false, false, false);
             settleBatch();
-            controller.transfersRecorded(true, true, false);
-            controller.transfersRecorded(true, false, true);
+            controller.transfersRecorded(true, true, false, false, false);
+            controller.transfersRecorded(true, false, true, false, false);
             settleBatch();
-            if (notifications.mid(4) != QStringList{"down", "both"}) return fail("Queue notices were not coalesced");
+            controller.transfersRecorded(false, true, false, true, false);
+            controller.transfersRecorded(true, true, false, false, false);
+            settleBatch();
+            controller.transfersRecorded(true, true, false, false, false);
+            settleBatch();
+            if (failures != QStringList{"up", "down"}) return fail("Queue failure notices were lost or repeated");
+            if (notifications.mid(4, 2) != QStringList{"down", "both"}) return fail("Queue notices were not coalesced");
             controller.dismissFinished();
             if (!waitForIdle(controller)) return fail("Could not dismiss completion fixtures");
             for (int i = controller.history()->rowCount() - 1; i >= 0; --i) controller.removeHistory(i);

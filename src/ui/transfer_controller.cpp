@@ -3746,14 +3746,17 @@ void TransferController::historyDone(std::vector<persistence::HistoryEntry> entr
     if (!shuttingDown_ && (!entries.empty() || !success) &&
         (entries.empty() || entries.front().fileAction == persistence::FileAction::none)) {
         bool clean = success, downloads = false, uploads = false;
+        bool downloadFailed = false, uploadFailed = false;
         for (const auto& entry : entries) {
             if (entry.outcome != persistence::Outcome::completed) clean = false;
             else if (preferences_) preferences_->automation()->completed(entry.direction == persistence::Direction::upload);
             if (entry.outcome == persistence::Outcome::cancelled) continue;
-            if (entry.direction == persistence::Direction::download) downloads = true;
-            else uploads = true;
+            const bool download = entry.direction == persistence::Direction::download;
+            (download ? downloads : uploads) = true;
+            if (entry.outcome == persistence::Outcome::failed)
+                (download ? downloadFailed : uploadFailed) = true;
         }
-        emit transfersRecorded(clean, downloads, uploads);
+        emit transfersRecorded(clean, downloads, uploads, downloadFailed, uploadFailed);
     }
     history_.add(std::move(entries));
     if (!success) {
