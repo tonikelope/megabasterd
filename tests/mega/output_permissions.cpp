@@ -1,5 +1,6 @@
 #include "mega/download_transport.hpp"
 #include <mega.h>
+#include "mega/linux_staging.hpp"
 
 #include <atomic>
 #include <cstdlib>
@@ -63,6 +64,14 @@ static bool exercise(const fs::path& parent, mode_t expected) {
 }
 
 int main() {
+    // FAT, exFAT, NTFS, NTFS3 and both network filesystem identifiers.
+    struct statfs volume{};
+    for (const auto type : {0x4d44U, 0x2011bab0U, 0x5346544eU, 0x7366746eU, 0xff534d42U, 0xfe534d42U}) {
+        volume.f_type = type;
+        if (!linux_io::needsLocalStage(volume, {})) return 3;
+    }
+    volume.f_type = 0xef53; // ext4
+    if (linux_io::needsLocalStage(volume, {})) return 4;
     auto pattern = (fs::temp_directory_path() / "mb2-publish-XXXXXX").string();
     if (!::mkdtemp(pattern.data())) return 1;
     const fs::path root(pattern);

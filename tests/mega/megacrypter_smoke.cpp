@@ -8,6 +8,8 @@
 #include "smartproxy/proxy_catalog.hpp"
 #include <QCoreApplication>
 #include <QFile>
+#include <QUuid>
+#include <QDir>
 #include <QTemporaryDir>
 #include <iostream>
 #include <cstdlib>
@@ -121,13 +123,69 @@ static bool checkSparseLedger()
     return filled && *filled == later;
 }
 
+// Pass a mounted filesystem as the optional second argument to exercise
+// real cross-volume staging, retry and cleanup without contacting MEGA.
+static bool checkVolume(const QString& root)
+{
+    using namespace mb2;
+    using namespace mb2::mega_service;
+    namespace fs = std::filesystem;
+    QTemporaryDir external(root + "/mb2-volume-XXXXXX");
+    QTemporaryDir local;
+    if (!external.isValid() || !local.isValid()) return false;
+    const auto disk = fs::canonical(fs::path(external.path().toStdU16String()));
+    const auto home = fs::canonical(fs::path(local.path().toStdU16String()));
+    for (const auto& dest : {disk, home}) {
+        for (const auto& temp : {disk, home, fs::path{}}) {
+            const auto target = dest / "result.bin";
+            megacrypter::Checkpoint ledger;
+            const auto job = QUuid::createUuid().toString(QUuid::Id128).toStdString();
+            const auto resume = [&](const fs::path& parent) { return ledger.open(parent, job); };
+            const auto run = [&](bool retry) {
+                auto result = mega_service::detail::publishVerified(target, {}, [&](const fs::path& stage) -> FileResult {
+                    QFile part(stage / "download");
+                    if (retry) {
+                        if (!part.open(QIODevice::ReadOnly) || part.readAll() != "verified") return {Status::sdkError};
+                        return {Status::success, 0, 8};
+                    }
+                    if (!part.open(QIODevice::WriteOnly | QIODevice::NewOnly) || part.write("verified") != 8)
+                        return {Status::sdkError};
+                    return {Status::cancelled};
+                }, resume, &temp);
+                ledger.close();
+                return result.status;
+            };
+            if (run(false) != Status::cancelled || fs::exists(target) ||
+                !megacrypter::Checkpoint::hasData(target, job, temp) || run(true) != Status::success ||
+                !megacrypter::discardPartial(target, job, temp)) return false;
+            QFile file(target);
+            if (!file.open(QIODevice::ReadOnly) || file.readAll() != "verified" || !file.remove()) return false;
+        }
+    }
+    // Keep both directories alive so the filesystem cannot reuse an inode.
+    const auto current = disk / "current";
+    if (!fs::create_directory(current)) return false;
+    const auto swap = [&](const fs::path& stage) -> FileResult {
+        QFile part(stage / "download");
+        if (!part.open(QIODevice::WriteOnly | QIODevice::NewOnly)) return {Status::sdkError};
+        fs::rename(current, disk / "previous");
+        fs::create_directory(current);
+        return {Status::success};
+    };
+    if (mega_service::detail::publishVerified(current / "wrong.bin", {}, swap, {}, &home).status !=
+        Status::unsafeDestination || !fs::remove(current) || !fs::remove(disk / "previous")) return false;
+    return fs::is_empty(disk) && fs::is_empty(home);
+}
+
 int main(int argc, char** argv)
 {
     QCoreApplication app(argc, argv);
+    if (argc == 3 && std::string_view(argv[1]) == "--volume") return checkVolume(app.arguments().at(2)) ? 0 : 1;
     if (argc < 2 || argc != (std::string_view(argv[1]) == "--checkpoint" ? 6 : 33)) return 2;
     using namespace mb2;
     using namespace megacrypter;
     using mega_service::Status;
+    if (std::string_view(argv[1]) != "--checkpoint" && !checkVolume(QDir::tempPath())) return 94;
     if (std::string_view(argv[1]) != "--checkpoint" && !checkSparseLedger()) {
         std::cerr << "Sparse download checkpoint window failed\n";
         return 1;

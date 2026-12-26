@@ -48,10 +48,8 @@
 #include <stdio.h>
 #endif
 
+#include "mega/volume_staging.hpp"
 #ifndef _WIN32
-#ifdef __linux__
-#include "mega/linux_staging.hpp"
-#endif
 #include <sys/stat.h>
 #include <unistd.h>
 #endif
@@ -88,10 +86,11 @@ class PrivateDirectory {
             path_ = fs::path(std::move(candidate));
         }
 #endif
+        if (!path_.empty()) identity_.emplace(path_);
     }
 
     ~PrivateDirectory() {
-        if (!path_.empty()) {
+        if (identity_ && identity_->matches(path_)) {
             std::error_code cleanupError;
             fs::remove_all(path_, cleanupError);
         }
@@ -104,6 +103,7 @@ class PrivateDirectory {
 
   private:
     fs::path path_;
+    std::optional<staging::DirectoryIdentity> identity_;
 };
 
 #ifndef _WIN32
@@ -364,6 +364,8 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
                            const fs::path* temporaryFolder, const detail::ResumeStage& resume = {}) {
     std::optional<PrivateDirectory> temporary;
     auto parent = destination.parent_path();
+    const staging::DirectoryIdentity original(parent);
+    if (!original.valid()) return {Status::unsafeDestination};
     const bool custom = temporaryFolder && !temporaryFolder->empty();
     if (custom) {
         std::error_code ec;
@@ -373,7 +375,7 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
         parent = *temporaryFolder;
     }
 #ifdef __linux__
-    // Bind publication to the same mounted share that we validated at admission.
+    // Bind publication to the same mounted volume that we validated at admission.
     const linux_io::Destination mount(destination.parent_path());
     if (!mount.valid()) return {Status::unsafeDestination};
 #endif
@@ -396,20 +398,24 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
     if (stop.stop_requested()) {
         return stopped(stop);
     }
+    if (!original.matches(destination.parent_path())) return {Status::unsafeDestination};
     const auto stagedPath = stage / "download";
     std::error_code error;
     if (fs::symlink_status(stagedPath, error).type() != fs::file_type::regular || error ||
         fs::file_size(stagedPath, error) != static_cast<std::uintmax_t>(result.bytes) || error) {
         return {Status::sdkError, mega::MegaError::API_EWRITE};
     }
+#ifdef _WIN32
+    if (fs::hard_link_count(stagedPath, error) != 1 || error) return {Status::unsafeDestination};
+#else
+    if (!core::recoveryEntryAllowed(stagedPath, false)) return {Status::unsafeDestination};
+#endif
 #ifdef __linux__
-    if (mount.network()) {
-        if (!core::recoveryEntryAllowed(stagedPath, false))
-            return {Status::unsafeDestination};
+    if (mount.requiresCopy()) {
         if (!mount.matches(destination.parent_path()))
             return {Status::sdkError, mega::MegaError::API_EWRITE};
         // An open directory handle keeps a lazy unmount from redirecting the copy
-        // into the local directory underneath the share.
+        // into the local directory underneath the mount.
         auto published = detail::copyAndPublish(stagedPath, mount.pinned() / destination.filename(), stop, std::move(result));
         if (published.status == Status::success) published.path = destination;
         return published;
@@ -472,10 +478,15 @@ FileResult runFile(std::string_view appKey, std::string_view link,
     if (error) {
         return {Status::sdkError, mega::MegaError::API_EWRITE};
     }
-    const PrivateDirectory cache(tempRoot);
+    const auto cacheParent = detail::checkpointParent(tempRoot);
+    if (cacheParent.empty()) return {Status::temporaryUnavailable};
+    const PrivateDirectory cache(cacheParent);
     if (cache.path().empty()) {
         return {Status::sdkError, mega::MegaError::API_EWRITE};
     }
+#ifndef _WIN32
+    if (!core::recoveryEntryAllowed(cache.path(), true)) return {Status::temporaryUnavailable};
+#endif
     // The pinned SDK opens its anonymous transfer cache on the first download and protects it
     // with a public constant. Its DB paths are children of the supplied base path, so use a
     // private regular file as that base. A null base would make it write in the current directory.
@@ -599,11 +610,7 @@ std::error_code detail::publishByLink(const fs::path& staged, const fs::path& de
 #endif
 
 fs::path detail::checkpointParent(const fs::path& parent) {
-#ifdef __linux__
-    return linux_io::workspace(parent);
-#else
-    return parent;
-#endif
+    return staging::workspace(parent);
 }
 
 bool detail::createPrivateDirectory(const fs::path& path) {
@@ -628,16 +635,14 @@ FileResult detail::copyAndPublish(const fs::path& source, const fs::path& destin
     // of the original workspace decides when to retire the source and receipts.
     if (stop.stop_requested()) return stopped(stop);
     const FileResult writeError{Status::sdkError, mega::MegaError::API_EWRITE};
+    const staging::DirectoryIdentity original(destination.parent_path());
+    if (!original.valid()) return writeError;
     PrivateDirectory temporary(destination.parent_path());
     if (temporary.path().empty()) return writeError;
     const auto staged = temporary.path() / "download";
     std::ifstream input(source, std::ios::binary);
-#if defined(__linux__)
-    // A share may ignore directory modes. Never truncate an entry planted there.
-    linux_io::Output output(staged);
-#else
-    std::ofstream output(staged, std::ios::binary | std::ios::out);
-#endif
+    // Never truncate an existing entry, even on volumes without private directories.
+    staging::Output output(staged);
     if (!input || !output) return writeError;
     constexpr std::streamsize blockSize = 1024 * 1024;
     auto buffer = std::make_unique_for_overwrite<char[]>(blockSize);
@@ -649,7 +654,7 @@ FileResult detail::copyAndPublish(const fs::path& source, const fs::path& destin
     }
     output.close();
     std::error_code ec;
-    if (!output || input.peek() != std::char_traits<char>::eof() || input.bad() ||
+    if (!original.matches(destination.parent_path()) || !output || input.peek() != std::char_traits<char>::eof() || input.bad() ||
         fs::file_size(staged, ec) != static_cast<std::uintmax_t>(result.bytes) || ec) return writeError;
     if (stop.stop_requested()) return stopped(stop);
     if (const auto error = detail::publishWithoutReplacement(staged, destination)) {
