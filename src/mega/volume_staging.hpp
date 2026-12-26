@@ -1,5 +1,6 @@
 #pragma once
 
+#include "core/recovery_permissions.hpp"
 #include <filesystem>
 #include <cstdlib>
 #include <string_view>
@@ -60,7 +61,8 @@ public:
     }
 };
 
-inline fs::path cachePath()
+// Read only for importing existing pre-fix recovery data. Never create it.
+inline fs::path legacyCachePath()
 {
 #ifdef _WIN32
     std::wstring base(32768, L'\0');
@@ -80,52 +82,37 @@ inline fs::path cachePath()
     return {};
 }
 
-inline bool supportsPrivateFiles(const fs::path& path)
+#ifndef _WIN32
+inline bool syntheticPermissions(const fs::path& path)
 {
-#ifdef _WIN32
-    const auto dir = CreateFileW(windowsPath(path).c_str(), FILE_READ_ATTRIBUTES,
-        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING,
-        FILE_FLAG_BACKUP_SEMANTICS, nullptr);
-    if (dir == INVALID_HANDLE_VALUE) return false;
-    DWORD flags = 0;
-    const auto ok = GetVolumeInformationByHandleW(dir, nullptr, 0, nullptr, nullptr, &flags, nullptr, 0);
-    CloseHandle(dir);
-    return ok && (flags & FILE_PERSISTENT_ACLS);
-#elif defined(__APPLE__)
+#if defined(__APPLE__)
     struct statfs volume{};
     if (::statfs(path.c_str(), &volume)) return false;
     const std::string_view type(volume.f_fstypename);
-    return type != "msdos" && type != "exfat" && type != "ntfs" && type != "smbfs" &&
-           !(volume.f_flags & MNT_IGNORE_OWNERSHIP);
+    return type == "msdos" || type == "exfat" || type == "ntfs" || type == "smbfs" ||
+           (volume.f_flags & MNT_IGNORE_OWNERSHIP);
 #elif defined(__linux__)
     struct statfs volume{};
-    return ::statfs(path.c_str(), &volume) == 0 && !linux_io::needsLocalStage(volume, path);
+    return ::statfs(path.c_str(), &volume) == 0 && linux_io::syntheticPermissions(volume, path);
 #else
     (void)path;
-    return true;
+    return false;
 #endif
 }
 
-inline fs::path workspace(const fs::path& parent)
+// A mount-wide mask is not a per-file permission. Still require real
+// directories, regular single-link files and the mount's mapped owner.
+inline bool recoveryEntry(const fs::path& path, bool directory)
 {
-    std::error_code ec;
-    if (!fs::is_directory(parent, ec)) return {};
-    if (supportsPrivateFiles(parent)) return parent;
-    const auto cache = cachePath();
-    if (cache.empty()) return {};
-    fs::create_directories(cache, ec);
-    if (ec) return {};
-    const auto local = fs::canonical(cache, ec);
-    if (ec || !supportsPrivateFiles(local)) return {};
-#ifndef _WIN32
-    struct stat info{};
-    if (::stat(local.c_str(), &info) || info.st_uid != ::geteuid() || (info.st_mode & 0022)) return {};
-#else
-    const auto attrs = GetFileAttributesW(windowsPath(cache).c_str());
-    if (attrs == INVALID_FILE_ATTRIBUTES || (attrs & FILE_ATTRIBUTE_REPARSE_POINT)) return {};
-#endif
-    return local;
+    if (core::recoveryEntryAllowed(path, directory)) return true;
+    struct stat entry{}, parent{};
+    if (::lstat(path.c_str(), &entry) ||
+        (directory ? !S_ISDIR(entry.st_mode) : !S_ISREG(entry.st_mode) || entry.st_nlink != 1))
+        return false;
+    return syntheticPermissions(path) && !::stat(path.parent_path().c_str(), &parent) &&
+           entry.st_dev == parent.st_dev && entry.st_uid == parent.st_uid;
 }
+#endif
 
 #ifdef _WIN32
 class Output {

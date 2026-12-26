@@ -6,6 +6,7 @@
 
 #include <QCryptographicHash>
 #include <QtEndian>
+#include <QTemporaryDir>
 #include <openssl/crypto.h>
 #include <openssl/hmac.h>
 #include <algorithm>
@@ -50,7 +51,7 @@ bool normalEntry(const fs::path& path, bool directory)
     if (flags == INVALID_FILE_ATTRIBUTES || (flags & FILE_ATTRIBUTE_REPARSE_POINT)) return false;
     return directory || (fs::hard_link_count(path, ec) == 1 && !ec);
 #else
-    return core::recoveryEntryAllowed(path, directory);
+    return mega_service::staging::recoveryEntry(path, directory);
 #endif
 }
 
@@ -72,6 +73,51 @@ bool owned(const fs::path& folder, std::string_view id, bool sdk = false)
     return ledger.open(QIODevice::ReadOnly | QIODevice::ExistingOnly) &&
         ledger.read(digestSize) == digest(sdk ? "sdk-receipts-v1" : "mc-receipts-v1", id);
 }
+
+// Pre-fix jobs may have verified chunks in the old cache. Import only
+// recognized files, into the selected volume, before opening the ledger.
+// Interrupted imports leave the original intact for the next retry.
+bool importLegacy(const fs::path& folder, std::string_view id, bool sdk)
+{
+    const auto cache = mega_service::staging::legacyCachePath();
+    if (cache.empty()) return true;
+    const auto previous = location(cache, id);
+    std::error_code ec;
+    if (!fs::exists(fs::symlink_status(previous, ec))) return true;
+    if (!owned(previous, id, sdk)) return false;
+    QTemporaryDir pending(QString::fromStdU16String((folder.parent_path() / ".mb2-import-XXXXXX").u16string()));
+    if (!pending.isValid()) return false;
+    const auto stage = fs::path(pending.path().toStdU16String());
+    if (!normalEntry(stage, true)) return false;
+    const auto data = sdk && fs::symlink_status(previous / "sdk.part", ec).type() != fs::file_type::not_found
+                      ? "sdk.part" : "download";
+    if (sdk && data == std::string_view("sdk.part") && fs::exists(previous / "download", ec)) return false;
+    for (const auto* name : {"chunks", data}) {
+        const auto from = previous / name;
+        if (fs::symlink_status(from, ec).type() == fs::file_type::not_found) continue;
+        if (!normalEntry(from, false)) return false;
+        QFile input(from);
+        if (!input.open(QIODevice::ReadOnly | QIODevice::ExistingOnly)) return false;
+        mega_service::staging::Output output(stage / name);
+        if (!output) return false;
+        const auto size = input.size();
+        qint64 copied = 0;
+        while (copied < size) {
+            const auto block = input.read(1024 * 1024);
+            if (block.isEmpty() || !output.write(block.constData(), static_cast<std::size_t>(block.size())))
+                return false;
+            copied += block.size();
+        }
+        output.close();
+        if (!output || copied != size || input.size() != size) return false;
+    }
+    if (!owned(stage, id, sdk) || mega_service::detail::publishWithoutReplacement(stage, folder)) return false;
+    pending.setAutoRemove(false);
+    if (normalEntry(previous / data, false) && !fs::remove(previous / data, ec)) return true;
+    fs::remove(previous / "chunks", ec);
+    fs::remove(previous, ec);
+    return true;
+}
 } // namespace
 
 bool Checkpoint::safeFile(const fs::path& file) { return normalEntry(file, false); }
@@ -80,17 +126,9 @@ fs::path Checkpoint::open(const fs::path& parent, std::string_view id, bool sdk)
 {
     if (!validId(id)) return {};
     auto folder = location(parent, id);
-    // A previous cached attempt may still own verified blocks even when the
-    // volume has disappeared and its mount point now looks like a local disk.
-    const auto cache = mega_service::staging::cachePath();
-    if (!cache.empty() && cache != parent) {
-        std::error_code ec;
-        const auto previous = location(cache, id);
-        // A symlink or an inaccessible entry is not evidence that the old
-        // checkpoint vanished. Never create a competing copy under a mount.
-        if (previous != folder && fs::symlink_status(previous, ec).type() != fs::file_type::not_found &&
-            !fs::equivalent(cache, parent, ec)) return {};
-    }
+    std::error_code status;
+    if (fs::symlink_status(folder, status).type() == fs::file_type::not_found &&
+        !importLegacy(folder, id, sdk)) return {};
     const auto path = folder / "chunks";
     ledger_.setFileName(path);
     if (mega_service::detail::createPrivateDirectory(folder)) {
@@ -156,26 +194,21 @@ Workspace lookup(const fs::path& destination, std::string_view id, const fs::pat
     std::error_code ec;
     const bool custom = !temporaryFolder.empty();
     if (custom && !core::validTemporaryFolder(temporaryFolder)) return Workspace::unavailable;
-    // Cleanup and retry must not lose local receipts on an offline share.
-    const auto cache = mega_service::staging::cachePath();
-    if (!cache.empty()) {
-        folder = location(cache, id);
+    const auto parent = fs::canonical(custom ? temporaryFolder : destination.parent_path(), ec);
+    if (!ec && (!custom || parent == temporaryFolder)) {
+        folder = location(parent, id);
         if (fs::symlink_status(folder, ec).type() != fs::file_type::not_found) {
             if (owned(folder, id)) return Workspace::owned;
-            // Do not forget the cached job if an offline mount looks empty
-            // and its local recovery permissions have changed.
             return owned(folder, id, true) ? Workspace::sdk : Workspace::unavailable;
         }
+    } else if (custom || ec != std::errc::no_such_file_or_directory) {
+        return Workspace::unavailable;
     }
-    const auto parent = fs::canonical(custom ? temporaryFolder : destination.parent_path(), ec);
-    // Keep a cleanup request if the user has disconnected the temporary drive.
-    if (custom && (ec || parent != temporaryFolder)) return Workspace::unavailable;
-    if (ec) return ec == std::errc::no_such_file_or_directory && fs::is_directory(destination.root_path(), ec)
-        ? Workspace::absent : Workspace::unavailable;
-    const auto workspace = mega_service::detail::checkpointParent(parent);
-    if (workspace.empty()) return Workspace::unavailable;
-    folder = location(workspace, id);
-    if (fs::symlink_status(folder, ec).type() == fs::file_type::not_found) return Workspace::absent;
+    // Older versions may have stored this job on another volume.
+    const auto cache = mega_service::staging::legacyCachePath();
+    if (cache.empty()) return Workspace::absent;
+    folder = location(cache, id);
+    if (!fs::exists(fs::symlink_status(folder, ec))) return Workspace::absent;
     if (owned(folder, id)) return Workspace::owned;
     return owned(folder, id, true) ? Workspace::sdk : Workspace::unavailable;
 }

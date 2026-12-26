@@ -71,6 +71,23 @@ static bool checkRecoveryPermissions()
             !competing.open(parent, id).empty() || !fs::exists(folder / "chunks")) return false;
         if (::chmod(folder.c_str(), 0700) || !discardPartial(destination, id) || fs::exists(folder)) return false;
     }
+    for (bool sdk : {false, true}) {
+        const std::string id(32, sdk ? 'd' : 'e');
+        Checkpoint cached;
+        const auto old = cached.open(cache, id, sdk);
+        if (old.empty() || !cached.record(0, QByteArray(32, 'z'))) return false;
+        cached.close();
+        const auto name = sdk ? "sdk.part" : "download";
+        QFile data(old / name);
+        if (!data.open(QIODevice::NewOnly | QIODevice::WriteOnly) || data.write("partial") != 7) return false;
+        data.close();
+        Checkpoint next;
+        const auto moved = next.open(parent, id, sdk);
+        if (moved.parent_path() != parent || fs::exists(old) || fs::file_size(moved / name) != 7 ||
+            next.receipt(0) != QByteArrayView(QByteArray(32, 'z'))) return false;
+        next.close();
+        if (!discardPartial(destination, id) || fs::exists(moved)) return false;
+    }
     if (oldCache.isNull()) qunsetenv("XDG_CACHE_HOME");
     else qputenv("XDG_CACHE_HOME", oldCache);
 #endif
@@ -140,9 +157,14 @@ static bool checkVolume(const QString& root)
             const auto target = dest / "result.bin";
             megacrypter::Checkpoint ledger;
             const auto job = QUuid::createUuid().toString(QUuid::Id128).toStdString();
-            const auto resume = [&](const fs::path& parent) { return ledger.open(parent, job); };
+            const auto expected = temp.empty() ? dest : temp;
+            const auto resume = [&](const fs::path& parent) {
+                if (parent != expected) return fs::path{};
+                return ledger.open(parent, job);
+            };
             const auto run = [&](bool retry) {
                 auto result = mega_service::detail::publishVerified(target, {}, [&](const fs::path& stage) -> FileResult {
+                    if (stage.parent_path() != expected || !fs::exists(stage / "chunks")) return {Status::sdkError};
                     QFile part(stage / "download");
                     if (retry) {
                         if (!part.open(QIODevice::ReadOnly) || part.readAll() != "verified") return {Status::sdkError};
@@ -162,6 +184,18 @@ static bool checkVolume(const QString& root)
             if (!file.open(QIODevice::ReadOnly) || file.readAll() != "verified" || !file.remove()) return false;
         }
     }
+    // A non-resumable transfer must obey the same location rule. On a
+    // small external test image this file fits once, but not twice.
+    const auto direct = disk / "direct";
+    const auto bytes = qEnvironmentVariableIsSet("MB2_TEST_LARGE_VOLUME") ? 64 * 1024 * 1024 : 4096;
+    auto write = [&](const fs::path& stage) -> FileResult {
+        if (stage.parent_path() != disk) return {Status::invalidInput};
+        QFile file(stage / "download");
+        if (!file.open(QIODevice::NewOnly | QIODevice::WriteOnly) || !file.resize(bytes)) return {Status::sdkError};
+        return {Status::success, 0, bytes};
+    };
+    if (mega_service::detail::publishVerified(direct, {}, write).status != Status::success ||
+        fs::file_size(direct) != static_cast<std::uintmax_t>(bytes) || !fs::remove(direct)) return false;
     // Keep both directories alive so the filesystem cannot reuse an inode.
     const auto current = disk / "current";
     if (!fs::create_directory(current)) return false;

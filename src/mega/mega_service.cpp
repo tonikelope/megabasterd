@@ -379,8 +379,6 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
     const linux_io::Destination mount(destination.parent_path());
     if (!mount.valid()) return {Status::unsafeDestination};
 #endif
-    parent = detail::checkpointParent(parent);
-    if (parent.empty()) return {Status::temporaryUnavailable};
     const auto stage = resume ? resume(parent) : temporary.emplace(parent).path();
     if (stage.empty() && custom) return {Status::temporaryUnavailable};
     if (stage.empty() || stage.parent_path() != parent || stage == destination) {
@@ -389,7 +387,7 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
 #ifndef _WIN32
     // A non-resumable transfer also contains plaintext. mkdtemp can inherit
     // broader ACLs just like a persistent checkpoint on a mounted dataset.
-    if (!resume && !core::recoveryEntryAllowed(stage, true)) return {Status::temporaryUnavailable};
+    if (!resume && !staging::recoveryEntry(stage, true)) return {Status::temporaryUnavailable};
 #endif
     auto result = download(stage);
     if (result.status != Status::success) {
@@ -408,35 +406,35 @@ FileResult stageAndPublish(const fs::path& destination, core::StopToken stop, Do
 #ifdef _WIN32
     if (fs::hard_link_count(stagedPath, error) != 1 || error) return {Status::unsafeDestination};
 #else
-    if (!core::recoveryEntryAllowed(stagedPath, false)) return {Status::unsafeDestination};
+    if (!staging::recoveryEntry(stagedPath, false)) return {Status::unsafeDestination};
 #endif
+    auto target = destination;
 #ifdef __linux__
-    if (mount.requiresCopy()) {
+    if (mount.pinnedVolume()) {
         if (!mount.matches(destination.parent_path()))
             return {Status::sdkError, mega::MegaError::API_EWRITE};
-        // An open directory handle keeps a lazy unmount from redirecting the copy
-        // into the local directory underneath the mount.
-        auto published = detail::copyAndPublish(stagedPath, mount.pinned() / destination.filename(), stop, std::move(result));
-        if (published.status == Status::success) published.path = destination;
-        return published;
+        target = mount.pinned() / destination.filename();
     }
 #endif
+    const auto copyAcrossVolumes = [&] {
+        auto published = detail::copyAndPublish(stagedPath, target, stop, std::move(result));
+        if (published.status == Status::success) published.path = destination;
+        return published;
+    };
 #ifndef _WIN32
-#ifdef __APPLE__
-    // A rename across directories would retain the temporary volume's ACL.
-    if (parent != destination.parent_path())
-        return detail::copyAndPublish(stagedPath, destination, stop, std::move(result));
-#endif
     detail::OutputPermissions permissions;
-    const auto action = prepareOutput(permissions, stagedPath, destination.parent_path());
-    if (action == detail::Publication::error)
-        return {Status::sdkError, mega::MegaError::API_EWRITE};
-    if (action == detail::Publication::copy)
-        return detail::copyAndPublish(stagedPath, destination, stop, std::move(result));
+    // On fixed-mode mounts chmod cannot apply a new mode. Rename the
+    // verified file in place, including between folders on the same drive.
+    if (!staging::syntheticPermissions(stagedPath)) {
+        const auto action = prepareOutput(permissions, stagedPath, target.parent_path());
+        if (action == detail::Publication::error)
+            return {Status::sdkError, mega::MegaError::API_EWRITE};
+        if (action == detail::Publication::copy) return copyAcrossVolumes();
+    }
 #endif
-    if (const auto publishError = detail::publishWithoutReplacement(stagedPath, destination)) {
+    if (const auto publishError = detail::publishWithoutReplacement(stagedPath, target)) {
         if ((custom || parent != destination.parent_path()) && publishError == std::errc::cross_device_link)
-            return detail::copyAndPublish(stagedPath, destination, stop, std::move(result));
+            return copyAcrossVolumes();
         return {publishError == std::errc::file_exists ? Status::unsafeDestination : Status::sdkError,
                 publishError == std::errc::file_exists ? 0 : mega::MegaError::API_EWRITE};
     }
@@ -470,39 +468,24 @@ FileResult runFile(std::string_view appKey, std::string_view link,
     }
 
     std::error_code error;
-    const auto temp = fs::temp_directory_path(error);
-    if (error) {
-        return {Status::sdkError, mega::MegaError::API_EWRITE};
-    }
-    const auto tempRoot = fs::canonical(temp, error);
-    if (error) {
-        return {Status::sdkError, mega::MegaError::API_EWRITE};
-    }
-    const auto cacheParent = detail::checkpointParent(tempRoot);
-    if (cacheParent.empty()) return {Status::temporaryUnavailable};
-    const PrivateDirectory cache(cacheParent);
-    if (cache.path().empty()) {
-        return {Status::sdkError, mega::MegaError::API_EWRITE};
-    }
-#ifndef _WIN32
-    if (!core::recoveryEntryAllowed(cache.path(), true)) return {Status::temporaryUnavailable};
-#endif
-    // The pinned SDK opens its anonymous transfer cache on the first download and protects it
-    // with a public constant. Its DB paths are children of the supplied base path, so use a
-    // private regular file as that base. A null base would make it write in the current directory.
-    const auto sdkBasePath = cache.path() / "sdk-database-disabled";
-    std::ofstream sentinel(sdkBasePath, std::ios::binary);
-    sentinel.close();
-    if (!sentinel || fs::symlink_status(sdkBasePath, error).type() != fs::file_type::regular || error) {
-        return {Status::sdkError, mega::MegaError::API_EWRITE};
-    }
-    if (!localPath) {
-        return runSdkFile(appKey, link, sdkBasePath, {}, stop, deadline, {}, routeProvider, control, connections, bandwidth, grant, playback);
-    }
-
-    return stageAndPublish(*localPath, stop, [&](const fs::path& staging) {
-        return runSdkFile(appKey, link, sdkBasePath, staging / "download", stop, deadline,
-                                std::move(observer), routeProvider, control, connections, bandwidth, grant);
+    // Only metadata probes and playback have no download workspace.
+    const auto base = localPath ? localPath->parent_path() : fs::temp_directory_path(error);
+    if (error) return {Status::sdkError, mega::MegaError::API_EWRITE};
+    // A regular file as SDK database base prevents an anonymous transfer cache.
+    const auto run = [&](const fs::path& folder, const fs::path& output) -> FileResult {
+        const PrivateDirectory cache(folder);
+        if (cache.path().empty()) return {Status::temporaryUnavailable};
+        const auto sdkBasePath = cache.path() / "sdk-database-disabled";
+        staging::Output sentinel(sdkBasePath);
+        if (!sentinel) return {Status::temporaryUnavailable};
+        sentinel.close();
+        if (!sentinel) return {Status::temporaryUnavailable};
+        return runSdkFile(appKey, link, sdkBasePath, output, stop, deadline,
+                          std::move(observer), routeProvider, control, connections, bandwidth, grant, playback);
+    };
+    if (!localPath) return run(base, {});
+    return stageAndPublish(*localPath, stop, [&](const fs::path& stage) {
+        return run(stage, stage / "download");
     }, control.temporaryFolder, control.resume ? control.resume->stage : detail::ResumeStage{});
 }
 
@@ -608,10 +591,6 @@ std::error_code detail::publishByLink(const fs::path& staged, const fs::path& de
     return {};
 }
 #endif
-
-fs::path detail::checkpointParent(const fs::path& parent) {
-    return staging::workspace(parent);
-}
 
 bool detail::createPrivateDirectory(const fs::path& path) {
 #ifdef _WIN32

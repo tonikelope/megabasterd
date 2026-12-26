@@ -13,7 +13,7 @@
 namespace mb2::mega_service::linux_io {
 namespace fs = std::filesystem;
 
-inline bool needsLocalStage(const struct statfs& volume, const fs::path& path)
+inline bool syntheticPermissions(const struct statfs& volume, const fs::path& path)
 {
     const auto type = static_cast<unsigned int>(volume.f_type);
     // CIFS, FAT, exFAT and NTFS can synthesize ownership and modes even
@@ -32,23 +32,23 @@ public:
     {
         struct statfs volume{};
         if (::statfs(parent.c_str(), &volume) != 0) return;
-        if (!needsLocalStage(volume, parent)) {
+        if (!syntheticPermissions(volume, parent)) {
             valid_ = true;
             return;
         }
         fd_ = ::open(parent.c_str(), O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
-        valid_ = fd_ >= 0 && ::fstatfs(fd_, &volume) == 0 && needsLocalStage(volume, pinned());
+        valid_ = fd_ >= 0 && ::fstatfs(fd_, &volume) == 0 && syntheticPermissions(volume, pinned());
     }
     Destination(const Destination&) = delete;
     Destination& operator=(const Destination&) = delete;
     ~Destination() { if (fd_ >= 0) ::close(fd_); }
     bool valid() const { return valid_; }
-    bool requiresCopy() const { return fd_ >= 0; }
+    bool pinnedVolume() const { return fd_ >= 0; }
     fs::path pinned() const { return fs::path("/proc/self/fd") / std::to_string(fd_); }
     bool matches(const fs::path& parent) const
     {
         std::error_code ec;
-        return valid_ && requiresCopy() && fs::equivalent(parent, pinned(), ec) && !ec;
+        return valid_ && pinnedVolume() && fs::equivalent(parent, pinned(), ec) && !ec;
     }
 
 private:
