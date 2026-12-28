@@ -153,7 +153,7 @@
         <name>AccountList</name>
         <message>
             <source>Remove selected accounts from this device?</source>
-            <translation>Rimuovere i conti selezionati da questo dispositivo?</translation>
+            <translation>Rimuovere gli account selezionati da questo dispositivo?</translation>
         </message>
         <message>
             <source>Saved passwords for these accounts will also be removed. Files in MEGA will be kept.</source>
@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Conti di ricerca</translation>
+            <translation>Cerca account</translation>
         </message>
         <message>
             <source>Previous match</source>
