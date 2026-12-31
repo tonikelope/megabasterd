@@ -1106,8 +1106,20 @@
             <translation>Φόρτωση μετάφρασης</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Χρησιμοποιήστε ένα αξιόπιστο αρχείο μετάφρασης μόνο για αυτήν την περίοδο λειτουργίας.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Φορτώστε μόνο αρχεία μετάφρασης που εμπιστεύεστε.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Αποθήκευση τοπικού αντιγράφου για μελλοντικές συνεδρίες</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Αδυναμία αποθήκευσης ή επαναφοράς της μετάφρασης.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Αποθηκεύτηκε για την επόμενη εκκίνηση: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

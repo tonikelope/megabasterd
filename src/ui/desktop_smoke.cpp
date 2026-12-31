@@ -7440,6 +7440,49 @@ int checkDesktopTray(int argc, char** argv);
 
 int main(int argc, char* argv[])
 {
+    if (argc == 4 && std::string_view(argv[1]) == "--translation-profile") {
+        QGuiApplication app(argc, argv);
+        QStandardPaths::setTestModeEnabled(true);
+        const auto args = app.arguments();
+        mb2::desktop::DesktopPreferences preferences{args[2]};
+        auto* current = preferences.previewTranslator();
+        const auto action = args[3];
+        const auto source = QUrl::fromLocalFile(args[2] + ".source.qm");
+        if (action == "empty")
+            return !current && !preferences.translationError() && !preferences.translationKept() ? 0 : 1;
+        if (action == "recover")
+            return !current && preferences.translationError() && !preferences.translationKept() ? 0 : 2;
+        if (action == "preview" || action == "save") {
+            if (!preferences.loadTranslation(source) || preferences.translationKept()) return 3;
+            if (action == "save" && !preferences.keepTranslation(true)) return 4;
+            return 0;
+        }
+        if (!current || !preferences.translationKept() || preferences.translationFile() != source.fileName()) return 5;
+        if (action == "reject")
+            return !preferences.loadTranslation(source) && current == preferences.previewTranslator() &&
+                   preferences.translationKept() ? 0 : 6;
+        if (action == "reset") {
+            preferences.clearTranslation();
+            return !preferences.previewTranslator() && !preferences.translationKept() ? 0 : 7;
+        }
+        if (action == "forget")
+            return preferences.keepTranslation(false) && preferences.previewTranslator() == current ? 0 : 8;
+        if (action == "language") {
+            preferences.setLanguageIndex(1);
+            return !preferences.previewTranslator() && preferences.languageIndex() == 1 ? 0 : 9;
+        }
+        if (action == "override") {
+            auto next = mb2::desktop::TranslationPreview::read(source.toLocalFile());
+            if (!next) return 10;
+            preferences.setPreview(std::move(next));
+            return !preferences.translationKept() && !preferences.savedTranslation().isEmpty() ? 0 : 11;
+        }
+        QTranslator fallback;
+        if (!fallback.load(args[2] + ".fallback.qm") || !app.installTranslator(&fallback) ||
+            !app.installTranslator(current)) return 12;
+        return QCoreApplication::translate("Main", "New download") == action &&
+               QCoreApplication::translate("Main", "Transfers") == "fallback" ? 0 : 13;
+    }
     if (argc == 3 && std::string_view(argv[1]) == "--profile-backup") {
         QGuiApplication app(argc, argv);
         QStandardPaths::setTestModeEnabled(true);

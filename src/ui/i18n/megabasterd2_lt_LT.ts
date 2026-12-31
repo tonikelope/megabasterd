@@ -1106,8 +1106,20 @@
             <translation>Įkelti vertimą</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Naudokite patikimą vertimo failą tik šiam seansui.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Įkelkite tik patikimus vertimo failus.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Išsaugoti vietinę kopiją būsimiems seansams</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Nepavyko įrašyti arba atkurti vertimo.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Išsaugota kitam paleidimui: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

@@ -193,6 +193,7 @@ void snapshotFiles(const QDir& root, QSettings& settings, Snapshot& snapshot) {
     settings.setFallbacksEnabled(false);
     settings.sync();
     for (const auto& key : settings.allKeys()) {
+        if (key.compare(QStringLiteral("desktop/translationCopy"), Qt::CaseInsensitive) == 0) continue;
         const auto value = settings.value(key);
         if (value.typeId() == QMetaType::QByteArray)
             snapshot.preferences.insert(key, QJsonObject{{"bytes", QString::fromLatin1(value.toByteArray().toBase64())}});
@@ -425,8 +426,12 @@ void applyFiles(const Snapshot& before, const Snapshot& after, const QDir& root,
         checkPath(path);
         require(!QFileInfo::exists(path) || QFile::remove(path));
     }
+    // A transferred profile must never authorize external translations.
+    const auto translationKey = QStringLiteral("desktop/translationCopy");
+    const auto localTranslation = settings.value(translationKey);
     settings.clear();
     for (auto it = after.preferences.begin(); it != after.preferences.end(); ++it) {
+        if (it.key().compare(translationKey, Qt::CaseInsensitive) == 0) continue;
         const auto value = it.value();
         if (value.isObject()) {
             require(value.toObject().contains("bytes"));
@@ -435,6 +440,9 @@ void applyFiles(const Snapshot& before, const Snapshot& after, const QDir& root,
             settings.setValue(it.key(), value.toVariant().toStringList());
         } else settings.setValue(it.key(), value.toVariant());
     }
+    // Also cover aliases normalized by QSettings during import.
+    if (localTranslation.isValid()) settings.setValue(translationKey, localTranslation);
+    else settings.remove(translationKey);
     settings.sync();
     require(settings.status() == QSettings::NoError);
 }
@@ -530,6 +538,7 @@ bool selfTest(const QString& fixtures) {
         QDir root(tmp.path());
         QSettings prefs(root.filePath("test.ini"), QSettings::IniFormat);
         prefs.setValue("desktop/zoom", 125);
+        prefs.setValue("desktop/translationCopy", "local-only");
         const QByteArray pass("test-password"), wrong("wrong-password");
         const auto secret = [](const QByteArray& p) {
             return platform::Secret(std::as_bytes(std::span(p.constData(), static_cast<std::size_t>(p.size()))));
@@ -543,6 +552,8 @@ bool selfTest(const QString& fixtures) {
         require(sealed::commit(root.filePath("accounts.ids"), QByteArray("synthetic-profile")));
         Snapshot source;
         snapshotFiles(root, prefs, source);
+        require(!source.preferences.contains("desktop/translationCopy"));
+        source.preferences.insert("desktop/translationCopy", "from-backup");
         const QString key = "proxy:1234567890abcdef1234567890abcdef";
         source.secrets.insert(key, "synthetic-secret");
         require(sealed::commit(request.file, QByteArray::fromBase64(readFile(QDir(fixtures).filePath("profile-v1.mb2backup.b64")))));
@@ -618,6 +629,7 @@ bool selfTest(const QString& fixtures) {
                         imported.secrets.value(prefix + fresh) == "new");
         }
         restore(request, root, prefs, local, false);
+        require(prefs.value("desktop/translationCopy") == "local-only");
         require(!prefs.value("desktop/watchEnabled", false).toBool() &&
                 prefs.value("desktop/watchPath").toString() == "saved-inbox" &&
                 prefs.value("desktop/watchSeconds").toInt() == 45);

@@ -1106,8 +1106,20 @@
             <translation>載入翻譯</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>僅在本次工作階段中使用可信的翻譯檔案。</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>請只載入您信任的翻譯檔。</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>在本機保留副本，供日後啟動時使用</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>無法儲存或還原翻譯。</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>下次啟動時使用的翻譯：%1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

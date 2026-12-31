@@ -1106,8 +1106,20 @@
             <translation>Luchdaich eadar-theangachadh</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Cleachd faidhle eadar-theangachaidh earbsach airson an t-seisein seo a-mhàin.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Na luchdaich ach faidhlichean eadar-theangachaidh anns a bheil earbsa agad.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Cùm lethbhreac ionadail airson seiseanan eile</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Cha ghabh an t-eadar-theangachadh a shàbhaladh no aiseag.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Air a shàbhaladh airson an ath thòiseachaidh: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

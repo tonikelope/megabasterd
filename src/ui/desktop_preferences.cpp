@@ -11,6 +11,8 @@
 #include "link_clipboard.hpp"
 #include "proxy_controller.hpp"
 
+#include <QCryptographicHash>
+#include <QtEndian>
 #include <QJsonObject>
 #include <QJsonDocument>
 #include <QFile>
@@ -126,6 +128,7 @@ DesktopPreferences::DesktopPreferences(QString iniFile, QObject* parent)
     transferNotifications_ = settings->value(QStringLiteral("desktop/transferNotifications"), true).toBool();
     windowMaximized_ = settings->value(QStringLiteral("desktop/maximized"), false).toBool();
     trayEnabled_ = settings->value(QStringLiteral("desktop/tray"), true).toBool();
+    restoreTranslation(settings->value(QStringLiteral("desktop/translationCopy")).toString());
 }
 
 DesktopPreferences::~DesktopPreferences()
@@ -896,20 +899,107 @@ QString DesktopPreferences::matchLanguage(const QStringList& locales)
     return QStringLiteral("en");
 }
 
-std::unique_ptr<TranslationPreview> TranslationPreview::read(const QString& path)
+// Qt 6 qtranslator.cpp (do_load) follows dependency records even for an
+// in-memory QM. Do not let an external catalog load additional files on startup.
+static bool standaloneCatalog(QByteArrayView bytes)
+{
+    constexpr qsizetype magicLength = 16;
+    constexpr unsigned char dependencies = 0x96;
+    qsizetype pos = magicLength;
+    while (pos < bytes.size()) {
+        if (bytes.size() - pos < 5 || static_cast<unsigned char>(bytes[pos]) == dependencies) return false;
+        const auto size = qFromBigEndian<quint32>(bytes.data() + pos + 1);
+        pos += 5;
+        if (size > bytes.size() - pos) return false;
+        pos += size;
+    }
+    return true;
+}
+
+std::unique_ptr<TranslationPreview> TranslationPreview::read(const QString& path, const QByteArray& expectedHash)
 {
     constexpr qint64 limit = 16 * 1024 * 1024;
     QFile file(path);
     const QFileInfo info(file);
-    if (!path.endsWith(".qm", Qt::CaseInsensitive) || !info.isFile() ||
+    if (!path.endsWith(".qm", Qt::CaseInsensitive) || (!expectedHash.isEmpty() && info.isSymLink()) || !info.isFile() ||
         !file.open(QIODevice::ReadOnly) || file.size() <= 0 || file.size() > limit) return {};
     auto preview = std::make_unique<TranslationPreview>();
     preview->data = file.read(limit + 1);
-    if (preview->data.size() > limit || preview->data.size() != file.size() ||
+    if (preview->data.size() > limit || preview->data.size() != file.size() || !standaloneCatalog(preview->data) ||
+        (!expectedHash.isEmpty() && QCryptographicHash::hash(preview->data, QCryptographicHash::Sha256).toHex() != expectedHash) ||
         !preview->translator.load(reinterpret_cast<const uchar*>(preview->data.constData()),
                                   static_cast<int>(preview->data.size())) || preview->translator.isEmpty()) return {};
+    // A partial catalog is useful, but a Qt library or unrelated app catalog is not.
+    static constexpr struct { const char* context; const char* source; } messages[] = {
+#include "translation_keys.inc"
+    };
+    if (std::ranges::none_of(messages, [&](const auto& entry) {
+            return !preview->translator.translate(entry.context, entry.source).isEmpty();
+        })) return {};
     preview->name = info.fileName();
     return preview;
+}
+
+QString DesktopPreferences::translationPath() const
+{
+    if (!iniFile_.isEmpty()) return iniFile_ + QStringLiteral(".translation.qm");
+    const auto root = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    return root.isEmpty() ? QString{} : QDir(root).filePath(QStringLiteral("translation.qm"));
+}
+
+void DesktopPreferences::restoreTranslation(const QString& metadata)
+{
+    if (metadata.isEmpty()) return;
+    // Never follow a saved user path (removable drive, network share, changed file).
+    // Only the local bytes explicitly approved in the preview may be loaded.
+    if (metadata.size() > 64 && metadata.size() <= 64 + 1024) {
+        preview_ = TranslationPreview::read(translationPath(), metadata.left(64).toLatin1());
+        if (preview_) {
+            savedTranslation_ = preview_->name = metadata.mid(64);
+            kept_ = true;
+            return;
+        }
+    }
+    translationError_ = true;
+    openSettings(iniFile_)->remove(QStringLiteral("desktop/translationCopy"));
+}
+
+bool DesktopPreferences::keepTranslation(bool keep)
+{
+    const auto persist = [&] {
+        if (keep && !preview_) return false;
+        if (keep == kept_ && (keep || savedTranslation_.isEmpty())) return true;
+        const auto key = QStringLiteral("desktop/translationCopy");
+        const auto path = translationPath();
+        auto settings = openSettings(iniFile_);
+        if (path.isEmpty() || !settings->isWritable()) return false;
+        if (keep) {
+            const QFileInfo target(path);
+            if (target.isSymLink() || !QDir{}.mkpath(target.absolutePath())) return false;
+            QSaveFile copy(path);
+            if (!copy.open(QIODevice::WriteOnly) || copy.write(preview_->data) != preview_->data.size() ||
+                !copy.commit()) return false;
+            const auto digest = QCryptographicHash::hash(preview_->data, QCryptographicHash::Sha256).toHex();
+            settings->setValue(key, QString::fromLatin1(digest) + preview_->name);
+        } else {
+            settings->remove(key);
+        }
+        settings->sync();
+        if (settings->status() != QSettings::NoError) return false;
+        savedTranslation_ = keep ? preview_->name : QString{};
+        kept_ = keep;
+        if (!keep && QFileInfo::exists(path) && !QFile::remove(path)) return false;
+        return true;
+    };
+    translationError_ = !persist();
+    emit translationStorageChanged();
+    return !translationError_;
+}
+
+void DesktopPreferences::clearTranslation()
+{
+    if (!keepTranslation(false)) return;
+    if (preview_) setPreview(nullptr);
 }
 
 bool DesktopPreferences::loadTranslation(const QUrl& file)
@@ -925,6 +1015,9 @@ void DesktopPreferences::setPreview(std::unique_ptr<TranslationPreview> next)
 {
     if (preview_) QCoreApplication::removeTranslator(&preview_->translator);
     preview_ = std::move(next);
+    kept_ = false;
+    translationError_ = false;
+    emit translationStorageChanged();
     emit languageChanged();
 }
 
@@ -932,6 +1025,7 @@ void DesktopPreferences::setLanguageIndex(int value)
 {
     if (value < 0 || static_cast<std::size_t>(value) >= std::size(languages)) return;
     if (value == languageIndex_) { clearTranslation(); return; }
+    if (!keepTranslation(false)) return;
     if (preview_) {
         QCoreApplication::removeTranslator(&preview_->translator);
         preview_.reset();

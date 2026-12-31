@@ -158,9 +158,16 @@ For keyring, display and dependency problems, see [Linux build and troubleshooti
 
 ## Preview a translation
 
-Open **Settings → General → Load translation** and choose a trusted Qt `.qm` file. The interface updates immediately. **Reset** restores the selected language and leaves the file untouched. An invalid file leaves the current translation in place. The preview lasts for this session only and never changes the saved language.
+Open **Settings → General → Load translation** and choose a trusted Qt `.qm` file. A preview immediately overrides matching messages for this session. Missing messages use the selected built-in language. An invalid selection leaves the current translation in place.
 
-For an editable Qt Linguist catalog, compile it with `lrelease megabasterd2_it_IT.ts -qm preview.qm`. To start with a translation from the command line, close MegaBasterd2 completely, including its tray icon. Launch the desktop executable from a terminal with `megabasterd2 --translation "/absolute/path/preview.qm"` (on Windows use `bin\megabasterd2.exe` in the installed folder). Use only trusted QM files. The preview overrides matching strings for this run. Missing messages use the selected language. Changing language or restarting normally ends the preview. Invalid files supplied on the command line cause startup to fail.
+- Enable **Keep a local copy for future sessions** to save the preview in this application's local data directory. You can move or edit the original without affecting this copy. Load the edited file again and enable the switch to replace the saved copy.
+- Previewing another file leaves the previous copy scheduled for the next launch. Check the filename shown below the switch. Turn off the switch on a saved translation to keep using it just until you exit.
+- **Reset** or choosing a built-in language ends the preview and removes the saved translation. The original file is untouched. Profile exports do not include the translation or permission to activate it.
+- Startup checks the local copy against its saved digest. If it is missing, changed or invalid, the app uses the built-in language and reports the failure in Settings. Load and save a trusted file again to restore it.
+
+Use a standalone QM of at most 16 MiB containing at least one matching application message. These checks cannot guarantee trustworthy wording. Only use files from sources you trust.
+
+For an editable Qt Linguist catalog, compile it with `lrelease megabasterd2_it_IT.ts -qm preview.qm`. To start with a translation from the command line, close MegaBasterd2 completely, including its tray icon. Launch the desktop executable from a terminal with `megabasterd2 --translation "/absolute/path/preview.qm"` (on Windows use `bin\megabasterd2.exe` in the installed folder). Use only trusted QM files. The preview overrides matching strings for this run. Missing messages use the selected language. To keep this preview, enable the same switch in Settings. Invalid files supplied on the command line cause startup to fail.
 
 ## Build on macOS
 

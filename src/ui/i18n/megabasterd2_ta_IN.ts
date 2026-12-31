@@ -1106,8 +1106,20 @@
             <translation>மொழிபெயர்ப்பை ஏற்று</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>இந்த அமர்வுக்கு மட்டும் நம்பகமான மொழிபெயர்ப்புக் கோப்பைப் பயன்படுத்தவும்.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>நம்பகமான மொழிபெயர்ப்புக் கோப்புகளை மட்டும் ஏற்றவும்.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>அடுத்தடுத்த அமர்வுகளுக்கு உள்ளக நகலைச் சேமி</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>மொழிபெயர்ப்பைச் சேமிக்கவோ மீட்டெடுக்கவோ முடியவில்லை.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>அடுத்த முறை தொடங்கும்போது பயன்படுத்தச் சேமித்தது: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

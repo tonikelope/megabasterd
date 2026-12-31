@@ -1106,8 +1106,20 @@
             <translation>Carrega una traducció</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Utilitza un fitxer de traducció de confiança només per a aquesta sessió.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Carrega només fitxers de traducció de confiança.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Desa una còpia local per a les properes sessions</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>No s’ha pogut desar o restaurar la traducció.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Traducció desada per al proper inici: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

@@ -1106,8 +1106,20 @@
             <translation>Läs in översättning</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Använd en betrodd översättningsfil endast under den här sessionen.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Läs bara in översättningsfiler som du litar på.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Spara en lokal kopia för kommande sessioner</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Det går inte att spara eller återställa översättningen.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Sparat till nästa start: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

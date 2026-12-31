@@ -1106,8 +1106,20 @@
             <translation>Charger une traduction</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Utilisez un fichier de traduction fiable pour cette session uniquement.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Chargez uniquement des fichiers de traduction de confiance.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Conserver une copie locale pour les prochaines sessions</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Impossible d’enregistrer ou de restaurer la traduction.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Traduction enregistrée pour le prochain démarrage : %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

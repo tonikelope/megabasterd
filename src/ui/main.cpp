@@ -239,10 +239,8 @@ int main(int argc, char* argv[])
                 application.installTranslator(&translator);
             } else if (startupCheck) return EXIT_FAILURE;
         }
-        if (startupTranslation) {
-            preferences.setPreview(std::move(startupTranslation));
-            application.installTranslator(preferences.previewTranslator());
-        }
+        if (startupTranslation) preferences.setPreview(std::move(startupTranslation));
+        if (auto* external = preferences.previewTranslator()) application.installTranslator(external);
         preferences.diagnostics()->observeProxyTests(proxies);
         transfers.setProxyController(proxies);
         mb2::desktop::AccountController account;
@@ -429,9 +427,12 @@ int main(int argc, char* argv[])
                 preferences.translationFile() != catalog.fileName() || !proxyLabelsMatch() ||
                 !createDownload->property("text").toString().contains(QStringLiteral("Nueva descarga")))
                 return EXIT_FAILURE;
+            auto* keep = root->findChild<QObject*>("keepTranslation");
+            if (!keep || !preferences.keepTranslation(true) || !keep->property("checked").toBool())
+                return EXIT_FAILURE;
             auto* resetTranslation = root->findChild<QObject*>("clearTranslation");
             if (!resetTranslation || !QMetaObject::invokeMethod(resetTranslation, "clicked")) return EXIT_FAILURE;
-            if (preferences.previewTranslator() || createDownload->property("text").toString() != labelBefore ||
+            if (preferences.previewTranslator() || preferences.translationKept() || createDownload->property("text").toString() != labelBefore ||
                 root->property("page").toInt() != 2 || !localizedValuesMatch()) return EXIT_FAILURE;
             const QImage original(QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/megadoctor-frame.png"));
             auto* titleIcon = root->findChild<QObject*>(QStringLiteral("doctorTitleIcon"));

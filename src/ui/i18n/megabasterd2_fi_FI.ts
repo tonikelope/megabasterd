@@ -1106,8 +1106,20 @@
             <translation>Lataa käännös</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Käytä luotettua käännöstiedostoa vain tämän istunnon ajan.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Lataa vain luotettavia käännöstiedostoja.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Tallenna paikallinen kopio tulevia istuntoja varten</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Käännöstä ei voitu tallentaa tai palauttaa.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Tallennettu seuraavaa käynnistystä varten: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

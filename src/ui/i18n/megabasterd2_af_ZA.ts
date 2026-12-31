@@ -1106,8 +1106,20 @@
             <translation>Laai vertaling</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Gebruik slegs vir hierdie sessie ’n vertroude vertaallêer.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Laai net vertaallêers wat jy vertrou.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Hou ’n plaaslike kopie vir toekomstige sessies</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Kan nie die vertaling stoor of herstel nie.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Gestoor vir die volgende keer: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

@@ -1106,8 +1106,20 @@
             <translation>Načíst překlad</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Použijte důvěryhodný soubor překladu jen pro tuto relaci.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Načítejte pouze důvěryhodné soubory s překladem.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Uložit místní kopii pro příští spuštění</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Překlad nelze uložit nebo obnovit.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Uloženo pro příští spuštění: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

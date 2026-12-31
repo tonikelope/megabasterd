@@ -1106,8 +1106,20 @@
             <translation>Carica traduzione</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Usa un file di traduzione attendibile solo per questa sessione.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Carica solo file di traduzione attendibili.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Conserva una copia locale per le prossime sessioni</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Impossibile salvare o ripristinare la traduzione.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Traduzione salvata per il prossimo avvio: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

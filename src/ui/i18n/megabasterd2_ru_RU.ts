@@ -1106,8 +1106,20 @@
             <translation>Загрузить перевод</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Используйте доверенный файл перевода только для этого сеанса.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Загружайте файлы переводов только из надёжных источников.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Сохранить локальную копию для следующих сеансов</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Не удалось сохранить или восстановить перевод.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Перевод для следующего запуска: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

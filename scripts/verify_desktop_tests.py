@@ -13,7 +13,7 @@ REQUIRED = {
     "smartproxy.import", "smartproxy.credentials", "desktop.release", "desktop.dlc",
     "desktop.split.stress", "desktop.tray",
     "core.slot_budget", "smartproxy.sdk_bridge", "megacrypter.protocol",
-    "desktop.smoke", "desktop.i18n.es", "desktop.catalogs", "desktop.streaming",
+    "desktop.smoke", "desktop.i18n.es", "desktop.catalogs", "desktop.translation_profile", "desktop.streaming",
     "desktop.download.waits", "desktop.profile_backup", "desktop.legacy_file",
     "desktop.proxy_list", "desktop.general_proxy",
 }

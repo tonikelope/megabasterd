@@ -1106,8 +1106,20 @@
             <translation>Çeviri yükle</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Yalnızca bu oturum için güvenilir bir çeviri dosyası kullanın.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Yalnızca güvendiğiniz çeviri dosyalarını yükleyin.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Sonraki oturumlar için yerel bir kopya sakla</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Çeviri kaydedilemedi veya geri yüklenemedi.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Sonraki başlatma için kaydedildi: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

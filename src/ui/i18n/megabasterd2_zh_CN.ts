@@ -1106,8 +1106,20 @@
             <translation>加载翻译</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>仅在本次会话中使用可信的翻译文件。</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>请仅加载可信的翻译文件。</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>在本机保存副本，供以后启动时使用</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>无法保存或恢复翻译。</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>下次启动时使用的翻译：%1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

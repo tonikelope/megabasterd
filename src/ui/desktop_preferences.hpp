@@ -22,7 +22,7 @@ struct TranslationPreview {
     QByteArray data;
     QTranslator translator;
     QString name;
-    static std::unique_ptr<TranslationPreview> read(const QString& path);
+    static std::unique_ptr<TranslationPreview> read(const QString& path, const QByteArray& expectedHash = {});
 };
 
 class DesktopPreferences final : public QObject
@@ -35,6 +35,9 @@ class DesktopPreferences final : public QObject
     Q_PROPERTY(QStringList mailProviderNames READ mailProviderNames CONSTANT)
     Q_PROPERTY(int mailProviderIndex READ mailProviderIndex WRITE setMailProviderIndex NOTIFY mailProviderChanged)
     Q_PROPERTY(QStringList languageNames READ languageNames NOTIFY languageChanged)
+    Q_PROPERTY(bool translationKept READ translationKept NOTIFY translationStorageChanged)
+    Q_PROPERTY(QString savedTranslation READ savedTranslation NOTIFY translationStorageChanged)
+    Q_PROPERTY(bool translationError READ translationError NOTIFY translationStorageChanged)
     Q_PROPERTY(QString translationFile READ translationFile NOTIFY languageChanged)
     Q_PROPERTY(int languageIndex READ languageIndex WRITE setLanguageIndex NOTIFY languageChanged)
     Q_PROPERTY(int downloadLimit READ downloadLimit WRITE setDownloadLimit NOTIFY limitsChanged)
@@ -179,7 +182,11 @@ public:
     QTranslator* previewTranslator() const { return preview_ ? &preview_->translator : nullptr; }
     void setPreview(std::unique_ptr<TranslationPreview> next);
     Q_INVOKABLE bool loadTranslation(const QUrl& file);
-    Q_INVOKABLE void clearTranslation() { if (preview_) setPreview(nullptr); }
+    bool translationKept() const { return kept_; }
+    QString savedTranslation() const { return savedTranslation_; }
+    bool translationError() const { return translationError_; }
+    Q_INVOKABLE bool keepTranslation(bool keep);
+    Q_INVOKABLE void clearTranslation();
     int downloadLimit() const { return static_cast<int>(downloads_->bytesPerSecond.load() / 1024); }
     int uploadLimit() const { return static_cast<int>(uploads_->bytesPerSecond.load() / 1024); }
     core::Bandwidth downloadPool() const { return downloads_; }
@@ -228,6 +235,7 @@ public:
 signals:
     void mailProviderChanged();
     void languageChanged();
+    void translationStorageChanged();
     void uploadPreviewsChanged();
     void reloadFoldersChanged();
     void autoFoldersChanged();
@@ -310,6 +318,11 @@ private:
     QString destination_;
     QString temporaryFolder_;
     bool sharedDownloadFolder_ = false;
+    QString translationPath() const;
+    void restoreTranslation(const QString& metadata);
+    QString savedTranslation_;
+    bool translationError_ = false;
+    bool kept_ = false;
     std::unique_ptr<TranslationPreview> preview_;
     int languageIndex_ = 0;
     int appearance_ = 0;

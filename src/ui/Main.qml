@@ -3340,7 +3340,7 @@ ApplicationWindow {
                                                 objectName: "loadTranslation"
                                                 colors: theme
                                                 text: qsTr("Load translation") + " (.qm)"
-                                                helpText: qsTr("Use a trusted translation file for this session only.")
+                                                helpText: qsTr("Only load translation files you trust.")
                                                 onClicked: translationPicker.open()
                                             }
                                             Label {
@@ -3362,13 +3362,31 @@ ApplicationWindow {
                                                 }
                                             }
                                         }
+                                        AppSwitch {
+                                            objectName: "keepTranslation"
+                                            colors: theme
+                                            wrapLabel: true
+                                            Layout.fillWidth: true
+                                            Layout.minimumWidth: 0
+                                            visible: window.preferences.translationFile.length > 0
+                                            text: qsTr("Keep a local copy for future sessions")
+                                            checked: window.preferences.translationKept
+                                            onToggled: {
+                                                translationRow.failed = false
+                                                window.preferences.keepTranslation(checked)
+                                            }
+                                        }
                                         Label {
                                             Layout.fillWidth: true
-                                            visible: translationRow.failed || window.preferences.translationFile.length > 0
+                                            visible: text.length > 0
                                             wrapMode: Text.Wrap
-                                            color: translationRow.failed ? theme.accent : theme.muted
+                                            textFormat: Text.PlainText
+                                            color: translationRow.failed || window.preferences.translationError ? theme.accent : theme.muted
                                             text: translationRow.failed ? qsTr("Cannot load the translation file.") :
-                                                  qsTr("Use a trusted translation file for this session only.")
+                                                  window.preferences.translationError ? qsTr("Cannot save or restore the translation.") :
+                                                  window.preferences.savedTranslation.length > 0
+                                                      ? qsTr("Saved for next launch: %1").arg(window.preferences.savedTranslation)
+                                                      : window.preferences.translationFile.length ? qsTr("Only load translation files you trust.") : ""
                                         }
                                     }
                                     RowLayout {

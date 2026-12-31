@@ -1106,8 +1106,20 @@
             <translation>Tải bản dịch</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Chỉ sử dụng tệp bản dịch đáng tin cậy cho phiên này.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Chỉ nạp các tệp bản dịch mà bạn tin cậy.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Lưu bản sao trên máy cho các phiên sau</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Không thể lưu hoặc khôi phục bản dịch.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Đã lưu cho lần khởi động sau: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

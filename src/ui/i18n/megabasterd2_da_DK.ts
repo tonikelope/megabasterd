@@ -1106,8 +1106,20 @@
             <translation>Indlæs oversættelse</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Brug en betroet oversættelsesfil kun i denne session.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Indlæs kun oversættelsesfiler, du har tillid til.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Gem en lokal kopi til fremtidige sessioner</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Oversættelsen kan ikke gemmes eller gendannes.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Gemt til næste start: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

@@ -14,7 +14,16 @@ function(mb2_crypter_library target)
 endfunction()
 mb2_crypter_library(mb2_megacrypter)
 
+# Every built-in catalog has the same keys (verified by desktop.catalogs).
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(translation_keys "${CMAKE_CURRENT_BINARY_DIR}/translation_keys.inc")
+add_custom_command(OUTPUT "${translation_keys}"
+    COMMAND Python3::Interpreter -I -B "${PROJECT_SOURCE_DIR}/scripts/translation_keys.py"
+            "${CMAKE_CURRENT_SOURCE_DIR}/i18n/megabasterd2_es.ts" "${translation_keys}"
+    DEPENDS "${PROJECT_SOURCE_DIR}/scripts/translation_keys.py" i18n/megabasterd2_es.ts
+    VERBATIM)
 set(desktop_controllers
+    "${translation_keys}"
     misc_network.hpp misc_network.cpp
     account_web.cpp account_web.hpp profile_reset.hpp
     automation.cpp automation.hpp
@@ -95,6 +104,7 @@ else()
 endif()
 
 qt_add_executable(megabasterd2 streaming.cpp streaming.hpp main.cpp release_update.hpp release_update.cpp desktop_tray.cpp desktop_tray.hpp ${desktop_controllers})
+target_include_directories(megabasterd2 PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
 set_target_properties(megabasterd2 PROPERTIES
     AUTOMOC ON
     WIN32_EXECUTABLE ON
@@ -347,6 +357,7 @@ if(BUILD_TESTING)
         target_compile_definitions(mb2_crypter_loopback PRIVATE MB2_MC_LOOPBACK_FIXTURE)
     endif()
     qt_add_executable(mb2_desktop_smoke streaming.cpp streaming.hpp desktop_smoke.cpp ../../tests/desktop/tray.cpp desktop_tray.cpp desktop_tray.hpp ${desktop_controllers})
+    target_include_directories(mb2_desktop_smoke PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_compile_definitions(mb2_desktop_smoke PRIVATE MB2_DESKTOP_TEST=1)
     set_target_properties(mb2_desktop_smoke PROPERTIES AUTOMOC ON MACOSX_BUNDLE OFF)
     mb2_application_target(mb2_desktop_smoke)
@@ -374,6 +385,10 @@ if(BUILD_TESTING)
                 "$<TARGET_FILE:mb2_desktop_smoke>" "${MB2_TEST_OPENSSL}")
             list(APPEND desktop_tests desktop.proxy_list desktop.general_proxy)
         endif()
+        add_test(NAME desktop.translation_profile COMMAND Python3::Interpreter -B
+                 "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/translation_profile.py"
+                 "$<TARGET_FILE:mb2_desktop_smoke>" "$<TARGET_FILE:Qt6::lrelease>")
+        list(APPEND desktop_tests desktop.translation_profile)
         add_test(NAME desktop.catalogs COMMAND Python3::Interpreter -B
                  "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/catalogs.py" --lupdate "$<TARGET_FILE:Qt6::lupdate>")
     endif()

@@ -1106,8 +1106,20 @@
             <translation>Wczytaj tłumaczenie</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Użyj zaufanego pliku tłumaczenia tylko w tej sesji.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Wczytuj tylko zaufane pliki tłumaczeń.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Zachowaj lokalną kopię na kolejne sesje</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Nie można zapisać lub przywrócić tłumaczenia.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Zapisano do użycia przy następnym uruchomieniu: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

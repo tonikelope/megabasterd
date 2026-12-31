@@ -320,7 +320,7 @@ The two removal actions require an idle app and confirmation by typing `MegaBast
 ## Desktop, history and preferences
 
 - The Windows installer preselects the Windows display language when available, even on upgrades. You can change it before installation. Change the app language separately in **Settings → General → Language**. The default follows the system. All 31 languages, including Simplified and Traditional Chinese and both Portuguese variants, can be selected without interrupting transfers. Existing messages keep their original language.
-- Choose **Load translation** to preview a trusted Qt `.qm` file for this session. Missing entries use the selected language. **Reset** ends the preview without deleting the file. Changing languages or restarting also ends it. See [how to compile a translation and use `--translation`](desktop-build.md#preview-a-translation).
+- Choose **Load translation** to preview a trusted Qt `.qm` file. Missing entries use the selected language. Enable **Keep a local copy for future sessions** to save or replace the translation for subsequent launches. Turn it off to use the translation only until you exit. **Reset** or switching languages removes the saved copy and ends the preview. The original file stays intact. See [translation previews, recovery and `--translation`](desktop-build.md#preview-a-translation).
 - In **General**, choose light or dark appearance, adjust **Interface zoom** or toggle **Show confirmation when copying**. Use the standard zoom shortcuts to resize the interface. Press **Ctrl+0** to return to 100%.
 
 ### Startup, tray and updates

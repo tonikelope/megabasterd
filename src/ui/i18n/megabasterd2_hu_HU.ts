@@ -1106,8 +1106,20 @@
             <translation>Fordítás betöltése</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Megbízható fordítási fájl használata csak erre a munkamenetre.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Csak megbízható fordítási fájlokat töltsön be.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Helyi másolat mentése a későbbi munkamenetekhez</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Nem sikerült menteni vagy visszaállítani a fordítást.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>A következő indításhoz mentve: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>

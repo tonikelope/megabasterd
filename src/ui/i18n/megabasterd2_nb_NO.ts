@@ -1106,8 +1106,20 @@
             <translation>Last inn oversettelse</translation>
         </message>
         <message>
-            <source>Use a trusted translation file for this session only.</source>
-            <translation>Bruk en klarert oversettelsesfil bare i denne økten.</translation>
+            <source>Only load translation files you trust.</source>
+            <translation>Last bare inn oversettelsesfiler du stoler på.</translation>
+        </message>
+        <message>
+            <source>Keep a local copy for future sessions</source>
+            <translation>Lagre en lokal kopi til senere økter</translation>
+        </message>
+        <message>
+            <source>Cannot save or restore the translation.</source>
+            <translation>Kan ikke lagre eller gjenopprette oversettelsen.</translation>
+        </message>
+        <message>
+            <source>Saved for next launch: %1</source>
+            <translation>Lagret til neste oppstart: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>
