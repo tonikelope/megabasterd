@@ -1,0 +1,1 @@
+Chinese installer translations from [Inno Setup](https://github.com/jrsoftware/issrc/tree/09c2c0484f1622b2065786fcab5d7f167dc7c86a/Files/Languages), bundled for compilers that do not ship them. See license.txt and the credits in each file.

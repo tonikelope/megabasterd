@@ -4,6 +4,8 @@ AppName=MegaBasterd2
 AppVersion={#ReleaseVersion}
 VersionInfoVersion={#ReleaseVersion}.0
 AppPublisher=tonikelope Solutions S.L.
+AppCopyright=Copyright (C) 2026 tonikelope Solutions S.L.
+VersionInfoCopyright=Copyright (C) 2026 tonikelope Solutions S.L.
 AppPublisherURL=https://github.com/tonikelope/megabasterd
 DefaultDirName={localappdata}\Programs\MegaBasterd2
 DefaultGroupName=MegaBasterd2
@@ -49,6 +51,8 @@ Name: "bg"; MessagesFile: "compiler:Languages\Bulgarian.isl"
 #if FileExists(CompilerPath + "Languages\Catalan.isl")
 Name: "ca"; MessagesFile: "compiler:Languages\Catalan.isl"
 #endif
+Name: "zhCN"; MessagesFile: "languages\ChineseSimplified.isl"
+Name: "zhTW"; MessagesFile: "languages\ChineseTraditional.isl"
 #if FileExists(CompilerPath + "Languages\Corsican.isl")
 Name: "co"; MessagesFile: "compiler:Languages\Corsican.isl"
 #endif
@@ -119,11 +123,7 @@ Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl"
 #endif
 
-[Messages]
-es.WelcomeLabel1=Te damos la bienvenida a MegaBasterd2
-es.WelcomeLabel2=Descargas, subidas y gestión de tus cuentas de MEGA en un solo lugar.%n%nSe instalará la versión {#ReleaseVersion} solo para tu usuario. Se conservarán tus cuentas, tus ajustes y el historial de transferencias.
-en.WelcomeLabel1=Welcome to MegaBasterd2
-en.WelcomeLabel2=Downloads, uploads and your MEGA accounts in one place.%n%nVersion {#ReleaseVersion} will be installed for your user account. Your accounts, settings and transfer history will be preserved.
+#include "messages.iss"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -154,6 +154,7 @@ end;
 
 procedure InitializeWizard;
 begin
+  WizardForm.Caption := WizardForm.Caption + ' {#ReleaseVersion}';
   CenterSpade(WizardForm.WizardBitmapImage);
   CenterSpade(WizardForm.WizardBitmapImage2);
 end;
