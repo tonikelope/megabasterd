@@ -217,16 +217,15 @@ if(MSVC)
 endif()
 
 set(desktop_translation_options)
-if(Qt6_VERSION VERSION_GREATER_EQUAL 6.7)
-    list(APPEND desktop_translation_options SOURCE_TARGETS megabasterd2 NO_GENERATE_PLURALS_TS_FILE)
-endif()
 set(qt_translations_dir "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_TRANSLATIONS}")
 if(Qt6_VERSION VERSION_GREATER_EQUAL 6.9
         AND EXISTS "${qt_translations_dir}/qtbase_es.qm"
         AND EXISTS "${qt_translations_dir}/qtdeclarative_es.qm")
     list(APPEND desktop_translation_options MERGE_QT_TRANSLATIONS QT_TRANSLATION_CATALOGS qtbase qtdeclarative)
 endif()
-qt_add_translations(megabasterd2
+# Compile the reviewed catalogs without registering an in-place lupdate target.
+# A fresh reference is always generated separately from the checked-in files.
+qt_add_lrelease(megabasterd2
     TS_FILES
         i18n/megabasterd2_af_ZA.ts
         i18n/megabasterd2_bg_BG.ts
@@ -258,10 +257,17 @@ qt_add_translations(megabasterd2
         i18n/megabasterd2_vi_VN.ts
         i18n/megabasterd2_zh_CN.ts
         i18n/megabasterd2_zh_TW.ts
-    RESOURCE_PREFIX /i18n
-    LRELEASE_OPTIONS -nounfinished
+    QM_FILES_OUTPUT_VARIABLE desktop_catalogs
+    OPTIONS -nounfinished
     ${desktop_translation_options}
 )
+qt_add_resources(megabasterd2 megabasterd2_translations
+    PREFIX "/i18n" BASE "${CMAKE_CURRENT_BINARY_DIR}" FILES ${desktop_catalogs})
+add_custom_target(update_translations
+    COMMAND Python3::Interpreter -B "${PROJECT_SOURCE_DIR}/tests/desktop/catalogs.py"
+            --lupdate "$<TARGET_FILE:Qt6::lupdate>"
+    COMMENT "Compare the reviewed catalogs with the application sources (read-only)"
+    VERBATIM)
 
 include(GNUInstallDirs)
 # Use the same native FFmpeg build as MegaDoctor, isolated from the SDK and Qt.

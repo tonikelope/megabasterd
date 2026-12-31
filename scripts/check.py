@@ -18,7 +18,7 @@ LAYERS = {
     "full": (),
 }
 PATTERNS = {
-    "ui": r"desktop\.(smoke|i18n\.es|tray|catalogs|profile_backup)",
+    "ui": r"desktop\.(smoke|i18n\.es|tray|catalogs|profile_backup|translation_profile)",
     "uploads": r"desktop\.queue\.native|core\.slot_budget|sdk\.account|persistence\.history",
     "network": (r"(smartproxy|sdk|core|megacrypter)\..*|"
                 r"desktop\.(download\.waits|proxy_list|general_proxy|legacy_file|streaming|dlc|automation|release)"),
@@ -108,7 +108,7 @@ def main():
     if "uploads" in selected:
         required.update(PATTERNS["uploads"].replace("\\", "").split("|"))
     if "ui" in selected:
-        required.update(("desktop.smoke", "desktop.i18n.es", "desktop.tray", "desktop.catalogs", "desktop.profile_backup"))
+        required.update(("desktop.smoke", "desktop.i18n.es", "desktop.tray", "desktop.catalogs", "desktop.translation_profile", "desktop.profile_backup"))
     if "network" in selected:
         required.update(("smartproxy.policy", "sdk.download_ranges", "megacrypter.protocol", "desktop.legacy_file"))
     if required - names:
