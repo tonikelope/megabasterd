@@ -918,12 +918,20 @@
             <translation>Không tin nhắn</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Hộp thư trước</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Hộp thư tiếp theo</translation>
+        </message>
+        <message>
             <source>Previous</source>
-            <translation>Trước đây</translation>
+            <translation>Trang trước</translation>
         </message>
         <message>
             <source>Next</source>
-            <translation>Tiếp theo</translation>
+            <translation>Trang sau</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -2015,8 +2023,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Các nhân viên ủy nhiệm làm việc</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Định hướng</translation>
+            <source>Active routes: %1</source>
+            <translation>Số tuyến đang hoạt động: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

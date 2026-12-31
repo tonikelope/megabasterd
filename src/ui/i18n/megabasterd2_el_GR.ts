@@ -918,12 +918,20 @@
             <translation>Κανένα μήνυμα .</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Προηγούμενο γραμματοκιβώτιο</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Επόμενο γραμματοκιβώτιο</translation>
+        </message>
+        <message>
             <source>Previous</source>
-            <translation>Προηγούμενο</translation>
+            <translation>Προηγούμενη σελίδα</translation>
         </message>
         <message>
             <source>Next</source>
-            <translation>Επόμενο</translation>
+            <translation>Επόμενη σελίδα</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -2015,8 +2023,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Εργαζόμενοι αντιπρόσωποι</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Διαδρομή</translation>
+            <source>Active routes: %1</source>
+            <translation>Ενεργές διαδρομές: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

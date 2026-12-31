@@ -918,6 +918,14 @@
             <translation>Nėra pranešimų.</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Ankstesnė pašto dėžutė</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Kita pašto dėžutė</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Ankstesnis</translation>
         </message>
@@ -2015,8 +2023,8 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Darbiniai pavaduotojai</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Ruterinis maršrutas</translation>
+            <source>Active routes: %1</source>
+            <translation>Aktyvūs maršrutai: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

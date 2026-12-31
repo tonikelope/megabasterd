@@ -918,6 +918,14 @@
             <translation>No hi ha missatges</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Bústia anterior</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Bústia següent</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Anterior</translation>
         </message>
@@ -2015,8 +2023,8 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Proxies de treball</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Rotació</translation>
+            <source>Active routes: %1</source>
+            <translation>Rutes actives: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

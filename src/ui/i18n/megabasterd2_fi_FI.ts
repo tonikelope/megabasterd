@@ -918,12 +918,20 @@
             <translation>Ei viestejä</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Edellinen postilaatikko</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Seuraava postilaatikko</translation>
+        </message>
+        <message>
             <source>Previous</source>
-            <translation>Edellinen</translation>
+            <translation>Edellinen sivu</translation>
         </message>
         <message>
             <source>Next</source>
-            <translation>Seuraava</translation>
+            <translation>Seuraava sivu</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -2015,8 +2023,8 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Työvaltuutetut</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Ohjeet</translation>
+            <source>Active routes: %1</source>
+            <translation>Aktiivisia reittejä: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

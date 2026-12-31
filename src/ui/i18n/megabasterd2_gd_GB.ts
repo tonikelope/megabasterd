@@ -918,12 +918,20 @@
             <translation>Chan eil teachdaireachdan</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Am bogsa-puist roimhe</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>An ath bhogsa-puist</translation>
+        </message>
+        <message>
             <source>Previous</source>
-            <translation>Prìomh</translation>
+            <translation>An duilleag roimhe</translation>
         </message>
         <message>
             <source>Next</source>
-            <translation>An ath</translation>
+            <translation>An ath dhuilleag</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -2015,8 +2023,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Com-pàirtichean obrach</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Rùtadh</translation>
+            <source>Active routes: %1</source>
+            <translation>Slighean gnìomhach: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

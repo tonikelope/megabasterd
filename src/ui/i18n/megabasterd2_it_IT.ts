@@ -918,6 +918,14 @@
             <translation>Nessun messaggio</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Casella di posta precedente</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Casella di posta successiva</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Precedente</translation>
         </message>
@@ -2015,8 +2023,8 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Proxy funzionanti</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Instradamento</translation>
+            <source>Active routes: %1</source>
+            <translation>Percorsi attivi: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

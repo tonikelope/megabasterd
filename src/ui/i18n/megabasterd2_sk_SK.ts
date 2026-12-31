@@ -918,6 +918,14 @@
             <translation>Žiadne správy</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Predchádzajúca schránka</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Ďalšia schránka</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Predchádzajúce</translation>
         </message>
@@ -2015,8 +2023,8 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Pracovné zastúpenie</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Smerovanie</translation>
+            <source>Active routes: %1</source>
+            <translation>Aktívne trasy: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

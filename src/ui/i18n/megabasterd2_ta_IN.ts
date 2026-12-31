@@ -918,12 +918,20 @@
             <translation>செய்திகள் இல்லை</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>முந்தைய அஞ்சல்பெட்டி</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>அடுத்த அஞ்சல்பெட்டி</translation>
+        </message>
+        <message>
             <source>Previous</source>
-            <translation>முந்தைய</translation>
+            <translation>முந்தைய பக்கம்</translation>
         </message>
         <message>
             <source>Next</source>
-            <translation>அடுத்து</translation>
+            <translation>அடுத்த பக்கம்</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -2015,8 +2023,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>பணிபுரியும் பிரதிநிதிகள்</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>வழிகாட்டுதல்</translation>
+            <source>Active routes: %1</source>
+            <translation>பயன்பாட்டில் உள்ள வழித்தடங்கள்: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

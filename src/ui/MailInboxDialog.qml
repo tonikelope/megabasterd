@@ -126,7 +126,7 @@ Dialog {
                     implicitHeight: 34
                     implicitWidth: 36
                     text: "‹"
-                    Accessible.name: qsTr("Previous")
+                    Accessible.name: qsTr("Previous mailbox")
                     enabled: dialog.current > 0
                     onClicked: dialog.changeMailbox(dialog.current - 1)
                 }
@@ -140,7 +140,7 @@ Dialog {
                     implicitHeight: 34
                     implicitWidth: 36
                     text: "›"
-                    Accessible.name: qsTr("Next")
+                    Accessible.name: qsTr("Next mailbox")
                     enabled: dialog.current + 1 < dialog.accounts.length
                     onClicked: dialog.changeMailbox(dialog.current + 1)
                 }

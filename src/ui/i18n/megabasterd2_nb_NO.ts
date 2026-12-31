@@ -918,6 +918,14 @@
             <translation>Ingen meldinger</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Forrige postkasse</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Neste postkasse</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Tidligere</translation>
         </message>
@@ -2015,8 +2023,8 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Arbeidsprofesjoner</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Rutering</translation>
+            <source>Active routes: %1</source>
+            <translation>Aktive ruter: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

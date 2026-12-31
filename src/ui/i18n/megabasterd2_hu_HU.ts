@@ -918,6 +918,14 @@
             <translation>Nincs üzenet.</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Előző postafiók</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Következő postafiók</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Előző</translation>
         </message>
@@ -2015,8 +2023,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Munkahelyettesek</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Útkövetés</translation>
+            <source>Active routes: %1</source>
+            <translation>Aktív útvonalak: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

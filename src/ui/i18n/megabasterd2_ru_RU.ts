@@ -918,6 +918,14 @@
             <translation>Нет сообщений .</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Предыдущий почтовый ящик</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Следующий почтовый ящик</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Предыдущие</translation>
         </message>
@@ -2015,8 +2023,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Рабочие доверенные лица</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Маршрутизация</translation>
+            <source>Active routes: %1</source>
+            <translation>Активные маршруты: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

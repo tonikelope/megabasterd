@@ -918,6 +918,14 @@
             <translation>Keine Nachrichten .</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Vorheriges Postfach</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Nächstes Postfach</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Vorherige</translation>
         </message>
@@ -2015,8 +2023,8 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Arbeitsvertreter</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Weiterleitung</translation>
+            <source>Active routes: %1</source>
+            <translation>Aktive Routen: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

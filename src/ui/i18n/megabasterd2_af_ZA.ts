@@ -918,6 +918,14 @@
             <translation>Geen boodskappe nie</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Vorige posbus</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Volgende posbus</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Vroeër</translation>
         </message>
@@ -2015,8 +2023,8 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Werkende verteenwoordigers</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Roetering</translation>
+            <source>Active routes: %1</source>
+            <translation>Aktiewe roetes: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

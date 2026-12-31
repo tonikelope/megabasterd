@@ -918,12 +918,20 @@
             <translation>Mesaj yok .</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Önceki posta kutusu</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Sonraki posta kutusu</translation>
+        </message>
+        <message>
             <source>Previous</source>
-            <translation>Önceki</translation>
+            <translation>Önceki sayfa</translation>
         </message>
         <message>
             <source>Next</source>
-            <translation>Sonraki .</translation>
+            <translation>Sonraki sayfa</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -2015,8 +2023,8 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Çalışma vekilleri</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Yönlendirme</translation>
+            <source>Active routes: %1</source>
+            <translation>Etkin yollar: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

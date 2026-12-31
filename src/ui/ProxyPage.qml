@@ -1084,7 +1084,7 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
             text: qsTr("Working proxies") + " " + page.proxies.verifiedCount + " / " + entries.count
-                + (page.proxies.routedCount ? "   /   " + qsTr("Routing") + " " + page.proxies.routedCount : "")
+                + (page.proxies.routedCount ? "   /   " + qsTr("Active routes: %1").arg(page.proxies.routedCount) : "")
             wrapMode: Text.Wrap
             color: page.colors.muted
         }

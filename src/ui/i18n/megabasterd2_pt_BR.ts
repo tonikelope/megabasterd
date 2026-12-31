@@ -918,6 +918,14 @@
             <translation>Sem mensagens</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Caixa de e-mail anterior</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Próxima caixa de e-mail</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Anterior</translation>
         </message>
@@ -2015,8 +2023,8 @@ Para usar o MegaBasterd2, você deve cumprir os Termos de Serviço do MEGA.</tra
             <translation>Proxy de trabalho</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Roteamento</translation>
+            <source>Active routes: %1</source>
+            <translation>Rotas ativas: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

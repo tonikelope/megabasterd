@@ -918,6 +918,14 @@
             <translation>Inga meddelanden</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Föregående postlåda</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Nästa postlåda</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Tidigare</translation>
         </message>
@@ -2015,8 +2023,8 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Arbetande proxy</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Ruten</translation>
+            <source>Active routes: %1</source>
+            <translation>Aktiva anslutningsvägar: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

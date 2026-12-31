@@ -918,6 +918,14 @@
             <translation>Geen berichten .</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>Vorig postvak</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>Volgend postvak</translation>
+        </message>
+        <message>
             <source>Previous</source>
             <translation>Eerder</translation>
         </message>
@@ -2015,8 +2023,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Werkende proxy's</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>Routering</translation>
+            <source>Active routes: %1</source>
+            <translation>Actieve routes: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>

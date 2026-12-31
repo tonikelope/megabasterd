@@ -918,12 +918,20 @@
             <translation>沒有訊息</translation>
         </message>
         <message>
+            <source>Previous mailbox</source>
+            <translation>上一個信箱</translation>
+        </message>
+        <message>
+            <source>Next mailbox</source>
+            <translation>下一個信箱</translation>
+        </message>
+        <message>
             <source>Previous</source>
-            <translation>上一個</translation>
+            <translation>上一頁</translation>
         </message>
         <message>
             <source>Next</source>
-            <translation>下一個</translation>
+            <translation>下一頁</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -2015,8 +2023,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>可用代理伺服器</translation>
         </message>
         <message>
-            <source>Routing</source>
-            <translation>路由</translation>
+            <source>Active routes: %1</source>
+            <translation>使用中的路徑：%1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>
