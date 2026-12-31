@@ -7438,6 +7438,8 @@ int checkDesktopTray(int argc, char** argv);
 
 #include "../../tests/desktop/split_stress.hpp"
 
+#include "../../tests/desktop/layout.hpp"
+
 int main(int argc, char* argv[])
 {
     if (argc == 4 && std::string_view(argv[1]) == "--translation-profile") {
@@ -7526,6 +7528,10 @@ int main(int argc, char* argv[])
         return dlc_test::verify() ? EXIT_SUCCESS : EXIT_FAILURE;
     }
     const QGuiApplication application{argc, argv};
+    if (argc == 5 && application.arguments().at(1) == "--layout") {
+        const auto args = application.arguments();
+        return mb2::desktop::layout::capture(args[2], args[3], args[4]) ? EXIT_SUCCESS : EXIT_FAILURE;
+    }
     if (argc == 7 && application.arguments().at(1) == "--general-proxy") {
         using namespace mb2::desktop;
         namespace service = mb2::mega_service;
