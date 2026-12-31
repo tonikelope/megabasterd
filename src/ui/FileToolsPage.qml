@@ -69,6 +69,10 @@ ScrollView {
         SectionTitle {
             Layout.alignment: Qt.AlignHCenter
             Layout.maximumWidth: form.width
+            fontSizeMode: Text.HorizontalFit
+            minimumPixelSize: 19
+            wrapMode: Text.WordWrap
+            maximumLineCount: 2
             symbol: "scissors"
             color: dialog.colors.text
             text: qsTranslate("QueueView", "Split and merge files")
@@ -180,6 +184,7 @@ ScrollView {
                 colors: dialog.colors
                 symbol: "folder"
                 text: qsTr("Output folder")
+                fitLabel: true
                 onClicked: folderPicker.open()
             }
             Label {

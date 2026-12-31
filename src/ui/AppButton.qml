@@ -21,6 +21,9 @@ Button {
     property bool primary: false
     property bool updateNotice: false
     property bool navigation: false
+    property bool fitLabel: navigation
+    topPadding: fitLabel ? 2 : padding
+    bottomPadding: fitLabel ? 2 : padding
     property bool selected: false
 
     hoverEnabled: true
@@ -52,6 +55,11 @@ Button {
         }
         horizontalAlignment: control.navigation ? Text.AlignLeft : Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
+        // Long localized actions can use a second line within the same button.
+        fontSizeMode: control.fitLabel ? Text.Fit : Text.FixedSize
+        minimumPixelSize: 12
+        maximumLineCount: control.fitLabel ? 2 : 1
+        wrapMode: control.fitLabel ? Text.WordWrap : Text.NoWrap
         elide: Text.ElideRight
     }
 

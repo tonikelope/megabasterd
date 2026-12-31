@@ -26,6 +26,8 @@ ComboBox {
         textFormat: Text.PlainText
         font.family: control.textFamily(control.displayText)
         font.pixelSize: control.font.pixelSize
+        fontSizeMode: Text.HorizontalFit
+        minimumPixelSize: 12
         color: control.colors.text
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight

@@ -2391,6 +2391,7 @@ ApplicationWindow {
 
                 component SettingsTab: AppButton {
                     id: tabButton
+                    fitLabel: true
                     required property string iconName
                     colors: theme
                     Layout.fillWidth: true
@@ -2489,7 +2490,7 @@ ApplicationWindow {
             ColumnLayout {
                 id: transferPage
                 spacing: 10
-                readonly property int actionWidth: Math.min(width < 560 ? 174 : 265,
+                readonly property int actionWidth: Math.min(width < 560 ? 204 : 265,
                     Math.ceil(Math.max(pauseControl.implicitWidth, newDownload.implicitWidth, transferList.uploadButtonWidth)))
 
                 RowLayout {
@@ -2510,6 +2511,7 @@ ApplicationWindow {
                         readonly property var queue: window.accountController.uploadQueue
                         readonly property bool up: transferTabs.currentIndex === 1
                         id: pauseControl
+                        fitLabel: true
                         Layout.preferredWidth: transferPage.actionWidth
                         objectName: up ? "pauseAllUploads" : "pauseAllDownloads"
                         text: up ? (queue.suspended ? qsTr("Resume uploads") : qsTr("Pause uploads"))
@@ -2706,6 +2708,7 @@ ApplicationWindow {
                     Item { Layout.fillWidth: true; visible: window.preferences.detectedCount > 0 || downloadEditor.visible }
                     AppButton {
                         id: newDownload
+                        fitLabel: true
                         Layout.preferredWidth: transferPage.actionWidth
                         objectName: "newDownload"
                         colors: theme
@@ -4275,6 +4278,7 @@ ApplicationWindow {
                                     SettingsLine {}
                                     AppButton {
                                         objectName: "allocationExclusions"
+                                        fitLabel: true
                                         helpText: qsTranslate("ImportAccountsDialog", "One account per line")
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0

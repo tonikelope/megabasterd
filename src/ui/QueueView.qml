@@ -562,6 +562,7 @@ ColumnLayout {
         Item { Layout.fillWidth: true }
         AppButton {
             id: newUpload
+            fitLabel: true
             Layout.preferredWidth: view.actionWidth
             objectName: "chooseUploadFiles"
             colors: view.colors

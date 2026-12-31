@@ -164,7 +164,12 @@ ScrollView {
                                     }
                                 }
                                 GridLayout {
-                                    readonly property bool compact: row.width < 228 + testButton.implicitWidth + store.implicitWidth
+                                    // Reserve the actual translated placeholder, both buttons, the
+                                    // picker and padding before keeping everything on one line.
+                                    TextMetrics { id: hint; font: editor.font; text: editor.placeholderText }
+                                    readonly property bool compact: row.width < Math.max(228, hint.advanceWidth + editor.leftPadding
+                                        + editor.rightPadding + eye.implicitWidth + 3 * columnSpacing + 6)
+                                        + testButton.implicitWidth + store.implicitWidth
                                     Layout.fillWidth: true
                                     Layout.minimumWidth: 0
                                     columns: compact ? 2 : 3
@@ -205,8 +210,7 @@ ScrollView {
                                             objectName: "automationTest" + row.eventId
                                             colors: view.colors
                                             implicitHeight: 42
-                                            implicitWidth: Math.max(90, metrics.advanceWidth(text) + 32)
-                                            FontMetrics { id: metrics; font: testButton.font }
+                                            implicitWidth: Math.max(90, Math.ceil(implicitContentWidth) + 32)
                                             text: qsTr("Test")
                                             enabled: row.valid
                                             onClicked: {
@@ -220,7 +224,7 @@ ScrollView {
                                             objectName: "automationSave" + row.eventId
                                             colors: view.colors
                                             implicitHeight: 42
-                                            implicitWidth: Math.max(104, metrics.advanceWidth(text) + 32)
+                                            implicitWidth: Math.max(104, Math.ceil(implicitContentWidth) + 32)
                                             primary: row.dirty
                                             text: qsTranslate("CommonActions", "Save")
                                             enabled: row.dirty && (row.valid || (!toggle.checked && !editor.text.trim().length))

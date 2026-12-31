@@ -46,6 +46,7 @@ inline bool capture(const QString& main, const QString& catalog, const QString& 
     TransferController transfers{path / "history.sqlite"};
     ProxyController proxies{path / "proxies.sqlite"};
     DesktopPreferences preferences{directory.filePath("preferences.ini")};
+    preferences.setTrayAvailable(true);
     AccountController account;
     AccountBook book{account, directory.filePath("accounts.ids")};
     FileTools files;
