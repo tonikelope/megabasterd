@@ -751,7 +751,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
                 color: view.colors.text
-                text: qsTr("Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.")
+                text: qsTr("Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.")
             }
             Flow {
                 Layout.fillWidth: true

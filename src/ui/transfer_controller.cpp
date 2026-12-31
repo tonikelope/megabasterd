@@ -3450,7 +3450,7 @@ void TransferController::changeHistory(std::string id)
             pendingHistoryRemovals_.erase(id);
             finishHistoryRemoval(id, saved);
             if (!saved || !cleaned) {
-                historyMessage_ = saved ? tr("List updated. Cleanup will resume on the next start.")
+                historyMessage_ = saved ? tr("List updated. Cleanup will resume the next time you start the app.")
                                         : tr("Some recent transfers could not be saved to history.");
                 emit historyMessageChanged();
             }
@@ -3527,7 +3527,7 @@ void TransferController::dismissResult(int row)
             QMetaObject::invokeMethod(this, [this, saved, cleaned] {
                 --storageTasks_;
                 if (!saved) setMessage(tr("The list was cleared only for this session."));
-                else if (!cleaned) setMessage(tr("List updated. Cleanup will resume on the next start."));
+                else if (!cleaned) setMessage(tr("List updated. Cleanup will resume the next time you start the app."));
                 emit queueChanged();
                 signalIfIdle();
             }, Qt::QueuedConnection);
@@ -3571,7 +3571,7 @@ void TransferController::dismissFinished(int filter, int outcome)
             QMetaObject::invokeMethod(this, [this, saved, cleaned] {
                 --storageTasks_;
                 if (!saved) setMessage(tr("The list was cleared only for this session."));
-                else if (!cleaned) setMessage(tr("List updated. Cleanup will resume on the next start."));
+                else if (!cleaned) setMessage(tr("List updated. Cleanup will resume the next time you start the app."));
                 emit queueChanged();
                 signalIfIdle();
             }, Qt::QueuedConnection);

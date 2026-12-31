@@ -114,7 +114,7 @@
             <translation>Bus pašalinti tik šiame įrenginyje pasibaigę MEGA seansai. Paskyros, slaptažodžiai ir podėlis liks.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Atnaujina vietą, failus ir nuorodas naudodama MEGA seansą arba importuotą slaptažodį.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Kitas rezultatas</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Pažymėta %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Laisva pažymėtose</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Pažymėkite paskyras bendriems veiksmams. Spustelėkite el. pašto adresą, kad pamatytumėte failus.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Atvykimo vieta</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Kiekvienam įkėlimui parinkti paskyrą, kurioje pakanka vietos.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Naudokite išsaugotą slaptažodį</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Naudokite išsaugotą slaptažodį tik tuo atveju, jei šis adresas ir slaptažodis taip pat priklauso jūsų pašto dėžutėje.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Siunčia GET užklausą nurodytu URL be paskyrų ar failų duomenų.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Kiekviena komanda vykdoma ne dažniau kaip kartą per 2 minutes. „Išbandyti“ ją paleidžia iš karto.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Įveskite slaptažodį, kad galite iš dalies pakeisti profilį</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>Tikrinamas įgaliotasis serveris...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Tiesioginis ryšys</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Visi</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Atšaukti</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Įdėkite tekstą, kuriame yra "MEGA" arba "MegaCrypter" nuorodos. Kiekvienam vaizdo įrašui pateikiamas žaidėjo nuorodas. Numeruoti .part failai automatiškai jungti.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Transliacija</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Kita</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 nuorodos</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Paslėpkite nuorodas arba tekstą, kuriame yra MEGA arba MegaCrypter nuorodos</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>VYKSTA BANDYMAS (išsamesnius rezultatus rasite derinimo žurnale)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>ATŠAUKIAMA...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Atsitiktinai pasirinkti iš vienodo prioriteto tarpinių serverių</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Po kiekvieno sėkmingo bloko sukeltas</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Paruošta įkelti</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Atšaukti skaidymą? Palikti ar pašalinti užbaigtas ir nebaigtas dalis? Originalas liks.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Dalys nebus sukurtos. Sumažinkite dalies dydį.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Ištrinti originalus po skaidymo, o kitus failus sėkmingai įkėlus</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation> / Atnaujinti nuotolinių sąrašų įkrovimą</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>Nepasiekiamų sąrašų skaičius – %1. Paskutiniai galiojantys įrašai išsaugoti.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Pasirinkite vietinį paskirties aplanką.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Sąrašas atnaujintas. Valymas bus tęsiamas kitą kartą paleidus programą.</translation>
         </message>
         <message>

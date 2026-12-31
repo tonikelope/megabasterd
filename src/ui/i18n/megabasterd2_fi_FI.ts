@@ -114,7 +114,7 @@
             <translation>Vain tämän laitteen vanhentuneet MEGA-istunnot poistetaan. Tilit, salasanat ja välimuisti säilyvät.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Päivittää tilan, tiedostot ja linkit MEGA-istunnon tai tuodun salasanan avulla.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Seuraava osuma</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Valittu %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Valituissa vapaana</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Valitse tilit ryhmätoimintoja varten. Näet tiedostot napsauttamalla sähköpostiosoitetta.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Kohte</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Valitse jokaista lähetystä varten tili, jolla on tarpeeksi tilaa.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Käytä tallennettu salasana</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Käytä tallennettu salasana vain, jos tämä osoite ja salasana kuuluvat myös postilaatikkoon.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Lähettää osoitteeseen GET-pyynnön lisäämättä tili- tai tiedostotietoja.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Kukin komento suoritetaan enintään kerran 2 minuutissa. Testaa suorittaa sen heti.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Kirjoita salasana uudelleen profiilin muokkaamiseksi</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>Testataan välityspalvelinta...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Suora yhteys</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Kaikki</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Peru lupa</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Liitä teksti, joka sisältää MEGA- tai MegaCrypter-linkkejä. Jokaisella videolla on pelaajan linkki. Numeroituja .part-tiedostoja liitetään automaattisesti.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Suoratoisto</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Muut</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 yhteyksiä</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Liimataan linkit tai teksti, joka sisältää MEGA tai MegaCrypter linkkiä</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>TESTI KÄYNNISSÄ (tarkemmat tulokset näkyvät virheenkorjauslokissa)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>PERUUTETAAN...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Valitse satunnaisesti samanarvoisista välityspalvelimista</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Käänny jokaisen onnistuneen blokin jälkeen</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Valmis lähetettäväksi</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Perutaanko jakaminen? Säilytä tai poista valmiit ja keskeneräiset osat. Alkuperäinen säilyy.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Osia ei luoda. Pienennä osan kokoa.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Poista alkuperäiset jakamisen jälkeen ja muut tiedostot onnistuneen lähetyksen jälkeen</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation> / Uudistaminen etäluetteloiden lataamiseen</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>%1 luetteloa ei ole käytettävissä. Viimeiset kelvolliset merkinnät säilytettiin.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Valitse paikallinen kohteen kansio.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Luettelo päivitetty. Siivous jatkuu seuraavalla käynnistyskerralla.</translation>
         </message>
         <message>

@@ -114,7 +114,7 @@
             <translation>Só serão removidas as sessões expiradas do MEGA neste dispositivo. As contas, as palavras-passe e a cache serão mantidas.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Atualiza o espaço, os ficheiros e as ligações com a sessão do MEGA ou a palavra-passe importada.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Resultado seguinte</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Marcadas %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Livre na seleção</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Marque as contas para ações em grupo. Clique no endereço de email para ver os ficheiros.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Destino</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Escolhe uma conta com espaço suficiente para cada envio.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Use a senha guardada</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Só use a senha guardada se este endereço e senha também pertencerem à sua caixa de correio.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Envia um pedido GET para o URL sem incluir dados de contas ou ficheiros.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Cada comando é executado no máximo uma vez a cada 2 minutos. «Testar» executa-o imediatamente.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Digite a senha novamente para editar o perfil</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>A testar o proxy...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Ligação direta</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Todos</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Revogar</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Colocar texto contendo links MEGA ou MegaCrypter. Cada vídeo recebe um link para o reproductor. Os arquivos .part numerados são conectados automaticamente.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Transmissão</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Outros</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 ligações</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Colher links ou texto que contenham links MEGA ou MegaCrypter</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>TESTE EM CURSO (consulte o registo de depuração para ver resultados mais detalhados)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>A CANCELAR...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
             <translation>Escolher aleatoriamente entre proxies com a mesma prioridade</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Rotar após cada bloco bem sucedido</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
             <translation>Pronto para enviar</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Cancelar a divisão? Guardar ou eliminar as partes completas e incompletas? O original será mantido.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
             <translation>Não serão criadas partes. Reduza o tamanho de cada parte.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Apagar os originais após a divisão e os restantes ficheiros após o envio com sucesso</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
             <translation> / Actualizar para carregar listas remotas</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>%1 listas indisponíveis. Foram mantidas as últimas entradas válidas.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ Para utilizar o MegaBasterd2 tem de cumprir os Termos de Serviço do MEGA.</tran
             <translation>Escolha uma pasta de destino local.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Lista atualizada. A limpeza continuará no próximo arranque.</translation>
         </message>
         <message>

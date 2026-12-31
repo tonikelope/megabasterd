@@ -681,7 +681,7 @@ struct AccountTest {
             const auto status = queue.roleNames().key("transferStatus");
             if (queue.dispatchable(queue.pending_[0], now) || queue.dispatchable(queue.pending_[1], now) ||
                 queue.dispatchable(queue.pending_[2], now) || queue.waits_.active(drive, now) ||
-                !queue.data(queue.index(0), status).toString().startsWith("Descarga directa de MEGA agotada.") ||
+                !queue.data(queue.index(0), status).toString().startsWith(mb2::desktop::TransferController::tr("Direct MEGA download quota reached. Retry at %1.").section("%1", 0, 0)) ||
                 !queue.data(queue.index(1), status).toString().contains("Demasiadas solicitudes") ||
                 !capture()) return false;
             queue.suspendAll(true);
@@ -9264,7 +9264,7 @@ int main(int argc, char* argv[])
                     QCoreApplication::processEvents();
                     auto* probeTitle = probeDialog->findChild<QObject*>("generalProxyTestTitle");
                     auto* probeBar = probeDialog->findChild<QObject*>("generalProxyBar");
-                    if (!probeTitle || probeTitle->property("text").toString() != QStringLiteral("Testeando proxy...") ||
+                    if (!probeTitle || probeTitle->property("text").toString() != QCoreApplication::translate("Main", "Testing proxy…") ||
                         !probeBar || !probeBar->property("indeterminate").toBool() ||
                         !QMetaObject::invokeMethod(probeDialog, "reject"))
                         return fail("Missing translated general proxy test progress or cancel");
@@ -11539,7 +11539,7 @@ int main(int argc, char* argv[])
                 auto* test = window->findChild<QQuickItem*>("testProxyList");
                 auto* blocked = window->findChild<QQuickItem*>("testBlockedProxies");
                 if (!testPanel || !test || !blocked || !testPanel->isAncestorOf(test) || !testPanel->isAncestorOf(blocked) ||
-                    test->property("text").toString() != "TEST") return fail("Proxy test controls are not grouped");
+                    test->property("text").toString() != QCoreApplication::translate("AutomationPage", "Test")) return fail("Proxy test controls are not grouped");
                 auto* feedEditor = window->findChild<QQuickItem*>("editProxySources");
                 if (!feedEditor || testPanel->mapToScene({}).x() <= feedEditor->mapToScene({}).x() + feedEditor->width())
                     return fail("Proxy test panel is not to the right of the list controls");
@@ -11849,7 +11849,7 @@ int main(int argc, char* argv[])
                         settle();
                         auto* quota = window->findChild<QQuickItem*>("proxyQuotaNotice");
                         const bool ok = quota && quota->isVisible() &&
-                            quota->property("text").toString().startsWith("Descarga directa de MEGA agotada.") &&
+                            quota->property("text").toString().startsWith(mb2::desktop::TransferController::tr("Direct MEGA download quota reached. Retry at %1.").section("%1", 0, 0)) &&
                             quota->property("text").toString().contains(controller.publicQuotaTime()) &&
                             quickWindow->grabWindow().save(output.filePath(QStringLiteral("quota-spanish.png")));
                         window->setProperty("page", 0);
@@ -14060,9 +14060,9 @@ int main(int argc, char* argv[])
                 progress->property("horizontalAlignment").toInt() != Qt::AlignHCenter)
                 return fail("Missing centered yellow SmartProxy progress label");
             if (!runTest || !proxies.cancellingTest() || runTest->property("enabled").toBool() ||
-                !runTest->property("text").toString().endsWith("..."))
+                runTest->property("text").toString() != QCoreApplication::translate("ProxyPage", "Cancelling…"))
                 return fail("SmartProxy cancellation status or button lock missing");
-            if (!waitForIdle(proxies) || title->property("color").value<QColor>() == QColor("#ffda52") || proxies.cancellingTest() || runTest->property("text") != "TEST" ||
+            if (!waitForIdle(proxies) || title->property("color").value<QColor>() == QColor("#ffda52") || proxies.cancellingTest() || runTest->property("text") != QCoreApplication::translate("AutomationPage", "Test") ||
                 !proxies.canEdit() || proxies.blockedCount())
                 return fail("Cancelled probe affected ranking");
             proxies.testList(2);

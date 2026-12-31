@@ -1515,7 +1515,7 @@ ApplicationWindow {
                     font.family: window.font.family
                     font.pixelSize: 16
                     background: null
-                    placeholderText: qsTr("Paste links or text containing MEGA or MegaCrypter links")
+                    placeholderText: qsTr("Paste MEGA or MegaCrypter links, or text containing them")
                     property var extracted: []
                     readonly property int detected: extracted.length
                     readonly property var permissions: window.streaming && window.streaming.sidDomains || []
@@ -2711,7 +2711,7 @@ ApplicationWindow {
                         colors: theme
                         primary: true
                         text: "+  " + qsTr("New download")
-                        helpText: qsTr("Paste links or text containing MEGA or MegaCrypter links") + " (Ctrl+L)"
+                        helpText: qsTr("Paste MEGA or MegaCrypter links, or text containing them") + " (Ctrl+L)"
                         onClicked: window.openDownload()
                     }
                 }
@@ -3604,13 +3604,13 @@ ApplicationWindow {
                                                 Layout.fillWidth: true
                                                 Layout.minimumWidth: 0
                                                 colors: theme
-                                                text: qsTr("ALL")
+                                                text: qsTr("All")
                                                 enabled: generalProxy.configured
                                                 checked: enabled && generalProxy.every
                                                 onToggled: generalProxy.every = checked
                                             }
                                             Repeater {
-                                                model: [qsTr("Downloads"), qsTr("Uploads"), "MegaDoctor", qsTr("Streaming"), qsTr("Misc")]
+                                                model: [qsTr("Downloads"), qsTr("Uploads"), "MegaDoctor", qsTr("Streaming"), qsTr("Other services")]
                                                 delegate: AppSwitch {
                                                     required property int index
                                                     required property string modelData
@@ -3714,7 +3714,7 @@ ApplicationWindow {
                                                 spacing: 14
                                                 Label {
                                                     objectName: "generalProxyTestTitle"
-                                                    text: qsTr("Testing proxy...")
+                                                    text: qsTr("Testing proxy…")
                                                     color: theme.text
                                                     font.bold: true
                                                     wrapMode: Text.Wrap
@@ -4456,7 +4456,7 @@ ApplicationWindow {
                 SectionTitle { proxyScope: 4; symbol: "play"; text: qsTr("Streaming"); color: theme.text; Layout.fillWidth: true }
                 Label {
                     Layout.fillWidth: true; color: theme.muted; wrapMode: Text.Wrap
-                    text: qsTr("Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.")
+                    text: qsTr("Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.")
                 }
                 AppTextScroll {
                     objectName: "streamingLinkScroll"

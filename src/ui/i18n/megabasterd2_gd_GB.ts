@@ -114,7 +114,7 @@
             <translation>Cha tèid a thoirt air falbh ach seiseanan MEGA a dh’fhalbh an ùine orra air an uidheam seo. Thèid cunntasan, faclan-faire is tasgadan a ghlèidheadh.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Ùraichidh seo an t-àite, na faidhlichean is na ceanglaichean leis an t-seisean MEGA no leis an fhacal-fhaire ion-phortaichte.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>An ath thoradh</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Comharraichte %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Àite saor san taghadh</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Cuir cromag ri cunntasan airson gnìomhan còmhla. Briog air an t-seòladh puist-d gus na faidhlichean fhaicinn.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Ceann-uidhe</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Tagh cunntas le àite gu leòr airson gach luchdaidh suas.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Cleachd facal-faire glèidhte</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Chan fheum thu am facal-faire a chaidh a shàbhaladh ach ma tha an seòladh agus am facal-fala seo cuideachd a 'toirt a-steach do bhosca puist.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Cuiridh seo iarrtas GET dhan URL agad gun dàta chunntasan no fhaidhlichean a chur ris.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Ruithidh gach àithne aon turas gach 2 mhionaid air a’ char as trice. Ruithidh “Feuch” i sa bhad.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Cuir am facal-faire a-steach a-rithist gus am pròifil a dheasachadh</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>A’ dèanamh deuchainn air a’ phrogsaidh...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Ceangal dìreach</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Na h-uile</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Cùl-ghairm</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Cuir teacsa a tha a 'toirt a-steach ceanglaichean MEGA no MegaCrypter. Tha ceangal cluicheadair aig gach bhidio. Bidh faidhlichean .part air an àireamh a cheangal gu fèin-ghluasadach.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Sruthadh</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Eile</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 ceanglaichean</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Cuir ceanglaichean no teacsa a tha a 'toirt a-steach ceanglaichean MEGA no MegaCrypter</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>DEUCHAINN A’ DOL AIR ADHART (faic log an dì-bhugachaidh airson toraidhean nas mionaidiche)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>A’ SGUR DHA...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Tagh air thuaiream am measg nam progsaidhean leis an aon phrìomhachas</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Roth às deidh gach bloc soirbheachail</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Deiseil airson luchdadh suas</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Sguir dhen roinneadh? Cum no sguab às na pàirtean slàna is neo-choileanta. Thèid am faidhle tùsail a chumail.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Cha dèanar pàirtean. Lùghdaich meud gach pàirt.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Sguab às na tùs-fhaidhlichean às dèidh an roinneadh agus na faidhlichean eile às dèidh an luchdadh suas gu soirbheachail</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation> / Ùrachadh airson liostaichean iomallach a luchdachadh</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>Chan eil %1 liosta ri fhaighinn. Chaidh na h-innteartan dligheach mu dheireadh a chumail.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Tagh clàr ceann-uidhe ionadail.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Chaidh an liosta ùrachadh. Leanaidh an glanadh air aig an ath thòiseachadh.</translation>
         </message>
         <message>

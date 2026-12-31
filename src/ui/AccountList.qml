@@ -25,7 +25,7 @@ Pane {
     readonly property int scopeSize: selection.length || matches.count
     readonly property string spaceLabel: selection.length ? qsTr("Free space in selection")
         : searchAccounts.text.trim().length ? qsTr("Free space") : qsTr("Total free space")
-    readonly property string markedShort: qsTr("Marked %1").arg(selection.length)
+    readonly property string markedShort: qsTr("Selected: %1").arg(selection.length)
     readonly property string markedCount: markedShort + " / " + matches.count
     function scopedAccounts() {
         return selection.length ? selection : matches.model.map(item => item.session)
@@ -71,7 +71,7 @@ Pane {
         horizontalAlignment: Text.AlignRight
     }
     readonly property string cacheHelp: qsTr("Showing saved data. File actions connect to MEGA and check the selection first.")
-    readonly property string markHelp: qsTr("Check accounts for group actions. Click an email address to view its files.")
+    readonly property string markHelp: qsTr("Select accounts for bulk actions. Click an email address to view the files in that account.")
     property var marked: new Set()
     readonly property var selection: matches.model.filter(item => marked.has(item.session)).map(item => item.session)
     readonly property bool removable: selection.length > 0 && selection.every(s =>

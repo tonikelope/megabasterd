@@ -114,7 +114,7 @@
             <translation>Буде видалено лише прострочені сеанси MEGA на цьому пристрої. Облікові записи, паролі й кеш збережуться.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Оновлює дані про місце, файли й посилання за допомогою сеансу MEGA або імпортованого пароля.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Наступний збіг</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Позначено %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Вільно у вибраних</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Позначте облікові записи для групових дій. Натисніть адресу ел. пошти, щоб побачити файли.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Места призначення</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Для кожного вивантаження вибрати обліковий запис із достатнім обсягом вільного місця.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Використовуйте збережений пароль</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Використовуйте збережений пароль тільки в тому випадку, якщо цей адрес і пароль також належать до вашої поштової скриньки.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Надсилає запит GET на вказану URL-адресу без додавання даних облікових записів і файлів.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Кожна команда виконується щонайбільше раз на 2 хвилини. «Перевірити» запускає її негайно.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Знову введіть пароль для редагування профілю</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>Перевірка проксі...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Пряме підключення</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Усі</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Відкликати</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Вставте текст, що містить посилання MEGA або MegaCrypter. Кожен відео отримує посилання. Номеризовані файли .part автоматично приєднаються.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Трансляція</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Інше</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 посилання</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Вставте посилання або текст, що містить посилання MEGA або MegaCrypter</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>ТРИВАЄ ПЕРЕВІРКА (докладні результати дивіться в журналі налагодження)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>СКАСУВАННЯ...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Випадковий вибір серед проксі з однаковим пріоритетом</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Перейдіть після кожного успішного блоку</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Готово до надсилання</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Скасувати поділ? Зберегти чи видалити готові й неповні частини? Оригінал залишиться.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Частини не буде створено. Зменште розмір частини.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Видаляти оригінали після поділу, а інші файли після успішного вивантаження</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation> / Обновлення для завантаження віддалених списку</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>Недоступних списків: %1. Останні дійсні записи збережено.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Виберіть локальну папку місця призначення.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Список оновлено. Очищення продовжиться під час наступного запуску.</translation>
         </message>
         <message>

@@ -114,7 +114,7 @@
             <translation>Будут удалены только истёкшие сеансы MEGA на этом устройстве. Учётные записи, пароли и кэш сохранятся.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Обновляет данные о месте, файлах и ссылках, используя сеанс MEGA или импортированный пароль.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Следующее совпадение</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Отмечено %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Свободно в выбранных</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Отметьте аккаунты для групповых действий. Нажмите на адрес почты, чтобы увидеть файлы.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Направление</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Для каждой загрузки выбрать учётную запись с достаточным объёмом свободного места.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Используйте сохраненный пароль</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Используйте сохраненный пароль только в том случае, если этот адрес и пароль также относятся к вашей почтовой коробке.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Отправляет запрос GET на указанный URL без добавления данных аккаунтов и файлов.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Каждая команда запускается не чаще раза в 2 минуты. «Проверить» запускает её сразу.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Введите пароль для редактирования профиля</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>Проверка прокси...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Прямое подключение</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Все</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Отозвать</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Вставьте текст, содержащий ссылки на MEGA или MegaCrypter. Каждое видео получает ссылку. Номерные файлы .part автоматически соединяются.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Трансляция</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Прочее</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 ссылки</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Вставить ссылки или текст, содержащий MEGA или MegaCrypter ссылок</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>ИДЁТ ПРОВЕРКА (подробные результаты доступны в журнале отладки)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>ОТМЕНА...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Случайный выбор среди прокси с одинаковым приоритетом</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Переключиться после каждого успешного блока</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Готово к отправке</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Отменить разделение? Сохранить или удалить готовые и неполные части? Оригинал останется без изменений.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Файл не будет разделён. Уменьшите размер частей.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Удалять оригиналы после разбиения, а остальные файлы после успешной отправки</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation> / Обновление для загрузки удаленных списков</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>Недоступно списков: %1. Последние действительные записи сохранены.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Выберите локальную целевую папку.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Список обновлён. Очистка продолжится при следующем запуске.</translation>
         </message>
         <message>

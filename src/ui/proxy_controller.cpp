@@ -494,7 +494,7 @@ void ProxyController::refresh(bool foreground)
         smartproxy::ProxyCatalog catalog(path);
         const auto stale = refreshFeeds(settings, catalog, stop);
         if (!stop.stop_requested()) settings.save(sourceFile(path));
-        return Snapshot{lock, catalog.entries(), stale ? tr("%1 unavailable lists. Kept the last valid entries.").arg(stale)
+        return Snapshot{lock, catalog.entries(), stale ? tr("Unavailable lists: %1. The last valid entries were kept.").arg(stale)
                                                         : tr("Proxy lists updated.")};
     }, tr("Could not update the proxy lists."), foreground);
 }
@@ -619,7 +619,7 @@ void ProxyController::configure(const QString& text, int minutes, int seconds, i
         }
         const auto stale = append && urls.isEmpty() ? 0 : refreshFeeds(settings, catalog, stop);
         if (!stop.stop_requested()) settings.save(sourceFile(path));
-        return Snapshot{lock, catalog.entries(), stale ? tr("%1 unavailable lists. Kept the last valid entries.").arg(stale)
+        return Snapshot{lock, catalog.entries(), stale ? tr("Unavailable lists: %1. The last valid entries were kept.").arg(stale)
             : tr("%1 sources / %2 added / %3 skipped").arg(urls.size()).arg(report.saved)
                 .arg(report.skipped + report.credentialsUnavailable)};
     }, tr("Could not update the proxy lists."));
@@ -1240,7 +1240,7 @@ void ProxyController::schedule(std::function<Snapshot(core::StopToken)> task, QS
                         if (!token.stop_requested()) {
                             updated.save(sourceFile(path_));
                             result->options = std::move(updated);
-                            if (stale) result->message = tr("%1 unavailable lists. Kept the last valid entries.").arg(stale);
+                            if (stale) result->message = tr("Unavailable lists: %1. The last valid entries were kept.").arg(stale);
                         }
                     } catch (const std::exception&) {
                         result->message = tr("Could not update the proxy lists.");

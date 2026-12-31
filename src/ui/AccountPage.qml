@@ -809,7 +809,7 @@ ColumnLayout {
                             id: autoSwitch
                             enabled: confirmUpload.eligible || checked
                             objectName: "autoAllocation"
-                            helpText: qsTr("Choose an account with enough space for each upload.")
+                            helpText: qsTr("Automatically selects an account with enough free space for each upload.")
                             colors: page.colors
                             text: qsTr("Automatic allocation")
                         }

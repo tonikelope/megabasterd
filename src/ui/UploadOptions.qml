@@ -210,7 +210,7 @@ ColumnLayout {
         visible: options.splitMode
         enabled: options.createsParts && options.allParts
         onEnabledChanged: if (!enabled) checked = false
-        text: options.mixed ? qsTr("Delete split originals after cutting and other files after successful upload")
+        text: options.mixed ? qsTr("Delete originals after splitting and other files after successful upload")
                             : qsTr("Delete the original after splitting")
         colors: options.colors
         onVisibleChanged: if (!visible) checked = false

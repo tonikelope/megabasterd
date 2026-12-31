@@ -114,7 +114,7 @@
             <translation>Endast utgångna MEGA-sessioner på den här enheten tas bort. Konton, lösenord och cache sparas.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Uppdaterar utrymme, filer och länkar med din MEGA-session eller det importerade lösenordet.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Nästa träff</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Markerade %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Ledigt i urvalet</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Markera konton för gruppåtgärder. Klicka på en e-postadress för att visa filerna.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Destination</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Välj ett konto med tillräckligt utrymme för varje uppladdning.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Använd lagrat lösenord</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Använd endast det sparas lösenordet om adressen och lösenordet också tillhör din postlåda.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Skickar en GET-begäran till webbadressen utan att lägga till konto- eller fildata.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Varje kommando körs högst en gång varannan minut. ”Testa” kör det direkt.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Ange lösenordet igen för att redigera profilen</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>Testar proxy...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Direktanslutning</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Alla</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Återkalla</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Lämna in text som innehåller länkar till MEGA eller MegaCrypter. Varje video får en länk till spelaren. Numrerade .part-filer ansluts automatiskt.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Strömning</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Övrigt</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 länkar</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Lämna in länkar eller text som innehåller MEGA eller MegaCrypter länkar</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>TEST PÅGÅR (se felsökningsloggen för mer detaljerade resultat)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>AVBRYTER...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Välj slumpmässigt bland proxyservrar med samma prioritet</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Rotera efter varje framgångsrik block</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Klar för uppladdning</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Avbryta delningen? Behåll eller ta bort färdiga och ofullständiga delar. Originalet sparas.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Inga delar kommer att skapas. Minska storleken på varje del.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Ta bort originalen efter delning och övriga filer efter lyckad uppladdning</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation> / Uppdatera för att ladda listor från fjärr</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>%1 listor är inte tillgängliga. De senaste giltiga posterna har behållits.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Välj en lokal destination mapp.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Listan har uppdaterats. Rensningen fortsätter vid nästa start.</translation>
         </message>
         <message>

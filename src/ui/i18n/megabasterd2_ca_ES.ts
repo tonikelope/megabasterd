@@ -114,7 +114,7 @@
             <translation>Només s’esborraran les sessions caducades de MEGA d’aquest dispositiu. Es conservaran els comptes, les contrasenyes i la memòria cau.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Actualitza l’espai, els fitxers i els enllaços amb la sessió de MEGA o la contrasenya importada.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Coincidència següent</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Marcades %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Lliure a la selecció</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Marca comptes per fer accions en grup. Fes clic a l’adreça electrònica per veure els fitxers.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Destinat</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Tria un compte amb prou espai per a cada pujada.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Utilitzeu la contrasenya guardada</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Només utilitzeu la contrasenya guardada si aquesta adreça i contrasenya també pertanyen a la vostra caixa de correu.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>S’envia una petició GET a l’URL sense dades de comptes ni fitxers.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Cada ordre s’executa com a màxim un cop cada 2 minuts. «Prova» l’executa a l’instant.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Introdueix la contrasenya de nou per editar el perfil</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>S'està provant el servidor intermediari...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Connexió directa</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Tots</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Revoca</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Collar text que contenga enllaços MEGA o MegaCrypter. Cada vídeo té un enllaç de reproductor. Els arxius .part numerats s'uneixen automàticament.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Reproducció en continu</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Altres</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 enllaços</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Enllaços o text que contenen MEGA o MegaCrypter enllaços</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>PROVA EN CURS (pots consultar el registre de depuració per veure resultats més detallats)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>S’ESTÀ ATURANT...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Triar a l’atzar entre servidors intermediaris amb la mateixa prioritat</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Rotar després de cada bloc exitós</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>A punt per pujar</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Vols aturar la divisió? Pots conservar les parts completes i parcials o eliminar-les. Es conserva l’original.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>No es crearà cap part. Redueix la mida de les parts.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Esborra els originals després de dividir-los i la resta de fitxers un cop pujats correctament</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation> / Actualitzar per carregar listes remotes</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>%1 llistes no disponibles. S’han conservat les últimes entrades vàlides.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Seleccioneu una carpeta de destinació local.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Llista actualitzada. La neteja continuarà a l’inici següent.</translation>
         </message>
         <message>

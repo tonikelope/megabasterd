@@ -619,7 +619,7 @@ ColumnLayout {
                         objectName: "rotateProxyAfterSuccess"
                         helpText: qsTranslate("SettingsHelp", "Choose a new route after each block downloads successfully.")
                         colors: page.colors
-                        text: qsTr("Rotate after each successful block")
+                        text: qsTr("Switch routes after each successful block download")
                     }
                 }
             }
@@ -1058,7 +1058,7 @@ ColumnLayout {
                     primary: true
                     enabled: page.proxies.testing ? !page.proxies.cancellingTest
                                                   : page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput
-                    text: page.proxies.cancellingTest ? qsTr("CANCELLING...") : page.proxies.testing ? qsTr("Cancel") : "TEST"
+                    text: page.proxies.cancellingTest ? qsTr("Cancelling…") : page.proxies.testing ? qsTr("Cancel") : qsTranslate("AutomationPage", "Test")
                     helpText: page.proxies.testing ? qsTr("Stops pending tests and keeps completed results.") : qsTr("Test SmartProxy list") + "\n"
                         + qsTr("Each test creates and removes a public 256-byte file through MegaDoctor.")
                         + "\nsmart_proxy_test_do_not_remove_<UUID>"
@@ -1178,7 +1178,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         visible: page.proxies.testing
-        text: qsTr("TEST IN PROGRESS (see the debug log for more detailed results)")
+        text: qsTr("Test in progress. See the debug log for details.")
         textFormat: Text.PlainText
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap

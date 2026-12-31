@@ -114,7 +114,7 @@
             <translation>Net vervalde MEGA-sessies op hierdie toestel word verwyder. Rekeninge, wagwoorde en die kas bly behoue.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Werk spasie, lêers en skakels by met jou MEGA-sessie of die ingevoerde wagwoord.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Volgende resultaat</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Gekies %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Vry in keuse</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Merk rekeninge vir groepaksies. Klik op ’n e-posadres om die lêers te sien.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Bestemming</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Kies vir elke oplaai ’n rekening met genoeg ruimte.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Gebruik gestoor wagwoord</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Gebruik die gestoor wagwoord slegs as hierdie adres en wagwoord ook in jou posbus behoort.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Stuur ’n GET-versoek na die URL sonder om rekening- of lêerdata by te voeg.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Elke opdrag loop hoogstens een keer elke 2 minute. “Toets” voer dit dadelik uit.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Gee die wagwoord weer om die profiel te wysig</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>Toets tans instaanbediener...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Direkte verbinding</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Alles</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Herroep</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Lê teks wat MEGA of MegaCrypter skakels bevat. Elke video kry 'n speler skakel. Nommerde .part-lêers word outomaties aangesluit.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Stroming</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Ander</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 verbindings</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Kleef skakels of teks wat MEGA of MegaCrypter skakels bevat</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>TOETS AAN DIE GANG (sien die ontfoutingslog vir meer besonderhede)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>KANSELLEER TANS...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Kies lukraak tussen instaanbedieners met dieselfde telling</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Draai na elke suksesvolle blok</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Gereed om op te laai</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Kanselleer verdeling? Behou of verwyder volledige en gedeeltelike dele. Die oorspronklike bly behoue.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Geen dele sal geskep word nie. Verklein die deelgrootte.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Verwyder oorspronklikes ná verdeling en ander lêers ná suksesvolle oplaai</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation> / Vernuwing om afstandlyste te laai</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>%1 lyste is nie beskikbaar nie. Die laaste geldige inskrywings is behou.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
             <translation>Kies 'n plaaslike bestemming gids.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Lys bygewerk. Opruiming hervat by die volgende begin.</translation>
         </message>
         <message>

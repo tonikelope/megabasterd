@@ -188,7 +188,7 @@ Dialog {
             Label {
                 Layout.fillWidth: true
                 visible: reuse.checked
-                text: qsTr("Only use the saved password if this address and password also belong to your mailbox.")
+                text: qsTr("Use the saved password only if you sign in to your mailbox with the same address and password.")
                 wrapMode: Text.Wrap
                 color: dialog.colors.attention
             }

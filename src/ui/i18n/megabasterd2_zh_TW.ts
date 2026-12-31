@@ -114,7 +114,7 @@
             <translation>只會清除此裝置上已過期的 MEGA 工作階段，帳號、密碼與快取檔案都會保留。</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>使用 MEGA 工作階段或匯入的密碼更新空間、檔案和連結。</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>下一筆搜尋結果</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>已勾選 %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>所選帳號可用空間</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>勾選帳號以進行批次操作。按一下電子郵件地址即可查看檔案。</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>目的地</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>為每次上傳選擇空間足夠的帳號。</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>使用儲存的密碼</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>僅當此地址和密碼也用於登入信箱時，才使用已儲存的密碼。</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>向指定網址傳送 GET 請求，不新增帳號或檔案資料。</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>每條命令每 2 分鐘最多執行一次。按一下「測試」可立即執行。</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>重新輸入密碼以編輯配置</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>正在測試代理伺服器...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>直接連線</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>全部</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>撤銷</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>貼上包含 MEGA 或 MegaCrypter 連結的文字。每個影片都會生成一個播放連結。帶編號的 .part 檔案會自動合併。</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>串流</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>其他</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 個連結</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>貼上包含 MEGA 或 MegaCrypter 個連結的連結或文字</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>正在測試（可檢視除錯記錄檔瞭解更詳細的結果）</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>正在取消...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>在優先順序相同的代理伺服器中隨機選擇</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>每成功下載一個資料塊後切換代理伺服器</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>準備上傳</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>取消分割？可保留或刪除已完成和尚未完成的分割檔。原檔案將保留。</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>不會生成分割檔。請減小分割檔大小。</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>拆分後刪除已拆分檔案的原件，其他檔案在上傳成功後刪除</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation> / 更新以載入遠端清單</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>有 %1 個清單不可用。已保留最近的有效條目。</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>請選擇本機目標資料夾。</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>清單已更新。下次啟動時將繼續清理。</translation>
         </message>
         <message>

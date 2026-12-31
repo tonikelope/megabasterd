@@ -114,7 +114,7 @@
             <translation>இந்தச் சாதனத்தில் காலாவதியான MEGA அமர்வுகள் மட்டும் நீக்கப்படும். கணக்குகள், கடவுச்சொற்கள் மற்றும் தற்காலிகச் சேமிப்பு பாதுகாக்கப்படும்.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>MEGA அமர்வு அல்லது இறக்குமதி செய்த கடவுச்சொல் மூலம் இடம், கோப்புகள், இணைப்புகளைப் புதுப்பிக்கும்.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>அடுத்த பொருத்தம்</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>தேர்வு %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>தேர்வில் காலியிடம்</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>குழு நடவடிக்கைகளுக்குக் கணக்குகளைக் குறிக்கவும். கோப்புகளைக் காண மின்னஞ்சல் முகவரியைக் கிளிக் செய்யவும்.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>இலக்கு</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>ஒவ்வொரு பதிவேற்றத்திற்கும் போதிய இடமுள்ள கணக்கைத் தேர்ந்தெடுக்கவும்.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>சேமிக்கப்பட்ட கடவுச்சொல்லை பயன்படுத்தவும்</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>சேமிக்கப்பட்ட கடவுச்சொல்லை இந்த முகவரி மற்றும் கடவுச்சொல் உங்கள் அஞ்சல் பெட்டியில் இருந்தால் மட்டுமே பயன்படுத்தவும்.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>கணக்கு அல்லது கோப்புத் தரவைச் சேர்க்காமல் உங்கள் URL க்கு GET கோரிக்கையை அனுப்பும்.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>ஒவ்வொரு கட்டளையும் 2 நிமிடங்களுக்கு ஒருமுறை மட்டுமே இயங்கும். “சோதி” அதை உடனே இயக்கும்.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>சுயவிவரத்தை திருத்த கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>பதிலி சோதிக்கப்படுகிறது...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>நேரடி இணைப்பு</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>அனைத்தும்</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>ரத்துசெய்</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>MEGA அல்லது MegaCrypter இணைப்புகளைக் கொண்ட உரையை ஒட்டவும். ஒவ்வொரு வீடியோவும் ஒரு பிளேயர் இணைப்பைப் பெறுகிறது. எண் கொண்ட .part கோப்புகள் தானாகவே இணைக்கப்படும்.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>ஸ்ட்ரீமிங்</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>மற்றவை</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 இணைப்புகள்</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>MEGA அல்லது MegaCrypter இணைப்புகளைக் கொண்ட இணைப்புகள் அல்லது உரையை ஒட்டவும்</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>சோதனை நடைபெறுகிறது (விரிவான முடிவுகளுக்குப் பிழைத்திருத்தப் பதிவைப் பார்க்கவும்)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>ரத்துசெய்கிறது...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>ஒரே முன்னுரிமை கொண்ட பதிலிகளிலிருந்து சீரற்ற முறையில் தேர்ந்தெடு</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>ஒவ்வொரு வெற்றிகரமான தொகுதி பிறகு சுழற்ற</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>பதிவேற்றத் தயார்</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>பிரிப்பை நிறுத்தவா? முழுமையான மற்றும் முடிவடையாத பகுதிகளை வைத்திருக்கலாம் அல்லது நீக்கலாம். மூலக் கோப்பு பாதுகாக்கப்படும்.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>பகுதிகள் உருவாக்கப்படாது. ஒவ்வொரு பகுதியின் அளவையும் குறைக்கவும்.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>பிரித்த பிறகு அசல் கோப்புகளையும், வெற்றிகரமாகப் பதிவேற்றிய பிறகு மற்ற கோப்புகளையும் நீக்கு</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation> / தொலைநிலை பட்டியல்களை ஏற்ற புதுப்பித்தல்</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>%1 பட்டியல்கள் கிடைக்கவில்லை. கடைசியாகச் செல்லுபடியான பதிவுகள் தக்கவைக்கப்பட்டன.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>உள்ளூர் இலக்கு கோப்புறையைத் தேர்ந்தெடுக்கவும்.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>பட்டியல் புதுப்பிக்கப்பட்டது. அடுத்த முறை தொடங்கும்போது சுத்தம் செய்தல் தொடரும்.</translation>
         </message>
         <message>

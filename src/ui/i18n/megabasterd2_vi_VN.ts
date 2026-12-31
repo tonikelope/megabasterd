@@ -114,7 +114,7 @@
             <translation>Chỉ các phiên MEGA đã hết hạn trên thiết bị này sẽ bị xóa. Tài khoản, mật khẩu và bộ nhớ đệm sẽ được giữ lại.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Cập nhật dung lượng, tệp và liên kết bằng phiên MEGA hoặc mật khẩu đã nhập.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Kết quả tiếp theo</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Đã chọn %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Trống trong mục đã chọn</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Đánh dấu tài khoản để thao tác hàng loạt. Nhấp vào địa chỉ email để xem các tệp.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Điểm đến</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Chọn tài khoản có đủ dung lượng cho mỗi lần tải lên.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Sử dụng mật khẩu được lưu</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Chỉ sử dụng mật khẩu được lưu nếu địa chỉ và mật khẩu này cũng thuộc về hộp thư của bạn.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Gửi yêu cầu GET đến URL của bạn mà không thêm dữ liệu tài khoản hay tệp.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Mỗi lệnh chạy tối đa một lần mỗi 2 phút. “Thử” chạy lệnh ngay lập tức.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Nhập mật khẩu lại để chỉnh sửa hồ sơ</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>Đang kiểm tra proxy...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Kết nối trực tiếp</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Tất cả</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Thu hồi</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Nhập văn bản có chứa các liên kết MEGA hoặc MegaCrypter. Mỗi video đều có liên kết người chơi. Các tập tin .part có số được kết nối tự động.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Phát trực tuyến</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Khác</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 liên kết</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Lắp các liên kết hoặc văn bản có chứa MEGA hoặc MegaCrypter liên kết</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>ĐANG KIỂM TRA (xem nhật ký gỡ lỗi để biết kết quả chi tiết hơn)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>ĐANG HỦY...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Chọn ngẫu nhiên giữa các proxy có cùng mức ưu tiên</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Chuyển sau mỗi khối thành công</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Sẵn sàng tải lên</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Hủy chia tệp? Giữ hoặc xóa các phần hoàn chỉnh và dang dở. Tệp gốc được giữ nguyên.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Sẽ không tạo phần nào. Hãy giảm kích thước mỗi phần.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Xóa bản gốc sau khi chia và các tệp khác sau khi tải lên thành công</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation> / Tự cập nhật để tải danh sách từ xa</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>Không truy cập được %1 danh sách. Đã giữ lại các mục hợp lệ gần nhất.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Chọn thư mục đích địa phương.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Đã cập nhật danh sách. Quá trình dọn dẹp sẽ tiếp tục khi khởi động lại ứng dụng.</translation>
         </message>
         <message>

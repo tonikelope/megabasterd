@@ -120,7 +120,7 @@ Dialog {
         Label {
             visible: dialog.reviewing
             Layout.fillWidth: true
-            text: qsTr("Updates space, files and links using your MEGA session or the imported password.")
+            text: qsTr("Refreshes storage details, files and links using your MEGA session or imported password.")
             wrapMode: Text.Wrap
             color: dialog.colors.muted
         }

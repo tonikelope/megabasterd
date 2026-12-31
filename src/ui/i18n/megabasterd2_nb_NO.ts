@@ -114,7 +114,7 @@
             <translation>Bare utløpte MEGA-økter på denne enheten fjernes. Kontoer, passord og hurtigbuffer beholdes.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Oppdaterer plass, filer og lenker med MEGA-økten eller det importerte passordet.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Neste treff</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Merket %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Ledig i utvalget</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Merk kontoer for felles handlinger. Klikk på e-postadressen for å se filene.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Destinasjon</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Velg en konto med nok plass til hver opplasting.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Bruk lagret passord</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Bruk bare det lagre passordet hvis denne adressen og passordet også tilhører postboksen din.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Sender en GET-forespørsel til nettadressen uten å legge til konto- eller fildata.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Hver kommando kjøres høyst én gang hvert 2. minutt. «Test» kjører den straks.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Skriv inn passordet igjen for å redigere profilen</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>Tester proxy...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Direkte tilkobling</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Alle</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Trekk tilbake</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Legg inn tekst som inneholder MEGA- eller MegaCrypter- lenker. Hver video får en link til spilleren. Nummerte .part-filer blir automatisk koblet sammen.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Strømming</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Annet</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 lenker</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Legg inn lenker eller tekst som inneholder MEGA eller MegaCrypter lenker</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>TEST PÅGÅR (se feilsøkingsloggen for mer detaljerte resultater)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>AVBRYTER...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Velg tilfeldig blant mellomtjenere med samme prioritet</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Rotere etter hver vellykket blokk</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Klar for opplasting</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Avbryte oppdelingen? Behold eller slett ferdige og ufullstendige deler. Originalen beholdes.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Ingen deler blir opprettet. Reduser størrelsen på hver del.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Slett originalene etter oppdeling og de øvrige filene etter vellykket opplasting</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation> / Oppdatere for å laste opp fjernlysninger</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>%1 lister er utilgjengelige. De siste gyldige oppføringene er beholdt.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
             <translation>Velg en lokal destinasjonsmappe.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Listen er oppdatert. Oppryddingen fortsetter ved neste oppstart.</translation>
         </message>
         <message>

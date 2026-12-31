@@ -114,7 +114,7 @@
             <translation>Odeberou se jen relace MEGA s vypršenou platností na tomto zařízení. Účty, hesla i mezipaměť zůstanou zachovány.</translation>
         </message>
         <message>
-            <source>Updates space, files and links using your MEGA session or the imported password.</source>
+            <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
             <translation>Aktualizuje místo, soubory a odkazy pomocí relace MEGA nebo importovaného hesla.</translation>
         </message>
         <message>
@@ -176,7 +176,7 @@
             <translation>Další výskyt</translation>
         </message>
         <message>
-            <source>Marked %1</source>
+            <source>Selected: %1</source>
             <translation>Označeno %1</translation>
         </message>
         <message>
@@ -184,7 +184,7 @@
             <translation>Volno ve výběru</translation>
         </message>
         <message>
-            <source>Check accounts for group actions. Click an email address to view its files.</source>
+            <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
             <translation>Zaškrtněte účty pro hromadné akce. Kliknutím na e-mail zobrazíte soubory.</translation>
         </message>
         <message>
@@ -459,7 +459,7 @@
             <translation>Místo určení</translation>
         </message>
         <message>
-            <source>Choose an account with enough space for each upload.</source>
+            <source>Automatically selects an account with enough free space for each upload.</source>
             <translation>Pro každé nahrávání vybrat účet s dostatkem místa.</translation>
         </message>
         <message>
@@ -910,7 +910,7 @@
             <translation>Použijte uložené heslo</translation>
         </message>
         <message>
-            <source>Only use the saved password if this address and password also belong to your mailbox.</source>
+            <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
             <translation>Použijte uložený heslo pouze v případě, že tato adresa a heslo patří i do poštovní schránky.</translation>
         </message>
         <message>
@@ -961,7 +961,7 @@
             <translation>Odešle požadavek GET na adresu URL bez přidání údajů o účtech či souborech.</translation>
         </message>
         <message>
-            <source>Each command runs at most once every 2 minutes. Test runs it immediately.</source>
+            <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
             <translation>Každý příkaz se spustí nejvýše jednou za 2 minuty. „Vyzkoušet“ ho spustí ihned.</translation>
         </message>
         <message>
@@ -1166,7 +1166,7 @@
             <translation>Zase zadávejte heslo k úpravě profilu</translation>
         </message>
         <message>
-            <source>Testing proxy...</source>
+            <source>Testing proxy…</source>
             <translation>Testování proxy...</translation>
         </message>
         <message>
@@ -1178,7 +1178,7 @@
             <translation>Přímé připojení</translation>
         </message>
         <message>
-            <source>ALL</source>
+            <source>All</source>
             <translation>Vše</translation>
         </message>
         <message>
@@ -1254,7 +1254,7 @@
             <translation>Odvolat</translation>
         </message>
         <message>
-            <source>Paste text containing MEGA or MegaCrypter links. Each video gets a player link. Numbered .part files are joined automatically.</source>
+            <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
             <translation>Přilepněte text obsahující odkazy MEGA nebo MegaCrypter. Každé video má přihlášku. Číselné soubory .part se automaticky připojují.</translation>
         </message>
         <message>
@@ -1294,7 +1294,7 @@
             <translation>Streamování</translation>
         </message>
         <message>
-            <source>Misc</source>
+            <source>Other services</source>
             <translation>Ostatní</translation>
         </message>
         <message>
@@ -1350,7 +1350,7 @@
             <translation>%1 odkazy</translation>
         </message>
         <message>
-            <source>Paste links or text containing MEGA or MegaCrypter links</source>
+            <source>Paste MEGA or MegaCrypter links, or text containing them</source>
             <translation>Vložte odkazy nebo text obsahující MEGA nebo MegaCrypter odkazů</translation>
         </message>
         <message>
@@ -1803,11 +1803,11 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
     <context>
         <name>ProxyPage</name>
         <message>
-            <source>TEST IN PROGRESS (see the debug log for more detailed results)</source>
+            <source>Test in progress. See the debug log for details.</source>
             <translation>PROBÍHÁ TEST (podrobnější výsledky najdete v protokolu ladění)</translation>
         </message>
         <message>
-            <source>CANCELLING...</source>
+            <source>Cancelling…</source>
             <translation>RUŠENÍ...</translation>
         </message>
         <message>
@@ -1975,7 +1975,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Vybrat náhodně mezi proxy se stejnou prioritou</translation>
         </message>
         <message>
-            <source>Rotate after each successful block</source>
+            <source>Switch routes after each successful block download</source>
             <translation>Otočte po každém úspěšném bloku</translation>
         </message>
         <message>
@@ -2157,7 +2157,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Připraveno k nahrání</translation>
         </message>
         <message>
-            <source>Cancel splitting? Keep completed and partial parts to reuse them later, or delete them. The original file stays intact.</source>
+            <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
             <translation>Zrušit rozdělení? Ponechat nebo smazat hotové i neúplné části? Originál zůstane zachován.</translation>
         </message>
         <message>
@@ -2442,7 +2442,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Nevytvoří se žádné části. Zmenšete velikost částí.</translation>
         </message>
         <message>
-            <source>Delete split originals after cutting and other files after successful upload</source>
+            <source>Delete originals after splitting and other files after successful upload</source>
             <translation>Odstranit rozdělené originály po rozdělení a ostatní soubory po úspěšném nahrání</translation>
         </message>
         <message>
@@ -3099,7 +3099,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation> / Aktualizace pro nabíjení dálkových seznamů</translation>
         </message>
         <message>
-            <source>%1 unavailable lists. Kept the last valid entries.</source>
+            <source>Unavailable lists: %1. The last valid entries were kept.</source>
             <translation>Nedostupné seznamy: %1. Poslední platné záznamy byly zachovány.</translation>
         </message>
         <message>
@@ -3285,7 +3285,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Vyberte místní destinační složku.</translation>
         </message>
         <message>
-            <source>List updated. Cleanup will resume on the next start.</source>
+            <source>List updated. Cleanup will resume the next time you start the app.</source>
             <translation>Seznam byl aktualizován. Čištění bude pokračovat při příštím spuštění.</translation>
         </message>
         <message>
