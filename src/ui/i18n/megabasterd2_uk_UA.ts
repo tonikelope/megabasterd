@@ -36,10 +36,6 @@
             <translation>Помилка оновлення. Спробуйте ще раз або відкрийте GitHub Releases.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>Завантажити оновлення</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>Відкрити випуск</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>Перевірити посилання</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>Переглянути файли</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>Редагуйте</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>Зберігайте</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>Зараховувати</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>Сповіщати в системному треї про завершення передавання</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>Глобальні обмеження швидкості</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Завантажити</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>Вивантажити</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>Використовуйте 0 для неограниченної швидкості.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>Обліковий запис відключено</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>Увійдіть у MegaDoctor. Цей обліковий запис використовується лише для посилань MEGA.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>Слоти на завантаження</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>Слотів на файл</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>Файли в папках ділять загальний ліміт слотів передавання.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>Обмеження швидкості</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>Одночасні завантаження</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>Слоти на трансфер</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / Завантаження</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>Вийти після успішного завершення всіх передач</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>Сервіс тимчасової пошти</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Повторити</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Містить налаштування програми та джерела SmartProxy. Дані для входу не включено.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>Завантаження / Призупинити</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Спочатку використати пряму квоту MEGA</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>Загальний ліміт слотів</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>Автоматично регулювати слоти SmartProxy</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>SmartProxy може використовувати додаткові слоти в межах загального ліміту завантаження.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>Кількість слотів на файл діє для нових передавань. З 1 слотом MegaCrypter використовує один безперервний потік.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>Автоматично об’єднувати завантажені частини</translation>
         </message>
@@ -2015,10 +1935,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Розширені налаштування</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>Редагуйте публічних джерел #https:// або вставте нові прокси, один на лінію.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>Оновлення кожного (міні, 0 до відключення)</translation>
         </message>
@@ -2063,16 +1979,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Експортувати проксі</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>Імпорт…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>Додати проксі</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>У цій конструкції використовується замовчування MEGA підключення для передач.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Оновити</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>%1 з’єднань</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>Відкласти завантаження</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>Прибрати завершені передавання та зберегти історію</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Copy email address</source>
             <translation>Копія адреси електронної пошти</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>Прибрати скасовані</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>Прибрати невдалі</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Виведення з очереди</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>Копіювання публічного посилання</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>Перепідключити слоти</translation>
         </message>
@@ -2465,10 +2345,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Розрізняти та зливати файли</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 чекає</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>Покажіть рахунок</translation>
         </message>
@@ -2491,10 +2367,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Drag to reorder</source>
             <translation>Витягнути до перезаредовування</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>Виведення з передач</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>Прогрес для %1</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>Вилучити з історії</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Повторити</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>Повторити %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>Різка</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>Акції ряду для %1</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>Продовжити завантаження ряду</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>Затримувати завантаження</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Prioritize download</source>
             <translation>Приоритет завантаження</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Скасувати</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>Скасувати %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Перестань…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>Приватне завантаження не могло бути збережено.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>Зв'язок не вдалося зберегти. Цей завантаження залишається в цій сесії.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>Цей завантаження вимагає авторизованого маршруту SmartProxy.</translation>
         </message>
@@ -3641,10 +3469,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Передача не могла бути розпочата або збережена.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>Історія передачі не була відкрита.</translation>
         </message>
@@ -3657,16 +3481,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Не вдалося відновити дані для повторної спроби.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>Підтверджено елементів %1/%2, залишилося %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>Немає посилань</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>Завантажити посилання скопіровані.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

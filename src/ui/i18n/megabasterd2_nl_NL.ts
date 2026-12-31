@@ -36,10 +36,6 @@
             <translation>Update mislukt. Probeer opnieuw of ga naar GitHub Releases.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>Update downloaden</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>Versie openen</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>Links controleren</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>Bestanden controleren</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>Bewerken</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>Slaan .</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>Toepassing</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>Melding in het systeemvak tonen wanneer overdrachten klaar zijn</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>Wereldwijde snelheidslimieten</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Downloaden</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>Uploaden</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>Gebruik 0 voor onbeperkte snelheid.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>Account niet verbonden</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>Meld je aan in MegaDoctor. Alleen MEGA-links gebruiken dit account.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>Slots per download</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>Verbindingen per bestand</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>Bestanden in mappen delen de algemene uploadlimiet.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>Snelheidslimiet</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>Gelijktijdige downloads</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>Slots per overdracht</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / Downloads</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>Afsluiten zodra alle overdrachten zijn geslaagd</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>Aanbieder van tijdelijke e-mail</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Opnieuw proberen</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Bevat de appvoorkeuren en SmartProxy-bronnen. Aanmeldgegevens worden uitgesloten.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>Downloads / Pauzeren</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Eerst het directe MEGA-quotum gebruiken</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>Maximaal aantal slots in totaal</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>SmartProxy-slots automatisch aanpassen</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>SmartProxy kan extra slots gebruiken tot de totale downloadlimiet.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>Slots per bestand gelden voor nieuwe overdrachten. Met 1 slot gebruikt MegaCrypter één doorlopende gegevensstroom.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>Gedownloade delen automatisch samenvoegen</translation>
         </message>
@@ -2015,10 +1935,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Geavanceerde instellingen</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>Bewerk publieke #https:// bronnen of plak nieuwe proxy's, één per lijn.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>Vernieuwen elke (min, 0 tot en met uitschakelen)</translation>
         </message>
@@ -2063,16 +1979,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Proxy's exporteren</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>Importeren…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>Proxy’s toevoegen</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>Deze build gebruikt de standaardverbinding MEGA voor overdrachten.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Vernieuwen</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>%1 verbindingen</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>Uploaden annuleren</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>Afgeronde overdrachten wissen en geschiedenis behouden</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         <message>
             <source>Copy email address</source>
             <translation>Kopieer e-mailadres</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>Geannuleerde wissen</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>Mislukte wissen</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Verwijder uit de wachtrij</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>Kopieer publieke link</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>Slots opnieuw verbinden</translation>
         </message>
@@ -2465,10 +2345,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Split en fuseer bestanden</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 aanhangig</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>Toon rekening</translation>
         </message>
@@ -2491,10 +2367,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         <message>
             <source>Drag to reorder</source>
             <translation>Draag naar herbestellen</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>Verwijdering van overdrachten</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>Vooruitgang voor %1</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>Verwijder uit de geschiedenis</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Opnieuw proberen</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>Opnieuw proberen %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>Lijst</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>Koersmaatregelen voor %1</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>Hervat de wachtrij download</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>Houd wachtrij download</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         <message>
             <source>Prioritize download</source>
             <translation>Download prioriteit geven</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuleren</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>Annuleren %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Ik stop…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>Het privé-download kon niet worden opgeslagen. Het zal alleen beschikbaar zijn in deze sessie.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>De link kon niet worden opgeslagen. Deze download blijft in deze sessie.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>Deze download vereist een geautoriseerde SmartProxy route.</translation>
         </message>
@@ -3641,10 +3469,6 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>De overdracht kon niet worden gestart of opgeslagen.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>De transfergeschiedenis kon niet worden geopend.</translation>
         </message>
@@ -3657,16 +3481,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>De gegevens voor een nieuwe poging konden niet worden hersteld.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>Bevestigde items %1/%2, nog %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>Geen links beschikbaar</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>Upload links gekopieerd.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

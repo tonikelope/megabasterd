@@ -36,10 +36,6 @@
             <translation>Aggiornamento non riuscito. Riprova o visita GitHub Releases.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>Scarica aggiornamento</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>Vedi versione</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>Verifica link</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>Controlla file</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>Editare</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>Salva</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>Applicare</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>Notifica la fine dei trasferimenti nell’area di notifica</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>Limiti di velocità globali</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Scarica</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>Carica</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>Imposta 0 per non limitare la velocità. Ogni limite è condiviso tra i trasferimenti attivi.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>Account disconnesso</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>Accedi in MegaDoctor. Solo i link di MEGA usano questo account.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>Slot per download</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>Slot per file</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>I file nelle cartelle condividono il limite globale di caricamento.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>Limite di velocità</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>Download simultanei</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>Slot per trasferimento</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / Download</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>Esci quando tutti i trasferimenti sono riusciti</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>Fornitore di email temporanee</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Riprova</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Include le preferenze dell’applicazione e le fonti di SmartProxy. Le credenziali sono escluse.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>Metti in pausa i download</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Usa prima la quota diretta di MEGA</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>Numero massimo di slot totali</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>Regola automaticamente gli slot di SmartProxy</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>SmartProxy può usare slot extra entro il limite totale dei download.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>Gli slot per file si applicano ai nuovi trasferimenti. Con 1 slot MegaCrypter usa un unico flusso continuo.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>Unisci automaticamente le parti scaricate</translation>
         </message>
@@ -2015,10 +1935,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Impostazioni avanzate</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>Modifica le fonti pubbliche #https:// o incolla i nuovi proxy, uno per riga. I proxy locali salvati restano nel catalogo.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>Aggiorna ogni (min, 0 per disattivare)</translation>
         </message>
@@ -2063,16 +1979,8 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Esporta proxy</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>Importa…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>Aggiungi proxy</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxy</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>Questa versione usa la connessione predefinita di MEGA per i trasferimenti.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Aggiorna</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>%1 connessioni</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slot</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>Annulla caricamenti</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>Rimuovi i trasferimenti terminati e conserva la cronologia</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         <message>
             <source>Copy email address</source>
             <translation>Copia indirizzo email</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>Rimuovi annullati</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>Rimuovi non riusciti</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Rimuovi dalla coda</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>Copia link pubblico</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>Riconnetti gli slot</translation>
         </message>
@@ -2465,10 +2345,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Dividi e unisci file</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 in sospeso</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>Mostra account</translation>
         </message>
@@ -2491,10 +2367,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         <message>
             <source>Drag to reorder</source>
             <translation>Trascinare per riordinare</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>Rimuovi dai trasferimenti</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>Avanzamento di %1</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>Rimuovi dalla cronologia</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Riprova</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>Riprova %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>Coda</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>Azioni in coda per %1</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>Riprendere il download in coda</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>Sospendi download in coda</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
         <message>
             <source>Prioritize download</source>
             <translation>Dai priorità al download</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annulla</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>Annulla %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Arresto…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>Il download privato non è stato salvato, sarà disponibile solo in questa sessione.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>Impossibile salvare il link. Il download sarà disponibile solo in questa sessione.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>Questo download richiede un percorso autorizzato SmartProxy.</translation>
         </message>
@@ -3641,10 +3469,6 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Impossibile avviare o salvare il trasferimento.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>Impossibile aprire la cronologia dei trasferimenti.</translation>
         </message>
@@ -3657,16 +3481,8 @@ Per usare MegaBasterd2 devi rispettare i Termini di servizio di MEGA.</translati
             <translation>Impossibile recuperare i dati per riprovare.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>Elementi confermati %1/%2, restano %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>Nessun collegamento disponibile</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>Link di caricamento copiati.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

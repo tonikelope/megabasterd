@@ -36,10 +36,6 @@
             <translation>புதுப்பிப்பு தோல்வி. மீண்டும் முயலவும் அல்லது GitHub Releases பார்க்கவும்.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>புதுப்பிப்பைப் பதிவிறக்கு</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>வெளியீட்டைக் காட்டு</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>இணைப்புகளைச் சரிபார்</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>கோப்புகளைச் சரிபார்க்கவும்</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>திருத்தவும்</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>சேமிக்கவும்</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>விண்ணப்பிக்கவும்</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>பரிமாற்றங்கள் முடிந்ததும் கணினித் தட்டில் அறிவி</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>உலகளாவிய வேக வரம்புகள்</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>பதிவிறக்கு</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>பதிவேற்று</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>வரம்பற்ற வேகத்திற்கு 0 ஐப் பயன்படுத்தவும். செயலில் உள்ள இடமாற்றங்கள் ஒவ்வொரு வரம்பையும் பகிர்ந்து கொள்கின்றன.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>கணக்கு இணைக்கப்படவில்லை</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>MegaDoctor இல் உள்நுழையவும். MEGA இணைப்புகள் மட்டுமே இந்தக் கணக்கைப் பயன்படுத்தும்.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>ஒரு பதிவிறக்கத்திற்கான இடங்கள்</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>கோப்புக்கான இணைப்புகள்</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>கோப்புறைகளில் உள்ள கோப்புகள் மொத்தப் பதிவேற்ற வரம்பைப் பகிர்கின்றன.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>வேக வரம்பு</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>ஒரே நேரத்தில் பதிவிறக்கம்</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>இடமாற்றம் ஒன்றுக்கு துளைகள்</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / பதிவிறக்கங்கள்</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>அனைத்துப் பரிமாற்றங்களும் வெற்றிகரமாக முடிந்ததும் வெளியேறு</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>தற்காலிக மின்னஞ்சல் சேவை வழங்குநர்</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>மீண்டும் முயல்க</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>பயன்பாட்டு அமைப்புகளும் SmartProxy மூலங்களும் அடங்கும். உள்நுழைவு விவரங்கள் சேர்க்கப்படாது.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>பதிவிறக்கங்கள் / இடைநிறுத்து</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>முதலில் நேரடி MEGA ஒதுக்கீட்டைப் பயன்படுத்து</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>மொத்த இடங்களின் உச்சவரம்பு</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>SmartProxy இடங்களைத் தானாகச் சரிசெய்</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>மொத்தப் பதிவிறக்க வரம்புக்குள் SmartProxy கூடுதல் இடங்களைப் பயன்படுத்தலாம்.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>கோப்புக்கான இடங்கள் புதிய பரிமாற்றங்களுக்குப் பொருந்தும். 1 இடத்தில் MegaCrypter ஒரே தொடர்ச்சியான தரவு ஓட்டத்தைப் பயன்படுத்தும்.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>பதிவிறக்கிய பகுதிகளைத் தானாக இணை</translation>
         </message>
@@ -2015,10 +1935,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>மேம்பட்ட அமைப்புகள்</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>பொது #https:// ஆதாரங்கள் வரை திருத்தவும் அல்லது புதிய ப்ராக்ஸிகளை ஒட்டவும், ஒரு வரிக்கு ஒன்று. சேமிக்கப்பட்ட உள்ளூர் ப்ராக்ஸ்ஸிகள் பட்டியலில் தங்கும்.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>ஒவ்வொன்றையும் புதுப்பிக்கவும் (min, 0 to disable)</translation>
         </message>
@@ -2063,16 +1979,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>ப்ராக்ஸிகளை ஏற்றுமதி செய்</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>இறக்குமதி…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>பதிலிகளைச் சேர்</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>இந்த பில்ட் பரிமாற்றங்களுக்கு இயல்புநிலை MEGA இணைப்பைப் பயன்படுத்துகிறது.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>புதுப்பி</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>%1 இணைப்புகள்</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>பதிவேற்றங்களை ரத்து செய்தல்</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>முடிந்த பரிமாற்றங்களை நீக்கி வரலாற்றை வைத்திரு</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <message>
             <source>Copy email address</source>
             <translation>மின்னஞ்சல் முகவரி நகல்</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>ரத்தானவற்றை நீக்கு</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>தோல்வியடைந்தவற்றை நீக்கு</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>வரிசையில் இருந்து அகற்றவும்</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>பொது இணைப்பை நகலெடு</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>ஸ்லாட்டுகளை மீண்டும் இணை</translation>
         </message>
@@ -2465,10 +2345,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>கோப்புகளை பிரிக்கவும் இணைக்கவும்</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 காத்திருப்பு</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>காட்சி கணக்கு</translation>
         </message>
@@ -2491,10 +2367,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <message>
             <source>Drag to reorder</source>
             <translation>இழுத்து மறு வரிசைப்படுத்தவும்</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>பரிமாற்றங்களில் இருந்து அகற்றப்படும்</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>%1 க்கான முன்னேற்றம்</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>வரலாற்றில் இருந்து நீக்கப்பட்டது</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>மீண்டும் முயல்க</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>மீண்டும் முயல்க %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>வரிசை</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>%1 க்கான வரிசை நடவடிக்கைகள்</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>தொடர வரிசை பதிவிறக்கம்</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>வரிசை பதிவிறக்கம் நிறுத்து</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         <message>
             <source>Prioritize download</source>
             <translation>தரவிறக்கம் முன்னுரிமை</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>ரத்துசெய்</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>ரத்துசெய் %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>நிறுத்துவது…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>தனியார் பதிவிறக்கத்தை சேமிக்க முடியவில்லை. இது இந்த அமர்வு மட்டுமே கிடைக்கும்.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>இணைப்பை சேமிக்க முடியவில்லை. இந்த பதிவிறக்கம் இந்த அமர்வில் உள்ளது.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>இந்த பதிவிறக்கம் ஒரு அங்கீகரிக்கப்பட்ட SmartProxy பாதை தேவைப்படுகிறது.</translation>
         </message>
@@ -3641,10 +3469,6 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>பரிமாற்றத்தை தொடங்கவோ சேமிக்கவோ முடியவில்லை.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>பரிமாற்ற வரலாற்றை திறக்க முடியவில்லை.</translation>
         </message>
@@ -3657,16 +3481,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>மீண்டும் முயற்சிக்கத் தேவையான விவரங்களை மீட்டெடுக்க முடியவில்லை.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>உறுதிப்படுத்தியவை %1/%2, மீதம் %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>இணைப்புகள் கிடைக்கவில்லை</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>பதிவேற்ற இணைப்புகள் நகலெடுக்கப்பட்டது.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

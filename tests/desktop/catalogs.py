@@ -1,5 +1,9 @@
-"""Validate the application messages without Qt, network access or user settings."""
+"""Validate the application messages against the Qt sources without touching the catalogs or user settings."""
 from pathlib import Path
+import argparse
+import shutil
+import subprocess
+import tempfile
 import re
 import xml.etree.ElementTree as ET
 
@@ -18,7 +22,22 @@ for folder in (ui.parent, ui.parents[1] / "docs"):
         if file.suffix in {".qml", ".ts", ".cpp", ".hpp", ".mm", ".md", ".html", ".js"}:
             assert not {chr(183), chr(8226)}.intersection(file.read_text(encoding="utf-8")), file
 assert chr(183) not in (ui.parents[1] / "README.md").read_text(encoding="utf-8")
+parser = argparse.ArgumentParser()
+parser.add_argument("--lupdate", default=shutil.which("lupdate"), help="Qt 6 lupdate executable")
+options = parser.parse_args()
 reference = None
+if options.lupdate:
+    # Never update tracked TS files in place. In particular, do not let lupdate
+    # infer translations for a new key from a similar but unrelated old one.
+    with tempfile.TemporaryDirectory() as temp:
+        extracted = Path(temp) / "source.ts"
+        subprocess.run([options.lupdate, str(ui), "-extensions", "qml,cpp,hpp,mm", "-locations",
+                        "none", "-no-obsolete", "-silent", "-ts", str(extracted)], check=True)
+        reference = {(c.findtext("name"), m.findtext("source"))
+                     for c in ET.parse(extracted).iter("context") for m in c.iter("message")}
+        assert reference, "No translatable messages found"
+else:
+    print("Qt lupdate unavailable. Checking catalog parity only. CI requires Qt source extraction.")
 for code, path in paths.items():
     assert "i18n/" + path.name in cmake
     catalog = ET.parse(path).getroot()
@@ -46,7 +65,7 @@ for code, path in paths.items():
     for context, first, second in (
         ("QueueView", "Downloads", "Uploads"),
         ("AccountList", "Signed in", "Signed out"),
-        ("QueueView", "Clear cancelled", "Clear failed"),
+        ("Main", "Pause uploads", "Resume uploads"),
     ):
         assert translations[context, first] != translations[context, second], (code, context, first, second)
 main = (ui / "Main.qml").read_text(encoding="utf-8")

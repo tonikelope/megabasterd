@@ -36,10 +36,6 @@
             <translation>Η ενημέρωση απέτυχε. Δοκιμάστε ξανά ή δείτε το GitHub Releases.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>Λήψη ενημέρωσης</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>Προβολή έκδοσης</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>Έλεγχος συνδέσμων</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>Έλεγχος αρχείων</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>Τροποποίηση</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>Αποθηκεύστε</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>Εφαρμογή</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>Ειδοποίηση στην περιοχή συστήματος όταν τελειώνουν οι μεταφορές</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>Παγκόσμια όρια ταχύτητας</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Λήψη</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>Μεταφόρτωση</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>Χρησιμοποιήστε 0 για απεριόριστη ταχύτητα.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>Λογαριασμός εκτός σύνδεσης</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>Συνδεθείτε στο MegaDoctor. Μόνο οι σύνδεσμοι MEGA χρησιμοποιούν αυτόν τον λογαριασμό.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>Υποδοχές ανά λήψη</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>Συνδέσεις ανά αρχείο</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>Τα αρχεία στους φακέλους μοιράζονται το συνολικό όριο μεταφόρτωσης.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>Όριο ταχύτητας</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>Ταυτόχρονη λήψη</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>Σλοτ ανά μεταφορά</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / Λήψεις</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>Έξοδος όταν ολοκληρωθούν με επιτυχία όλες οι μεταφορές</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>Πάροχος προσωρινού email</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Επανάληψη</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Περιλαμβάνει τις ρυθμίσεις της εφαρμογής και τις πηγές SmartProxy. Εξαιρούνται τα διαπιστευτήρια.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>Λήψεις / Παύση</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Χρήση πρώτα του άμεσου ορίου MEGA</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>Μέγιστο σύνολο θέσεων</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>Αυτόματη ρύθμιση θέσεων SmartProxy</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>Το SmartProxy μπορεί να χρησιμοποιεί επιπλέον θέσεις μέχρι το συνολικό όριο λήψης.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>Οι θέσεις ανά αρχείο ισχύουν για νέες μεταφορές. Με 1 θέση το MegaCrypter χρησιμοποιεί μία συνεχή ροή.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>Αυτόματη συνένωση των ληφθέντων τμημάτων</translation>
         </message>
@@ -2015,10 +1935,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Ρυθμίσεις για προχωρημένους</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>Τροποποιήστε δημόσιες πηγές #https:// ή προσκολλήστε νέους αντιπροσώπους, έναν ανά γραμμή.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>Ανανεώστε κάθε (min, 0 έως απενεργοποίηση)</translation>
         </message>
@@ -2063,16 +1979,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Εξαγωγή διακομιστών μεσολάβησης</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>Εισαγωγή…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>Προσθήκη διακομιστών μεσολάβησης</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>Αυτή η κατασκευή χρησιμοποιεί την προεπιλεγμένη σύνδεση MEGA για μεταφορές.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Ανανέωση</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>%1 συνδέσεις</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>Ακύρωση μεταφορών</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>Εκκαθάριση ολοκληρωμένων μεταφορών και διατήρηση ιστορικού</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Copy email address</source>
             <translation>Αντιγραφή διεύθυνσης ηλεκτρονικού ταχυδρομείου</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>Εκκαθάριση ακυρωμένων</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>Εκκαθάριση αποτυχημένων</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Αφαίρεση από την ουρά</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>Αντιγράψτε δημόσιο σύνδεσμο</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>Επανασύνδεση των slots</translation>
         </message>
@@ -2465,10 +2345,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Διαχωρισμός και συγχώνευση αρχείων</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 αναμενόμενο</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>Δείξτε λογαριασμό</translation>
         </message>
@@ -2491,10 +2367,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Drag to reorder</source>
             <translation>Τραβήξτε για να επαναδιοργανώσετε</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>Αφαίρεση από τις μεταφορές</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>Πρόοδος για το %1</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>Απομακρυνθεί από την ιστορία</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Επανάληψη</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>Επανάληψη %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>Στάση</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>Δράσεις ουράς για το %1</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>Επαναλαμβάνετε την αναδρομή λήψης</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>Κρατήστε σε ουρά λήψη</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Prioritize download</source>
             <translation>Προτεραιότητα λήψης</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Ακύρωση</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>Ακύρωση %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Σταματήστε…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>Η ιδιωτική λήψη δεν μπορούσε να αποθηκευτεί.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>Ο σύνδεσμος δεν μπορούσε να αποθηκευτεί.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>Αυτή η λήψη απαιτεί μια εγκεκριμένη διαδρομή SmartProxy.</translation>
         </message>
@@ -3641,10 +3469,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Η μεταφορά δεν μπορούσε να ξεκινήσει ή να αποθηκευτεί.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>Το ιστορικό μεταφοράς δεν μπόρεσε να ανοίξει.</translation>
         </message>
@@ -3657,16 +3481,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Δεν ήταν δυνατή η ανάκτηση των στοιχείων επανάληψης.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>Επιβεβαιωμένα στοιχεία %1/%2, απομένουν %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>Δεν υπάρχουν σύνδεσμοι</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>Αντικατασκευή συνδέσμων.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

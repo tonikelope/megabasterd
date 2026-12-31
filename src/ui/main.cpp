@@ -591,8 +591,8 @@ int main(int argc, char* argv[])
     if (!archive.file.isEmpty()) {
         application.setQuitOnLastWindowClosed(false);
         const auto root = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
-        const auto message = [](const char* text) { return QCoreApplication::translate("Main", text); };
-        QProgressDialog progress(archive.saving ? message("Export settings") : message("Import settings"),
+        QProgressDialog progress(archive.saving ? QCoreApplication::translate("Main", "Export settings")
+                                              : QCoreApplication::translate("Main", "Import settings"),
                                  QString{}, 0, 0);
         progress.setWindowFlag(Qt::WindowCloseButtonHint, false);
         progress.setMinimumDuration(0);
@@ -611,11 +611,12 @@ int main(int argc, char* argv[])
         progress.hide();
         if (!ok) {
             QMessageBox::warning(nullptr, application.applicationDisplayName(),
-                message("Could not read or write these settings."));
+                QCoreApplication::translate("Main", "Could not read or write these settings."));
             return EXIT_FAILURE;
         }
         QMessageBox::information(nullptr, application.applicationDisplayName(),
-            archive.saving ? message("Settings exported.") : message("Settings imported."));
+            archive.saving ? QCoreApplication::translate("Main", "Settings exported.")
+                           : QCoreApplication::translate("Main", "Settings imported."));
         auto launcher = qEnvironmentVariable("MB2_PORTABLE_PATH");
         if (launcher.isEmpty()) launcher = application.applicationFilePath();
         instance.reset();

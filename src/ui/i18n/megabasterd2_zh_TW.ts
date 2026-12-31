@@ -36,10 +36,6 @@
             <translation>更新失敗。請再試一次，或前往 GitHub Releases。</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>下載更新</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>檢視版本</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>檢查連結</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>檢查檔案</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>編輯</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>儲存</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>應用</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>傳輸結束時在系統托盤中通知</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>全侷限速</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>下載</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>上傳</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>設為 0 表示不限速。正在進行的傳輸共享各自的速度上限。</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>帳號已離線</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>請在 MegaDoctor 中登入。只有 MEGA 連結會使用此帳號。</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>每個下載的連線數</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>每個檔案的連線數</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>資料夾中的檔案共用全域性上傳連線數上限。</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>速度限制</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>同時下載</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>每項傳輸的連線數</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / 下載</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>所有傳輸成功完成後結束</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>暫存信箱服務商</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>重試</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>包含應用偏好設定和 SmartProxy 來源。不包含登入認證資訊。</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>暫停下載</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>先使用 MEGA 直連額度</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>總槽位上限</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>自動調整 SmartProxy 槽位數</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>SmartProxy 可以在下載總上限內使用更多槽位。</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>每個檔案的槽位數適用於新傳輸。使用 1 個槽位時，MegaCrypter 使用單個連續資料流。</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>自動合併已下載的分割檔</translation>
         </message>
@@ -2015,10 +1935,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>高階設定</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>編輯公開的 #https:// 來源或貼上新代理伺服器，每行一項。已儲存的本機代理伺服器將保留在目錄中。</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>更新間隔（分鐘，設為 0 禁用）</translation>
         </message>
@@ -2063,16 +1979,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>匯出代理伺服器</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>匯入…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>新增代理伺服器</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 個代理伺服器</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>此版本使用預設的 MEGA 連線進行傳輸。</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>重新整理</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>%1 個連線</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 個連線</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 個連線</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>取消上傳</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>清除已結束的傳輸並保留歷程記錄</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Copy email address</source>
             <translation>複製電子郵件地址</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>清除已取消的傳輸</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>清除失敗的傳輸</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>從佇列移除</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>複製公開連結</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>重新連線下載通道</translation>
         </message>
@@ -2465,10 +2345,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>分割與合併檔案</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 暫停</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>顯示帳號</translation>
         </message>
@@ -2491,10 +2367,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Drag to reorder</source>
             <translation>拖到重新排序</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>從傳輸清單移除</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>%1 的進度</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>從歷史中刪除</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>重試</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>重試 %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>佇列</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>%1 的佇列操作</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>恢復排隊中的下載</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>暫緩排隊中的下載</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Prioritize download</source>
             <translation>優先下載</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>取消</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>取消 %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>正在停止…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>無法儲存私密下載。此下載僅在本次工作階段中可用。</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>無法儲存連結。此下載僅在本次工作階段中可用。</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>這個下載需要一個授權的 SmartProxy 路線。</translation>
         </message>
@@ -3641,10 +3469,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>無法啟動或儲存傳輸。</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>無法開啟傳輸歷程記錄。</translation>
         </message>
@@ -3657,16 +3481,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>無法恢復重試所需的資訊。</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>已確認 %1/%2 項，剩餘 %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>沒有連結</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>已複製上傳連結。</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

@@ -36,10 +36,6 @@
             <translation>Sikertelen frissítés. Próbálja újra vagy nézze meg a GitHub Releases oldalt.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>Frissítés letöltése</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>Kiadás megnyitása</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>Hivatkozások ellenőrzése</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>Fájlok áttekintése</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>Szerkesztés</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>- Takarítsd meg!</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>Be kell alkalmazni</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>Értesítés a tálcán az átvitelek befejezésekor</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>Globális sebességkorlátozások</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Letöltés</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>Feltöltés</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>0-ot használjon a határtalan sebességhez.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>A fiók nincs csatlakoztatva</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>Jelentkezz be a MegaDoctorban. Csak a MEGA-hivatkozások használják ezt a fiókot.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>Szálak letöltésenként</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>Kapcsolatok fájlonként</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>A mappákban lévő fájlok a globális feltöltési kereten osztoznak.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>Sebességkorlát</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>Egyidejű letöltések</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>Áthelyezéstől számított darabok</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / Letöltések</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>Kilépés az összes átvitel sikeres befejezésekor</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>Ideiglenes e-mail-cím szolgáltatója</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Újra</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Az alkalmazás beállításait és a SmartProxy forrásait tartalmazza. A bejelentkezési adatok kimaradnak.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>Letöltések / Szünet</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Először a közvetlen MEGA-keret használata</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>Összes szál felső határa</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>A SmartProxy szálainak automatikus beállítása</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>A SmartProxy a teljes letöltési korlátig további szálakat használhat.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>A fájlonkénti szálak száma az új átvitelekre vonatkozik. Egy szállal a MegaCrypter egyetlen folyamatos adatfolyamot használ.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>Letöltött részek automatikus egyesítése</translation>
         </message>
@@ -2015,10 +1935,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Speciális beállítások</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>nyilvános #https:// forrást szerkesztünk, vagy egy soronként új proxy-kat beillesztünk.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>Minden frissítés (min, 0 a kikapcsolásra)</translation>
         </message>
@@ -2063,16 +1979,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Proxyk exportálása</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>Importálás…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>Proxyk hozzáadása</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>Ez a felépítés a MEGA alapértelmezett kapcsolatot használja a transzferekhez.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Frissítés</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>%1 kapcsolat</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>Feloldások törlése</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>Befejezett átvitelek törlése az előzmények megtartásával</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <message>
             <source>Copy email address</source>
             <translation>E-mail cím másolata</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>Megszakítottak törlése</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>Sikertelenek törlése</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>A sorból távolítsa el</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>Könyv a nyilvános link</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>Letöltési szálak újracsatlakoztatása</translation>
         </message>
@@ -2465,10 +2345,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Szétosztás és egyesítés</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 várakozó</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>Mutasd meg a számlát</translation>
         </message>
@@ -2491,10 +2367,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <message>
             <source>Drag to reorder</source>
             <translation>Rászorítás</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>Az átutalásokból való eltávolítás</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>A %1-as progressz</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>A történelemből eltávolítva</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Újra</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>Újra %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>A sor</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>A %1-re vonatkozó sorkövetelmények</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>Átkezte a sorrend letöltését</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>A sorban lévő letöltés</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <message>
             <source>Prioritize download</source>
             <translation>Tőlejtés prioritása</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Mégse</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>Mégse %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Megállom…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>A privát letöltés nem menthető meg, csak a jelen ülésen lesz elérhető.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>A link nem menthető meg. Ez a letöltés a jelen ülésen marad.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>Ez a letöltés engedélyezett SmartProxy útvonalat igényel.</translation>
         </message>
@@ -3641,10 +3469,6 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>A transzfer nem kezdhető meg, és nem menthető meg.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>A transzfer történelmét nem lehetett megnyitni.</translation>
         </message>
@@ -3657,16 +3481,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Nem sikerült helyreállítani az újrapróbálkozáshoz szükséges adatokat.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>Megerősített elemek %1/%2, hátra van %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>Nincs link</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>Felvessük a linkeket.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

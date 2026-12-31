@@ -36,10 +36,6 @@
             <translation>Aktualizace selhala. Zkuste to znovu nebo navštivte GitHub Releases.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>Stáhnout aktualizaci</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>Zobrazit vydání</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>Zkontrolovat odkazy</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>Zkontrolovat soubory</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>Vyměnit</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>Ušetřit</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>Použití</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>Po dokončení přenosů upozornit v oznamovací oblasti</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>Globální limity rychlosti</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Stáhnout</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>Nahrát</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>Použijte 0 pro neomezenou rychlost. Aktivní transfery sdílejí každý limit.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>Účet odpojen</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>Přihlaste se v MegaDoctoru. Účet se používá jen pro odkazy MEGA.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>Sloty na stahování</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>Sloty na soubor</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>Soubory ve složkách sdílejí celkový limit nahrávání.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>Limit rychlosti</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>Současné stahování</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>Sloty na převod</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / Stahování</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>Ukončit po úspěšném dokončení všech přenosů</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>Poskytovatel dočasného e-mailu</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Zkusit znovu</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Zahrnuje nastavení aplikace a zdroje SmartProxy. Přihlašovací údaje se neukládají.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>Stahování / Pozastavit</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Nejprve využít přímou kvótu MEGA</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>Celkový počet slotů</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>Automaticky upravovat sloty SmartProxy</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>SmartProxy může využít další sloty až do celkového limitu stahování.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>Počet slotů na soubor platí pro nové přenosy. S 1 slotem používá MegaCrypter jeden souvislý proud.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>Automaticky spojovat stažené části</translation>
         </message>
@@ -2015,10 +1935,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Pokročilá nastavení</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>Upravte veřejných #https:// zdrojů nebo vložte nové proxy, jeden za řádek. Zachráněné místní proxy zůstávají v katalogu.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>Každé obnovení (min, 0 až deaktivovat)</translation>
         </message>
@@ -2063,16 +1979,8 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Exportovat proxy</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>Importovat…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>Přidat proxy</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>Tato konstrukce používá předchozí připojení MEGA pro převody.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Obnovit</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>%1 spojení</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>Zrušit nahrávky</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>Vymazat ukončené přenosy a zachovat historii</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         <message>
             <source>Copy email address</source>
             <translation>Kopírovat e-mailovou adresu</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>Vymazat zrušené</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>Vymazat neúspěšné</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Odstraň z řady</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>Kopírovat veřejný odkaz</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>Znovu připojit sloty</translation>
         </message>
@@ -2465,10 +2345,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Rozdělení a sloučení souborů</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 Čeká</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>Zobrazit účet</translation>
         </message>
@@ -2491,10 +2367,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         <message>
             <source>Drag to reorder</source>
             <translation>Přetáhněte na přepravu</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>Odstranění z převodu</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>Pokrok pro %1</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>Odstranit z historie</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Zkusit znovu</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>Zkusit znovu %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>V řadě</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>Akce v řadě pro %1</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>Přepínání v řadě</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>Zastavte v řadě stažení</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         <message>
             <source>Prioritize download</source>
             <translation>Přednostní stahování</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Zrušit</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>Zrušit %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Zastavte…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>Soukromé stahování nebylo možné uložit, bude k dispozici pouze v této sezení.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>Souvislost nemohla být uložena. Tento stažení zůstává v této sérii.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>Toto stahování vyžaduje autorizovanou cestu SmartProxy.</translation>
         </message>
@@ -3641,10 +3469,6 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Přeprava nemohla být zahájena ani uložena.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>Historie transferů nebyla otevřena.</translation>
         </message>
@@ -3657,16 +3481,8 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
             <translation>Nepodařilo se obnovit údaje pro opakování.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>Potvrzeno %1/%2 položek, zbývá %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>Žádné odkazy dostupné</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>Přihlásit kopírované odkazy.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

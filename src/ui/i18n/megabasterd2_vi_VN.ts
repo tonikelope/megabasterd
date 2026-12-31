@@ -36,10 +36,6 @@
             <translation>Cập nhật thất bại. Thử lại hoặc xem GitHub Releases.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>Tải bản cập nhật</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>Xem bản phát hành</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>Kiểm tra liên kết</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>Xem lại tệp</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>Đổi chỉnh</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>Cứu</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>Sử dụng</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>Thông báo ở khay hệ thống khi truyền xong</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>Các giới hạn tốc độ toàn cầu</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Tải xuống</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>Tải lên</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>Sử dụng 0 cho tốc độ không giới hạn.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>Tài khoản ngoại tuyến</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>Đăng nhập trong MegaDoctor. Chỉ các liên kết MEGA sử dụng tài khoản này.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>Khe cho mỗi lượt tải xuống</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>Kết nối mỗi tệp</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>Các tệp trong thư mục dùng chung giới hạn tải lên toàn cục.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>Giới hạn tốc độ</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>Việc tải xuống đồng thời</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>Các khe cắm mỗi chuyển nhượng</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / Tải xuống</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>Thoát khi tất cả các lượt truyền đều thành công</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>Nhà cung cấp email tạm thời</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Thử lại</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Bao gồm tùy chọn ứng dụng và các nguồn SmartProxy. Không bao gồm thông tin đăng nhập.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>Tải xuống / Tạm dừng</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Dùng hạn mức trực tiếp của MEGA trước</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>Tổng số khe tối đa</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>Tự động điều chỉnh số khe SmartProxy</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>SmartProxy có thể dùng thêm khe trong giới hạn tải xuống tổng cộng.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>Số khe mỗi tệp áp dụng cho giao dịch mới. Với 1 khe, MegaCrypter sử dụng một luồng liên tục.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>Tự động ghép các phần đã tải xuống</translation>
         </message>
@@ -2015,10 +1935,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Cài đặt nâng cao</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>chỉnh sửa nguồn công cộng #https:// hoặc dán các proxy mới, một trong mỗi dòng.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>Tới thiệu mỗi (min, 0 để vô hiệu hóa)</translation>
         </message>
@@ -2063,16 +1979,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Xuất proxy</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>Nhập khẩu…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>Thêm proxy</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>Thiết lập này sử dụng kết nối mặc định MEGA để chuyển.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Làm mới</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>%1 kết nối</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>Tháo gỡ tải lên</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>Xóa các lượt truyền đã kết thúc và giữ lịch sử</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <message>
             <source>Copy email address</source>
             <translation>Bản sao địa chỉ email</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>Xóa các lượt đã hủy</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>Xóa các lượt thất bại</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Xóa khỏi hàng</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>Tải lại liên kết công cộng</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>Kết nối lại các luồng</translation>
         </message>
@@ -2465,10 +2345,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Chia và hợp nhất các tệp</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 chờ đợi</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>Tài khoản hiển thị</translation>
         </message>
@@ -2491,10 +2367,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <message>
             <source>Drag to reorder</source>
             <translation>Chuyển sang sắp xếp lại</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>Tháo khỏi chuyển nhượng</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>Tiến bộ cho %1</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>Tắt khỏi lịch sử</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Thử lại</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>Thử lại %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>Đường xếp</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>Các hành động xếp hàng cho %1</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>Tái lại hàng tải xuống</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>Đặt hàng tải xuống</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <message>
             <source>Prioritize download</source>
             <translation>Đặt ưu tiên tải xuống</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Hủy</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>Hủy %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Ngừng lại…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>Việc tải xuống riêng không thể lưu được. Nó sẽ chỉ có sẵn trong phiên này.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>Liên kết không thể lưu được.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>Việc tải xuống này đòi hỏi một tuyến đường được ủy quyền SmartProxy.</translation>
         </message>
@@ -3641,10 +3469,6 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Việc chuyển không thể được bắt đầu hoặc lưu.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>Lịch sử chuyển nhượng không thể mở được.</translation>
         </message>
@@ -3657,16 +3481,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Không thể khôi phục thông tin để thử lại.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>Đã xác nhận %1/%2 mục, còn lại %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>Không có liên kết</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>Tải lên các liên kết sao chép.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

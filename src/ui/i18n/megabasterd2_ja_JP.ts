@@ -36,10 +36,6 @@
             <translation>更新に失敗しました。再試行するか GitHub Releases をご覧ください。</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>更新をダウンロード</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>リリースを開く</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>リンクを確認</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>ファイルを確認</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>編集する</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>保存する</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>適用する</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>転送終了時にシステムトレイで通知</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>全世界の速度制限</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>ダウンロード</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>アップロード</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>無制限速度で0を使用します.アクティブ転送はそれぞれの制限を共有します.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>アカウントがオフラインです</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>MegaDoctorでログインしてください。このアカウントはMEGAのリンクにのみ使用されます。</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>ダウンロードごとのスロット数</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>ファイルごとのスロット数</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>フォルダー内のファイルはアップロードの全体上限を共有します。</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>速度制限</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>同時にダウンロードする</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>移転ごとにスロット</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / ダウンロード</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>すべての転送が正常に完了したら終了する</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>一時メールサービス</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>再試行</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>アプリの設定とSmartProxyの配信元が含まれます。認証情報は含まれません。</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>ダウンロード / 一時停止</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>先に MEGA の直接通信枠を使用</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>合計スロット数の上限</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>SmartProxy のスロット数を自動調整</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>SmartProxy はダウンロード全体の上限まで追加スロットを使用できます。</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>ファイルごとのスロット数は新しい転送に適用されます。1 スロットの場合、MegaCrypter は単一の連続ストリームを使用します。</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>ダウンロードしたパーツを自動的に結合</translation>
         </message>
@@ -2015,10 +1935,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>詳細設定</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>公開#https://のソースまで編集するか,新しいプロキシを並べ,一行ごとに1つ.保存されたローカルプロキシはカタログに残ります.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>すべてのリフレッシュ (min, 0 を無効にする)</translation>
         </message>
@@ -2063,16 +1979,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>プロキシをエクスポート</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>インポート…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>プロキシを追加</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>このビルドは,転送のためにデフォルトMEGA接続を使用します.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>更新</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>%1 接続</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>アップロードをキャンセル</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>履歴を残して終了した転送を一覧から削除</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Copy email address</source>
             <translation>メールアドレスをコピーする</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>キャンセルした転送を消去</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>失敗した転送を消去</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>排列から削除</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>公開リンクをコピーする</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>スロットを再接続</translation>
         </message>
@@ -2465,10 +2345,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>ファイルを分割し合併する</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 待機</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>ショウアカウント</translation>
         </message>
@@ -2491,10 +2367,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Drag to reorder</source>
             <translation>引っ張って再編する</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>移転から削除する</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>%1の進展</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>歴史から削除</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>再試行</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>再試行 %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>排隊</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>%1のキューアクション</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>リニューアルキューダウンロード</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>列を保持するダウンロード</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <message>
             <source>Prioritize download</source>
             <translation>ダウンロードを優先する</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>キャンセル</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>キャンセル %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>止めて…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>プライベートダウンロードは保存できません. このセッションでのみ利用できます.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>リンクは保存できません.このダウンロードはこのセッションに残ります.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>このダウンロードにはSmartProxyの路線が必要です</translation>
         </message>
@@ -3641,10 +3469,6 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>転送は開始したり保存したりできませんでした</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>転送履歴は開けられませんでした</translation>
         </message>
@@ -3657,16 +3481,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>再試行に必要な情報を復元できませんでした。</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>確認済み %1/%2 件、残り %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>リンクはありません</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>コピーされたリンクをアップロードする.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

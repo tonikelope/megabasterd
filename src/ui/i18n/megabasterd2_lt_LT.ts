@@ -36,10 +36,6 @@
             <translation>Atnaujinti nepavyko. Bandykite dar kartą arba apsilankykite GitHub Releases.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>Atsisiųsti naujinimą</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>Rodyti leidimą</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>Tikrinti nuorodas</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>Peržiūrėti failus</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>Paskaityti</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>Išsaugoti</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>Paskambinti</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>Baigus siuntimus pranešti sistemos dėkle</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>Pasauliniai greičio apribojimai</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Atsisiųsti</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>Įkelti</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>Naudokite 0 nelimitetiniam greičiui.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>Paskyra neprijungta</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>Prisijunkite per „MegaDoctor“. Ši paskyra naudojama tik MEGA nuorodoms.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>Atsisiuntimo jungtys</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>Jungtys vienam failui</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>Aplankų failams taikomas bendras įkėlimo limitas.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>Spartos ribojimas</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>Vienkartiniai atsisiųsti</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>Išplaukos per pervedimą</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / Atsisiuntimai</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>Išeiti sėkmingai baigus visus perkėlimus</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>Laikinojo el. pašto paslaugų teikėjas</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Bandyti dar kartą</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Įtraukiamos programos nuostatos ir „SmartProxy“ šaltiniai. Prisijungimo duomenys neįtraukiami.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>Atsisiuntimai / Pristabdyti</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Pirmiausia naudoti tiesioginę MEGA kvotą</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>Didžiausias bendras lizdų skaičius</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>Automatiškai reguliuoti „SmartProxy“ lizdus</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>„SmartProxy“ gali naudoti papildomus lizdus iki bendros atsisiuntimo ribos.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>Lizdų skaičius vienam failui taikomas naujiems siuntimams. Su 1 lizdu „MegaCrypter“ naudoja vieną nenutrūkstamą srautą.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>Automatiškai sujungti atsisiųstas dalis</translation>
         </message>
@@ -2015,10 +1935,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Išplėstiniai nustatymai</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>Redaguokite viešųjų #https:// šaltinių arba pritvirtinkite naujus proxy, vieną per eilutę.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>Atsinaujinkite kiekvieną (min, nuo 0 iki išjungimo)</translation>
         </message>
@@ -2063,16 +1979,8 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Eksportuoti tarpinius serverius</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>Importuoti…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>Pridėti tarpinius serverius</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>Šis statymas naudoja privalomą MEGA ryšį perdavimo.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Atnaujinti</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>%1 ryšiai</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>Atšaukite atsisiuntimus</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>Pašalinti baigtus siuntimus ir išsaugoti istoriją</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <message>
             <source>Copy email address</source>
             <translation>Kopiruokite el. pašto adresą</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>Pašalinti atšauktus</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>Pašalinti nepavykusius</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Ištraukti iš eilės</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>Kopiruokite viešą nuorodą</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>Iš naujo prijungti srautus</translation>
         </message>
@@ -2465,10 +2345,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Pasiskirstyti ir sujungti failus</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 laukiama</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>Parodykite sąskaitą</translation>
         </message>
@@ -2491,10 +2367,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <message>
             <source>Drag to reorder</source>
             <translation>Ištrūkite iš naujo</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>Išvedimas iš pervedimų</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>%1 progresuoti</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>Išbraukti iš istorijos</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Bandyti dar kartą</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>Bandyti dar kartą %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>Į eilę</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>%1 eilės veiksmai</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>Atnaujinti eilutę atsisiųsti</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>Laikykite eilę atsisiųsti</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <message>
             <source>Prioritize download</source>
             <translation>Priorizuokite atsisiųsti</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atsisakyti</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>Atsisakyti %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Sustojant…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>Privati atsisiuntimas negalėjo būti išsaugotas. Jis bus prieinamas tik šioje sesijoje.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>Susijungimas negalėjo būti išsaugotas. Šis atsisiųsti lieka šioje sesijoje.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>Šiems atsisiųstiems reikia patvirtinto SmartProxy maršruto.</translation>
         </message>
@@ -3641,10 +3469,6 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Transferą negalėjo pradėti arba išsaugoti.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>Perdavimo istorija negali būti atidaryta.</translation>
         </message>
@@ -3657,16 +3481,8 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Nepavyko atkurti duomenų pakartotiniam bandymui.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>Patvirtinta elementų %1/%2, liko %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>Nėra tinklų</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>Įkelkite nuorodas, kopijas.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

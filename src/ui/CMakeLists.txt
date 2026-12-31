@@ -375,7 +375,7 @@ if(BUILD_TESTING)
             list(APPEND desktop_tests desktop.proxy_list desktop.general_proxy)
         endif()
         add_test(NAME desktop.catalogs COMMAND Python3::Interpreter -B
-                 "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/catalogs.py")
+                 "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/desktop/catalogs.py" --lupdate "$<TARGET_FILE:Qt6::lupdate>")
     endif()
     if(MB2_TEST_NATIVE_CREDENTIAL_VAULT)
         add_test(NAME desktop.automation COMMAND mb2_desktop_smoke --automation)

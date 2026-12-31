@@ -434,10 +434,10 @@ void DesktopTray::transfersFinished(bool quit, bool downloads, bool uploads, boo
         } else {
             if (downloads) lines << (downloadFailed
                 ? QCoreApplication::translate("mb2::desktop::TransferController", "Download failed")
-                : tr("Downloads have finished."));
+                : QCoreApplication::translate("mb2::desktop::DesktopTray", "Downloads have finished."));
             if (uploads) lines << (uploadFailed
                 ? QCoreApplication::translate("mb2::desktop::TransferController", "Upload failed")
-                : tr("Uploads have finished."));
+                : QCoreApplication::translate("mb2::desktop::DesktopTray", "Uploads have finished."));
         }
         const auto message = lines.join(QLatin1Char('\n'));
         tray_->showMessage(tr("MegaBasterd2"), message);

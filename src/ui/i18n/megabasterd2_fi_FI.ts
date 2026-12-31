@@ -36,10 +36,6 @@
             <translation>Päivitys epäonnistui. Yritä uudelleen tai käy GitHub Releases -sivulla.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>Lataa päivitys</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>Näytä julkaisu</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>Tarkista linkit</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>Tarkista tiedostot</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>Editoin</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>Säästä</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>Käytettävä</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>Ilmoita siirtojen päättymisestä ilmaisinalueella</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>Maailmanlaajuiset nopeusrajoitukset</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Lataa</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>Lähetä</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>Käytä 0 rajoittamattomalla nopeudella.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>Tili ei ole yhteydessä</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>Kirjaudu sisään MegaDoctorissa. Vain MEGA-linkit käyttävät tätä tiliä.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>Yhteyksiä latausta kohti</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>Yhteyksiä tiedostoa kohti</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>Kansioiden tiedostot jakavat lähetysten kokonaisrajan.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>Nopeusraja</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>Samankokoiset lataukset</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>Vihreät lähtöpaikat siirrosta</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / Lataukset</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>Lopeta, kun kaikki siirrot ovat onnistuneet</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>Väliaikaisen sähköpostin tarjoaja</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Yritä uudelleen</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Sisältää sovelluksen asetukset ja SmartProxy-lähteet. Kirjautumistietoja ei sisällytetä.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>Lataukset / Keskeytä</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Käytä ensin suoraa MEGA-kiintiötä</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>Paikkoja yhteensä enintään</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>Säädä SmartProxyn paikkoja automaattisesti</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>SmartProxy voi käyttää lisäpaikkoja latausten kokonaisrajaan asti.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>Tiedostokohtainen asetus koskee uusia siirtoja. Yhdellä paikalla MegaCrypter käyttää yhtä jatkuvaa tietovirtaa.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>Yhdistä ladatut osat automaattisesti</translation>
         </message>
@@ -2015,10 +1935,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Lisäasetukset</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>Editoikaa julkista #https:// lähteen tai liimata uusia proxyjä, yksi kerrallaan.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>Uudentaa jokaista (min, 0 deaktivointiin)</translation>
         </message>
@@ -2063,16 +1979,8 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Vie välityspalvelimet</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>Tuo…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>Lisää välityspalvelimia</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>Tämä rakenne käyttää oletusyhteyttä MEGA siirtoille.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Päivitä</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>%1 yhteyttä</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>Ilmoitetaan päivityksiä</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>Poista päättyneet siirrot ja säilytä historia</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         <message>
             <source>Copy email address</source>
             <translation>Kopioida sähköpostiosoite</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>Poista perutut</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>Poista epäonnistuneet</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Poistetaan jonosta</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>Kopioida julkinen linkki</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>Yhdistä latauspaikat uudelleen</translation>
         </message>
@@ -2465,10 +2345,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Erottaminen ja sulaaminen</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 odotettu</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>Näytä tili</translation>
         </message>
@@ -2491,10 +2367,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         <message>
             <source>Drag to reorder</source>
             <translation>Vedä uudelleenjärjestykseen</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>Siirtoista poistetaan</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>Edistystä %1</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>Poistetaan historiasta</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Yritä uudelleen</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>Yritä uudelleen %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>Seuraus</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>%1:n joukkotehtävät</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>Jatketaan jonon latausta</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>Pidä jonossa lataus</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         <message>
             <source>Prioritize download</source>
             <translation>Laskema on ensisijainen</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Peruuta</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>Peruuta %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Lopettakaa…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>Yksityistä latausta ei voitu tallentaa. Se on saatavilla vain tässä istunnossa.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>Linkki ei voitu tallentaa. Tämä lataus pysyy tässä istunnossa.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>Tämä lataus vaatii valtuutetun SmartProxy-reitin.</translation>
         </message>
@@ -3641,10 +3469,6 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Siirtämistä ei voitu aloittaa eikä tallentaa.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>Siirtohistoria ei voitu avata.</translation>
         </message>
@@ -3657,16 +3481,8 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
             <translation>Uudelleenyrityksen tietoja ei voitu palauttaa.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>Vahvistettu %1/%2 kohdetta, jäljellä %3</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>Ei ole linkkejä</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>Laata linkit kopioituiksi.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>

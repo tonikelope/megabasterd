@@ -36,10 +36,6 @@
             <translation>Opdatering mislykkedes. Prøv igen eller besøg GitHub Releases.</translation>
         </message>
         <message>
-            <source>Download update</source>
-            <translation>Hent opdatering</translation>
-        </message>
-        <message>
             <source>Open release</source>
             <translation>Vis version</translation>
         </message>
@@ -367,10 +363,6 @@
             <translation>Kontrollér links</translation>
         </message>
         <message>
-            <source>Review files</source>
-            <translation>Gennemgå filer</translation>
-        </message>
-        <message>
             <source>Edit</source>
             <translation>Redigér</translation>
         </message>
@@ -611,10 +603,6 @@
         <message>
             <source>Save</source>
             <translation>Spare</translation>
-        </message>
-        <message>
-            <source>Apply</source>
-            <translation>Anvendelse</translation>
         </message>
     </context>
     <context>
@@ -1338,18 +1326,6 @@
             <translation>Giv besked i systembakken, når overførslerne er færdige</translation>
         </message>
         <message>
-            <source>Global speed limits</source>
-            <translation>Globale hastighedsgrænser</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Hent</translation>
-        </message>
-        <message>
-            <source>Upload</source>
-            <translation>Upload</translation>
-        </message>
-        <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
             <translation>Brug 0 til ubegrænset hastighed.</translation>
         </message>
@@ -1390,22 +1366,6 @@
             <translation>Konto offline</translation>
         </message>
         <message>
-            <source>Sign in under MegaDoctor. Only MEGA links use this account.</source>
-            <translation>Log ind i MegaDoctor. Kun MEGA-links bruger denne konto.</translation>
-        </message>
-        <message>
-            <source>Slots per download</source>
-            <translation>Slots pr. download</translation>
-        </message>
-        <message>
-            <source>Slots per file</source>
-            <translation>Forbindelser pr. fil</translation>
-        </message>
-        <message>
-            <source>Files in folders share the global upload slot limit.</source>
-            <translation>Filer i mapper deler den samlede uploadgrænse.</translation>
-        </message>
-        <message>
             <source>Speed limit</source>
             <translation>Hastighedsgrænse</translation>
         </message>
@@ -1436,14 +1396,6 @@
         <message>
             <source>Simultaneous downloads</source>
             <translation>Samtidige downloads</translation>
-        </message>
-        <message>
-            <source>Slots per transfer</source>
-            <translation>Slots pr. overførsel</translation>
-        </message>
-        <message>
-            <source>MEGA downloads</source>
-            <translation>MEGA / Downloads</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1496,18 +1448,6 @@
         <message>
             <source>Exit when all transfers finish successfully</source>
             <translation>Afslut, når alle overførsler er gennemført uden fejl</translation>
-        </message>
-        <message>
-            <source>Temporary email provider</source>
-            <translation>Udbyder af midlertidig e-mail</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Prøv igen</translation>
-        </message>
-        <message>
-            <source>Includes desktop preferences and SmartProxy feeds. Credentials are excluded.</source>
-            <translation>Indeholder appens indstillinger og SmartProxy-kilder. Loginoplysninger er ikke med.</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1588,10 +1528,6 @@
         <message>
             <source>Pause downloads</source>
             <translation>Downloads / Pause</translation>
-        </message>
-        <message>
-            <source>MegaBasterd2</source>
-            <translation>MegaBasterd2</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1812,22 +1748,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Brug først den direkte MEGA-kvote</translation>
         </message>
         <message>
-            <source>Maximum total slots</source>
-            <translation>Maks. antal slots i alt</translation>
-        </message>
-        <message>
-            <source>Adjust SmartProxy slots automatically</source>
-            <translation>Juster automatisk slots til SmartProxy</translation>
-        </message>
-        <message>
-            <source>SmartProxy can use extra slots within the total download limit.</source>
-            <translation>SmartProxy kan bruge ekstra slots op til den samlede grænse for downloads.</translation>
-        </message>
-        <message>
-            <source>Per-file slots apply to new transfers. With 1 slot, MegaCrypter uses one continuous stream.</source>
-            <translation>Slots pr. fil gælder for nye overførsler. Med 1 slot bruger MegaCrypter én sammenhængende strøm.</translation>
-        </message>
-        <message>
             <source>Automatically merge downloaded parts</source>
             <translation>Saml automatisk hentede dele</translation>
         </message>
@@ -2015,10 +1935,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Avancerede indstillinger</translation>
         </message>
         <message>
-            <source>Edit public #https:// sources or paste new proxies, one per line. Saved local proxies stay in the catalog.</source>
-            <translation>Redigere offentlige #https:// kilder eller indsætte nye proxies, en pr. linje.</translation>
-        </message>
-        <message>
             <source>Refresh every (min, 0 to disable)</source>
             <translation>Opfrisk hver (min, 0 til deaktiveret)</translation>
         </message>
@@ -2063,16 +1979,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Eksportér proxyer</translation>
         </message>
         <message>
-            <source>Import…</source>
-            <translation>Importer…</translation>
-        </message>
-        <message>
             <source>Add proxies</source>
             <translation>Tilføj proxyer</translation>
-        </message>
-        <message>
-            <source>%1 proxies</source>
-            <translation>%1 proxies</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
@@ -2089,10 +1997,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
             <translation>Denne opbygning bruger standard MEGA forbindelse til overførsler.</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Opdater</translation>
         </message>
         <message>
             <source>Working proxies</source>
@@ -2285,20 +2189,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>%1 forbindelser</translation>
         </message>
         <message>
-            <source>1 slot</source>
-            <translation>1 slot</translation>
-        </message>
-        <message>
-            <source>%1 slots</source>
-            <translation>%1 slots</translation>
-        </message>
-        <message>
             <source>Cancel uploads</source>
             <translation>Afbryde upload</translation>
-        </message>
-        <message>
-            <source>Clear finished transfers and keep history</source>
-            <translation>Ryd afsluttede overførsler og behold historikken</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2339,14 +2231,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         <message>
             <source>Copy email address</source>
             <translation>Kopiere e-mailadresse</translation>
-        </message>
-        <message>
-            <source>Clear cancelled</source>
-            <translation>Fjern annullerede</translation>
-        </message>
-        <message>
-            <source>Clear failed</source>
-            <translation>Fjern mislykkede</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2433,10 +2317,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Fjern fra kø</translation>
         </message>
         <message>
-            <source>Copy public link</source>
-            <translation>Kopier offentlig link</translation>
-        </message>
-        <message>
             <source>Reconnect slots</source>
             <translation>Genopret forbindelsen til slots</translation>
         </message>
@@ -2465,10 +2345,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Split og fuse filer</translation>
         </message>
         <message>
-            <source>%1 pending</source>
-            <translation>%1 udestående</translation>
-        </message>
-        <message>
             <source>Show account</source>
             <translation>Vis konto</translation>
         </message>
@@ -2491,10 +2367,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         <message>
             <source>Drag to reorder</source>
             <translation>Træk til omordning</translation>
-        </message>
-        <message>
-            <source>Remove from transfers</source>
-            <translation>Fjernelse fra overførsler</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
@@ -2539,36 +2411,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
     <context>
         <name>TransferList</name>
         <message>
-            <source>Progress for %1</source>
-            <translation>Fremskridt for %1</translation>
-        </message>
-        <message>
             <source>Remove from history</source>
             <translation>Fjern fra historien</translation>
-        </message>
-        <message>
-            <source>Retry</source>
-            <translation>Prøv igen</translation>
-        </message>
-        <message>
-            <source>Retry %1</source>
-            <translation>Prøv igen %1</translation>
-        </message>
-        <message>
-            <source>Queue</source>
-            <translation>Lækning</translation>
-        </message>
-        <message>
-            <source>Queue actions for %1</source>
-            <translation>Foranstaltninger i kø for %1</translation>
-        </message>
-        <message>
-            <source>Resume queued download</source>
-            <translation>Resume kø download</translation>
-        </message>
-        <message>
-            <source>Hold queued download</source>
-            <translation>Hold kø download</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2577,14 +2421,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         <message>
             <source>Prioritize download</source>
             <translation>Prioriter download</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuller</translation>
-        </message>
-        <message>
-            <source>Cancel %1</source>
-            <translation>Annuller %1</translation>
         </message>
     </context>
     <context>
@@ -3573,14 +3409,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>At stoppe…</translation>
         </message>
         <message>
-            <source>The private download could not be saved. It will only be available in this session.</source>
-            <translation>Den private download kunne ikke gemmes. Den vil kun være tilgængelig i denne session.</translation>
-        </message>
-        <message>
-            <source>The link could not be saved. This download stays in this session.</source>
-            <translation>Linket kunne ikke gemmes. Denne download forbliver i denne session.</translation>
-        </message>
-        <message>
             <source>This download requires an authorized SmartProxy route.</source>
             <translation>Denne download kræver en godkendt SmartProxy rute.</translation>
         </message>
@@ -3641,10 +3469,6 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Overførslen kunne ikke startes eller gemmes.</translation>
         </message>
         <message>
-            <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
-        </message>
-        <message>
             <source>Transfer history could not be opened.</source>
             <translation>Transferhistorien kunne ikke åbnes.</translation>
         </message>
@@ -3657,16 +3481,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Oplysninger til et nyt forsøg kunne ikke gendannes.</translation>
         </message>
         <message>
-            <source>Confirmed items %1/%2, %3 remaining</source>
-            <translation>Bekræftede elementer %1/%2, %3 tilbage</translation>
-        </message>
-        <message>
             <source>No links available</source>
             <translation>Ingen links til rådighed</translation>
-        </message>
-        <message>
-            <source>Upload links copied.</source>
-            <translation>Uploade links kopieret.</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>
