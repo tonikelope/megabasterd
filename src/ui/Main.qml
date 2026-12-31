@@ -4459,25 +4459,35 @@ ApplicationWindow {
                         background: Rectangle { radius: 10; color: theme.surface; border.color: theme.controlLine }
                     }
                 }
-                RowLayout {
-                    enabled: !playbackPage.running
-                    Label { text: qsTr("Port"); color: theme.text }
-                    AppTextField {
-                        id: videoPort; colors: theme; Layout.preferredWidth: 88
-                        text: window.streaming ? String(window.streaming.port) : "8181"
-                        validator: IntValidator { bottom: 1; top: 65535 }
+                Item {
+                    id: streamControls
+                    Layout.fillWidth: true
+                    readonly property bool stacked: width < streamOptions.implicitWidth + 12 + streamToggle.implicitWidth
+                    implicitHeight: stacked ? streamOptions.height + 8 + streamToggle.height
+                                            : Math.max(streamOptions.height, streamToggle.height)
+                    RowLayout {
+                        id: streamOptions
+                        enabled: !playbackPage.running
+                        Label { text: qsTr("Port"); color: theme.text }
+                        AppTextField {
+                            id: videoPort; objectName: "streamPort"; colors: theme; Layout.preferredWidth: 88
+                            text: window.streaming ? String(window.streaming.port) : "8181"
+                            validator: IntValidator { bottom: 1; top: 65535 }
+                        }
+                        Label { text: qsTr("Buffer (MiB)"); color: theme.text }
+                        AppComboBox {
+                            id: bufferSize; colors: theme; zoom: window.interfaceScale; Layout.preferredWidth: 108
+                            model: ["16","32","64","128","256","512"]
+                            currentIndex: window.streaming ? Math.max(0,model.indexOf(String(window.streaming.capacity))) : 2
+                        }
+                        CheckBox { id: smartStream; text: window.preferences.downloadAccount.length ? qsTr("SmartProxy (anonymous only)") : "SmartProxy"; palette.windowText: theme.text }
                     }
-                    Label { text: qsTr("Buffer (MiB)"); color: theme.text }
-                    AppComboBox {
-                        id: bufferSize; colors: theme; zoom: window.interfaceScale; Layout.preferredWidth: 108
-                        model: ["16","32","64","128","256","512"]
-                        currentIndex: window.streaming ? Math.max(0,model.indexOf(String(window.streaming.capacity))) : 2
-                    }
-                    CheckBox { id: smartStream; text: window.preferences.downloadAccount.length ? qsTr("SmartProxy (anonymous only)") : "SmartProxy"; palette.windowText: theme.text }
-                    Item { Layout.fillWidth: true }
-                }
-                RowLayout {
                     AppButton {
+                        id: streamToggle
+                        objectName: "streamToggle"
+                        anchors.right: parent.right
+                        height: videoPort.height
+                        y: streamControls.stacked ? streamOptions.height + 8 : videoPort.y
                         colors: theme; symbol: playbackPage.running ? "stop" : "play"
                         text: playbackPage.running ? qsTr("Stop streaming") : qsTr("Start streaming")
                         enabled: playbackPage.running || (videoLinks.text.trim().length > 0 && videoPort.acceptableInput)
@@ -4491,10 +4501,11 @@ ApplicationWindow {
                             }
                         }
                     }
-                    Label {
-                        Layout.fillWidth: true; color: theme.muted; wrapMode: Text.Wrap
-                        text: !window.streaming ? "" : window.streaming.message || (playbackPage.running && !window.streaming.url ? qsTr("Checking links…") : "")
-                    }
+                }
+                Label {
+                    visible: text.length > 0
+                    Layout.fillWidth: true; color: theme.muted; wrapMode: Text.Wrap
+                    text: !window.streaming ? "" : window.streaming.message || (playbackPage.running && !window.streaming.url ? qsTr("Checking links…") : "")
                 }
                 ListView {
                     id: playerLinks

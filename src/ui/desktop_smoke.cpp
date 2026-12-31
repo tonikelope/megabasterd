@@ -11441,6 +11441,18 @@ int main(int argc, char* argv[])
                 auto* streamField = window->findChild<QQuickItem*>(QStringLiteral("streamingLinks"));
                 if (!checkOverflow(streamField, "streamingLinkScroll"))
                     return fail("Streaming text overflow did not control its scrollbar");
+                auto* streamBox = window->findChild<QQuickItem*>("streamingLinkScroll");
+                auto* streamAction = window->findChild<QQuickItem*>("streamToggle");
+                auto* streamPort = window->findChild<QQuickItem*>("streamPort");
+                settle();
+                if (!streamBox || !streamAction || !streamPort ||
+                    std::abs(streamAction->mapToItem(streamBox, QPointF(streamAction->width(), 0)).x() -
+                             streamBox->width()) > 2 ||
+                    std::abs(streamAction->mapToItem(streamPort, streamAction->boundingRect().center()).y() -
+                             streamPort->height() / 2) > 2 ||
+                    std::abs(streamAction->height() - streamPort->height()) > 2 ||
+                    !quickWindow->grabWindow().save(output.filePath("streaming-spanish.png")))
+                    return fail("Streaming action must align with the port field and right edge of the editor");
                 const auto streamPasteText = QStringLiteral("Title 1 x 01.mkv [857.19 MB] https://megacrypter.example.org/!abcdefghijklmnop!93abf3d4");
                 QGuiApplication::clipboard()->setText(streamPasteText);
                 if (!verifyEditor(window, streamField, true) || streamField->property("text").toString() != streamPasteText ||
@@ -11830,6 +11842,8 @@ int main(int argc, char* argv[])
                 auto* dropTarget = window->findChild<QQuickItem*>("fileToolsDrop");
                 auto* runTool = window->findChild<QQuickItem*>("startFileTools");
                 if (!dropTarget || !runTool || runTool->isEnabled()) return fail("Missing file drop target");
+                if (std::abs(runTool->mapToItem(form, runTool->boundingRect().center()).x() - form->width() / 2) > 2)
+                    return fail("File tools action is not centered");
                 const auto point = dropTarget->mapToScene(QPointF(15, 15)).toPoint();
                 QMimeData localFiles;
                 const auto sample = directory.filePath("Ejemplo.bin");

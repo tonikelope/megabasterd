@@ -239,32 +239,32 @@ ScrollView {
             Layout.preferredHeight: 1
             color: dialog.colors.line
         }
-        RowLayout {
+        Label {
+            visible: text.length > 0
+            horizontalAlignment: Text.AlignHCenter
             Layout.fillWidth: true
-            Label {
-                Layout.fillWidth: true
-                Layout.minimumWidth: 0
-                text: dialog.tools.automaticFile ? dialog.tools.automaticFile + "  /  " +
-                    (dialog.tools.message || qsTr("Merge parts")) : dialog.tools.message
-                textFormat: Text.PlainText
-                wrapMode: Text.Wrap
-                color: dialog.tools.checksumFailed ? dialog.colors.accent : dialog.colors.text
-            }
-            AppButton {
-                objectName: "startFileTools"
-                colors: dialog.colors
-                primary: !dialog.tools.busy
-                text: dialog.tools.busy ? qsTranslate("QueueView", "Cancel") : qsTr("Start")
-                enabled: dialog.tools.busy || (dialog.files.length > 0 &&
-                    (dialog.merging || (sizeField.acceptableInput && /^[0-9]+$/.test(sizeField.text))))
-                onClicked: {
-                    if (dialog.tools.busy) dialog.tools.cancel()
-                    else {
-                        dialog.tools.start(dialog.files, dialog.output, Number(sizeField.text),
-                                           dialog.merging, dialog.merging && deleteParts.checked,
-                                           !dialog.merging && createChecksum.checked)
-                        deleteParts.checked = false
-                    }
+            Layout.minimumWidth: 0
+            text: dialog.tools.automaticFile ? dialog.tools.automaticFile + "  /  " +
+                (dialog.tools.message || qsTr("Merge parts")) : dialog.tools.message
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+            color: dialog.tools.checksumFailed ? dialog.colors.accent : dialog.colors.text
+        }
+        AppButton {
+            objectName: "startFileTools"
+            Layout.alignment: Qt.AlignHCenter
+            colors: dialog.colors
+            primary: !dialog.tools.busy
+            text: dialog.tools.busy ? qsTranslate("QueueView", "Cancel") : qsTr("Start")
+            enabled: dialog.tools.busy || (dialog.files.length > 0 &&
+                (dialog.merging || (sizeField.acceptableInput && /^[0-9]+$/.test(sizeField.text))))
+            onClicked: {
+                if (dialog.tools.busy) dialog.tools.cancel()
+                else {
+                    dialog.tools.start(dialog.files, dialog.output, Number(sizeField.text),
+                                       dialog.merging, dialog.merging && deleteParts.checked,
+                                       !dialog.merging && createChecksum.checked)
+                    deleteParts.checked = false
                 }
             }
         }
