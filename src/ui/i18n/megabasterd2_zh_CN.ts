@@ -9,7 +9,7 @@
         </message>
         <message>
             <source>No newer release found.</source>
-            <translation>没有更新的版本。</translation>
+            <translation>未发现更高版本。</translation>
         </message>
         <message>
             <source>New version %1</source>
@@ -21,7 +21,7 @@
         </message>
         <message>
             <source>Verifying startup…</source>
-            <translation>正在验证启动…</translation>
+            <translation>正在验证能否启动…</translation>
         </message>
         <message>
             <source>Version %1 is ready.</source>
@@ -29,7 +29,7 @@
         </message>
         <message>
             <source>Finish pending tasks before restarting.</source>
-            <translation>请先完成待处理任务再重启。</translation>
+            <translation>请先完成待处理的任务再重启应用。</translation>
         </message>
         <message>
             <source>Update failed. Try again or visit GitHub Releases.</source>
@@ -37,7 +37,7 @@
         </message>
         <message>
             <source>Open release</source>
-            <translation>查看版本</translation>
+            <translation>查看发布页</translation>
         </message>
         <message>
             <source>Install and restart</source>
@@ -49,7 +49,7 @@
         </message>
         <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
-            <translation>更 MEGA，更胜以往的 BASTERD！</translation>
+            <translation>更 MEGA，更重要的是，比以往更 BASTERD！</translation>
         </message>
         <message>
             <source>About MegaBasterd2</source>
@@ -111,11 +111,11 @@
         </message>
         <message>
             <source>Only expired MEGA sessions on this device will be cleared. Accounts, passwords and cached files will be kept.</source>
-            <translation>仅清除此设备上已过期的 MEGA 会话。将保留账户、密码和缓存。</translation>
+            <translation>仅清除此设备上已过期的 MEGA 会话。账户、密码和缓存文件均会保留。</translation>
         </message>
         <message>
             <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
-            <translation>使用 MEGA 会话或导入的密码更新空间、文件和链接。</translation>
+            <translation>使用 MEGA 会话或导入的密码更新存储空间、文件和链接信息。</translation>
         </message>
         <message>
             <source>Only new or unverified accounts</source>
@@ -123,7 +123,7 @@
         </message>
         <message>
             <source>Exit if every account was updated and no transfers are pending</source>
-            <translation>所有账户均已更新且没有待处理的传输时退出</translation>
+            <translation>所有账户都已更新且没有待处理的传输时退出</translation>
         </message>
         <message>
             <source>Copy report</source>
@@ -142,7 +142,7 @@
         <name>AccountLinksDialog</name>
         <message>
             <source>All files and folders in each selected cloud drive</source>
-            <translation>每个所选账户云盘中的所有文件和文件夹</translation>
+            <translation>所选各账户云盘中的全部文件和文件夹</translation>
         </message>
     </context>
     <context>
@@ -153,7 +153,7 @@
         </message>
         <message>
             <source>Saved passwords for these accounts will also be removed. Files in MEGA will be kept.</source>
-            <translation>同时移除已保存的密码。MEGA 中的文件会保留。</translation>
+            <translation>这些账户已保存的密码也会被移除。MEGA 中的文件会保留。</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -185,7 +185,7 @@
         </message>
         <message>
             <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
-            <translation>勾选账户以批量操作。点击邮箱地址可查看文件。</translation>
+            <translation>勾选账户可批量操作。点击邮箱地址可查看该账户中的文件。</translation>
         </message>
         <message>
             <source>Sort by free space</source>
@@ -193,11 +193,11 @@
         </message>
         <message>
             <source>Include in automatic allocation</source>
-            <translation>包含在自动分配中</translation>
+            <translation>纳入自动分配</translation>
         </message>
         <message>
             <source>Exclude from automatic allocation</source>
-            <translation>不参与自动分配</translation>
+            <translation>从自动分配中排除</translation>
         </message>
         <message>
             <source>Copy email addresses</source>
@@ -213,7 +213,7 @@
         </message>
         <message>
             <source>Sort by email</source>
-            <translation>按电子邮件排序</translation>
+            <translation>按邮箱地址排序</translation>
         </message>
         <message>
             <source>Connection</source>
@@ -241,7 +241,7 @@
         </message>
         <message>
             <source>Busy</source>
-            <translation>忙碌</translation>
+            <translation>忙碌中</translation>
         </message>
         <message>
             <source>Signed in</source>
@@ -253,7 +253,7 @@
         </message>
         <message>
             <source>No matching accounts</source>
-            <translation>没有相匹配的账户</translation>
+            <translation>没有匹配的账户</translation>
         </message>
         <message>
             <source>Hide password</source>
@@ -304,11 +304,11 @@
         </message>
         <message>
             <source>Select visible items</source>
-            <translation>选择可见的项目</translation>
+            <translation>选中所有可见项</translation>
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>清除选择</translation>
+            <translation>取消全选</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -380,7 +380,7 @@
         </message>
         <message>
             <source>Create public links after upload</source>
-            <translation>在上传后创建公开链接</translation>
+            <translation>上传后创建公开链接</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
@@ -388,7 +388,7 @@
         </message>
         <message>
             <source>Saved on this device</source>
-            <translation>在这个设备上保存</translation>
+            <translation>已保存在此设备上</translation>
         </message>
         <message>
             <source>This session only</source>
@@ -412,7 +412,7 @@
         </message>
         <message>
             <source>Restore saved session</source>
-            <translation>恢复会话</translation>
+            <translation>恢复已保存的会话</translation>
         </message>
         <message>
             <source>Remove account from this device</source>
@@ -428,7 +428,7 @@
         </message>
         <message>
             <source>Sign out on this device</source>
-            <translation>退出此设备</translation>
+            <translation>在此设备上退出登录</translation>
         </message>
         <message>
             <source>Up</source>
@@ -440,7 +440,7 @@
         </message>
         <message>
             <source>New upload</source>
-            <translation>新上传</translation>
+            <translation>新建上传</translation>
         </message>
         <message>
             <source>Select files</source>
@@ -460,7 +460,7 @@
         </message>
         <message>
             <source>Automatically selects an account with enough free space for each upload.</source>
-            <translation>为每次上传选择空间足够的账户。</translation>
+            <translation>自动为每项上传选择可用空间足够的账户。</translation>
         </message>
         <message>
             <source>Select an account</source>
@@ -476,7 +476,7 @@
         </message>
         <message>
             <source>Remote folder (optional)</source>
-            <translation>目标文件夹（可选）</translation>
+            <translation>云端文件夹（可选）</translation>
         </message>
         <message>
             <source>Batch folder (optional)</source>
@@ -484,7 +484,7 @@
         </message>
         <message>
             <source>Missing folders will be created. Start with / to use the cloud root.</source>
-            <translation>将自动创建缺少的文件夹。以 / 开头表示从账户根目录开始。</translation>
+            <translation>不存在的文件夹将自动创建。以 / 开头表示从云盘根目录开始。</translation>
         </message>
         <message>
             <source>Enter a valid folder path, such as /Photos/2026.</source>
@@ -524,11 +524,11 @@
         </message>
         <message>
             <source>Save or renew the session on this device</source>
-            <translation>在此设备上保存或续期会话</translation>
+            <translation>在此设备上保存会话或延长其有效期</translation>
         </message>
         <message>
             <source>Selection</source>
-            <translation>选择</translation>
+            <translation>所选项目</translation>
         </message>
         <message>
             <source>Copy all public links in this account</source>
@@ -544,7 +544,7 @@
         </message>
         <message>
             <source>Upload progress</source>
-            <translation>上传</translation>
+            <translation>上传进度</translation>
         </message>
         <message>
             <source>Files in %1</source>
@@ -552,7 +552,7 @@
         </message>
         <message>
             <source>Unavailable link</source>
-            <translation>没有链接</translation>
+            <translation>链接不可用</translation>
         </message>
         <message>
             <source>Open</source>
@@ -649,7 +649,7 @@
         </message>
         <message>
             <source>Next</source>
-            <translation>下一个</translation>
+            <translation>下一步</translation>
         </message>
         <message>
             <source>Permanently delete</source>
@@ -708,7 +708,7 @@
         <name>DownloadOptions</name>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>为这些下载使用 SmartProxy</translation>
+            <translation>这些下载使用 SmartProxy</translation>
         </message>
         <message>
             <source>Use SmartProxy for file data only.</source>
@@ -782,7 +782,7 @@
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
-            <translation>验证后删除分卷和 .sha1 文件</translation>
+            <translation>验证通过后删除分卷和 .sha1 文件</translation>
         </message>
         <message>
             <source>Start</source>
@@ -833,7 +833,7 @@
         </message>
         <message>
             <source>Remember passwords in the system credential store</source>
-            <translation>记住系统凭据库中的密码</translation>
+            <translation>将密码保存在系统凭据库中</translation>
         </message>
         <message>
             <source>Update local passwords</source>
@@ -888,7 +888,7 @@
         </message>
         <message>
             <source>Create and copy</source>
-            <translation>创建和复制</translation>
+            <translation>创建并复制</translation>
         </message>
     </context>
     <context>
@@ -907,7 +907,7 @@
         </message>
         <message>
             <source>Use saved password</source>
-            <translation>使用保存的密码</translation>
+            <translation>使用已保存的密码</translation>
         </message>
         <message>
             <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
@@ -915,7 +915,7 @@
         </message>
         <message>
             <source>No messages</source>
-            <translation>没有消息</translation>
+            <translation>暂无邮件</translation>
         </message>
         <message>
             <source>Previous mailbox</source>
@@ -939,7 +939,7 @@
         </message>
         <message>
             <source>Back to inbox</source>
-            <translation>回到收件箱</translation>
+            <translation>返回收件箱</translation>
         </message>
         <message>
             <source>Close</source>
@@ -947,7 +947,7 @@
         </message>
         <message>
             <source>Open inbox</source>
-            <translation>打开邮箱</translation>
+            <translation>打开收件箱</translation>
         </message>
     </context>
     <context>
@@ -1021,7 +1021,7 @@
         </message>
         <message>
             <source>Keep this key private. It disappears after 30 seconds.</source>
-            <translation>请妥善保管密钥。30 秒后将自动隐藏。</translation>
+            <translation>请勿泄露此密钥。30 秒后将自动隐藏。</translation>
         </message>
         <message>
             <source>Download personal data</source>
@@ -1037,7 +1037,7 @@
         </message>
         <message>
             <source>Remove all local accounts</source>
-            <translation>删除所有本地账户</translation>
+            <translation>移除所有本地账户</translation>
         </message>
         <message>
             <source>Reset MegaBasterd2</source>
@@ -1083,11 +1083,11 @@
         <name>Main</name>
         <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
-            <translation>其他有权访问此文件夹的用户可能可以读取尚未下载完成的文件。</translation>
+            <translation>有权访问此文件夹的其他用户可能会看到未下载完的文件内容。</translation>
         </message>
         <message>
             <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
-            <translation>使用账户时，已授权的网站可以使用你的 MEGA 会话和传输配额。</translation>
+            <translation>使用账户时，已授权的网站可以使用您的 MEGA 会话和传输配额。</translation>
         </message>
         <message>
             <source>Delete from MEGA</source>
@@ -1143,7 +1143,7 @@
         </message>
         <message>
             <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
-            <translation>此网站会收到你为下载或串流所选的任何 MEGA 账户的 SID，可能会使用你的会话和配额。请仅授权你信任的网站。授权在撤销前一直有效。撤销授权无法收回已发送的 SID。</translation>
+            <translation>此网站会收到您为下载或串流所选的任何 MEGA 账户的 SID，可能会使用您的会话和传输配额。请仅授权您信任的网站。授权在撤销前一直有效。撤销授权无法收回已发送的 SID。</translation>
         </message>
         <message>
             <source>Authorize SID</source>
@@ -1155,11 +1155,11 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>清除选择</translation>
+            <translation>取消全选</translation>
         </message>
         <message>
             <source>Select completed transfers in the loaded history</source>
-            <translation>在已加载的历史记录中选择已完成的传输</translation>
+            <translation>选中已加载的历史记录中所有已完成的传输</translation>
         </message>
         <message>
             <source>Copy</source>
@@ -1167,7 +1167,7 @@
         </message>
         <message>
             <source>Copy available public links. Private files stay private.</source>
-            <translation>复制可用的公开链接。私密文件仍保持私密。</translation>
+            <translation>复制可用的公开链接。私密文件不会公开。</translation>
         </message>
         <message>
             <source>Re-enter the password to edit</source>
@@ -1175,7 +1175,7 @@
         </message>
         <message>
             <source>Testing proxy…</source>
-            <translation>正在测试代理...</translation>
+            <translation>正在测试代理…</translation>
         </message>
         <message>
             <source>General proxy</source>
@@ -1195,7 +1195,7 @@
         </message>
         <message>
             <source>GitHub, mail.tm, proxy feeds and other services</source>
-            <translation>GitHub、mail.tm、代理列表和其他服务</translation>
+            <translation>GitHub、mail.tm、代理列表来源及其他服务</translation>
         </message>
         <message>
             <source>Apply</source>
@@ -1223,7 +1223,7 @@
         </message>
         <message>
             <source>User (optional)</source>
-            <translation>用户（可选）</translation>
+            <translation>用户名（可选）</translation>
         </message>
         <message>
             <source>Password</source>
@@ -1275,7 +1275,7 @@
         </message>
         <message>
             <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (仅匿名)</translation>
+            <translation>SmartProxy（仅限匿名访问）</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1315,7 +1315,7 @@
         </message>
         <message>
             <source>New transfers wait in the queue until you unfreeze them.</source>
-            <translation>新传输将在队列中等待，直到你解除冻结。</translation>
+            <translation>新传输会留在队列中等待，直到解除冻结。</translation>
         </message>
         <message>
             <source>Open DLC</source>
@@ -1323,7 +1323,7 @@
         </message>
         <message>
             <source>Send only the DLC identifier to JDownloader to get the key? You can review the links before adding them.</source>
-            <translation>要仅将 DLC 标识符发送给 JDownloader 以获取密钥吗？你可以在添加前检查链接。</translation>
+            <translation>是否仅将 DLC 标识符发送给 JDownloader 以获取密钥？添加前可先检查链接。</translation>
         </message>
         <message>
             <source>The DLC service did not return a key. Try again later.</source>
@@ -1339,15 +1339,15 @@
         </message>
         <message>
             <source>Show confirmation when copying</source>
-            <translation>复制时显示确认提示</translation>
+            <translation>复制后显示确认提示</translation>
         </message>
         <message>
             <source>Notify in the system tray when transfers finish</source>
-            <translation>传输结束时在系统托盘中通知</translation>
+            <translation>传输结束时在系统托盘中显示通知</translation>
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>设为 0 表示不限速。正在进行的传输共享各自的速度上限。</translation>
+            <translation>设为 0 表示不限速。所有下载任务共享下载限速，所有上传任务共享上传限速。</translation>
         </message>
         <message>
             <source>1 link</source>
@@ -1359,7 +1359,7 @@
         </message>
         <message>
             <source>Paste MEGA or MegaCrypter links, or text containing them</source>
-            <translation>粘贴包含 MEGA 或 MegaCrypter 个链接的链接或文本</translation>
+            <translation>粘贴 MEGA 或 MegaCrypter 链接，或包含这些链接的文本</translation>
         </message>
         <message>
             <source>Add</source>
@@ -1395,7 +1395,7 @@
         </message>
         <message>
             <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>将移除此未完成下载的已保存链接和数据块。</translation>
+            <translation>将移除此下载已保存的链接和未完成下载的数据块。</translation>
         </message>
         <message>
             <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
@@ -1415,7 +1415,7 @@
         </message>
         <message>
             <source>Simultaneous downloads</source>
-            <translation>同时下载</translation>
+            <translation>同时下载的任务数</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1443,15 +1443,15 @@
         </message>
         <message>
             <source>MegaBasterd2 settings (*.json)</source>
-            <translation>MegaBasterd2 / 设置 (*.json)</translation>
+            <translation>MegaBasterd2 设置 (*.json)</translation>
         </message>
         <message>
             <source>Settings imported.</source>
-            <translation>导入设置</translation>
+            <translation>设置已导入。</translation>
         </message>
         <message>
             <source>Settings exported.</source>
-            <translation>导出设置</translation>
+            <translation>设置已导出。</translation>
         </message>
         <message>
             <source>Could not read or write these settings.</source>
@@ -1471,7 +1471,7 @@
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
-            <translation>监视包含下载链接的 TXT 文件夹</translation>
+            <translation>监视文件夹中含有下载链接的 TXT 文件</translation>
         </message>
         <message>
             <source>Check every (seconds)</source>
@@ -1491,7 +1491,7 @@
         </message>
         <message>
             <source>Reconnect stalled downloads</source>
-            <translation>重新连接停滞的下载</translation>
+            <translation>重新连接无进度的下载</translation>
         </message>
         <message>
             <source>Pauses and service wait times do not count.</source>
@@ -1603,7 +1603,7 @@
         </message>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>为这些下载使用 SmartProxy</translation>
+            <translation>这些下载使用 SmartProxy</translation>
         </message>
         <message>
             <source>Drop files or folders here</source>
@@ -1627,7 +1627,7 @@
         </message>
         <message>
             <source>Selected files</source>
-            <translation>选择的文件</translation>
+            <translation>所选文件</translation>
         </message>
         <message>
             <source>Continue</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
-            <translation>允许群组访问已解密的未完成下载（仅限受信任的群组）</translation>
+            <translation>允许用户组访问已解密的未完成下载（仅限受信任的用户组）</translation>
         </message>
         <message>
             <source>Same as download folder</source>
@@ -1663,7 +1663,7 @@
         </message>
         <message>
             <source>Simultaneous uploads</source>
-            <translation>同时上传</translation>
+            <translation>同时上传的任务数</translation>
         </message>
         <message>
             <source>Language</source>
@@ -1671,11 +1671,11 @@
         </message>
         <message>
             <source>Appearance</source>
-            <translation>外观</translation>
+            <translation>主题</translation>
         </message>
         <message>
             <source>System</source>
-            <translation>系统</translation>
+            <translation>跟随系统</translation>
         </message>
         <message>
             <source>Dark</source>
@@ -1760,7 +1760,7 @@
         <message>
             <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
 To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 并非 MEGA 官方应用，使用了 MEGA 官方 SDK。
+            <translation>MegaBasterd2 使用了 MEGA 官方 SDK，但并非 MEGA 官方应用。
 使用 MegaBasterd2 必须遵守 MEGA 的服务条款。</translation>
         </message>
         <message>
@@ -1797,7 +1797,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Split folder: maximum size per subfolder</source>
-            <translation>拆分时每个子文件夹的最大大小</translation>
+            <translation>拆分文件夹时每个子文件夹的大小上限</translation>
         </message>
         <message>
             <source>Keep finished transfers in the list</source>
@@ -1805,18 +1805,18 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
-            <translation>成功、失败和已取消的传输将保留到清理列表时。历史记录不受影响。</translation>
+            <translation>已完成、失败和已取消的传输会留在列表中，直到手动清除。历史记录不受影响。</translation>
         </message>
     </context>
     <context>
         <name>ProxyPage</name>
         <message>
             <source>Test in progress. See the debug log for details.</source>
-            <translation>正在测试（可查看调试日志了解更详细的结果）</translation>
+            <translation>正在测试（详细结果见调试日志）</translation>
         </message>
         <message>
             <source>Cancelling…</source>
-            <translation>正在取消...</translation>
+            <translation>正在取消…</translation>
         </message>
         <message>
             <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
@@ -1852,7 +1852,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Unblock proxies</source>
-            <translation>解除代理封锁</translation>
+            <translation>解除对代理的阻止</translation>
         </message>
         <message>
             <source>Permanently blocked</source>
@@ -1896,11 +1896,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
-            <translation>重新测试被阻止的代理，等待配额的除外。通过测试后解除阻止。</translation>
+            <translation>重新测试已阻止的代理，正在等待配额恢复的除外。通过测试后将解除阻止。</translation>
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
-            <translation>直到解除阻止、移除或通过测试。</translation>
+            <translation>将一直阻止，直至手动解除、移除代理或重新测试通过。</translation>
         </message>
         <message>
             <source>Stops pending tests and keeps completed results.</source>
@@ -1928,7 +1928,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>
-            <translation>每行添加一条新记录。现有代理和列表将保留。</translation>
+            <translation>仅添加新条目，每行一项。现有代理和列表将保留。</translation>
         </message>
         <message>
             <source>Test SmartProxy list</source>
@@ -1940,7 +1940,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Quota recovery</source>
-            <translation>用尽配额后恢复</translation>
+            <translation>配额恢复</translation>
         </message>
         <message>
             <source>Time on SmartProxy after the wait (min)</source>
@@ -1960,7 +1960,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Refresh interval</source>
-            <translation>更新间隔</translation>
+            <translation>刷新间隔</translation>
         </message>
         <message>
             <source>Connection timeout (1–120 s)</source>
@@ -1972,15 +1972,15 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Block failed proxies for (1–3600 s)</source>
-            <translation>失效代理的封禁时间 (1–3600 s)</translation>
+            <translation>失效代理的阻止时长 (1–3600 s)</translation>
         </message>
         <message>
             <source>Block duration</source>
-            <translation>封禁时长</translation>
+            <translation>阻止时长</translation>
         </message>
         <message>
             <source>Choose randomly among equally ranked proxies</source>
-            <translation>在优先级相同的代理中随机选择</translation>
+            <translation>在排名相同的代理中随机选择</translation>
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
@@ -1992,7 +1992,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Save and refresh</source>
-            <translation>保存和更新</translation>
+            <translation>保存并刷新</translation>
         </message>
         <message>
             <source>Export proxies</source>
@@ -2052,7 +2052,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Remove all proxies</source>
-            <translation>删除所有代理</translation>
+            <translation>移除所有代理</translation>
         </message>
         <message>
             <source>Reset ranking</source>
@@ -2060,11 +2060,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.</source>
-            <translation>清除已保存的评分和统计数据？代理列表、正在进行的下载和临时屏蔽将保留。</translation>
+            <translation>清除已保存的评分和统计数据？代理列表、正在进行的下载和临时阻止记录将保留。</translation>
         </message>
         <message>
             <source>Saved sources will refill the list on refresh.</source>
-            <translation>刷新时将通过已保存的来源重新填充列表。</translation>
+            <translation>刷新时会从已保存的来源重新填充列表。</translation>
         </message>
         <message>
             <source>Quota (HTTP 509)</source>
@@ -2142,7 +2142,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <name>QueueView</name>
         <message>
             <source>Waiting to split</source>
-            <translation>等待分割</translation>
+            <translation>等待拆分</translation>
         </message>
         <message>
             <source>Calculating SHA-1…</source>
@@ -2162,11 +2162,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Ready to upload</source>
-            <translation>准备上传</translation>
+            <translation>已准备好上传</translation>
         </message>
         <message>
             <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
-            <translation>取消分割？可保留或删除已完成和尚未完成的分卷。原文件将保留。</translation>
+            <translation>取消拆分？可保留已完成和未完成的分卷以便稍后复用，也可以删除它们。原文件保持不变。</translation>
         </message>
         <message>
             <source>Keep parts</source>
@@ -2190,7 +2190,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Delete local folder after upload</source>
-            <translation>上传后删除本地文件夹</translation>
+            <translation>上传完成后删除本地文件夹</translation>
         </message>
         <message>
             <source>Delete local file after upload</source>
@@ -2198,7 +2198,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Copy original link</source>
-            <translation>复制原链接</translation>
+            <translation>复制原始链接</translation>
         </message>
         <message>
             <source>1 connection</source>
@@ -2234,7 +2234,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>将检查 MEGA 中已保存的 %1 个项目。如果匹配，则只上传剩余的文件。</translation>
+            <translation>将在 MEGA 中核对已记录的 %1 个项目。如果全部匹配，则只上传剩余的文件。</translation>
         </message>
         <message>
             <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
@@ -2258,7 +2258,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>New upload</source>
-            <translation>新上传</translation>
+            <translation>新建上传</translation>
         </message>
         <message>
             <source>Reconnecting slots…</source>
@@ -2266,7 +2266,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 active  /  %2 paused  /  %3 queued</source>
-            <translation>%1 进行中 / %2 已暂停 / %3 排队中</translation>
+            <translation>%1 项进行中  /  %2 项已暂停  /  %3 项排队中</translation>
         </message>
         <message>
             <source>Unfreeze all</source>
@@ -2322,11 +2322,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Resume queue</source>
-            <translation>恢复队列</translation>
+            <translation>继续处理队列</translation>
         </message>
         <message>
             <source>Resume pending uploads</source>
-            <translation>恢复未完成的上传</translation>
+            <translation>继续未完成的上传</translation>
         </message>
         <message>
             <source>Move to top</source>
@@ -2358,7 +2358,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 active  /  %2 queued</source>
-            <translation>%1 活动 / %2 排队</translation>
+            <translation>%1 项进行中  /  %2 项排队中</translation>
         </message>
         <message>
             <source>Split and merge files</source>
@@ -2386,15 +2386,15 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Drag to reorder</source>
-            <translation>拖到重新排序</translation>
+            <translation>拖动以重新排序</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
-            <translation>目前没有上传</translation>
+            <translation>当前没有正在上传的任务</translation>
         </message>
         <message>
             <source>Ready to download</source>
-            <translation>准备下载</translation>
+            <translation>已准备好下载</translation>
         </message>
         <message>
             <source>Cancel all</source>
@@ -2406,7 +2406,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Clear finished transfers</source>
-            <translation>清理已结束的传输</translation>
+            <translation>清除已结束的传输</translation>
         </message>
     </context>
     <context>
@@ -2417,7 +2417,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Search by name or public link</source>
-            <translation>按名字或公开链接搜索</translation>
+            <translation>按名称或公开链接搜索</translation>
         </message>
         <message>
             <source>Close</source>
@@ -2425,14 +2425,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Show in tree</source>
-            <translation>在树中显示</translation>
+            <translation>在目录树中显示</translation>
         </message>
     </context>
     <context>
         <name>TransferList</name>
         <message>
             <source>Remove from history</source>
-            <translation>从历史中删除</translation>
+            <translation>从历史记录中移除</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2451,7 +2451,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Delete originals after splitting and other files after successful upload</source>
-            <translation>拆分后删除已拆分文件的原件，其他文件在上传成功后删除</translation>
+            <translation>需拆分的文件在拆分后删除原件，其他文件在上传成功后删除</translation>
         </message>
         <message>
             <source>Delete the original after splitting</source>
@@ -2459,7 +2459,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Double-check parts against the original before deleting it</source>
-            <translation>删除原文件前再次将各分块与原文件进行比对</translation>
+            <translation>删除原文件前再次对照原文件核验各分卷</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>
@@ -2467,7 +2467,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Delete local files and folders after each successful upload</source>
-            <translation>每次上传成功后删除本地文件和文件夹</translation>
+            <translation>每次上传成功后删除对应的本地文件和文件夹</translation>
         </message>
         <message>
             <source>Delete each local file after a successful upload</source>
@@ -2487,7 +2487,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Upload the checksum of the original file with part 1 in the same account and folder.</source>
-            <translation>将原文件的校验和上传到第 1 部分所在的账户和文件夹。</translation>
+            <translation>将原文件的校验和与第 1 个分卷一起上传到同一账户的同一文件夹。</translation>
         </message>
         <message>
             <source>Upload metadata as TXT</source>
@@ -2544,11 +2544,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Cached free space</source>
-            <translation>缓存的可用空间</translation>
+            <translation>上次缓存的可用空间</translation>
         </message>
         <message>
             <source>Excluded from automatic allocation</source>
-            <translation>免于自动分配</translation>
+            <translation>已从自动分配中排除</translation>
         </message>
         <message>
             <source>Skipped accounts</source>
@@ -2568,11 +2568,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Some saved accounts are unavailable.</source>
-            <translation>有些存储账户无法使用。</translation>
+            <translation>部分已保存的账户不可用。</translation>
         </message>
         <message>
             <source>Could not load the saved accounts.</source>
-            <translation>无法加载保存的账户。</translation>
+            <translation>无法加载已保存的账户。</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
@@ -2580,7 +2580,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>这份私人下载不再可用。</translation>
+            <translation>此私密下载已不可用。</translation>
         </message>
         <message>
             <source>No saved data</source>
@@ -2592,11 +2592,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Some accounts could not be searched.</source>
-            <translation>一些账户无法搜索。</translation>
+            <translation>无法在部分账户中搜索。</translation>
         </message>
         <message>
             <source>Showing the first 500 results</source>
-            <translation>显示前500个结果</translation>
+            <translation>显示前 500 个结果</translation>
         </message>
         <message>
             <source>No matches</source>
@@ -2678,11 +2678,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>MEGA did not respond in time. Try again.</source>
-            <translation>MEGA 没有及时回复，再试一次。</translation>
+            <translation>MEGA 未及时响应。请重试。</translation>
         </message>
         <message>
             <source>The account request was cancelled.</source>
-            <translation>账户请求被取消。</translation>
+            <translation>账户请求已取消。</translation>
         </message>
         <message>
             <source>No saved session was found for that email address.</source>
@@ -2750,7 +2750,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Some files could not be read.</source>
-            <translation>一些文件无法读取。</translation>
+            <translation>部分文件无法读取。</translation>
         </message>
         <message>
             <source>Preparing files…</source>
@@ -2758,15 +2758,15 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>没有账户有足够的空间。</translation>
+            <translation>所有账户的可用空间都不足。</translation>
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>选择的文件超过上传队列限制。</translation>
+            <translation>所选文件数超出上传队列上限。</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>上传 / 取消</translation>
+            <translation>上传已取消。</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
@@ -2782,7 +2782,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>检查可用空间…</translation>
+            <translation>正在检查可用空间…</translation>
         </message>
         <message>
             <source>The upload completed but the link could not be created.</source>
@@ -2802,7 +2802,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The account contents have changed. Refresh and try again.</source>
-            <translation>账户内容已经改变了，请刷新，再试一次。</translation>
+            <translation>账户内容已更改。请刷新后重试。</translation>
         </message>
         <message>
             <source>The account could not be emptied.</source>
@@ -2834,7 +2834,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>This item is shared, public or has previous versions.</source>
-            <translation>本项目共享，公开或有以前的版本。</translation>
+            <translation>此项目已共享、已公开或有历史版本。</translation>
         </message>
         <message>
             <source>Could not delete all items.</source>
@@ -2846,7 +2846,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Could not complete the copy. Check the destination before retrying.</source>
-            <translation>无法完成复制，请检查目的地，然后再尝试。</translation>
+            <translation>无法完成复制。请检查目标位置后重试。</translation>
         </message>
         <message>
             <source>Creating public links…</source>
@@ -2898,7 +2898,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The selected item has changed. Refresh and try again.</source>
-            <translation>选择的项目已改变. 刷新并再尝试。</translation>
+            <translation>所选项目已更改。请刷新后重试。</translation>
         </message>
         <message>
             <source>%1 of %2</source>
@@ -2930,7 +2930,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Refresh before retrying.</source>
-            <translation>MEGA 无法确认上传. 在重新尝试之前更新。</translation>
+            <translation>MEGA 无法确认上传结果。请刷新后重试。</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Check this folder for %1 before retrying.</source>
@@ -3030,7 +3030,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <name>mb2::desktop::FileTools</name>
         <message>
             <source>Files are ready.</source>
-            <translation>文件已经准备好了。</translation>
+            <translation>文件已就绪。</translation>
         </message>
         <message>
             <source>File merged. Some source files could not be deleted.</source>
@@ -3042,7 +3042,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Check the files, available space and destination.</source>
-            <translation>检查文件，可用空间和目的地。</translation>
+            <translation>请检查文件、可用空间和目标位置。</translation>
         </message>
         <message>
             <source>Missing or invalid parts.</source>
@@ -3054,14 +3054,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>A destination file already exists.</source>
-            <translation>一个目的地文件已经存在。</translation>
+            <translation>目标文件已存在。</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>访问被拒绝，检查邮箱和密码。</translation>
+            <translation>访问被拒绝。请检查邮箱地址和密码。</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
@@ -3069,7 +3069,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The message is too large to display.</source>
-            <translation>这个信息太大了，不能显示。</translation>
+            <translation>邮件过大，无法显示。</translation>
         </message>
         <message>
             <source>Could not read the mailbox.</source>
@@ -3077,11 +3077,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The server returned an invalid response.</source>
-            <translation>服务器回复了一个无效的响应。</translation>
+            <translation>服务器返回了无效响应。</translation>
         </message>
         <message>
             <source>No subject</source>
-            <translation>没有主题</translation>
+            <translation>无主题</translation>
         </message>
         <message>
             <source>No plain text available.</source>
@@ -3104,7 +3104,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source> / Refresh to load remote lists</source>
-            <translation> / 更新以加载远程列表</translation>
+            <translation> / 刷新以加载远程列表</translation>
         </message>
         <message>
             <source>Unavailable lists: %1. The last valid entries were kept.</source>
@@ -3112,7 +3112,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Proxy lists updated.</source>
-            <translation>代理列表更新。</translation>
+            <translation>代理列表已更新。</translation>
         </message>
         <message>
             <source>Could not update the proxy lists.</source>
@@ -3120,7 +3120,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 来源 / %2 添加 / %3 跳过</translation>
+            <translation>%1 个来源 / 已添加 %2 项 / 已跳过 %3 项</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3148,15 +3148,15 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Average duration</source>
-            <translation>平均持续时间</translation>
+            <translation>平均耗时</translation>
         </message>
         <message>
             <source>No authentication</source>
-            <translation>没有身份验证</translation>
+            <translation>无需身份验证</translation>
         </message>
         <message>
             <source>Credential saved</source>
-            <translation>已保存的凭据</translation>
+            <translation>凭据已保存</translation>
         </message>
         <message>
             <source>No working proxies to export.</source>
@@ -3176,15 +3176,15 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>代理目录无法锁定。</translation>
+            <translation>无法锁定代理目录。</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
-            <translation>代理目录无法打开。</translation>
+            <translation>无法打开代理目录。</translation>
         </message>
         <message>
             <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 保存 / %2 错过 / %3 凭证不存在</translation>
+            <translation>已保存 %1 项 / 已跳过 %2 项 / %3 项凭据不可用</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3200,14 +3200,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The proxy could not be removed.</source>
-            <translation>代理无法删除。</translation>
+            <translation>无法移除代理。</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::PublicFolderController</name>
         <message>
             <source>Selected links</source>
-            <translation>选择的链接</translation>
+            <translation>所选链接</translation>
         </message>
         <message>
             <source>Could not read links at positions %1.</source>
@@ -3215,7 +3215,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
-            <translation>太多链接，把列表分成小批。</translation>
+            <translation>链接过多。请分成较小的批次。</translation>
         </message>
         <message>
             <source>This folder contains no files.</source>
@@ -3235,7 +3235,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>MEGA did not respond in time.</source>
-            <translation>MEGA 没有及时回应。</translation>
+            <translation>MEGA 未及时响应。</translation>
         </message>
         <message>
             <source>The folder request was cancelled.</source>
@@ -3302,15 +3302,15 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Enter a complete HTTPS link for MEGA or MegaCrypter.</source>
-            <translation>输入 MEGA 或 MegaCrypter 的完整 HTTPS 链接。</translation>
+            <translation>请输入完整的 MEGA 或 MegaCrypter HTTPS 链接。</translation>
         </message>
         <message>
             <source>Incorrect MegaCrypter password.</source>
-            <translation>错误的 MegaCrypter 密码。</translation>
+            <translation>MegaCrypter 密码错误。</translation>
         </message>
         <message>
             <source>This MegaCrypter link requires a password.</source>
-            <translation>这个 MegaCrypter 链接需要密码。</translation>
+            <translation>此 MegaCrypter 链接需要密码。</translation>
         </message>
         <message>
             <source>MegaCrypter connection failed.</source>
@@ -3318,11 +3318,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Quota reached. Retry at %1.</source>
-            <translation>已达到传输配额，将于 %1 重试。</translation>
+            <translation>传输配额已用尽，将于 %1 重试。</translation>
         </message>
         <message>
             <source>Direct MEGA download quota reached. Retry at %1.</source>
-            <translation>已达到 MEGA 直接下载配额，将于 %1 重试。</translation>
+            <translation>MEGA 直连下载配额已用尽，将于 %1 重试。</translation>
         </message>
         <message>
             <source>Too many requests. Retry at %1.</source>
@@ -3330,7 +3330,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Transfer quota reached. Retry later.</source>
-            <translation>已达到传输配额，请稍后重试。</translation>
+            <translation>传输配额已用尽，请稍后重试。</translation>
         </message>
         <message>
             <source>MegaCrypter error %1</source>
@@ -3338,11 +3338,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Invalid MegaCrypter response.</source>
-            <translation>无效的 MegaCrypter 响应。</translation>
+            <translation>MegaCrypter 返回的响应无效。</translation>
         </message>
         <message>
             <source>The file failed MEGA integrity verification.</source>
-            <translation>文件未能验证 MEGA 的完整性。</translation>
+            <translation>文件未通过 MEGA 的完整性验证。</translation>
         </message>
         <message>
             <source>The file could not be written.</source>
@@ -3382,7 +3382,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Priority</source>
-            <translation>优先事项</translation>
+            <translation>优先</translation>
         </message>
         <message>
             <source>Private download</source>
@@ -3390,7 +3390,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Choose an absolute local file path for the download.</source>
-            <translation>选择下载的绝对本地文件路径。</translation>
+            <translation>请为下载文件选择本地绝对路径。</translation>
         </message>
         <message>
             <source>A transfer already uses that save location.</source>
@@ -3402,7 +3402,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Could not read the saved private download.</source>
-            <translation>无法阅读保存的私下下载。</translation>
+            <translation>无法读取已保存的私密下载。</translation>
         </message>
         <message>
             <source>The queue settings for this download could not be saved.</source>
@@ -3418,7 +3418,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Waiting for retry</source>
-            <translation>等待再次尝试</translation>
+            <translation>等待重试</translation>
         </message>
         <message>
             <source>Running</source>
@@ -3430,7 +3430,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>This download requires an authorized SmartProxy route.</source>
-            <translation>这个下载需要一个授权的 SmartProxy 路线。</translation>
+            <translation>此下载需要已授权的 SmartProxy 线路。</translation>
         </message>
         <message>
             <source>The saved link is missing from the credential vault.</source>
@@ -3442,7 +3442,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>这份私人下载不再可用。</translation>
+            <translation>此私密下载已不可用。</translation>
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
@@ -3466,7 +3466,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The destination already exists or could not be used safely.</source>
-            <translation>目的地已经存在或无法安全使用。</translation>
+            <translation>目标位置已存在或无法安全使用。</translation>
         </message>
         <message>
             <source>Could not save the retry. The original download is still available.</source>
@@ -3478,7 +3478,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>No eligible SmartProxy route or proxy credential is available.</source>
-            <translation>没有可用的合规 SmartProxy 线路或代理凭据。</translation>
+            <translation>没有符合条件的 SmartProxy 线路或可用的代理凭据。</translation>
         </message>
         <message>
             <source>MEGA error %1</source>
@@ -3502,11 +3502,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>No links available</source>
-            <translation>没有链接</translation>
+            <translation>没有可用的链接</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>
-            <translation>有些链接无法复制。</translation>
+            <translation>部分链接无法复制。</translation>
         </message>
         <message>
             <source>Download links copied.</source>
@@ -3514,11 +3514,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Some recent transfers could not be saved to history.</source>
-            <translation>部分近期传输无法保存到历史记录。</translation>
+            <translation>部分近期传输无法保存到历史记录中。</translation>
         </message>
         <message>
             <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
-            <translation>无法保存来源。重启后，请使用相同的目标目录和临时文件夹添加同一文件，以恢复已验证的数据块。</translation>
+            <translation>无法保存下载来源。重启后，请用相同的目标位置和临时文件夹重新添加同一文件，即可复用已验证的数据块继续下载。</translation>
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
@@ -3545,7 +3545,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>选择的文件超过上传队列限制。</translation>
+            <translation>所选文件数超出上传队列上限。</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3553,11 +3553,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Some files could not be read.</source>
-            <translation>一些文件无法读取。</translation>
+            <translation>部分文件无法读取。</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>上传 / 取消</translation>
+            <translation>上传已取消。</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
@@ -3565,11 +3565,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>没有账户有足够的空间。</translation>
+            <translation>所有账户的可用空间都不足。</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>检查可用空间…</translation>
+            <translation>正在检查可用空间…</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
@@ -3623,7 +3623,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>所有传输成功后关闭应用。如果有传输失败，应用会保持打开。</translation>
+            <translation>所有传输均成功后关闭应用。如果有传输失败，应用会保持打开。</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
@@ -3647,7 +3647,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>保留部分数据，以便继续已取消的下载。</translation>
+            <translation>保留已下载的部分，以便继续已取消的下载。</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
@@ -3655,7 +3655,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
-            <translation>上传时生成图片和视频缩略图</translation>
+            <translation>上传时为支持的照片和视频生成预览。</translation>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
@@ -3671,7 +3671,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
-            <translation>在优先级相同的代理中随机选择</translation>
+            <translation>多个代理排名相同时，随机选择其中一个。</translation>
         </message>
         <message>
             <source>Choose a new route after each block downloads successfully.</source>
@@ -3690,7 +3690,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <name>mb2::desktop::Streaming</name>
         <message>
             <source>No MEGA or MegaCrypter file links found.</source>
-            <translation>未找到 MEGA 或 MegaCrypter 链接。</translation>
+            <translation>未找到 MEGA 或 MegaCrypter 文件链接。</translation>
         </message>
         <message>
             <source>Check the links and port.</source>
@@ -3706,7 +3706,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Cannot open file link %1.</source>
-            <translation>无法打开链接 %1。</translation>
+            <translation>无法打开文件链接 %1。</translation>
         </message>
         <message>
             <source>Check the names and numbering of the parts.</source>

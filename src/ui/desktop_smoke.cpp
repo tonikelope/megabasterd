@@ -9134,6 +9134,7 @@ int main(int argc, char* argv[])
             if (aboutButton->property("symbol").toString() != "info") return fail("Update bell did not clear");
         }
         if (spanish) {
+            const auto selectedCount = QCoreApplication::translate("AccountList", "Selected: %1");
             auto* routeLabel = window->findChild<QQuickItem*>("transfersTitleProxyBadge");
             auto* directions = window->findChild<QObject*>("transferTabs");
             if (!routeLabel || !directions || !routeLabel->isVisible()) return fail("Missing download proxy routeLabel");
@@ -10554,8 +10555,8 @@ int main(int argc, char* argv[])
                     settle();
                     const auto* marked = visibleChild(visibleChild, scene, "markedAccountCount");
                     const auto* space = visibleChild(visibleChild, scene, "accountSpaceSummary");
-                    if (!marked || marked->property("text").toString() != "Marcadas 1 / 100" ||
-                        !space || !space->property("text").toString().startsWith(QStringLiteral("Libre en la selección")) ||
+                    if (!marked || marked->property("text").toString() != selectedCount.arg(1) + " / 100" ||
+                        !space || !space->property("text").toString().startsWith(QCoreApplication::translate("AccountList", "Free space in selection")) ||
                         space->property("truncated").toBool() ||
                         header->property("checkState").toInt() != Qt::PartiallyChecked ||
                         window->property("selectedAccount").toInt() != selected ||
@@ -10563,7 +10564,7 @@ int main(int argc, char* argv[])
                         !clickItem(header)) return fail("One marked account should show partial selection");
                     settle();
                     if (!header->property("checked").toBool() ||
-                        marked->property("text").toString() != "Marcadas 100 / 100" ||
+                        marked->property("text").toString() != selectedCount.arg(100) + " / 100" ||
                         !header->property("helpText").toString().contains(QStringLiteral("Quitar selección")) ||
                         !clickItem(header))
                         return fail("Cannot extend partial selection to all visible accounts");
@@ -10642,7 +10643,7 @@ int main(int argc, char* argv[])
                 settle();
                 auto* copyCompact = visibleChild(visibleChild, scene, "copyAccountEmails");
                 auto* countCompact = visibleChild(visibleChild, scene, "markedAccountCount");
-                if (!countCompact || !countCompact->property("text").toString().contains("Marcadas 100") ||
+                if (!countCompact || !countCompact->property("text").toString().contains(selectedCount.arg(100)) ||
                     !copyCompact || copyCompact->property("symbol").toString() != "copy" ||
                     !screen.contains(copyCompact->mapRectToScene(copyCompact->boundingRect())) ||
                     !quickWindow->grabWindow().save(output.filePath("doctor-min-selected-spanish.png")) ||
@@ -14147,7 +14148,7 @@ int main(int argc, char* argv[])
                         return fail("Cannot load proxy row translation");
                     engine.retranslate();
                     proxies.retranslate();
-                    if (!idx.data(role("testResult")).toString().contains("Test fallido") ||
+                    if (!idx.data(role("testResult")).toString().contains(rowLanguage.translate("mb2::desktop::ProxyController", "Test failed")) ||
                         !idx.data(role("routeHealth")).toString().contains("Errores de proxy") ||
                         idx.data(role("credentialState")).toString() != "Sin autenticación")
                         return fail("SmartProxy model did not switch to Spanish");

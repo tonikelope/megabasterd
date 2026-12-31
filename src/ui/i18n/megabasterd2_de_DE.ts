@@ -17,7 +17,7 @@
         </message>
         <message>
             <source>Downloading %1%</source>
-            <translation>Download %1%</translation>
+            <translation>Download: %1 %</translation>
         </message>
         <message>
             <source>Verifying startup…</source>
@@ -37,7 +37,7 @@
         </message>
         <message>
             <source>Open release</source>
-            <translation>Release öffnen</translation>
+            <translation>Versionsseite öffnen</translation>
         </message>
         <message>
             <source>Install and restart</source>
@@ -65,7 +65,7 @@
         </message>
         <message>
             <source>Made in Spain</source>
-            <translation>Hergestellt in Spanien</translation>
+            <translation>Entwickelt in Spanien</translation>
         </message>
         <message>
             <source>Close</source>
@@ -111,11 +111,11 @@
         </message>
         <message>
             <source>Only expired MEGA sessions on this device will be cleared. Accounts, passwords and cached files will be kept.</source>
-            <translation>Nur abgelaufene MEGA-Sitzungen auf diesem Gerät werden gelöscht. Konten, Passwörter und zwischengespeicherte Daten bleiben erhalten.</translation>
+            <translation>Nur abgelaufene MEGA-Sitzungen auf diesem Gerät werden gelöscht. Konten, Passwörter und zwischengespeicherte Dateien bleiben erhalten.</translation>
         </message>
         <message>
             <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
-            <translation>Aktualisiert Speicherplatz, Dateien und Links mit der MEGA-Sitzung oder dem importierten Passwort.</translation>
+            <translation>Aktualisiert Speicherplatzangaben, Dateien und Links über Ihre MEGA-Sitzung oder mit dem importierten Passwort.</translation>
         </message>
         <message>
             <source>Only new or unverified accounts</source>
@@ -135,7 +135,7 @@
         </message>
         <message>
             <source>Stop</source>
-            <translation>Anhalten</translation>
+            <translation>Stoppen</translation>
         </message>
     </context>
     <context>
@@ -149,11 +149,11 @@
         <name>AccountList</name>
         <message>
             <source>Remove selected accounts from this device?</source>
-            <translation>Ausgewählte Konten aus diesem Gerät entfernen?</translation>
+            <translation>Ausgewählte Konten von diesem Gerät entfernen?</translation>
         </message>
         <message>
             <source>Saved passwords for these accounts will also be removed. Files in MEGA will be kept.</source>
-            <translation>Die gespeicherten Passwörter werden ebenfalls entfernt. Dateien in MEGA bleiben erhalten.</translation>
+            <translation>Die gespeicherten Passwörter dieser Konten werden ebenfalls entfernt. Die Dateien bei MEGA bleiben erhalten.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -161,7 +161,7 @@
         </message>
         <message>
             <source>Remove</source>
-            <translation>Löschen</translation>
+            <translation>Entfernen</translation>
         </message>
         <message>
             <source>Search accounts</source>
@@ -177,35 +177,35 @@
         </message>
         <message>
             <source>Selected: %1</source>
-            <translation>Markiert %1</translation>
+            <translation>Ausgewählt: %1</translation>
         </message>
         <message>
             <source>Free space in selection</source>
-            <translation>Frei in der Auswahl</translation>
+            <translation>Freier Speicherplatz der ausgewählten Konten</translation>
         </message>
         <message>
             <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
-            <translation>Konten für gemeinsame Aktionen ankreuzen. Ein Klick auf die E-Mail-Adresse zeigt die Dateien.</translation>
+            <translation>Konten für gemeinsame Aktionen auswählen. Klicken Sie auf eine E-Mail-Adresse, um die Dateien des Kontos anzuzeigen.</translation>
         </message>
         <message>
             <source>Sort by free space</source>
-            <translation>Nach freiem Speicher</translation>
+            <translation>Nach freiem Speicherplatz sortieren</translation>
         </message>
         <message>
             <source>Include in automatic allocation</source>
-            <translation>In die automatische Zuweisung einzubeziehen</translation>
+            <translation>Bei der automatischen Zuweisung berücksichtigen</translation>
         </message>
         <message>
             <source>Exclude from automatic allocation</source>
-            <translation>Ausgeschlossen von der automatischen Zuweisung</translation>
+            <translation>Von der automatischen Zuweisung ausschließen</translation>
         </message>
         <message>
             <source>Copy email addresses</source>
-            <translation>Kopieren Sie E-Mail-Adressen</translation>
+            <translation>E-Mail-Adressen kopieren</translation>
         </message>
         <message>
             <source>Remove selected</source>
-            <translation>Ausgewählte Entfernen</translation>
+            <translation>Auswahl entfernen</translation>
         </message>
         <message>
             <source>Free space</source>
@@ -213,7 +213,7 @@
         </message>
         <message>
             <source>Sort by email</source>
-            <translation>E-Mail-Sortierung</translation>
+            <translation>Nach E-Mail-Adresse sortieren</translation>
         </message>
         <message>
             <source>Connection</source>
@@ -221,7 +221,7 @@
         </message>
         <message>
             <source>Cached</source>
-            <translation>Im Cache</translation>
+            <translation>Zwischengespeichert</translation>
         </message>
         <message>
             <source>Showing saved data. File actions connect to MEGA and check the selection first.</source>
@@ -229,7 +229,7 @@
         </message>
         <message>
             <source>Used space</source>
-            <translation>Gebrauchsfläche</translation>
+            <translation>Belegter Speicherplatz</translation>
         </message>
         <message>
             <source>No accounts yet</source>
@@ -237,11 +237,11 @@
         </message>
         <message>
             <source>Show password</source>
-            <translation>Kennwort anzeigen</translation>
+            <translation>Passwort anzeigen</translation>
         </message>
         <message>
             <source>Busy</source>
-            <translation>Ich bin beschäftigt .</translation>
+            <translation>Beschäftigt</translation>
         </message>
         <message>
             <source>Signed in</source>
@@ -253,7 +253,7 @@
         </message>
         <message>
             <source>No matching accounts</source>
-            <translation>Keine entsprechenden Konten</translation>
+            <translation>Keine passenden Konten</translation>
         </message>
         <message>
             <source>Hide password</source>
@@ -261,7 +261,7 @@
         </message>
         <message>
             <source>Total free space</source>
-            <translation>Gesamtfreier Raum</translation>
+            <translation>Freier Speicherplatz insgesamt</translation>
         </message>
     </context>
     <context>
@@ -276,39 +276,39 @@
         </message>
         <message>
             <source>Choose files to upload</source>
-            <translation>Dateien hochladen</translation>
+            <translation>Dateien zum Hochladen auswählen</translation>
         </message>
         <message>
             <source>Copy public links</source>
-            <translation>Kopieren Sie öffentliche Links</translation>
+            <translation>Öffentliche Links kopieren</translation>
         </message>
         <message>
             <source>Copy public link</source>
-            <translation>Kopieren Sie den öffentlichen Link</translation>
+            <translation>Öffentlichen Link kopieren</translation>
         </message>
         <message>
             <source>Create public links</source>
-            <translation>Erstellen Sie öffentliche Links</translation>
+            <translation>Öffentliche Links erstellen</translation>
         </message>
         <message>
             <source>Create public link</source>
-            <translation>Erstellen Sie einen öffentlichen Link</translation>
+            <translation>Öffentlichen Link erstellen</translation>
         </message>
         <message>
             <source>Revoke public links</source>
-            <translation>Aufhebung der öffentlichen Verknüpfungen</translation>
+            <translation>Öffentliche Links widerrufen</translation>
         </message>
         <message>
             <source>Revoke public link</source>
-            <translation>Aufhebung des öffentlichen Verknüpfens</translation>
+            <translation>Öffentlichen Link widerrufen</translation>
         </message>
         <message>
             <source>Select visible items</source>
-            <translation>Wählen Sie sichtbare Elemente aus</translation>
+            <translation>Sichtbare Elemente auswählen</translation>
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Eine klare Auswahl</translation>
+            <translation>Auswahl aufheben</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -316,15 +316,15 @@
         </message>
         <message>
             <source>Copy name</source>
-            <translation>Kopie-Name</translation>
+            <translation>Namen kopieren</translation>
         </message>
         <message>
             <source>Copy path</source>
-            <translation>Kopieren Sie den Weg</translation>
+            <translation>Pfad kopieren</translation>
         </message>
         <message>
             <source>Create folder</source>
-            <translation>Erstellen von Ordnern</translation>
+            <translation>Ordner erstellen</translation>
         </message>
         <message>
             <source>New name</source>
@@ -340,11 +340,11 @@
         </message>
         <message>
             <source>Remove this account from the list?</source>
-            <translation>Das Konto aus der Liste zu entfernen?</translation>
+            <translation>Dieses Konto aus der Liste entfernen?</translation>
         </message>
         <message>
             <source>Remove</source>
-            <translation>Löschen</translation>
+            <translation>Entfernen</translation>
         </message>
         <message>
             <source>Upload folder</source>
@@ -376,15 +376,15 @@
         </message>
         <message>
             <source>Part size (MiB)</source>
-            <translation>Teilgröße (MiB)</translation>
+            <translation>Größe pro Teil (MiB)</translation>
         </message>
         <message>
             <source>Create public links after upload</source>
-            <translation>Erstellen Sie öffentliche Links nach dem Upload</translation>
+            <translation>Nach dem Upload öffentliche Links erstellen</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Jeder mit einem Link kann auf die entsprechende Datei oder Ordner zugreifen.</translation>
+            <translation>Wer den Link hat, kann auf die zugehörige Datei oder den zugehörigen Ordner zugreifen.</translation>
         </message>
         <message>
             <source>Saved on this device</source>
@@ -392,7 +392,7 @@
         </message>
         <message>
             <source>This session only</source>
-            <translation>Nur diese Sitzung</translation>
+            <translation>Nur für diese Sitzung</translation>
         </message>
         <message>
             <source>Email address</source>
@@ -412,11 +412,11 @@
         </message>
         <message>
             <source>Restore saved session</source>
-            <translation>Sitzung wiederherstellen</translation>
+            <translation>Gespeicherte Sitzung wiederherstellen</translation>
         </message>
         <message>
             <source>Remove account from this device</source>
-            <translation>Entfernen Sie das Konto von diesem Gerät</translation>
+            <translation>Konto von diesem Gerät entfernen</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -432,7 +432,7 @@
         </message>
         <message>
             <source>Up</source>
-            <translation>Hoch</translation>
+            <translation>Eine Ebene höher</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -440,43 +440,43 @@
         </message>
         <message>
             <source>New upload</source>
-            <translation>Neue Upload</translation>
+            <translation>Neuer Upload</translation>
         </message>
         <message>
             <source>Select files</source>
-            <translation>Auswahl von Dateien</translation>
+            <translation>Dateien auswählen</translation>
         </message>
         <message>
             <source>Select folder</source>
-            <translation>Wählen Sie Ordner aus</translation>
+            <translation>Ordner auswählen</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Lassen Sie hier Dateien und Ordner fallen.</translation>
+            <translation>Dateien und Ordner hier ablegen.</translation>
         </message>
         <message>
             <source>Destination</source>
-            <translation>Bestimmungsort</translation>
+            <translation>Ziel</translation>
         </message>
         <message>
             <source>Automatically selects an account with enough free space for each upload.</source>
-            <translation>Wählt für jeden Upload ein Konto mit genügend Speicherplatz aus.</translation>
+            <translation>Wählt für jeden Upload automatisch ein Konto mit genügend freiem Speicherplatz aus.</translation>
         </message>
         <message>
             <source>Select an account</source>
-            <translation>Wählen Sie ein Konto aus</translation>
+            <translation>Konto auswählen</translation>
         </message>
         <message>
             <source>Manage account</source>
-            <translation>Kontoverwaltung</translation>
+            <translation>Konto verwalten</translation>
         </message>
         <message>
             <source>The first account with enough space will be used.</source>
-            <translation>Das erste Konto mit genügend Platz wird genutzt.</translation>
+            <translation>Das erste Konto mit ausreichend freiem Speicherplatz wird verwendet.</translation>
         </message>
         <message>
             <source>Remote folder (optional)</source>
-            <translation>Zielordner (optional)</translation>
+            <translation>Cloud-Ordner (optional)</translation>
         </message>
         <message>
             <source>Batch folder (optional)</source>
@@ -492,19 +492,19 @@
         </message>
         <message>
             <source>Split folder</source>
-            <translation>Split-Ordner</translation>
+            <translation>Ordner aufteilen</translation>
         </message>
         <message>
             <source>Create a separate transfer for each top-level file and folder.</source>
-            <translation>Erstellen Sie eine separate Übertragung für jede Top-Level-Datei und -Ordner.</translation>
+            <translation>Für jede Datei und jeden Ordner auf der obersten Ebene eine eigene Übertragung erstellen.</translation>
         </message>
         <message>
             <source>Split file</source>
-            <translation>Split-Datei</translation>
+            <translation>Datei aufteilen</translation>
         </message>
         <message>
             <source>Keep all items in one account</source>
-            <translation>Alle Artikel auf einem Konto</translation>
+            <translation>Alle Elemente im selben Konto speichern</translation>
         </message>
         <message>
             <source>Part</source>
@@ -516,11 +516,11 @@
         </message>
         <message>
             <source>Start upload</source>
-            <translation>Starten Sie das Upload</translation>
+            <translation>Upload starten</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>Importe</translation>
+            <translation>Importieren</translation>
         </message>
         <message>
             <source>Save or renew the session on this device</source>
@@ -532,7 +532,7 @@
         </message>
         <message>
             <source>Copy all public links in this account</source>
-            <translation>Kopieren Sie alle öffentlichen Links in diesem Konto</translation>
+            <translation>Alle öffentlichen Links dieses Kontos kopieren</translation>
         </message>
         <message>
             <source>Upload folder…</source>
@@ -544,7 +544,7 @@
         </message>
         <message>
             <source>Upload progress</source>
-            <translation>Hochladen</translation>
+            <translation>Upload-Fortschritt</translation>
         </message>
         <message>
             <source>Files in %1</source>
@@ -552,7 +552,7 @@
         </message>
         <message>
             <source>Unavailable link</source>
-            <translation>Nicht verfügbare Verbindung</translation>
+            <translation>Link nicht verfügbar</translation>
         </message>
         <message>
             <source>Open</source>
@@ -560,11 +560,11 @@
         </message>
         <message>
             <source>Open %1</source>
-            <translation>Öffnen %1</translation>
+            <translation>%1 öffnen</translation>
         </message>
         <message>
             <source>More actions</source>
-            <translation>Mehr Aktionen</translation>
+            <translation>Weitere Aktionen</translation>
         </message>
         <message>
             <source>This folder is empty.</source>
@@ -572,76 +572,76 @@
         </message>
         <message>
             <source>Load more</source>
-            <translation>Lade noch mehr</translation>
+            <translation>Mehr laden</translation>
         </message>
     </context>
     <context>
         <name>DoctorNodeDialog</name>
         <message>
             <source>This selection is no longer available. Refresh the account.</source>
-            <translation>Diese Auswahl ist nicht mehr verfügbar.</translation>
+            <translation>Diese Auswahl ist nicht mehr verfügbar. Aktualisieren Sie das Konto.</translation>
         </message>
         <message>
             <source>Destination account</source>
-            <translation>Bestimmungsrechnung</translation>
+            <translation>Zielkonto</translation>
         </message>
         <message>
             <source>Destination folder</source>
-            <translation>Bestimmungsordner</translation>
+            <translation>Zielordner</translation>
         </message>
         <message>
             <source>The originals will be moved to the Rubbish Bin after the copies are verified.</source>
-            <translation>Die Originale werden nach der Überprüfung der Kopien in den Müllbecken gebracht.</translation>
+            <translation>Nach erfolgreicher Prüfung der Kopien werden die Originale in den Papierkorb verschoben.</translation>
         </message>
         <message>
             <source>Move</source>
-            <translation>Bewegung</translation>
+            <translation>Verschieben</translation>
         </message>
     </context>
     <context>
         <name>CommonActions</name>
         <message>
             <source>Save</source>
-            <translation>Sparen Sie</translation>
+            <translation>Speichern</translation>
         </message>
     </context>
     <context>
         <name>DoctorTree</name>
         <message>
             <source>Open folder</source>
-            <translation>Öffnen Sie den Ordner</translation>
+            <translation>Ordner öffnen</translation>
         </message>
         <message>
             <source>Copy to…</source>
-            <translation>Ich habe das...</translation>
+            <translation>Kopieren nach…</translation>
         </message>
         <message>
             <source>Move to…</source>
-            <translation>Bewegen Sie sich...</translation>
+            <translation>Verschieben nach…</translation>
         </message>
         <message>
             <source>Copy paths</source>
-            <translation>Kopiebahnen</translation>
+            <translation>Pfade kopieren</translation>
         </message>
         <message>
             <source>Copy names</source>
-            <translation>Kopie-Namen</translation>
+            <translation>Namen kopieren</translation>
         </message>
         <message>
             <source>Copy node ID</source>
-            <translation>Kopie-Knoten-ID</translation>
+            <translation>Knoten-ID kopieren</translation>
         </message>
         <message>
             <source>Copy public link ID</source>
-            <translation>Kopieren Sie die öffentliche Link-ID</translation>
+            <translation>ID des öffentlichen Links kopieren</translation>
         </message>
         <message>
             <source>Manage account</source>
-            <translation>Kontoverwaltung</translation>
+            <translation>Konto verwalten</translation>
         </message>
         <message>
             <source>Permanently delete all files in the cloud drive and the Rubbish Bin?</source>
-            <translation>Löschen Sie alle Dateien auf dem Cloud-Laufwerk und dem Müllkorb?</translation>
+            <translation>Alle Dateien im Cloud-Speicher und im Papierkorb endgültig löschen?</translation>
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
@@ -649,15 +649,15 @@
         </message>
         <message>
             <source>Next</source>
-            <translation>Nächstes .</translation>
+            <translation>Weiter</translation>
         </message>
         <message>
             <source>Permanently delete</source>
-            <translation>Dauernd gelöscht</translation>
+            <translation>Endgültig löschen</translation>
         </message>
         <message>
             <source>Copy all public links</source>
-            <translation>Kopieren Sie alle öffentlichen Links</translation>
+            <translation>Alle öffentlichen Links kopieren</translation>
         </message>
         <message>
             <source>Read emails</source>
@@ -669,7 +669,7 @@
         </message>
         <message>
             <source>Show in folder</source>
-            <translation>Anzeigen im Ordner</translation>
+            <translation>Im Ordner anzeigen</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -677,27 +677,27 @@
         </message>
         <message>
             <source>Expand all</source>
-            <translation>Erweitern Sie alle</translation>
+            <translation>Alle ausklappen</translation>
         </message>
         <message>
             <source>Collapse all</source>
-            <translation>Alles zusammenbrechen.</translation>
+            <translation>Alle einklappen</translation>
         </message>
         <message>
             <source>Refresh account</source>
-            <translation>Erfrischungskonto</translation>
+            <translation>Konto aktualisieren</translation>
         </message>
         <message>
             <source>Account actions</source>
-            <translation>Aktionen des Kontos</translation>
+            <translation>Kontoaktionen</translation>
         </message>
         <message>
             <source>Loading…</source>
-            <translation>Lade...</translation>
+            <translation>Wird geladen…</translation>
         </message>
         <message>
             <source>Could not read the saved contents.</source>
-            <translation>Ich konnte den gespeicherten Inhalt nicht lesen.</translation>
+            <translation>Gespeicherte Inhalte konnten nicht gelesen werden.</translation>
         </message>
         <message>
             <source>No saved files or folders</source>
@@ -708,7 +708,7 @@
         <name>DownloadOptions</name>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>Verwenden Sie SmartProxy für diese Downloads</translation>
+            <translation>SmartProxy für diese Downloads verwenden</translation>
         </message>
         <message>
             <source>Use SmartProxy for file data only.</source>
@@ -762,11 +762,11 @@
         </message>
         <message>
             <source>Choose files</source>
-            <translation>Wählen Sie Dateien aus</translation>
+            <translation>Dateien auswählen</translation>
         </message>
         <message>
             <source>Output folder</source>
-            <translation>Ausgangsordner</translation>
+            <translation>Zielordner</translation>
         </message>
         <message>
             <source>File tools</source>
@@ -774,7 +774,7 @@
         </message>
         <message>
             <source>Split files</source>
-            <translation>Split-Dateien</translation>
+            <translation>Dateien aufteilen</translation>
         </message>
         <message>
             <source>Merge parts</source>
@@ -782,34 +782,34 @@
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Teile und .sha1-Datei nach der Prüfung löschen</translation>
+            <translation>Teile und .sha1-Datei nach erfolgreicher Prüfung löschen</translation>
         </message>
         <message>
             <source>Start</source>
-            <translation>Beginnen Sie</translation>
+            <translation>Starten</translation>
         </message>
     </context>
     <context>
         <name>ImportAccountsDialog</name>
         <message>
             <source>Choose the MegaDoctor folder</source>
-            <translation>Wählen Sie den Ordner MegaDoctor aus</translation>
+            <translation>MegaDoctor-Ordner auswählen</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Einfuhrkonten</translation>
+            <translation>Konten importieren</translation>
         </message>
         <message>
             <source>Import accounts and cache from MegaDoctor</source>
-            <translation>Import von Konten und Cache von MegaDoctor</translation>
+            <translation>Konten und Cache aus MegaDoctor importieren</translation>
         </message>
         <message>
             <source>Paste accounts</source>
-            <translation>Verpflanzung von Konten</translation>
+            <translation>Konten einfügen</translation>
         </message>
         <message>
             <source>Import from MegaDoctor</source>
-            <translation>Import von MegaDoctor</translation>
+            <translation>Aus MegaDoctor importieren</translation>
         </message>
         <message>
             <source>Select the .megadoctor folder. Accounts and cached data will be stored encrypted on this device. Existing accounts will be skipped.</source>
@@ -817,7 +817,7 @@
         </message>
         <message>
             <source>Choose folder…</source>
-            <translation>Wählen Sie den Ordner...</translation>
+            <translation>Ordner auswählen…</translation>
         </message>
         <message>
             <source>One account per line</source>
@@ -833,7 +833,7 @@
         </message>
         <message>
             <source>Remember passwords in the system credential store</source>
-            <translation>Denken Sie an Passwörter im System-Anmelde-Speicher</translation>
+            <translation>Passwörter im Anmeldedatenspeicher des Systems speichern</translation>
         </message>
         <message>
             <source>Update local passwords</source>
@@ -849,34 +849,34 @@
         </message>
         <message>
             <source>Apply</source>
-            <translation>Anwendbarkeit</translation>
+            <translation>Anwenden</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>Importe</translation>
+            <translation>Importieren</translation>
         </message>
     </context>
     <context>
         <name>LinkConfirmation</name>
         <message>
             <source>Revoke public links</source>
-            <translation>Aufhebung der öffentlichen Verknüpfungen</translation>
+            <translation>Öffentliche Links widerrufen</translation>
         </message>
         <message>
             <source>Create public links</source>
-            <translation>Erstellen Sie öffentliche Links</translation>
+            <translation>Öffentliche Links erstellen</translation>
         </message>
         <message>
             <source>The links will stop working.</source>
-            <translation>Die Verbindungen werden nicht mehr funktionieren.</translation>
+            <translation>Die Links funktionieren danach nicht mehr.</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Jeder mit einem Link kann auf die entsprechende Datei oder Ordner zugreifen.</translation>
+            <translation>Wer den Link hat, kann auf die zugehörige Datei oder den zugehörigen Ordner zugreifen.</translation>
         </message>
         <message>
             <source>Public links will include the decryption keys.</source>
-            <translation>Öffentliche Links werden die Entschlüsselungsschlüssel enthalten.</translation>
+            <translation>Die öffentlichen Links enthalten die Schlüssel zum Entschlüsseln.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -884,11 +884,11 @@
         </message>
         <message>
             <source>Revoke link</source>
-            <translation>Rücktrittsverbindung</translation>
+            <translation>Link widerrufen</translation>
         </message>
         <message>
             <source>Create and copy</source>
-            <translation>Erstellen und Kopieren</translation>
+            <translation>Erstellen und kopieren</translation>
         </message>
     </context>
     <context>
@@ -907,15 +907,15 @@
         </message>
         <message>
             <source>Use saved password</source>
-            <translation>Verwenden Sie gespeichertes Passwort</translation>
+            <translation>Gespeichertes Passwort verwenden</translation>
         </message>
         <message>
             <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
-            <translation>Verwenden Sie das gespeicherte Passwort nur, wenn diese Adresse und das Passwort auch zu Ihrem Postfach gehören.</translation>
+            <translation>Verwenden Sie das gespeicherte Passwort nur, wenn Sie sich mit derselben Adresse und demselben Passwort bei Ihrem Postfach anmelden.</translation>
         </message>
         <message>
             <source>No messages</source>
-            <translation>Keine Nachrichten .</translation>
+            <translation>Keine Nachrichten</translation>
         </message>
         <message>
             <source>Previous mailbox</source>
@@ -927,11 +927,11 @@
         </message>
         <message>
             <source>Previous</source>
-            <translation>Vorherige</translation>
+            <translation>Zurück</translation>
         </message>
         <message>
             <source>Next</source>
-            <translation>Nächstes .</translation>
+            <translation>Weiter</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -939,7 +939,7 @@
         </message>
         <message>
             <source>Back to inbox</source>
-            <translation>Zurück in die Posteingangsbox</translation>
+            <translation>Zurück zum Posteingang</translation>
         </message>
         <message>
             <source>Close</source>
@@ -947,7 +947,7 @@
         </message>
         <message>
             <source>Open inbox</source>
-            <translation>Öffnen Sie den Eingang</translation>
+            <translation>Posteingang öffnen</translation>
         </message>
     </context>
     <context>
@@ -966,11 +966,11 @@
         </message>
         <message>
             <source>Sends a GET request to your URL without adding account or file data.</source>
-            <translation>Sendet eine GET-Anfrage an die URL ohne zusätzliche Konto- oder Dateidaten.</translation>
+            <translation>Sendet eine GET-Anfrage an Ihre URL, ohne Konto- oder Dateidaten hinzuzufügen.</translation>
         </message>
         <message>
             <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
-            <translation>Jeder Befehl wird höchstens alle 2 Minuten ausgeführt. „Testen“ startet ihn sofort.</translation>
+            <translation>Jeder Befehl wird automatisch höchstens einmal alle 2 Minuten ausgeführt. „Testen“ führt ihn sofort aus.</translation>
         </message>
         <message>
             <source>When the download quota is reached</source>
@@ -1087,15 +1087,15 @@
         </message>
         <message>
             <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
-            <translation>Bei Verwendung eines Kontos können autorisierte Websites deine MEGA-Sitzung und dein Kontingent nutzen.</translation>
+            <translation>Wenn Sie ein Konto verwenden, können autorisierte Websites Ihre MEGA-Sitzung und Ihr Kontingent nutzen.</translation>
         </message>
         <message>
             <source>Delete from MEGA</source>
-            <translation>Aus MEGA löschen</translation>
+            <translation>Bei MEGA löschen</translation>
         </message>
         <message>
             <source>Deleted from MEGA</source>
-            <translation>Aus MEGA gelöscht</translation>
+            <translation>Bei MEGA gelöscht</translation>
         </message>
         <message>
             <source>This will delete the folder and all its contents.</source>
@@ -1135,7 +1135,7 @@
         </message>
         <message>
             <source>Applied. Active transfers keep their route.</source>
-            <translation>Einstellungen angewendet. Aktive Transfers halten ihre aktuelle Verbindung.</translation>
+            <translation>Angewendet. Laufende Übertragungen behalten ihre Route bei.</translation>
         </message>
         <message>
             <source>Check the profile, credentials and credential store.</source>
@@ -1143,15 +1143,15 @@
         </message>
         <message>
             <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
-            <translation>Diese Website erhält die SID jedes MEGA-Kontos, das Sie für Downloads oder Streaming auswählen. Sie könnte Ihre Sitzung und Ihr Kontingent nutzen. Erlauben Sie dies nur vertrauenswürdigen Websites. Die Berechtigung gilt bis zum Widerruf. Bereits gesendete SIDs bleiben auch danach gültig.</translation>
+            <translation>Diese Website erhält die SID jedes MEGA-Kontos, das Sie für Downloads oder Streaming auswählen. Sie könnte Ihre Sitzung und Ihr Kontingent nutzen. Erlauben Sie dies nur vertrauenswürdigen Websites. Die Berechtigung gilt bis zum Widerruf. Bereits gesendete SIDs lassen sich dadurch nicht zurückholen.</translation>
         </message>
         <message>
             <source>Authorize SID</source>
-            <translation>Zulassen SID</translation>
+            <translation>SID-Übermittlung erlauben</translation>
         </message>
         <message>
             <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
-            <translation>Verwendet für Downloads und Streaming von MEGA und autorisierten MegaCrypter Domains.</translation>
+            <translation>Wird bei Downloads und beim Streaming für MEGA und autorisierte MegaCrypter-Domains verwendet.</translation>
         </message>
         <message>
             <source>Clear selection</source>
@@ -1167,15 +1167,15 @@
         </message>
         <message>
             <source>Copy available public links. Private files stay private.</source>
-            <translation>Kopieren Sie verfügbare öffentliche Links. Private Dateien bleiben privat.</translation>
+            <translation>Verfügbare öffentliche Links kopieren. Private Dateien bleiben privat.</translation>
         </message>
         <message>
             <source>Re-enter the password to edit</source>
-            <translation>Geben Sie das Passwort erneut ein, um das Profil zu bearbeiten</translation>
+            <translation>Zum Bearbeiten das Passwort erneut eingeben</translation>
         </message>
         <message>
             <source>Testing proxy…</source>
-            <translation>Proxy wird getestet...</translation>
+            <translation>Proxy wird getestet…</translation>
         </message>
         <message>
             <source>General proxy</source>
@@ -1199,7 +1199,7 @@
         </message>
         <message>
             <source>Apply</source>
-            <translation>Anwendbarkeit</translation>
+            <translation>Anwenden</translation>
         </message>
         <message>
             <source>New</source>
@@ -1211,7 +1211,7 @@
         </message>
         <message>
             <source>Remove</source>
-            <translation>Löschen</translation>
+            <translation>Entfernen</translation>
         </message>
         <message>
             <source>Profile name</source>
@@ -1239,19 +1239,19 @@
         </message>
         <message>
             <source>SmartProxy takes priority for download and streaming data when enabled.</source>
-            <translation>Wenn SmartProxy aktiviert ist, hat es bei Downloads und Streaming Vorrang.</translation>
+            <translation>Bei aktiviertem SmartProxy hat dieser für Download- und Streamingdaten Vorrang.</translation>
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Genehmigungen / MegaCrypter (SID)</translation>
+            <translation>MegaCrypter-Berechtigungen (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Downloads und Streaming verwenden nur das ausgewählte Konto für MEGA und autorisierte Domains. Andere MegaCrypter-Links bleiben anonym.</translation>
+            <translation>Bei Downloads und beim Streaming wird das ausgewählte Konto nur für MEGA und autorisierte Domains verwendet. Bei anderen MegaCrypter-Links bleiben Sie anonym.</translation>
         </message>
         <message>
             <source>Review…</source>
-            <translation>Überprüfung…</translation>
+            <translation>Prüfen…</translation>
         </message>
         <message>
             <source>Could not save this permission.</source>
@@ -1263,7 +1263,7 @@
         </message>
         <message>
             <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
-            <translation>Kleben Sie Text mit MEGA- oder MegaCrypter-Links ein. Jedes Video bekommt einen Player-Link. Nummerierte .Part-Dateien werden automatisch angeschlossen.</translation>
+            <translation>Fügen Sie Text mit MEGA- oder MegaCrypter-Links ein. Jedes Video erhält einen Wiedergabelink. Nummerierte .part-Dateien werden automatisch zusammengefügt.</translation>
         </message>
         <message>
             <source>Port</source>
@@ -1275,7 +1275,7 @@
         </message>
         <message>
             <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (Nur anonym)</translation>
+            <translation>SmartProxy (nur anonym)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1315,7 +1315,7 @@
         </message>
         <message>
             <source>New transfers wait in the queue until you unfreeze them.</source>
-            <translation>Neue Übertragungen warten, bis du sie freigibst.</translation>
+            <translation>Neue Übertragungen bleiben in der Warteschlange, bis Sie sie freigeben.</translation>
         </message>
         <message>
             <source>Open DLC</source>
@@ -1323,11 +1323,11 @@
         </message>
         <message>
             <source>Send only the DLC identifier to JDownloader to get the key? You can review the links before adding them.</source>
-            <translation>Nur die DLC-Kennung an JDownloader senden, um den Schlüssel zu erhalten? Du kannst die Links vor dem Hinzufügen prüfen.</translation>
+            <translation>Nur die DLC-Kennung an JDownloader senden, um den Schlüssel zu erhalten? Sie können die Links vor dem Hinzufügen prüfen.</translation>
         </message>
         <message>
             <source>The DLC service did not return a key. Try again later.</source>
-            <translation>Der DLC-Dienst hat keinen Schlüssel geliefert. Versuche es später erneut.</translation>
+            <translation>Der DLC-Dienst hat keinen Schlüssel zurückgegeben. Versuchen Sie es später erneut.</translation>
         </message>
         <message>
             <source>Cannot read the DLC or find supported links.</source>
@@ -1339,7 +1339,7 @@
         </message>
         <message>
             <source>Show confirmation when copying</source>
-            <translation>Kopieren bestätigen</translation>
+            <translation>Nach dem Kopieren eine Bestätigung anzeigen</translation>
         </message>
         <message>
             <source>Notify in the system tray when transfers finish</source>
@@ -1347,19 +1347,19 @@
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>Einsatz 0 für unbegrenzte Geschwindigkeit. Aktive Transfers teilen jede Grenze.</translation>
+            <translation>Mit 0 heben Sie die Begrenzung auf. Das jeweilige Limit gilt für alle laufenden Übertragungen zusammen.</translation>
         </message>
         <message>
             <source>1 link</source>
-            <translation>1 Verbindung</translation>
+            <translation>1 Link</translation>
         </message>
         <message>
             <source>%1 links</source>
-            <translation>%1 Verbindungen</translation>
+            <translation>%1 Links</translation>
         </message>
         <message>
             <source>Paste MEGA or MegaCrypter links, or text containing them</source>
-            <translation>Kleben Sie Links oder Text mit MEGA oder MegaCrypter Links ein</translation>
+            <translation>MEGA- oder MegaCrypter-Links oder Text mit solchen Links einfügen</translation>
         </message>
         <message>
             <source>Add</source>
@@ -1367,11 +1367,11 @@
         </message>
         <message>
             <source>Reading…</source>
-            <translation>Lesen Sie…</translation>
+            <translation>Wird gelesen…</translation>
         </message>
         <message>
             <source>Choose download folder</source>
-            <translation>Wählen Sie den Download-Ordner aus</translation>
+            <translation>Download-Ordner auswählen</translation>
         </message>
         <message>
             <source>MEGA download account</source>
@@ -1395,7 +1395,7 @@
         </message>
         <message>
             <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>Der gespeicherte Link und die Blöcke dieses unvollständigen Downloads werden entfernt.</translation>
+            <translation>Der gespeicherte Link und die unvollständigen Blöcke dieses Downloads werden entfernt.</translation>
         </message>
         <message>
             <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
@@ -1407,11 +1407,11 @@
         </message>
         <message>
             <source>Choose a writable local folder.</source>
-            <translation>Wählen Sie einen schreibbaren lokalen Ordner aus.</translation>
+            <translation>Wählen Sie einen lokalen Ordner mit Schreibzugriff.</translation>
         </message>
         <message>
             <source>Change…</source>
-            <translation>Veränderung…</translation>
+            <translation>Ändern…</translation>
         </message>
         <message>
             <source>Simultaneous downloads</source>
@@ -1423,7 +1423,7 @@
         </message>
         <message>
             <source>Export settings</source>
-            <translation>EINSTELLUNGEN EXPORTIEREN</translation>
+            <translation>Einstellungen exportieren</translation>
         </message>
         <message>
             <source>Closing…</source>
@@ -1443,19 +1443,19 @@
         </message>
         <message>
             <source>MegaBasterd2 settings (*.json)</source>
-            <translation>MegaBasterd2 / Einstellungen (*.json)</translation>
+            <translation>MegaBasterd2-Einstellungen (*.json)</translation>
         </message>
         <message>
             <source>Settings imported.</source>
-            <translation>Einstellungen importiert</translation>
+            <translation>Einstellungen importiert.</translation>
         </message>
         <message>
             <source>Settings exported.</source>
-            <translation>Einstellungen exportiert</translation>
+            <translation>Einstellungen exportiert.</translation>
         </message>
         <message>
             <source>Could not read or write these settings.</source>
-            <translation>Ich konnte diese Einstellungen nicht lesen oder schreiben.</translation>
+            <translation>Die Einstellungen konnten nicht gelesen oder geschrieben werden.</translation>
         </message>
         <message>
             <source>Choose a folder for these downloads</source>
@@ -1487,7 +1487,7 @@
         </message>
         <message>
             <source>Choose a writable folder outside the download folder.</source>
-            <translation>Wähle einen beschreibbaren Ordner außerhalb des Downloadordners.</translation>
+            <translation>Wählen Sie einen Ordner mit Schreibzugriff außerhalb des Download-Ordners.</translation>
         </message>
         <message>
             <source>Reconnect stalled downloads</source>
@@ -1503,15 +1503,15 @@
         </message>
         <message>
             <source>Detect links on the clipboard</source>
-            <translation>Erkennen Sie Links auf dem Klippbrett</translation>
+            <translation>Links in der Zwischenablage erkennen</translation>
         </message>
         <message>
             <source>Dismiss</source>
-            <translation>Entlassung</translation>
+            <translation>Verwerfen</translation>
         </message>
         <message>
             <source>Insert links</source>
-            <translation>Fügen Sie Links ein</translation>
+            <translation>Links einfügen</translation>
         </message>
         <message>
             <source>Clipboard links (%1)</source>
@@ -1519,11 +1519,11 @@
         </message>
         <message>
             <source>MegaCrypter password</source>
-            <translation>MegaCrypter Kennwort</translation>
+            <translation>MegaCrypter-Passwort</translation>
         </message>
         <message>
             <source>Incorrect password. Try again.</source>
-            <translation>Das Passwort ist falsch.</translation>
+            <translation>Falsches Passwort. Versuchen Sie es erneut.</translation>
         </message>
         <message>
             <source>Link password</source>
@@ -1535,7 +1535,7 @@
         </message>
         <message>
             <source>Unlock</source>
-            <translation>Entriegeln</translation>
+            <translation>Entsperren</translation>
         </message>
         <message>
             <source>Accounts</source>
@@ -1543,11 +1543,11 @@
         </message>
         <message>
             <source>Resume downloads</source>
-            <translation>Downloads / Fortsetzen</translation>
+            <translation>Downloads fortsetzen</translation>
         </message>
         <message>
             <source>Pause downloads</source>
-            <translation>Downloads / Pausieren</translation>
+            <translation>Downloads pausieren</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1571,23 +1571,23 @@
         </message>
         <message>
             <source>General</source>
-            <translation>Generalsekretär</translation>
+            <translation>Allgemein</translation>
         </message>
         <message>
             <source>Transfer history</source>
-            <translation>Übertragungsgeschichte</translation>
+            <translation>Übertragungsverlauf</translation>
         </message>
         <message>
             <source>No finished transfers</source>
-            <translation>Keine abgeschlossenen Überweisungen</translation>
+            <translation>Keine beendeten Übertragungen</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Einfuhrkonten</translation>
+            <translation>Konten importieren</translation>
         </message>
         <message>
             <source>Enable SmartProxy</source>
-            <translation>Aktivieren SmartProxy</translation>
+            <translation>SmartProxy aktivieren</translation>
         </message>
         <message>
             <source>Resume uploads</source>
@@ -1595,7 +1595,7 @@
         </message>
         <message>
             <source>Pause uploads</source>
-            <translation>Pause-Uploads</translation>
+            <translation>Uploads pausieren</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1603,11 +1603,11 @@
         </message>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>Verwenden Sie SmartProxy für diese Downloads</translation>
+            <translation>SmartProxy für diese Downloads verwenden</translation>
         </message>
         <message>
             <source>Drop files or folders here</source>
-            <translation>Hier lassen Sie Dateien oder Ordner fallen</translation>
+            <translation>Dateien oder Ordner hier ablegen</translation>
         </message>
         <message>
             <source>Back to MegaDoctor</source>
@@ -1619,7 +1619,7 @@
         </message>
         <message>
             <source>Search files</source>
-            <translation>Suchen von Dateien</translation>
+            <translation>Dateien suchen</translation>
         </message>
         <message>
             <source>Check the selected accounts or, if none are selected, all filtered accounts.</source>
@@ -1639,11 +1639,11 @@
         </message>
         <message>
             <source>Same as download folder</source>
-            <translation>Wie der Downloadordner</translation>
+            <translation>Wie Download-Ordner</translation>
         </message>
         <message>
             <source>Add entire folders without asking me to select files</source>
-            <translation>Ganze Ordner ohne Nachfrage zur Dateiauswahl hinzufügen</translation>
+            <translation>Ganze Ordner ohne Rückfrage zur Dateiauswahl hinzufügen</translation>
         </message>
         <message>
             <source>Always reload folders from MEGA</source>
@@ -1663,7 +1663,7 @@
         </message>
         <message>
             <source>Simultaneous uploads</source>
-            <translation>Simultan hochgeladen</translation>
+            <translation>Gleichzeitige Uploads</translation>
         </message>
         <message>
             <source>Language</source>
@@ -1671,7 +1671,7 @@
         </message>
         <message>
             <source>Appearance</source>
-            <translation>Aussehen</translation>
+            <translation>Erscheinungsbild</translation>
         </message>
         <message>
             <source>System</source>
@@ -1683,11 +1683,11 @@
         </message>
         <message>
             <source>Light</source>
-            <translation>Licht</translation>
+            <translation>Hell</translation>
         </message>
         <message>
             <source>Interface zoom</source>
-            <translation>Schnittstellen-Zoom</translation>
+            <translation>Zoom der Benutzeroberfläche</translation>
         </message>
         <message>
             <source>Zoom out</source>
@@ -1707,7 +1707,7 @@
         </message>
         <message>
             <source>Reset interface zoom</source>
-            <translation>Wiederherstellen der Schnittstellen-Zoom</translation>
+            <translation>Zoom der Benutzeroberfläche zurücksetzen</translation>
         </message>
         <message>
             <source>Freeze new downloads</source>
@@ -1777,7 +1777,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>View original link</source>
-            <translation>Originalen Link anzeigen</translation>
+            <translation>Ursprünglichen Link anzeigen</translation>
         </message>
         <message>
             <source>Keep downloaded blocks when cancelling</source>
@@ -1789,11 +1789,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Show icon in system tray</source>
-            <translation>Anzeigen von Symbolen im System-Tray</translation>
+            <translation>Symbol im Infobereich anzeigen</translation>
         </message>
         <message>
             <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
-            <translation>Eine andere Version von MegaBasterd2 läuft. Wählen Sie Ausgang aus dem Symbol in der Tabelle und öffnen Sie diese Version erneut.</translation>
+            <translation>Eine andere Version von MegaBasterd2 läuft bereits. Wählen Sie im Menü des Symbols im Infobereich „Beenden“ und öffnen Sie diese Version erneut.</translation>
         </message>
         <message>
             <source>Split folder: maximum size per subfolder</source>
@@ -1812,11 +1812,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         <name>ProxyPage</name>
         <message>
             <source>Test in progress. See the debug log for details.</source>
-            <translation>TEST LÄUFT (ausführliche Ergebnisse stehen im Debug-Protokoll)</translation>
+            <translation>Test läuft. Ausführliche Ergebnisse finden Sie im Debug-Protokoll.</translation>
         </message>
         <message>
             <source>Cancelling…</source>
-            <translation>ABBRUCH LÄUFT...</translation>
+            <translation>Abbruch läuft…</translation>
         </message>
         <message>
             <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
@@ -1836,7 +1836,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Export working proxies</source>
-            <translation>Funktionierende exportieren</translation>
+            <translation>Funktionierende Proxys exportieren</translation>
         </message>
         <message>
             <source>Edit remote proxy lists</source>
@@ -1868,7 +1868,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Read remote lists when MegaBasterd2 starts</source>
-            <translation>Remote-Listen beim Start von MegaBasterd2 laden</translation>
+            <translation>Externe Listen beim Start von MegaBasterd2 laden</translation>
         </message>
         <message>
             <source>Block proxies that fail the test</source>
@@ -1888,27 +1888,27 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Removes the proxy and its block. Remote lists will skip it.</source>
-            <translation>Entfernt Proxy und Sperre. Remote-Listen überspringen ihn künftig.</translation>
+            <translation>Entfernt den Proxy und hebt die Sperre auf. Beim Einlesen externer Listen wird er künftig übersprungen.</translation>
         </message>
         <message>
             <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
-            <translation>Exportiert auch gesperrte und ungeprüfte Proxys ohne Zugangsdaten.</translation>
+            <translation>Exportiert alle Proxys ohne Zugangsdaten, auch gesperrte und ungeprüfte.</translation>
         </message>
         <message>
             <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
-            <translation>Prüft gesperrte Proxys erneut, außer bei Wartezeiten wegen des Kontingents. Ein Erfolg hebt die Sperre auf.</translation>
+            <translation>Testet gesperrte Proxys erneut, außer während einer Wartezeit wegen eines erschöpften Kontingents. Ein erfolgreicher Test hebt die Sperre auf.</translation>
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
-            <translation>Bis zur Entsperrung, Entfernung oder erfolgreichen Prüfung.</translation>
+            <translation>Bleibt gesperrt, bis der Proxy entsperrt, entfernt oder erfolgreich getestet wird.</translation>
         </message>
         <message>
             <source>Stops pending tests and keeps completed results.</source>
-            <translation>Stoppt ausstehende Tests und behält Ergebnisse.</translation>
+            <translation>Stoppt ausstehende Tests und behält die bisherigen Ergebnisse.</translation>
         </message>
         <message>
             <source>Stars reflect reliability and recent speed. A dash means untested.</source>
-            <translation>Sterne zeigen Zuverlässigkeit und jüngste Geschwindigkeit. Ein Strich bedeutet ungeprüft.</translation>
+            <translation>Die Sterne zeigen die Zuverlässigkeit und die zuletzt gemessene Geschwindigkeit an. Ein Strich steht für einen ungetesteten Proxy.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -1956,11 +1956,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Refresh every (min, 0 to disable)</source>
-            <translation>Erneuern Sie alle (min, 0 bis deaktivieren)</translation>
+            <translation>Aktualisieren alle (Min., 0 zum Deaktivieren)</translation>
         </message>
         <message>
             <source>Refresh interval</source>
-            <translation>Erfrischungsintervall</translation>
+            <translation>Aktualisierungsintervall</translation>
         </message>
         <message>
             <source>Connection timeout (1–120 s)</source>
@@ -1976,7 +1976,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Block duration</source>
-            <translation>Blockdauer</translation>
+            <translation>Sperrdauer</translation>
         </message>
         <message>
             <source>Choose randomly among equally ranked proxies</source>
@@ -1984,7 +1984,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Drehen Sie nach jedem erfolgreichen Block</translation>
+            <translation>Nach jedem heruntergeladenen Block die Route wechseln</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1992,7 +1992,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Save and refresh</source>
-            <translation>Speichern und erfrischen</translation>
+            <translation>Speichern und aktualisieren</translation>
         </message>
         <message>
             <source>Export proxies</source>
@@ -2004,7 +2004,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Import authorized proxy list</source>
-            <translation>Liste der zugelassenen Proxy-Importe</translation>
+            <translation>Liste autorisierter Proxys importieren</translation>
         </message>
         <message>
             <source>SmartProxy</source>
@@ -2012,15 +2012,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>Wählen Sie SmartProxy aus, wenn Sie ein öffentliches Datei-Download hinzufügen. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a und SOCKS5 mit Remote DNS sind berechtigt.</translation>
+            <translation>Wählen Sie beim Hinzufügen eines Downloads einer öffentlichen Datei SmartProxy aus. Unterstützt werden HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a und SOCKS5 mit DNS-Auflösung über den Proxy.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
-            <translation>Dieses Build verwendet die Standardverbindung MEGA für Übertragungen.</translation>
+            <translation>Diese Version verwendet für Übertragungen die Standardverbindung zu MEGA.</translation>
         </message>
         <message>
             <source>Working proxies</source>
-            <translation>Arbeitsvertreter</translation>
+            <translation>Funktionierende Proxys</translation>
         </message>
         <message>
             <source>Active routes: %1</source>
@@ -2032,15 +2032,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Test blocked proxies</source>
-            <translation>Gesperrte testen</translation>
+            <translation>Gesperrte Proxys testen</translation>
         </message>
         <message>
             <source>Remove</source>
-            <translation>Löschen</translation>
+            <translation>Entfernen</translation>
         </message>
         <message>
             <source>Remove %1</source>
-            <translation>Entfernen %1</translation>
+            <translation>%1 entfernen</translation>
         </message>
         <message>
             <source>Loading proxy catalog…</source>
@@ -2048,7 +2048,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>No proxies saved</source>
-            <translation>Keine Vertretungen gespeichert</translation>
+            <translation>Keine Proxys gespeichert</translation>
         </message>
         <message>
             <source>Remove all proxies</source>
@@ -2103,11 +2103,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Expand</source>
-            <translation>Erweiterung</translation>
+            <translation>Ausklappen</translation>
         </message>
         <message>
             <source>Collapse</source>
-            <translation>Zusammenbruch</translation>
+            <translation>Einklappen</translation>
         </message>
         <message>
             <source>Keep selected</source>
@@ -2119,11 +2119,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Reading folder…</source>
-            <translation>Lesen Sie den Ordner…</translation>
+            <translation>Ordner wird gelesen…</translation>
         </message>
         <message>
             <source>Open a folder to choose which files to download.</source>
-            <translation>Öffnen Sie einen Ordner, um zu wählen, welche Dateien heruntergeladen werden sollen.</translation>
+            <translation>Öffnen Sie einen Ordner und wählen Sie die Dateien zum Herunterladen aus.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2135,7 +2135,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Close folder</source>
-            <translation>Schließen von Ordnern</translation>
+            <translation>Ordner schließen</translation>
         </message>
     </context>
     <context>
@@ -2146,7 +2146,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Calculating SHA-1…</source>
-            <translation>Berechne SHA-1…</translation>
+            <translation>SHA-1 wird berechnet…</translation>
         </message>
         <message>
             <source>Creating part…</source>
@@ -2166,7 +2166,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
-            <translation>Aufteilung abbrechen? Fertige und unvollständige Teile behalten oder löschen? Das Original bleibt erhalten.</translation>
+            <translation>Aufteilen abbrechen? Sie können fertige und unvollständige Teile zur späteren Wiederverwendung behalten oder löschen. Die Originaldatei bleibt erhalten.</translation>
         </message>
         <message>
             <source>Keep parts</source>
@@ -2198,7 +2198,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Copy original link</source>
-            <translation>Kopieren Sie den ursprünglichen Link</translation>
+            <translation>Ursprünglichen Link kopieren</translation>
         </message>
         <message>
             <source>1 connection</source>
@@ -2210,19 +2210,19 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Cancel uploads</source>
-            <translation>Absagen von Uploads</translation>
+            <translation>Uploads abbrechen</translation>
         </message>
         <message>
             <source>Restart download?</source>
-            <translation>Neustart des Downloads?</translation>
+            <translation>Download neu starten?</translation>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Das vorherige Ziel ist unbekannt. Aktuellen Downloadordner verwenden?</translation>
+            <translation>Das vorherige Ziel ist unbekannt. Aktuellen Download-Ordner verwenden?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
-            <translation>Neustartung des Uploads?</translation>
+            <translation>Upload neu starten?</translation>
         </message>
         <message>
             <source>Resume folder upload?</source>
@@ -2246,7 +2246,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Restart upload</source>
-            <translation>Neustartung des Uploads</translation>
+            <translation>Upload neu starten</translation>
         </message>
         <message>
             <source>Copy email address</source>
@@ -2254,15 +2254,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Lassen Sie hier Dateien und Ordner fallen.</translation>
+            <translation>Dateien und Ordner hier ablegen.</translation>
         </message>
         <message>
             <source>New upload</source>
-            <translation>Neue Upload</translation>
+            <translation>Neuer Upload</translation>
         </message>
         <message>
             <source>Reconnecting slots…</source>
-            <translation>Slots werden neu verbunden…</translation>
+            <translation>Verbindungen werden neu aufgebaut…</translation>
         </message>
         <message>
             <source>%1 active  /  %2 paused  /  %3 queued</source>
@@ -2278,23 +2278,23 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Copy download links</source>
-            <translation>Kopieren Sie die Download-Links</translation>
+            <translation>Downloadlinks kopieren</translation>
         </message>
         <message>
             <source>Copy upload links</source>
-            <translation>Kopieren und hochladen</translation>
+            <translation>Uploadlinks kopieren</translation>
         </message>
         <message>
             <source>Cancel downloads</source>
-            <translation>Downloads stornieren</translation>
+            <translation>Downloads abbrechen</translation>
         </message>
         <message>
             <source>Cancel all uploads?</source>
-            <translation>Alle Uploads absetzen?</translation>
+            <translation>Alle Uploads abbrechen?</translation>
         </message>
         <message>
             <source>Cancel all downloads?</source>
-            <translation>Alle Downloads zu stornieren?</translation>
+            <translation>Alle Downloads abbrechen?</translation>
         </message>
         <message>
             <source>Interrupted</source>
@@ -2306,47 +2306,47 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Paused</source>
-            <translation>Unterbrochen</translation>
+            <translation>Pausiert</translation>
         </message>
         <message>
             <source>Saved upload</source>
-            <translation>Speichert hochgeladen</translation>
+            <translation>Gespeicherter Upload</translation>
         </message>
         <message>
             <source>Frozen</source>
-            <translation>Zurückgehalten</translation>
+            <translation>Eingefroren</translation>
         </message>
         <message>
             <source>Sign in to resume</source>
-            <translation>Anmelden Sie sich zur Weiterleitung</translation>
+            <translation>Zum Fortsetzen anmelden</translation>
         </message>
         <message>
             <source>Resume queue</source>
-            <translation>Aufschluss der Warteschlange</translation>
+            <translation>Warteschlange fortsetzen</translation>
         </message>
         <message>
             <source>Resume pending uploads</source>
-            <translation>Wiederholung von laufenden Uploads</translation>
+            <translation>Ausstehende Uploads fortsetzen</translation>
         </message>
         <message>
             <source>Move to top</source>
-            <translation>Bewegen Sie sich nach oben</translation>
+            <translation>Ganz nach oben verschieben</translation>
         </message>
         <message>
             <source>Remove from queue</source>
-            <translation>Entfernen von der Schlange</translation>
+            <translation>Aus Warteschlange entfernen</translation>
         </message>
         <message>
             <source>Reconnect slots</source>
-            <translation>Slots neu verbinden</translation>
+            <translation>Verbindungen neu aufbauen</translation>
         </message>
         <message>
             <source>Select a file or folder to upload.</source>
-            <translation>Wählen Sie eine Datei oder einen Ordner aus, um sie hochzuladen.</translation>
+            <translation>Wählen Sie eine Datei oder einen Ordner zum Hochladen aus.</translation>
         </message>
         <message>
             <source>Drop a MEGA or MegaCrypter link here or press Ctrl+L to paste one.</source>
-            <translation>Werfen Sie einen Link MEGA oder MegaCrypter hier oder drücken Sie Ctrl+L, um einen zu kleben.</translation>
+            <translation>Legen Sie hier einen MEGA- oder MegaCrypter-Link ab oder fügen Sie ihn mit Ctrl+L ein.</translation>
         </message>
         <message>
             <source>Downloads</source>
@@ -2358,15 +2358,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>%1 active  /  %2 queued</source>
-            <translation>%1 aktiv / %2 in der Schlange</translation>
+            <translation>%1 aktiv / %2 in der Warteschlange</translation>
         </message>
         <message>
             <source>Split and merge files</source>
-            <translation>Split und Fusion von Dateien</translation>
+            <translation>Dateien aufteilen und zusammenfügen</translation>
         </message>
         <message>
             <source>Show account</source>
-            <translation>Anzeige des Kontos</translation>
+            <translation>Konto anzeigen</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2386,11 +2386,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Drag to reorder</source>
-            <translation>Ziehen Sie auf Neuordnen</translation>
+            <translation>Zum Umsortieren ziehen</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
-            <translation>Keine Uploads im Gange</translation>
+            <translation>Keine laufenden Uploads</translation>
         </message>
         <message>
             <source>Ready to download</source>
@@ -2406,18 +2406,18 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Clear finished transfers</source>
-            <translation>Beendete entfernen</translation>
+            <translation>Beendete Übertragungen entfernen</translation>
         </message>
     </context>
     <context>
         <name>SavedFilesDialog</name>
         <message>
             <source>Saved files and folders</source>
-            <translation>Speicherte Dateien und Ordner</translation>
+            <translation>Gespeicherte Dateien und Ordner</translation>
         </message>
         <message>
             <source>Search by name or public link</source>
-            <translation>Suche nach Namen oder öffentlichem Link</translation>
+            <translation>Nach Namen oder öffentlichem Link suchen</translation>
         </message>
         <message>
             <source>Close</source>
@@ -2432,22 +2432,22 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         <name>TransferList</name>
         <message>
             <source>Remove from history</source>
-            <translation>Entfernt aus der Geschichte</translation>
+            <translation>Aus Verlauf entfernen</translation>
         </message>
         <message>
             <source>Use normal priority</source>
-            <translation>Verwenden Sie die normale Priorität</translation>
+            <translation>Normale Priorität verwenden</translation>
         </message>
         <message>
             <source>Prioritize download</source>
-            <translation>Priorisieren Sie den Download</translation>
+            <translation>Download priorisieren</translation>
         </message>
     </context>
     <context>
         <name>UploadOptions</name>
         <message>
             <source>No parts will be created. Reduce the part size.</source>
-            <translation>Es werden keine Teile erstellt. Verringere die Teilgröße.</translation>
+            <translation>Es werden keine Teile erstellt. Verringern Sie die Größe pro Teil.</translation>
         </message>
         <message>
             <source>Delete originals after splitting and other files after successful upload</source>
@@ -2459,7 +2459,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Double-check parts against the original before deleting it</source>
-            <translation>Teile vor dem Löschen erneut mit dem Original vergleichen</translation>
+            <translation>Vor dem Löschen des Originals die Teile nochmals mit dem Original vergleichen</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>
@@ -2475,11 +2475,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Parts are saved next to the original file.</source>
-            <translation>Die Teile werden neben dem Original gespeichert.</translation>
+            <translation>Die Teile werden im selben Ordner wie die Originaldatei gespeichert.</translation>
         </message>
         <message>
             <source>Local folder kept</source>
-            <translation>Lokaler Ordner wurde beibehalten</translation>
+            <translation>Lokaler Ordner beibehalten</translation>
         </message>
         <message>
             <source>Local file kept</source>
@@ -2520,11 +2520,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Reading accounts…</source>
-            <translation>Lesen Sie Konten...</translation>
+            <translation>Konten werden eingelesen…</translation>
         </message>
         <message>
             <source>The folder is incomplete, encrypted, or unreadable. No accounts were imported.</source>
-            <translation>Der Ordner ist unvollständig, verschlüsselt oder nicht lesbar.</translation>
+            <translation>Der Ordner ist unvollständig, verschlüsselt oder nicht lesbar. Es wurden keine Konten importiert.</translation>
         </message>
         <message>
             <source>No new accounts found.</source>
@@ -2532,7 +2532,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Could not save the backup. Choose a new file name.</source>
-            <translation>Die Sicherung konnte nicht gespeichert werden. Wähle einen neuen Dateinamen.</translation>
+            <translation>Die Sicherung konnte nicht gespeichert werden. Wählen Sie einen neuen Dateinamen.</translation>
         </message>
         <message>
             <source>Incorrect password or invalid backup.</source>
@@ -2544,7 +2544,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Cached free space</source>
-            <translation>Freier Speicherplatz</translation>
+            <translation>Freier Speicherplatz laut Cache</translation>
         </message>
         <message>
             <source>Excluded from automatic allocation</source>
@@ -2552,11 +2552,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Skipped accounts</source>
-            <translation>Übersprungen von Konten</translation>
+            <translation>Übersprungene Konten</translation>
         </message>
         <message>
             <source>Unmatched records</source>
-            <translation>Unübertroffene Aufzeichnungen</translation>
+            <translation>Nicht zugeordnete Datensätze</translation>
         </message>
         <message>
             <source>The source changed. Select the folder again.</source>
@@ -2564,7 +2564,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Could not save the accounts. Check the system credential store.</source>
-            <translation>Ich konnte die Konten nicht speichern.</translation>
+            <translation>Die Konten konnten nicht gespeichert werden. Prüfen Sie den Anmeldedatenspeicher des Systems.</translation>
         </message>
         <message>
             <source>Some saved accounts are unavailable.</source>
@@ -2572,11 +2572,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Could not load the saved accounts.</source>
-            <translation>Ich konnte die gespeicherten Konten nicht laden.</translation>
+            <translation>Die gespeicherten Konten konnten nicht geladen werden.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Die Auswahl übersteigt die Warteschlange von %1 Dateien.</translation>
+            <translation>Die Auswahl überschreitet die Kapazität der Warteschlange von %1 Dateien.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
@@ -2588,7 +2588,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Searching…</source>
-            <translation>Ich suche nach...</translation>
+            <translation>Suche läuft…</translation>
         </message>
         <message>
             <source>Some accounts could not be searched.</source>
@@ -2604,7 +2604,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Ich konnte die lokale Kopie nicht aktualisieren.</translation>
+            <translation>Die lokale Kopie konnte nicht aktualisiert werden.</translation>
         </message>
     </context>
     <context>
@@ -2627,7 +2627,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Sign in required</source>
-            <translation>Anmeldung nötig</translation>
+            <translation>Anmeldung erforderlich</translation>
         </message>
         <message>
             <source>Session expired</source>
@@ -2643,11 +2643,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Could not clear session</source>
-            <translation>Sitzung nicht entfernt</translation>
+            <translation>Sitzung konnte nicht gelöscht werden</translation>
         </message>
         <message>
             <source>Could not update</source>
-            <translation>Fehlgeschlagen</translation>
+            <translation>Aktualisierung fehlgeschlagen</translation>
         </message>
         <message>
             <source>Updated accounts</source>
@@ -2658,11 +2658,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         <name>mb2::desktop::AccountController</name>
         <message>
             <source>Paused</source>
-            <translation>Unterbrochen</translation>
+            <translation>Pausiert</translation>
         </message>
         <message>
             <source>Check the email, password and verification code.</source>
-            <translation>Überprüfen Sie die E-Mail, das Passwort und den Verifizierungscode.</translation>
+            <translation>Prüfen Sie Ihre E-Mail-Adresse, Ihr Passwort und den Überprüfungscode.</translation>
         </message>
         <message>
             <source>This action is unavailable in the current session.</source>
@@ -2670,39 +2670,39 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Enter your email and password again with a verification code.</source>
-            <translation>Geben Sie Ihre E-Mail und Ihr Passwort erneut mit einem Verifizierungscode ein.</translation>
+            <translation>Geben Sie Ihre E-Mail-Adresse und Ihr Passwort erneut zusammen mit einem Überprüfungscode ein.</translation>
         </message>
         <message>
             <source>This session expired. Sign in with your password to continue.</source>
-            <translation>Diese Sitzung ist abgelaufen.</translation>
+            <translation>Die Sitzung ist abgelaufen. Melden Sie sich mit Ihrem Passwort an, um fortzufahren.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time. Try again.</source>
-            <translation>MEGA reagierte nicht rechtzeitig.</translation>
+            <translation>MEGA hat nicht rechtzeitig geantwortet. Versuchen Sie es erneut.</translation>
         </message>
         <message>
             <source>The account request was cancelled.</source>
-            <translation>Der Accountantrag wurde storniert.</translation>
+            <translation>Die Kontoanfrage wurde abgebrochen.</translation>
         </message>
         <message>
             <source>No saved session was found for that email address.</source>
-            <translation>Keine gespeicherte Sitzung wurde für diese E-Mail-Adresse gefunden.</translation>
+            <translation>Für diese E-Mail-Adresse wurde keine gespeicherte Sitzung gefunden.</translation>
         </message>
         <message>
             <source>Unlock the system credential store and try again.</source>
-            <translation>Öffnen Sie den Akkreditierungs-System-Speicher und versuchen Sie es erneut.</translation>
+            <translation>Entsperren Sie den Anmeldedatenspeicher des Systems und versuchen Sie es erneut.</translation>
         </message>
         <message>
             <source>The system credential store could not complete this action.</source>
-            <translation>Der System-Zertifikatsspeicher konnte diese Aktion nicht abschließen.</translation>
+            <translation>Der Anmeldedatenspeicher des Systems konnte diese Aktion nicht abschließen.</translation>
         </message>
         <message>
             <source>MEGA could not complete the account request.</source>
-            <translation>MEGA konnte die Kontoanfrage nicht ausfüllen.</translation>
+            <translation>MEGA konnte die Kontoanfrage nicht abschließen.</translation>
         </message>
         <message>
             <source>Enter your email, password and any requested verification code.</source>
-            <translation>Geben Sie Ihre E-Mail, Ihr Passwort und den angeforderten Verifizierungscode ein.</translation>
+            <translation>Geben Sie Ihre E-Mail-Adresse, Ihr Passwort und bei Bedarf den Überprüfungscode ein.</translation>
         </message>
         <message>
             <source>Enter the email address used to save the session.</source>
@@ -2710,11 +2710,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Invalid file or folder name.</source>
-            <translation>Unzulässiger Dateiname oder Ordnername.</translation>
+            <translation>Ungültiger Datei- oder Ordnername.</translation>
         </message>
         <message>
             <source>This folder already contains an item with that name.</source>
-            <translation>Dieser Ordner enthält bereits einen Artikel mit diesem Namen.</translation>
+            <translation>Dieser Ordner enthält bereits ein Element mit diesem Namen.</translation>
         </message>
         <message>
             <source>Unknown</source>
@@ -2726,11 +2726,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Last update</source>
-            <translation>Letztes Update</translation>
+            <translation>Letzte Aktualisierung</translation>
         </message>
         <message>
             <source>Used</source>
-            <translation>Gebrauch</translation>
+            <translation>Belegt</translation>
         </message>
         <message>
             <source>Files</source>
@@ -2746,7 +2746,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>Keine berechtigten Konten</translation>
+            <translation>Keine geeigneten Konten</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
@@ -2758,15 +2758,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>Kein Konto hat genug Platz.</translation>
+            <translation>Kein Konto hat genügend freien Speicherplatz.</translation>
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Die ausgewählten Dateien überschreiten die Aufladen-Schlange.</translation>
+            <translation>Die ausgewählten Dateien überschreiten das Limit der Upload-Warteschlange.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Hochladen / Abgesagt</translation>
+            <translation>Upload abgebrochen.</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
@@ -2774,15 +2774,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Uploading file…</source>
-            <translation>Die Datei hochladen…</translation>
+            <translation>Datei wird hochgeladen…</translation>
         </message>
         <message>
             <source>Working with MEGA…</source>
-            <translation>Ich arbeite mit MEGA…</translation>
+            <translation>MEGA-Anfrage läuft…</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Ich überprüfe den freien Raum…</translation>
+            <translation>Freier Speicherplatz wird geprüft…</translation>
         </message>
         <message>
             <source>The upload completed but the link could not be created.</source>
@@ -2794,23 +2794,23 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Unable to verify the available space.</source>
-            <translation>Es ist nicht möglich, den verfügbaren Platz zu überprüfen.</translation>
+            <translation>Der freie Speicherplatz konnte nicht geprüft werden.</translation>
         </message>
         <message>
             <source>The cloud drive and the Rubbish Bin are empty.</source>
-            <translation>Der Cloud Drive und der Müllkorb sind leer.</translation>
+            <translation>Der Cloud-Speicher und der Papierkorb sind leer.</translation>
         </message>
         <message>
             <source>The account contents have changed. Refresh and try again.</source>
-            <translation>Der Inhalt des Kontos hat sich geändert.</translation>
+            <translation>Der Kontoinhalt hat sich geändert. Aktualisieren Sie das Konto und versuchen Sie es erneut.</translation>
         </message>
         <message>
             <source>The account could not be emptied.</source>
-            <translation>Die Rechnung konnte nicht entleert werden.</translation>
+            <translation>Das Konto konnte nicht geleert werden.</translation>
         </message>
         <message>
             <source>Moving…</source>
-            <translation>Bewegung.</translation>
+            <translation>Wird verschoben…</translation>
         </message>
         <message>
             <source>Deleting…</source>
@@ -2818,7 +2818,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Copying…</source>
-            <translation>Ich kopiere...</translation>
+            <translation>Wird kopiert…</translation>
         </message>
         <message>
             <source>Deleted permanently.</source>
@@ -2826,15 +2826,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Move completed.</source>
-            <translation>Bewegung abgeschlossen.</translation>
+            <translation>Verschieben abgeschlossen.</translation>
         </message>
         <message>
             <source>Copy completed.</source>
-            <translation>Kopien abgeschlossen.</translation>
+            <translation>Kopieren abgeschlossen.</translation>
         </message>
         <message>
             <source>This item is shared, public or has previous versions.</source>
-            <translation>Dieser Posten wird geteilt, öffentlich oder hat frühere Versionen.</translation>
+            <translation>Dieses Element ist freigegeben oder öffentlich oder es gibt frühere Versionen davon.</translation>
         </message>
         <message>
             <source>Could not delete all items.</source>
@@ -2842,23 +2842,23 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Could not complete the move. Check both folders before retrying.</source>
-            <translation>Ich konnte den Umzug nicht abschließen.</translation>
+            <translation>Verschieben nicht abgeschlossen. Prüfen Sie vor einem erneuten Versuch beide Ordner.</translation>
         </message>
         <message>
             <source>Could not complete the copy. Check the destination before retrying.</source>
-            <translation>Ich konnte die Kopie nicht ausfüllen.</translation>
+            <translation>Kopieren nicht abgeschlossen. Prüfen Sie vor einem erneuten Versuch das Ziel.</translation>
         </message>
         <message>
             <source>Creating public links…</source>
-            <translation>Öffentliche Verbindungen zu schaffen...</translation>
+            <translation>Öffentliche Links werden erstellt…</translation>
         </message>
         <message>
             <source>Revoking public links…</source>
-            <translation>Die Aufhebung von öffentlichen Verbindungen...</translation>
+            <translation>Öffentliche Links werden widerrufen…</translation>
         </message>
         <message>
             <source>Copying public links…</source>
-            <translation>Ich kopiere öffentliche Links...</translation>
+            <translation>Öffentliche Links werden kopiert…</translation>
         </message>
         <message>
             <source>Reconnections</source>
@@ -2866,7 +2866,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Name changed.</source>
-            <translation>Der Name hat sich geändert.</translation>
+            <translation>Name geändert.</translation>
         </message>
         <message>
             <source>Folder created.</source>
@@ -2874,19 +2874,19 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Public link revoked.</source>
-            <translation>Die öffentliche Verbindung ist aufgehoben.</translation>
+            <translation>Öffentlicher Link widerrufen.</translation>
         </message>
         <message>
             <source>Links revoked</source>
-            <translation>Verlinkungen widerrufen</translation>
+            <translation>Links widerrufen</translation>
         </message>
         <message>
             <source>Links created</source>
-            <translation>Erstellte Links</translation>
+            <translation>Links erstellt</translation>
         </message>
         <message>
             <source>No active public links.</source>
-            <translation>Keine aktiven öffentlichen Verbindungen.</translation>
+            <translation>Keine aktiven öffentlichen Links.</translation>
         </message>
         <message>
             <source>Public link copied.</source>
@@ -2894,51 +2894,51 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Links copied</source>
-            <translation>Verknüpfungen kopiert</translation>
+            <translation>Links kopiert</translation>
         </message>
         <message>
             <source>The selected item has changed. Refresh and try again.</source>
-            <translation>Das ausgewählte Element hat sich geändert.</translation>
+            <translation>Das ausgewählte Element hat sich geändert. Aktualisieren Sie die Ansicht und versuchen Sie es erneut.</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
+            <translation>%1 von %2</translation>
         </message>
         <message>
             <source>Some changes may already be visible. Refresh before trying again.</source>
-            <translation>Manche Veränderungen sind vielleicht schon sichtbar.</translation>
+            <translation>Einige Änderungen sind möglicherweise bereits sichtbar. Aktualisieren Sie die Ansicht vor einem erneuten Versuch.</translation>
         </message>
         <message>
             <source>Session saved in the system credential store.</source>
-            <translation>Session gespeichert im System-Zertifikatsspeicher.</translation>
+            <translation>Sitzung im Anmeldedatenspeicher des Systems gespeichert.</translation>
         </message>
         <message>
             <source>File uploaded.</source>
-            <translation>Die Datei ist hochgeladen.</translation>
+            <translation>Datei hochgeladen.</translation>
         </message>
         <message>
             <source>MEGA moved the uploaded file to the Rubbish Bin as %1.</source>
-            <translation>MEGA hat die hochgeladenen Dateien als %1 in den Müllkorb gebracht.</translation>
+            <translation>MEGA hat die hochgeladene Datei unter dem Namen %1 in den Papierkorb verschoben.</translation>
         </message>
         <message>
             <source>The uploaded file remains in this folder as %1.</source>
-            <translation>Die hochgeladenen Dateien bleiben in diesem Ordner als %1.</translation>
+            <translation>Die hochgeladene Datei bleibt unter dem Namen %1 in diesem Ordner.</translation>
         </message>
         <message>
             <source>The upload was redirected. Check the MEGA Rubbish Bin for %1 before retrying.</source>
-            <translation>Überprüfen Sie die Müllflasche MEGA auf %1, bevor Sie es erneut versuchen.</translation>
+            <translation>Der Upload wurde umgeleitet. Suchen Sie vor einem erneuten Versuch im MEGA-Papierkorb nach %1.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Refresh before retrying.</source>
-            <translation>MEGA konnte das Upload nicht bestätigen.</translation>
+            <translation>MEGA konnte den Upload nicht bestätigen. Aktualisieren Sie die Ansicht vor einem erneuten Versuch.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Check this folder for %1 before retrying.</source>
-            <translation>MEGA konnte das Upload nicht bestätigen. Überprüfen Sie diesen Ordner auf %1 bevor Sie erneut versuchen.</translation>
+            <translation>MEGA konnte den Upload nicht bestätigen. Suchen Sie vor einem erneuten Versuch in diesem Ordner nach %1.</translation>
         </message>
         <message>
             <source>A file or folder with that name already exists at the destination.</source>
-            <translation>Eine Datei oder ein Ordner mit diesem Namen gibt es bereits am Zielort.</translation>
+            <translation>Am Ziel ist bereits eine Datei oder ein Ordner mit diesem Namen vorhanden.</translation>
         </message>
         <message>
             <source>The destination folder is unavailable.</source>
@@ -2954,15 +2954,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Ich konnte die lokale Kopie nicht aktualisieren.</translation>
+            <translation>Die lokale Kopie konnte nicht aktualisiert werden.</translation>
         </message>
         <message>
             <source>The folder in MEGA has changed. Check its contents before resuming.</source>
-            <translation>Der Ordner in MEGA hat sich geändert. Prüfe vor dem Fortsetzen den Inhalt.</translation>
+            <translation>Der Ordner bei MEGA hat sich geändert. Prüfen Sie vor dem Fortsetzen seinen Inhalt.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Die Quelldatei oder Ordner sind geändert.</translation>
+            <translation>Die Quelldatei oder der Quellordner hat sich geändert.</translation>
         </message>
         <message>
             <source>Some items may already be in the destination folder.</source>
@@ -3011,7 +3011,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Hide</source>
-            <translation>Verbergen Sie sich</translation>
+            <translation>Ausblenden</translation>
         </message>
         <message>
             <source>All transfers have finished.</source>
@@ -3038,11 +3038,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>File operation cancelled.</source>
-            <translation>Die Aktenoperation ist abgesagt.</translation>
+            <translation>Dateivorgang abgebrochen.</translation>
         </message>
         <message>
             <source>Check the files, available space and destination.</source>
-            <translation>Überprüfen Sie die Dateien, den verfügbaren Platz und das Ziel.</translation>
+            <translation>Prüfen Sie die Dateien, den freien Speicherplatz und das Ziel.</translation>
         </message>
         <message>
             <source>Missing or invalid parts.</source>
@@ -3061,19 +3061,19 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Zugriff verweigert.</translation>
+            <translation>Zugriff verweigert. Prüfen Sie das Postfach und das Passwort.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
-            <translation>Versuchen Sie später noch mal.</translation>
+            <translation>Zu viele Anfragen. Versuchen Sie es später erneut.</translation>
         </message>
         <message>
             <source>The message is too large to display.</source>
-            <translation>Die Nachricht ist zu groß, um sie zu zeigen.</translation>
+            <translation>Die Nachricht ist zu groß für die Anzeige.</translation>
         </message>
         <message>
             <source>Could not read the mailbox.</source>
-            <translation>Ich konnte die Briefkaste nicht lesen.</translation>
+            <translation>Das Postfach konnte nicht gelesen werden.</translation>
         </message>
         <message>
             <source>The server returned an invalid response.</source>
@@ -3081,11 +3081,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>No subject</source>
-            <translation>Kein Thema</translation>
+            <translation>Kein Betreff</translation>
         </message>
         <message>
             <source>No plain text available.</source>
-            <translation>Es gibt keinen klaren Text.</translation>
+            <translation>Kein Klartext verfügbar.</translation>
         </message>
     </context>
     <context>
@@ -3100,11 +3100,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Remote list</source>
-            <translation>Entfernte Liste</translation>
+            <translation>Externe Liste</translation>
         </message>
         <message>
             <source> / Refresh to load remote lists</source>
-            <translation> / Aktualisieren, um Remote-Listen zu laden</translation>
+            <translation> / Zum Laden externer Listen aktualisieren</translation>
         </message>
         <message>
             <source>Unavailable lists: %1. The last valid entries were kept.</source>
@@ -3116,7 +3116,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Could not update the proxy lists.</source>
-            <translation>Ich konnte die Proxy-Listen nicht aktualisieren.</translation>
+            <translation>Die Proxy-Listen konnten nicht aktualisiert werden.</translation>
         </message>
         <message>
             <source>%1 sources / %2 added / %3 skipped</source>
@@ -3124,7 +3124,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Awaiting vault recovery</source>
-            <translation>Warte auf die Wiederherstellung des Tresors.</translation>
+            <translation>Warten auf Wiederherstellung des Anmeldedatenspeichers</translation>
         </message>
         <message>
             <source>Unverified</source>
@@ -3144,7 +3144,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Service errors</source>
-            <translation>Servicefehler</translation>
+            <translation>Dienstfehler</translation>
         </message>
         <message>
             <source>Average duration</source>
@@ -3156,15 +3156,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Credential saved</source>
-            <translation>Speicherte Anmeldeinformationen</translation>
+            <translation>Zugangsdaten gespeichert</translation>
         </message>
         <message>
             <source>No working proxies to export.</source>
-            <translation>Keine funktionierenden Stellvertreter zum Exportieren.</translation>
+            <translation>Keine funktionierenden Proxys zum Exportieren vorhanden.</translation>
         </message>
         <message>
             <source>Could not save the proxy list.</source>
-            <translation>Ich konnte die Proxy-Liste nicht speichern.</translation>
+            <translation>Die Proxy-Liste konnte nicht gespeichert werden.</translation>
         </message>
         <message>
             <source>Proxy list exported.</source>
@@ -3172,7 +3172,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Another MegaBasterd2 window has this proxy catalog open.</source>
-            <translation>Ein weiteres Fenster MegaBasterd2 hat diesen Proxy-Katalog geöffnet.</translation>
+            <translation>Dieser Proxy-Katalog ist in einem anderen MegaBasterd2-Fenster geöffnet.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
@@ -3184,11 +3184,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 gespeichert / %2 übersprungen / %3 Anmeldeinformationen nicht verfügbar</translation>
+            <translation>%1 gespeichert / %2 übersprungen / %3 ohne verfügbare Zugangsdaten</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
-            <translation>Die ausgewählte Liste überschreitet die Einfuhrgrenzen.</translation>
+            <translation>Die ausgewählte Liste überschreitet die Importlimits.</translation>
         </message>
         <message>
             <source>The selected proxy list could not be imported.</source>
@@ -3196,7 +3196,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Proxy removed. Its credential will be removed when the vault is available.</source>
-            <translation>Der Proxy wird entfernt, wenn der Tresor verfügbar ist.</translation>
+            <translation>Proxy entfernt. Seine Zugangsdaten werden gelöscht, sobald der Anmeldedatenspeicher verfügbar ist.</translation>
         </message>
         <message>
             <source>The proxy could not be removed.</source>
@@ -3211,11 +3211,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Could not read links at positions %1.</source>
-            <translation>Ich konnte keine Links auf Positionen %1 lesen.</translation>
+            <translation>Die Links an folgenden Positionen konnten nicht gelesen werden: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
-            <translation>Teilen Sie die Liste in kleinere Partien.</translation>
+            <translation>Zu viele Links. Teilen Sie die Liste in kleinere Gruppen auf.</translation>
         </message>
         <message>
             <source>This folder contains no files.</source>
@@ -3223,11 +3223,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Enter a complete MEGA folder link.</source>
-            <translation>Geben Sie einen vollständigen Link zum Ordner MEGA ein.</translation>
+            <translation>Geben Sie einen vollständigen MEGA-Ordnerlink ein.</translation>
         </message>
         <message>
             <source>Open the MEGA folder again to continue.</source>
-            <translation>Öffnen Sie den Ordner MEGA erneut, um weiterzumachen.</translation>
+            <translation>Öffnen Sie den MEGA-Ordner erneut, um fortzufahren.</translation>
         </message>
         <message>
             <source>The requested item is unavailable in this folder.</source>
@@ -3235,15 +3235,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>MEGA did not respond in time.</source>
-            <translation>MEGA reagierte nicht rechtzeitig.</translation>
+            <translation>MEGA hat nicht rechtzeitig geantwortet.</translation>
         </message>
         <message>
             <source>The folder request was cancelled.</source>
-            <translation>Die Ordneranfrage wurde storniert.</translation>
+            <translation>Die Ordneranfrage wurde abgebrochen.</translation>
         </message>
         <message>
             <source>MEGA could not open or list this folder.</source>
-            <translation>MEGA konnte diesen Ordner nicht öffnen oder auflisten.</translation>
+            <translation>MEGA konnte den Ordner nicht öffnen oder seinen Inhalt nicht auflisten.</translation>
         </message>
     </context>
     <context>
@@ -3274,19 +3274,19 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Original link copied.</source>
-            <translation>Originalverbindung kopiert.</translation>
+            <translation>Ursprünglicher Link kopiert.</translation>
         </message>
         <message>
             <source>The original link is unavailable.</source>
-            <translation>Die Originalverbindung ist nicht verfügbar.</translation>
+            <translation>Der ursprüngliche Link ist nicht verfügbar.</translation>
         </message>
         <message>
             <source>Choose a writable download folder in Settings.</source>
-            <translation>Wählen Sie in Einstellungen einen schreibbaren Download-Ordner aus.</translation>
+            <translation>Wählen Sie in den Einstellungen einen Download-Ordner mit Schreibzugriff.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Die Auswahl übersteigt die Warteschlange von %1 Dateien.</translation>
+            <translation>Die Auswahl überschreitet die Kapazität der Warteschlange von %1 Dateien.</translation>
         </message>
         <message>
             <source>Choose a local destination folder.</source>
@@ -3298,7 +3298,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>The list was cleared only for this session.</source>
-            <translation>Die Liste wurde nur für diese Sitzung gelöscht.</translation>
+            <translation>Die Liste wurde nur für diese Sitzung geleert.</translation>
         </message>
         <message>
             <source>Enter a complete HTTPS link for MEGA or MegaCrypter.</source>
@@ -3306,7 +3306,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Incorrect MegaCrypter password.</source>
-            <translation>Das Passwort MegaCrypter ist falsch.</translation>
+            <translation>Falsches MegaCrypter-Passwort.</translation>
         </message>
         <message>
             <source>This MegaCrypter link requires a password.</source>
@@ -3314,7 +3314,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>MegaCrypter connection failed.</source>
-            <translation>MegaCrypter Verbindung fehlgeschlagen.</translation>
+            <translation>Verbindung mit MegaCrypter fehlgeschlagen.</translation>
         </message>
         <message>
             <source>Quota reached. Retry at %1.</source>
@@ -3330,43 +3330,43 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Transfer quota reached. Retry later.</source>
-            <translation>Übertragungsquote erreicht.</translation>
+            <translation>Übertragungskontingent erschöpft. Versuchen Sie es später erneut.</translation>
         </message>
         <message>
             <source>MegaCrypter error %1</source>
-            <translation>MegaCrypter Fehler %1</translation>
+            <translation>MegaCrypter-Fehler %1</translation>
         </message>
         <message>
             <source>Invalid MegaCrypter response.</source>
-            <translation>Unzulässig MegaCrypter Antwort.</translation>
+            <translation>Ungültige Antwort von MegaCrypter.</translation>
         </message>
         <message>
             <source>The file failed MEGA integrity verification.</source>
-            <translation>Die Aktenverschreibung von MEGA ist fehlgeschlagen.</translation>
+            <translation>Die MEGA-Integritätsprüfung der Datei ist fehlgeschlagen.</translation>
         </message>
         <message>
             <source>The file could not be written.</source>
-            <translation>Die Akte konnte nicht geschrieben werden.</translation>
+            <translation>Die Datei konnte nicht geschrieben werden.</translation>
         </message>
         <message>
             <source>The new order applies only to this session.</source>
-            <translation>Die neue Verordnung gilt nur für diese Sitzung.</translation>
+            <translation>Die neue Reihenfolge gilt nur für diese Sitzung.</translation>
         </message>
         <message>
             <source>Paused</source>
-            <translation>Unterbrochen</translation>
+            <translation>Pausiert</translation>
         </message>
         <message>
             <source>Complete</source>
-            <translation>Vollständig</translation>
+            <translation>Abgeschlossen</translation>
         </message>
         <message>
             <source>Failed</source>
-            <translation>Versagt</translation>
+            <translation>Fehlgeschlagen</translation>
         </message>
         <message>
             <source>Cancelled</source>
-            <translation>Abgesagt</translation>
+            <translation>Abgebrochen</translation>
         </message>
         <message>
             <source>%1 / %2</source>
@@ -3374,11 +3374,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Held</source>
-            <translation>Haltet</translation>
+            <translation>Zurückgehalten</translation>
         </message>
         <message>
             <source>Frozen</source>
-            <translation>Zurückgehalten</translation>
+            <translation>Eingefroren</translation>
         </message>
         <message>
             <source>Priority</source>
@@ -3386,7 +3386,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Private download</source>
-            <translation>Privat herunterladen</translation>
+            <translation>Privater Download</translation>
         </message>
         <message>
             <source>Choose an absolute local file path for the download.</source>
@@ -3398,11 +3398,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Import an eligible authorized proxy before requesting SmartProxy.</source>
-            <translation>Importieren Sie einen berechtigten zugelassenen Stellvertreter, bevor Sie SmartProxy beantragen.</translation>
+            <translation>Importieren Sie einen geeigneten autorisierten Proxy, bevor Sie SmartProxy anfordern.</translation>
         </message>
         <message>
             <source>Could not read the saved private download.</source>
-            <translation>Ich konnte den gespeicherten privaten Download nicht lesen.</translation>
+            <translation>Der gespeicherte private Download konnte nicht gelesen werden.</translation>
         </message>
         <message>
             <source>The queue settings for this download could not be saved.</source>
@@ -3410,35 +3410,35 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Stopping the active transfer before closing…</source>
-            <translation>Die aktive Übertragung zu stoppen, bevor sie geschlossen wird…</translation>
+            <translation>Die laufende Übertragung wird vor dem Schließen gestoppt…</translation>
         </message>
         <message>
             <source>Queued</source>
-            <translation>In der Schlange</translation>
+            <translation>In der Warteschlange</translation>
         </message>
         <message>
             <source>Waiting for retry</source>
-            <translation>Ich warte auf einen erneuten Versuch.</translation>
+            <translation>Warten auf erneuten Versuch</translation>
         </message>
         <message>
             <source>Running</source>
-            <translation>Laufen</translation>
+            <translation>Läuft</translation>
         </message>
         <message>
             <source>Stopping…</source>
-            <translation>Hören Sie auf…</translation>
+            <translation>Wird gestoppt…</translation>
         </message>
         <message>
             <source>This download requires an authorized SmartProxy route.</source>
-            <translation>Dieser Download erfordert eine autorisierte Route SmartProxy.</translation>
+            <translation>Für diesen Download ist eine autorisierte SmartProxy-Route erforderlich.</translation>
         </message>
         <message>
             <source>The saved link is missing from the credential vault.</source>
-            <translation>Der gespeicherte Link fehlt aus dem Gutschriftsault.</translation>
+            <translation>Der gespeicherte Link fehlt im Anmeldedatenspeicher.</translation>
         </message>
         <message>
             <source>The credential vault could not return this link.</source>
-            <translation>Der Schließfach konnte diesen Link nicht zurückgeben.</translation>
+            <translation>Der Link konnte nicht aus dem Anmeldedatenspeicher abgerufen werden.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
@@ -3446,15 +3446,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
-            <translation>Aktualisieren Sie %1 in MegaDoctor weiter.</translation>
+            <translation>Aktualisieren Sie %1 in MegaDoctor, um fortzufahren.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Die Quelldatei oder Ordner sind geändert.</translation>
+            <translation>Die Quelldatei oder der Quellordner hat sich geändert.</translation>
         </message>
         <message>
             <source>Invalid public file link.</source>
-            <translation>Ungültige öffentliche Dateiverbindung.</translation>
+            <translation>Ungültiger öffentlicher Dateilink.</translation>
         </message>
         <message>
             <source>The transfer timed out.</source>
@@ -3466,7 +3466,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>The destination already exists or could not be used safely.</source>
-            <translation>Der Bestimmungsort existiert bereits oder kann nicht sicher genutzt werden.</translation>
+            <translation>Das Ziel ist bereits vorhanden oder konnte nicht sicher verwendet werden.</translation>
         </message>
         <message>
             <source>Could not save the retry. The original download is still available.</source>
@@ -3474,27 +3474,27 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Temporary folder unavailable. Check %1 and retry.</source>
-            <translation>Temporärer Ordner nicht verfügbar. Prüfe %1 und versuche es erneut.</translation>
+            <translation>Temporärer Ordner nicht verfügbar. Prüfen Sie %1 und versuchen Sie es erneut.</translation>
         </message>
         <message>
             <source>No eligible SmartProxy route or proxy credential is available.</source>
-            <translation>Es gibt keine zugelassenen SmartProxy-Route- oder Proxy-Zertifikate.</translation>
+            <translation>Keine geeignete SmartProxy-Route oder keine Proxy-Zugangsdaten verfügbar.</translation>
         </message>
         <message>
             <source>MEGA error %1</source>
-            <translation>MEGA Fehler %1</translation>
+            <translation>MEGA-Fehler %1</translation>
         </message>
         <message>
             <source>The transfer could not be started or saved.</source>
-            <translation>Der Transfer konnte nicht gestartet oder gespeichert werden.</translation>
+            <translation>Die Übertragung konnte nicht gestartet oder gespeichert werden.</translation>
         </message>
         <message>
             <source>Transfer history could not be opened.</source>
-            <translation>Die Transfergeschichte konnte nicht geöffnet werden.</translation>
+            <translation>Der Übertragungsverlauf konnte nicht geöffnet werden.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
-            <translation>Ein weiteres MegaBasterd2-Fenster hat diese Übertragungszeile geöffnet.</translation>
+            <translation>Diese Warteschlange ist in einem anderen MegaBasterd2-Fenster geöffnet.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3510,19 +3510,19 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Download links copied.</source>
-            <translation>Download-Links kopiert.</translation>
+            <translation>Downloadlinks kopiert.</translation>
         </message>
         <message>
             <source>Some recent transfers could not be saved to history.</source>
-            <translation>Einige der jüngsten Übertragungen konnten nicht in die Geschichte aufgenommen werden.</translation>
+            <translation>Einige der letzten Übertragungen konnten nicht im Verlauf gespeichert werden.</translation>
         </message>
         <message>
             <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
-            <translation>Quelle nicht gespeichert. Nach dem Neustart dieselbe Datei mit demselben Ziel und temporären Ordner hinzufügen, um geprüfte Blöcke weiterzuverwenden.</translation>
+            <translation>Die Quelle konnte nicht gespeichert werden. Fügen Sie nach dem Neustart dieselbe Datei mit demselben Ziel und demselben temporären Ordner hinzu, um die geprüften Blöcke weiterzuverwenden.</translation>
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
-            <translation>Fortschritt nicht gespeichert. Lokalen Speicher prüfen und erneut versuchen.</translation>
+            <translation>Download-Fortschritt konnte nicht gespeichert werden. Prüfen Sie den lokalen Speicher und versuchen Sie es erneut.</translation>
         </message>
     </context>
     <context>
@@ -3545,11 +3545,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Die ausgewählten Dateien überschreiten die Aufladen-Schlange.</translation>
+            <translation>Die ausgewählten Dateien überschreiten das Limit der Upload-Warteschlange.</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>Keine berechtigten Konten</translation>
+            <translation>Keine geeigneten Konten</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
@@ -3557,7 +3557,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Hochladen / Abgesagt</translation>
+            <translation>Upload abgebrochen.</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
@@ -3565,11 +3565,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>Kein Konto hat genug Platz.</translation>
+            <translation>Kein Konto hat genügend freien Speicherplatz.</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Ich überprüfe den freien Raum…</translation>
+            <translation>Freier Speicherplatz wird geprüft…</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
@@ -3577,15 +3577,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>The upload list could not be restored. Your saved data has been preserved.</source>
-            <translation>Die Upload-Liste konnte nicht wiederhergestellt werden. Ihre gespeicherten Daten wurden erhalten.</translation>
+            <translation>Die Upload-Liste konnte nicht wiederhergestellt werden. Ihre gespeicherten Daten bleiben erhalten.</translation>
         </message>
         <message>
             <source>Changes to the upload list could not be saved.</source>
-            <translation>Änderungen an der Uploadliste konnten nicht gespeichert werden.</translation>
+            <translation>Änderungen an der Upload-Liste konnten nicht gespeichert werden.</translation>
         </message>
         <message>
             <source>Waiting to upload</source>
-            <translation>Warte auf den Upload</translation>
+            <translation>Warten auf Upload</translation>
         </message>
         <message>
             <source>Could not read the MEGA links.</source>
@@ -3596,90 +3596,90 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         <name>AccountAddressesDialog</name>
         <message>
             <source>Check the email address on line %1.</source>
-            <translation>Überprüfe die E-Mail-Adresse in Zeile %1.</translation>
+            <translation>Prüfen Sie die E-Mail-Adresse in Zeile %1.</translation>
         </message>
     </context>
     <context>
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Sprache / Systemstandard</translation>
+            <translation>Ändert die Sprache der Benutzeroberfläche, ohne laufende Übertragungen zu stoppen.</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>System / Licht / Dunkel</translation>
+            <translation>Übernimmt das Farbschema des Systems oder verwendet den hellen oder dunklen Modus.</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Anzeigen von Symbolen im System-Tray / Übertragungen</translation>
+            <translation>Beim Schließen des Fensters läuft die App im Infobereich weiter und setzt die Übertragungen fort.</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Kopieren bestätigen / In die Zwischenablage kopiert</translation>
+            <translation>Zeigt beim Kopieren in die Zwischenablage kurz eine Bestätigung an.</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
-            <translation>Bei Übertragungsende im Infobereich benachrichtigen</translation>
+            <translation>Zeigt eine Desktopbenachrichtigung an, sobald die Warteschlange abgearbeitet ist.</translation>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Schließt die App nach allen erfolgreichen Übertragungen. Bei einem Fehler bleibt sie geöffnet.</translation>
+            <translation>Beendet die App, sobald alle Übertragungen erfolgreich abgeschlossen sind. Schlägt eine Übertragung fehl, bleibt die App geöffnet.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Temporärer Ordner für neue Downloads / Wählen Sie einen schreibbaren lokalen Ordner aus.</translation>
+            <translation>Hier werden unvollständige Downloads gespeichert. Wählen Sie ein lokales Laufwerk mit ausreichend freiem Speicherplatz.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
-            <translation>Ganze Ordner ohne Nachfrage zur Dateiauswahl hinzufügen</translation>
+            <translation>Fügt alle Dateien aus einem Ordnerlink ohne Auswahldialog zur Warteschlange hinzu.</translation>
         </message>
         <message>
             <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
-            <translation>Ordner immer neu von MEGA laden</translation>
+            <translation>Ruft eine aktuelle Dateiliste von MEGA ab, anstatt die gespeicherte Kopie zu verwenden.</translation>
         </message>
         <message>
             <source>Join numbered parts once the complete set has downloaded.</source>
-            <translation>Heruntergeladene Teile automatisch zusammenfügen</translation>
+            <translation>Fügt nummerierte Teile zusammen, sobald alle heruntergeladen wurden.</translation>
         </message>
         <message>
             <source>Keep the merged file and remove its parts only after verification succeeds.</source>
-            <translation>Heruntergeladene Teile nach erfolgreicher Prüfung löschen</translation>
+            <translation>Behält die zusammengefügte Datei und löscht die Teile erst nach erfolgreicher Prüfung.</translation>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Heruntergeladene Blöcke beim Abbrechen behalten / Downloads / Fortsetzen</translation>
+            <translation>Behält bereits heruntergeladene Daten, damit Sie einen abgebrochenen Download fortsetzen können.</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Erkennen Sie Links auf dem Klippbrett / Fügen Sie Links ein</translation>
+            <translation>Sucht in kopiertem Text nach unterstützten Downloadlinks.</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
-            <translation>Beim Hochladen Vorschaubilder für Bilder und Videos erstellen</translation>
+            <translation>Erstellt beim Hochladen Vorschaubilder für unterstützte Fotos und Videos.</translation>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Metadaten als TXT hochladen / Video-Metadaten</translation>
+            <translation>Lädt zusätzlich eine Textdatei mit Angaben zu den Medien hoch.</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
-            <translation>Aktivieren SmartProxy</translation>
+            <translation>Verwendet die festgelegten SmartProxy-Regeln standardmäßig für neue Downloads.</translation>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Zuerst direktes MEGA-Kontingent nutzen / SmartProxy</translation>
+            <translation>Verbraucht zuerst das Kontingent für direkte MEGA-Downloads und wechselt dann zu SmartProxy.</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
-            <translation>Bei gleichem Rang den Proxy zufällig auswählen</translation>
+            <translation>Wählt bei gleichem Rang einen zufälligen Proxy aus.</translation>
         </message>
         <message>
             <source>Choose a new route after each block downloads successfully.</source>
-            <translation>Drehen Sie nach jedem erfolgreichen Block</translation>
+            <translation>Wählt nach jedem erfolgreich heruntergeladenen Block eine neue Route.</translation>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Aktualisieren / SmartProxy</translation>
+            <translation>Lädt die gespeicherten SmartProxy-Quellen jetzt neu.</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
@@ -3690,7 +3690,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         <name>mb2::desktop::Streaming</name>
         <message>
             <source>No MEGA or MegaCrypter file links found.</source>
-            <translation>Keine MEGA- oder MegaCrypter-Links gefunden.</translation>
+            <translation>Keine Dateilinks von MEGA oder MegaCrypter gefunden.</translation>
         </message>
         <message>
             <source>Check the links and port.</source>
@@ -3706,7 +3706,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Cannot open file link %1.</source>
-            <translation>Link %1 lässt sich nicht öffnen.</translation>
+            <translation>Dateilink %1 lässt sich nicht öffnen.</translation>
         </message>
         <message>
             <source>Check the names and numbering of the parts.</source>
@@ -3718,14 +3718,14 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
-            <translation>Lesefehler. Link erneut öffnen.</translation>
+            <translation>Lesefehler beim Streaming. Öffnen Sie den Link für einen neuen Versuch erneut.</translation>
         </message>
     </context>
     <context>
         <name>QObject</name>
         <message>
             <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
-            <translation>Proxy-Zugangsdaten konnten nicht geladen werden. Entsperren Sie den Anmeldedatenspeicher und versuchen Sie es erneut.</translation>
+            <translation>Proxy-Zugangsdaten konnten nicht geladen werden. Entsperren Sie den Anmeldedatenspeicher des Systems und versuchen Sie es erneut.</translation>
         </message>
     </context>
 </TS>

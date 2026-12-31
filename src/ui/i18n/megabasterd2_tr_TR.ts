@@ -29,7 +29,7 @@
         </message>
         <message>
             <source>Finish pending tasks before restarting.</source>
-            <translation>Yeniden başlatmadan önce görevleri bitirin.</translation>
+            <translation>Yeniden başlatmadan önce bekleyen görevleri tamamlayın.</translation>
         </message>
         <message>
             <source>Update failed. Try again or visit GitHub Releases.</source>
@@ -37,7 +37,7 @@
         </message>
         <message>
             <source>Open release</source>
-            <translation>Sürümü aç</translation>
+            <translation>Sürüm sayfasını aç</translation>
         </message>
         <message>
             <source>Install and restart</source>
@@ -49,11 +49,11 @@
         </message>
         <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
-            <translation>Daha fazla MEGA, ama her şeyden önce daha fazla BASTERD!</translation>
+            <translation>Daha fazla MEGA, ama her şeyden önce her zamankinden daha fazla BASTERD!</translation>
         </message>
         <message>
             <source>About MegaBasterd2</source>
-            <translation>Hakkında MegaBasterd2</translation>
+            <translation>MegaBasterd2 hakkında</translation>
         </message>
         <message>
             <source>With great power comes great responsibility.</source>
@@ -65,7 +65,7 @@
         </message>
         <message>
             <source>Made in Spain</source>
-            <translation>İspanya'da yapılır</translation>
+            <translation>İspanya’da geliştirildi</translation>
         </message>
         <message>
             <source>Close</source>
@@ -111,11 +111,11 @@
         </message>
         <message>
             <source>Only expired MEGA sessions on this device will be cleared. Accounts, passwords and cached files will be kept.</source>
-            <translation>Yalnızca bu cihazdaki süresi dolmuş MEGA oturumları silinecek. Hesaplar, parolalar ve önbellek korunacak.</translation>
+            <translation>Yalnızca bu cihazdaki süresi dolmuş MEGA oturumları silinecek. Hesaplar, parolalar ve önbellekteki dosyalar korunacak.</translation>
         </message>
         <message>
             <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
-            <translation>Alanı, dosyaları ve bağlantıları MEGA oturumuyla veya içe aktarılan parolayla günceller.</translation>
+            <translation>MEGA oturumunuzu veya içe aktarılan parolayı kullanarak depolama bilgilerini, dosyaları ve bağlantıları günceller.</translation>
         </message>
         <message>
             <source>Only new or unverified accounts</source>
@@ -149,11 +149,11 @@
         <name>AccountList</name>
         <message>
             <source>Remove selected accounts from this device?</source>
-            <translation>Bu cihazdan seçilmiş hesapları kaldırmak mı?</translation>
+            <translation>Seçili hesaplar bu cihazdan kaldırılsın mı?</translation>
         </message>
         <message>
             <source>Saved passwords for these accounts will also be removed. Files in MEGA will be kept.</source>
-            <translation>Kaydedilen parolalar da kaldırılacak. MEGA içindeki dosyalar korunacak.</translation>
+            <translation>Bu hesaplar için kaydedilen parolalar da kaldırılacak. MEGA’daki dosyalar korunacak.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -181,7 +181,7 @@
         </message>
         <message>
             <source>Free space in selection</source>
-            <translation>Seçimde boş alan</translation>
+            <translation>Seçili hesaplardaki boş alan</translation>
         </message>
         <message>
             <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
@@ -193,15 +193,15 @@
         </message>
         <message>
             <source>Include in automatic allocation</source>
-            <translation>Otomatik tahsisine dahil edilmek</translation>
+            <translation>Otomatik dağıtıma dahil et</translation>
         </message>
         <message>
             <source>Exclude from automatic allocation</source>
-            <translation>Otomatik tahsilden dışlanmıştır</translation>
+            <translation>Otomatik dağıtımın dışında tut</translation>
         </message>
         <message>
             <source>Copy email addresses</source>
-            <translation>E-posta adreslerini kopyalayın</translation>
+            <translation>E-posta adreslerini kopyala</translation>
         </message>
         <message>
             <source>Remove selected</source>
@@ -213,7 +213,7 @@
         </message>
         <message>
             <source>Sort by email</source>
-            <translation>E-posta ile sıralama</translation>
+            <translation>E-posta adresine göre sırala</translation>
         </message>
         <message>
             <source>Connection</source>
@@ -233,15 +233,15 @@
         </message>
         <message>
             <source>No accounts yet</source>
-            <translation>Henüz hesap yok.</translation>
+            <translation>Henüz hesap yok</translation>
         </message>
         <message>
             <source>Show password</source>
-            <translation>Şifreyi göster</translation>
+            <translation>Parolayı göster</translation>
         </message>
         <message>
             <source>Busy</source>
-            <translation>Çok meşgulüm.</translation>
+            <translation>Meşgul</translation>
         </message>
         <message>
             <source>Signed in</source>
@@ -253,11 +253,11 @@
         </message>
         <message>
             <source>No matching accounts</source>
-            <translation>Eşleşen hesaplar yok</translation>
+            <translation>Eşleşen hesap yok</translation>
         </message>
         <message>
             <source>Hide password</source>
-            <translation>Şifreyi gizle</translation>
+            <translation>Parolayı gizle</translation>
         </message>
         <message>
             <source>Total free space</source>
@@ -268,7 +268,7 @@
         <name>AccountPage</name>
         <message>
             <source>Resume</source>
-            <translation>Sürdür</translation>
+            <translation>Devam ettir</translation>
         </message>
         <message>
             <source>Pause</source>
@@ -276,35 +276,35 @@
         </message>
         <message>
             <source>Choose files to upload</source>
-            <translation>Dosyaları yükle</translation>
+            <translation>Yüklenecek dosyaları seç</translation>
         </message>
         <message>
             <source>Copy public links</source>
-            <translation>Kamu bağlantılarını kopyalayın</translation>
+            <translation>Herkese açık bağlantıları kopyala</translation>
         </message>
         <message>
             <source>Copy public link</source>
-            <translation>Kamu bağlantısını kopyalayın</translation>
+            <translation>Herkese açık bağlantıyı kopyala</translation>
         </message>
         <message>
             <source>Create public links</source>
-            <translation>Toplu bağlantılar oluştur</translation>
+            <translation>Herkese açık bağlantılar oluştur</translation>
         </message>
         <message>
             <source>Create public link</source>
-            <translation>Toplu bağlantı oluştur</translation>
+            <translation>Herkese açık bağlantı oluştur</translation>
         </message>
         <message>
             <source>Revoke public links</source>
-            <translation>Toplu bağlantıları iptal et</translation>
+            <translation>Herkese açık bağlantıları iptal et</translation>
         </message>
         <message>
             <source>Revoke public link</source>
-            <translation>Toplu bağlantıyı iptal et</translation>
+            <translation>Herkese açık bağlantıyı iptal et</translation>
         </message>
         <message>
             <source>Select visible items</source>
-            <translation>Görünür öğeleri seçin</translation>
+            <translation>Görünen öğeleri seç</translation>
         </message>
         <message>
             <source>Clear selection</source>
@@ -312,35 +312,35 @@
         </message>
         <message>
             <source>Rename</source>
-            <translation>Adını değiştir</translation>
+            <translation>Yeniden adlandır</translation>
         </message>
         <message>
             <source>Copy name</source>
-            <translation>Kopya adı</translation>
+            <translation>Adı kopyala</translation>
         </message>
         <message>
             <source>Copy path</source>
-            <translation>Kopya yolu</translation>
+            <translation>Yolu kopyala</translation>
         </message>
         <message>
             <source>Create folder</source>
-            <translation>Dizin Oluştur</translation>
+            <translation>Klasör oluştur</translation>
         </message>
         <message>
             <source>New name</source>
-            <translation>Yeni isim</translation>
+            <translation>Yeni ad</translation>
         </message>
         <message>
             <source>Folder name</source>
-            <translation>Dizin adı</translation>
+            <translation>Klasör adı</translation>
         </message>
         <message>
             <source>Create</source>
-            <translation>Yarat</translation>
+            <translation>Oluştur</translation>
         </message>
         <message>
             <source>Remove this account from the list?</source>
-            <translation>Bu hesabı listesinden mi çıkarmak?</translation>
+            <translation>Bu hesap listeden kaldırılsın mı?</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -348,7 +348,7 @@
         </message>
         <message>
             <source>Upload folder</source>
-            <translation>Dizini yükle</translation>
+            <translation>Klasör yükle</translation>
         </message>
         <message>
             <source>Import MEGA links</source>
@@ -360,7 +360,7 @@
         </message>
         <message>
             <source>Check links</source>
-            <translation>Bağlantıları denetle</translation>
+            <translation>Bağlantıları kontrol et</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -376,23 +376,23 @@
         </message>
         <message>
             <source>Part size (MiB)</source>
-            <translation>Bölüm boyutu (MiB)</translation>
+            <translation>Parça boyutu (MiB)</translation>
         </message>
         <message>
             <source>Create public links after upload</source>
-            <translation>Yükledikten sonra kamu bağlantıları oluştur</translation>
+            <translation>Yüklemeden sonra herkese açık bağlantılar oluştur</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Bir bağlantısı olan herkes ilgili dosyaya veya klasöre erişebilir.</translation>
+            <translation>Bağlantıya sahip herkes ilgili dosyaya veya klasöre erişebilir.</translation>
         </message>
         <message>
             <source>Saved on this device</source>
-            <translation>Bu cihazda kaydedildi .</translation>
+            <translation>Bu cihazda kayıtlı</translation>
         </message>
         <message>
             <source>This session only</source>
-            <translation>Sadece bu oturum</translation>
+            <translation>Yalnızca bu oturumda</translation>
         </message>
         <message>
             <source>Email address</source>
@@ -404,19 +404,19 @@
         </message>
         <message>
             <source>Verification code</source>
-            <translation>Verifikasyon kodu</translation>
+            <translation>Doğrulama kodu</translation>
         </message>
         <message>
             <source>Sign in</source>
-            <translation>Giriş yap</translation>
+            <translation>Oturum aç</translation>
         </message>
         <message>
             <source>Restore saved session</source>
-            <translation>Oturumu geri yükle</translation>
+            <translation>Kayıtlı oturumu geri yükle</translation>
         </message>
         <message>
             <source>Remove account from this device</source>
-            <translation>Bu cihazdan hesabı kaldır</translation>
+            <translation>Hesabı bu cihazdan kaldır</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -428,11 +428,11 @@
         </message>
         <message>
             <source>Sign out on this device</source>
-            <translation>Bu cihazdan çıkış yap</translation>
+            <translation>Bu cihazdaki oturumu kapat</translation>
         </message>
         <message>
             <source>Up</source>
-            <translation>Yukarı</translation>
+            <translation>Üst klasöre git</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -448,7 +448,7 @@
         </message>
         <message>
             <source>Select folder</source>
-            <translation>Dizini seç</translation>
+            <translation>Klasör seç</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -456,7 +456,7 @@
         </message>
         <message>
             <source>Destination</source>
-            <translation>Destinasyon</translation>
+            <translation>Hedef</translation>
         </message>
         <message>
             <source>Automatically selects an account with enough free space for each upload.</source>
@@ -464,7 +464,7 @@
         </message>
         <message>
             <source>Select an account</source>
-            <translation>Hesap seçin</translation>
+            <translation>Hesap seç</translation>
         </message>
         <message>
             <source>Manage account</source>
@@ -476,7 +476,7 @@
         </message>
         <message>
             <source>Remote folder (optional)</source>
-            <translation>Hedef klasör (isteğe bağlı)</translation>
+            <translation>Uzak klasör (isteğe bağlı)</translation>
         </message>
         <message>
             <source>Batch folder (optional)</source>
@@ -492,23 +492,23 @@
         </message>
         <message>
             <source>Split folder</source>
-            <translation>Bölünmüş klasör</translation>
+            <translation>Klasörü böl</translation>
         </message>
         <message>
             <source>Create a separate transfer for each top-level file and folder.</source>
-            <translation>Her üst düzey dosya ve klasör için ayrı bir aktarım oluşturun.</translation>
+            <translation>En üst düzeydeki her dosya ve klasör için ayrı bir aktarım oluşturur.</translation>
         </message>
         <message>
             <source>Split file</source>
-            <translation>Bölüm dosyası</translation>
+            <translation>Dosyayı böl</translation>
         </message>
         <message>
             <source>Keep all items in one account</source>
-            <translation>Tüm eşyaları tek hesapta tut</translation>
+            <translation>Tüm öğeleri tek hesapta tut</translation>
         </message>
         <message>
             <source>Part</source>
-            <translation>Bölüm</translation>
+            <translation>Parça</translation>
         </message>
         <message>
             <source>All parts</source>
@@ -516,11 +516,11 @@
         </message>
         <message>
             <source>Start upload</source>
-            <translation>Yükleme başlat</translation>
+            <translation>Yüklemeyi başlat</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>İçe aktarım</translation>
+            <translation>İçe aktar</translation>
         </message>
         <message>
             <source>Save or renew the session on this device</source>
@@ -532,11 +532,11 @@
         </message>
         <message>
             <source>Copy all public links in this account</source>
-            <translation>Bu hesabın tüm halka açık bağlantılarını kopyalayın .</translation>
+            <translation>Bu hesaptaki herkese açık tüm bağlantıları kopyala</translation>
         </message>
         <message>
             <source>Upload folder…</source>
-            <translation>Dizini yükle...</translation>
+            <translation>Klasör yükle…</translation>
         </message>
         <message>
             <source>Upload files…</source>
@@ -544,15 +544,15 @@
         </message>
         <message>
             <source>Upload progress</source>
-            <translation>Yükle</translation>
+            <translation>Yükleme ilerlemesi</translation>
         </message>
         <message>
             <source>Files in %1</source>
-            <translation>Dosyalar %1</translation>
+            <translation>%1 içindeki dosyalar</translation>
         </message>
         <message>
             <source>Unavailable link</source>
-            <translation>Bağlantı bulunamadı</translation>
+            <translation>Bağlantı kullanılamıyor</translation>
         </message>
         <message>
             <source>Open</source>
@@ -560,11 +560,11 @@
         </message>
         <message>
             <source>Open %1</source>
-            <translation>Aç %1</translation>
+            <translation>%1 öğesini aç</translation>
         </message>
         <message>
             <source>More actions</source>
-            <translation>Daha fazla eylem</translation>
+            <translation>Diğer işlemler</translation>
         </message>
         <message>
             <source>This folder is empty.</source>
@@ -579,61 +579,61 @@
         <name>DoctorNodeDialog</name>
         <message>
             <source>This selection is no longer available. Refresh the account.</source>
-            <translation>Bu seçenek artık mevcut değil. Hesabı yenile.</translation>
+            <translation>Seçili öğeler artık kullanılamıyor. Hesabı yenileyin.</translation>
         </message>
         <message>
             <source>Destination account</source>
-            <translation>Hedef hesabı</translation>
+            <translation>Hedef hesap</translation>
         </message>
         <message>
             <source>Destination folder</source>
-            <translation>Destinasyon klasörü</translation>
+            <translation>Hedef klasör</translation>
         </message>
         <message>
             <source>The originals will be moved to the Rubbish Bin after the copies are verified.</source>
-            <translation>Orijinaller kopyaların doğrulanmasından sonra Çöp Kutusu'na taşınır.</translation>
+            <translation>Kopyalar doğrulandıktan sonra asılları Çöp Kutusu’na taşınacak.</translation>
         </message>
         <message>
             <source>Move</source>
-            <translation>Harekete geç .</translation>
+            <translation>Taşı</translation>
         </message>
     </context>
     <context>
         <name>CommonActions</name>
         <message>
             <source>Save</source>
-            <translation>Kaydet .</translation>
+            <translation>Kaydet</translation>
         </message>
     </context>
     <context>
         <name>DoctorTree</name>
         <message>
             <source>Open folder</source>
-            <translation>Dizin Aç</translation>
+            <translation>Klasörü aç</translation>
         </message>
         <message>
             <source>Copy to…</source>
-            <translation>- Tamam, tamam.</translation>
+            <translation>Şuraya kopyala…</translation>
         </message>
         <message>
             <source>Move to…</source>
-            <translation>- Gidin...</translation>
+            <translation>Şuraya taşı…</translation>
         </message>
         <message>
             <source>Copy paths</source>
-            <translation>Kopya yolu</translation>
+            <translation>Yolları kopyala</translation>
         </message>
         <message>
             <source>Copy names</source>
-            <translation>Kopya isimleri</translation>
+            <translation>Adları kopyala</translation>
         </message>
         <message>
             <source>Copy node ID</source>
-            <translation>Kopya düğüm kimliği</translation>
+            <translation>Düğüm kimliğini kopyala</translation>
         </message>
         <message>
             <source>Copy public link ID</source>
-            <translation>İctimai bağlantı kimliğini kopyalayın</translation>
+            <translation>Herkese açık bağlantının kimliğini kopyala</translation>
         </message>
         <message>
             <source>Manage account</source>
@@ -641,7 +641,7 @@
         </message>
         <message>
             <source>Permanently delete all files in the cloud drive and the Rubbish Bin?</source>
-            <translation>Bulut sürücüsündeki ve Çöp Kutusundaki tüm dosyaları kalıcı olarak sil?</translation>
+            <translation>Bulut sürücüsündeki ve Çöp Kutusu’ndaki tüm dosyalar kalıcı olarak silinsin mi?</translation>
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
@@ -649,7 +649,7 @@
         </message>
         <message>
             <source>Next</source>
-            <translation>Sonraki .</translation>
+            <translation>İleri</translation>
         </message>
         <message>
             <source>Permanently delete</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>Copy all public links</source>
-            <translation>Tüm kamu bağlantılarını kopyalayın</translation>
+            <translation>Herkese açık tüm bağlantıları kopyala</translation>
         </message>
         <message>
             <source>Read emails</source>
@@ -669,7 +669,7 @@
         </message>
         <message>
             <source>Show in folder</source>
-            <translation>Dizinde göster</translation>
+            <translation>Klasörde göster</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -677,31 +677,31 @@
         </message>
         <message>
             <source>Expand all</source>
-            <translation>Hepsini genişlet</translation>
+            <translation>Tümünü genişlet</translation>
         </message>
         <message>
             <source>Collapse all</source>
-            <translation>Hepsi çöktü.</translation>
+            <translation>Tümünü daralt</translation>
         </message>
         <message>
             <source>Refresh account</source>
-            <translation>Yenilenme hesabı</translation>
+            <translation>Hesabı yenile</translation>
         </message>
         <message>
             <source>Account actions</source>
-            <translation>Hesap eylemleri</translation>
+            <translation>Hesap işlemleri</translation>
         </message>
         <message>
             <source>Loading…</source>
-            <translation>- Yükleme...</translation>
+            <translation>Yükleniyor…</translation>
         </message>
         <message>
             <source>Could not read the saved contents.</source>
-            <translation>Kaydedilen içeriği okuyamadım.</translation>
+            <translation>Kayıtlı içerik okunamadı.</translation>
         </message>
         <message>
             <source>No saved files or folders</source>
-            <translation>Kaydedilen dosyalar veya klasörler yok</translation>
+            <translation>Kayıtlı dosya veya klasör yok</translation>
         </message>
     </context>
     <context>
@@ -723,7 +723,7 @@
         <name>EditMenu</name>
         <message>
             <source>Undo</source>
-            <translation>Geri Al</translation>
+            <translation>Geri al</translation>
         </message>
         <message>
             <source>Redo</source>
@@ -743,7 +743,7 @@
         </message>
         <message>
             <source>Select all</source>
-            <translation>Tümünü Seç</translation>
+            <translation>Tümünü seç</translation>
         </message>
     </context>
     <context>
@@ -774,7 +774,7 @@
         </message>
         <message>
             <source>Split files</source>
-            <translation>Dosyaları bölün</translation>
+            <translation>Dosyaları böl</translation>
         </message>
         <message>
             <source>Merge parts</source>
@@ -782,26 +782,26 @@
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Doğrulamadan sonra parçaları ve .sha1 dosyasını sil</translation>
+            <translation>Doğrulama başarılı olduğunda parçaları ve .sha1 dosyasını sil</translation>
         </message>
         <message>
             <source>Start</source>
-            <translation>Başlayın</translation>
+            <translation>Başlat</translation>
         </message>
     </context>
     <context>
         <name>ImportAccountsDialog</name>
         <message>
             <source>Choose the MegaDoctor folder</source>
-            <translation>MegaDoctor klasörünü seçin</translation>
+            <translation>MegaDoctor klasörünü seç</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>İçe aktarım hesapları</translation>
+            <translation>Hesapları içe aktar</translation>
         </message>
         <message>
             <source>Import accounts and cache from MegaDoctor</source>
-            <translation>MegaDoctor'dan hesapları ve önbelleği aktar</translation>
+            <translation>Hesapları ve önbelleği MegaDoctor’dan içe aktar</translation>
         </message>
         <message>
             <source>Paste accounts</source>
@@ -809,7 +809,7 @@
         </message>
         <message>
             <source>Import from MegaDoctor</source>
-            <translation>MegaDoctor'dan ithal</translation>
+            <translation>MegaDoctor’dan içe aktar</translation>
         </message>
         <message>
             <source>Select the .megadoctor folder. Accounts and cached data will be stored encrypted on this device. Existing accounts will be skipped.</source>
@@ -817,7 +817,7 @@
         </message>
         <message>
             <source>Choose folder…</source>
-            <translation>Dizini seç...</translation>
+            <translation>Klasör seç…</translation>
         </message>
         <message>
             <source>One account per line</source>
@@ -825,7 +825,7 @@
         </message>
         <message>
             <source>Paste a list of existing accounts</source>
-            <translation>Mevcut hesapların bir listesini yapıştır</translation>
+            <translation>Mevcut hesapların listesini yapıştırın</translation>
         </message>
         <message>
             <source>Remember passwords for new accounts</source>
@@ -833,7 +833,7 @@
         </message>
         <message>
             <source>Remember passwords in the system credential store</source>
-            <translation>Sistem krediteleri mağazasında şifreyi hatırlayın</translation>
+            <translation>Parolaları sistemin kimlik bilgileri deposuna kaydet</translation>
         </message>
         <message>
             <source>Update local passwords</source>
@@ -849,34 +849,34 @@
         </message>
         <message>
             <source>Apply</source>
-            <translation>Uygulama</translation>
+            <translation>Uygula</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>İçe aktarım</translation>
+            <translation>İçe aktar</translation>
         </message>
     </context>
     <context>
         <name>LinkConfirmation</name>
         <message>
             <source>Revoke public links</source>
-            <translation>Toplu bağlantıları iptal et</translation>
+            <translation>Herkese açık bağlantıları iptal et</translation>
         </message>
         <message>
             <source>Create public links</source>
-            <translation>Toplu bağlantılar oluştur</translation>
+            <translation>Herkese açık bağlantılar oluştur</translation>
         </message>
         <message>
             <source>The links will stop working.</source>
-            <translation>Bağlantılar çalışmayı bırakacak.</translation>
+            <translation>Bağlantılar artık çalışmayacak.</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Bir bağlantısı olan herkes ilgili dosyaya veya klasöre erişebilir.</translation>
+            <translation>Bağlantıya sahip herkes ilgili dosyaya veya klasöre erişebilir.</translation>
         </message>
         <message>
             <source>Public links will include the decryption keys.</source>
-            <translation>Kamu bağlantıları şifreleme anahtarlarını içerir.</translation>
+            <translation>Herkese açık bağlantılar şifre çözme anahtarlarını içerecek.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -884,38 +884,38 @@
         </message>
         <message>
             <source>Revoke link</source>
-            <translation>İptal bağlantısı</translation>
+            <translation>Bağlantıyı iptal et</translation>
         </message>
         <message>
             <source>Create and copy</source>
-            <translation>Oluştur ve kopyalan</translation>
+            <translation>Oluştur ve kopyala</translation>
         </message>
     </context>
     <context>
         <name>MailInboxDialog</name>
         <message>
             <source>Inbox</source>
-            <translation>E-posta kutusu</translation>
+            <translation>Gelen kutusu</translation>
         </message>
         <message>
             <source>This action will send the address and mailbox password to the email provider.</source>
-            <translation>Bu eylem adres ve posta kutusunun şifresini e-posta sağlayıcısına gönderecektir.</translation>
+            <translation>Bu işlem, e-posta adresini ve posta kutusu parolasını e-posta sağlayıcısına gönderir.</translation>
         </message>
         <message>
             <source>Mailbox password</source>
-            <translation>Posta Kutusu Parolayı</translation>
+            <translation>Posta kutusu parolası</translation>
         </message>
         <message>
             <source>Use saved password</source>
-            <translation>Kaydedilen parola kullan</translation>
+            <translation>Kayıtlı parolayı kullan</translation>
         </message>
         <message>
             <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
-            <translation>Kaydedilen şifreyi yalnızca bu adres ve şifre aynı zamanda posta kutusuna ait ise kullanın.</translation>
+            <translation>Kayıtlı parolayı yalnızca posta kutunuza da aynı adres ve parolayla giriş yapıyorsanız kullanın.</translation>
         </message>
         <message>
             <source>No messages</source>
-            <translation>Mesaj yok .</translation>
+            <translation>İleti yok</translation>
         </message>
         <message>
             <source>Previous mailbox</source>
@@ -939,7 +939,7 @@
         </message>
         <message>
             <source>Back to inbox</source>
-            <translation>Posta Kutusu'na geri dön</translation>
+            <translation>Gelen kutusuna dön</translation>
         </message>
         <message>
             <source>Close</source>
@@ -947,7 +947,7 @@
         </message>
         <message>
             <source>Open inbox</source>
-            <translation>E- posta kutusunu aç</translation>
+            <translation>Gelen kutusunu aç</translation>
         </message>
     </context>
     <context>
@@ -966,7 +966,7 @@
         </message>
         <message>
             <source>Sends a GET request to your URL without adding account or file data.</source>
-            <translation>Adrese hesap veya dosya verisi eklemeden GET isteği gönderir.</translation>
+            <translation>Belirttiğiniz URL’ye hesap veya dosya verisi eklemeden GET isteği gönderir.</translation>
         </message>
         <message>
             <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
@@ -1021,7 +1021,7 @@
         </message>
         <message>
             <source>Keep this key private. It disappears after 30 seconds.</source>
-            <translation>Anahtarı gizli tutun. 30 saniye sonra gizlenir.</translation>
+            <translation>Bu anahtarı kimseyle paylaşmayın. 30 saniye sonra ekrandan kaybolur.</translation>
         </message>
         <message>
             <source>Download personal data</source>
@@ -1037,7 +1037,7 @@
         </message>
         <message>
             <source>Remove all local accounts</source>
-            <translation>Tüm yerel hesapları sil</translation>
+            <translation>Tüm hesapları bu cihazdan kaldır</translation>
         </message>
         <message>
             <source>Reset MegaBasterd2</source>
@@ -1045,7 +1045,7 @@
         </message>
         <message>
             <source>The app will close and remove local accounts, sessions and cache.</source>
-            <translation>Uygulama kapanacak ve yerel hesapları, oturumları ve önbelleği silecek.</translation>
+            <translation>Uygulama kapanacak ve bu cihazdaki hesaplar, oturumlar ve önbellek silinecek.</translation>
         </message>
         <message>
             <source>History, settings and proxies will also be deleted.</source>
@@ -1064,7 +1064,7 @@
         <name>MailBatch</name>
         <message>
             <source>Opened inboxes</source>
-            <translation>Açık posta kutuları</translation>
+            <translation>Açılan gelen kutuları</translation>
         </message>
         <message>
             <source>Copy all</source>
@@ -1072,7 +1072,7 @@
         </message>
         <message>
             <source>The domain is not on the public Mail.tm list.</source>
-            <translation>Alan adı Mail.tm genel listesinde bulunmuyor.</translation>
+            <translation>Alan adı Mail.tm’in herkese açık listesinde yok.</translation>
         </message>
         <message>
             <source>Could not check the Mail.tm domain list.</source>
@@ -1091,11 +1091,11 @@
         </message>
         <message>
             <source>Delete from MEGA</source>
-            <translation>MEGA üzerinden sil</translation>
+            <translation>MEGA’dan sil</translation>
         </message>
         <message>
             <source>Deleted from MEGA</source>
-            <translation>MEGA üzerinden silindi</translation>
+            <translation>MEGA’dan silindi</translation>
         </message>
         <message>
             <source>This will delete the folder and all its contents.</source>
@@ -1103,11 +1103,11 @@
         </message>
         <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
-            <translation>Hesaplar, parolalar, proxyler, kuyruklar, geçmiş ve otomasyon içeren şifreli profil. Dosyalar dahil değildir. Uygulama yeniden başlar.</translation>
+            <translation>Şifreli profil hesapları, parolaları, vekil sunucuları, kuyrukları, geçmişi ve otomasyonu içerir. Dosyalar dahil değildir. Uygulama yeniden başlatılır.</translation>
         </message>
         <message>
             <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
-            <translation>Yalnızca güvenilir yedekleri geri yükleyin. Profil değiştirilir, proxyler birleştirilir ve uygulama yeniden başlar. Geri yüklenen komutlar çalışabilir.</translation>
+            <translation>Yalnızca güvendiğiniz yedekleri geri yükleyin. Mevcut profil değiştirilir, vekil sunucu listeleri birleştirilir ve uygulama yeniden başlatılır. Geri yüklenen komutlar çalışabilir.</translation>
         </message>
         <message>
             <source>Load translation</source>
@@ -1135,23 +1135,23 @@
         </message>
         <message>
             <source>Applied. Active transfers keep their route.</source>
-            <translation>Ayarlar uygulanmış. Aktif transferler mevcut bağlantısını koruyor.</translation>
+            <translation>Uygulandı. Devam eden aktarımlar mevcut rotalarını korur.</translation>
         </message>
         <message>
             <source>Check the profile, credentials and credential store.</source>
-            <translation>Profili, kimliklerini ve kimliklerini kontrol et.</translation>
+            <translation>Profili, kimlik bilgilerini ve kimlik bilgileri deposunu kontrol edin.</translation>
         </message>
         <message>
             <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
-            <translation>Bu site, indirme veya akış için seçtiğiniz herhangi bir MEGA hesabının oturum kimliğini (SID) alacaktır. Sessiyonunuzu ve kvotalarınızı kullanabilirsiniz. Sadece güvendiğin bir siteyi onayla. İzin, iptal edilene kadar geçerlidir. İzin iptal edilmesi zaten gönderilen bir SID'yi geçersiz kılamaz.</translation>
+            <translation>Bu site, indirme veya akış için seçtiğiniz her MEGA hesabının oturum kimliğini (SID) alacak. Site oturumunuzu ve kotanızı kullanabilir. Yalnızca güvendiğiniz sitelere izin verin. İzin, siz iptal edene kadar geçerlidir. İzni iptal etmek, daha önce gönderilen SID bilgisini geri almaz.</translation>
         </message>
         <message>
             <source>Authorize SID</source>
-            <translation>İzin ver SID</translation>
+            <translation>SID gönderimine izin ver</translation>
         </message>
         <message>
             <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
-            <translation>MEGA ve yetkili MegaCrypter alanlarından indirme ve akış için kullanılır.</translation>
+            <translation>MEGA ve izin verilen MegaCrypter alan adlarında indirme ve akış için kullanılır.</translation>
         </message>
         <message>
             <source>Clear selection</source>
@@ -1159,7 +1159,7 @@
         </message>
         <message>
             <source>Select completed transfers in the loaded history</source>
-            <translation>Yüklenmiş geçmişte tamamlanmış transferleri seçin</translation>
+            <translation>Geçmişin yüklenen kısmındaki tamamlanmış aktarımları seç</translation>
         </message>
         <message>
             <source>Copy</source>
@@ -1167,19 +1167,19 @@
         </message>
         <message>
             <source>Copy available public links. Private files stay private.</source>
-            <translation>Kullanılabilir kamu bağlantılarını kopyalayın. Özel dosyalar gizli kalır.</translation>
+            <translation>Kullanılabilir durumdaki herkese açık bağlantıları kopyalar. Özel dosyalar gizli kalır.</translation>
         </message>
         <message>
             <source>Re-enter the password to edit</source>
-            <translation>Profili düzenlemek için parolayı tekrar girin</translation>
+            <translation>Düzenlemek için parolayı yeniden girin</translation>
         </message>
         <message>
             <source>Testing proxy…</source>
-            <translation>Proxy test ediliyor...</translation>
+            <translation>Vekil sunucu sınanıyor…</translation>
         </message>
         <message>
             <source>General proxy</source>
-            <translation>Genel proxy</translation>
+            <translation>Genel vekil sunucu</translation>
         </message>
         <message>
             <source>Direct connection</source>
@@ -1195,11 +1195,11 @@
         </message>
         <message>
             <source>GitHub, mail.tm, proxy feeds and other services</source>
-            <translation>GitHub, mail.tm, proxy listeleri ve diğer hizmetler</translation>
+            <translation>GitHub, mail.tm, vekil sunucu kaynakları ve diğer hizmetler</translation>
         </message>
         <message>
             <source>Apply</source>
-            <translation>Uygulama</translation>
+            <translation>Uygula</translation>
         </message>
         <message>
             <source>New</source>
@@ -1223,7 +1223,7 @@
         </message>
         <message>
             <source>User (optional)</source>
-            <translation>Kullanıcı (isteğe bağlı)</translation>
+            <translation>Kullanıcı adı (isteğe bağlı)</translation>
         </message>
         <message>
             <source>Password</source>
@@ -1235,19 +1235,19 @@
         </message>
         <message>
             <source>Saved. Apply to switch profiles.</source>
-            <translation>Profil kaydedildi. Profil değiştirmek için başvuruya tıklayın.</translation>
+            <translation>Kaydedildi. Profil değiştirmek için “Uygula”yı seçin.</translation>
         </message>
         <message>
             <source>SmartProxy takes priority for download and streaming data when enabled.</source>
-            <translation>Bu etkinleştirildiğinde, SmartProxy, indirme ve akış için öncelik verir.</translation>
+            <translation>Etkin olduğunda indirme ve akış verileri için SmartProxy önceliklidir.</translation>
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>İzinler / MegaCrypter (SID)</translation>
+            <translation>MegaCrypter izinleri (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>İndirmeler ve akış yalnızca MEGA ve yetkili alanlar için seçilen hesabı kullanır. Diğer MegaCrypter bağlantıları anonim kalır.</translation>
+            <translation>İndirme ve akış sırasında seçili hesap yalnızca MEGA ve izin verdiğiniz alan adları için kullanılır. Diğer MegaCrypter bağlantılarına anonim olarak erişilir.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1255,7 +1255,7 @@
         </message>
         <message>
             <source>Could not save this permission.</source>
-            <translation>Bu iznimi saklayamadım.</translation>
+            <translation>Bu izin kaydedilemedi.</translation>
         </message>
         <message>
             <source>Revoke</source>
@@ -1263,7 +1263,7 @@
         </message>
         <message>
             <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
-            <translation>MEGA veya MegaCrypter bağlantıları içeren metni yapıştır. Her videoda bir oyuncu bağlantısı var. Numaralı .part dosyaları otomatik olarak eklenir.</translation>
+            <translation>MEGA veya MegaCrypter bağlantıları içeren metni yapıştırın. Her video için bir oynatma bağlantısı oluşturulur. Numaralı .part dosyaları otomatik olarak birleştirilir.</translation>
         </message>
         <message>
             <source>Port</source>
@@ -1275,7 +1275,7 @@
         </message>
         <message>
             <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (Sadece anonim)</translation>
+            <translation>SmartProxy (yalnızca anonim erişim)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1315,7 +1315,7 @@
         </message>
         <message>
             <source>New transfers wait in the queue until you unfreeze them.</source>
-            <translation>Yeni aktarımlar siz çözene kadar sırada bekler.</translation>
+            <translation>Yeni aktarımlar, siz dondurmayı kaldırana kadar kuyrukta bekler.</translation>
         </message>
         <message>
             <source>Open DLC</source>
@@ -1339,7 +1339,7 @@
         </message>
         <message>
             <source>Show confirmation when copying</source>
-            <translation>Kopyalandığında onay göster</translation>
+            <translation>Kopyalama sonrasında onay iletisi göster</translation>
         </message>
         <message>
             <source>Notify in the system tray when transfers finish</source>
@@ -1347,7 +1347,7 @@
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>Sınırsız hız için 0 kullanın.</translation>
+            <translation>Sınırsız hız için 0 girin. Her hız sınırı, devam eden ilgili aktarımlar arasında paylaşılır.</translation>
         </message>
         <message>
             <source>1 link</source>
@@ -1359,7 +1359,7 @@
         </message>
         <message>
             <source>Paste MEGA or MegaCrypter links, or text containing them</source>
-            <translation>MEGA veya MegaCrypter bağlantı içeren bağlantıları ya da metni yapıştır</translation>
+            <translation>MEGA veya MegaCrypter bağlantılarını ya da bu bağlantıları içeren bir metni yapıştırın</translation>
         </message>
         <message>
             <source>Add</source>
@@ -1367,11 +1367,11 @@
         </message>
         <message>
             <source>Reading…</source>
-            <translation>Okumak…</translation>
+            <translation>Okunuyor…</translation>
         </message>
         <message>
             <source>Choose download folder</source>
-            <translation>İndirme klasörünü seçin</translation>
+            <translation>İndirme klasörünü seç</translation>
         </message>
         <message>
             <source>MEGA download account</source>
@@ -1395,7 +1395,7 @@
         </message>
         <message>
             <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>Bu tamamlanmamış indirmeye ait kayıtlı bağlantı ve bloklar silinecek.</translation>
+            <translation>Bu indirmeye ait kayıtlı bağlantı ve kısmen indirilen bloklar silinecek.</translation>
         </message>
         <message>
             <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
@@ -1415,7 +1415,7 @@
         </message>
         <message>
             <source>Simultaneous downloads</source>
-            <translation>Eşzamanlı indirme</translation>
+            <translation>Eş zamanlı indirme sayısı</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1423,7 +1423,7 @@
         </message>
         <message>
             <source>Export settings</source>
-            <translation>AYARLARI AKTAR</translation>
+            <translation>Ayarları dışa aktar</translation>
         </message>
         <message>
             <source>Closing…</source>
@@ -1439,23 +1439,23 @@
         </message>
         <message>
             <source>Import settings</source>
-            <translation>AYARLARI İÇERİ AKTAR</translation>
+            <translation>Ayarları içe aktar</translation>
         </message>
         <message>
             <source>MegaBasterd2 settings (*.json)</source>
-            <translation>MegaBasterd2 / Ayarlar (*.json)</translation>
+            <translation>MegaBasterd2 ayarları (*.json)</translation>
         </message>
         <message>
             <source>Settings imported.</source>
-            <translation>Ayarlar içeri aktarıldı</translation>
+            <translation>Ayarlar içe aktarıldı.</translation>
         </message>
         <message>
             <source>Settings exported.</source>
-            <translation>Ayarlar dışarı aktarıldı</translation>
+            <translation>Ayarlar dışa aktarıldı.</translation>
         </message>
         <message>
             <source>Could not read or write these settings.</source>
-            <translation>Bu ayarları okuyamadım ya da yazamadım.</translation>
+            <translation>Bu ayarlar okunamadı veya yazılamadı.</translation>
         </message>
         <message>
             <source>Choose a folder for these downloads</source>
@@ -1503,11 +1503,11 @@
         </message>
         <message>
             <source>Detect links on the clipboard</source>
-            <translation>Klipbordaki bağlantıları tespit edin</translation>
+            <translation>Panodaki bağlantıları algıla</translation>
         </message>
         <message>
             <source>Dismiss</source>
-            <translation>İptal</translation>
+            <translation>Kapat</translation>
         </message>
         <message>
             <source>Insert links</source>
@@ -1519,11 +1519,11 @@
         </message>
         <message>
             <source>MegaCrypter password</source>
-            <translation>MegaCrypter parola</translation>
+            <translation>MegaCrypter parolası</translation>
         </message>
         <message>
             <source>Incorrect password. Try again.</source>
-            <translation>Yanlış şifre.</translation>
+            <translation>Parola yanlış. Yeniden deneyin.</translation>
         </message>
         <message>
             <source>Link password</source>
@@ -1535,7 +1535,7 @@
         </message>
         <message>
             <source>Unlock</source>
-            <translation>Kilitlenme</translation>
+            <translation>Kilidi aç</translation>
         </message>
         <message>
             <source>Accounts</source>
@@ -1543,11 +1543,11 @@
         </message>
         <message>
             <source>Resume downloads</source>
-            <translation>İndirmeler / Sürdür</translation>
+            <translation>İndirmeleri sürdür</translation>
         </message>
         <message>
             <source>Pause downloads</source>
-            <translation>İndirmeler / Duraklat</translation>
+            <translation>İndirmeleri duraklat</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1575,19 +1575,19 @@
         </message>
         <message>
             <source>Transfer history</source>
-            <translation>Transfer tarihi</translation>
+            <translation>Aktarım geçmişi</translation>
         </message>
         <message>
             <source>No finished transfers</source>
-            <translation>Bitmiş transferler yok</translation>
+            <translation>Biten aktarım yok</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>İçe aktarım hesapları</translation>
+            <translation>Hesapları içe aktar</translation>
         </message>
         <message>
             <source>Enable SmartProxy</source>
-            <translation>SmartProxy etkinleştir</translation>
+            <translation>SmartProxy’yi etkinleştir</translation>
         </message>
         <message>
             <source>Resume uploads</source>
@@ -1595,7 +1595,7 @@
         </message>
         <message>
             <source>Pause uploads</source>
-            <translation>Yüklemeleri durdur</translation>
+            <translation>Yüklemeleri duraklat</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1607,11 +1607,11 @@
         </message>
         <message>
             <source>Drop files or folders here</source>
-            <translation>Dosyaları veya klasörleri buraya bırak</translation>
+            <translation>Dosyaları veya klasörleri buraya bırakın</translation>
         </message>
         <message>
             <source>Back to MegaDoctor</source>
-            <translation>MegaDoctor'a dönün.</translation>
+            <translation>MegaDoctor’a dön</translation>
         </message>
         <message>
             <source>New download</source>
@@ -1619,7 +1619,7 @@
         </message>
         <message>
             <source>Search files</source>
-            <translation>Arama dosyaları</translation>
+            <translation>Dosya ara</translation>
         </message>
         <message>
             <source>Check the selected accounts or, if none are selected, all filtered accounts.</source>
@@ -1631,11 +1631,11 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation>Devam et .</translation>
+            <translation>Devam et</translation>
         </message>
         <message>
             <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
-            <translation>Şifresi çözülmüş kısmi indirmelere grup erişimine izin ver (yalnızca güvenilir gruplar)</translation>
+            <translation>Grubun şifresi çözülmüş kısmi indirmelere erişmesine izin ver (yalnızca güvenilir gruplar)</translation>
         </message>
         <message>
             <source>Same as download folder</source>
@@ -1663,7 +1663,7 @@
         </message>
         <message>
             <source>Simultaneous uploads</source>
-            <translation>Eşzamanlı yüklemeler</translation>
+            <translation>Eş zamanlı yükleme sayısı</translation>
         </message>
         <message>
             <source>Language</source>
@@ -1679,15 +1679,15 @@
         </message>
         <message>
             <source>Dark</source>
-            <translation>Karanlık</translation>
+            <translation>Koyu</translation>
         </message>
         <message>
             <source>Light</source>
-            <translation>Işık</translation>
+            <translation>Açık</translation>
         </message>
         <message>
             <source>Interface zoom</source>
-            <translation>Bağlantı zoom</translation>
+            <translation>Arayüz ölçeği</translation>
         </message>
         <message>
             <source>Zoom out</source>
@@ -1707,7 +1707,7 @@
         </message>
         <message>
             <source>Reset interface zoom</source>
-            <translation>Arkaplan zoomunu yeniden ayarlayın</translation>
+            <translation>Arayüz ölçeğini sıfırla</translation>
         </message>
         <message>
             <source>Freeze new downloads</source>
@@ -1789,11 +1789,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Show icon in system tray</source>
-            <translation>Sistem tablosunda simgeyi göster</translation>
+            <translation>Sistem tepsisinde simge göster</translation>
         </message>
         <message>
             <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
-            <translation>MegaBasterd2'in başka bir sürümü çalışıyor. Tablosu simgesinden Çıkış seçin ve bu sürümü yeniden açın.</translation>
+            <translation>Başka bir MegaBasterd2 sürümü çalışıyor. Sistem tepsisinde o sürümün simgesinden “Çık”ı seçin ve bu sürümü yeniden açın.</translation>
         </message>
         <message>
             <source>Split folder: maximum size per subfolder</source>
@@ -1812,11 +1812,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <name>ProxyPage</name>
         <message>
             <source>Test in progress. See the debug log for details.</source>
-            <translation>TEST SÜRÜYOR (ayrıntılı sonuçlar için hata ayıklama günlüğüne bakabilirsiniz)</translation>
+            <translation>Test sürüyor. Ayrıntılar için hata ayıklama günlüğüne bakın.</translation>
         </message>
         <message>
             <source>Cancelling…</source>
-            <translation>İPTAL EDİLİYOR...</translation>
+            <translation>İptal ediliyor…</translation>
         </message>
         <message>
             <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
@@ -1832,15 +1832,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Export all proxies</source>
-            <translation>Tüm proxyleri dışa aktar</translation>
+            <translation>Tüm vekil sunucuları dışa aktar</translation>
         </message>
         <message>
             <source>Export working proxies</source>
-            <translation>Çalışanları dışa aktar</translation>
+            <translation>Çalışan vekil sunucuları dışa aktar</translation>
         </message>
         <message>
             <source>Edit remote proxy lists</source>
-            <translation>Uzak proxy listelerini düzenle</translation>
+            <translation>Uzak vekil sunucu listelerini düzenle</translation>
         </message>
         <message>
             <source>Last checked</source>
@@ -1848,11 +1848,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Tests only this proxy. A successful test clears its block.</source>
-            <translation>Yalnızca bu proxy’yi test eder. Başarılıysa engeli kaldırır.</translation>
+            <translation>Yalnızca bu vekil sunucuyu test eder. Test başarılı olursa engeli kaldırır.</translation>
         </message>
         <message>
             <source>Unblock proxies</source>
-            <translation>Proxy engellerini kaldır</translation>
+            <translation>Vekil sunucuların engelini kaldır</translation>
         </message>
         <message>
             <source>Permanently blocked</source>
@@ -1864,7 +1864,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Refresh proxies</source>
-            <translation>Proxy’leri yenile</translation>
+            <translation>Vekil sunucuları yenile</translation>
         </message>
         <message>
             <source>Read remote lists when MegaBasterd2 starts</source>
@@ -1872,7 +1872,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Block proxies that fail the test</source>
-            <translation>Testi geçemeyen proxy’leri engelle</translation>
+            <translation>Testi geçemeyen vekil sunucuları engelle</translation>
         </message>
         <message>
             <source>Unblock</source>
@@ -1880,31 +1880,31 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Unblock all proxies?</source>
-            <translation>Tüm proxy engelleri kaldırılsın mı?</translation>
+            <translation>Tüm vekil sunucuların engeli kaldırılsın mı?</translation>
         </message>
         <message>
             <source>Clears the block without changing the test result or MEGA quota.</source>
-            <translation>Test sonucu ve MEGA kotası değişmez.</translation>
+            <translation>Test sonucunu ve MEGA kotasını değiştirmeden engeli kaldırır.</translation>
         </message>
         <message>
             <source>Removes the proxy and its block. Remote lists will skip it.</source>
-            <translation>Proxy’yi ve engeli kaldırır. Uzak listeler bunu atlar.</translation>
+            <translation>Vekil sunucuyu ve engelini kaldırır. Uzak listeler yüklenirken bu sunucu atlanır.</translation>
         </message>
         <message>
             <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
-            <translation>Engellenen ve denenmeyenler dahil tümünü kimlik bilgileri olmadan dışa aktarır.</translation>
+            <translation>Engellenenler ve test edilmemiş olanlar dahil tüm vekil sunucuları kimlik bilgileri olmadan dışa aktarır.</translation>
         </message>
         <message>
             <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
-            <translation>Kota bekleyenler dışında engellenenleri tekrar sınar. Başarı engeli kaldırır.</translation>
+            <translation>Kota bekleyenler dışında engellenen vekil sunucuları yeniden test eder. Test başarılı olursa engel kalkar.</translation>
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
-            <translation>Engel kaldırılana, silinene veya testi geçene kadar.</translation>
+            <translation>Engeli kaldırılana, sunucu silinene veya yeni bir testi geçene kadar engel kalır.</translation>
         </message>
         <message>
             <source>Stops pending tests and keeps completed results.</source>
-            <translation>Bekleyen testleri durdurur ve sonuçları saklar.</translation>
+            <translation>Bekleyen testleri durdurur ve tamamlanan testlerin sonuçlarını saklar.</translation>
         </message>
         <message>
             <source>Stars reflect reliability and recent speed. A dash means untested.</source>
@@ -1912,11 +1912,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Single proxy</source>
-            <translation>Tek proxy</translation>
+            <translation>Tek vekil sunucu</translation>
         </message>
         <message>
             <source>Paste proxies</source>
-            <translation>Proxyleri yapıştır</translation>
+            <translation>Vekil sunucuları yapıştır</translation>
         </message>
         <message>
             <source>Remote lists</source>
@@ -1928,7 +1928,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>
-            <translation>Yalnızca yeni girdiler, her satıra bir tane. Mevcut proxyler ve listeler korunur.</translation>
+            <translation>Her satıra yalnızca bir yeni kayıt girin. Mevcut vekil sunucular ve listeler korunur.</translation>
         </message>
         <message>
             <source>Test SmartProxy list</source>
@@ -1936,7 +1936,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Parallel tests (1–100)</source>
-            <translation>Eşzamanlı testler (1–100)</translation>
+            <translation>Eş zamanlı test sayısı (1–100)</translation>
         </message>
         <message>
             <source>Quota recovery</source>
@@ -1956,15 +1956,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Refresh every (min, 0 to disable)</source>
-            <translation>Her gün (min, 0'dan devre dışı bırakın)</translation>
+            <translation>Yenileme aralığı (dakika, kapatmak için 0)</translation>
         </message>
         <message>
             <source>Refresh interval</source>
-            <translation>Yenilenme aralığı</translation>
+            <translation>Yenileme aralığı</translation>
         </message>
         <message>
             <source>Connection timeout (1–120 s)</source>
-            <translation>Bağlantı zaman aşımı (1–120 s)</translation>
+            <translation>Bağlantı zaman aşımı (1–120 sn)</translation>
         </message>
         <message>
             <source>Connection timeout</source>
@@ -1972,19 +1972,19 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Block failed proxies for (1–3600 s)</source>
-            <translation>Başarısız proxy’leri engelle (1–3600 s)</translation>
+            <translation>Başarısız vekil sunucuları engelleme süresi (1–3600 sn)</translation>
         </message>
         <message>
             <source>Block duration</source>
-            <translation>Blok süresi</translation>
+            <translation>Engel süresi</translation>
         </message>
         <message>
             <source>Choose randomly among equally ranked proxies</source>
-            <translation>Aynı önceliğe sahip vekil sunucular arasından rastgele seç</translation>
+            <translation>Aynı sıradaki vekil sunucular arasından rastgele seç</translation>
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Her başarılı bloktan sonra döndür</translation>
+            <translation>Her blok başarıyla indirildiğinde vekil sunucuyu değiştir</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1992,19 +1992,19 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Save and refresh</source>
-            <translation>Kaydet ve tazeleştir</translation>
+            <translation>Kaydet ve yenile</translation>
         </message>
         <message>
             <source>Export proxies</source>
-            <translation>Proxy'leri dışa aktar</translation>
+            <translation>Vekil sunucuları dışa aktar</translation>
         </message>
         <message>
             <source>Add proxies</source>
-            <translation>Proxy ekle</translation>
+            <translation>Vekil sunucu ekle</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
-            <translation>İçeriye aktarma yetkili vekil listesi</translation>
+            <translation>Kullanım izniniz olan vekil sunucu listesini içe aktar</translation>
         </message>
         <message>
             <source>SmartProxy</source>
@@ -2012,15 +2012,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>Toplu dosya indirimi eklerken SmartProxy seçin. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a ve SOCKS5 uzaktan DNS ile uygun.</translation>
+            <translation>Herkese açık bir dosyayı indirmeye eklerken SmartProxy’yi seçin. Uzak DNS çözümlemesiyle HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a ve SOCKS5 desteklenir.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
-            <translation>Bu yapı, aktarımlar için varsayılan MEGA bağlantısını kullanır.</translation>
+            <translation>Bu sürüm, aktarımlar için varsayılan MEGA bağlantısını kullanır.</translation>
         </message>
         <message>
             <source>Working proxies</source>
-            <translation>Çalışma vekilleri</translation>
+            <translation>Çalışan vekil sunucular</translation>
         </message>
         <message>
             <source>Active routes: %1</source>
@@ -2028,11 +2028,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Export working proxies without credentials.</source>
-            <translation>Çalışan proxy’leri kimlik bilgileri olmadan dışa aktar.</translation>
+            <translation>Çalışan vekil sunucuları kimlik bilgileri olmadan dışa aktarır.</translation>
         </message>
         <message>
             <source>Test blocked proxies</source>
-            <translation>Engellenenleri test et</translation>
+            <translation>Engellenen vekil sunucuları test et</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2040,19 +2040,19 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Remove %1</source>
-            <translation>%1'i çıkar</translation>
+            <translation>%1 öğesini kaldır</translation>
         </message>
         <message>
             <source>Loading proxy catalog…</source>
-            <translation>Proxy kataloğunu yükleniyorum…</translation>
+            <translation>Vekil sunucu kataloğu yükleniyor…</translation>
         </message>
         <message>
             <source>No proxies saved</source>
-            <translation>Hiçbir vekil kaydedilmedi</translation>
+            <translation>Kayıtlı vekil sunucu yok</translation>
         </message>
         <message>
             <source>Remove all proxies</source>
-            <translation>Tüm proxy’leri kaldır</translation>
+            <translation>Tüm vekil sunucuları kaldır</translation>
         </message>
         <message>
             <source>Reset ranking</source>
@@ -2079,7 +2079,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>%1 of %2 files  /  %3</source>
-            <translation>%2 dosyanın %1'i / %3</translation>
+            <translation>Seçili dosya %1 / %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2103,11 +2103,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Expand</source>
-            <translation>Genişle</translation>
+            <translation>Genişlet</translation>
         </message>
         <message>
             <source>Collapse</source>
-            <translation>Yıkış</translation>
+            <translation>Daralt</translation>
         </message>
         <message>
             <source>Keep selected</source>
@@ -2115,11 +2115,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Restore tree</source>
-            <translation>Ağacı geri yükle</translation>
+            <translation>Klasör ağacını geri yükle</translation>
         </message>
         <message>
             <source>Reading folder…</source>
-            <translation>Dizini okumak…</translation>
+            <translation>Klasör okunuyor…</translation>
         </message>
         <message>
             <source>Open a folder to choose which files to download.</source>
@@ -2135,7 +2135,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Close folder</source>
-            <translation>Dizini kapat</translation>
+            <translation>Klasörü kapat</translation>
         </message>
     </context>
     <context>
@@ -2166,7 +2166,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
-            <translation>Bölme iptal edilsin mi? Tam ve yarım parçaları saklayabilir veya silebilirsiniz. Asıl dosya korunur.</translation>
+            <translation>Bölme işlemi iptal edilsin mi? Tamamlanmış ve yarım kalan parçaları daha sonra kullanmak üzere saklayabilir veya silebilirsiniz. Özgün dosya değişmez.</translation>
         </message>
         <message>
             <source>Keep parts</source>
@@ -2186,7 +2186,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Keep local file</source>
-            <translation>Yerel dosyayı sakla</translation>
+            <translation>Yerel dosyayı koru</translation>
         </message>
         <message>
             <source>Delete local folder after upload</source>
@@ -2198,7 +2198,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Copy original link</source>
-            <translation>Orijinal bağlantıyı kopyalayın</translation>
+            <translation>Özgün bağlantıyı kopyala</translation>
         </message>
         <message>
             <source>1 connection</source>
@@ -2210,11 +2210,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Cancel uploads</source>
-            <translation>Yüklemeleri iptal edin</translation>
+            <translation>Yüklemeleri iptal et</translation>
         </message>
         <message>
             <source>Restart download?</source>
-            <translation>İndirmeyi yeniden başlatmak mı?</translation>
+            <translation>İndirme yeniden başlatılsın mı?</translation>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
@@ -2222,7 +2222,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Restart upload?</source>
-            <translation>Yüklemeyi yeniden başlatır mısın?</translation>
+            <translation>Yükleme yeniden başlatılsın mı?</translation>
         </message>
         <message>
             <source>Resume folder upload?</source>
@@ -2230,7 +2230,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Check the uploaded file in MEGA without sending it again.</source>
-            <translation>MEGA'ya yüklenen dosyayı yeniden göndermeden kontrol et.</translation>
+            <translation>MEGA’ya yüklenen dosya yeniden gönderilmeden kontrol edilecek.</translation>
         </message>
         <message>
             <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
@@ -2246,11 +2246,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Restart upload</source>
-            <translation>Yüklemeyi Yeniden Başlat</translation>
+            <translation>Yüklemeyi yeniden başlat</translation>
         </message>
         <message>
             <source>Copy email address</source>
-            <translation>E-posta adresini kopyalayın</translation>
+            <translation>E-posta adresini kopyala</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2262,15 +2262,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Reconnecting slots…</source>
-            <translation>Slotlar yeniden bağlanıyor…</translation>
+            <translation>Bağlantı yuvaları yeniden bağlanıyor…</translation>
         </message>
         <message>
             <source>%1 active  /  %2 paused  /  %3 queued</source>
-            <translation>%1 etkin / %2 duraklatıldı / %3 sırada</translation>
+            <translation>%1 etkin / %2 duraklatıldı / %3 kuyrukta</translation>
         </message>
         <message>
             <source>Unfreeze all</source>
-            <translation>Tümünü serbest bırak</translation>
+            <translation>Tüm aktarımlarda dondurmayı kaldır</translation>
         </message>
         <message>
             <source>Reconnect active downloads</source>
@@ -2278,11 +2278,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Copy download links</source>
-            <translation>İndir linklerini kopyalayın</translation>
+            <translation>İndirme bağlantılarını kopyala</translation>
         </message>
         <message>
             <source>Copy upload links</source>
-            <translation>Kopya yükleme bağlantıları</translation>
+            <translation>Yükleme bağlantılarını kopyala</translation>
         </message>
         <message>
             <source>Cancel downloads</source>
@@ -2290,11 +2290,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Cancel all uploads?</source>
-            <translation>Tüm yüklemeleri iptal mi?</translation>
+            <translation>Tüm yüklemeler iptal edilsin mi?</translation>
         </message>
         <message>
             <source>Cancel all downloads?</source>
-            <translation>Tüm indirmeleri iptal mi?</translation>
+            <translation>Tüm indirmeler iptal edilsin mi?</translation>
         </message>
         <message>
             <source>Interrupted</source>
@@ -2306,7 +2306,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Paused</source>
-            <translation>Durdurma</translation>
+            <translation>Duraklatıldı</translation>
         </message>
         <message>
             <source>Saved upload</source>
@@ -2318,27 +2318,27 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Sign in to resume</source>
-            <translation>Yeniden başlatmak için giriş yap</translation>
+            <translation>Devam etmek için oturum açın</translation>
         </message>
         <message>
             <source>Resume queue</source>
-            <translation>Sırayı devam ettir</translation>
+            <translation>Kuyruğu devam ettir</translation>
         </message>
         <message>
             <source>Resume pending uploads</source>
-            <translation>Bekleyen yüklemeleri yeniden başlat</translation>
+            <translation>Bekleyen yüklemeleri sürdür</translation>
         </message>
         <message>
             <source>Move to top</source>
-            <translation>Yukarı git .</translation>
+            <translation>En üste taşı</translation>
         </message>
         <message>
             <source>Remove from queue</source>
-            <translation>Sıradan kaldır</translation>
+            <translation>Kuyruktan kaldır</translation>
         </message>
         <message>
             <source>Reconnect slots</source>
-            <translation>Slotları yeniden bağla</translation>
+            <translation>Bağlantı yuvalarını yeniden bağla</translation>
         </message>
         <message>
             <source>Select a file or folder to upload.</source>
@@ -2346,7 +2346,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Drop a MEGA or MegaCrypter link here or press Ctrl+L to paste one.</source>
-            <translation>MEGA ya da MegaCrypter bağlantısını buraya bırakın ya da Ctrl+L'u bastırıp birini yapıştırın.</translation>
+            <translation>MEGA veya MegaCrypter bağlantısını buraya bırakın veya yapıştırmak için Ctrl+L tuşlarına basın.</translation>
         </message>
         <message>
             <source>Downloads</source>
@@ -2358,15 +2358,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>%1 active  /  %2 queued</source>
-            <translation>%1 aktif / %2 sırada</translation>
+            <translation>%1 etkin / %2 kuyrukta</translation>
         </message>
         <message>
             <source>Split and merge files</source>
-            <translation>Dosyaları bölün ve birleştir</translation>
+            <translation>Dosyaları böl ve birleştir</translation>
         </message>
         <message>
             <source>Show account</source>
-            <translation>Göster hesabı</translation>
+            <translation>Hesabı göster</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2382,19 +2382,19 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Resume</source>
-            <translation>Sürdür</translation>
+            <translation>Devam ettir</translation>
         </message>
         <message>
             <source>Drag to reorder</source>
-            <translation>Çekip yeniden düzenle</translation>
+            <translation>Sıralamayı değiştirmek için sürükleyin</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
-            <translation>Gelişmiş yüklemeler yok</translation>
+            <translation>Devam eden yükleme yok</translation>
         </message>
         <message>
             <source>Ready to download</source>
-            <translation>İndirmeye hazır.</translation>
+            <translation>İndirmeye hazır</translation>
         </message>
         <message>
             <source>Cancel all</source>
@@ -2406,7 +2406,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Clear finished transfers</source>
-            <translation>Bitenleri temizle</translation>
+            <translation>Biten aktarımları temizle</translation>
         </message>
     </context>
     <context>
@@ -2417,7 +2417,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Search by name or public link</source>
-            <translation>İsim veya kamu bağlantısı ile arama</translation>
+            <translation>Ada veya herkese açık bağlantıya göre ara</translation>
         </message>
         <message>
             <source>Close</source>
@@ -2432,7 +2432,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <name>TransferList</name>
         <message>
             <source>Remove from history</source>
-            <translation>Tarihten çıkar</translation>
+            <translation>Geçmişten kaldır</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2440,7 +2440,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Prioritize download</source>
-            <translation>İndirmeye öncelik verin</translation>
+            <translation>İndirmeye öncelik ver</translation>
         </message>
     </context>
     <context>
@@ -2451,7 +2451,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Delete originals after splitting and other files after successful upload</source>
-            <translation>Orijinalleri bölündükten sonra, diğer dosyaları başarıyla yüklendikten sonra sil</translation>
+            <translation>Bölünen dosyaların asıllarını bölme işleminden sonra, diğer dosyaları başarıyla yüklendikten sonra sil</translation>
         </message>
         <message>
             <source>Delete the original after splitting</source>
@@ -2459,7 +2459,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Double-check parts against the original before deleting it</source>
-            <translation>Silmeden önce parçaları özgün dosyayla tekrar karşılaştır</translation>
+            <translation>Özgün dosyayı silmeden önce parçaları dosyayla yeniden karşılaştır</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>
@@ -2475,7 +2475,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Parts are saved next to the original file.</source>
-            <translation>Parçalar asıl dosyanın yanına kaydedilir.</translation>
+            <translation>Parçalar özgün dosyayla aynı klasöre kaydedilir.</translation>
         </message>
         <message>
             <source>Local folder kept</source>
@@ -2502,7 +2502,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <name>UploadReviewDialog</name>
         <message>
             <source>Folder name on MEGA</source>
-            <translation>MEGA klasör adı</translation>
+            <translation>MEGA’daki klasör adı</translation>
         </message>
     </context>
     <context>
@@ -2520,15 +2520,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Reading accounts…</source>
-            <translation>Hesapları oku...</translation>
+            <translation>Hesaplar okunuyor…</translation>
         </message>
         <message>
             <source>The folder is incomplete, encrypted, or unreadable. No accounts were imported.</source>
-            <translation>Dizin tamamlanmamış, şifreli veya okunamayan.</translation>
+            <translation>Klasör eksik, şifreli veya okunamıyor. Hiçbir hesap içe aktarılmadı.</translation>
         </message>
         <message>
             <source>No new accounts found.</source>
-            <translation>Yeni hesaplar bulunamadı.</translation>
+            <translation>Yeni hesap bulunamadı.</translation>
         </message>
         <message>
             <source>Could not save the backup. Choose a new file name.</source>
@@ -2544,59 +2544,59 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Cached free space</source>
-            <translation>Kaydedilen boş alan</translation>
+            <translation>Önbellekteki boş alan bilgisi</translation>
         </message>
         <message>
             <source>Excluded from automatic allocation</source>
-            <translation>Otomatik tahsisden dışlanmıştır</translation>
+            <translation>Otomatik dağıtımın dışında tutulanlar</translation>
         </message>
         <message>
             <source>Skipped accounts</source>
-            <translation>Kaybedilen hesaplar</translation>
+            <translation>Atlanan hesaplar</translation>
         </message>
         <message>
             <source>Unmatched records</source>
-            <translation>Eşsiz kayıtlar</translation>
+            <translation>Eşleşmeyen kayıtlar</translation>
         </message>
         <message>
             <source>The source changed. Select the folder again.</source>
-            <translation>Kaynak değişti. Dosyayı tekrar seçin.</translation>
+            <translation>Kaynak değişti. Klasörü yeniden seçin.</translation>
         </message>
         <message>
             <source>Could not save the accounts. Check the system credential store.</source>
-            <translation>Hesapları kaydetemedim.</translation>
+            <translation>Hesaplar kaydedilemedi. Sistemin kimlik bilgileri deposunu kontrol edin.</translation>
         </message>
         <message>
             <source>Some saved accounts are unavailable.</source>
-            <translation>Bazı kaydedilen hesaplar mevcut değil.</translation>
+            <translation>Kayıtlı hesapların bazıları kullanılamıyor.</translation>
         </message>
         <message>
             <source>Could not load the saved accounts.</source>
-            <translation>Kaydedilen hesapları yükleyemedim.</translation>
+            <translation>Kayıtlı hesaplar yüklenemedi.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Seçim %1 dosyanın sıra kapasitesini aştı.</translation>
+            <translation>Seçilen dosya sayısı kuyruğun %1 dosyalık kapasitesini aşıyor.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>Bu özel indirme artık mevcut değil.</translation>
+            <translation>Bu özel indirme artık kullanılamıyor.</translation>
         </message>
         <message>
             <source>No saved data</source>
-            <translation>Kaydedilen veriler yok</translation>
+            <translation>Kayıtlı veri yok</translation>
         </message>
         <message>
             <source>Searching…</source>
-            <translation>Arıyorum...</translation>
+            <translation>Aranıyor…</translation>
         </message>
         <message>
             <source>Some accounts could not be searched.</source>
-            <translation>Bazı hesaplar arama yapamadı.</translation>
+            <translation>Bazı hesaplarda arama yapılamadı.</translation>
         </message>
         <message>
             <source>Showing the first 500 results</source>
-            <translation>İlk 500 sonucu göstermek</translation>
+            <translation>İlk 500 sonuç gösteriliyor</translation>
         </message>
         <message>
             <source>No matches</source>
@@ -2604,7 +2604,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Yerel kopyayı güncelleyemedim.</translation>
+            <translation>Yerel kopya güncellenemedi.</translation>
         </message>
     </context>
     <context>
@@ -2623,11 +2623,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Could not sign in</source>
-            <translation>Giriş yapılamadı</translation>
+            <translation>Oturum açılamadı</translation>
         </message>
         <message>
             <source>Sign in required</source>
-            <translation>Oturum açın</translation>
+            <translation>Oturum açmanız gerekiyor</translation>
         </message>
         <message>
             <source>Session expired</source>
@@ -2658,11 +2658,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <name>mb2::desktop::AccountController</name>
         <message>
             <source>Paused</source>
-            <translation>Durdurma</translation>
+            <translation>Duraklatıldı</translation>
         </message>
         <message>
             <source>Check the email, password and verification code.</source>
-            <translation>E-posta, şifre ve doğrulama kodu kontrol edin.</translation>
+            <translation>E-posta adresini, parolayı ve doğrulama kodunu kontrol edin.</translation>
         </message>
         <message>
             <source>This action is unavailable in the current session.</source>
@@ -2670,15 +2670,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Enter your email and password again with a verification code.</source>
-            <translation>E-posta ve şifrenizi bir doğrulama kodu ile tekrar girin.</translation>
+            <translation>E-posta adresinizi ve parolanızı doğrulama koduyla birlikte yeniden girin.</translation>
         </message>
         <message>
             <source>This session expired. Sign in with your password to continue.</source>
-            <translation>Bu oturum sona erdi, devam etmek için şifrenizle giriş yapın.</translation>
+            <translation>Bu oturumun süresi doldu. Devam etmek için parolanızla oturum açın.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time. Try again.</source>
-            <translation>MEGA zamanında yanıt vermedi.</translation>
+            <translation>MEGA zamanında yanıt vermedi. Yeniden deneyin.</translation>
         </message>
         <message>
             <source>The account request was cancelled.</source>
@@ -2686,15 +2686,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>No saved session was found for that email address.</source>
-            <translation>O e-posta adresi için kaydedilmiş bir seans bulunamadı.</translation>
+            <translation>Bu e-posta adresi için kayıtlı oturum bulunamadı.</translation>
         </message>
         <message>
             <source>Unlock the system credential store and try again.</source>
-            <translation>Sistem kimliklerini aç ve tekrar dene.</translation>
+            <translation>Sistemin kimlik bilgileri deposunun kilidini açıp yeniden deneyin.</translation>
         </message>
         <message>
             <source>The system credential store could not complete this action.</source>
-            <translation>Sistem krediteleri mağazası bu eylemleri tamamlayamadı.</translation>
+            <translation>Sistemin kimlik bilgileri deposu bu işlemi tamamlayamadı.</translation>
         </message>
         <message>
             <source>MEGA could not complete the account request.</source>
@@ -2702,7 +2702,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Enter your email, password and any requested verification code.</source>
-            <translation>E-posta adresinizi, şifrenizi ve istediğiniz doğrulama kodu girin.</translation>
+            <translation>E-posta adresinizi, parolanızı ve istenirse doğrulama kodunu girin.</translation>
         </message>
         <message>
             <source>Enter the email address used to save the session.</source>
@@ -2714,11 +2714,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>This folder already contains an item with that name.</source>
-            <translation>Bu klasör zaten bu isimle bir öğe içerir.</translation>
+            <translation>Bu klasörde aynı adda bir öğe zaten var.</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation>Bilinmeyen</translation>
+            <translation>Bilinmiyor</translation>
         </message>
         <message>
             <source>%1 free</source>
@@ -2730,7 +2730,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Used</source>
-            <translation>Kullanılır</translation>
+            <translation>Kullanılan alan</translation>
         </message>
         <message>
             <source>Files</source>
@@ -2738,7 +2738,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Folders</source>
-            <translation>Dizinler</translation>
+            <translation>Klasörler</translation>
         </message>
         <message>
             <source>Public links</source>
@@ -2746,7 +2746,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>İadeye uygun hesaplar yok</translation>
+            <translation>Uygun hesap yok</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
@@ -2762,31 +2762,31 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Seçilen dosyalar yükleme sırası sınırını aştı.</translation>
+            <translation>Seçili dosyalar yükleme kuyruğunun sınırını aşıyor.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Yükle / İptal edildi</translation>
+            <translation>Yükleme iptal edildi.</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
-            <translation>Bu isimli bir dosya zaten yükleme listesinde.</translation>
+            <translation>Yükleme listesinde aynı adda bir dosya zaten var.</translation>
         </message>
         <message>
             <source>Uploading file…</source>
-            <translation>Dosya yükleme…</translation>
+            <translation>Dosya yükleniyor…</translation>
         </message>
         <message>
             <source>Working with MEGA…</source>
-            <translation>MEGA ile çalışmak…</translation>
+            <translation>MEGA ile iletişim kuruluyor…</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Boş alanı kontrol ediyorum…</translation>
+            <translation>Boş alan kontrol ediliyor…</translation>
         </message>
         <message>
             <source>The upload completed but the link could not be created.</source>
-            <translation>Yükleme tamamlandı ama bağlantı oluşturulabilmedi.</translation>
+            <translation>Yükleme tamamlandı ancak bağlantı oluşturulamadı.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2794,7 +2794,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Unable to verify the available space.</source>
-            <translation>Var olan alanı doğrulayamadım.</translation>
+            <translation>Boş alan doğrulanamadı.</translation>
         </message>
         <message>
             <source>The cloud drive and the Rubbish Bin are empty.</source>
@@ -2802,7 +2802,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>The account contents have changed. Refresh and try again.</source>
-            <translation>Hesabın içeriği değişti, yenile ve tekrar dene.</translation>
+            <translation>Hesap içeriği değişti. Hesabı yenileyip tekrar deneyin.</translation>
         </message>
         <message>
             <source>The account could not be emptied.</source>
@@ -2810,7 +2810,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Moving…</source>
-            <translation>Harekete geçiyor.</translation>
+            <translation>Taşınıyor…</translation>
         </message>
         <message>
             <source>Deleting…</source>
@@ -2818,7 +2818,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Copying…</source>
-            <translation>Kopyalanıyor...</translation>
+            <translation>Kopyalanıyor…</translation>
         </message>
         <message>
             <source>Deleted permanently.</source>
@@ -2826,15 +2826,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Move completed.</source>
-            <translation>Hareket tamamlandı.</translation>
+            <translation>Taşıma tamamlandı.</translation>
         </message>
         <message>
             <source>Copy completed.</source>
-            <translation>Kopya tamamlandı.</translation>
+            <translation>Kopyalama tamamlandı.</translation>
         </message>
         <message>
             <source>This item is shared, public or has previous versions.</source>
-            <translation>Bu madde paylaşılan, kamuya açık veya daha önceki versiyonlara sahip.</translation>
+            <translation>Bu öğe paylaşılıyor, herkese açık veya önceki sürümleri var.</translation>
         </message>
         <message>
             <source>Could not delete all items.</source>
@@ -2842,43 +2842,43 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Could not complete the move. Check both folders before retrying.</source>
-            <translation>Hareketimi tamamlayamadım.</translation>
+            <translation>Taşıma tamamlanamadı. Yeniden denemeden önce her iki klasörü de kontrol edin.</translation>
         </message>
         <message>
             <source>Could not complete the copy. Check the destination before retrying.</source>
-            <translation>Kopyayı tamamlayamadım.</translation>
+            <translation>Kopyalama tamamlanamadı. Yeniden denemeden önce hedefi kontrol edin.</translation>
         </message>
         <message>
             <source>Creating public links…</source>
-            <translation>Kamu bağlantıları oluşturmak...</translation>
+            <translation>Herkese açık bağlantılar oluşturuluyor…</translation>
         </message>
         <message>
             <source>Revoking public links…</source>
-            <translation>İctimai bağlantıları iptal etmek...</translation>
+            <translation>Herkese açık bağlantılar iptal ediliyor…</translation>
         </message>
         <message>
             <source>Copying public links…</source>
-            <translation>Kamu bağlantılarını kopyalamak...</translation>
+            <translation>Herkese açık bağlantılar kopyalanıyor…</translation>
         </message>
         <message>
             <source>Reconnections</source>
-            <translation>Yeniden bağlantılar</translation>
+            <translation>Yeniden bağlanma sayısı</translation>
         </message>
         <message>
             <source>Name changed.</source>
-            <translation>Adı değişti.</translation>
+            <translation>Ad değiştirildi.</translation>
         </message>
         <message>
             <source>Folder created.</source>
-            <translation>Dosya oluşturuldu.</translation>
+            <translation>Klasör oluşturuldu.</translation>
         </message>
         <message>
             <source>Public link revoked.</source>
-            <translation>Kamu bağlantısı iptal edildi.</translation>
+            <translation>Herkese açık bağlantı iptal edildi.</translation>
         </message>
         <message>
             <source>Links revoked</source>
-            <translation>Bağlantılar iptal edildi</translation>
+            <translation>İptal edilen bağlantılar</translation>
         </message>
         <message>
             <source>Links created</source>
@@ -2886,19 +2886,19 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>No active public links.</source>
-            <translation>Etkin kamu bağlantıları yok.</translation>
+            <translation>Etkin ve herkese açık bağlantı yok.</translation>
         </message>
         <message>
             <source>Public link copied.</source>
-            <translation>Kamu bağlantısı kopyalandı.</translation>
+            <translation>Herkese açık bağlantı kopyalandı.</translation>
         </message>
         <message>
             <source>Links copied</source>
-            <translation>Bağlantılar kopyalandı</translation>
+            <translation>Kopyalanan bağlantılar</translation>
         </message>
         <message>
             <source>The selected item has changed. Refresh and try again.</source>
-            <translation>Seçilen öğe değişti. Yenilen ve tekrar dene.</translation>
+            <translation>Seçili öğe değişti. Yenileyip tekrar deneyin.</translation>
         </message>
         <message>
             <source>%1 of %2</source>
@@ -2906,11 +2906,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Some changes may already be visible. Refresh before trying again.</source>
-            <translation>Bazı değişiklikler zaten görülebilir.</translation>
+            <translation>Bazı değişiklikler görünür hâle gelmiş olabilir. Yeniden denemeden önce görünümü yenileyin.</translation>
         </message>
         <message>
             <source>Session saved in the system credential store.</source>
-            <translation>Sessiyon sistem kimlik mağazasında kaydedildi.</translation>
+            <translation>Oturum, sistemin kimlik bilgileri deposuna kaydedildi.</translation>
         </message>
         <message>
             <source>File uploaded.</source>
@@ -2918,35 +2918,35 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>MEGA moved the uploaded file to the Rubbish Bin as %1.</source>
-            <translation>MEGA yüklenen dosyayı %1 olarak Çöp Kutusu'na taşıdı.</translation>
+            <translation>MEGA, yüklenen dosyayı %1 adıyla Çöp Kutusu’na taşıdı.</translation>
         </message>
         <message>
             <source>The uploaded file remains in this folder as %1.</source>
-            <translation>Yüklenen dosya bu klasörde %1 olarak kalır.</translation>
+            <translation>Yüklenen dosya bu klasörde %1 adıyla duruyor.</translation>
         </message>
         <message>
             <source>The upload was redirected. Check the MEGA Rubbish Bin for %1 before retrying.</source>
-            <translation>Yükleme yönlendirildi. MEGA Çöp Kutusu'na tekrar denemeden önce %1'e bakın.</translation>
+            <translation>Yükleme başka bir konuma yönlendirildi. Yeniden denemeden önce MEGA Çöp Kutusu’nda %1 adlı dosyayı arayın.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Refresh before retrying.</source>
-            <translation>MEGA yüklemeyi onaylayamadı.</translation>
+            <translation>MEGA yüklemeyi doğrulayamadı. Yeniden denemeden önce görünümü yenileyin.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Check this folder for %1 before retrying.</source>
-            <translation>MEGA yüklemeyi doğrulayamadı. Tekrar denemeden önce bu klasörü %1 için kontrol edin.</translation>
+            <translation>MEGA yüklemeyi doğrulayamadı. Yeniden denemeden önce bu klasörde %1 adlı dosyayı arayın.</translation>
         </message>
         <message>
             <source>A file or folder with that name already exists at the destination.</source>
-            <translation>Bu ismi olan bir dosya ya da klasör, gideceği yerde zaten var.</translation>
+            <translation>Hedefte aynı adda bir dosya veya klasör zaten var.</translation>
         </message>
         <message>
             <source>The destination folder is unavailable.</source>
-            <translation>Destinasyon klasörü bulunamıyor.</translation>
+            <translation>Hedef klasör kullanılamıyor.</translation>
         </message>
         <message>
             <source>Choose a regular local file with a valid name for this folder.</source>
-            <translation>Bu klasör için geçerli bir isimle normal bir yerel dosya seçin.</translation>
+            <translation>Bu klasör için geçerli bir ada sahip normal bir yerel dosya seçin.</translation>
         </message>
         <message>
             <source>This session belongs to a different MEGA account.</source>
@@ -2954,7 +2954,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Yerel kopyayı güncelleyemedim.</translation>
+            <translation>Yerel kopya güncellenemedi.</translation>
         </message>
         <message>
             <source>The folder in MEGA has changed. Check its contents before resuming.</source>
@@ -2962,11 +2962,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Kaynak dosyası veya klasör değişti.</translation>
+            <translation>Kaynak dosya veya klasör değişti.</translation>
         </message>
         <message>
             <source>Some items may already be in the destination folder.</source>
-            <translation>Bazı öğeler zaten hedef klasöründe olabilir.</translation>
+            <translation>Bazı öğeler hedef klasörde zaten bulunabilir.</translation>
         </message>
         <message>
             <source>Uploading folder…</source>
@@ -3011,7 +3011,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Hide</source>
-            <translation>Saklan.</translation>
+            <translation>Gizle</translation>
         </message>
         <message>
             <source>All transfers have finished.</source>
@@ -3038,15 +3038,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>File operation cancelled.</source>
-            <translation>Dosya işlevi iptal edildi.</translation>
+            <translation>Dosya işlemi iptal edildi.</translation>
         </message>
         <message>
             <source>Check the files, available space and destination.</source>
-            <translation>Dosyaları, mevcut alanı ve gideceği yeri kontrol et.</translation>
+            <translation>Dosyaları, boş alanı ve hedefi kontrol edin.</translation>
         </message>
         <message>
             <source>Missing or invalid parts.</source>
-            <translation>Kayıp veya geçersiz parçalar.</translation>
+            <translation>Eksik veya geçersiz parçalar var.</translation>
         </message>
         <message>
             <source>SHA-1 verification failed. The merged file, the parts and the .sha1 file have been kept.</source>
@@ -3054,26 +3054,26 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>A destination file already exists.</source>
-            <translation>Hedef dosyası zaten var.</translation>
+            <translation>Hedef dosya zaten var.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Giriş reddedildi, posta kutusu ve şifreyi kontrol et.</translation>
+            <translation>Erişim reddedildi. Posta kutusunu ve parolayı kontrol edin.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
-            <translation>Çok fazla talep, sonra tekrar dene.</translation>
+            <translation>Çok fazla istek var. Daha sonra yeniden deneyin.</translation>
         </message>
         <message>
             <source>The message is too large to display.</source>
-            <translation>Mesaj görüntülenmek için çok büyük.</translation>
+            <translation>İleti görüntülenemeyecek kadar büyük.</translation>
         </message>
         <message>
             <source>Could not read the mailbox.</source>
-            <translation>Posta kutusunu okuyamadım.</translation>
+            <translation>Posta kutusu okunamadı.</translation>
         </message>
         <message>
             <source>The server returned an invalid response.</source>
@@ -3081,11 +3081,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>No subject</source>
-            <translation>Konu yok.</translation>
+            <translation>Konu yok</translation>
         </message>
         <message>
             <source>No plain text available.</source>
-            <translation>Açık bir metin yok.</translation>
+            <translation>Düz metin yok.</translation>
         </message>
     </context>
     <context>
@@ -3100,11 +3100,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Remote list</source>
-            <translation>Uzak listesi</translation>
+            <translation>Uzak liste</translation>
         </message>
         <message>
             <source> / Refresh to load remote lists</source>
-            <translation> / Uzak listeleri yüklemek için yenilenme</translation>
+            <translation> / Uzak listeleri yüklemek için yenileyin</translation>
         </message>
         <message>
             <source>Unavailable lists: %1. The last valid entries were kept.</source>
@@ -3112,19 +3112,19 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Proxy lists updated.</source>
-            <translation>Proxy listeleri güncellenmiş.</translation>
+            <translation>Vekil sunucu listeleri güncellendi.</translation>
         </message>
         <message>
             <source>Could not update the proxy lists.</source>
-            <translation>Vekil listelerini güncelleyemedim.</translation>
+            <translation>Vekil sunucu listeleri güncellenemedi.</translation>
         </message>
         <message>
             <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 kaynak / %2 eklendi / %3 atladı</translation>
+            <translation>%1 kaynak / %2 eklendi / %3 atlandı</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
-            <translation>Havuzun kurtarılmasını bekliyoruz.</translation>
+            <translation>Kimlik bilgileri deposunun kurtarılması bekleniyor</translation>
         </message>
         <message>
             <source>Unverified</source>
@@ -3136,11 +3136,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Successful requests</source>
-            <translation>Başarılı talepler</translation>
+            <translation>Başarılı istekler</translation>
         </message>
         <message>
             <source>Proxy errors</source>
-            <translation>Proxy hataları</translation>
+            <translation>Vekil sunucu hataları</translation>
         </message>
         <message>
             <source>Service errors</source>
@@ -3148,7 +3148,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Average duration</source>
-            <translation>Ortalama süresi</translation>
+            <translation>Ortalama süre</translation>
         </message>
         <message>
             <source>No authentication</source>
@@ -3156,51 +3156,51 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Credential saved</source>
-            <translation>Kaydedilen sertifika</translation>
+            <translation>Kimlik bilgileri kaydedildi</translation>
         </message>
         <message>
             <source>No working proxies to export.</source>
-            <translation>Dışarıya aktarılacak işçi vekilleri yok.</translation>
+            <translation>Dışa aktarılabilecek çalışan vekil sunucu yok.</translation>
         </message>
         <message>
             <source>Could not save the proxy list.</source>
-            <translation>Vekil listesini kaydetemedim.</translation>
+            <translation>Vekil sunucu listesi kaydedilemedi.</translation>
         </message>
         <message>
             <source>Proxy list exported.</source>
-            <translation>Gönderilen vekil listesi.</translation>
+            <translation>Vekil sunucu listesi dışa aktarıldı.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this proxy catalog open.</source>
-            <translation>Başka bir MegaBasterd2 penceresinde bu vekil kataloğu açık.</translation>
+            <translation>Bu vekil sunucu kataloğu başka bir MegaBasterd2 penceresinde açık.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>Vekil kataloğu kilitlenemedi.</translation>
+            <translation>Vekil sunucu kataloğu kilitlenemedi.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
-            <translation>Proxy kataloğu açılamadı.</translation>
+            <translation>Vekil sunucu kataloğu açılamadı.</translation>
         </message>
         <message>
             <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 kaydedildi / %2 atlatıldı / %3 yetkinlik bulunamadı</translation>
+            <translation>%1 kaydedildi / %2 atlandı / %3 kayıt için kimlik bilgilerine erişilemedi</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
-            <translation>Seçilen liste ithalat sınırlarını aştı.</translation>
+            <translation>Seçili liste içe aktarma sınırlarını aşıyor.</translation>
         </message>
         <message>
             <source>The selected proxy list could not be imported.</source>
-            <translation>Seçilen vekil listesi ithal edilemedi.</translation>
+            <translation>Seçili vekil sunucu listesi içe aktarılamadı.</translation>
         </message>
         <message>
             <source>Proxy removed. Its credential will be removed when the vault is available.</source>
-            <translation>Proxy kaldırıldı, kredi kartı kasayı açtıkça kaldırılacak.</translation>
+            <translation>Vekil sunucu kaldırıldı. Depoya erişim sağlandığında sunucunun kimlik bilgileri de kaldırılacak.</translation>
         </message>
         <message>
             <source>The proxy could not be removed.</source>
-            <translation>Vekil kaldırılamadı.</translation>
+            <translation>Vekil sunucu kaldırılamadı.</translation>
         </message>
     </context>
     <context>
@@ -3211,15 +3211,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Could not read links at positions %1.</source>
-            <translation>%1 pozisyonundaki bağlantıları okuyamadım.</translation>
+            <translation>Şu konumlardaki bağlantılar okunamadı: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
-            <translation>Çok fazla bağlantı, listesini daha küçük partilere ayır.</translation>
+            <translation>Çok fazla bağlantı var. Listeyi daha küçük gruplara ayırın.</translation>
         </message>
         <message>
             <source>This folder contains no files.</source>
-            <translation>Bu klasörde dosyalar yok.</translation>
+            <translation>Bu klasörde dosya yok.</translation>
         </message>
         <message>
             <source>Enter a complete MEGA folder link.</source>
@@ -3235,15 +3235,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>MEGA did not respond in time.</source>
-            <translation>MEGA zamanında cevap vermedi.</translation>
+            <translation>MEGA zamanında yanıt vermedi.</translation>
         </message>
         <message>
             <source>The folder request was cancelled.</source>
-            <translation>Dosya talebi iptal edildi.</translation>
+            <translation>Klasör isteği iptal edildi.</translation>
         </message>
         <message>
             <source>MEGA could not open or list this folder.</source>
-            <translation>MEGA bu klasörü açamadı veya listede edemedi.</translation>
+            <translation>MEGA bu klasörü açamadı veya içeriğini listeleyemedi.</translation>
         </message>
     </context>
     <context>
@@ -3266,31 +3266,31 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Download failed</source>
-            <translation>İndirme hatası</translation>
+            <translation>İndirme başarısız</translation>
         </message>
         <message>
             <source>Upload failed</source>
-            <translation>Yükleme hatası</translation>
+            <translation>Yükleme başarısız</translation>
         </message>
         <message>
             <source>Original link copied.</source>
-            <translation>Orijinal bağlantı kopyalandı.</translation>
+            <translation>Özgün bağlantı kopyalandı.</translation>
         </message>
         <message>
             <source>The original link is unavailable.</source>
-            <translation>Orijinal bağlantı mevcut değil.</translation>
+            <translation>Özgün bağlantı kullanılamıyor.</translation>
         </message>
         <message>
             <source>Choose a writable download folder in Settings.</source>
-            <translation>Ayarlar'da yazılabilir bir indirme klasörünü seçin.</translation>
+            <translation>Ayarlar bölümünde yazılabilir bir indirme klasörü seçin.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Seçim %1 dosyanın sıra kapasitesini aştı.</translation>
+            <translation>Seçilen dosya sayısı kuyruğun %1 dosyalık kapasitesini aşıyor.</translation>
         </message>
         <message>
             <source>Choose a local destination folder.</source>
-            <translation>Yerel bir hedef klasörünü seçin.</translation>
+            <translation>Yerel bir hedef klasör seçin.</translation>
         </message>
         <message>
             <source>List updated. Cleanup will resume the next time you start the app.</source>
@@ -3298,7 +3298,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>The list was cleared only for this session.</source>
-            <translation>Liste sadece bu seans için temizlendi.</translation>
+            <translation>Liste yalnızca bu oturum için temizlendi.</translation>
         </message>
         <message>
             <source>Enter a complete HTTPS link for MEGA or MegaCrypter.</source>
@@ -3306,43 +3306,43 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Incorrect MegaCrypter password.</source>
-            <translation>Yanlış MegaCrypter şifre.</translation>
+            <translation>MegaCrypter parolası yanlış.</translation>
         </message>
         <message>
             <source>This MegaCrypter link requires a password.</source>
-            <translation>MegaCrypter bağlantısı bir şifre gerektirir.</translation>
+            <translation>Bu MegaCrypter bağlantısı için parola gerekiyor.</translation>
         </message>
         <message>
             <source>MegaCrypter connection failed.</source>
-            <translation>MegaCrypter bağlantısı bozuldu.</translation>
+            <translation>MegaCrypter bağlantısı kurulamadı.</translation>
         </message>
         <message>
             <source>Quota reached. Retry at %1.</source>
-            <translation>Kota doldu. Sonraki deneme %1 saatinde.</translation>
+            <translation>Kota doldu. Sonraki deneme zamanı: %1.</translation>
         </message>
         <message>
             <source>Direct MEGA download quota reached. Retry at %1.</source>
-            <translation>MEGA doğrudan indirme kotası doldu. Sonraki deneme %1 saatinde.</translation>
+            <translation>Doğrudan MEGA indirme kotası doldu. Sonraki deneme zamanı: %1.</translation>
         </message>
         <message>
             <source>Too many requests. Retry at %1.</source>
-            <translation>Çok fazla istek. Sonraki deneme %1 saatinde.</translation>
+            <translation>Çok fazla istek var. Sonraki deneme zamanı: %1.</translation>
         </message>
         <message>
             <source>Transfer quota reached. Retry later.</source>
-            <translation>Transfer kvota ulaştı, sonra tekrar dene.</translation>
+            <translation>Aktarım kotası doldu. Daha sonra yeniden deneyin.</translation>
         </message>
         <message>
             <source>MegaCrypter error %1</source>
-            <translation>MegaCrypter hata %1</translation>
+            <translation>MegaCrypter hatası %1</translation>
         </message>
         <message>
             <source>Invalid MegaCrypter response.</source>
-            <translation>Geçersiz MegaCrypter cevabı.</translation>
+            <translation>Geçersiz MegaCrypter yanıtı.</translation>
         </message>
         <message>
             <source>The file failed MEGA integrity verification.</source>
-            <translation>Dosya MEGA bütünlüğü doğrulama başarısız oldu.</translation>
+            <translation>Dosya MEGA’nın bütünlük denetiminden geçemedi.</translation>
         </message>
         <message>
             <source>The file could not be written.</source>
@@ -3350,15 +3350,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>The new order applies only to this session.</source>
-            <translation>Yeni düzenleme sadece bu oturum için geçerlidir.</translation>
+            <translation>Yeni sıralama yalnızca bu oturum için geçerli.</translation>
         </message>
         <message>
             <source>Paused</source>
-            <translation>Durdurma</translation>
+            <translation>Duraklatıldı</translation>
         </message>
         <message>
             <source>Complete</source>
-            <translation>Tam olarak</translation>
+            <translation>Tamamlandı</translation>
         </message>
         <message>
             <source>Failed</source>
@@ -3374,7 +3374,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Held</source>
-            <translation>Tutuldu</translation>
+            <translation>Bekletiliyor</translation>
         </message>
         <message>
             <source>Frozen</source>
@@ -3382,7 +3382,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Priority</source>
-            <translation>Öncülük</translation>
+            <translation>Öncelikli</translation>
         </message>
         <message>
             <source>Private download</source>
@@ -3390,71 +3390,71 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Choose an absolute local file path for the download.</source>
-            <translation>İndirmek için mutlak yerel dosya yolu seçin.</translation>
+            <translation>İndirme için yerel bir dosyanın tam yolunu belirtin.</translation>
         </message>
         <message>
             <source>A transfer already uses that save location.</source>
-            <translation>Bir transfer zaten bu kaydettikleri yeri kullanıyor.</translation>
+            <translation>Bu kayıt konumunu başka bir aktarım kullanıyor.</translation>
         </message>
         <message>
             <source>Import an eligible authorized proxy before requesting SmartProxy.</source>
-            <translation>SmartProxy'i istemekten önce uygun bir yetkili temsilciyi ithal et.</translation>
+            <translation>SmartProxy’yi kullanmadan önce koşulları karşılayan ve kullanma izniniz olan bir vekil sunucuyu içe aktarın.</translation>
         </message>
         <message>
             <source>Could not read the saved private download.</source>
-            <translation>Kaydedilen özel indirmeyi okuyamadım.</translation>
+            <translation>Kayıtlı özel indirme okunamadı.</translation>
         </message>
         <message>
             <source>The queue settings for this download could not be saved.</source>
-            <translation>Bu indirme için kuyruk ayarları kaydedilebilmedi.</translation>
+            <translation>Bu indirmenin kuyruk ayarları kaydedilemedi.</translation>
         </message>
         <message>
             <source>Stopping the active transfer before closing…</source>
-            <translation>Kapayıştan önce aktif transferin durdurulması…</translation>
+            <translation>Kapatmadan önce etkin aktarım durduruluyor…</translation>
         </message>
         <message>
             <source>Queued</source>
-            <translation>Sırada</translation>
+            <translation>Kuyrukta</translation>
         </message>
         <message>
             <source>Waiting for retry</source>
-            <translation>Tekrar denemeyi bekliyorum.</translation>
+            <translation>Yeniden deneme bekleniyor</translation>
         </message>
         <message>
             <source>Running</source>
-            <translation>Koşu</translation>
+            <translation>Çalışıyor</translation>
         </message>
         <message>
             <source>Stopping…</source>
-            <translation>Durmak…</translation>
+            <translation>Durduruluyor…</translation>
         </message>
         <message>
             <source>This download requires an authorized SmartProxy route.</source>
-            <translation>Bu indirme için yetkili SmartProxy yolu gerek.</translation>
+            <translation>Bu indirme için izin verilen bir SmartProxy rotası gerekiyor.</translation>
         </message>
         <message>
             <source>The saved link is missing from the credential vault.</source>
-            <translation>Kaydedilen bağlantı kredi kasasından kayıp.</translation>
+            <translation>Kayıtlı bağlantı kimlik bilgileri deposunda bulunamadı.</translation>
         </message>
         <message>
             <source>The credential vault could not return this link.</source>
-            <translation>İstihbarat kasası bu bağlantıyı geri alamadı.</translation>
+            <translation>Bağlantı kimlik bilgileri deposundan alınamadı.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>Bu özel indirme artık mevcut değil.</translation>
+            <translation>Bu özel indirme artık kullanılamıyor.</translation>
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
-            <translation>MegaDoctor'da %1'ü yenile.</translation>
+            <translation>Devam etmek için MegaDoctor’da %1 hesabını yenileyin.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Kaynak dosyası veya klasör değişti.</translation>
+            <translation>Kaynak dosya veya klasör değişti.</translation>
         </message>
         <message>
             <source>Invalid public file link.</source>
-            <translation>Geçersiz kamu dosyası bağlantısı.</translation>
+            <translation>Herkese açık dosya bağlantısı geçersiz.</translation>
         </message>
         <message>
             <source>The transfer timed out.</source>
@@ -3466,7 +3466,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>The destination already exists or could not be used safely.</source>
-            <translation>Destinasyon zaten var ya da güvenli bir şekilde kullanılamaz.</translation>
+            <translation>Hedef zaten var veya güvenli biçimde kullanılamadı.</translation>
         </message>
         <message>
             <source>Could not save the retry. The original download is still available.</source>
@@ -3478,23 +3478,23 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>No eligible SmartProxy route or proxy credential is available.</source>
-            <translation>Eğitilebilir SmartProxy rota veya vekil kimlik belgesi mevcut değil.</translation>
+            <translation>Uygun bir SmartProxy rotası veya kullanılabilir vekil sunucu kimlik bilgileri yok.</translation>
         </message>
         <message>
             <source>MEGA error %1</source>
-            <translation>MEGA hata %1</translation>
+            <translation>MEGA hatası %1</translation>
         </message>
         <message>
             <source>The transfer could not be started or saved.</source>
-            <translation>Transfer başlatılamadı ya da kaydedilmedi.</translation>
+            <translation>Aktarım başlatılamadı veya kaydedilemedi.</translation>
         </message>
         <message>
             <source>Transfer history could not be opened.</source>
-            <translation>Transfer tarihi açılamadı.</translation>
+            <translation>Aktarım geçmişi açılamadı.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
-            <translation>Başka bir MegaBasterd2 penceresi bu transfer kuyrukunu açıyor.</translation>
+            <translation>Bu aktarım kuyruğu başka bir MegaBasterd2 penceresinde açık.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3506,15 +3506,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Some links could not be copied.</source>
-            <translation>Bazı bağlantılar kopyalanamıyordu.</translation>
+            <translation>Bazı bağlantılar kopyalanamadı.</translation>
         </message>
         <message>
             <source>Download links copied.</source>
-            <translation>İndir linkler kopyalandı.</translation>
+            <translation>İndirme bağlantıları kopyalandı.</translation>
         </message>
         <message>
             <source>Some recent transfers could not be saved to history.</source>
-            <translation>Son zamanlarda yapılan bazı taşımaklar tarihin içine kaydedilmemiştir.</translation>
+            <translation>Son aktarımlardan bazıları geçmişe kaydedilemedi.</translation>
         </message>
         <message>
             <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
@@ -3522,7 +3522,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
-            <translation>İlerleme kaydedilemedi. Yerel depolamayı kontrol edip tekrar deneyin.</translation>
+            <translation>İndirme ilerlemesi kaydedilemedi. Yerel depolamayı kontrol edip yeniden deneyin.</translation>
         </message>
     </context>
     <context>
@@ -3537,7 +3537,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Folders</source>
-            <translation>Dizinler</translation>
+            <translation>Klasörler</translation>
         </message>
         <message>
             <source>Total size</source>
@@ -3545,11 +3545,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Seçilen dosyalar yükleme sırası sınırını aştı.</translation>
+            <translation>Seçili dosyalar yükleme kuyruğunun sınırını aşıyor.</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>İadeye uygun hesaplar yok</translation>
+            <translation>Uygun hesap yok</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
@@ -3557,11 +3557,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Yükle / İptal edildi</translation>
+            <translation>Yükleme iptal edildi.</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>MegaDoctor'daki hesapları kontrol edemedim.</translation>
+            <translation>Boş alan kontrol edilemedi. MegaDoctor’daki hesapları gözden geçirin.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>
@@ -3569,23 +3569,23 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Boş alanı kontrol ediyorum…</translation>
+            <translation>Boş alan kontrol ediliyor…</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
-            <translation>Bu isimli bir dosya zaten yükleme listesinde.</translation>
+            <translation>Yükleme listesinde aynı adda bir dosya zaten var.</translation>
         </message>
         <message>
             <source>The upload list could not be restored. Your saved data has been preserved.</source>
-            <translation>Yükleme listesi geri alınamadı. Kaydedilen veriler korunmuştur.</translation>
+            <translation>Yükleme listesi geri yüklenemedi. Kayıtlı verileriniz korundu.</translation>
         </message>
         <message>
             <source>Changes to the upload list could not be saved.</source>
-            <translation>Yükleme listesindeki değişiklikler kaydedilebilmedi.</translation>
+            <translation>Yükleme listesindeki değişiklikler kaydedilemedi.</translation>
         </message>
         <message>
             <source>Waiting to upload</source>
-            <translation>Yüklenmeyi bekliyor .</translation>
+            <translation>Yüklenmeyi bekliyor</translation>
         </message>
         <message>
             <source>Could not read the MEGA links.</source>
@@ -3603,23 +3603,23 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Dil / Sistem varsayılanı</translation>
+            <translation>Aktarımları durdurmadan arayüz dilini değiştirir.</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Sistem / Işık / Karanlık</translation>
+            <translation>Sistem temasını izleyebilir veya açık ya da koyu modu seçebilirsiniz.</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Sistem tablosunda simgeyi göster / Aktarımlar</translation>
+            <translation>Pencereyi kapattığınızda aktarımlar sistem tepsisinde devam eder.</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Kopyalandığında onay göster / Panoya kopyalandı</translation>
+            <translation>Bir öğe panoya kopyalandığında kısa bir bildirim gösterir.</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
-            <translation>Aktarımlar bittiğinde sistem tepsisinde bildir</translation>
+            <translation>Kuyruktaki işlemler bittiğinde masaüstü bildirimi gösterir.</translation>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
@@ -3627,59 +3627,59 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Yeni indirmeler için geçici klasör / Yazılabilir bir yerel klasör seçin.</translation>
+            <translation>Tamamlanmamış indirmeler burada saklanır. Yeterli boş alanı olan bir yerel disk seçin.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
-            <translation>Dosya seçmemi istemeden klasörlerin tamamını ekle</translation>
+            <translation>Seçim penceresini açmadan klasör bağlantısındaki tüm dosyaları kuyruğa ekler.</translation>
         </message>
         <message>
             <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
-            <translation>Klasörleri her zaman MEGA’dan yeniden yükle</translation>
+            <translation>Kayıtlı kopyayı kullanmak yerine MEGA’dan güncel bir dosya listesi ister.</translation>
         </message>
         <message>
             <source>Join numbered parts once the complete set has downloaded.</source>
-            <translation>İndirilen parçaları otomatik birleştir</translation>
+            <translation>Numaralı parçaların tümü indirildiğinde bunları birleştirir.</translation>
         </message>
         <message>
             <source>Keep the merged file and remove its parts only after verification succeeds.</source>
-            <translation>Doğrulama başarılı olduğunda indirilen parçaları sil</translation>
+            <translation>Birleştirilen dosyayı korur ve parçaları yalnızca doğrulama başarılı olduğunda siler.</translation>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>İptal edildiğinde indirilen blokları sakla / İndirmeler / Sürdür</translation>
+            <translation>İptal ettiğiniz indirmeyi sürdürebilmeniz için indirilen verileri saklar.</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Klipbordaki bağlantıları tespit edin / Bağlantıları ekle</translation>
+            <translation>Kopyalanan metinde desteklenen indirme bağlantılarını arar.</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
-            <translation>Yüklerken resimler ve videolar için küçük resim oluştur</translation>
+            <translation>Yükleme sırasında desteklenen fotoğraf ve videoların önizlemelerini oluşturur.</translation>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Üst verileri TXT olarak yükle / Video üst verileri</translation>
+            <translation>Yüklemeye medya ayrıntılarını içeren bir metin dosyası ekler.</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
-            <translation>SmartProxy etkinleştir</translation>
+            <translation>Yeni indirmelerde varsayılan olarak yapılandırdığınız SmartProxy kurallarını kullanır.</translation>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Önce doğrudan MEGA kotasını kullan / SmartProxy</translation>
+            <translation>SmartProxy’ye geçmeden önce doğrudan MEGA kotanızı kullanır.</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
-            <translation>Aynı önceliğe sahip vekil sunucular arasından rastgele seç</translation>
+            <translation>Aynı sıradaki vekil sunucular arasından rastgele seçim yapar.</translation>
         </message>
         <message>
             <source>Choose a new route after each block downloads successfully.</source>
-            <translation>Her başarılı bloktan sonra döndür</translation>
+            <translation>Her blok başarıyla indirildiğinde yeni bir rota seçer.</translation>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Yenile / SmartProxy</translation>
+            <translation>Kayıtlı SmartProxy kaynaklarını hemen yeniden yükler.</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
@@ -3690,7 +3690,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         <name>mb2::desktop::Streaming</name>
         <message>
             <source>No MEGA or MegaCrypter file links found.</source>
-            <translation>MEGA veya MegaCrypter bağlantısı bulunamadı.</translation>
+            <translation>MEGA veya MegaCrypter dosya bağlantısı bulunamadı.</translation>
         </message>
         <message>
             <source>Check the links and port.</source>
@@ -3706,7 +3706,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Cannot open file link %1.</source>
-            <translation>%1 bağlantısı açılamıyor.</translation>
+            <translation>%1 dosya bağlantısı açılamadı.</translation>
         </message>
         <message>
             <source>Check the names and numbering of the parts.</source>
@@ -3714,18 +3714,18 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Refresh the download account in MegaDoctor.</source>
-            <translation>MegaDoctor indirme hesabını yenileyin.</translation>
+            <translation>MegaDoctor’da indirme hesabını yenileyin.</translation>
         </message>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
-            <translation>Okuma hatası. Bağlantıyı yeniden açın.</translation>
+            <translation>Akış verileri okunamadı. Yeniden denemek için bağlantıyı tekrar açın.</translation>
         </message>
     </context>
     <context>
         <name>QObject</name>
         <message>
             <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
-            <translation>Vekil kimliklerini yükleyemiyorum. Sistem kimliklerini aç ve tekrar dene.</translation>
+            <translation>Vekil sunucu kimlik bilgileri yüklenemedi. Sistemin kimlik bilgileri deposunun kilidini açıp yeniden deneyin.</translation>
         </message>
     </context>
 </TS>

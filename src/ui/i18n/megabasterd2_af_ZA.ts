@@ -17,11 +17,11 @@
         </message>
         <message>
             <source>Downloading %1%</source>
-            <translation>Laai af %1%</translation>
+            <translation>Laai tans af… %1%</translation>
         </message>
         <message>
             <source>Verifying startup…</source>
-            <translation>Toets aanskakeling…</translation>
+            <translation>Gaan tans die opstartproses na…</translation>
         </message>
         <message>
             <source>Version %1 is ready.</source>
@@ -29,7 +29,7 @@
         </message>
         <message>
             <source>Finish pending tasks before restarting.</source>
-            <translation>Voltooi take voor herbegin.</translation>
+            <translation>Voltooi die uitstaande take voordat jy herbegin.</translation>
         </message>
         <message>
             <source>Update failed. Try again or visit GitHub Releases.</source>
@@ -80,7 +80,7 @@
         </message>
         <message>
             <source>Import encrypted file</source>
-            <translation>Geënkripteerde lêer invoer</translation>
+            <translation>Voer ’n geënkripteerde lêer in</translation>
         </message>
         <message>
             <source>The encrypted backup contains only email addresses and passwords.</source>
@@ -107,23 +107,23 @@
         </message>
         <message>
             <source>Clear expired sessions</source>
-            <translation>Verwyder ou sessies</translation>
+            <translation>Verwyder vervalde sessies</translation>
         </message>
         <message>
             <source>Only expired MEGA sessions on this device will be cleared. Accounts, passwords and cached files will be kept.</source>
-            <translation>Net vervalde MEGA-sessies op hierdie toestel word verwyder. Rekeninge, wagwoorde en die kas bly behoue.</translation>
+            <translation>Net vervalde MEGA-sessies op hierdie toestel word verwyder. Rekeninge, wagwoorde en lêers in die kas bly behoue.</translation>
         </message>
         <message>
             <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
-            <translation>Werk spasie, lêers en skakels by met jou MEGA-sessie of die ingevoerde wagwoord.</translation>
+            <translation>Werk die inligting oor bergingsruimte, lêers en skakels by met jou MEGA-sessie of die ingevoerde wagwoord.</translation>
         </message>
         <message>
             <source>Only new or unverified accounts</source>
-            <translation>Slegs nuwe of ongeverifieerde rekeninge</translation>
+            <translation>Slegs nuwe rekeninge of rekeninge wat nog nie nagegaan is nie</translation>
         </message>
         <message>
             <source>Exit if every account was updated and no transfers are pending</source>
-            <translation>Sluit af as alle rekeninge opgedateer is en geen oordragte wag nie</translation>
+            <translation>Sluit af as alle rekeninge bygewerk is en daar geen uitstaande oordragte is nie</translation>
         </message>
         <message>
             <source>Copy report</source>
@@ -142,18 +142,18 @@
         <name>AccountLinksDialog</name>
         <message>
             <source>All files and folders in each selected cloud drive</source>
-            <translation>Alle lêers en vouers in elke gekose wolkskyf</translation>
+            <translation>Alle lêers en vouers op elke gekose wolkskyf</translation>
         </message>
     </context>
     <context>
         <name>AccountList</name>
         <message>
             <source>Remove selected accounts from this device?</source>
-            <translation>Verwyder geselekteerde rekeninge van hierdie toestel?</translation>
+            <translation>Wil jy die gekose rekeninge van hierdie toestel verwyder?</translation>
         </message>
         <message>
             <source>Saved passwords for these accounts will also be removed. Files in MEGA will be kept.</source>
-            <translation>Gestoorde wagwoorde word ook verwyder. Lêers in MEGA bly behoue.</translation>
+            <translation>Die gestoorde wagwoorde vir hierdie rekeninge word ook verwyder. Lêers op MEGA bly behoue.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -177,11 +177,11 @@
         </message>
         <message>
             <source>Selected: %1</source>
-            <translation>Gekies %1</translation>
+            <translation>Gemerk: %1</translation>
         </message>
         <message>
             <source>Free space in selection</source>
-            <translation>Vry in keuse</translation>
+            <translation>Vrye ruimte in die keuse</translation>
         </message>
         <message>
             <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
@@ -189,15 +189,15 @@
         </message>
         <message>
             <source>Sort by free space</source>
-            <translation>Sorteer volgens vrye spasie</translation>
+            <translation>Sorteer volgens vrye ruimte</translation>
         </message>
         <message>
             <source>Include in automatic allocation</source>
-            <translation>Inskryf in outomatiese toekenning</translation>
+            <translation>Sluit by outomatiese toewysing in</translation>
         </message>
         <message>
             <source>Exclude from automatic allocation</source>
-            <translation>Uitskakel uit outomatiese toekenning</translation>
+            <translation>Sluit van outomatiese toewysing uit</translation>
         </message>
         <message>
             <source>Copy email addresses</source>
@@ -205,27 +205,27 @@
         </message>
         <message>
             <source>Remove selected</source>
-            <translation>Verwyder geselekteerde</translation>
+            <translation>Verwyder gekose rekeninge</translation>
         </message>
         <message>
             <source>Free space</source>
-            <translation>Vry ruimte</translation>
+            <translation>Vrye ruimte</translation>
         </message>
         <message>
             <source>Sort by email</source>
-            <translation>Sort deur e-pos</translation>
+            <translation>Sorteer volgens e-posadres</translation>
         </message>
         <message>
             <source>Connection</source>
-            <translation>Verbinding</translation>
+            <translation>Rekeningstatus</translation>
         </message>
         <message>
             <source>Cached</source>
-            <translation>In kas</translation>
+            <translation>In die kas</translation>
         </message>
         <message>
             <source>Showing saved data. File actions connect to MEGA and check the selection first.</source>
-            <translation>Gestoorde data word gewys. Lêeraksies koppel aan MEGA en kontroleer eers die keuse.</translation>
+            <translation>Gestoorde data word gewys. Voordat jy iets met die lêers doen, koppel die toepassing aan MEGA en gaan jou keuse na.</translation>
         </message>
         <message>
             <source>Used space</source>
@@ -241,7 +241,7 @@
         </message>
         <message>
             <source>Busy</source>
-            <translation>Beslote</translation>
+            <translation>Besig</translation>
         </message>
         <message>
             <source>Signed in</source>
@@ -257,7 +257,7 @@
         </message>
         <message>
             <source>Hide password</source>
-            <translation>Verberg wagwoord</translation>
+            <translation>Versteek wagwoord</translation>
         </message>
         <message>
             <source>Total free space</source>
@@ -272,11 +272,11 @@
         </message>
         <message>
             <source>Pause</source>
-            <translation>Onderbreek</translation>
+            <translation>Onderbreek tydelik</translation>
         </message>
         <message>
             <source>Choose files to upload</source>
-            <translation>Laai lêers op</translation>
+            <translation>Kies lêers om op te laai</translation>
         </message>
         <message>
             <source>Copy public links</source>
@@ -292,15 +292,15 @@
         </message>
         <message>
             <source>Create public link</source>
-            <translation>Skep 'n openbare skakel</translation>
+            <translation>Skep ’n openbare skakel</translation>
         </message>
         <message>
             <source>Revoke public links</source>
-            <translation>Verwyder openbare skakels</translation>
+            <translation>Trek openbare skakels terug</translation>
         </message>
         <message>
             <source>Revoke public link</source>
-            <translation>Verwyder openbare skakel</translation>
+            <translation>Trek openbare skakel terug</translation>
         </message>
         <message>
             <source>Select visible items</source>
@@ -308,7 +308,7 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Maak keuse skoon</translation>
+            <translation>Ontkies alles</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -316,7 +316,7 @@
         </message>
         <message>
             <source>Copy name</source>
-            <translation>Kopie-naam</translation>
+            <translation>Kopieer naam</translation>
         </message>
         <message>
             <source>Copy path</source>
@@ -324,7 +324,7 @@
         </message>
         <message>
             <source>Create folder</source>
-            <translation>Skep gids</translation>
+            <translation>Skep vouer</translation>
         </message>
         <message>
             <source>New name</source>
@@ -332,7 +332,7 @@
         </message>
         <message>
             <source>Folder name</source>
-            <translation>Gids naam</translation>
+            <translation>Vouernaam</translation>
         </message>
         <message>
             <source>Create</source>
@@ -340,7 +340,7 @@
         </message>
         <message>
             <source>Remove this account from the list?</source>
-            <translation>Verwyder hierdie rekening uit die lys?</translation>
+            <translation>Wil jy hierdie rekening van die lys verwyder?</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -348,7 +348,7 @@
         </message>
         <message>
             <source>Upload folder</source>
-            <translation>Laai die gids op</translation>
+            <translation>Laai vouer op</translation>
         </message>
         <message>
             <source>Import MEGA links</source>
@@ -356,11 +356,11 @@
         </message>
         <message>
             <source>Paste one MEGA file or folder link per line.</source>
-            <translation>Plak een MEGA-lêer- of vouerskakel per reël.</translation>
+            <translation>Plak een skakel na ’n MEGA-lêer of -vouer per reël.</translation>
         </message>
         <message>
             <source>Check links</source>
-            <translation>Kontroleer skakels</translation>
+            <translation>Gaan skakels na</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -380,11 +380,11 @@
         </message>
         <message>
             <source>Create public links after upload</source>
-            <translation>Skep openbare skakels na die oplaai</translation>
+            <translation>Skep openbare skakels ná die oplaai</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Enigiemand met 'n skakel kan toegang tot die ooreenstemmende lêer of gids kry.</translation>
+            <translation>Enigiemand met die skakel kry toegang tot die betrokke lêer of vouer.</translation>
         </message>
         <message>
             <source>Saved on this device</source>
@@ -392,11 +392,11 @@
         </message>
         <message>
             <source>This session only</source>
-            <translation>Hierdie sessie net</translation>
+            <translation>Net vir hierdie sessie</translation>
         </message>
         <message>
             <source>Email address</source>
-            <translation>E-pos adres</translation>
+            <translation>E-posadres</translation>
         </message>
         <message>
             <source>Password</source>
@@ -404,7 +404,7 @@
         </message>
         <message>
             <source>Verification code</source>
-            <translation>Verifikasie-kode</translation>
+            <translation>Verifikasiekode</translation>
         </message>
         <message>
             <source>Sign in</source>
@@ -412,7 +412,7 @@
         </message>
         <message>
             <source>Restore saved session</source>
-            <translation>Herstel sessie</translation>
+            <translation>Herstel gestoorde sessie</translation>
         </message>
         <message>
             <source>Remove account from this device</source>
@@ -432,7 +432,7 @@
         </message>
         <message>
             <source>Up</source>
-            <translation>OP</translation>
+            <translation>Een vlak op</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -448,11 +448,11 @@
         </message>
         <message>
             <source>Select folder</source>
-            <translation>Kies gids</translation>
+            <translation>Kies vouer</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Drop lêers en vouers hier.</translation>
+            <translation>Sleep lêers en vouers hierheen.</translation>
         </message>
         <message>
             <source>Destination</source>
@@ -460,11 +460,11 @@
         </message>
         <message>
             <source>Automatically selects an account with enough free space for each upload.</source>
-            <translation>Kies vir elke oplaai ’n rekening met genoeg ruimte.</translation>
+            <translation>Die toepassing kies vir elke oplaai ’n rekening met genoeg ruimte.</translation>
         </message>
         <message>
             <source>Select an account</source>
-            <translation>Kies 'n rekening</translation>
+            <translation>Kies ’n rekening</translation>
         </message>
         <message>
             <source>Manage account</source>
@@ -476,31 +476,31 @@
         </message>
         <message>
             <source>Remote folder (optional)</source>
-            <translation>Teikengids (opsioneel)</translation>
+            <translation>Vouer op die bediener (opsioneel)</translation>
         </message>
         <message>
             <source>Batch folder (optional)</source>
-            <translation>Gids vir die groep (opsioneel)</translation>
+            <translation>Vouer vir die groep (opsioneel)</translation>
         </message>
         <message>
             <source>Missing folders will be created. Start with / to use the cloud root.</source>
-            <translation>Ontbrekende gidse word geskep. Begin met / om by die wortel van die rekening te begin.</translation>
+            <translation>Ontbrekende vouers word geskep. Begin met / om die hoofvouer van die rekening te gebruik.</translation>
         </message>
         <message>
             <source>Enter a valid folder path, such as /Photos/2026.</source>
-            <translation>Voer ’n geldige gidspad in, soos /Fotos/2026.</translation>
+            <translation>Voer ’n geldige vouerpad in, soos /Fotos/2026.</translation>
         </message>
         <message>
             <source>Split folder</source>
-            <translation>Verdeel gids</translation>
+            <translation>Verdeel vouer</translation>
         </message>
         <message>
             <source>Create a separate transfer for each top-level file and folder.</source>
-            <translation>Skep 'n aparte oordrag vir elke top-vlak lêer en gids.</translation>
+            <translation>Skep ’n aparte oordrag vir elke lêer en vouer op die boonste vlak.</translation>
         </message>
         <message>
             <source>Split file</source>
-            <translation>Split lêer</translation>
+            <translation>Verdeel lêer</translation>
         </message>
         <message>
             <source>Keep all items in one account</source>
@@ -520,7 +520,7 @@
         </message>
         <message>
             <source>Import</source>
-            <translation>Invoer</translation>
+            <translation>Voer in</translation>
         </message>
         <message>
             <source>Save or renew the session on this device</source>
@@ -536,7 +536,7 @@
         </message>
         <message>
             <source>Upload folder…</source>
-            <translation>Laai die gids op...</translation>
+            <translation>Laai vouer op…</translation>
         </message>
         <message>
             <source>Upload files…</source>
@@ -544,7 +544,7 @@
         </message>
         <message>
             <source>Upload progress</source>
-            <translation>Laai op</translation>
+            <translation>Vordering van die oplaai</translation>
         </message>
         <message>
             <source>Files in %1</source>
@@ -552,7 +552,7 @@
         </message>
         <message>
             <source>Unavailable link</source>
-            <translation>Nie beskikbaar nie</translation>
+            <translation>Skakel nie beskikbaar nie</translation>
         </message>
         <message>
             <source>Open</source>
@@ -560,7 +560,7 @@
         </message>
         <message>
             <source>Open %1</source>
-            <translation>Maak oop %1</translation>
+            <translation>Maak %1 oop</translation>
         </message>
         <message>
             <source>More actions</source>
@@ -568,7 +568,7 @@
         </message>
         <message>
             <source>This folder is empty.</source>
-            <translation>Hierdie gids is leeg.</translation>
+            <translation>Hierdie vouer is leeg.</translation>
         </message>
         <message>
             <source>Load more</source>
@@ -579,45 +579,45 @@
         <name>DoctorNodeDialog</name>
         <message>
             <source>This selection is no longer available. Refresh the account.</source>
-            <translation>Hierdie keuse is nie meer beskikbaar nie.</translation>
+            <translation>Hierdie keuse is nie meer beskikbaar nie. Verfris die rekening.</translation>
         </message>
         <message>
             <source>Destination account</source>
-            <translation>Bestemmingrekening</translation>
+            <translation>Teikenrekening</translation>
         </message>
         <message>
             <source>Destination folder</source>
-            <translation>Bestemming gids</translation>
+            <translation>Teikenvouer</translation>
         </message>
         <message>
             <source>The originals will be moved to the Rubbish Bin after the copies are verified.</source>
-            <translation>Die oorspronklike sal na die vullisbak verskuif word nadat die kopieë geverifieer is.</translation>
+            <translation>Die oorspronklike items word na die asblik geskuif nadat die kopieë geverifieer is.</translation>
         </message>
         <message>
             <source>Move</source>
-            <translation>Beweeg</translation>
+            <translation>Skuif</translation>
         </message>
     </context>
     <context>
         <name>CommonActions</name>
         <message>
             <source>Save</source>
-            <translation>Bespaar</translation>
+            <translation>Stoor</translation>
         </message>
     </context>
     <context>
         <name>DoctorTree</name>
         <message>
             <source>Open folder</source>
-            <translation>Oop gids</translation>
+            <translation>Maak vouer oop</translation>
         </message>
         <message>
             <source>Copy to…</source>
-            <translation>Kopie vir...</translation>
+            <translation>Kopieer na…</translation>
         </message>
         <message>
             <source>Move to…</source>
-            <translation>Verhuis na...</translation>
+            <translation>Skuif na…</translation>
         </message>
         <message>
             <source>Copy paths</source>
@@ -629,11 +629,11 @@
         </message>
         <message>
             <source>Copy node ID</source>
-            <translation>Kopieer node ID</translation>
+            <translation>Kopieer nodus-ID</translation>
         </message>
         <message>
             <source>Copy public link ID</source>
-            <translation>Kopieer openbare skakel ID</translation>
+            <translation>Kopieer die openbare skakel se ID</translation>
         </message>
         <message>
             <source>Manage account</source>
@@ -641,11 +641,11 @@
         </message>
         <message>
             <source>Permanently delete all files in the cloud drive and the Rubbish Bin?</source>
-            <translation>Permanent verwyder al die lêers in die wolk ry en die vullisbak?</translation>
+            <translation>Wil jy alle lêers op die wolkskyf en in die asblik permanent uitvee?</translation>
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Dit kan nie ongedaan gemaak word nie. Bevestig permanente verwydering.</translation>
+            <translation>Dit kan nie ongedaan gemaak word nie. Bevestig dat jy die lêers permanent wil uitvee.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -653,7 +653,7 @@
         </message>
         <message>
             <source>Permanently delete</source>
-            <translation>Permanent verwyder</translation>
+            <translation>Vee permanent uit</translation>
         </message>
         <message>
             <source>Copy all public links</source>
@@ -669,46 +669,46 @@
         </message>
         <message>
             <source>Show in folder</source>
-            <translation>Wys in die gids</translation>
+            <translation>Wys in vouer</translation>
         </message>
         <message>
             <source>Delete</source>
-            <translation>Verwyder</translation>
+            <translation>Vee uit</translation>
         </message>
         <message>
             <source>Expand all</source>
-            <translation>Uitbreiding van alle</translation>
+            <translation>Vou alles uit</translation>
         </message>
         <message>
             <source>Collapse all</source>
-            <translation>Kollapse almal</translation>
+            <translation>Vou alles in</translation>
         </message>
         <message>
             <source>Refresh account</source>
-            <translation>Vernuwing rekening</translation>
+            <translation>Verfris rekening</translation>
         </message>
         <message>
             <source>Account actions</source>
-            <translation>Aksies van rekeninge</translation>
+            <translation>Rekeningaksies</translation>
         </message>
         <message>
             <source>Loading…</source>
-            <translation>Laai ...</translation>
+            <translation>Laai tans…</translation>
         </message>
         <message>
             <source>Could not read the saved contents.</source>
-            <translation>Ek kon nie die gestoorde inhoud lees nie.</translation>
+            <translation>Kon nie die gestoorde inhoud lees nie.</translation>
         </message>
         <message>
             <source>No saved files or folders</source>
-            <translation>Geen gestoor lêers of dopgehou</translation>
+            <translation>Geen gestoorde lêers of vouers nie</translation>
         </message>
     </context>
     <context>
         <name>DownloadOptions</name>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>Gebruik SmartProxy vir hierdie aflaai</translation>
+            <translation>Gebruik SmartProxy vir hierdie aflaaie</translation>
         </message>
         <message>
             <source>Use SmartProxy for file data only.</source>
@@ -766,15 +766,15 @@
         </message>
         <message>
             <source>Output folder</source>
-            <translation>Uitvoer gids</translation>
+            <translation>Uitvoervouer</translation>
         </message>
         <message>
             <source>File tools</source>
-            <translation>Lêer gereedskap</translation>
+            <translation>Lêernutsgoed</translation>
         </message>
         <message>
             <source>Split files</source>
-            <translation>Split lêers</translation>
+            <translation>Verdeel lêers</translation>
         </message>
         <message>
             <source>Merge parts</source>
@@ -782,7 +782,7 @@
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Vee die dele en die .sha1-lêer ná verifikasie uit</translation>
+            <translation>Vee die dele en die .sha1-lêer uit nadat die saamgevoegde lêer geverifieer is</translation>
         </message>
         <message>
             <source>Start</source>
@@ -793,39 +793,39 @@
         <name>ImportAccountsDialog</name>
         <message>
             <source>Choose the MegaDoctor folder</source>
-            <translation>Kies die MegaDoctor-map</translation>
+            <translation>Kies die MegaDoctor-vouer</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Invoerrekeninge</translation>
+            <translation>Voer rekeninge in</translation>
         </message>
         <message>
             <source>Import accounts and cache from MegaDoctor</source>
-            <translation>Invoer rekeninge en cache van MegaDoctor</translation>
+            <translation>Voer rekeninge en kasdata uit MegaDoctor in</translation>
         </message>
         <message>
             <source>Paste accounts</source>
-            <translation>Pas rekeninge</translation>
+            <translation>Plak rekeninge</translation>
         </message>
         <message>
             <source>Import from MegaDoctor</source>
-            <translation>Invoer van MegaDoctor</translation>
+            <translation>Voer uit MegaDoctor in</translation>
         </message>
         <message>
             <source>Select the .megadoctor folder. Accounts and cached data will be stored encrypted on this device. Existing accounts will be skipped.</source>
-            <translation>Kies die .megadoctor gids. Rekeninge en geheue data sal gestoor word geïnkripteer op hierdie toestel. Bestaande rekeninge sal oorgeslaan word.</translation>
+            <translation>Kies die .megadoctor-vouer. Rekeninge en kasdata word geënkripteer en op hierdie toestel gestoor. Bestaande rekeninge word oorgeslaan.</translation>
         </message>
         <message>
             <source>Choose folder…</source>
-            <translation>Kies die gids...</translation>
+            <translation>Kies ’n vouer…</translation>
         </message>
         <message>
             <source>One account per line</source>
-            <translation>Een rekening per lyn</translation>
+            <translation>Een rekening per reël</translation>
         </message>
         <message>
             <source>Paste a list of existing accounts</source>
-            <translation>Pas 'n lys van bestaande rekeninge</translation>
+            <translation>Plak ’n lys bestaande rekeninge</translation>
         </message>
         <message>
             <source>Remember passwords for new accounts</source>
@@ -833,7 +833,7 @@
         </message>
         <message>
             <source>Remember passwords in the system credential store</source>
-            <translation>Onthou wagwoorde in die stelsel geloofsbriewe winkel</translation>
+            <translation>Stoor wagwoorde in die stelsel se wagwoordkluis</translation>
         </message>
         <message>
             <source>Update local passwords</source>
@@ -849,18 +849,18 @@
         </message>
         <message>
             <source>Apply</source>
-            <translation>Aansoek</translation>
+            <translation>Pas toe</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>Invoer</translation>
+            <translation>Voer in</translation>
         </message>
     </context>
     <context>
         <name>LinkConfirmation</name>
         <message>
             <source>Revoke public links</source>
-            <translation>Verwyder openbare skakels</translation>
+            <translation>Trek openbare skakels terug</translation>
         </message>
         <message>
             <source>Create public links</source>
@@ -872,11 +872,11 @@
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Enigiemand met 'n skakel kan toegang tot die ooreenstemmende lêer of gids kry.</translation>
+            <translation>Enigiemand met die skakel kry toegang tot die betrokke lêer of vouer.</translation>
         </message>
         <message>
             <source>Public links will include the decryption keys.</source>
-            <translation>Openbare skakels sal die dekodeer sleutels insluit.</translation>
+            <translation>Die openbare skakels sal die sleutels vir dekripsie bevat.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -884,7 +884,7 @@
         </message>
         <message>
             <source>Revoke link</source>
-            <translation>Verwyderingskakel</translation>
+            <translation>Trek skakel terug</translation>
         </message>
         <message>
             <source>Create and copy</source>
@@ -899,19 +899,19 @@
         </message>
         <message>
             <source>This action will send the address and mailbox password to the email provider.</source>
-            <translation>Hierdie aksie sal die adres en wagwoord van die posbus na die e-posverskaffer stuur.</translation>
+            <translation>Jou e-posadres en posbuswagwoord sal aan die e-posverskaffer gestuur word.</translation>
         </message>
         <message>
             <source>Mailbox password</source>
-            <translation>Wagwoord posbus</translation>
+            <translation>Posbuswagwoord</translation>
         </message>
         <message>
             <source>Use saved password</source>
-            <translation>Gebruik gestoor wagwoord</translation>
+            <translation>Gebruik gestoorde wagwoord</translation>
         </message>
         <message>
             <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
-            <translation>Gebruik die gestoor wagwoord slegs as hierdie adres en wagwoord ook in jou posbus behoort.</translation>
+            <translation>Gebruik die gestoorde wagwoord net as jy met dieselfde e-posadres en wagwoord by jou posbus aanmeld.</translation>
         </message>
         <message>
             <source>No messages</source>
@@ -927,7 +927,7 @@
         </message>
         <message>
             <source>Previous</source>
-            <translation>Vroeër</translation>
+            <translation>Vorige</translation>
         </message>
         <message>
             <source>Next</source>
@@ -939,7 +939,7 @@
         </message>
         <message>
             <source>Back to inbox</source>
-            <translation>Terug na posbus</translation>
+            <translation>Terug na die inkassie</translation>
         </message>
         <message>
             <source>Close</source>
@@ -947,7 +947,7 @@
         </message>
         <message>
             <source>Open inbox</source>
-            <translation>Oop posbus</translation>
+            <translation>Maak inkassie oop</translation>
         </message>
     </context>
     <context>
@@ -990,11 +990,11 @@
         </message>
         <message>
             <source>When account checks finish</source>
-            <translation>Na rekeningkontrole</translation>
+            <translation>Wanneer die rekeningkontrole klaar is</translation>
         </message>
         <message>
             <source>When a file search finishes</source>
-            <translation>Na ’n lêersoektog</translation>
+            <translation>Wanneer ’n lêersoektog klaar is</translation>
         </message>
         <message>
             <source>Saved</source>
@@ -1021,7 +1021,7 @@
         </message>
         <message>
             <source>Keep this key private. It disappears after 30 seconds.</source>
-            <translation>Hou die sleutel geheim. Dit verdwyn ná 30 sekondes.</translation>
+            <translation>Hou hierdie sleutel geheim. Dit word ná 30 sekondes versteek.</translation>
         </message>
         <message>
             <source>Download personal data</source>
@@ -1029,11 +1029,11 @@
         </message>
         <message>
             <source>Open in system browser</source>
-            <translation>Open in stelselblaaier</translation>
+            <translation>Maak in die stelselblaaier oop</translation>
         </message>
         <message>
             <source>Only accounts and cache are imported. Queues and settings are skipped.</source>
-            <translation>Slegs rekeninge en kas word ingevoer. Toue en instellings word oorgeslaan.</translation>
+            <translation>Slegs rekeninge en kasdata word ingevoer. Waglyste en instellings word oorgeslaan.</translation>
         </message>
         <message>
             <source>Remove all local accounts</source>
@@ -1045,11 +1045,11 @@
         </message>
         <message>
             <source>The app will close and remove local accounts, sessions and cache.</source>
-            <translation>Die toepassing sluit en verwyder plaaslike rekeninge, sessies en kas.</translation>
+            <translation>Die toepassing sal sluit en die plaaslike rekeninge, sessies en kasdata verwyder.</translation>
         </message>
         <message>
             <source>History, settings and proxies will also be deleted.</source>
-            <translation>Geskiedenis, instellings en gevolmagtigdes word ook verwyder.</translation>
+            <translation>Die geskiedenis, instellings en instaanbedieners sal ook uitgevee word.</translation>
         </message>
         <message>
             <source>Type MegaBasterd2 to confirm.</source>
@@ -1087,15 +1087,15 @@
         </message>
         <message>
             <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
-            <translation>Wanneer jy 'n rekening gebruik, kan gemagtigde werwe jou MEGA-sessie en kwota gebruik.</translation>
+            <translation>Wanneer jy ’n rekening gebruik, kan gemagtigde webwerwe jou MEGA-sessie en kwota gebruik.</translation>
         </message>
         <message>
             <source>Delete from MEGA</source>
-            <translation>Verwyder uit MEGA</translation>
+            <translation>Vee uit op MEGA</translation>
         </message>
         <message>
             <source>Deleted from MEGA</source>
-            <translation>Uit MEGA verwyder</translation>
+            <translation>Op MEGA uitgevee</translation>
         </message>
         <message>
             <source>This will delete the folder and all its contents.</source>
@@ -1103,11 +1103,11 @@
         </message>
         <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
-            <translation>Geënkripteerde profiel met rekeninge, wagwoorde, instaanbedieners, rye, geskiedenis en outomatisering. Geen lêers nie. Die toepassing sal herbegin.</translation>
+            <translation>Die geënkripteerde profiel bevat rekeninge, wagwoorde, instaanbedieners, waglyste, geskiedenis en outomatisering. Lêers word nie ingesluit nie. Die toepassing sal herbegin.</translation>
         </message>
         <message>
             <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
-            <translation>Herstel net vertroude rugsteune. Die profiel word vervang, instaanbedieners saamgevoeg en die toepassing herbegin. Herstelde opdragte kan loop.</translation>
+            <translation>Herstel net rugsteunkopieë wat jy vertrou. Die profiel word vervang, die instaanbedienerlyste word saamgevoeg en die toepassing herbegin. Herstelde opdragte kan uitgevoer word.</translation>
         </message>
         <message>
             <source>Load translation</source>
@@ -1135,31 +1135,31 @@
         </message>
         <message>
             <source>Applied. Active transfers keep their route.</source>
-            <translation>Instellings toegepas. Aktiewe oordragte hou hulle huidige verbinding.</translation>
+            <translation>Instellings toegepas. Aktiewe oordragte behou hul huidige roete.</translation>
         </message>
         <message>
             <source>Check the profile, credentials and credential store.</source>
-            <translation>Kyk na die profiel, geloofsbriewe en geloofsbrief winkel.</translation>
+            <translation>Gaan die profiel, aanmeldbesonderhede en wagwoordkluis na.</translation>
         </message>
         <message>
             <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
-            <translation>Hierdie webwerf sal die sessie-identifiseerder (SID) van enige MEGA-rekening ontvang wat jy kies vir aflaai of streaming. Dit kan jou sessie en kwota gebruik. Laat net 'n webwerf toe waarop jy vertrou. Die vergunning duur tot herroeping. Die herroeping van toestemming kan nie 'n reeds gestuurde SID ongeldig maak nie.</translation>
+            <translation>Hierdie webwerf ontvang die sessie-ID (SID) van enige MEGA-rekening wat jy kies om lêers af te laai of te stroom. Dit kan jou sessie en kwota gebruik. Gee slegs toestemming aan webwerwe wat jy vertrou. Die toestemming bly geldig totdat jy dit terugtrek. As jy dit terugtrek, kan jy nie ’n SID wat reeds gestuur is, terugkry nie.</translation>
         </message>
         <message>
             <source>Authorize SID</source>
-            <translation>Magtig SID</translation>
+            <translation>Laat toe dat die SID gestuur word</translation>
         </message>
         <message>
             <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
-            <translation>Gebruik vir aflaai en streaming van MEGA en gemagtigde MegaCrypter domeine.</translation>
+            <translation>Word gebruik om lêers van MEGA en gemagtigde MegaCrypter-domeine af te laai en te stroom.</translation>
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Maak keuse skoon</translation>
+            <translation>Ontkies alles</translation>
         </message>
         <message>
             <source>Select completed transfers in the loaded history</source>
-            <translation>Kies voltooi oordragte in die gelaai geskiedenis</translation>
+            <translation>Kies voltooide oordragte in die gelaaide geskiedenis</translation>
         </message>
         <message>
             <source>Copy</source>
@@ -1171,11 +1171,11 @@
         </message>
         <message>
             <source>Re-enter the password to edit</source>
-            <translation>Gee die wagwoord weer om die profiel te wysig</translation>
+            <translation>Voer die wagwoord weer in om die profiel te bewerk</translation>
         </message>
         <message>
             <source>Testing proxy…</source>
-            <translation>Toets tans instaanbediener...</translation>
+            <translation>Toets tans die instaanbediener…</translation>
         </message>
         <message>
             <source>General proxy</source>
@@ -1195,11 +1195,11 @@
         </message>
         <message>
             <source>GitHub, mail.tm, proxy feeds and other services</source>
-            <translation>GitHub, mail.tm, proxy-lyste en ander dienste</translation>
+            <translation>GitHub, mail.tm, instaanbedienerlyste en ander dienste</translation>
         </message>
         <message>
             <source>Apply</source>
-            <translation>Aansoek</translation>
+            <translation>Pas toe</translation>
         </message>
         <message>
             <source>New</source>
@@ -1235,19 +1235,19 @@
         </message>
         <message>
             <source>Saved. Apply to switch profiles.</source>
-            <translation>Profiel gestoor. Klik op Aansoek om profiele te skakel.</translation>
+            <translation>Profiel gestoor. Klik op “Pas toe” om van profiel te verander.</translation>
         </message>
         <message>
             <source>SmartProxy takes priority for download and streaming data when enabled.</source>
-            <translation>Wanneer ingeskakel, neem SmartProxy prioriteit vir aflaai en streaming.</translation>
+            <translation>As SmartProxy aangeskakel is, kry dit voorkeur vir aflaai- en stroomdata.</translation>
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Toestemmings / MegaCrypter (SID)</translation>
+            <translation>Toestemmings vir MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Aflaai en stroom gebruik slegs die geselekteerde rekening vir MEGA en gemagtigde domeine. Ander MegaCrypter-skakels bly anoniem.</translation>
+            <translation>Die gekose rekening word net gebruik wanneer jy lêers van MEGA en gemagtigde domeine aflaai of stroom. Ander MegaCrypter-skakels word sonder ’n rekening gebruik.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1255,15 +1255,15 @@
         </message>
         <message>
             <source>Could not save this permission.</source>
-            <translation>Ek kon hierdie toestemming nie spaar nie.</translation>
+            <translation>Kon nie hierdie toestemming stoor nie.</translation>
         </message>
         <message>
             <source>Revoke</source>
-            <translation>Herroep</translation>
+            <translation>Trek terug</translation>
         </message>
         <message>
             <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
-            <translation>Lê teks wat MEGA of MegaCrypter skakels bevat. Elke video kry 'n speler skakel. Nommerde .part-lêers word outomaties aangesluit.</translation>
+            <translation>Plak teks met MEGA- of MegaCrypter-skakels. Elke video kry ’n afspeelskakel. Genommerde .part-lêers word outomaties saamgevoeg.</translation>
         </message>
         <message>
             <source>Port</source>
@@ -1275,7 +1275,7 @@
         </message>
         <message>
             <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (Net anoniem)</translation>
+            <translation>SmartProxy (slegs sonder ’n rekening)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1315,7 +1315,7 @@
         </message>
         <message>
             <source>New transfers wait in the queue until you unfreeze them.</source>
-            <translation>Nuwe oordragte wag totdat jy hulle ontvries.</translation>
+            <translation>Nuwe oordragte bly op die waglys totdat jy hulle ontvries.</translation>
         </message>
         <message>
             <source>Open DLC</source>
@@ -1323,7 +1323,7 @@
         </message>
         <message>
             <source>Send only the DLC identifier to JDownloader to get the key? You can review the links before adding them.</source>
-            <translation>Stuur slegs die DLC-identifiseerder aan JDownloader om die sleutel te kry? Jy kan die skakels nagaan voordat jy hulle byvoeg.</translation>
+            <translation>Wil jy net die DLC-identifiseerder aan JDownloader stuur om die sleutel te kry? Jy kan die skakels nagaan voordat jy hulle byvoeg.</translation>
         </message>
         <message>
             <source>The DLC service did not return a key. Try again later.</source>
@@ -1347,7 +1347,7 @@
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>Gebruik 0 vir onbeperkte spoed. Aktiewe oordrag deel elke limiet.</translation>
+            <translation>Gebruik 0 vir onbeperkte spoed. Aktiewe oordragte deel elke limiet.</translation>
         </message>
         <message>
             <source>1 link</source>
@@ -1355,11 +1355,11 @@
         </message>
         <message>
             <source>%1 links</source>
-            <translation>%1 verbindings</translation>
+            <translation>%1 skakels</translation>
         </message>
         <message>
             <source>Paste MEGA or MegaCrypter links, or text containing them</source>
-            <translation>Kleef skakels of teks wat MEGA of MegaCrypter skakels bevat</translation>
+            <translation>Plak skakels of teks met MEGA- of MegaCrypter-skakels</translation>
         </message>
         <message>
             <source>Add</source>
@@ -1367,11 +1367,11 @@
         </message>
         <message>
             <source>Reading…</source>
-            <translation>Ek lees…</translation>
+            <translation>Lees tans…</translation>
         </message>
         <message>
             <source>Choose download folder</source>
-            <translation>Kies die aflaai gids</translation>
+            <translation>Kies aflaaivouer</translation>
         </message>
         <message>
             <source>MEGA download account</source>
@@ -1399,15 +1399,15 @@
         </message>
         <message>
             <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Gestoorde aflaaiskakels en onvoltooide blokke sal verwyder word. Lopende oordragte en voltooide lêers bly behoue.</translation>
+            <translation>Gestoorde aflaaiskakels en blokke van onvoltooide aflaaie sal verwyder word. Lopende oordragte en voltooide lêers bly behoue.</translation>
         </message>
         <message>
             <source>Download folder</source>
-            <translation>Aflaai gids</translation>
+            <translation>Aflaaivouer</translation>
         </message>
         <message>
             <source>Choose a writable local folder.</source>
-            <translation>Kies 'n skryfbare plaaslike gids.</translation>
+            <translation>Kies ’n plaaslike vouer waarin jy kan skryf.</translation>
         </message>
         <message>
             <source>Change…</source>
@@ -1415,7 +1415,7 @@
         </message>
         <message>
             <source>Simultaneous downloads</source>
-            <translation>gelyktydige aflaaie</translation>
+            <translation>Gelyktydige aflaaie</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1423,7 +1423,7 @@
         </message>
         <message>
             <source>Export settings</source>
-            <translation>Uitvoerinstellings</translation>
+            <translation>Voer instellings uit</translation>
         </message>
         <message>
             <source>Closing…</source>
@@ -1431,19 +1431,19 @@
         </message>
         <message>
             <source>Exit MegaBasterd2?</source>
-            <translation>Sluit MegaBasterd2 af?</translation>
+            <translation>Wil jy MegaBasterd2 afsluit?</translation>
         </message>
         <message>
             <source>Some transfers could not be saved. Exit anyway?</source>
-            <translation>Sommige oordragte kon nie gestoor word nie. Wil jy tog afsluit?</translation>
+            <translation>Sommige oordragte kon nie gestoor word nie. Wil jy steeds afsluit?</translation>
         </message>
         <message>
             <source>Import settings</source>
-            <translation>Invoerinstellings</translation>
+            <translation>Voer instellings in</translation>
         </message>
         <message>
             <source>MegaBasterd2 settings (*.json)</source>
-            <translation>MegaBasterd2 / Instellings (*.json)</translation>
+            <translation>MegaBasterd2-instellings (*.json)</translation>
         </message>
         <message>
             <source>Settings imported.</source>
@@ -1455,7 +1455,7 @@
         </message>
         <message>
             <source>Could not read or write these settings.</source>
-            <translation>Ek kon nie hierdie instellings lees of skryf nie.</translation>
+            <translation>Kon nie hierdie instellings lees of stoor nie.</translation>
         </message>
         <message>
             <source>Choose a folder for these downloads</source>
@@ -1471,15 +1471,15 @@
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
-            <translation>Monitor 'n vouer vir TXT-lêers met aflaaiskakels</translation>
+            <translation>Monitor ’n vouer vir TXT-lêers met aflaaiskakels</translation>
         </message>
         <message>
             <source>Check every (seconds)</source>
-            <translation>Kontroleer elke (sekondes)</translation>
+            <translation>Kontrole-interval (sekondes)</translation>
         </message>
         <message>
             <source>After queuing all links, TXT files move to the processed subfolder.</source>
-            <translation>Nadat alle skakels in die tou is, skuif die TXT-lêers na die subvouer processed.</translation>
+            <translation>Sodra al die skakels op die waglys is, word die TXT-lêers na die subvouer processed geskuif.</translation>
         </message>
         <message>
             <source>Could not process %1</source>
@@ -1487,7 +1487,7 @@
         </message>
         <message>
             <source>Choose a writable folder outside the download folder.</source>
-            <translation>Kies 'n skryfbare vouer buite die aflaaivouer.</translation>
+            <translation>Kies ’n vouer buite die aflaaivouer waarin jy kan skryf.</translation>
         </message>
         <message>
             <source>Reconnect stalled downloads</source>
@@ -1503,11 +1503,11 @@
         </message>
         <message>
             <source>Detect links on the clipboard</source>
-            <translation>Identifiseer skakels op die clipboard</translation>
+            <translation>Bespeur skakels op die knipbord</translation>
         </message>
         <message>
             <source>Dismiss</source>
-            <translation>Onttrekking</translation>
+            <translation>Ignoreer</translation>
         </message>
         <message>
             <source>Insert links</source>
@@ -1519,15 +1519,15 @@
         </message>
         <message>
             <source>MegaCrypter password</source>
-            <translation>MegaCrypter wagwoord</translation>
+            <translation>MegaCrypter-wagwoord</translation>
         </message>
         <message>
             <source>Incorrect password. Try again.</source>
-            <translation>Verkeerde wagwoord.</translation>
+            <translation>Verkeerde wagwoord. Probeer weer.</translation>
         </message>
         <message>
             <source>Link password</source>
-            <translation>Link wagwoord</translation>
+            <translation>Wagwoord vir die skakel</translation>
         </message>
         <message>
             <source>Later</source>
@@ -1543,11 +1543,11 @@
         </message>
         <message>
             <source>Resume downloads</source>
-            <translation>Aflaaie / Hervat</translation>
+            <translation>Hervat aflaaie</translation>
         </message>
         <message>
             <source>Pause downloads</source>
-            <translation>Aflaaie / Onderbreek</translation>
+            <translation>Onderbreek aflaaie tydelik</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1571,23 +1571,23 @@
         </message>
         <message>
             <source>General</source>
-            <translation>Algemene</translation>
+            <translation>Algemeen</translation>
         </message>
         <message>
             <source>Transfer history</source>
-            <translation>Oordrag geskiedenis</translation>
+            <translation>Oordraggeskiedenis</translation>
         </message>
         <message>
             <source>No finished transfers</source>
-            <translation>Geen finale oordragte nie</translation>
+            <translation>Geen afgehandelde oordragte nie</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Invoerrekeninge</translation>
+            <translation>Voer rekeninge in</translation>
         </message>
         <message>
             <source>Enable SmartProxy</source>
-            <translation>In staat stel SmartProxy</translation>
+            <translation>Skakel SmartProxy aan</translation>
         </message>
         <message>
             <source>Resume uploads</source>
@@ -1595,7 +1595,7 @@
         </message>
         <message>
             <source>Pause uploads</source>
-            <translation>Pause oplaai</translation>
+            <translation>Onderbreek oplaaie tydelik</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1603,11 +1603,11 @@
         </message>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>Gebruik SmartProxy vir hierdie aflaai</translation>
+            <translation>Gebruik SmartProxy vir hierdie aflaaie</translation>
         </message>
         <message>
             <source>Drop files or folders here</source>
-            <translation>Drop lêers of vouers hier</translation>
+            <translation>Sleep lêers of vouers hierheen</translation>
         </message>
         <message>
             <source>Back to MegaDoctor</source>
@@ -1623,11 +1623,11 @@
         </message>
         <message>
             <source>Check the selected accounts or, if none are selected, all filtered accounts.</source>
-            <translation>Kontroleer die gekose rekeninge of, as niks gekies is nie, al die gefiltreerde rekeninge.</translation>
+            <translation>Gaan die gekose rekeninge na. As geen rekening gekies is nie, word alle rekeninge wat aan die filter voldoen, nagegaan.</translation>
         </message>
         <message>
             <source>Selected files</source>
-            <translation>Geselekteerde lêers</translation>
+            <translation>Gekose lêers</translation>
         </message>
         <message>
             <source>Continue</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
-            <translation>Gee groeptoegang tot gedekripteerde gedeeltelike aflaaie (slegs vertroude groepe)</translation>
+            <translation>Gee die groep toegang tot gedeeltelik afgelaaide lêers wat gedekripteer is (slegs vertroude groepe)</translation>
         </message>
         <message>
             <source>Same as download folder</source>
@@ -1655,15 +1655,15 @@
         </message>
         <message>
             <source>Minimum speed</source>
-            <translation>Minimum spoed</translation>
+            <translation>Minimumspoed</translation>
         </message>
         <message>
             <source>Set a minimum speed above 0. Reconnect after 30 seconds below it, up to 10 times per file.</source>
-            <translation>Stel ’n minimum spoed bo 0. Herkoppel na 30 sekondes onder die minimum, tot 10 keer per lêer.</translation>
+            <translation>Stel ’n minimumspoed bo 0 in. As die oplaaispoed 30 sekondes lank onder dié grens bly, probeer die toepassing tot 10 keer per lêer herkoppel.</translation>
         </message>
         <message>
             <source>Simultaneous uploads</source>
-            <translation>Simultanêre oplaai</translation>
+            <translation>Gelyktydige oplaaie</translation>
         </message>
         <message>
             <source>Language</source>
@@ -1671,11 +1671,11 @@
         </message>
         <message>
             <source>Appearance</source>
-            <translation>Voorkoms</translation>
+            <translation>Tema</translation>
         </message>
         <message>
             <source>System</source>
-            <translation>Stelsel</translation>
+            <translation>Stelseltema</translation>
         </message>
         <message>
             <source>Dark</source>
@@ -1687,7 +1687,7 @@
         </message>
         <message>
             <source>Interface zoom</source>
-            <translation>Koppelvlakzoem</translation>
+            <translation>Zoemvlak van die koppelvlak</translation>
         </message>
         <message>
             <source>Zoom out</source>
@@ -1707,7 +1707,7 @@
         </message>
         <message>
             <source>Reset interface zoom</source>
-            <translation>Reset koppelvlak zoom</translation>
+            <translation>Stel die koppelvlak se zoemvlak terug</translation>
         </message>
         <message>
             <source>Freeze new downloads</source>
@@ -1727,7 +1727,7 @@
         </message>
         <message>
             <source>Live log</source>
-            <translation>Regstreekse log</translation>
+            <translation>Terug na die regstreekse log</translation>
         </message>
         <message>
             <source>Open log</source>
@@ -1747,7 +1747,7 @@
         </message>
         <message>
             <source>Accounts, history, queues, SmartProxy and automation will be kept.</source>
-            <translation>Rekeninge, geskiedenis, toue, SmartProxy en outomatisering word behou.</translation>
+            <translation>Rekeninge, geskiedenis, waglyste, SmartProxy en outomatisering word behou.</translation>
         </message>
         <message>
             <source>Restore defaults</source>
@@ -1773,7 +1773,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Delete downloaded parts after successful verification</source>
-            <translation>Vee afgelaaide dele ná suksesvolle verifikasie uit</translation>
+            <translation>Vee die afgelaaide dele net uit as die saamgevoegde lêer die verifikasie slaag</translation>
         </message>
         <message>
             <source>View original link</source>
@@ -1789,15 +1789,15 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Show icon in system tray</source>
-            <translation>Wys ikoon in die stelselbak</translation>
+            <translation>Wys ikoon in die stelselbalk</translation>
         </message>
         <message>
             <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
-            <translation>Nog 'n weergawe van MegaBasterd2 loop. Kies Uitgang uit sy bak ikoon en open hierdie weergawe.</translation>
+            <translation>’n Ander weergawe van MegaBasterd2 loop reeds. Kies “Sluit af” op die kieslys van die ikoon in die stelselbalk en maak hierdie weergawe weer oop.</translation>
         </message>
         <message>
             <source>Split folder: maximum size per subfolder</source>
-            <translation>Maksimum grootte per subgids by verdeling</translation>
+            <translation>Maksimum grootte per subvouer wanneer ’n vouer verdeel word</translation>
         </message>
         <message>
             <source>Keep finished transfers in the list</source>
@@ -1812,11 +1812,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         <name>ProxyPage</name>
         <message>
             <source>Test in progress. See the debug log for details.</source>
-            <translation>TOETS AAN DIE GANG (sien die ontfoutingslog vir meer besonderhede)</translation>
+            <translation>Toets aan die gang. Sien die ontfoutingslog vir meer besonderhede.</translation>
         </message>
         <message>
             <source>Cancelling…</source>
-            <translation>KANSELLEER TANS...</translation>
+            <translation>Kanselleer tans…</translation>
         </message>
         <message>
             <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
@@ -1832,7 +1832,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
-            <translation>Voer alles uit</translation>
+            <translation>Voer alle instaanbedieners uit</translation>
         </message>
         <message>
             <source>Export working proxies</source>
@@ -1840,7 +1840,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Edit remote proxy lists</source>
-            <translation>Wysig afgeleë instaanlyste</translation>
+            <translation>Bewerk eksterne instaanbedienerlyste</translation>
         </message>
         <message>
             <source>Last checked</source>
@@ -1848,7 +1848,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Tests only this proxy. A successful test clears its block.</source>
-            <translation>Toets net hierdie instaanbediener. Sukses ontblokkeer dit.</translation>
+            <translation>Toets net hierdie instaanbediener. As die toets slaag, word die blokkering opgehef.</translation>
         </message>
         <message>
             <source>Unblock proxies</source>
@@ -1868,11 +1868,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Read remote lists when MegaBasterd2 starts</source>
-            <translation>Lees afgeleë lyste wanneer MegaBasterd2 begin</translation>
+            <translation>Lees eksterne lyste wanneer MegaBasterd2 begin</translation>
         </message>
         <message>
             <source>Block proxies that fail the test</source>
-            <translation>Blokkeer instaanbedieners wat die toets druip</translation>
+            <translation>Blokkeer instaanbedieners wat nie die toets slaag nie</translation>
         </message>
         <message>
             <source>Unblock</source>
@@ -1880,7 +1880,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Unblock all proxies?</source>
-            <translation>Alle instaanbedieners ontblokkeer?</translation>
+            <translation>Wil jy alle instaanbedieners ontblokkeer?</translation>
         </message>
         <message>
             <source>Clears the block without changing the test result or MEGA quota.</source>
@@ -1888,23 +1888,23 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Removes the proxy and its block. Remote lists will skip it.</source>
-            <translation>Verwyder die instaanbediener en blokkering. Afgeleë lyste slaan dit oor.</translation>
+            <translation>Verwyder die instaanbediener en sy blokkering. Dit sal oorgeslaan word wanneer die eksterne lyste verfris word.</translation>
         </message>
         <message>
             <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
-            <translation>Voer almal sonder aanmeldbesonderhede uit, ook geblokkeerdes en ongetoetstes.</translation>
+            <translation>Voer alle instaanbedieners sonder aanmeldbesonderhede uit, ook dié wat geblokkeer of nog nie getoets is nie.</translation>
         </message>
         <message>
             <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
-            <translation>Hertoets geblokkeerdes behalwe tydens kwotawagte. Sukses ontblokkeer hulle.</translation>
+            <translation>Toets geblokkeerde instaanbedieners weer, behalwe dié wat wag dat hul kwota herstel. As ’n instaanbediener die toets slaag, word dit ontblokkeer.</translation>
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
-            <translation>Tot ontblokkering, verwydering of ’n suksesvolle toets.</translation>
+            <translation>Die blokkering bly van krag totdat jy die instaanbediener ontblokkeer of verwyder, of dit ’n nuwe toets slaag.</translation>
         </message>
         <message>
             <source>Stops pending tests and keeps completed results.</source>
-            <translation>Stop hangende toetse en behou uitslae.</translation>
+            <translation>Stop uitstaande toetse en behou die uitslae van voltooide toetse.</translation>
         </message>
         <message>
             <source>Stars reflect reliability and recent speed. A dash means untested.</source>
@@ -1920,7 +1920,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Remote lists</source>
-            <translation>Afgeleë lyste</translation>
+            <translation>Eksterne lyste</translation>
         </message>
         <message>
             <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
@@ -1940,7 +1940,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Quota recovery</source>
-            <translation>Herstel ná kwotabeperking</translation>
+            <translation>Kwotaherstel</translation>
         </message>
         <message>
             <source>Time on SmartProxy after the wait (min)</source>
@@ -1956,7 +1956,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Refresh every (min, 0 to disable)</source>
-            <translation>Verfris elke (min, 0 om te deaktiveer)</translation>
+            <translation>Verfrissingsinterval (min, 0 om af te skakel)</translation>
         </message>
         <message>
             <source>Refresh interval</source>
@@ -1964,19 +1964,19 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Connection timeout (1–120 s)</source>
-            <translation>Verbindingstydperk (1–120 s)</translation>
+            <translation>Tydsbeperking vir verbinding (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>
-            <translation>Verbindingstydperk</translation>
+            <translation>Tydsbeperking vir verbinding</translation>
         </message>
         <message>
             <source>Block failed proxies for (1–3600 s)</source>
-            <translation>Blokkeer mislukte instaanbedieners (1–3600 s)</translation>
+            <translation>Blokkeringstyd vir instaanbedieners wat misluk (1–3600 s)</translation>
         </message>
         <message>
             <source>Block duration</source>
-            <translation>Bloek duur</translation>
+            <translation>Duur van blokkering</translation>
         </message>
         <message>
             <source>Choose randomly among equally ranked proxies</source>
@@ -1984,7 +1984,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Draai na elke suksesvolle blok</translation>
+            <translation>Verander van roete ná elke blok wat suksesvol afgelaai is</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2004,7 +2004,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Import authorized proxy list</source>
-            <translation>Invoer gemagtigde proxy lys</translation>
+            <translation>Voer ’n lys gemagtigde instaanbedieners in</translation>
         </message>
         <message>
             <source>SmartProxy</source>
@@ -2012,15 +2012,15 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>Kies SmartProxy wanneer jy 'n openbare lêer aflaai. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a en SOCKS5 met afstand DNS is in aanmerking kom.</translation>
+            <translation>Kies SmartProxy wanneer jy ’n openbare lêer by die aflaaie voeg. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a en SOCKS5 met DNS via die instaanbediener word ondersteun.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
-            <translation>Hierdie bou gebruik die verstek MEGA verbinding vir oordragte.</translation>
+            <translation>Hierdie weergawe gebruik die verstekverbinding met MEGA vir oordragte.</translation>
         </message>
         <message>
             <source>Working proxies</source>
-            <translation>Werkende verteenwoordigers</translation>
+            <translation>Werkende instaanbedieners</translation>
         </message>
         <message>
             <source>Active routes: %1</source>
@@ -2032,7 +2032,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Test blocked proxies</source>
-            <translation>Toets geblokkeerdes</translation>
+            <translation>Toets ook geblokkeerde instaanbedieners</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2044,11 +2044,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Loading proxy catalog…</source>
-            <translation>Laai proxy katalogus…</translation>
+            <translation>Laai tans die katalogus van instaanbedieners…</translation>
         </message>
         <message>
             <source>No proxies saved</source>
-            <translation>Geen proxy's gestoor</translation>
+            <translation>Geen gestoorde instaanbedieners nie</translation>
         </message>
         <message>
             <source>Remove all proxies</source>
@@ -2060,7 +2060,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.</source>
-            <translation>Vee gestoorde tellings en statistieke uit? Die lys instaanbedieners, aktiewe aflaaie en tydelike blokkerings bly behoue.</translation>
+            <translation>Wil jy die gestoorde tellings en statistieke uitvee? Die lys instaanbedieners, aktiewe aflaaie en tydelike blokkerings bly behoue.</translation>
         </message>
         <message>
             <source>Saved sources will refill the list on refresh.</source>
@@ -2079,11 +2079,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>%1 of %2 files  /  %3</source>
-            <translation>%1 van %2 lêers / %3</translation>
+            <translation>%1 van %2 lêers  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
-            <translation>Hou net hierdie</translation>
+            <translation>Behou net hierdie item</translation>
         </message>
         <message>
             <source>Deselect</source>
@@ -2103,27 +2103,27 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Expand</source>
-            <translation>Uitbreiding</translation>
+            <translation>Vou uit</translation>
         </message>
         <message>
             <source>Collapse</source>
-            <translation>Kollapse</translation>
+            <translation>Vou in</translation>
         </message>
         <message>
             <source>Keep selected</source>
-            <translation>Hou gekose items</translation>
+            <translation>Behou net die gekose items</translation>
         </message>
         <message>
             <source>Restore tree</source>
-            <translation>Herstel boom</translation>
+            <translation>Herstel vouerstruktuur</translation>
         </message>
         <message>
             <source>Reading folder…</source>
-            <translation>Lees gids…</translation>
+            <translation>Lees tans die vouer…</translation>
         </message>
         <message>
             <source>Open a folder to choose which files to download.</source>
-            <translation>Maak 'n gids oop om te kies watter lêers om af te laai.</translation>
+            <translation>Maak ’n vouer oop om te kies watter lêers jy wil aflaai.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2135,7 +2135,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Close folder</source>
-            <translation>Sluit gids</translation>
+            <translation>Sluit vouer</translation>
         </message>
     </context>
     <context>
@@ -2158,7 +2158,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Verifying part…</source>
-            <translation>Kontroleer deel…</translation>
+            <translation>Verifieer deel…</translation>
         </message>
         <message>
             <source>Ready to upload</source>
@@ -2166,7 +2166,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
-            <translation>Kanselleer verdeling? Behou of verwyder volledige en gedeeltelike dele. Die oorspronklike bly behoue.</translation>
+            <translation>Wil jy die verdeling kanselleer? Jy kan die volledige en onvoltooide dele behou om dit later weer te gebruik, of dit uitvee. Die oorspronklike lêer bly onveranderd.</translation>
         </message>
         <message>
             <source>Keep parts</source>
@@ -2174,7 +2174,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Delete parts</source>
-            <translation>Verwyder dele</translation>
+            <translation>Vee dele uit</translation>
         </message>
         <message>
             <source>Will be deleted when finished</source>
@@ -2190,7 +2190,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Delete local folder after upload</source>
-            <translation>Vee plaaslike vouer uit ná oplaai</translation>
+            <translation>Vee plaaslike vouer ná oplaai uit</translation>
         </message>
         <message>
             <source>Delete local file after upload</source>
@@ -2210,23 +2210,23 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Cancel uploads</source>
-            <translation>Verwyder oplaai</translation>
+            <translation>Kanselleer oplaaie</translation>
         </message>
         <message>
             <source>Restart download?</source>
-            <translation>Herlaai die aflaai?</translation>
+            <translation>Wil jy die aflaai van voor af begin?</translation>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Die vorige bestemming is onbekend. Gebruik die huidige aflaaivouer?</translation>
+            <translation>Die vorige bestemming is onbekend. Wil jy die huidige aflaaivouer gebruik?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
-            <translation>Herlaai die oplaai?</translation>
+            <translation>Wil jy die oplaai van voor af begin?</translation>
         </message>
         <message>
             <source>Resume folder upload?</source>
-            <translation>Hervat die oplaai van die vouer?</translation>
+            <translation>Wil jy die oplaai van die vouer hervat?</translation>
         </message>
         <message>
             <source>Check the uploaded file in MEGA without sending it again.</source>
@@ -2238,7 +2238,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
-            <translation>As MEGA die gestoorde vordering aanvaar, word slegs die oorblywende blokke opgelaai. Anders begin die lêer van voor af.</translation>
+            <translation>As MEGA die gestoorde vordering aanvaar, word slegs die oorblywende blokke opgelaai. Anders begin die oplaai van die lêer van voor af.</translation>
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
@@ -2246,15 +2246,15 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Restart upload</source>
-            <translation>Herlaai oplaai</translation>
+            <translation>Begin oplaai van voor af</translation>
         </message>
         <message>
             <source>Copy email address</source>
-            <translation>Kopieer e-pos adres</translation>
+            <translation>Kopieer e-posadres</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Drop lêers en vouers hier.</translation>
+            <translation>Sleep lêers en vouers hierheen.</translation>
         </message>
         <message>
             <source>New upload</source>
@@ -2262,11 +2262,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Reconnecting slots…</source>
-            <translation>Besig om slots te herkoppel…</translation>
+            <translation>Herkoppel tans die oordragkanale…</translation>
         </message>
         <message>
             <source>%1 active  /  %2 paused  /  %3 queued</source>
-            <translation>%1 aktief / %2 onderbreek / %3 in die ry</translation>
+            <translation>%1 aktief  /  %2 tydelik onderbreek  /  %3 op die waglys</translation>
         </message>
         <message>
             <source>Unfreeze all</source>
@@ -2278,23 +2278,23 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Copy download links</source>
-            <translation>Kopieer aflaai skakels</translation>
+            <translation>Kopieer aflaaiskakels</translation>
         </message>
         <message>
             <source>Copy upload links</source>
-            <translation>Kopieer oplaai skakels</translation>
+            <translation>Kopieer oplaaiskakels</translation>
         </message>
         <message>
             <source>Cancel downloads</source>
-            <translation>Afskakel aflaai</translation>
+            <translation>Kanselleer aflaaie</translation>
         </message>
         <message>
             <source>Cancel all uploads?</source>
-            <translation>Kan alle oplaai kanselleer?</translation>
+            <translation>Wil jy alle oplaaie kanselleer?</translation>
         </message>
         <message>
             <source>Cancel all downloads?</source>
-            <translation>Kan alle aflaaie kanselleer?</translation>
+            <translation>Wil jy alle aflaaie kanselleer?</translation>
         </message>
         <message>
             <source>Interrupted</source>
@@ -2306,11 +2306,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Paused</source>
-            <translation>Pause</translation>
+            <translation>Tydelik onderbreek</translation>
         </message>
         <message>
             <source>Saved upload</source>
-            <translation>Gestoor oplaai</translation>
+            <translation>Gestoorde oplaai</translation>
         </message>
         <message>
             <source>Frozen</source>
@@ -2318,35 +2318,35 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Sign in to resume</source>
-            <translation>Teken in om voort te gaan</translation>
+            <translation>Meld aan om die oordrag te hervat</translation>
         </message>
         <message>
             <source>Resume queue</source>
-            <translation>Aanhalingskoer</translation>
+            <translation>Hervat die waglys</translation>
         </message>
         <message>
             <source>Resume pending uploads</source>
-            <translation>Herlaai pendente oplaai</translation>
+            <translation>Hervat uitstaande oplaaie</translation>
         </message>
         <message>
             <source>Move to top</source>
-            <translation>Beweeg na die top</translation>
+            <translation>Skuif na bo</translation>
         </message>
         <message>
             <source>Remove from queue</source>
-            <translation>Verwyder uit die ry</translation>
+            <translation>Verwyder van die waglys</translation>
         </message>
         <message>
             <source>Reconnect slots</source>
-            <translation>Herkoppel slots</translation>
+            <translation>Herkoppel oordragkanale</translation>
         </message>
         <message>
             <source>Select a file or folder to upload.</source>
-            <translation>Kies 'n lêer of gids om op te laai.</translation>
+            <translation>Kies ’n lêer of vouer om op te laai.</translation>
         </message>
         <message>
             <source>Drop a MEGA or MegaCrypter link here or press Ctrl+L to paste one.</source>
-            <translation>Laat 'n MEGA of MegaCrypter skakel hier of druk Ctrl+L om een te plak.</translation>
+            <translation>Sleep ’n MEGA- of MegaCrypter-skakel hierheen of druk Ctrl+L om een te plak.</translation>
         </message>
         <message>
             <source>Downloads</source>
@@ -2358,11 +2358,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>%1 active  /  %2 queued</source>
-            <translation>%1 aktief / %2 in die ry</translation>
+            <translation>%1 aktief  /  %2 op die waglys</translation>
         </message>
         <message>
             <source>Split and merge files</source>
-            <translation>Split en fuseer lêers</translation>
+            <translation>Verdeel lêers en voeg dit saam</translation>
         </message>
         <message>
             <source>Show account</source>
@@ -2378,7 +2378,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Pause</source>
-            <translation>Onderbreek</translation>
+            <translation>Onderbreek tydelik</translation>
         </message>
         <message>
             <source>Resume</source>
@@ -2386,11 +2386,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Drag to reorder</source>
-            <translation>sleep om te herbestel</translation>
+            <translation>Sleep om die volgorde te verander</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
-            <translation>Geen oplaai aan die gang</translation>
+            <translation>Geen aktiewe oplaaie nie</translation>
         </message>
         <message>
             <source>Ready to download</source>
@@ -2406,18 +2406,18 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Clear finished transfers</source>
-            <translation>Verwyder afgehandeldes</translation>
+            <translation>Verwyder afgehandelde oordragte</translation>
         </message>
     </context>
     <context>
         <name>SavedFilesDialog</name>
         <message>
             <source>Saved files and folders</source>
-            <translation>Gestoor lêers en vouers</translation>
+            <translation>Gestoorde lêers en vouers</translation>
         </message>
         <message>
             <source>Search by name or public link</source>
-            <translation>Soek deur naam of openbare skakel</translation>
+            <translation>Soek volgens naam of openbare skakel</translation>
         </message>
         <message>
             <source>Close</source>
@@ -2425,7 +2425,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Show in tree</source>
-            <translation>Wys in boom</translation>
+            <translation>Wys in die vouerstruktuur</translation>
         </message>
     </context>
     <context>
@@ -2440,30 +2440,30 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Prioritize download</source>
-            <translation>Prioriteit aflaai</translation>
+            <translation>Gee die aflaai voorkeur</translation>
         </message>
     </context>
     <context>
         <name>UploadOptions</name>
         <message>
             <source>No parts will be created. Reduce the part size.</source>
-            <translation>Geen dele sal geskep word nie. Verklein die deelgrootte.</translation>
+            <translation>Geen dele sal geskep word nie. Kies ’n kleiner deelgrootte.</translation>
         </message>
         <message>
             <source>Delete originals after splitting and other files after successful upload</source>
-            <translation>Verwyder oorspronklikes ná verdeling en ander lêers ná suksesvolle oplaai</translation>
+            <translation>Vee die oorspronklike lêers ná verdeling uit en ander lêers slegs ná ’n suksesvolle oplaai</translation>
         </message>
         <message>
             <source>Delete the original after splitting</source>
-            <translation>Verwyder die oorspronklike ná verdeling</translation>
+            <translation>Vee die oorspronklike lêer ná verdeling uit</translation>
         </message>
         <message>
             <source>Double-check parts against the original before deleting it</source>
-            <translation>Kontroleer die dele weer teen die oorspronklike voordat dit verwyder word</translation>
+            <translation>Vergelyk die dele weer met die oorspronklike lêer voordat dit uitgevee word</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>
-            <translation>Vee elke deel uit ná suksesvolle oplaai</translation>
+            <translation>Vee elke deel uit nadat dit suksesvol opgelaai is</translation>
         </message>
         <message>
             <source>Delete local files and folders after each successful upload</source>
@@ -2471,11 +2471,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Delete each local file after a successful upload</source>
-            <translation>Vee elke plaaslike lêer uit ná suksesvolle oplaai</translation>
+            <translation>Vee elke plaaslike lêer uit nadat dit suksesvol opgelaai is</translation>
         </message>
         <message>
             <source>Parts are saved next to the original file.</source>
-            <translation>Dele word langs die oorspronklike lêer gestoor.</translation>
+            <translation>Die dele word in dieselfde vouer as die oorspronklike lêer gestoor.</translation>
         </message>
         <message>
             <source>Local folder kept</source>
@@ -2502,7 +2502,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         <name>UploadReviewDialog</name>
         <message>
             <source>Folder name on MEGA</source>
-            <translation>Gidsnaam op MEGA</translation>
+            <translation>Vouernaam op MEGA</translation>
         </message>
     </context>
     <context>
@@ -2520,11 +2520,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Reading accounts…</source>
-            <translation>Lees rekeninge...</translation>
+            <translation>Lees tans rekeninge…</translation>
         </message>
         <message>
             <source>The folder is incomplete, encrypted, or unreadable. No accounts were imported.</source>
-            <translation>Die gids is onvolledig, geënkripteer of onleesbaar.</translation>
+            <translation>Die vouer is onvolledig, geënkripteer of onleesbaar. Geen rekeninge is ingevoer nie.</translation>
         </message>
         <message>
             <source>No new accounts found.</source>
@@ -2540,59 +2540,59 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Nodes</source>
-            <translation>Knotte</translation>
+            <translation>Nodusse</translation>
         </message>
         <message>
             <source>Cached free space</source>
-            <translation>Vrygebergte ruimte</translation>
+            <translation>Vrye ruimte volgens die kas</translation>
         </message>
         <message>
             <source>Excluded from automatic allocation</source>
-            <translation>Uitgesluit van outomatiese toekenning</translation>
+            <translation>Uitgesluit van outomatiese toewysing</translation>
         </message>
         <message>
             <source>Skipped accounts</source>
-            <translation>Opslaan rekeninge</translation>
+            <translation>Rekeninge wat oorgeslaan is</translation>
         </message>
         <message>
             <source>Unmatched records</source>
-            <translation>Ongekende rekords</translation>
+            <translation>Rekords sonder ’n passing</translation>
         </message>
         <message>
             <source>The source changed. Select the folder again.</source>
-            <translation>Die bron is verander. Kies die gids weer.</translation>
+            <translation>Die bron het verander. Kies die vouer weer.</translation>
         </message>
         <message>
             <source>Could not save the accounts. Check the system credential store.</source>
-            <translation>Ek kon nie die rekeninge stoor nie.</translation>
+            <translation>Kon nie die rekeninge stoor nie. Gaan die stelsel se wagwoordkluis na.</translation>
         </message>
         <message>
             <source>Some saved accounts are unavailable.</source>
-            <translation>Sommige gestoor rekeninge is nie beskikbaar nie.</translation>
+            <translation>Sommige gestoorde rekeninge is nie beskikbaar nie.</translation>
         </message>
         <message>
             <source>Could not load the saved accounts.</source>
-            <translation>Kon nie die gestoor rekeninge laai.</translation>
+            <translation>Kon nie die gestoorde rekeninge laai nie.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Die keuse oorskry die ry kapasiteit van %1 lêers.</translation>
+            <translation>Die keuse oorskry die waglys se limiet van %1 lêers.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>Hierdie private aflaai is nie meer beskikbaar nie.</translation>
+            <translation>Hierdie privaat aflaai is nie meer beskikbaar nie.</translation>
         </message>
         <message>
             <source>No saved data</source>
-            <translation>Geen gestoor data</translation>
+            <translation>Geen gestoorde data nie</translation>
         </message>
         <message>
             <source>Searching…</source>
-            <translation>Soek na...</translation>
+            <translation>Soek tans…</translation>
         </message>
         <message>
             <source>Some accounts could not be searched.</source>
-            <translation>Party rekeninge kon nie gesoek word nie.</translation>
+            <translation>Sommige rekeninge kon nie deursoek word nie.</translation>
         </message>
         <message>
             <source>Showing the first 500 results</source>
@@ -2600,18 +2600,18 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>No matches</source>
-            <translation>Geen resultate</translation>
+            <translation>Geen resultate nie</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Ek kon die plaaslike kopie nie opdateer nie.</translation>
+            <translation>Kon nie die plaaslike kopie bywerk nie.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::AccountChecks</name>
         <message>
             <source>Updated</source>
-            <translation>Opgedateer</translation>
+            <translation>Bygewerk</translation>
         </message>
         <message>
             <source>Not checked</source>
@@ -2627,7 +2627,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Sign in required</source>
-            <translation>Meld aan</translation>
+            <translation>Aanmelding nodig</translation>
         </message>
         <message>
             <source>Session expired</source>
@@ -2643,7 +2643,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Could not clear session</source>
-            <translation>Kon nie sessie verwyder nie</translation>
+            <translation>Kon nie die sessie verwyder nie</translation>
         </message>
         <message>
             <source>Could not update</source>
@@ -2651,18 +2651,18 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Updated accounts</source>
-            <translation>Opgedateerde rekeninge</translation>
+            <translation>Bygewerkte rekeninge</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::AccountController</name>
         <message>
             <source>Paused</source>
-            <translation>Pause</translation>
+            <translation>Tydelik onderbreek</translation>
         </message>
         <message>
             <source>Check the email, password and verification code.</source>
-            <translation>Kyk na die e-pos, wagwoord en verifikasiekode.</translation>
+            <translation>Gaan die e-posadres, wagwoord en verifikasiekode na.</translation>
         </message>
         <message>
             <source>This action is unavailable in the current session.</source>
@@ -2670,15 +2670,15 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Enter your email and password again with a verification code.</source>
-            <translation>Gee jou e-pos en wagwoord weer in met 'n verifikasie-kode.</translation>
+            <translation>Voer jou e-posadres en wagwoord weer in, tesame met ’n verifikasiekode.</translation>
         </message>
         <message>
             <source>This session expired. Sign in with your password to continue.</source>
-            <translation>Hierdie sessie het geëindig. Teken in met jou wagwoord om voort te gaan.</translation>
+            <translation>Hierdie sessie het verval. Meld met jou wagwoord aan om voort te gaan.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time. Try again.</source>
-            <translation>MEGA het nie betyds gereageer nie.</translation>
+            <translation>MEGA het nie betyds gereageer nie. Probeer weer.</translation>
         </message>
         <message>
             <source>The account request was cancelled.</source>
@@ -2686,15 +2686,15 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>No saved session was found for that email address.</source>
-            <translation>Geen gestoor sessie is gevind vir daardie e-pos adres.</translation>
+            <translation>Geen gestoorde sessie is vir daardie e-posadres gevind nie.</translation>
         </message>
         <message>
             <source>Unlock the system credential store and try again.</source>
-            <translation>Ontsluit die stelsel geloofsbriewe winkel en probeer weer.</translation>
+            <translation>Ontsluit die stelsel se wagwoordkluis en probeer weer.</translation>
         </message>
         <message>
             <source>The system credential store could not complete this action.</source>
-            <translation>Die stelsel credential store kon hierdie aksie nie voltooi nie.</translation>
+            <translation>Die stelsel se wagwoordkluis kon nie hierdie aksie voltooi nie.</translation>
         </message>
         <message>
             <source>MEGA could not complete the account request.</source>
@@ -2702,19 +2702,19 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Enter your email, password and any requested verification code.</source>
-            <translation>Gee jou e-pos, wagwoord en enige versoekte verifikasiekode in.</translation>
+            <translation>Voer jou e-posadres en wagwoord in, asook die verifikasiekode indien dit gevra word.</translation>
         </message>
         <message>
             <source>Enter the email address used to save the session.</source>
-            <translation>Gee die e-pos adres wat gebruik is om die sessie te red.</translation>
+            <translation>Voer die e-posadres in waarmee jy die sessie gestoor het.</translation>
         </message>
         <message>
             <source>Invalid file or folder name.</source>
-            <translation>Ongeldige lêer of gids naam.</translation>
+            <translation>Ongeldige lêer- of vouernaam.</translation>
         </message>
         <message>
             <source>This folder already contains an item with that name.</source>
-            <translation>Hierdie gids bevat reeds 'n item met daardie naam.</translation>
+            <translation>Hierdie vouer bevat reeds ’n item met daardie naam.</translation>
         </message>
         <message>
             <source>Unknown</source>
@@ -2730,7 +2730,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Used</source>
-            <translation>Gebruikte</translation>
+            <translation>Gebruik</translation>
         </message>
         <message>
             <source>Files</source>
@@ -2746,7 +2746,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>Geen in aanmerking komende rekeninge</translation>
+            <translation>Geen rekening voldoen aan die vereistes nie</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
@@ -2762,31 +2762,31 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Die geselekteerde lêers oorskry die oplaai ry limiet.</translation>
+            <translation>Die gekose lêers oorskry die limiet vir die oplaaiwaglys.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Laai op / Geannuleer</translation>
+            <translation>Oplaai gekanselleer.</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
-            <translation>'n Lêer met hierdie naam is reeds in die oplaailys.</translation>
+            <translation>Daar is reeds ’n lêer met hierdie naam op die oplaailys.</translation>
         </message>
         <message>
             <source>Uploading file…</source>
-            <translation>Uploading lêer…</translation>
+            <translation>Laai tans die lêer op…</translation>
         </message>
         <message>
             <source>Working with MEGA…</source>
-            <translation>Werk met MEGA…</translation>
+            <translation>Bewerking op MEGA is aan die gang…</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Kontroleer die beskikbare ruimte…</translation>
+            <translation>Gaan tans die beskikbare ruimte na…</translation>
         </message>
         <message>
             <source>The upload completed but the link could not be created.</source>
-            <translation>Die oplaai voltooi, maar die skakel kon nie geskep word nie.</translation>
+            <translation>Die oplaai is voltooi, maar die skakel kon nie geskep word nie.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2798,11 +2798,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>The cloud drive and the Rubbish Bin are empty.</source>
-            <translation>Die wolk en die vullisbak is leeg.</translation>
+            <translation>Die wolkskyf en die asblik is leeg.</translation>
         </message>
         <message>
             <source>The account contents have changed. Refresh and try again.</source>
-            <translation>Die inhoud van die rekening het verander.</translation>
+            <translation>Die inhoud van die rekening het verander. Verfris die rekening en probeer weer.</translation>
         </message>
         <message>
             <source>The account could not be emptied.</source>
@@ -2810,7 +2810,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Moving…</source>
-            <translation>Beweging...</translation>
+            <translation>Skuif tans…</translation>
         </message>
         <message>
             <source>Deleting…</source>
@@ -2818,7 +2818,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Copying…</source>
-            <translation>Kopieer...</translation>
+            <translation>Kopieer tans…</translation>
         </message>
         <message>
             <source>Deleted permanently.</source>
@@ -2826,7 +2826,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Move completed.</source>
-            <translation>Beweging voltooi.</translation>
+            <translation>Skuif voltooi.</translation>
         </message>
         <message>
             <source>Copy completed.</source>
@@ -2842,23 +2842,23 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Could not complete the move. Check both folders before retrying.</source>
-            <translation>Ek kon nie die skuif voltooi nie.</translation>
+            <translation>Kon nie die skuif voltooi nie. Gaan albei vouers na voordat jy weer probeer.</translation>
         </message>
         <message>
             <source>Could not complete the copy. Check the destination before retrying.</source>
-            <translation>Ek kon nie die kopie voltooi nie.</translation>
+            <translation>Kon nie die kopiëring voltooi nie. Gaan die bestemming na voordat jy weer probeer.</translation>
         </message>
         <message>
             <source>Creating public links…</source>
-            <translation>Die skep van openbare skakels...</translation>
+            <translation>Skep tans openbare skakels…</translation>
         </message>
         <message>
             <source>Revoking public links…</source>
-            <translation>Die herroeping van openbare skakels...</translation>
+            <translation>Trek tans openbare skakels terug…</translation>
         </message>
         <message>
             <source>Copying public links…</source>
-            <translation>Kopieer openbare skakels...</translation>
+            <translation>Kopieer tans openbare skakels…</translation>
         </message>
         <message>
             <source>Reconnections</source>
@@ -2870,15 +2870,15 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Folder created.</source>
-            <translation>Gemaak gids.</translation>
+            <translation>Vouer geskep.</translation>
         </message>
         <message>
             <source>Public link revoked.</source>
-            <translation>Openbare skakel is ingeteken.</translation>
+            <translation>Openbare skakel teruggetrek.</translation>
         </message>
         <message>
             <source>Links revoked</source>
-            <translation>Links herroep</translation>
+            <translation>Skakels teruggetrek</translation>
         </message>
         <message>
             <source>Links created</source>
@@ -2886,7 +2886,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>No active public links.</source>
-            <translation>Geen aktiewe openbare skakels.</translation>
+            <translation>Geen aktiewe openbare skakels nie.</translation>
         </message>
         <message>
             <source>Public link copied.</source>
@@ -2894,11 +2894,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Links copied</source>
-            <translation>Links gekopieer</translation>
+            <translation>Skakels gekopieer</translation>
         </message>
         <message>
             <source>The selected item has changed. Refresh and try again.</source>
-            <translation>Die geselekteerde item het verander. Verfris en probeer weer.</translation>
+            <translation>Die gekose item het verander. Verfris die rekening en probeer weer.</translation>
         </message>
         <message>
             <source>%1 of %2</source>
@@ -2906,11 +2906,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Some changes may already be visible. Refresh before trying again.</source>
-            <translation>Sommige veranderinge is dalk reeds sigbaar.</translation>
+            <translation>Sommige veranderinge is dalk reeds sigbaar. Verfris die rekening voordat jy weer probeer.</translation>
         </message>
         <message>
             <source>Session saved in the system credential store.</source>
-            <translation>Sessie gestoor in die stelsel geloofsbriewe winkel.</translation>
+            <translation>Sessie in die stelsel se wagwoordkluis gestoor.</translation>
         </message>
         <message>
             <source>File uploaded.</source>
@@ -2918,35 +2918,35 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>MEGA moved the uploaded file to the Rubbish Bin as %1.</source>
-            <translation>MEGA verskuif die opgelaai lêer na die vullisbak as %1.</translation>
+            <translation>MEGA het die opgelaaide lêer onder die naam %1 na die asblik geskuif.</translation>
         </message>
         <message>
             <source>The uploaded file remains in this folder as %1.</source>
-            <translation>Die opgelaai lêer bly in hierdie gids as %1.</translation>
+            <translation>Die opgelaaide lêer bly onder die naam %1 in hierdie vouer.</translation>
         </message>
         <message>
             <source>The upload was redirected. Check the MEGA Rubbish Bin for %1 before retrying.</source>
-            <translation>MEGA / Kyk na die rommel voordat jy weer probeer. / %1</translation>
+            <translation>Die oplaai is herlei. Soek %1 in MEGA se asblik voordat jy weer probeer.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Refresh before retrying.</source>
-            <translation>MEGA kon nie die oplaai bevestig. Verfris voordat jy weer probeer.</translation>
+            <translation>MEGA kon nie die oplaai bevestig nie. Verfris die vouer voordat jy weer probeer.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Check this folder for %1 before retrying.</source>
-            <translation>MEGA kon nie die oplaai bevestig. Check hierdie gids vir %1 voordat jy weer probeer.</translation>
+            <translation>MEGA kon nie die oplaai bevestig nie. Soek %1 in hierdie vouer voordat jy weer probeer.</translation>
         </message>
         <message>
             <source>A file or folder with that name already exists at the destination.</source>
-            <translation>'n Lêer of gids met daardie naam bestaan reeds by die bestemming.</translation>
+            <translation>Daar is reeds ’n lêer of vouer met daardie naam by die bestemming.</translation>
         </message>
         <message>
             <source>The destination folder is unavailable.</source>
-            <translation>Die bestemming gids is nie beskikbaar nie.</translation>
+            <translation>Die teikenvouer is nie beskikbaar nie.</translation>
         </message>
         <message>
             <source>Choose a regular local file with a valid name for this folder.</source>
-            <translation>Kies 'n gewone plaaslike lêer met 'n geldige naam vir hierdie gids.</translation>
+            <translation>Kies ’n gewone plaaslike lêer met ’n geldige naam vir hierdie vouer.</translation>
         </message>
         <message>
             <source>This session belongs to a different MEGA account.</source>
@@ -2954,23 +2954,23 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Ek kon die plaaslike kopie nie opdateer nie.</translation>
+            <translation>Kon nie die plaaslike kopie bywerk nie.</translation>
         </message>
         <message>
             <source>The folder in MEGA has changed. Check its contents before resuming.</source>
-            <translation>Die vouer in MEGA het verander. Gaan die inhoud na voordat jy hervat.</translation>
+            <translation>Die vouer op MEGA het verander. Gaan die inhoud na voordat jy die oplaai hervat.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Die bron lêer of gids het verander.</translation>
+            <translation>Die bronlêer of bronvouer het verander.</translation>
         </message>
         <message>
             <source>Some items may already be in the destination folder.</source>
-            <translation>Party items is dalk reeds in die bestemming gids.</translation>
+            <translation>Sommige items is dalk reeds in die teikenvouer.</translation>
         </message>
         <message>
             <source>Uploading folder…</source>
-            <translation>Laai gids op…</translation>
+            <translation>Laai tans die vouer op…</translation>
         </message>
     </context>
     <context>
@@ -2992,7 +2992,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         <name>mb2::desktop::DesktopPreferences</name>
         <message>
             <source>System default</source>
-            <translation>Stelsel verstek</translation>
+            <translation>Stelseltaal</translation>
         </message>
     </context>
     <context>
@@ -3007,11 +3007,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Show</source>
-            <translation>WYS</translation>
+            <translation>Wys</translation>
         </message>
         <message>
             <source>Hide</source>
-            <translation>Verberg jou</translation>
+            <translation>Versteek</translation>
         </message>
         <message>
             <source>All transfers have finished.</source>
@@ -3019,7 +3019,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Quit</source>
-            <translation>Hou op</translation>
+            <translation>Sluit af</translation>
         </message>
         <message>
             <source>MegaBasterd2</source>
@@ -3038,15 +3038,15 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>File operation cancelled.</source>
-            <translation>Lêer bedrywighede gekanselleer.</translation>
+            <translation>Lêerbewerking gekanselleer.</translation>
         </message>
         <message>
             <source>Check the files, available space and destination.</source>
-            <translation>Kyk na die lêers, beskikbare ruimte en bestemming.</translation>
+            <translation>Gaan die lêers, beskikbare ruimte en bestemming na.</translation>
         </message>
         <message>
             <source>Missing or invalid parts.</source>
-            <translation>Vermiste of ongeldige dele.</translation>
+            <translation>Sommige dele ontbreek of is ongeldig.</translation>
         </message>
         <message>
             <source>SHA-1 verification failed. The merged file, the parts and the .sha1 file have been kept.</source>
@@ -3054,18 +3054,18 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>A destination file already exists.</source>
-            <translation>'n Destiny-lêer bestaan reeds.</translation>
+            <translation>’n Teikenlêer bestaan reeds.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Toegang ontken, kyk na die posbus en wagwoord.</translation>
+            <translation>Toegang geweier. Gaan die posbus en wagwoord na.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
-            <translation>Te veel versoeke.</translation>
+            <translation>Te veel versoeke. Probeer later weer.</translation>
         </message>
         <message>
             <source>The message is too large to display.</source>
@@ -3073,11 +3073,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Could not read the mailbox.</source>
-            <translation>Ek kon nie die posbus lees nie.</translation>
+            <translation>Kon nie die posbus lees nie.</translation>
         </message>
         <message>
             <source>The server returned an invalid response.</source>
-            <translation>Die bediener het 'n ongeldige antwoord teruggestuur.</translation>
+            <translation>Die bediener het ’n ongeldige antwoord teruggestuur.</translation>
         </message>
         <message>
             <source>No subject</source>
@@ -3085,7 +3085,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>No plain text available.</source>
-            <translation>Geen duidelike teks is beskikbaar nie.</translation>
+            <translation>Geen weergawe in gewone teks is beskikbaar nie.</translation>
         </message>
     </context>
     <context>
@@ -3100,11 +3100,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Remote list</source>
-            <translation>Afgeleë lys</translation>
+            <translation>Eksterne lys</translation>
         </message>
         <message>
             <source> / Refresh to load remote lists</source>
-            <translation> / Vernuwing om afstandlyste te laai</translation>
+            <translation> / Klik op “Verfris instaanbedieners” om die eksterne lyste te laai</translation>
         </message>
         <message>
             <source>Unavailable lists: %1. The last valid entries were kept.</source>
@@ -3112,11 +3112,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
-            <translation>Verteenwoordigerslyste opgedateer.</translation>
+            <translation>Instaanbedienerlyste bygewerk.</translation>
         </message>
         <message>
             <source>Could not update the proxy lists.</source>
-            <translation>Kon nie die proxy-lyste opdateer nie.</translation>
+            <translation>Kon nie die instaanbedienerlyste bywerk nie.</translation>
         </message>
         <message>
             <source>%1 sources / %2 added / %3 skipped</source>
@@ -3124,11 +3124,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
-            <translation>Wag vir kluis herstel</translation>
+            <translation>Wag tot die wagwoordkluis weer beskikbaar is</translation>
         </message>
         <message>
             <source>Unverified</source>
-            <translation>Nie-geverifieer</translation>
+            <translation>Nie geverifieer nie</translation>
         </message>
         <message>
             <source>Active requests</source>
@@ -3140,7 +3140,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Proxy errors</source>
-            <translation>Verteenwoordiger foute</translation>
+            <translation>Instaanbedienerfoute</translation>
         </message>
         <message>
             <source>Service errors</source>
@@ -3152,86 +3152,86 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>No authentication</source>
-            <translation>Geen verifikasie nie</translation>
+            <translation>Geen stawing nie</translation>
         </message>
         <message>
             <source>Credential saved</source>
-            <translation>Bewysbeskerming gestoor</translation>
+            <translation>Aanmeldbesonderhede gestoor</translation>
         </message>
         <message>
             <source>No working proxies to export.</source>
-            <translation>Geen werkende proxy om te uitvoer.</translation>
+            <translation>Geen werkende instaanbedieners om uit te voer nie.</translation>
         </message>
         <message>
             <source>Could not save the proxy list.</source>
-            <translation>Kon nie die proxy lys te stoor.</translation>
+            <translation>Kon nie die lys instaanbedieners stoor nie.</translation>
         </message>
         <message>
             <source>Proxy list exported.</source>
-            <translation>Verteenwoordigerlys uitgevoer.</translation>
+            <translation>Lys instaanbedieners uitgevoer.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this proxy catalog open.</source>
-            <translation>Nog 'n venster MegaBasterd2 het hierdie proxy katalogus oop.</translation>
+            <translation>Die katalogus van instaanbedieners is reeds in ’n ander MegaBasterd2-venster oop.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>Die proxy-katalogus kon nie gesluit word nie.</translation>
+            <translation>Kon nie die katalogus van instaanbedieners sluit vir uitsluitlike gebruik nie.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
-            <translation>Die proxy-katalogus kon nie oopgemaak word nie.</translation>
+            <translation>Kon nie die katalogus van instaanbedieners oopmaak nie.</translation>
         </message>
         <message>
             <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 gestoor / %2 oorgeslaan / %3 geloofsbriewe nie beskikbaar nie</translation>
+            <translation>Gestoor: %1 / Oorgeslaan: %2 / Aanmeldbesonderhede nie beskikbaar nie: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
-            <translation>Die geselekteerde lys oorskry die invoerlimiete.</translation>
+            <translation>Die gekose lys oorskry die invoerlimiete.</translation>
         </message>
         <message>
             <source>The selected proxy list could not be imported.</source>
-            <translation>Die gekose proxy-lys kon nie ingevoer word nie.</translation>
+            <translation>Kon nie die gekose lys instaanbedieners invoer nie.</translation>
         </message>
         <message>
             <source>Proxy removed. Its credential will be removed when the vault is available.</source>
-            <translation>Sy geloofsbriewe sal verwyder word wanneer die kluis beskikbaar is.</translation>
+            <translation>Instaanbediener verwyder. Die aanmeldbesonderhede sal verwyder word sodra die wagwoordkluis beskikbaar is.</translation>
         </message>
         <message>
             <source>The proxy could not be removed.</source>
-            <translation>Die proxy kon nie verwyder word nie.</translation>
+            <translation>Kon nie die instaanbediener verwyder nie.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::PublicFolderController</name>
         <message>
             <source>Selected links</source>
-            <translation>Geselekteerde skakels</translation>
+            <translation>Gekose skakels</translation>
         </message>
         <message>
             <source>Could not read links at positions %1.</source>
-            <translation>Ek kon nie skakels by posisies %1 lees nie.</translation>
+            <translation>Kon nie die skakels op posisies %1 lees nie.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
-            <translation>Verdeel die lys in kleiner groepe.</translation>
+            <translation>Te veel skakels. Verdeel die lys in kleiner groepe.</translation>
         </message>
         <message>
             <source>This folder contains no files.</source>
-            <translation>Hierdie gids bevat geen lêers nie.</translation>
+            <translation>Hierdie vouer bevat geen lêers nie.</translation>
         </message>
         <message>
             <source>Enter a complete MEGA folder link.</source>
-            <translation>Gee 'n volledige MEGA gids skakel.</translation>
+            <translation>Voer ’n volledige skakel na ’n MEGA-vouer in.</translation>
         </message>
         <message>
             <source>Open the MEGA folder again to continue.</source>
-            <translation>Maak die lêer MEGA weer oop om voort te gaan.</translation>
+            <translation>Maak die MEGA-vouer weer oop om voort te gaan.</translation>
         </message>
         <message>
             <source>The requested item is unavailable in this folder.</source>
-            <translation>Die versoekte item is nie in hierdie gids beskikbaar nie.</translation>
+            <translation>Die aangevraagde item is nie in hierdie vouer beskikbaar nie.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time.</source>
@@ -3239,11 +3239,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>The folder request was cancelled.</source>
-            <translation>Die gidsversoek is gekanselleer.</translation>
+            <translation>Die versoek om die vouer oop te maak is gekanselleer.</translation>
         </message>
         <message>
             <source>MEGA could not open or list this folder.</source>
-            <translation>MEGA kon hierdie gids nie oopmaak of lys nie.</translation>
+            <translation>MEGA kon nie hierdie vouer oopmaak of die inhoud daarvan wys nie.</translation>
         </message>
     </context>
     <context>
@@ -3282,19 +3282,19 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Choose a writable download folder in Settings.</source>
-            <translation>Kies 'n skryfbare aflaai gids in Instellings.</translation>
+            <translation>Kies in Instellings ’n aflaaivouer waarin jy kan skryf.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Die keuse oorskry die ry kapasiteit van %1 lêers.</translation>
+            <translation>Die keuse oorskry die waglys se limiet van %1 lêers.</translation>
         </message>
         <message>
             <source>Choose a local destination folder.</source>
-            <translation>Kies 'n plaaslike bestemming gids.</translation>
+            <translation>Kies ’n plaaslike teikenvouer.</translation>
         </message>
         <message>
             <source>List updated. Cleanup will resume the next time you start the app.</source>
-            <translation>Lys bygewerk. Opruiming hervat by die volgende begin.</translation>
+            <translation>Lys bygewerk. Die opruiming sal hervat wanneer jy die toepassing weer begin.</translation>
         </message>
         <message>
             <source>The list was cleared only for this session.</source>
@@ -3302,47 +3302,47 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Enter a complete HTTPS link for MEGA or MegaCrypter.</source>
-            <translation>Gee 'n volledige HTTPS skakel vir MEGA of MegaCrypter.</translation>
+            <translation>Voer ’n volledige HTTPS-skakel vir MEGA of MegaCrypter in.</translation>
         </message>
         <message>
             <source>Incorrect MegaCrypter password.</source>
-            <translation>Verkeerde MegaCrypter wagwoord.</translation>
+            <translation>Verkeerde MegaCrypter-wagwoord.</translation>
         </message>
         <message>
             <source>This MegaCrypter link requires a password.</source>
-            <translation>Hierdie MegaCrypter skakel vereis 'n wagwoord.</translation>
+            <translation>Hierdie MegaCrypter-skakel vereis ’n wagwoord.</translation>
         </message>
         <message>
             <source>MegaCrypter connection failed.</source>
-            <translation>MegaCrypter verbinding misluk.</translation>
+            <translation>Kon nie aan MegaCrypter koppel nie.</translation>
         </message>
         <message>
             <source>Quota reached. Retry at %1.</source>
-            <translation>Kwota bereik. Probeer weer om %1.</translation>
+            <translation>Kwota bereik. Volgende poging om %1.</translation>
         </message>
         <message>
             <source>Direct MEGA download quota reached. Retry at %1.</source>
-            <translation>Kwota vir direkte MEGA-aflaaie bereik. Probeer weer om %1.</translation>
+            <translation>Kwota vir direkte MEGA-aflaaie bereik. Volgende poging om %1.</translation>
         </message>
         <message>
             <source>Too many requests. Retry at %1.</source>
-            <translation>Te veel versoeke. Probeer weer om %1.</translation>
+            <translation>Te veel versoeke. Volgende poging om %1.</translation>
         </message>
         <message>
             <source>Transfer quota reached. Retry later.</source>
-            <translation>Oordragskwotasie bereik.</translation>
+            <translation>Oordragkwota bereik. Probeer later weer.</translation>
         </message>
         <message>
             <source>MegaCrypter error %1</source>
-            <translation>MegaCrypter fout %1</translation>
+            <translation>MegaCrypter-fout %1</translation>
         </message>
         <message>
             <source>Invalid MegaCrypter response.</source>
-            <translation>Ongeldige MegaCrypter reaksie.</translation>
+            <translation>Ongeldige antwoord van MegaCrypter.</translation>
         </message>
         <message>
             <source>The file failed MEGA integrity verification.</source>
-            <translation>Die lêer misluk MEGA integriteit verifikasie.</translation>
+            <translation>Die lêer het nie MEGA se integriteitskontrole geslaag nie.</translation>
         </message>
         <message>
             <source>The file could not be written.</source>
@@ -3350,11 +3350,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>The new order applies only to this session.</source>
-            <translation>Die nuwe orde is slegs van toepassing op hierdie sessie.</translation>
+            <translation>Die nuwe volgorde geld net vir hierdie sessie.</translation>
         </message>
         <message>
             <source>Paused</source>
-            <translation>Pause</translation>
+            <translation>Tydelik onderbreek</translation>
         </message>
         <message>
             <source>Complete</source>
@@ -3362,11 +3362,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Failed</source>
-            <translation>Mislukking</translation>
+            <translation>Misluk</translation>
         </message>
         <message>
             <source>Cancelled</source>
-            <translation>Geannuleer</translation>
+            <translation>Gekanselleer</translation>
         </message>
         <message>
             <source>%1 / %2</source>
@@ -3374,7 +3374,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Held</source>
-            <translation>Gehou</translation>
+            <translation>Teruggehou</translation>
         </message>
         <message>
             <source>Frozen</source>
@@ -3390,59 +3390,59 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Choose an absolute local file path for the download.</source>
-            <translation>Kies 'n absolute plaaslike lêer pad vir die aflaai.</translation>
+            <translation>Kies ’n absolute plaaslike lêerpad vir die aflaai.</translation>
         </message>
         <message>
             <source>A transfer already uses that save location.</source>
-            <translation>'n Oordrag gebruik reeds daardie stoorplek.</translation>
+            <translation>’n Oordrag gebruik reeds daardie stoorplek.</translation>
         </message>
         <message>
             <source>Import an eligible authorized proxy before requesting SmartProxy.</source>
-            <translation>Importeer 'n in aanmerking kom gemagtigde proxy voordat jy SmartProxy versoek.</translation>
+            <translation>Voer ’n geskikte, gemagtigde instaanbediener in voordat jy SmartProxy aanvra.</translation>
         </message>
         <message>
             <source>Could not read the saved private download.</source>
-            <translation>Kon nie die gestoor private aflaai lees.</translation>
+            <translation>Kon nie die gestoorde privaat aflaai lees nie.</translation>
         </message>
         <message>
             <source>The queue settings for this download could not be saved.</source>
-            <translation>Die ryinstellings vir hierdie aflaai kon nie gestoor word nie.</translation>
+            <translation>Kon nie die waglysinstellings vir hierdie aflaai stoor nie.</translation>
         </message>
         <message>
             <source>Stopping the active transfer before closing…</source>
-            <translation>Stop die aktiewe oordrag voor die sluiting…</translation>
+            <translation>Die aktiewe oordrag word gestop voordat die toepassing sluit…</translation>
         </message>
         <message>
             <source>Queued</source>
-            <translation>Reël</translation>
+            <translation>Op die waglys</translation>
         </message>
         <message>
             <source>Waiting for retry</source>
-            <translation>Wag vir 'n nuwe poging</translation>
+            <translation>Wag vir ’n nuwe poging</translation>
         </message>
         <message>
             <source>Running</source>
-            <translation>Hardloop</translation>
+            <translation>Aktief</translation>
         </message>
         <message>
             <source>Stopping…</source>
-            <translation>Hou op…</translation>
+            <translation>Besig om te stop…</translation>
         </message>
         <message>
             <source>This download requires an authorized SmartProxy route.</source>
-            <translation>Hierdie aflaai vereis 'n gemagtigde SmartProxy roete.</translation>
+            <translation>Hierdie aflaai vereis ’n gemagtigde SmartProxy-roete.</translation>
         </message>
         <message>
             <source>The saved link is missing from the credential vault.</source>
-            <translation>Die gestoor skakel is ontbreek in die geloofsbriewe kluis.</translation>
+            <translation>Die gestoorde skakel ontbreek in die wagwoordkluis.</translation>
         </message>
         <message>
             <source>The credential vault could not return this link.</source>
-            <translation>Die geloofsbriefbank kon nie hierdie skakel terugbring nie.</translation>
+            <translation>Die wagwoordkluis kon nie hierdie skakel verskaf nie.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>Hierdie private aflaai is nie meer beskikbaar nie.</translation>
+            <translation>Hierdie privaat aflaai is nie meer beskikbaar nie.</translation>
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
@@ -3450,15 +3450,15 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Die bron lêer of gids het verander.</translation>
+            <translation>Die bronlêer of bronvouer het verander.</translation>
         </message>
         <message>
             <source>Invalid public file link.</source>
-            <translation>Ongeldige openbare lêer skakel.</translation>
+            <translation>Ongeldige openbare skakel na ’n lêer.</translation>
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Die oordrag het uitgetel.</translation>
+            <translation>Die tydsbeperking vir die oordrag is oorskry.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3478,11 +3478,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>No eligible SmartProxy route or proxy credential is available.</source>
-            <translation>Daar is geen in aanmerking komende SmartProxy-roete- of proxy-akkreditasie beskikbaar nie.</translation>
+            <translation>Daar is geen geskikte SmartProxy-roete nie of die instaanbediener se aanmeldbesonderhede is nie beskikbaar nie.</translation>
         </message>
         <message>
             <source>MEGA error %1</source>
-            <translation>MEGA fout %1</translation>
+            <translation>MEGA-fout %1</translation>
         </message>
         <message>
             <source>The transfer could not be started or saved.</source>
@@ -3494,7 +3494,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
-            <translation>Nog 'n MegaBasterd2 venster het hierdie oordrag ry oop.</translation>
+            <translation>Hierdie waglys vir oordragte is reeds in ’n ander MegaBasterd2-venster oop.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3510,19 +3510,19 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Download links copied.</source>
-            <translation>Aflaai skakels gekopieer.</translation>
+            <translation>Aflaaiskakels gekopieer.</translation>
         </message>
         <message>
             <source>Some recent transfers could not be saved to history.</source>
-            <translation>Party onlangse oordragte kon nie in die geskiedenis bewaar word nie.</translation>
+            <translation>Sommige onlangse oordragte kon nie in die geskiedenis gestoor word nie.</translation>
         </message>
         <message>
             <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
-            <translation>Bron nie gestoor nie. Voeg ná herbegin dieselfde lêer met dieselfde bestemming en tydelike gids by om nagegane blokke te herstel.</translation>
+            <translation>Kon nie die bron stoor nie. Voeg ná die herbegin dieselfde lêer met dieselfde bestemming en dieselfde tydelike vouer by om die geverifieerde blokke te hergebruik.</translation>
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
-            <translation>Vordering nie gestoor nie. Gaan plaaslike berging na en probeer weer.</translation>
+            <translation>Kon nie die aflaaivordering stoor nie. Gaan die plaaslike berging na en probeer weer.</translation>
         </message>
     </context>
     <context>
@@ -3545,11 +3545,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Die geselekteerde lêers oorskry die oplaai ry limiet.</translation>
+            <translation>Die gekose lêers oorskry die limiet vir die oplaaiwaglys.</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>Geen in aanmerking komende rekeninge</translation>
+            <translation>Geen rekening voldoen aan die vereistes nie</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
@@ -3557,11 +3557,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Laai op / Geannuleer</translation>
+            <translation>Oplaai gekanselleer.</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Kon nie die beskikbare spasie nagaan nie. Gaan die rekeninge in MegaDoctor na.</translation>
+            <translation>Kon nie die beskikbare ruimte nagaan nie. Gaan die rekeninge in MegaDoctor na.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>
@@ -3569,23 +3569,23 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Kontroleer die beskikbare ruimte…</translation>
+            <translation>Gaan tans die beskikbare ruimte na…</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
-            <translation>'n Lêer met hierdie naam is reeds in die oplaailys.</translation>
+            <translation>Daar is reeds ’n lêer met hierdie naam op die oplaailys.</translation>
         </message>
         <message>
             <source>The upload list could not be restored. Your saved data has been preserved.</source>
-            <translation>Die oplaai lys kon nie herstel word. Jou gestoor data is bewaar.</translation>
+            <translation>Kon nie die oplaailys herstel nie. Jou gestoorde data het behoue gebly.</translation>
         </message>
         <message>
             <source>Changes to the upload list could not be saved.</source>
-            <translation>Veranderings aan die oplaai lys kon nie gestoor word nie.</translation>
+            <translation>Kon nie die veranderinge aan die oplaailys stoor nie.</translation>
         </message>
         <message>
             <source>Waiting to upload</source>
-            <translation>Wag om te laai</translation>
+            <translation>Wag om op te laai</translation>
         </message>
         <message>
             <source>Could not read the MEGA links.</source>
@@ -3603,94 +3603,94 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Taal / Stelsel verstek</translation>
+            <translation>Verander die taal van die koppelvlak sonder om oordragte te stop.</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Stelsel / Lig / Donker</translation>
+            <translation>Gebruik die stelseltema of kies die ligte of donker modus.</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Wys ikoon in die stelselbak / Oordragte</translation>
+            <translation>Wanneer jy die venster sluit, bly die toepassing in die stelselbalk en gaan die oordragte op die agtergrond voort.</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Wys bevestiging wanneer jy kopieer / Na die knipbord gekopieer</translation>
+            <translation>Wys kortliks ’n kennisgewing wanneer ’n item na die knipbord gekopieer word.</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
-            <translation>Wys ’n kennisgewing in die stelselbalk wanneer oordragte klaar is</translation>
+            <translation>Wys ’n kennisgewing op die werkskerm wanneer die oordragte op die waglys klaar is.</translation>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Sluit die program na alle suksesvolle oordragte. As een misluk, bly dit oop.</translation>
+            <translation>Sluit die toepassing af sodra alle oordragte geslaag het. As ’n oordrag misluk, bly die toepassing oop.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Tydelike vouer vir nuwe aflaaie / Kies 'n skryfbare plaaslike gids.</translation>
+            <translation>Stoor onvoltooide aflaaie hier. Kies ’n plaaslike skyf met genoeg vrye ruimte.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
-            <translation>Voeg hele vouers by sonder om te vra watter lêers ek wil hê</translation>
+            <translation>Voeg al die lêers van ’n vouerskakel by die waglys sonder om die keusevenster oop te maak.</translation>
         </message>
         <message>
             <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
-            <translation>Herlaai vouers altyd vanaf MEGA</translation>
+            <translation>Vra MEGA vir ’n bygewerkte lêerlys in plaas daarvan om die gestoorde kopie te gebruik.</translation>
         </message>
         <message>
             <source>Join numbered parts once the complete set has downloaded.</source>
-            <translation>Voeg afgelaaide dele outomaties saam</translation>
+            <translation>Voeg die genommerde dele saam sodra almal afgelaai is.</translation>
         </message>
         <message>
             <source>Keep the merged file and remove its parts only after verification succeeds.</source>
-            <translation>Vee afgelaaide dele ná suksesvolle verifikasie uit</translation>
+            <translation>Behou die saamgevoegde lêer en vee die dele slegs uit as die verifikasie slaag.</translation>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Behou afgelaaide blokke wanneer jy kanselleer / Aflaaie / Hervat</translation>
+            <translation>Behou die gedeeltelik afgelaaide data sodat jy ’n gekanselleerde aflaai kan hervat.</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Identifiseer skakels op die clipboard / Voeg skakels in</translation>
+            <translation>Soek ondersteunde aflaaiskakels in die gekopieerde teks.</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
-            <translation>Skep duimnaels vir prente en video’s tydens oplaai</translation>
+            <translation>Skep voorskoue van ondersteunde foto’s en video’s tydens oplaai.</translation>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Laai metadata as TXT op / Videometadata</translation>
+            <translation>Voeg ’n tekslêer met die mediabesonderhede by die oplaai.</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
-            <translation>In staat stel SmartProxy</translation>
+            <translation>Gebruik by verstek die ingestelde SmartProxy-reëls vir nuwe aflaaie.</translation>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Gebruik eers die direkte MEGA-kwota / SmartProxy</translation>
+            <translation>Gebruik jou direkte MEGA-kwota voordat die toepassing na SmartProxy oorskakel.</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
-            <translation>Kies lukraak tussen instaanbedieners met dieselfde telling</translation>
+            <translation>Kies lukraak tussen instaanbedieners met dieselfde telling.</translation>
         </message>
         <message>
             <source>Choose a new route after each block downloads successfully.</source>
-            <translation>Draai na elke suksesvolle blok</translation>
+            <translation>Kies ’n nuwe roete ná elke blok wat suksesvol afgelaai is.</translation>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Verfris / SmartProxy</translation>
+            <translation>Herlaai die gestoorde SmartProxy-bronne nou.</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
-            <translation>Teken diagnostiese gebeure aan. Die regstreekse aansig behou die laaste %1 reëls.</translation>
+            <translation>Teken diagnostiese gebeure aan om probleme te help oplos. Die regstreekse aansig behou die laaste %1 reëls.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::Streaming</name>
         <message>
             <source>No MEGA or MegaCrypter file links found.</source>
-            <translation>Geen MEGA- of MegaCrypter-skakels gevind nie.</translation>
+            <translation>Geen skakels na MEGA- of MegaCrypter-lêers gevind nie.</translation>
         </message>
         <message>
             <source>Check the links and port.</source>
@@ -3706,7 +3706,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Cannot open file link %1.</source>
-            <translation>Kan nie skakel %1 oopmaak nie.</translation>
+            <translation>Kan nie lêerskakel %1 oopmaak nie.</translation>
         </message>
         <message>
             <source>Check the names and numbering of the parts.</source>
@@ -3718,14 +3718,14 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
-            <translation>Leesfout. Maak die skakel weer oop.</translation>
+            <translation>Leesfout tydens stroming. Maak die skakel weer oop om weer te probeer.</translation>
         </message>
     </context>
     <context>
         <name>QObject</name>
         <message>
             <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
-            <translation>Ek kan nie die proxy-erkennings laai nie. Maak die stelsel geloofsbriewe winkel oop en probeer weer.</translation>
+            <translation>Kan nie die instaanbediener se aanmeldbesonderhede laai nie. Ontsluit die stelsel se wagwoordkluis en probeer weer.</translation>
         </message>
     </context>
 </TS>

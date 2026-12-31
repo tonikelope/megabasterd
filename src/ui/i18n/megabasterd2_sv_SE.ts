@@ -5,7 +5,7 @@
         <name>AboutDialog</name>
         <message>
             <source>Checking for updates…</source>
-            <translation>Söker uppdateringar…</translation>
+            <translation>Söker efter uppdateringar…</translation>
         </message>
         <message>
             <source>No newer release found.</source>
@@ -17,11 +17,11 @@
         </message>
         <message>
             <source>Downloading %1%</source>
-            <translation>Hämtar %1%</translation>
+            <translation>Laddar ned %1 %</translation>
         </message>
         <message>
             <source>Verifying startup…</source>
-            <translation>Kontrollerar start…</translation>
+            <translation>Kontrollerar att programmet startar…</translation>
         </message>
         <message>
             <source>Version %1 is ready.</source>
@@ -29,7 +29,7 @@
         </message>
         <message>
             <source>Finish pending tasks before restarting.</source>
-            <translation>Slutför uppgifterna innan omstart.</translation>
+            <translation>Slutför pågående uppgifter före omstart.</translation>
         </message>
         <message>
             <source>Update failed. Try again or visit GitHub Releases.</source>
@@ -45,7 +45,7 @@
         </message>
         <message>
             <source>Check for updates</source>
-            <translation>Sök uppdateringar</translation>
+            <translation>Sök efter uppdateringar</translation>
         </message>
         <message>
             <source>More MEGA, but above all more BASTERD than ever!</source>
@@ -65,7 +65,7 @@
         </message>
         <message>
             <source>Made in Spain</source>
-            <translation>Tillverkad i Spanien</translation>
+            <translation>Utvecklat i Spanien</translation>
         </message>
         <message>
             <source>Close</source>
@@ -111,11 +111,11 @@
         </message>
         <message>
             <source>Only expired MEGA sessions on this device will be cleared. Accounts, passwords and cached files will be kept.</source>
-            <translation>Endast utgångna MEGA-sessioner på den här enheten tas bort. Konton, lösenord och cache sparas.</translation>
+            <translation>Endast utgångna MEGA-sessioner på den här enheten tas bort. Konton, lösenord och cachelagrade filer behålls.</translation>
         </message>
         <message>
             <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
-            <translation>Uppdaterar utrymme, filer och länkar med din MEGA-session eller det importerade lösenordet.</translation>
+            <translation>Uppdaterar uppgifter om lagringsutrymme, filer och länkar med hjälp av din MEGA-session eller det importerade lösenordet.</translation>
         </message>
         <message>
             <source>Only new or unverified accounts</source>
@@ -142,18 +142,18 @@
         <name>AccountLinksDialog</name>
         <message>
             <source>All files and folders in each selected cloud drive</source>
-            <translation>Alla filer och mappar i molnet för varje valt konto</translation>
+            <translation>Alla filer och mappar i varje markerat kontos molnlagring</translation>
         </message>
     </context>
     <context>
         <name>AccountList</name>
         <message>
             <source>Remove selected accounts from this device?</source>
-            <translation>Ta bort utvalda konton från den här enheten?</translation>
+            <translation>Ta bort markerade konton från den här enheten?</translation>
         </message>
         <message>
             <source>Saved passwords for these accounts will also be removed. Files in MEGA will be kept.</source>
-            <translation>Sparade lösenord tas också bort. Filer i MEGA behålls.</translation>
+            <translation>Även sparade lösenord för dessa konton tas bort. Filerna på MEGA behålls.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -165,7 +165,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Sök konton</translation>
+            <translation>Sök efter konton</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -177,11 +177,11 @@
         </message>
         <message>
             <source>Selected: %1</source>
-            <translation>Markerade %1</translation>
+            <translation>Markerade: %1</translation>
         </message>
         <message>
             <source>Free space in selection</source>
-            <translation>Ledigt i urvalet</translation>
+            <translation>Ledigt utrymme för markerade konton</translation>
         </message>
         <message>
             <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
@@ -193,11 +193,11 @@
         </message>
         <message>
             <source>Include in automatic allocation</source>
-            <translation>Inkludera i automatisk tilldelning</translation>
+            <translation>Ta med i automatisk fördelning</translation>
         </message>
         <message>
             <source>Exclude from automatic allocation</source>
-            <translation>Uteslutande från automatisk tilldelning</translation>
+            <translation>Undanta från automatisk fördelning</translation>
         </message>
         <message>
             <source>Copy email addresses</source>
@@ -213,7 +213,7 @@
         </message>
         <message>
             <source>Sort by email</source>
-            <translation>Sortera per e-post</translation>
+            <translation>Sortera efter e-postadress</translation>
         </message>
         <message>
             <source>Connection</source>
@@ -229,7 +229,7 @@
         </message>
         <message>
             <source>Used space</source>
-            <translation>Användt utrymme</translation>
+            <translation>Använt utrymme</translation>
         </message>
         <message>
             <source>No accounts yet</source>
@@ -241,7 +241,7 @@
         </message>
         <message>
             <source>Busy</source>
-            <translation>Jag är upptagen.</translation>
+            <translation>Upptagen</translation>
         </message>
         <message>
             <source>Signed in</source>
@@ -253,15 +253,15 @@
         </message>
         <message>
             <source>No matching accounts</source>
-            <translation>Inga motsvarande konton</translation>
+            <translation>Inga matchande konton</translation>
         </message>
         <message>
             <source>Hide password</source>
-            <translation>Hybla lösenord</translation>
+            <translation>Dölj lösenord</translation>
         </message>
         <message>
             <source>Total free space</source>
-            <translation>Totalt fritt utrymme</translation>
+            <translation>Totalt ledigt utrymme</translation>
         </message>
     </context>
     <context>
@@ -276,7 +276,7 @@
         </message>
         <message>
             <source>Choose files to upload</source>
-            <translation>Ladda upp filer</translation>
+            <translation>Välj filer att ladda upp</translation>
         </message>
         <message>
             <source>Copy public links</source>
@@ -284,7 +284,7 @@
         </message>
         <message>
             <source>Copy public link</source>
-            <translation>Kopiera den offentliga länken</translation>
+            <translation>Kopiera offentlig länk</translation>
         </message>
         <message>
             <source>Create public links</source>
@@ -292,23 +292,23 @@
         </message>
         <message>
             <source>Create public link</source>
-            <translation>Skapa ett offentligt länk</translation>
+            <translation>Skapa offentlig länk</translation>
         </message>
         <message>
             <source>Revoke public links</source>
-            <translation>Avskaffa offentliga länkar</translation>
+            <translation>Återkalla offentliga länkar</translation>
         </message>
         <message>
             <source>Revoke public link</source>
-            <translation>Upphäva den offentliga länken</translation>
+            <translation>Återkalla offentlig länk</translation>
         </message>
         <message>
             <source>Select visible items</source>
-            <translation>Välj synliga objekt</translation>
+            <translation>Markera synliga objekt</translation>
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Rensa markering</translation>
+            <translation>Avmarkera alla</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -316,11 +316,11 @@
         </message>
         <message>
             <source>Copy name</source>
-            <translation>Kopianamn</translation>
+            <translation>Kopiera namn</translation>
         </message>
         <message>
             <source>Copy path</source>
-            <translation>Kopiera väg</translation>
+            <translation>Kopiera sökväg</translation>
         </message>
         <message>
             <source>Create folder</source>
@@ -328,11 +328,11 @@
         </message>
         <message>
             <source>New name</source>
-            <translation>Ny namn</translation>
+            <translation>Nytt namn</translation>
         </message>
         <message>
             <source>Folder name</source>
-            <translation>Fältnamn</translation>
+            <translation>Mappnamn</translation>
         </message>
         <message>
             <source>Create</source>
@@ -384,15 +384,15 @@
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Alla som har en länk kan komma åt den motsvarande filen eller mappen.</translation>
+            <translation>Alla som har länken kan komma åt filen eller mappen som den leder till.</translation>
         </message>
         <message>
             <source>Saved on this device</source>
-            <translation>Lagrat på denna enhet</translation>
+            <translation>Sparad på den här enheten</translation>
         </message>
         <message>
             <source>This session only</source>
-            <translation>Bara denna session.</translation>
+            <translation>Endast den här sessionen</translation>
         </message>
         <message>
             <source>Email address</source>
@@ -404,7 +404,7 @@
         </message>
         <message>
             <source>Verification code</source>
-            <translation>Verifikationskod</translation>
+            <translation>Verifieringskod</translation>
         </message>
         <message>
             <source>Sign in</source>
@@ -412,7 +412,7 @@
         </message>
         <message>
             <source>Restore saved session</source>
-            <translation>Återställ session</translation>
+            <translation>Återställ sparad session</translation>
         </message>
         <message>
             <source>Remove account from this device</source>
@@ -428,7 +428,7 @@
         </message>
         <message>
             <source>Sign out on this device</source>
-            <translation>Logga ut på denna enhet</translation>
+            <translation>Logga ut på den här enheten</translation>
         </message>
         <message>
             <source>Up</source>
@@ -452,15 +452,15 @@
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Släpp här filer och mappar.</translation>
+            <translation>Släpp filer och mappar här.</translation>
         </message>
         <message>
             <source>Destination</source>
-            <translation>Destination</translation>
+            <translation>Mål</translation>
         </message>
         <message>
             <source>Automatically selects an account with enough free space for each upload.</source>
-            <translation>Välj ett konto med tillräckligt utrymme för varje uppladdning.</translation>
+            <translation>Väljer automatiskt ett konto med tillräckligt med ledigt utrymme för varje uppladdning.</translation>
         </message>
         <message>
             <source>Select an account</source>
@@ -468,19 +468,19 @@
         </message>
         <message>
             <source>Manage account</source>
-            <translation>Förvalta konto</translation>
+            <translation>Hantera konto</translation>
         </message>
         <message>
             <source>The first account with enough space will be used.</source>
-            <translation>Det första kontot med tillräckligt med utrymme kommer att användas.</translation>
+            <translation>Det första kontot med tillräckligt med ledigt utrymme används.</translation>
         </message>
         <message>
             <source>Remote folder (optional)</source>
-            <translation>Målmapp (valfritt)</translation>
+            <translation>Mapp i molnet (valfritt)</translation>
         </message>
         <message>
             <source>Batch folder (optional)</source>
-            <translation>Mapp för gruppen (valfritt)</translation>
+            <translation>Gemensam mapp (valfritt)</translation>
         </message>
         <message>
             <source>Missing folders will be created. Start with / to use the cloud root.</source>
@@ -492,23 +492,23 @@
         </message>
         <message>
             <source>Split folder</source>
-            <translation>Split- mapp</translation>
+            <translation>Dela upp mapp</translation>
         </message>
         <message>
             <source>Create a separate transfer for each top-level file and folder.</source>
-            <translation>Skapa en separat överföring för varje toppnivåfil och mapp.</translation>
+            <translation>Skapa en separat överföring för varje fil och mapp på den översta nivån.</translation>
         </message>
         <message>
             <source>Split file</source>
-            <translation>Split fil</translation>
+            <translation>Dela upp fil</translation>
         </message>
         <message>
             <source>Keep all items in one account</source>
-            <translation>Håll alla artiklar på ett konto</translation>
+            <translation>Behåll alla objekt på samma konto</translation>
         </message>
         <message>
             <source>Part</source>
-            <translation>En del</translation>
+            <translation>Del</translation>
         </message>
         <message>
             <source>All parts</source>
@@ -516,11 +516,11 @@
         </message>
         <message>
             <source>Start upload</source>
-            <translation>Börja ladda upp</translation>
+            <translation>Starta uppladdning</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>Import</translation>
+            <translation>Importera</translation>
         </message>
         <message>
             <source>Save or renew the session on this device</source>
@@ -528,15 +528,15 @@
         </message>
         <message>
             <source>Selection</source>
-            <translation>Utval</translation>
+            <translation>Markering</translation>
         </message>
         <message>
             <source>Copy all public links in this account</source>
-            <translation>Kopiera alla offentliga länkar i detta konto</translation>
+            <translation>Kopiera alla offentliga länkar för det här kontot</translation>
         </message>
         <message>
             <source>Upload folder…</source>
-            <translation>Lägg upp mappen...</translation>
+            <translation>Ladda upp mapp…</translation>
         </message>
         <message>
             <source>Upload files…</source>
@@ -544,7 +544,7 @@
         </message>
         <message>
             <source>Upload progress</source>
-            <translation>Ladda upp</translation>
+            <translation>Uppladdningsförlopp</translation>
         </message>
         <message>
             <source>Files in %1</source>
@@ -552,7 +552,7 @@
         </message>
         <message>
             <source>Unavailable link</source>
-            <translation>Länk inte tillgänglig</translation>
+            <translation>Länken är inte tillgänglig</translation>
         </message>
         <message>
             <source>Open</source>
@@ -572,26 +572,26 @@
         </message>
         <message>
             <source>Load more</source>
-            <translation>Ladda mer</translation>
+            <translation>Visa fler</translation>
         </message>
     </context>
     <context>
         <name>DoctorNodeDialog</name>
         <message>
             <source>This selection is no longer available. Refresh the account.</source>
-            <translation>Detta val är inte längre tillgängligt.</translation>
+            <translation>Markeringen är inte längre tillgänglig. Uppdatera kontot.</translation>
         </message>
         <message>
             <source>Destination account</source>
-            <translation>Destinationskonto</translation>
+            <translation>Målkonto</translation>
         </message>
         <message>
             <source>Destination folder</source>
-            <translation>Destinationsmappen</translation>
+            <translation>Målmapp</translation>
         </message>
         <message>
             <source>The originals will be moved to the Rubbish Bin after the copies are verified.</source>
-            <translation>Originalerna kommer att flyttas till sopthuset efter att kopiorna har verifierats.</translation>
+            <translation>Originalen flyttas till papperskorgen när kopiorna har verifierats.</translation>
         </message>
         <message>
             <source>Move</source>
@@ -613,35 +613,35 @@
         </message>
         <message>
             <source>Copy to…</source>
-            <translation>- Jag har kopierat...</translation>
+            <translation>Kopiera till…</translation>
         </message>
         <message>
             <source>Move to…</source>
-            <translation>Flytta till...</translation>
+            <translation>Flytta till…</translation>
         </message>
         <message>
             <source>Copy paths</source>
-            <translation>Kopiera vägar</translation>
+            <translation>Kopiera sökvägar</translation>
         </message>
         <message>
             <source>Copy names</source>
-            <translation>Kopia namn</translation>
+            <translation>Kopiera namn</translation>
         </message>
         <message>
             <source>Copy node ID</source>
-            <translation>Kopiera knut ID</translation>
+            <translation>Kopiera nod-ID</translation>
         </message>
         <message>
             <source>Copy public link ID</source>
-            <translation>Kopiera det offentliga länk-ID</translation>
+            <translation>Kopiera den offentliga länkens ID</translation>
         </message>
         <message>
             <source>Manage account</source>
-            <translation>Förvalta konto</translation>
+            <translation>Hantera konto</translation>
         </message>
         <message>
             <source>Permanently delete all files in the cloud drive and the Rubbish Bin?</source>
-            <translation>Ta bort alla filer i molnet och skräpskåpet?</translation>
+            <translation>Radera alla filer i molnlagringen och papperskorgen permanent?</translation>
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
@@ -653,7 +653,7 @@
         </message>
         <message>
             <source>Permanently delete</source>
-            <translation>Permanent radering</translation>
+            <translation>Radera permanent</translation>
         </message>
         <message>
             <source>Copy all public links</source>
@@ -661,7 +661,7 @@
         </message>
         <message>
             <source>Read emails</source>
-            <translation>Läs e-postmeddelanden</translation>
+            <translation>Läs e-post</translation>
         </message>
         <message>
             <source>Empty account</source>
@@ -669,39 +669,39 @@
         </message>
         <message>
             <source>Show in folder</source>
-            <translation>Visa i mappen</translation>
+            <translation>Visa i mapp</translation>
         </message>
         <message>
             <source>Delete</source>
-            <translation>Ta bort</translation>
+            <translation>Radera</translation>
         </message>
         <message>
             <source>Expand all</source>
-            <translation>Utöka allt</translation>
+            <translation>Fäll ut alla</translation>
         </message>
         <message>
             <source>Collapse all</source>
-            <translation>Alla kollapsar.</translation>
+            <translation>Fäll ihop alla</translation>
         </message>
         <message>
             <source>Refresh account</source>
-            <translation>Uppdateringskonto</translation>
+            <translation>Uppdatera konto</translation>
         </message>
         <message>
             <source>Account actions</source>
-            <translation>Aktioner för konton</translation>
+            <translation>Kontoåtgärder</translation>
         </message>
         <message>
             <source>Loading…</source>
-            <translation>Laddning...</translation>
+            <translation>Läser in…</translation>
         </message>
         <message>
             <source>Could not read the saved contents.</source>
-            <translation>Jag kunde inte läsa det sparas.</translation>
+            <translation>Det gick inte att läsa det sparade innehållet.</translation>
         </message>
         <message>
             <source>No saved files or folders</source>
-            <translation>Inga lagra filer eller mappar</translation>
+            <translation>Inga sparade filer eller mappar</translation>
         </message>
     </context>
     <context>
@@ -716,7 +716,7 @@
         </message>
         <message>
             <source>Use default download folder</source>
-            <translation>Använd standardmappen för hämtningar</translation>
+            <translation>Använd standardmappen för nedladdningar</translation>
         </message>
     </context>
     <context>
@@ -766,15 +766,15 @@
         </message>
         <message>
             <source>Output folder</source>
-            <translation>Utgångsmappen</translation>
+            <translation>Målmapp</translation>
         </message>
         <message>
             <source>File tools</source>
-            <translation>Filerverktyg</translation>
+            <translation>Filverktyg</translation>
         </message>
         <message>
             <source>Split files</source>
-            <translation>Delade filer</translation>
+            <translation>Dela upp filer</translation>
         </message>
         <message>
             <source>Merge parts</source>
@@ -782,22 +782,22 @@
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Ta bort delarna och .sha1-filen efter kontroll</translation>
+            <translation>Ta bort delarna och .sha1-filen efter godkänd kontroll</translation>
         </message>
         <message>
             <source>Start</source>
-            <translation>Börja</translation>
+            <translation>Starta</translation>
         </message>
     </context>
     <context>
         <name>ImportAccountsDialog</name>
         <message>
             <source>Choose the MegaDoctor folder</source>
-            <translation>Välj mappen MegaDoctor</translation>
+            <translation>Välj MegaDoctor-mapp</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Importkontoer</translation>
+            <translation>Importera konton</translation>
         </message>
         <message>
             <source>Import accounts and cache from MegaDoctor</source>
@@ -805,19 +805,19 @@
         </message>
         <message>
             <source>Paste accounts</source>
-            <translation>Lägga in konton</translation>
+            <translation>Klistra in konton</translation>
         </message>
         <message>
             <source>Import from MegaDoctor</source>
-            <translation>Import från MegaDoctor</translation>
+            <translation>Importera från MegaDoctor</translation>
         </message>
         <message>
             <source>Select the .megadoctor folder. Accounts and cached data will be stored encrypted on this device. Existing accounts will be skipped.</source>
-            <translation>Välj mappen .megadoctor. Konter och cache data kommer att lagras krypterade på den här enheten.</translation>
+            <translation>Välj mappen .megadoctor. Konton och cachelagrade data sparas krypterade på den här enheten. Befintliga konton hoppas över.</translation>
         </message>
         <message>
             <source>Choose folder…</source>
-            <translation>Välj mappen...</translation>
+            <translation>Välj mapp…</translation>
         </message>
         <message>
             <source>One account per line</source>
@@ -825,7 +825,7 @@
         </message>
         <message>
             <source>Paste a list of existing accounts</source>
-            <translation>Lämna en lista över befintliga konton</translation>
+            <translation>Klistra in en lista med befintliga konton</translation>
         </message>
         <message>
             <source>Remember passwords for new accounts</source>
@@ -833,7 +833,7 @@
         </message>
         <message>
             <source>Remember passwords in the system credential store</source>
-            <translation>Kom ihåg lösenord i systemet kredensbutiken</translation>
+            <translation>Spara lösenord i systemets lagring för inloggningsuppgifter</translation>
         </message>
         <message>
             <source>Update local passwords</source>
@@ -853,14 +853,14 @@
         </message>
         <message>
             <source>Import</source>
-            <translation>Import</translation>
+            <translation>Importera</translation>
         </message>
     </context>
     <context>
         <name>LinkConfirmation</name>
         <message>
             <source>Revoke public links</source>
-            <translation>Avskaffa offentliga länkar</translation>
+            <translation>Återkalla offentliga länkar</translation>
         </message>
         <message>
             <source>Create public links</source>
@@ -868,15 +868,15 @@
         </message>
         <message>
             <source>The links will stop working.</source>
-            <translation>Länkarna kommer att sluta fungera.</translation>
+            <translation>Länkarna slutar fungera.</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Alla som har en länk kan komma åt den motsvarande filen eller mappen.</translation>
+            <translation>Alla som har länken kan komma åt filen eller mappen som den leder till.</translation>
         </message>
         <message>
             <source>Public links will include the decryption keys.</source>
-            <translation>Offentliga länkar kommer att innehålla dekrypteringsnycklarna.</translation>
+            <translation>De offentliga länkarna innehåller dekrypteringsnycklarna.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -884,7 +884,7 @@
         </message>
         <message>
             <source>Revoke link</source>
-            <translation>Avbrytningslänk</translation>
+            <translation>Återkalla länk</translation>
         </message>
         <message>
             <source>Create and copy</source>
@@ -895,23 +895,23 @@
         <name>MailInboxDialog</name>
         <message>
             <source>Inbox</source>
-            <translation>Inkomstfält</translation>
+            <translation>Inkorg</translation>
         </message>
         <message>
             <source>This action will send the address and mailbox password to the email provider.</source>
-            <translation>Denna åtgärd kommer att skicka adressen och lösenordet till e-postleverantören.</translation>
+            <translation>E-postadressen och postlådans lösenord skickas till e-postleverantören.</translation>
         </message>
         <message>
             <source>Mailbox password</source>
-            <translation>Postlådan lösenord</translation>
+            <translation>Lösenord för postlådan</translation>
         </message>
         <message>
             <source>Use saved password</source>
-            <translation>Använd lagrat lösenord</translation>
+            <translation>Använd sparat lösenord</translation>
         </message>
         <message>
             <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
-            <translation>Använd endast det sparas lösenordet om adressen och lösenordet också tillhör din postlåda.</translation>
+            <translation>Använd bara det sparade lösenordet om du loggar in på postlådan med samma adress och lösenord.</translation>
         </message>
         <message>
             <source>No messages</source>
@@ -927,7 +927,7 @@
         </message>
         <message>
             <source>Previous</source>
-            <translation>Tidigare</translation>
+            <translation>Föregående</translation>
         </message>
         <message>
             <source>Next</source>
@@ -939,7 +939,7 @@
         </message>
         <message>
             <source>Back to inbox</source>
-            <translation>Tillbaka till postfält</translation>
+            <translation>Tillbaka till inkorgen</translation>
         </message>
         <message>
             <source>Close</source>
@@ -970,7 +970,7 @@
         </message>
         <message>
             <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
-            <translation>Varje kommando körs högst en gång varannan minut. ”Testa” kör det direkt.</translation>
+            <translation>Varje kommando körs automatiskt högst en gång per 2 minuter. Med ”Testa” kör du det direkt.</translation>
         </message>
         <message>
             <source>When the download quota is reached</source>
@@ -1025,7 +1025,7 @@
         </message>
         <message>
             <source>Download personal data</source>
-            <translation>Hämta personuppgifter</translation>
+            <translation>Ladda ned personuppgifter</translation>
         </message>
         <message>
             <source>Open in system browser</source>
@@ -1045,7 +1045,7 @@
         </message>
         <message>
             <source>The app will close and remove local accounts, sessions and cache.</source>
-            <translation>Appen stängs och tar bort lokala konton, sessioner och cache.</translation>
+            <translation>Appen stängs och lokala konton, sessioner och cache tas bort.</translation>
         </message>
         <message>
             <source>History, settings and proxies will also be deleted.</source>
@@ -1064,7 +1064,7 @@
         <name>MailBatch</name>
         <message>
             <source>Opened inboxes</source>
-            <translation>Öppna inkorgar</translation>
+            <translation>Öppnade inkorgar</translation>
         </message>
         <message>
             <source>Copy all</source>
@@ -1083,7 +1083,7 @@
         <name>Main</name>
         <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
-            <translation>Andra användare med åtkomst till mappen kan eventuellt läsa delvis hämtade filer.</translation>
+            <translation>Andra användare med åtkomst till mappen kan kanske läsa delvis nedladdade filer.</translation>
         </message>
         <message>
             <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
@@ -1091,15 +1091,15 @@
         </message>
         <message>
             <source>Delete from MEGA</source>
-            <translation>Ta bort från MEGA</translation>
+            <translation>Radera från MEGA</translation>
         </message>
         <message>
             <source>Deleted from MEGA</source>
-            <translation>Borttaget från MEGA</translation>
+            <translation>Raderat från MEGA</translation>
         </message>
         <message>
             <source>This will delete the folder and all its contents.</source>
-            <translation>Mappen och allt innehåll tas bort.</translation>
+            <translation>Mappen och allt innehåll raderas.</translation>
         </message>
         <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
@@ -1135,31 +1135,31 @@
         </message>
         <message>
             <source>Applied. Active transfers keep their route.</source>
-            <translation>Inställningar tillämpas. Aktiva överföringar behåller sin nuvarande koppling.</translation>
+            <translation>Inställningarna har tillämpats. Pågående överföringar behåller sin anslutningsväg.</translation>
         </message>
         <message>
             <source>Check the profile, credentials and credential store.</source>
-            <translation>Kolla profilen, legitimationerna och legitimationsbutiken.</translation>
+            <translation>Kontrollera profilen, inloggningsuppgifterna och systemets lagring av dessa uppgifter.</translation>
         </message>
         <message>
             <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
-            <translation>Denna webbplats kommer att få sessionidentifieraren (SID) för alla MEGA-konto som du väljer för nedladdning eller streaming. Det skulle behöva din session och kvoten. Endast godkänna en webbplats du litar på. Tillståndet gäller tills det återkallas. Att återkalla tillståndet kan inte invalidera ett SID som redan har skickats.</translation>
+            <translation>Webbplatsen får sessions-ID (SID) för varje MEGA-konto som du väljer för nedladdningar eller strömning. Den kan använda din session och din kvot. Ge bara behörighet till webbplatser du litar på. Behörigheten gäller tills du återkallar den. Det går inte att ta tillbaka ett SID som redan har skickats.</translation>
         </message>
         <message>
             <source>Authorize SID</source>
-            <translation>Tillåt SID</translation>
+            <translation>Tillåt att SID skickas</translation>
         </message>
         <message>
             <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
-            <translation>Används för nedladdningar och streaming från MEGA och auktoriserade MegaCrypter domäner.</translation>
+            <translation>Används för nedladdningar och strömning från MEGA och godkända MegaCrypter-domäner.</translation>
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Rensa markering</translation>
+            <translation>Avmarkera alla</translation>
         </message>
         <message>
             <source>Select completed transfers in the loaded history</source>
-            <translation>Välj slutförda överföringar i laddningshistorien</translation>
+            <translation>Markera slutförda överföringar i den inlästa historiken</translation>
         </message>
         <message>
             <source>Copy</source>
@@ -1175,11 +1175,11 @@
         </message>
         <message>
             <source>Testing proxy…</source>
-            <translation>Testar proxy...</translation>
+            <translation>Testar proxyserver…</translation>
         </message>
         <message>
             <source>General proxy</source>
-            <translation>Allmän proxy</translation>
+            <translation>Allmän proxyserver</translation>
         </message>
         <message>
             <source>Direct connection</source>
@@ -1191,7 +1191,7 @@
         </message>
         <message>
             <source>Downloads</source>
-            <translation>Hämtningar</translation>
+            <translation>Nedladdningar</translation>
         </message>
         <message>
             <source>GitHub, mail.tm, proxy feeds and other services</source>
@@ -1235,19 +1235,19 @@
         </message>
         <message>
             <source>Saved. Apply to switch profiles.</source>
-            <translation>Profil sparas. Klicka på Ansök för att byta profiler.</translation>
+            <translation>Profilen har sparats. Klicka på ”Använd” för att byta profil.</translation>
         </message>
         <message>
             <source>SmartProxy takes priority for download and streaming data when enabled.</source>
-            <translation>När SmartProxy är aktiverat prioriterar du nedladdningar och streaming.</translation>
+            <translation>När SmartProxy är aktiverat har det företräde för nedladdningar och strömning.</translation>
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Tillstånd / MegaCrypter (SID)</translation>
+            <translation>Behörigheter för MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Downloads och streaming använder endast det valda kontot för MEGA och auktoriserade domäner. Andra MegaCrypter-länkar förblir anonyma.</translation>
+            <translation>Vid nedladdningar och strömning används det valda kontot bara för MEGA och godkända domäner. För andra MegaCrypter-länkar är du anonym.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1255,7 +1255,7 @@
         </message>
         <message>
             <source>Could not save this permission.</source>
-            <translation>Jag kunde inte spara det här tillståndet.</translation>
+            <translation>Det gick inte att spara behörigheten.</translation>
         </message>
         <message>
             <source>Revoke</source>
@@ -1263,7 +1263,7 @@
         </message>
         <message>
             <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
-            <translation>Lämna in text som innehåller länkar till MEGA eller MegaCrypter. Varje video får en länk till spelaren. Numrerade .part-filer ansluts automatiskt.</translation>
+            <translation>Klistra in text med länkar till MEGA eller MegaCrypter. Varje video får en egen uppspelningslänk. Numrerade .part-filer slås ihop automatiskt.</translation>
         </message>
         <message>
             <source>Port</source>
@@ -1275,7 +1275,7 @@
         </message>
         <message>
             <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (Anonymt)</translation>
+            <translation>SmartProxy (endast anonymt)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1315,7 +1315,7 @@
         </message>
         <message>
             <source>New transfers wait in the queue until you unfreeze them.</source>
-            <translation>Nya överföringar väntar tills du frigör dem.</translation>
+            <translation>Nya överföringar väntar i kön tills du frigör dem.</translation>
         </message>
         <message>
             <source>Open DLC</source>
@@ -1347,7 +1347,7 @@
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>Använd 0 för obegränsad hastighet.</translation>
+            <translation>Ange 0 för obegränsad hastighet. Varje gräns gäller alla pågående överföringar tillsammans.</translation>
         </message>
         <message>
             <source>1 link</source>
@@ -1359,7 +1359,7 @@
         </message>
         <message>
             <source>Paste MEGA or MegaCrypter links, or text containing them</source>
-            <translation>Lämna in länkar eller text som innehåller MEGA eller MegaCrypter länkar</translation>
+            <translation>Klistra in MEGA- eller MegaCrypter-länkar eller text med sådana länkar</translation>
         </message>
         <message>
             <source>Add</source>
@@ -1367,15 +1367,15 @@
         </message>
         <message>
             <source>Reading…</source>
-            <translation>Att läsa…</translation>
+            <translation>Läser…</translation>
         </message>
         <message>
             <source>Choose download folder</source>
-            <translation>Välj nedladdning mapp</translation>
+            <translation>Välj nedladdningsmapp</translation>
         </message>
         <message>
             <source>MEGA download account</source>
-            <translation>Konto för MEGA-hämtningar</translation>
+            <translation>Konto för MEGA-nedladdningar</translation>
         </message>
         <message>
             <source>Without an account</source>
@@ -1403,11 +1403,11 @@
         </message>
         <message>
             <source>Download folder</source>
-            <translation>Ladda ner mapp</translation>
+            <translation>Nedladdningsmapp</translation>
         </message>
         <message>
             <source>Choose a writable local folder.</source>
-            <translation>Välj en skrigbar lokal mapp.</translation>
+            <translation>Välj en lokal mapp med skrivbehörighet.</translation>
         </message>
         <message>
             <source>Change…</source>
@@ -1415,7 +1415,7 @@
         </message>
         <message>
             <source>Simultaneous downloads</source>
-            <translation>Samtidigt laddas ner</translation>
+            <translation>Samtidiga nedladdningar</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1423,7 +1423,7 @@
         </message>
         <message>
             <source>Export settings</source>
-            <translation>Exportinställningar</translation>
+            <translation>Exportera inställningar</translation>
         </message>
         <message>
             <source>Closing…</source>
@@ -1439,11 +1439,11 @@
         </message>
         <message>
             <source>Import settings</source>
-            <translation>Importinställningar</translation>
+            <translation>Importera inställningar</translation>
         </message>
         <message>
             <source>MegaBasterd2 settings (*.json)</source>
-            <translation>MegaBasterd2 / Inställningar (*.json)</translation>
+            <translation>Inställningar för MegaBasterd2 (*.json)</translation>
         </message>
         <message>
             <source>Settings imported.</source>
@@ -1455,15 +1455,15 @@
         </message>
         <message>
             <source>Could not read or write these settings.</source>
-            <translation>Jag kunde inte läsa eller skriva dessa inställningar.</translation>
+            <translation>Det gick inte att läsa eller skriva inställningarna.</translation>
         </message>
         <message>
             <source>Choose a folder for these downloads</source>
-            <translation>Välj mapp för dessa hämtningar</translation>
+            <translation>Välj mapp för dessa nedladdningar</translation>
         </message>
         <message>
             <source>Temporary folder for new downloads</source>
-            <translation>Tillfällig mapp för nya hämtningar</translation>
+            <translation>Tillfällig mapp för nya nedladdningar</translation>
         </message>
         <message>
             <source>Exit when all transfers finish successfully</source>
@@ -1491,7 +1491,7 @@
         </message>
         <message>
             <source>Reconnect stalled downloads</source>
-            <translation>Återanslut hämtningar som har fastnat</translation>
+            <translation>Återanslut nedladdningar som har fastnat</translation>
         </message>
         <message>
             <source>Pauses and service wait times do not count.</source>
@@ -1503,15 +1503,15 @@
         </message>
         <message>
             <source>Detect links on the clipboard</source>
-            <translation>Upptäck länkar på klippbordet</translation>
+            <translation>Identifiera länkar i urklipp</translation>
         </message>
         <message>
             <source>Dismiss</source>
-            <translation>Uppsägning</translation>
+            <translation>Ignorera</translation>
         </message>
         <message>
             <source>Insert links</source>
-            <translation>Länkar</translation>
+            <translation>Infoga länkar</translation>
         </message>
         <message>
             <source>Clipboard links (%1)</source>
@@ -1519,15 +1519,15 @@
         </message>
         <message>
             <source>MegaCrypter password</source>
-            <translation>MegaCrypter lösenord</translation>
+            <translation>MegaCrypter-lösenord</translation>
         </message>
         <message>
             <source>Incorrect password. Try again.</source>
-            <translation>Falska lösenord.</translation>
+            <translation>Fel lösenord. Försök igen.</translation>
         </message>
         <message>
             <source>Link password</source>
-            <translation>Länk lösenord</translation>
+            <translation>Lösenord för länken</translation>
         </message>
         <message>
             <source>Later</source>
@@ -1535,7 +1535,7 @@
         </message>
         <message>
             <source>Unlock</source>
-            <translation>Öppna låset</translation>
+            <translation>Lås upp</translation>
         </message>
         <message>
             <source>Accounts</source>
@@ -1543,11 +1543,11 @@
         </message>
         <message>
             <source>Resume downloads</source>
-            <translation>Hämtningar / Återuppta</translation>
+            <translation>Återuppta nedladdningar</translation>
         </message>
         <message>
             <source>Pause downloads</source>
-            <translation>Hämtningar / Pausa</translation>
+            <translation>Pausa nedladdningar</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1571,7 +1571,7 @@
         </message>
         <message>
             <source>General</source>
-            <translation>General</translation>
+            <translation>Allmänt</translation>
         </message>
         <message>
             <source>Transfer history</source>
@@ -1579,11 +1579,11 @@
         </message>
         <message>
             <source>No finished transfers</source>
-            <translation>Inga färdiga överföringar</translation>
+            <translation>Inga avslutade överföringar</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Importkontoer</translation>
+            <translation>Importera konton</translation>
         </message>
         <message>
             <source>Enable SmartProxy</source>
@@ -1619,7 +1619,7 @@
         </message>
         <message>
             <source>Search files</source>
-            <translation>Sökfiler</translation>
+            <translation>Sök efter filer</translation>
         </message>
         <message>
             <source>Check the selected accounts or, if none are selected, all filtered accounts.</source>
@@ -1627,7 +1627,7 @@
         </message>
         <message>
             <source>Selected files</source>
-            <translation>Väljade filer</translation>
+            <translation>Valda filer</translation>
         </message>
         <message>
             <source>Continue</source>
@@ -1635,11 +1635,11 @@
         </message>
         <message>
             <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
-            <translation>Tillåt gruppåtkomst till dekrypterade delhämtningar (endast betrodda grupper)</translation>
+            <translation>Ge grupper åtkomst till dekrypterade delar av ofullständiga nedladdningar (endast betrodda grupper)</translation>
         </message>
         <message>
             <source>Same as download folder</source>
-            <translation>Samma som hämtningsmappen</translation>
+            <translation>Samma som nedladdningsmappen</translation>
         </message>
         <message>
             <source>Add entire folders without asking me to select files</source>
@@ -1659,11 +1659,11 @@
         </message>
         <message>
             <source>Set a minimum speed above 0. Reconnect after 30 seconds below it, up to 10 times per file.</source>
-            <translation>Ange ett minimivärde över 0. Efter 30 sekunder under gränsen återupprättas anslutningen högst 10 gånger per fil.</translation>
+            <translation>Ange en lägsta hastighet över 0. Om hastigheten ligger under gränsen i 30 sekunder görs en ny anslutning, högst 10 gånger per fil.</translation>
         </message>
         <message>
             <source>Simultaneous uploads</source>
-            <translation>Samtidigt uppladdning</translation>
+            <translation>Samtidiga uppladdningar</translation>
         </message>
         <message>
             <source>Language</source>
@@ -1675,19 +1675,19 @@
         </message>
         <message>
             <source>System</source>
-            <translation>Systemet</translation>
+            <translation>Följ systemet</translation>
         </message>
         <message>
             <source>Dark</source>
-            <translation>Mörkt.</translation>
+            <translation>Mörkt</translation>
         </message>
         <message>
             <source>Light</source>
-            <translation>Ljus</translation>
+            <translation>Ljust</translation>
         </message>
         <message>
             <source>Interface zoom</source>
-            <translation>Zöma gränssnittet</translation>
+            <translation>Gränssnittets zoomnivå</translation>
         </message>
         <message>
             <source>Zoom out</source>
@@ -1695,7 +1695,7 @@
         </message>
         <message>
             <source>%1%</source>
-            <translation>%1%</translation>
+            <translation>%1 %</translation>
         </message>
         <message>
             <source>Zoom in</source>
@@ -1703,15 +1703,15 @@
         </message>
         <message>
             <source>Reset</source>
-            <translation>Nollställ</translation>
+            <translation>Återställ</translation>
         </message>
         <message>
             <source>Reset interface zoom</source>
-            <translation>Omställning av gränssnitt zoom</translation>
+            <translation>Återställ gränssnittets zoomnivå</translation>
         </message>
         <message>
             <source>Freeze new downloads</source>
-            <translation>Frys nya hämtningar</translation>
+            <translation>Frys nya nedladdningar</translation>
         </message>
         <message>
             <source>Freeze new uploads</source>
@@ -1769,11 +1769,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Automatically merge downloaded parts</source>
-            <translation>Sammanfoga hämtade delar automatiskt</translation>
+            <translation>Slå ihop nedladdade delar automatiskt</translation>
         </message>
         <message>
             <source>Delete downloaded parts after successful verification</source>
-            <translation>Ta bort hämtade delar efter godkänd kontroll</translation>
+            <translation>Ta bort nedladdade delar efter godkänd kontroll</translation>
         </message>
         <message>
             <source>View original link</source>
@@ -1781,7 +1781,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Keep downloaded blocks when cancelling</source>
-            <translation>Behåll hämtade block vid avbrott</translation>
+            <translation>Behåll nedladdade block när du avbryter</translation>
         </message>
         <message>
             <source>Create image and video thumbnails on upload</source>
@@ -1789,11 +1789,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Show icon in system tray</source>
-            <translation>Visa ikon i systemplattan</translation>
+            <translation>Visa ikon i systemfältet</translation>
         </message>
         <message>
             <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
-            <translation>En annan version av MegaBasterd2 körs. Välj Exit från dess skåp ikon och öppna denna version igen.</translation>
+            <translation>En annan version av MegaBasterd2 körs. Välj ”Avsluta” i menyn för dess ikon i systemfältet och öppna sedan den här versionen igen.</translation>
         </message>
         <message>
             <source>Split folder: maximum size per subfolder</source>
@@ -1812,15 +1812,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <name>ProxyPage</name>
         <message>
             <source>Test in progress. See the debug log for details.</source>
-            <translation>TEST PÅGÅR (se felsökningsloggen för mer detaljerade resultat)</translation>
+            <translation>Test pågår. Se felsökningsloggen för mer detaljerade resultat.</translation>
         </message>
         <message>
             <source>Cancelling…</source>
-            <translation>AVBRYTER...</translation>
+            <translation>Avbryter…</translation>
         </message>
         <message>
             <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
-            <translation>Ett tillförlitligt test kräver minst ett MegaDoctor-konto för att skapa och hämta en testfil på 256 byte.</translation>
+            <translation>För ett tillförlitligt test behövs minst ett MegaDoctor-konto för att skapa och ladda ned en testfil på 256 byte.</translation>
         </message>
         <message>
             <source>Continue with HTTPS only</source>
@@ -1836,7 +1836,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Export working proxies</source>
-            <translation>Exportera fungerande</translation>
+            <translation>Exportera fungerande proxyservrar</translation>
         </message>
         <message>
             <source>Edit remote proxy lists</source>
@@ -1868,7 +1868,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Read remote lists when MegaBasterd2 starts</source>
-            <translation>Läs fjärrlistor när MegaBasterd2 startar</translation>
+            <translation>Läs in fjärrlistor när MegaBasterd2 startar</translation>
         </message>
         <message>
             <source>Block proxies that fail the test</source>
@@ -1884,23 +1884,23 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Clears the block without changing the test result or MEGA quota.</source>
-            <translation>Behåller testresultatet och MEGA-kvoten.</translation>
+            <translation>Tar bort blockeringen utan att ändra testresultatet eller MEGA-kvoten.</translation>
         </message>
         <message>
             <source>Removes the proxy and its block. Remote lists will skip it.</source>
-            <translation>Tar bort servern och blockeringen. Fjärrlistor hoppar över den.</translation>
+            <translation>Tar bort proxyservern och blockeringen. Servern hoppas över när fjärrlistor läses in.</translation>
         </message>
         <message>
             <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
-            <translation>Exporterar alla utan inloggningsuppgifter, även blockerade och otestade.</translation>
+            <translation>Exporterar alla proxyservrar utan inloggningsuppgifter, även blockerade och otestade.</translation>
         </message>
         <message>
             <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
-            <translation>Testar blockerade igen förutom vid kvotväntan. Ett godkänt test avblockerar servern.</translation>
+            <translation>Testar blockerade proxyservrar igen utom under väntetiden när kvoten är slut. Ett godkänt test avblockerar proxyservern.</translation>
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
-            <translation>Tills den avblockeras, tas bort eller klarar testet.</translation>
+            <translation>Blockeringen kvarstår tills proxyservern avblockeras, tas bort eller klarar ett nytt test.</translation>
         </message>
         <message>
             <source>Stops pending tests and keeps completed results.</source>
@@ -1908,7 +1908,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Stars reflect reliability and recent speed. A dash means untested.</source>
-            <translation>Stjärnor visar tillförlitlighet och aktuell hastighet. Streck betyder otestad.</translation>
+            <translation>Stjärnorna visar tillförlitligheten och den senast uppmätta hastigheten. Ett streck betyder att servern inte har testats.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -1948,7 +1948,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>After this interval, the next attempt can use the direct connection again. Active transfers keep their route.</source>
-            <translation>Efter den här tiden kan nästa försök använda direktanslutningen igen. Pågående överföringar behåller sin rutt.</translation>
+            <translation>Därefter kan nästa försök använda direktanslutningen igen. Pågående överföringar behåller sin anslutningsväg.</translation>
         </message>
         <message>
             <source>Advanced settings</source>
@@ -1956,11 +1956,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Refresh every (min, 0 to disable)</source>
-            <translation>Uppdatera varje (min, 0 till inaktivera)</translation>
+            <translation>Uppdateringsintervall (min, 0 för att stänga av)</translation>
         </message>
         <message>
             <source>Refresh interval</source>
-            <translation>Uppfriskningsintervall</translation>
+            <translation>Uppdateringsintervall</translation>
         </message>
         <message>
             <source>Connection timeout (1–120 s)</source>
@@ -1976,7 +1976,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Block duration</source>
-            <translation>Blockens varaktighet</translation>
+            <translation>Blockeringstid</translation>
         </message>
         <message>
             <source>Choose randomly among equally ranked proxies</source>
@@ -1984,7 +1984,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Rotera efter varje framgångsrik block</translation>
+            <translation>Byt anslutningsväg efter varje nedladdat block</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2004,7 +2004,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Import authorized proxy list</source>
-            <translation>Import auktoriserad proxy-lista</translation>
+            <translation>Importera lista med godkända proxyservrar</translation>
         </message>
         <message>
             <source>SmartProxy</source>
@@ -2012,15 +2012,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>Välj SmartProxy när du lägger till en offentlig filladdning. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a och SOCKS5 med fjärrkontroll DNS är berättigade.</translation>
+            <translation>Välj SmartProxy när du lägger till en offentlig fil för nedladdning. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a och SOCKS5 med DNS-uppslagning via proxyservern stöds.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
-            <translation>Den här byggnaden använder standarden MEGA för överföringar.</translation>
+            <translation>Den här versionen använder MEGA:s standardanslutning för överföringar.</translation>
         </message>
         <message>
             <source>Working proxies</source>
-            <translation>Arbetande proxy</translation>
+            <translation>Fungerande proxyservrar</translation>
         </message>
         <message>
             <source>Active routes: %1</source>
@@ -2032,7 +2032,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Test blocked proxies</source>
-            <translation>Testa blockerade</translation>
+            <translation>Testa blockerade proxyservrar</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2044,11 +2044,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Loading proxy catalog…</source>
-            <translation>Läda proxy-katalog…</translation>
+            <translation>Läser in proxykatalogen…</translation>
         </message>
         <message>
             <source>No proxies saved</source>
-            <translation>Inga proxies sparas</translation>
+            <translation>Inga sparade proxyservrar</translation>
         </message>
         <message>
             <source>Remove all proxies</source>
@@ -2060,7 +2060,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.</source>
-            <translation>Radera sparade poäng och statistik? Proxylistan, pågående hämtningar och tillfälliga blockeringar behålls.</translation>
+            <translation>Radera sparade poäng och statistik? Proxylistan, pågående nedladdningar och tillfälliga blockeringar behålls.</translation>
         </message>
         <message>
             <source>Saved sources will refill the list on refresh.</source>
@@ -2075,7 +2075,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <name>PublicFolderPage</name>
         <message>
             <source>Download</source>
-            <translation>Hämta</translation>
+            <translation>Ladda ned</translation>
         </message>
         <message>
             <source>%1 of %2 files  /  %3</source>
@@ -2103,11 +2103,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Expand</source>
-            <translation>Utöka</translation>
+            <translation>Fäll ut</translation>
         </message>
         <message>
             <source>Collapse</source>
-            <translation>Kollaps</translation>
+            <translation>Fäll ihop</translation>
         </message>
         <message>
             <source>Keep selected</source>
@@ -2119,11 +2119,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Reading folder…</source>
-            <translation>Läs mappen…</translation>
+            <translation>Läser in mappen…</translation>
         </message>
         <message>
             <source>Open a folder to choose which files to download.</source>
-            <translation>Öppna en mapp för att välja vilka filer du ska ladda ner.</translation>
+            <translation>Öppna en mapp för att välja vilka filer du vill ladda ned.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2142,7 +2142,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <name>QueueView</name>
         <message>
             <source>Waiting to split</source>
-            <translation>Väntar på delning</translation>
+            <translation>Väntar på uppdelning</translation>
         </message>
         <message>
             <source>Calculating SHA-1…</source>
@@ -2166,7 +2166,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
-            <translation>Avbryta delningen? Behåll eller ta bort färdiga och ofullständiga delar. Originalet sparas.</translation>
+            <translation>Avbryta uppdelningen? Du kan behålla färdiga och ofullständiga delar för att återanvända dem senare eller ta bort dem. Originalfilen påverkas inte.</translation>
         </message>
         <message>
             <source>Keep parts</source>
@@ -2190,7 +2190,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Delete local folder after upload</source>
-            <translation>Ta bort lokal mapp efter uppladdning</translation>
+            <translation>Radera lokal mapp efter uppladdning</translation>
         </message>
         <message>
             <source>Delete local file after upload</source>
@@ -2198,7 +2198,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Copy original link</source>
-            <translation>Kopiera ursprungliga länken</translation>
+            <translation>Kopiera ursprunglig länk</translation>
         </message>
         <message>
             <source>1 connection</source>
@@ -2210,11 +2210,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Cancel uploads</source>
-            <translation>Avbryta uppladdningar</translation>
+            <translation>Avbryt uppladdningar</translation>
         </message>
         <message>
             <source>Restart download?</source>
-            <translation>Återstarta nedladdningen?</translation>
+            <translation>Starta om nedladdningen?</translation>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
@@ -2222,11 +2222,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Restart upload?</source>
-            <translation>Återstarta uppladdningen?</translation>
+            <translation>Starta om uppladdningen?</translation>
         </message>
         <message>
             <source>Resume folder upload?</source>
-            <translation>Återuppta uppladdning av mappen?</translation>
+            <translation>Återuppta uppladdningen av mappen?</translation>
         </message>
         <message>
             <source>Check the uploaded file in MEGA without sending it again.</source>
@@ -2246,7 +2246,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Restart upload</source>
-            <translation>Återstarta uppladdning</translation>
+            <translation>Starta om uppladdning</translation>
         </message>
         <message>
             <source>Copy email address</source>
@@ -2254,7 +2254,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Släpp här filer och mappar.</translation>
+            <translation>Släpp filer och mappar här.</translation>
         </message>
         <message>
             <source>New upload</source>
@@ -2262,7 +2262,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Reconnecting slots…</source>
-            <translation>Återansluter platser…</translation>
+            <translation>Återansluter överföringskanaler…</translation>
         </message>
         <message>
             <source>%1 active  /  %2 paused  /  %3 queued</source>
@@ -2270,7 +2270,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Unfreeze all</source>
-            <translation>Släpp alla</translation>
+            <translation>Frigör alla</translation>
         </message>
         <message>
             <source>Reconnect active downloads</source>
@@ -2286,7 +2286,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Cancel downloads</source>
-            <translation>Avbryta nedladdningar</translation>
+            <translation>Avbryt nedladdningar</translation>
         </message>
         <message>
             <source>Cancel all uploads?</source>
@@ -2298,7 +2298,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Interrupted</source>
-            <translation>Avbruten</translation>
+            <translation>Avbruten överföring</translation>
         </message>
         <message>
             <source>Public link</source>
@@ -2306,15 +2306,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Paused</source>
-            <translation>Pauserade</translation>
+            <translation>Pausad</translation>
         </message>
         <message>
             <source>Saved upload</source>
-            <translation>Spara uppladdning</translation>
+            <translation>Sparad uppladdning</translation>
         </message>
         <message>
             <source>Frozen</source>
-            <translation>Vilande</translation>
+            <translation>Fryst</translation>
         </message>
         <message>
             <source>Sign in to resume</source>
@@ -2322,23 +2322,23 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Resume queue</source>
-            <translation>Resumera kö</translation>
+            <translation>Återuppta kön</translation>
         </message>
         <message>
             <source>Resume pending uploads</source>
-            <translation>Beroende uppladdningar återuppta</translation>
+            <translation>Återuppta väntande uppladdningar</translation>
         </message>
         <message>
             <source>Move to top</source>
-            <translation>Flytta till toppen</translation>
+            <translation>Flytta överst</translation>
         </message>
         <message>
             <source>Remove from queue</source>
-            <translation>Ta bort från köen</translation>
+            <translation>Ta bort från kön</translation>
         </message>
         <message>
             <source>Reconnect slots</source>
-            <translation>Återanslut platser</translation>
+            <translation>Återanslut överföringskanaler</translation>
         </message>
         <message>
             <source>Select a file or folder to upload.</source>
@@ -2346,11 +2346,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Drop a MEGA or MegaCrypter link here or press Ctrl+L to paste one.</source>
-            <translation>Lägg en MEGA- eller MegaCrypter-länk här eller tryck på Ctrl+L för att klistra en.</translation>
+            <translation>Släpp en MEGA- eller MegaCrypter-länk här eller tryck på Ctrl+L för att klistra in en länk.</translation>
         </message>
         <message>
             <source>Downloads</source>
-            <translation>Hämtningar</translation>
+            <translation>Nedladdningar</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -2358,11 +2358,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>%1 active  /  %2 queued</source>
-            <translation>%1 aktiva / %2 i rad</translation>
+            <translation>%1 aktiva / %2 i kö</translation>
         </message>
         <message>
             <source>Split and merge files</source>
-            <translation>Dela och samla filer</translation>
+            <translation>Dela upp och slå ihop filer</translation>
         </message>
         <message>
             <source>Show account</source>
@@ -2386,15 +2386,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Drag to reorder</source>
-            <translation>Dra till omordnande</translation>
+            <translation>Dra för att ändra ordningen</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
-            <translation>Inga uppladdningar på gång</translation>
+            <translation>Inga pågående uppladdningar</translation>
         </message>
         <message>
             <source>Ready to download</source>
-            <translation>Redo att ladda ner</translation>
+            <translation>Klar för nedladdning</translation>
         </message>
         <message>
             <source>Cancel all</source>
@@ -2406,14 +2406,14 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Clear finished transfers</source>
-            <translation>Rensa avslutade</translation>
+            <translation>Rensa avslutade överföringar</translation>
         </message>
     </context>
     <context>
         <name>SavedFilesDialog</name>
         <message>
             <source>Saved files and folders</source>
-            <translation>Lagrade filer och mappar</translation>
+            <translation>Sparade filer och mappar</translation>
         </message>
         <message>
             <source>Search by name or public link</source>
@@ -2432,7 +2432,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <name>TransferList</name>
         <message>
             <source>Remove from history</source>
-            <translation>Avlägsnas från historien</translation>
+            <translation>Ta bort från historiken</translation>
         </message>
         <message>
             <source>Use normal priority</source>
@@ -2451,31 +2451,31 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Delete originals after splitting and other files after successful upload</source>
-            <translation>Ta bort originalen efter delning och övriga filer efter lyckad uppladdning</translation>
+            <translation>Radera originalen efter uppdelning och övriga filer efter lyckad uppladdning</translation>
         </message>
         <message>
             <source>Delete the original after splitting</source>
-            <translation>Ta bort originalet efter uppdelning</translation>
+            <translation>Radera originalet efter uppdelning</translation>
         </message>
         <message>
             <source>Double-check parts against the original before deleting it</source>
-            <translation>Jämför delarna med originalet igen innan det tas bort</translation>
+            <translation>Jämför delarna med originalet igen innan originalet raderas</translation>
         </message>
         <message>
             <source>Delete each part after a successful upload</source>
-            <translation>Ta bort varje del efter lyckad uppladdning</translation>
+            <translation>Radera varje del efter lyckad uppladdning</translation>
         </message>
         <message>
             <source>Delete local files and folders after each successful upload</source>
-            <translation>Ta bort lokala filer och mappar efter varje lyckad uppladdning</translation>
+            <translation>Radera lokala filer och mappar efter varje lyckad uppladdning</translation>
         </message>
         <message>
             <source>Delete each local file after a successful upload</source>
-            <translation>Ta bort varje lokal fil efter lyckad uppladdning</translation>
+            <translation>Radera varje lokal fil efter lyckad uppladdning</translation>
         </message>
         <message>
             <source>Parts are saved next to the original file.</source>
-            <translation>Delarna sparas bredvid originalfilen.</translation>
+            <translation>Delarna sparas i samma mapp som originalfilen.</translation>
         </message>
         <message>
             <source>Local folder kept</source>
@@ -2483,7 +2483,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Local file kept</source>
-            <translation>Lokal fil behölls</translation>
+            <translation>Den lokala filen har behållits</translation>
         </message>
         <message>
             <source>Upload the checksum of the original file with part 1 in the same account and folder.</source>
@@ -2520,11 +2520,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Reading accounts…</source>
-            <translation>Att läsa räkenskaper...</translation>
+            <translation>Läser in konton…</translation>
         </message>
         <message>
             <source>The folder is incomplete, encrypted, or unreadable. No accounts were imported.</source>
-            <translation>Foldalet är ofullständigt, krypterat eller oläsbart.</translation>
+            <translation>Mappen är ofullständig, krypterad eller oläsbar. Inga konton importerades.</translation>
         </message>
         <message>
             <source>No new accounts found.</source>
@@ -2544,19 +2544,19 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Cached free space</source>
-            <translation>Öppnad fri plats</translation>
+            <translation>Ledigt utrymme enligt cachelagrade uppgifter</translation>
         </message>
         <message>
             <source>Excluded from automatic allocation</source>
-            <translation>Uteslutna från automatisk tilldelning</translation>
+            <translation>Undantagna från automatisk fördelning</translation>
         </message>
         <message>
             <source>Skipped accounts</source>
-            <translation>Överskjutna konton</translation>
+            <translation>Överhoppade konton</translation>
         </message>
         <message>
             <source>Unmatched records</source>
-            <translation>Oöverträffade poster</translation>
+            <translation>Poster utan matchning</translation>
         </message>
         <message>
             <source>The source changed. Select the folder again.</source>
@@ -2564,19 +2564,19 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Could not save the accounts. Check the system credential store.</source>
-            <translation>Kan inte spara konton.</translation>
+            <translation>Det gick inte att spara kontona. Kontrollera systemets lagring för inloggningsuppgifter.</translation>
         </message>
         <message>
             <source>Some saved accounts are unavailable.</source>
-            <translation>Vissa spara konton är inte tillgängliga.</translation>
+            <translation>Vissa sparade konton är inte tillgängliga.</translation>
         </message>
         <message>
             <source>Could not load the saved accounts.</source>
-            <translation>Jag kunde inte ladda de sparade konton.</translation>
+            <translation>Det gick inte att läsa in de sparade kontona.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Väljningen överskrider kökapaciteten för %1 filer.</translation>
+            <translation>Urvalet överskrider köns gräns på %1 filer.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
@@ -2584,19 +2584,19 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>No saved data</source>
-            <translation>Inga sparat data</translation>
+            <translation>Inga sparade data</translation>
         </message>
         <message>
             <source>Searching…</source>
-            <translation>Jag letar efter...</translation>
+            <translation>Söker…</translation>
         </message>
         <message>
             <source>Some accounts could not be searched.</source>
-            <translation>Vissa konton kunde inte sökas.</translation>
+            <translation>Det gick inte att söka i vissa konton.</translation>
         </message>
         <message>
             <source>Showing the first 500 results</source>
-            <translation>Visa de första 500 resultaten</translation>
+            <translation>Visar de första 500 resultaten</translation>
         </message>
         <message>
             <source>No matches</source>
@@ -2604,7 +2604,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Jag kunde inte uppdatera den lokala kopien.</translation>
+            <translation>Det gick inte att uppdatera den lokala kopian.</translation>
         </message>
     </context>
     <context>
@@ -2658,11 +2658,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <name>mb2::desktop::AccountController</name>
         <message>
             <source>Paused</source>
-            <translation>Pauserade</translation>
+            <translation>Pausad</translation>
         </message>
         <message>
             <source>Check the email, password and verification code.</source>
-            <translation>Kolla e-post, lösenord och verifieringskod.</translation>
+            <translation>Kontrollera e-postadressen, lösenordet och verifieringskoden.</translation>
         </message>
         <message>
             <source>This action is unavailable in the current session.</source>
@@ -2670,39 +2670,39 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Enter your email and password again with a verification code.</source>
-            <translation>Ange din e-post och lösenord igen med en verifieringskod.</translation>
+            <translation>Ange din e-postadress och ditt lösenord igen tillsammans med en verifieringskod.</translation>
         </message>
         <message>
             <source>This session expired. Sign in with your password to continue.</source>
-            <translation>Den här sessionen har löpt ut.</translation>
+            <translation>Sessionen har gått ut. Logga in med ditt lösenord för att fortsätta.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time. Try again.</source>
-            <translation>MEGA svarade inte i tid.</translation>
+            <translation>MEGA svarade inte i tid. Försök igen.</translation>
         </message>
         <message>
             <source>The account request was cancelled.</source>
-            <translation>Kontoförfrågan stängdes.</translation>
+            <translation>Kontoförfrågan avbröts.</translation>
         </message>
         <message>
             <source>No saved session was found for that email address.</source>
-            <translation>Ingen session hittades för den e-postadressen.</translation>
+            <translation>Ingen sparad session hittades för den e-postadressen.</translation>
         </message>
         <message>
             <source>Unlock the system credential store and try again.</source>
-            <translation>Låsa upp systemet och försök igen.</translation>
+            <translation>Lås upp systemets lagring för inloggningsuppgifter och försök igen.</translation>
         </message>
         <message>
             <source>The system credential store could not complete this action.</source>
-            <translation>Systemets intygsbutik kunde inte slutföra denna åtgärd.</translation>
+            <translation>Systemets lagring för inloggningsuppgifter kunde inte slutföra åtgärden.</translation>
         </message>
         <message>
             <source>MEGA could not complete the account request.</source>
-            <translation>MEGA kunde inte fylla i begäran om konto.</translation>
+            <translation>MEGA kunde inte slutföra kontoförfrågan.</translation>
         </message>
         <message>
             <source>Enter your email, password and any requested verification code.</source>
-            <translation>Ange ditt e-postmeddelande, lösenord och eventuell verifieringskod.</translation>
+            <translation>Ange din e-postadress, ditt lösenord och eventuell verifieringskod.</translation>
         </message>
         <message>
             <source>Enter the email address used to save the session.</source>
@@ -2710,7 +2710,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Invalid file or folder name.</source>
-            <translation>Invalida fil- eller mappnamn.</translation>
+            <translation>Ogiltigt fil- eller mappnamn.</translation>
         </message>
         <message>
             <source>This folder already contains an item with that name.</source>
@@ -2718,7 +2718,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Unknown</source>
-            <translation>Okända</translation>
+            <translation>Okänd</translation>
         </message>
         <message>
             <source>%1 free</source>
@@ -2726,11 +2726,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Last update</source>
-            <translation>Senaste uppdatering</translation>
+            <translation>Senast uppdaterat</translation>
         </message>
         <message>
             <source>Used</source>
-            <translation>Används</translation>
+            <translation>Använt</translation>
         </message>
         <message>
             <source>Files</source>
@@ -2738,7 +2738,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Folders</source>
-            <translation>Filer</translation>
+            <translation>Mappar</translation>
         </message>
         <message>
             <source>Public links</source>
@@ -2746,7 +2746,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>Inga stödberättigande konton</translation>
+            <translation>Inga lämpliga konton</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
@@ -2758,15 +2758,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>Inget konto har tillräckligt med utrymme.</translation>
+            <translation>Inget konto har tillräckligt med ledigt utrymme.</translation>
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>De valda filerna överskrider uppladdningslinjen.</translation>
+            <translation>De valda filerna överskrider gränsen för uppladdningskön.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Ladda upp / Avbokade</translation>
+            <translation>Uppladdningen avbröts.</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
@@ -2774,15 +2774,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Uploading file…</source>
-            <translation>Uppladdning av filen…</translation>
+            <translation>Laddar upp fil…</translation>
         </message>
         <message>
             <source>Working with MEGA…</source>
-            <translation>Att arbeta med MEGA…</translation>
+            <translation>Kommunicerar med MEGA…</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Jag kontrollerar det tillgängliga utrymmet…</translation>
+            <translation>Kontrollerar ledigt utrymme…</translation>
         </message>
         <message>
             <source>The upload completed but the link could not be created.</source>
@@ -2794,71 +2794,71 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Unable to verify the available space.</source>
-            <translation>Det går inte att verifiera det tillgängliga utrymmet.</translation>
+            <translation>Det gick inte att kontrollera ledigt utrymme.</translation>
         </message>
         <message>
             <source>The cloud drive and the Rubbish Bin are empty.</source>
-            <translation>- Clouddrive och skräpskåpet är tomma.</translation>
+            <translation>Molnlagringen och papperskorgen är tomma.</translation>
         </message>
         <message>
             <source>The account contents have changed. Refresh and try again.</source>
-            <translation>Kontot har ändrats, uppdatera och försök igen.</translation>
+            <translation>Kontots innehåll har ändrats. Uppdatera och försök igen.</translation>
         </message>
         <message>
             <source>The account could not be emptied.</source>
-            <translation>Konten kunde inte tömas.</translation>
+            <translation>Det gick inte att tömma kontot.</translation>
         </message>
         <message>
             <source>Moving…</source>
-            <translation>Flytta...</translation>
+            <translation>Flyttar…</translation>
         </message>
         <message>
             <source>Deleting…</source>
-            <translation>Tar bort…</translation>
+            <translation>Raderar…</translation>
         </message>
         <message>
             <source>Copying…</source>
-            <translation>- Jag kopierar...</translation>
+            <translation>Kopierar…</translation>
         </message>
         <message>
             <source>Deleted permanently.</source>
-            <translation>Permanent borttaget.</translation>
+            <translation>Permanent raderat.</translation>
         </message>
         <message>
             <source>Move completed.</source>
-            <translation>Rörelse klar.</translation>
+            <translation>Flytten är klar.</translation>
         </message>
         <message>
             <source>Copy completed.</source>
-            <translation>Kopierad.</translation>
+            <translation>Kopieringen är klar.</translation>
         </message>
         <message>
             <source>This item is shared, public or has previous versions.</source>
-            <translation>Denna post är gemensam, offentlig eller har tidigare versioner.</translation>
+            <translation>Objektet är delat eller offentligt eller har tidigare versioner.</translation>
         </message>
         <message>
             <source>Could not delete all items.</source>
-            <translation>Alla objekt kunde inte tas bort.</translation>
+            <translation>Det gick inte att radera alla objekt.</translation>
         </message>
         <message>
             <source>Could not complete the move. Check both folders before retrying.</source>
-            <translation>Jag kunde inte slutföra flyttningen.</translation>
+            <translation>Det gick inte att slutföra flytten. Kontrollera båda mapparna innan du försöker igen.</translation>
         </message>
         <message>
             <source>Could not complete the copy. Check the destination before retrying.</source>
-            <translation>Jag kunde inte fylla i kopien.</translation>
+            <translation>Det gick inte att slutföra kopieringen. Kontrollera målet innan du försöker igen.</translation>
         </message>
         <message>
             <source>Creating public links…</source>
-            <translation>Att skapa offentliga länkar...</translation>
+            <translation>Skapar offentliga länkar…</translation>
         </message>
         <message>
             <source>Revoking public links…</source>
-            <translation>Att återkalla offentliga länkar...</translation>
+            <translation>Återkallar offentliga länkar…</translation>
         </message>
         <message>
             <source>Copying public links…</source>
-            <translation>- Att kopiera offentliga länkar...</translation>
+            <translation>Kopierar offentliga länkar…</translation>
         </message>
         <message>
             <source>Reconnections</source>
@@ -2870,11 +2870,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Folder created.</source>
-            <translation>Folda skapad.</translation>
+            <translation>Mappen har skapats.</translation>
         </message>
         <message>
             <source>Public link revoked.</source>
-            <translation>Överkoppling avstängd.</translation>
+            <translation>Den offentliga länken har återkallats.</translation>
         </message>
         <message>
             <source>Links revoked</source>
@@ -2882,7 +2882,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Links created</source>
-            <translation>Skapade länkar</translation>
+            <translation>Länkar skapade</translation>
         </message>
         <message>
             <source>No active public links.</source>
@@ -2890,7 +2890,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Public link copied.</source>
-            <translation>Public link kopierad.</translation>
+            <translation>Offentlig länk kopierad.</translation>
         </message>
         <message>
             <source>Links copied</source>
@@ -2902,15 +2902,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation>%1 / %2</translation>
+            <translation>%1 av %2</translation>
         </message>
         <message>
             <source>Some changes may already be visible. Refresh before trying again.</source>
-            <translation>Några förändringar kan redan vara synliga.</translation>
+            <translation>Vissa ändringar kan redan synas. Uppdatera innan du försöker igen.</translation>
         </message>
         <message>
             <source>Session saved in the system credential store.</source>
-            <translation>Session som sparas i systemet.</translation>
+            <translation>Sessionen sparades i systemets lagring för inloggningsuppgifter.</translation>
         </message>
         <message>
             <source>File uploaded.</source>
@@ -2918,23 +2918,23 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>MEGA moved the uploaded file to the Rubbish Bin as %1.</source>
-            <translation>MEGA flyttade den laddade filen till sopbicket som %1.</translation>
+            <translation>MEGA flyttade den uppladdade filen till papperskorgen under namnet %1.</translation>
         </message>
         <message>
             <source>The uploaded file remains in this folder as %1.</source>
-            <translation>Den laddade filen förblir i den här mappen som %1.</translation>
+            <translation>Den uppladdade filen finns kvar i den här mappen under namnet %1.</translation>
         </message>
         <message>
             <source>The upload was redirected. Check the MEGA Rubbish Bin for %1 before retrying.</source>
-            <translation>Kolla på MEGA för %1 innan du försöker igen.</translation>
+            <translation>Uppladdningen omdirigerades. Leta efter %1 i MEGA:s papperskorg innan du försöker igen.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Refresh before retrying.</source>
-            <translation>MEGA kunde inte bekräfta uppladdningen.</translation>
+            <translation>MEGA kunde inte bekräfta uppladdningen. Uppdatera innan du försöker igen.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Check this folder for %1 before retrying.</source>
-            <translation>MEGA kunde inte bekräfta uppladdningen. Kontrollera den här mappen för %1 innan du försöker igen.</translation>
+            <translation>MEGA kunde inte bekräfta uppladdningen. Leta efter %1 i den här mappen innan du försöker igen.</translation>
         </message>
         <message>
             <source>A file or folder with that name already exists at the destination.</source>
@@ -2942,7 +2942,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>The destination folder is unavailable.</source>
-            <translation>Destinationsmappen är inte tillgänglig.</translation>
+            <translation>Målmappen är inte tillgänglig.</translation>
         </message>
         <message>
             <source>Choose a regular local file with a valid name for this folder.</source>
@@ -2954,7 +2954,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Jag kunde inte uppdatera den lokala kopien.</translation>
+            <translation>Det gick inte att uppdatera den lokala kopian.</translation>
         </message>
         <message>
             <source>The folder in MEGA has changed. Check its contents before resuming.</source>
@@ -2962,11 +2962,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Källafilen eller mappen har ändrats.</translation>
+            <translation>Källfilen eller källmappen har ändrats.</translation>
         </message>
         <message>
             <source>Some items may already be in the destination folder.</source>
-            <translation>Vissa artiklar kan redan vara i destinationsmappen.</translation>
+            <translation>Vissa objekt kan redan finnas i målmappen.</translation>
         </message>
         <message>
             <source>Uploading folder…</source>
@@ -2999,7 +2999,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <name>mb2::desktop::DesktopTray</name>
         <message>
             <source>Downloads have finished.</source>
-            <translation>Hämtningarna är klara.</translation>
+            <translation>Nedladdningarna är klara.</translation>
         </message>
         <message>
             <source>Uploads have finished.</source>
@@ -3011,7 +3011,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Hide</source>
-            <translation>Hämta dig</translation>
+            <translation>Dölj</translation>
         </message>
         <message>
             <source>All transfers have finished.</source>
@@ -3034,19 +3034,19 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>File merged. Some source files could not be deleted.</source>
-            <translation>Filen har sammanfogats. Vissa källfiler kunde inte tas bort.</translation>
+            <translation>Delarna har slagits ihop. Vissa källfiler kunde inte raderas.</translation>
         </message>
         <message>
             <source>File operation cancelled.</source>
-            <translation>Filoperationen avbruten.</translation>
+            <translation>Filåtgärden avbröts.</translation>
         </message>
         <message>
             <source>Check the files, available space and destination.</source>
-            <translation>Kolla filerna, tillgängligt utrymme och destination.</translation>
+            <translation>Kontrollera filerna, det lediga utrymmet och målet.</translation>
         </message>
         <message>
             <source>Missing or invalid parts.</source>
-            <translation>Missande eller ogiltiga delar.</translation>
+            <translation>Delar saknas eller är ogiltiga.</translation>
         </message>
         <message>
             <source>SHA-1 verification failed. The merged file, the parts and the .sha1 file have been kept.</source>
@@ -3054,26 +3054,26 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>A destination file already exists.</source>
-            <translation>En destinationfil finns redan.</translation>
+            <translation>En målfil finns redan.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Kontrollera brevlådan och lösenordet.</translation>
+            <translation>Åtkomst nekad. Kontrollera postlådan och lösenordet.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
-            <translation>För många önskemål.</translation>
+            <translation>För många förfrågningar. Försök igen senare.</translation>
         </message>
         <message>
             <source>The message is too large to display.</source>
-            <translation>Budskapet är för stort för att visas.</translation>
+            <translation>Meddelandet är för stort för att visas.</translation>
         </message>
         <message>
             <source>Could not read the mailbox.</source>
-            <translation>Jag kunde inte läsa brevlådan.</translation>
+            <translation>Det gick inte att läsa postlådan.</translation>
         </message>
         <message>
             <source>The server returned an invalid response.</source>
@@ -3081,22 +3081,22 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>No subject</source>
-            <translation>Inga ämnen</translation>
+            <translation>Inget ämne</translation>
         </message>
         <message>
             <source>No plain text available.</source>
-            <translation>Ingen klar text.</translation>
+            <translation>Ingen oformaterad text tillgänglig.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
         <message>
             <source>Test failed</source>
-            <translation>Test misslyckades</translation>
+            <translation>Testet misslyckades</translation>
         </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
-            <translation>Endast HTTPS. Filhämtning testades inte.</translation>
+            <translation>Endast HTTPS. Nedladdning av filer testades inte.</translation>
         </message>
         <message>
             <source>Remote list</source>
@@ -3104,7 +3104,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source> / Refresh to load remote lists</source>
-            <translation> / Uppdatera för att ladda listor från fjärr</translation>
+            <translation> / Uppdatera för att läsa in fjärrlistor</translation>
         </message>
         <message>
             <source>Unavailable lists: %1. The last valid entries were kept.</source>
@@ -3112,31 +3112,31 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Proxy lists updated.</source>
-            <translation>Proxy-listan uppdaterad.</translation>
+            <translation>Proxylistorna har uppdaterats.</translation>
         </message>
         <message>
             <source>Could not update the proxy lists.</source>
-            <translation>Jag kunde inte uppdatera proxylistorna.</translation>
+            <translation>Det gick inte att uppdatera proxylistorna.</translation>
         </message>
         <message>
             <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 källor / %2 läggs till / %3 överges</translation>
+            <translation>%1 källor / %2 tillagda / %3 överhoppade</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
-            <translation>Väntar på att skåpet återhämtas.</translation>
+            <translation>Väntar på att lagringen för inloggningsuppgifter ska återställas</translation>
         </message>
         <message>
             <source>Unverified</source>
-            <translation>Overifierad</translation>
+            <translation>Ej verifierad</translation>
         </message>
         <message>
             <source>Active requests</source>
-            <translation>Aktiva begäranden</translation>
+            <translation>Aktiva förfrågningar</translation>
         </message>
         <message>
             <source>Successful requests</source>
-            <translation>Framgångsrika förfrågningar</translation>
+            <translation>Lyckade förfrågningar</translation>
         </message>
         <message>
             <source>Proxy errors</source>
@@ -3156,23 +3156,23 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Credential saved</source>
-            <translation>Anmälan sparas</translation>
+            <translation>Inloggningsuppgifter sparade</translation>
         </message>
         <message>
             <source>No working proxies to export.</source>
-            <translation>Ingen fungerande proxy för export.</translation>
+            <translation>Inga fungerande proxyservrar att exportera.</translation>
         </message>
         <message>
             <source>Could not save the proxy list.</source>
-            <translation>Jag kunde inte spara proxylistan.</translation>
+            <translation>Det gick inte att spara proxylistan.</translation>
         </message>
         <message>
             <source>Proxy list exported.</source>
-            <translation>Proxy-lista exporterad.</translation>
+            <translation>Proxylistan har exporterats.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this proxy catalog open.</source>
-            <translation>Ett annat fönster på MegaBasterd2 har proxykatalogen öppen.</translation>
+            <translation>Proxykatalogen är öppen i ett annat MegaBasterd2-fönster.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
@@ -3184,11 +3184,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 sparas / %2 överges / %3 intyg saknas</translation>
+            <translation>%1 sparade / %2 överhoppade / %3 utan tillgängliga inloggningsuppgifter</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
-            <translation>Den valda förteckningen överstiger importgränserna.</translation>
+            <translation>Den valda listan överskrider importgränserna.</translation>
         </message>
         <message>
             <source>The selected proxy list could not be imported.</source>
@@ -3196,26 +3196,26 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Proxy removed. Its credential will be removed when the vault is available.</source>
-            <translation>Proxy-kortet tas bort när skåpet är tillgängligt.</translation>
+            <translation>Proxyservern har tagits bort. Dess inloggningsuppgifter tas bort när lagringen för inloggningsuppgifter är tillgänglig.</translation>
         </message>
         <message>
             <source>The proxy could not be removed.</source>
-            <translation>Proxy kunde inte tas bort.</translation>
+            <translation>Det gick inte att ta bort proxyservern.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::PublicFolderController</name>
         <message>
             <source>Selected links</source>
-            <translation>Väljade länkar</translation>
+            <translation>Valda länkar</translation>
         </message>
         <message>
             <source>Could not read links at positions %1.</source>
-            <translation>Jag kunde inte läsa länkar på position %1.</translation>
+            <translation>Det gick inte att läsa länkarna på följande positioner: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
-            <translation>För många länkar.</translation>
+            <translation>För många länkar. Dela upp listan i mindre grupper.</translation>
         </message>
         <message>
             <source>This folder contains no files.</source>
@@ -3223,11 +3223,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Enter a complete MEGA folder link.</source>
-            <translation>Ange en fullständig länk till mappen MEGA.</translation>
+            <translation>Ange en fullständig länk till en MEGA-mapp.</translation>
         </message>
         <message>
             <source>Open the MEGA folder again to continue.</source>
-            <translation>Öppna mappen MEGA igen för att fortsätta.</translation>
+            <translation>Öppna MEGA-mappen igen för att fortsätta.</translation>
         </message>
         <message>
             <source>The requested item is unavailable in this folder.</source>
@@ -3239,11 +3239,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>The folder request was cancelled.</source>
-            <translation>Förfrågan om mapp har avbokats.</translation>
+            <translation>Mappförfrågan avbröts.</translation>
         </message>
         <message>
             <source>MEGA could not open or list this folder.</source>
-            <translation>MEGA kunde inte öppna eller lista den här mappen.</translation>
+            <translation>MEGA kunde inte öppna mappen eller visa dess innehåll.</translation>
         </message>
     </context>
     <context>
@@ -3282,15 +3282,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Choose a writable download folder in Settings.</source>
-            <translation>Välj en nedladdningsbara mapp i Inställningar.</translation>
+            <translation>Välj en skrivbar nedladdningsmapp i Inställningar.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Väljningen överskrider kökapaciteten för %1 filer.</translation>
+            <translation>Urvalet överskrider köns gräns på %1 filer.</translation>
         </message>
         <message>
             <source>Choose a local destination folder.</source>
-            <translation>Välj en lokal destination mapp.</translation>
+            <translation>Välj en lokal målmapp.</translation>
         </message>
         <message>
             <source>List updated. Cleanup will resume the next time you start the app.</source>
@@ -3306,7 +3306,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Incorrect MegaCrypter password.</source>
-            <translation>Felet lösenord MegaCrypter.</translation>
+            <translation>Fel MegaCrypter-lösenord.</translation>
         </message>
         <message>
             <source>This MegaCrypter link requires a password.</source>
@@ -3330,23 +3330,23 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Transfer quota reached. Retry later.</source>
-            <translation>Överföringskvotumet är nått.</translation>
+            <translation>Överföringskvoten är slut. Försök igen senare.</translation>
         </message>
         <message>
             <source>MegaCrypter error %1</source>
-            <translation>MegaCrypter fel %1</translation>
+            <translation>MegaCrypter-fel %1</translation>
         </message>
         <message>
             <source>Invalid MegaCrypter response.</source>
-            <translation>Invalida svar MegaCrypter.</translation>
+            <translation>Ogiltigt svar från MegaCrypter.</translation>
         </message>
         <message>
             <source>The file failed MEGA integrity verification.</source>
-            <translation>MEGA / Filen gick inte igenom integritetskontrollen.</translation>
+            <translation>Filen klarade inte MEGA:s integritetskontroll.</translation>
         </message>
         <message>
             <source>The file could not be written.</source>
-            <translation>Den kunde inte skrivas.</translation>
+            <translation>Det gick inte att skriva filen.</translation>
         </message>
         <message>
             <source>The new order applies only to this session.</source>
@@ -3354,11 +3354,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Paused</source>
-            <translation>Pauserade</translation>
+            <translation>Pausad</translation>
         </message>
         <message>
             <source>Complete</source>
-            <translation>Fullständig</translation>
+            <translation>Slutförd</translation>
         </message>
         <message>
             <source>Failed</source>
@@ -3366,7 +3366,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Cancelled</source>
-            <translation>Avbokade</translation>
+            <translation>Avbruten</translation>
         </message>
         <message>
             <source>%1 / %2</source>
@@ -3374,15 +3374,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Held</source>
-            <translation>Hållbar</translation>
+            <translation>Kvarhållen</translation>
         </message>
         <message>
             <source>Frozen</source>
-            <translation>Vilande</translation>
+            <translation>Fryst</translation>
         </message>
         <message>
             <source>Priority</source>
-            <translation>Prioritering</translation>
+            <translation>Prioritet</translation>
         </message>
         <message>
             <source>Private download</source>
@@ -3390,55 +3390,55 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Choose an absolute local file path for the download.</source>
-            <translation>Välj en absolut lokal filväg för nedladdning.</translation>
+            <translation>Ange en absolut lokal sökväg till filen som ska laddas ned.</translation>
         </message>
         <message>
             <source>A transfer already uses that save location.</source>
-            <translation>En överföring använder redan den spara platsen.</translation>
+            <translation>En annan överföring använder redan den platsen.</translation>
         </message>
         <message>
             <source>Import an eligible authorized proxy before requesting SmartProxy.</source>
-            <translation>Importera en behörig auktoriserad proxy innan du begär SmartProxy.</translation>
+            <translation>Importera en godkänd proxyserver som uppfyller kraven innan du begär SmartProxy.</translation>
         </message>
         <message>
             <source>Could not read the saved private download.</source>
-            <translation>Jag kunde inte läsa den lagda privata nedladdningen.</translation>
+            <translation>Det gick inte att läsa den sparade privata nedladdningen.</translation>
         </message>
         <message>
             <source>The queue settings for this download could not be saved.</source>
-            <translation>Kåreinställningarna för den här nedladdningen kunde inte sparas.</translation>
+            <translation>Det gick inte att spara köinställningarna för den här nedladdningen.</translation>
         </message>
         <message>
             <source>Stopping the active transfer before closing…</source>
-            <translation>Att stoppa den aktiva överföringen innan stängningen…</translation>
+            <translation>Stoppar den pågående överföringen innan appen stängs…</translation>
         </message>
         <message>
             <source>Queued</source>
-            <translation>I rad</translation>
+            <translation>I kö</translation>
         </message>
         <message>
             <source>Waiting for retry</source>
-            <translation>Väntar på att försöka igen.</translation>
+            <translation>Väntar på nytt försök</translation>
         </message>
         <message>
             <source>Running</source>
-            <translation>Att springa</translation>
+            <translation>Pågår</translation>
         </message>
         <message>
             <source>Stopping…</source>
-            <translation>Sluta…</translation>
+            <translation>Stoppar…</translation>
         </message>
         <message>
             <source>This download requires an authorized SmartProxy route.</source>
-            <translation>Den här nedladdningen kräver en auktoriserad väg SmartProxy.</translation>
+            <translation>Den här nedladdningen kräver en godkänd anslutningsväg via SmartProxy.</translation>
         </message>
         <message>
             <source>The saved link is missing from the credential vault.</source>
-            <translation>Den sparade länken saknas i kreditaffären.</translation>
+            <translation>Den sparade länken saknas i lagringen för inloggningsuppgifter.</translation>
         </message>
         <message>
             <source>The credential vault could not return this link.</source>
-            <translation>Credential vault kunde inte returnera denna länk.</translation>
+            <translation>Det gick inte att hämta länken från lagringen för inloggningsuppgifter.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
@@ -3446,15 +3446,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
-            <translation>Uppdatera %1 i MegaDoctor.</translation>
+            <translation>Uppdatera %1 i MegaDoctor för att fortsätta.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Källafilen eller mappen har ändrats.</translation>
+            <translation>Källfilen eller källmappen har ändrats.</translation>
         </message>
         <message>
             <source>Invalid public file link.</source>
-            <translation>Invalida offentliga fillänkar.</translation>
+            <translation>Ogiltig offentlig fillänk.</translation>
         </message>
         <message>
             <source>The transfer timed out.</source>
@@ -3470,7 +3470,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Could not save the retry. The original download is still available.</source>
-            <translation>Det gick inte att spara det nya försöket. Den ursprungliga hämtningen är fortfarande tillgänglig.</translation>
+            <translation>Det gick inte att spara det nya försöket. Den ursprungliga nedladdningen är fortfarande tillgänglig.</translation>
         </message>
         <message>
             <source>Temporary folder unavailable. Check %1 and retry.</source>
@@ -3478,11 +3478,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>No eligible SmartProxy route or proxy credential is available.</source>
-            <translation>Det finns inga godkända SmartProxy-ruten- eller proxy-godkännande.</translation>
+            <translation>Det saknas en lämplig SmartProxy-anslutning eller inloggningsuppgifter för proxyservern.</translation>
         </message>
         <message>
             <source>MEGA error %1</source>
-            <translation>MEGA fel %1</translation>
+            <translation>MEGA-fel %1</translation>
         </message>
         <message>
             <source>The transfer could not be started or saved.</source>
@@ -3490,11 +3490,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Transfer history could not be opened.</source>
-            <translation>Transferhistoria kunde inte öppnas.</translation>
+            <translation>Det gick inte att öppna överföringshistoriken.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
-            <translation>Ett annat fönster på MegaBasterd2 har den här överföringslistan öppen.</translation>
+            <translation>Överföringskön är öppen i ett annat MegaBasterd2-fönster.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3510,19 +3510,19 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Download links copied.</source>
-            <translation>Ladda ner länkar kopierade.</translation>
+            <translation>Nedladdningslänkar kopierade.</translation>
         </message>
         <message>
             <source>Some recent transfers could not be saved to history.</source>
-            <translation>Vissa av de senaste överföringarna kunde inte sparas in i historien.</translation>
+            <translation>Vissa av de senaste överföringarna kunde inte sparas i historiken.</translation>
         </message>
         <message>
             <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
-            <translation>Källan sparades inte. Lägg till samma fil med samma mål och temporära mapp efter omstart för att återanvända verifierade block.</translation>
+            <translation>Det gick inte att spara källan. Lägg till samma fil med samma mål och samma tillfälliga mapp efter omstart för att återanvända verifierade block.</translation>
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
-            <translation>Förloppet sparades inte. Kontrollera lokal lagring och försök igen.</translation>
+            <translation>Det gick inte att spara nedladdningsförloppet. Kontrollera den lokala lagringen och försök igen.</translation>
         </message>
     </context>
     <context>
@@ -3537,7 +3537,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Folders</source>
-            <translation>Filer</translation>
+            <translation>Mappar</translation>
         </message>
         <message>
             <source>Total size</source>
@@ -3545,11 +3545,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>De valda filerna överskrider uppladdningslinjen.</translation>
+            <translation>De valda filerna överskrider gränsen för uppladdningskön.</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>Inga stödberättigande konton</translation>
+            <translation>Inga lämpliga konton</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
@@ -3557,7 +3557,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Ladda upp / Avbokade</translation>
+            <translation>Uppladdningen avbröts.</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
@@ -3565,11 +3565,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>Inget konto har tillräckligt med utrymme.</translation>
+            <translation>Inget konto har tillräckligt med ledigt utrymme.</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Jag kontrollerar det tillgängliga utrymmet…</translation>
+            <translation>Kontrollerar ledigt utrymme…</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
@@ -3577,7 +3577,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>The upload list could not be restored. Your saved data has been preserved.</source>
-            <translation>Uppladdningslistan kunde inte återställas. Dina sparas data har bevarats.</translation>
+            <translation>Det gick inte att återställa uppladdningslistan. Dina sparade data har bevarats.</translation>
         </message>
         <message>
             <source>Changes to the upload list could not be saved.</source>
@@ -3585,7 +3585,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Waiting to upload</source>
-            <translation>Väntar på att ladda upp</translation>
+            <translation>Väntar på uppladdning</translation>
         </message>
         <message>
             <source>Could not read the MEGA links.</source>
@@ -3603,23 +3603,23 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Språk / Systemstandard</translation>
+            <translation>Byter språk i gränssnittet utan att stoppa överföringar.</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Systemet / Ljus / Mörkt.</translation>
+            <translation>Följ systemets tema eller välj ljust eller mörkt läge.</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Visa ikon i systemplattan / Överföringar</translation>
+            <translation>När du stänger fönstret fortsätter överföringarna med appen i systemfältet.</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Visa bekräftelse vid kopiering / Kopierat till urklipp</translation>
+            <translation>Visar en kort bekräftelse när något kopieras till urklipp.</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
-            <translation>Visa ett meddelande i systemfältet när överföringarna är klara</translation>
+            <translation>Visar ett skrivbordsmeddelande när kön är klar.</translation>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
@@ -3627,59 +3627,59 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Tillfällig mapp för nya hämtningar / Välj en skrigbar lokal mapp.</translation>
+            <translation>Här sparas ofullständiga nedladdningar. Välj en lokal disk med tillräckligt med ledigt utrymme.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
-            <translation>Lägg till hela mappar utan att be mig välja filer</translation>
+            <translation>Lägger alla filer från en mapplänk i kön utan att öppna dialogrutan för filval.</translation>
         </message>
         <message>
             <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
-            <translation>Läs alltid in mappar på nytt från MEGA</translation>
+            <translation>Hämtar en ny fillista från MEGA i stället för att använda den sparade kopian.</translation>
         </message>
         <message>
             <source>Join numbered parts once the complete set has downloaded.</source>
-            <translation>Sammanfoga hämtade delar automatiskt</translation>
+            <translation>Slår ihop numrerade delar när alla har laddats ned.</translation>
         </message>
         <message>
             <source>Keep the merged file and remove its parts only after verification succeeds.</source>
-            <translation>Ta bort hämtade delar efter godkänd kontroll</translation>
+            <translation>Behåller den sammanslagna filen och tar bort delarna först när kontrollen har godkänts.</translation>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Behåll hämtade block vid avbrott / Hämtningar / Återuppta</translation>
+            <translation>Behåller delvis nedladdade data så att du kan återuppta en avbruten nedladdning.</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Upptäck länkar på klippbordet / Länkar</translation>
+            <translation>Söker efter nedladdningslänkar som stöds i kopierad text.</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
-            <translation>Skapa miniatyrer för bilder och videor vid uppladdning</translation>
+            <translation>Skapar förhandsvisningar för foton och videor som stöds vid uppladdning.</translation>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Ladda upp metadata som TXT / Videometadata</translation>
+            <translation>Laddar även upp en textfil med medieinformation.</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
-            <translation>Aktivera SmartProxy</translation>
+            <translation>Använder de angivna SmartProxy-reglerna som standard för nya nedladdningar.</translation>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Använd den direkta MEGA-kvoten först / SmartProxy</translation>
+            <translation>Använder först kvoten för direktnedladdningar från MEGA och växlar sedan till SmartProxy.</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
-            <translation>Välj slumpmässigt bland proxyservrar med samma prioritet</translation>
+            <translation>Väljer slumpmässigt bland proxyservrar med samma rang.</translation>
         </message>
         <message>
             <source>Choose a new route after each block downloads successfully.</source>
-            <translation>Rotera efter varje framgångsrik block</translation>
+            <translation>Väljer en ny anslutningsväg efter varje block som har laddats ned utan fel.</translation>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Uppdatera / SmartProxy</translation>
+            <translation>Läser in de sparade SmartProxy-källorna på nytt nu.</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
@@ -3690,7 +3690,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         <name>mb2::desktop::Streaming</name>
         <message>
             <source>No MEGA or MegaCrypter file links found.</source>
-            <translation>Inga MEGA- eller MegaCrypter-länkar hittades.</translation>
+            <translation>Inga fillänkar från MEGA eller MegaCrypter hittades.</translation>
         </message>
         <message>
             <source>Check the links and port.</source>
@@ -3698,7 +3698,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>SmartProxy is unavailable.</source>
-            <translation>SmartProxy är inte tillgänglig.</translation>
+            <translation>SmartProxy är inte tillgängligt.</translation>
         </message>
         <message>
             <source>Port unavailable.</source>
@@ -3706,7 +3706,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Cannot open file link %1.</source>
-            <translation>Kan inte öppna länk %1.</translation>
+            <translation>Det går inte att öppna fillänk %1.</translation>
         </message>
         <message>
             <source>Check the names and numbering of the parts.</source>
@@ -3718,14 +3718,14 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
-            <translation>Läsfel. Öppna länken igen.</translation>
+            <translation>Läsfel vid strömning. Öppna länken igen för att försöka på nytt.</translation>
         </message>
     </context>
     <context>
         <name>QObject</name>
         <message>
             <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
-            <translation>Jag kan inte ladda proxy-uppgifter. Låsa upp systemet och försök igen.</translation>
+            <translation>Det gick inte att läsa in proxyserverns inloggningsuppgifter. Lås upp systemets lagring för inloggningsuppgifter och försök igen.</translation>
         </message>
     </context>
 </TS>

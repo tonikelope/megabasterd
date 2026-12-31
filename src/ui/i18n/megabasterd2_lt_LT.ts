@@ -17,7 +17,7 @@
         </message>
         <message>
             <source>Downloading %1%</source>
-            <translation>Atsiunčiama %1%</translation>
+            <translation>Atsisiunčiama %1%</translation>
         </message>
         <message>
             <source>Verifying startup…</source>
@@ -29,11 +29,11 @@
         </message>
         <message>
             <source>Finish pending tasks before restarting.</source>
-            <translation>Prieš paleisdami iš naujo baikite užduotis.</translation>
+            <translation>Prieš paleisdami iš naujo baikite likusias užduotis.</translation>
         </message>
         <message>
             <source>Update failed. Try again or visit GitHub Releases.</source>
-            <translation>Atnaujinti nepavyko. Bandykite dar kartą arba apsilankykite GitHub Releases.</translation>
+            <translation>Atnaujinti nepavyko. Bandykite dar kartą arba apsilankykite „GitHub Releases“ puslapyje.</translation>
         </message>
         <message>
             <source>Open release</source>
@@ -65,7 +65,7 @@
         </message>
         <message>
             <source>Made in Spain</source>
-            <translation>Pagaminti Ispanijoje</translation>
+            <translation>Sukurta Ispanijoje</translation>
         </message>
         <message>
             <source>Close</source>
@@ -88,7 +88,7 @@
         </message>
         <message>
             <source>Backup password</source>
-            <translation>Kopijos slaptažodis</translation>
+            <translation>Atsarginės kopijos slaptažodis</translation>
         </message>
         <message>
             <source>Confirm password</source>
@@ -111,11 +111,11 @@
         </message>
         <message>
             <source>Only expired MEGA sessions on this device will be cleared. Accounts, passwords and cached files will be kept.</source>
-            <translation>Bus pašalinti tik šiame įrenginyje pasibaigę MEGA seansai. Paskyros, slaptažodžiai ir podėlis liks.</translation>
+            <translation>Iš šio įrenginio bus pašalinti tik pasibaigę MEGA seansai. Paskyros, slaptažodžiai ir podėlyje esantys failai liks.</translation>
         </message>
         <message>
             <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
-            <translation>Atnaujina vietą, failus ir nuorodas naudodama MEGA seansą arba importuotą slaptažodį.</translation>
+            <translation>Atnaujina informaciją apie vietą, failus ir nuorodas naudodama MEGA seansą arba importuotą slaptažodį.</translation>
         </message>
         <message>
             <source>Only new or unverified accounts</source>
@@ -149,11 +149,11 @@
         <name>AccountList</name>
         <message>
             <source>Remove selected accounts from this device?</source>
-            <translation>Išbraukti pasirinktus paskyras iš šio įrenginio?</translation>
+            <translation>Pašalinti pasirinktas paskyras iš šio įrenginio?</translation>
         </message>
         <message>
             <source>Saved passwords for these accounts will also be removed. Files in MEGA will be kept.</source>
-            <translation>Įrašyti slaptažodžiai taip pat bus pašalinti. MEGA failai bus išsaugoti.</translation>
+            <translation>Taip pat bus pašalinti įrašyti šių paskyrų slaptažodžiai. Failai liks MEGA saugykloje.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -181,7 +181,7 @@
         </message>
         <message>
             <source>Free space in selection</source>
-            <translation>Laisva pažymėtose</translation>
+            <translation>Laisva vieta pažymėtose paskyrose</translation>
         </message>
         <message>
             <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
@@ -189,31 +189,31 @@
         </message>
         <message>
             <source>Sort by free space</source>
-            <translation>Pagal laisvą vietą</translation>
+            <translation>Rikiuoti pagal laisvą vietą</translation>
         </message>
         <message>
             <source>Include in automatic allocation</source>
-            <translation>Įtraukti automatinį paskirstymą</translation>
+            <translation>Įtraukti į automatinį paskirstymą</translation>
         </message>
         <message>
             <source>Exclude from automatic allocation</source>
-            <translation>Neįtraukiama automatiško paskirstymo</translation>
+            <translation>Neįtraukti į automatinį paskirstymą</translation>
         </message>
         <message>
             <source>Copy email addresses</source>
-            <translation>Perrašykite el. pašto adresus</translation>
+            <translation>Kopijuoti el. pašto adresus</translation>
         </message>
         <message>
             <source>Remove selected</source>
-            <translation>Išbraukti pasirinktą</translation>
+            <translation>Pašalinti pasirinktas</translation>
         </message>
         <message>
             <source>Free space</source>
-            <translation>Laisva erdvė</translation>
+            <translation>Laisva vieta</translation>
         </message>
         <message>
             <source>Sort by email</source>
-            <translation>Sortiruoti el. paštu</translation>
+            <translation>Rikiuoti pagal el. pašto adresą</translation>
         </message>
         <message>
             <source>Connection</source>
@@ -229,19 +229,19 @@
         </message>
         <message>
             <source>Used space</source>
-            <translation>Naudotas erdvė</translation>
+            <translation>Užimta vieta</translation>
         </message>
         <message>
             <source>No accounts yet</source>
-            <translation>Dar nėra sąskaitų</translation>
+            <translation>Paskyrų dar nėra</translation>
         </message>
         <message>
             <source>Show password</source>
-            <translation>Parodykite slaptažodį</translation>
+            <translation>Rodyti slaptažodį</translation>
         </message>
         <message>
             <source>Busy</source>
-            <translation>Užimtas</translation>
+            <translation>Užimta</translation>
         </message>
         <message>
             <source>Signed in</source>
@@ -253,15 +253,15 @@
         </message>
         <message>
             <source>No matching accounts</source>
-            <translation>Nėra atitinkamų sąskaitų</translation>
+            <translation>Nėra atitinkančių paskyrų</translation>
         </message>
         <message>
             <source>Hide password</source>
-            <translation>Paslaptas paslėpti</translation>
+            <translation>Slėpti slaptažodį</translation>
         </message>
         <message>
             <source>Total free space</source>
-            <translation>Bendras laisvas erdvė</translation>
+            <translation>Iš viso laisvos vietos</translation>
         </message>
     </context>
     <context>
@@ -276,23 +276,23 @@
         </message>
         <message>
             <source>Choose files to upload</source>
-            <translation>Įkelti failus</translation>
+            <translation>Pasirinkti įkeltinus failus</translation>
         </message>
         <message>
             <source>Copy public links</source>
-            <translation>Kopiruokite viešus nuorodas</translation>
+            <translation>Kopijuoti viešąsias nuorodas</translation>
         </message>
         <message>
             <source>Copy public link</source>
-            <translation>Kopiruokite viešą nuorodą</translation>
+            <translation>Kopijuoti viešąją nuorodą</translation>
         </message>
         <message>
             <source>Create public links</source>
-            <translation>Sukurti viešus nuorodas</translation>
+            <translation>Sukurti viešąsias nuorodas</translation>
         </message>
         <message>
             <source>Create public link</source>
-            <translation>Sukurti viešą nuorodą</translation>
+            <translation>Sukurti viešąją nuorodą</translation>
         </message>
         <message>
             <source>Revoke public links</source>
@@ -300,15 +300,15 @@
         </message>
         <message>
             <source>Revoke public link</source>
-            <translation>Atšaukti viešą ryšį</translation>
+            <translation>Atšaukti viešąją nuorodą</translation>
         </message>
         <message>
             <source>Select visible items</source>
-            <translation>Pasirinkite matomus elementus</translation>
+            <translation>Pažymėti matomus elementus</translation>
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Atšaukti pasirinkimą</translation>
+            <translation>Panaikinti žymėjimą</translation>
         </message>
         <message>
             <source>Rename</source>
@@ -316,7 +316,7 @@
         </message>
         <message>
             <source>Copy name</source>
-            <translation>Kopio vardas</translation>
+            <translation>Kopijuoti pavadinimą</translation>
         </message>
         <message>
             <source>Copy path</source>
@@ -324,15 +324,15 @@
         </message>
         <message>
             <source>Create folder</source>
-            <translation>Sukurti lapelius</translation>
+            <translation>Sukurti aplanką</translation>
         </message>
         <message>
             <source>New name</source>
-            <translation>Naujasis pavadinimas</translation>
+            <translation>Naujas pavadinimas</translation>
         </message>
         <message>
             <source>Folder name</source>
-            <translation>Lėpo pavadinimas</translation>
+            <translation>Aplanko pavadinimas</translation>
         </message>
         <message>
             <source>Create</source>
@@ -340,7 +340,7 @@
         </message>
         <message>
             <source>Remove this account from the list?</source>
-            <translation>Ištrinti šią sąskaitą iš sąrašo?</translation>
+            <translation>Pašalinti šią paskyrą iš sąrašo?</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -348,7 +348,7 @@
         </message>
         <message>
             <source>Upload folder</source>
-            <translation>Įkelkite lapelius</translation>
+            <translation>Įkelti aplanką</translation>
         </message>
         <message>
             <source>Import MEGA links</source>
@@ -364,11 +364,11 @@
         </message>
         <message>
             <source>Edit</source>
-            <translation>Paskaityti</translation>
+            <translation>Redaguoti</translation>
         </message>
         <message>
             <source>%1 files</source>
-            <translation>%1 failai</translation>
+            <translation>Failų skaičius: %1</translation>
         </message>
         <message>
             <source>Automatic allocation</source>
@@ -376,27 +376,27 @@
         </message>
         <message>
             <source>Part size (MiB)</source>
-            <translation>Dalinės dydis (MiB)</translation>
+            <translation>Dalies dydis (MiB)</translation>
         </message>
         <message>
             <source>Create public links after upload</source>
-            <translation>Sukurti viešą nuorodą po atsisiuntimo</translation>
+            <translation>Įkėlus sukurti viešąsias nuorodas</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Kiekvienas, turintis nuorodą, gali pasiekti atitinkamą failą ar failą.</translation>
+            <translation>Kiekvienas, turintis nuorodą, gali pasiekti atitinkamą failą arba aplanką.</translation>
         </message>
         <message>
             <source>Saved on this device</source>
-            <translation>Skaitykite šį prietaisą</translation>
+            <translation>Įrašyta šiame įrenginyje</translation>
         </message>
         <message>
             <source>This session only</source>
-            <translation>Tik ši sesija</translation>
+            <translation>Tik šiam seansui</translation>
         </message>
         <message>
             <source>Email address</source>
-            <translation>Pašto adresas</translation>
+            <translation>El. pašto adresas</translation>
         </message>
         <message>
             <source>Password</source>
@@ -404,7 +404,7 @@
         </message>
         <message>
             <source>Verification code</source>
-            <translation>Verifikavimo kodas</translation>
+            <translation>Patvirtinimo kodas</translation>
         </message>
         <message>
             <source>Sign in</source>
@@ -412,11 +412,11 @@
         </message>
         <message>
             <source>Restore saved session</source>
-            <translation>Atkurti seansą</translation>
+            <translation>Atkurti įrašytą seansą</translation>
         </message>
         <message>
             <source>Remove account from this device</source>
-            <translation>Ištrinkite paskyrą iš šio įrenginio</translation>
+            <translation>Pašalinti paskyrą iš šio įrenginio</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -432,7 +432,7 @@
         </message>
         <message>
             <source>Up</source>
-            <translation>AUKŠTYN</translation>
+            <translation>Aukštyn</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -440,7 +440,7 @@
         </message>
         <message>
             <source>New upload</source>
-            <translation>Naujasis įkelimas</translation>
+            <translation>Naujas įkėlimas</translation>
         </message>
         <message>
             <source>Select files</source>
@@ -448,19 +448,19 @@
         </message>
         <message>
             <source>Select folder</source>
-            <translation>Pasirinkti lentelę</translation>
+            <translation>Pasirinkti aplanką</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Išleiskite failus ir failus čia.</translation>
+            <translation>Nuvilkite failus ir aplankus čia.</translation>
         </message>
         <message>
             <source>Destination</source>
-            <translation>Atvykimo vieta</translation>
+            <translation>Paskirties vieta</translation>
         </message>
         <message>
             <source>Automatically selects an account with enough free space for each upload.</source>
-            <translation>Kiekvienam įkėlimui parinkti paskyrą, kurioje pakanka vietos.</translation>
+            <translation>Kiekvienam įkėlimui automatiškai parenkama paskyra, kurioje pakanka laisvos vietos.</translation>
         </message>
         <message>
             <source>Select an account</source>
@@ -468,11 +468,11 @@
         </message>
         <message>
             <source>Manage account</source>
-            <translation>Sąskaitą valdomas</translation>
+            <translation>Tvarkyti paskyrą</translation>
         </message>
         <message>
             <source>The first account with enough space will be used.</source>
-            <translation>Pirmąją sąskaitą, kurioje bus pakankamai vietos, bus panaudota.</translation>
+            <translation>Bus naudojama pirmoji paskyra, kurioje pakanka vietos.</translation>
         </message>
         <message>
             <source>Remote folder (optional)</source>
@@ -492,19 +492,19 @@
         </message>
         <message>
             <source>Split folder</source>
-            <translation>Paskirstytas lentelė</translation>
+            <translation>Skaidyti aplanką</translation>
         </message>
         <message>
             <source>Create a separate transfer for each top-level file and folder.</source>
-            <translation>Sukurti atskirą pervedimą kiekvienam aukščiausio lygio failui ir lape.</translation>
+            <translation>Kiekvienam aukščiausio lygio failui ir aplankui sukurti atskirą perdavimo užduotį.</translation>
         </message>
         <message>
             <source>Split file</source>
-            <translation>Pasiskirstytas failas</translation>
+            <translation>Skaidyti failą</translation>
         </message>
         <message>
             <source>Keep all items in one account</source>
-            <translation>Visus daiktus laikykite vienoje sąskaitoje.</translation>
+            <translation>Visus elementus laikyti vienoje paskyroje</translation>
         </message>
         <message>
             <source>Part</source>
@@ -516,11 +516,11 @@
         </message>
         <message>
             <source>Start upload</source>
-            <translation>Pradėkite įkelti</translation>
+            <translation>Pradėti įkėlimą</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>Importas</translation>
+            <translation>Importuoti</translation>
         </message>
         <message>
             <source>Save or renew the session on this device</source>
@@ -532,11 +532,11 @@
         </message>
         <message>
             <source>Copy all public links in this account</source>
-            <translation>Kopiruokite visus viešus nuorodas šioje paskyroje</translation>
+            <translation>Kopijuoti visas šios paskyros viešąsias nuorodas</translation>
         </message>
         <message>
             <source>Upload folder…</source>
-            <translation>Atsisiųskite lentelę...</translation>
+            <translation>Įkelti aplanką…</translation>
         </message>
         <message>
             <source>Upload files…</source>
@@ -544,15 +544,15 @@
         </message>
         <message>
             <source>Upload progress</source>
-            <translation>Įkelti</translation>
+            <translation>Įkėlimo eiga</translation>
         </message>
         <message>
             <source>Files in %1</source>
-            <translation>Failai %1</translation>
+            <translation>Failai aplanke „%1“</translation>
         </message>
         <message>
             <source>Unavailable link</source>
-            <translation>Nėra ryšio</translation>
+            <translation>Nuoroda nepasiekiama</translation>
         </message>
         <message>
             <source>Open</source>
@@ -568,60 +568,60 @@
         </message>
         <message>
             <source>This folder is empty.</source>
-            <translation>Šis laidas yra tuščias.</translation>
+            <translation>Šis aplankas tuščias.</translation>
         </message>
         <message>
             <source>Load more</source>
-            <translation>Įkrauti daugiau</translation>
+            <translation>Įkelti daugiau</translation>
         </message>
     </context>
     <context>
         <name>DoctorNodeDialog</name>
         <message>
             <source>This selection is no longer available. Refresh the account.</source>
-            <translation>Šis pasirinkimas nebebus prieinamas.</translation>
+            <translation>Pasirinkti elementai nebepasiekiami. Atnaujinkite paskyros duomenis.</translation>
         </message>
         <message>
             <source>Destination account</source>
-            <translation>paskirties sąskaita</translation>
+            <translation>Paskirties paskyra</translation>
         </message>
         <message>
             <source>Destination folder</source>
-            <translation>paskirties lapelas</translation>
+            <translation>Paskirties aplankas</translation>
         </message>
         <message>
             <source>The originals will be moved to the Rubbish Bin after the copies are verified.</source>
-            <translation>Orijinalai bus perkelti į šiukšlės dėžutę po to, kai kopijos bus patikrintos.</translation>
+            <translation>Patikrinus kopijas, originalai bus perkelti į šiukšlinę.</translation>
         </message>
         <message>
             <source>Move</source>
-            <translation>Pritraukite.</translation>
+            <translation>Perkelti</translation>
         </message>
     </context>
     <context>
         <name>CommonActions</name>
         <message>
             <source>Save</source>
-            <translation>Išsaugoti</translation>
+            <translation>Įrašyti</translation>
         </message>
     </context>
     <context>
         <name>DoctorTree</name>
         <message>
             <source>Open folder</source>
-            <translation>Atidarykite laptą</translation>
+            <translation>Atverti aplanką</translation>
         </message>
         <message>
             <source>Copy to…</source>
-            <translation>Pažymėlis...</translation>
+            <translation>Kopijuoti į…</translation>
         </message>
         <message>
             <source>Move to…</source>
-            <translation>Prisijunkite į...</translation>
+            <translation>Perkelti į…</translation>
         </message>
         <message>
             <source>Copy paths</source>
-            <translation>Kopiruoti keliai</translation>
+            <translation>Kopijuoti kelius</translation>
         </message>
         <message>
             <source>Copy names</source>
@@ -629,19 +629,19 @@
         </message>
         <message>
             <source>Copy node ID</source>
-            <translation>Kopiruoti mazgų ID</translation>
+            <translation>Kopijuoti mazgo ID</translation>
         </message>
         <message>
             <source>Copy public link ID</source>
-            <translation>Kopiruokite viešą nuorodą</translation>
+            <translation>Kopijuoti viešosios nuorodos ID</translation>
         </message>
         <message>
             <source>Manage account</source>
-            <translation>Sąskaitą valdomas</translation>
+            <translation>Tvarkyti paskyrą</translation>
         </message>
         <message>
             <source>Permanently delete all files in the cloud drive and the Rubbish Bin?</source>
-            <translation>Nuolat ištrinkite visas debesų disko ir šiukšlių dėžutės failus?</translation>
+            <translation>Visam laikui ištrinti visus failus iš debesijos disko ir šiukšlinės?</translation>
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
@@ -649,15 +649,15 @@
         </message>
         <message>
             <source>Next</source>
-            <translation>Kitas</translation>
+            <translation>Toliau</translation>
         </message>
         <message>
             <source>Permanently delete</source>
-            <translation>Nuolat ištrinti</translation>
+            <translation>Ištrinti visam laikui</translation>
         </message>
         <message>
             <source>Copy all public links</source>
-            <translation>Kopiruokite visus viešus nuorodas</translation>
+            <translation>Kopijuoti visas viešąsias nuorodas</translation>
         </message>
         <message>
             <source>Read emails</source>
@@ -669,7 +669,7 @@
         </message>
         <message>
             <source>Show in folder</source>
-            <translation>Parodykite lentelėje</translation>
+            <translation>Rodyti aplanke</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -677,38 +677,38 @@
         </message>
         <message>
             <source>Expand all</source>
-            <translation>Išplėskite visus</translation>
+            <translation>Išskleisti viską</translation>
         </message>
         <message>
             <source>Collapse all</source>
-            <translation>Visi žlugė.</translation>
+            <translation>Suskleisti viską</translation>
         </message>
         <message>
             <source>Refresh account</source>
-            <translation>Atsinaujinimo sąskaita</translation>
+            <translation>Atnaujinti paskyros duomenis</translation>
         </message>
         <message>
             <source>Account actions</source>
-            <translation>Sąskaitų veiksmai</translation>
+            <translation>Paskyros veiksmai</translation>
         </message>
         <message>
             <source>Loading…</source>
-            <translation>Įkrovimas...</translation>
+            <translation>Įkeliama…</translation>
         </message>
         <message>
             <source>Could not read the saved contents.</source>
-            <translation>Negaliu perskaityti išsaugotų turinio.</translation>
+            <translation>Nepavyko perskaityti įrašyto turinio.</translation>
         </message>
         <message>
             <source>No saved files or folders</source>
-            <translation>Nėra išsaugotų failų ar laptų</translation>
+            <translation>Nėra įrašytų failų ar aplankų</translation>
         </message>
     </context>
     <context>
         <name>DownloadOptions</name>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>Naudokite SmartProxy šiuos atsisiųsti</translation>
+            <translation>Šiems atsisiuntimams naudoti „SmartProxy“</translation>
         </message>
         <message>
             <source>Use SmartProxy for file data only.</source>
@@ -743,7 +743,7 @@
         </message>
         <message>
             <source>Select all</source>
-            <translation>Pasirinkite viską</translation>
+            <translation>Pažymėti viską</translation>
         </message>
     </context>
     <context>
@@ -766,15 +766,15 @@
         </message>
         <message>
             <source>Output folder</source>
-            <translation>Išėjimo maiše</translation>
+            <translation>Rezultatų aplankas</translation>
         </message>
         <message>
             <source>File tools</source>
-            <translation>Failo įrankiai</translation>
+            <translation>Failų įrankiai</translation>
         </message>
         <message>
             <source>Split files</source>
-            <translation>Pasiskirstyti failus</translation>
+            <translation>Skaidyti failus</translation>
         </message>
         <message>
             <source>Merge parts</source>
@@ -786,46 +786,46 @@
         </message>
         <message>
             <source>Start</source>
-            <translation>Pradėkite</translation>
+            <translation>Pradėti</translation>
         </message>
     </context>
     <context>
         <name>ImportAccountsDialog</name>
         <message>
             <source>Choose the MegaDoctor folder</source>
-            <translation>Pasirinkite "MegaDoctor" laptelį</translation>
+            <translation>Pasirinkite „MegaDoctor“ aplanką</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Importo sąskaitos</translation>
+            <translation>Importuoti paskyras</translation>
         </message>
         <message>
             <source>Import accounts and cache from MegaDoctor</source>
-            <translation>Iš MegaDoctor importuoti sąskaitas ir saugyklą</translation>
+            <translation>Importuoti paskyras ir podėlį iš „MegaDoctor“</translation>
         </message>
         <message>
             <source>Paste accounts</source>
-            <translation>Paste sąskaitos</translation>
+            <translation>Įklijuoti paskyras</translation>
         </message>
         <message>
             <source>Import from MegaDoctor</source>
-            <translation>Importas iš MegaDoctor</translation>
+            <translation>Importuoti iš „MegaDoctor“</translation>
         </message>
         <message>
             <source>Select the .megadoctor folder. Accounts and cached data will be stored encrypted on this device. Existing accounts will be skipped.</source>
-            <translation>Pasirinkite .megadoctor laptelį. Sąskaitos ir saugomi duomenys bus šifruojami šiame įrenginyje. Esantys sąskaitos bus paleidžiamos.</translation>
+            <translation>Pasirinkite aplanką .megadoctor. Paskyros ir podėlio duomenys šiame įrenginyje bus saugomi užšifruoti. Esamos paskyros bus praleistos.</translation>
         </message>
         <message>
             <source>Choose folder…</source>
-            <translation>Pasirinkti lentelę...</translation>
+            <translation>Pasirinkti aplanką…</translation>
         </message>
         <message>
             <source>One account per line</source>
-            <translation>Vienas paskyras per eilutę</translation>
+            <translation>Po vieną paskyrą eilutėje</translation>
         </message>
         <message>
             <source>Paste a list of existing accounts</source>
-            <translation>Įrašyti esamų sąskaitų sąrašą</translation>
+            <translation>Įklijuokite esamų paskyrų sąrašą</translation>
         </message>
         <message>
             <source>Remember passwords for new accounts</source>
@@ -833,7 +833,7 @@
         </message>
         <message>
             <source>Remember passwords in the system credential store</source>
-            <translation>Atminkite slaptažodžius sistemos akreditacijų parduotuvėje</translation>
+            <translation>Įsiminti slaptažodžius sistemos prisijungimo duomenų saugykloje</translation>
         </message>
         <message>
             <source>Update local passwords</source>
@@ -849,11 +849,11 @@
         </message>
         <message>
             <source>Apply</source>
-            <translation>Paskambinti</translation>
+            <translation>Taikyti</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>Importas</translation>
+            <translation>Importuoti</translation>
         </message>
     </context>
     <context>
@@ -864,19 +864,19 @@
         </message>
         <message>
             <source>Create public links</source>
-            <translation>Sukurti viešus nuorodas</translation>
+            <translation>Sukurti viešąsias nuorodas</translation>
         </message>
         <message>
             <source>The links will stop working.</source>
-            <translation>Skaitmenys nustos veikti.</translation>
+            <translation>Nuorodos nustos veikti.</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Kiekvienas, turintis nuorodą, gali pasiekti atitinkamą failą ar failą.</translation>
+            <translation>Kiekvienas, turintis nuorodą, gali pasiekti atitinkamą failą arba aplanką.</translation>
         </message>
         <message>
             <source>Public links will include the decryption keys.</source>
-            <translation>Visuotiniai ryšiai turės atsiskaitymo raktus.</translation>
+            <translation>Viešosiose nuorodose bus iššifravimo raktai.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -884,22 +884,22 @@
         </message>
         <message>
             <source>Revoke link</source>
-            <translation>Atšaukimo nuorodos</translation>
+            <translation>Atšaukti nuorodą</translation>
         </message>
         <message>
             <source>Create and copy</source>
-            <translation>Sukurti ir kopijuoti</translation>
+            <translation>Sukurti ir nukopijuoti</translation>
         </message>
     </context>
     <context>
         <name>MailInboxDialog</name>
         <message>
             <source>Inbox</source>
-            <translation>Atrašymo laiškas</translation>
+            <translation>Gautieji</translation>
         </message>
         <message>
             <source>This action will send the address and mailbox password to the email provider.</source>
-            <translation>Šis veiksmas išsiųs adresą ir slaptažodį pašto dėžutėje el. pašto teikėjui.</translation>
+            <translation>El. pašto paslaugų teikėjui bus išsiųstas pašto dėžutės adresas ir slaptažodis.</translation>
         </message>
         <message>
             <source>Mailbox password</source>
@@ -907,15 +907,15 @@
         </message>
         <message>
             <source>Use saved password</source>
-            <translation>Naudokite išsaugotą slaptažodį</translation>
+            <translation>Naudoti įrašytą slaptažodį</translation>
         </message>
         <message>
             <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
-            <translation>Naudokite išsaugotą slaptažodį tik tuo atveju, jei šis adresas ir slaptažodis taip pat priklauso jūsų pašto dėžutėje.</translation>
+            <translation>Naudokite įrašytą slaptažodį tik jei šiuo adresu ir slaptažodžiu taip pat jungiatės prie savo pašto dėžutės.</translation>
         </message>
         <message>
             <source>No messages</source>
-            <translation>Nėra pranešimų.</translation>
+            <translation>Laiškų nėra</translation>
         </message>
         <message>
             <source>Previous mailbox</source>
@@ -927,11 +927,11 @@
         </message>
         <message>
             <source>Previous</source>
-            <translation>Ankstesnis</translation>
+            <translation>Atgal</translation>
         </message>
         <message>
             <source>Next</source>
-            <translation>Kitas</translation>
+            <translation>Toliau</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -939,7 +939,7 @@
         </message>
         <message>
             <source>Back to inbox</source>
-            <translation>Grįžkite į laišką</translation>
+            <translation>Grįžti į gautuosius laiškus</translation>
         </message>
         <message>
             <source>Close</source>
@@ -947,7 +947,7 @@
         </message>
         <message>
             <source>Open inbox</source>
-            <translation>Atidarykite pašto laišką</translation>
+            <translation>Atverti gautuosius laiškus</translation>
         </message>
     </context>
     <context>
@@ -986,7 +986,7 @@
         </message>
         <message>
             <source>When all transfers finish</source>
-            <translation>Baigus visus siuntimus</translation>
+            <translation>Baigus visus perdavimus</translation>
         </message>
         <message>
             <source>When account checks finish</source>
@@ -1041,7 +1041,7 @@
         </message>
         <message>
             <source>Reset MegaBasterd2</source>
-            <translation>Atkurti MegaBasterd2</translation>
+            <translation>Nustatyti „MegaBasterd2“ iš naujo</translation>
         </message>
         <message>
             <source>The app will close and remove local accounts, sessions and cache.</source>
@@ -1057,14 +1057,14 @@
         </message>
         <message>
             <source>The local reset could not be completed.</source>
-            <translation>Nepavyko atkurti vietinių duomenų.</translation>
+            <translation>Nepavyko iš naujo nustatyti vietinių duomenų.</translation>
         </message>
     </context>
     <context>
         <name>MailBatch</name>
         <message>
             <source>Opened inboxes</source>
-            <translation>Atvertos dėžutės</translation>
+            <translation>Atvertos pašto dėžutės</translation>
         </message>
         <message>
             <source>Copy all</source>
@@ -1091,15 +1091,15 @@
         </message>
         <message>
             <source>Delete from MEGA</source>
-            <translation>Pašalinti iš MEGA</translation>
+            <translation>Ištrinti iš MEGA</translation>
         </message>
         <message>
             <source>Deleted from MEGA</source>
-            <translation>Pašalinta iš MEGA</translation>
+            <translation>Ištrinta iš MEGA</translation>
         </message>
         <message>
             <source>This will delete the folder and all its contents.</source>
-            <translation>Aplankas ir visas jo turinys bus pašalinti.</translation>
+            <translation>Bus ištrintas aplankas ir visas jo turinys.</translation>
         </message>
         <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
@@ -1107,7 +1107,7 @@
         </message>
         <message>
             <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
-            <translation>Atkurkite tik patikimas kopijas. Profilis bus pakeistas, serveriai sujungti ir programa paleista iš naujo. Atkurtos komandos gali būti vykdomos.</translation>
+            <translation>Atkurkite tik patikimas atsargines kopijas. Profilis bus pakeistas, tarpinių serverių sąrašai bus sujungti, o programa bus paleista iš naujo. Atkurtos komandos gali būti vykdomos.</translation>
         </message>
         <message>
             <source>Load translation</source>
@@ -1135,19 +1135,19 @@
         </message>
         <message>
             <source>Applied. Active transfers keep their route.</source>
-            <translation>Įgyvendinti nustatymus. Aktyvūs transliacijos išlaiko dabartinį ryšį.</translation>
+            <translation>Nuostatos pritaikytos. Aktyvių perdavimų maršrutai nesikeičia.</translation>
         </message>
         <message>
             <source>Check the profile, credentials and credential store.</source>
-            <translation>Patikrinkite profilį, tapatybę ir tapatybės saugyklą.</translation>
+            <translation>Patikrinkite profilį, prisijungimo duomenis ir jų saugyklą.</translation>
         </message>
         <message>
             <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
-            <translation>Ši svetainė gaus sesijos identifikatorią (SID) bet kokio MEGA paskyros, kurį pasirinkėte atsisiųsti ar transliuoti. Jis galėtų pasinaudoti tavo sesija ir kvotu. Galite leisti tik tik tikėdamiesi tinklalapyje. Leidimas galioja iki panaikinimo. Atšaukimas leidimo negali panaikinti jau išsiųstą SID.</translation>
+            <translation>Ši svetainė gaus kiekvienos MEGA paskyros, kurią pasirinksite atsisiuntimui ar transliacijai, seanso identifikatorių (SID). Ji galės naudotis jūsų seansu ir kvota. Suteikite leidimą tik svetainei, kuria pasitikite. Leidimas galioja, kol jį atšauksite. Atšaukus leidimą jau išsiųsto SID susigrąžinti negalima.</translation>
         </message>
         <message>
             <source>Authorize SID</source>
-            <translation>Leisti SID</translation>
+            <translation>Leisti siųsti SID</translation>
         </message>
         <message>
             <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
@@ -1155,11 +1155,11 @@
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Atšaukti pasirinkimą</translation>
+            <translation>Panaikinti žymėjimą</translation>
         </message>
         <message>
             <source>Select completed transfers in the loaded history</source>
-            <translation>Pasirinkti užpildytus pervedimus užkrovimo istorijoje</translation>
+            <translation>Pažymėti baigtus perdavimus įkeltoje istorijoje</translation>
         </message>
         <message>
             <source>Copy</source>
@@ -1167,19 +1167,19 @@
         </message>
         <message>
             <source>Copy available public links. Private files stay private.</source>
-            <translation>Kopiruokite prieinamą viešą nuorodą. Privati dokumentai lieka privati.</translation>
+            <translation>Kopijuoti pasiekiamas viešąsias nuorodas. Privatūs failai liks privatūs.</translation>
         </message>
         <message>
             <source>Re-enter the password to edit</source>
-            <translation>Įveskite slaptažodį, kad galite iš dalies pakeisti profilį</translation>
+            <translation>Norėdami redaguoti, dar kartą įveskite slaptažodį</translation>
         </message>
         <message>
             <source>Testing proxy…</source>
-            <translation>Tikrinamas įgaliotasis serveris...</translation>
+            <translation>Tikrinamas tarpinis serveris…</translation>
         </message>
         <message>
             <source>General proxy</source>
-            <translation>Bendras tarpinis serveris</translation>
+            <translation>Bendrasis tarpinis serveris</translation>
         </message>
         <message>
             <source>Direct connection</source>
@@ -1195,11 +1195,11 @@
         </message>
         <message>
             <source>GitHub, mail.tm, proxy feeds and other services</source>
-            <translation>GitHub, mail.tm, proxy sąrašai ir kitos paslaugos</translation>
+            <translation>„GitHub“, mail.tm, tarpinių serverių sąrašai ir kitos paslaugos</translation>
         </message>
         <message>
             <source>Apply</source>
-            <translation>Paskambinti</translation>
+            <translation>Taikyti</translation>
         </message>
         <message>
             <source>New</source>
@@ -1207,7 +1207,7 @@
         </message>
         <message>
             <source>Edit</source>
-            <translation>Paskaityti</translation>
+            <translation>Redaguoti</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -1231,23 +1231,23 @@
         </message>
         <message>
             <source>Save profile</source>
-            <translation>Išsaugoti profilį</translation>
+            <translation>Įrašyti profilį</translation>
         </message>
         <message>
             <source>Saved. Apply to switch profiles.</source>
-            <translation>Paslėpta profilas. Paspauskite Paslaikyti, kad keitytumėte profilius.</translation>
+            <translation>Profilis įrašytas. Norėdami pakeisti profilį, spustelėkite „Taikyti“.</translation>
         </message>
         <message>
             <source>SmartProxy takes priority for download and streaming data when enabled.</source>
-            <translation>Kai įjungtas, "SmartProxy" turi pirmenybę atsisiųsti ir transliuoti.</translation>
+            <translation>Įjungus „SmartProxy“, jam teikiama pirmenybė atsisiunčiant ir transliuojant duomenis.</translation>
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Leidimai / MegaCrypter (SID)</translation>
+            <translation>„MegaCrypter“ leidimai (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Atsisiųsti ir srautas naudoja pasirinktą MEGA ir įgaliotų domenų paskyrą. Kiti "MegaCrypter" ryšiai lieka anonimiški.</translation>
+            <translation>Atsisiunčiant ir transliuojant pasirinkta paskyra naudojama tik MEGA ir įgaliotiems domenams. Kitos „MegaCrypter“ nuorodos atveriamos anonimiškai.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1255,7 +1255,7 @@
         </message>
         <message>
             <source>Could not save this permission.</source>
-            <translation>Negaliu išsaugoti šio leidimo.</translation>
+            <translation>Nepavyko įrašyti šio leidimo.</translation>
         </message>
         <message>
             <source>Revoke</source>
@@ -1263,7 +1263,7 @@
         </message>
         <message>
             <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
-            <translation>Įdėkite tekstą, kuriame yra "MEGA" arba "MegaCrypter" nuorodos. Kiekvienam vaizdo įrašui pateikiamas žaidėjo nuorodas. Numeruoti .part failai automatiškai jungti.</translation>
+            <translation>Įklijuokite tekstą su MEGA arba „MegaCrypter“ nuorodomis. Kiekvienas vaizdo įrašas turės atskirą atkūrimo nuorodą. Sunumeruoti .part failai sujungiami automatiškai.</translation>
         </message>
         <message>
             <source>Port</source>
@@ -1275,7 +1275,7 @@
         </message>
         <message>
             <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (Tik anonimiški)</translation>
+            <translation>SmartProxy (tik anonimiškai)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1315,7 +1315,7 @@
         </message>
         <message>
             <source>New transfers wait in the queue until you unfreeze them.</source>
-            <translation>Nauji perdavimai laukia, kol juos atblokuosite.</translation>
+            <translation>Nauji perdavimai laukia eilėje, kol juos atblokuosite.</translation>
         </message>
         <message>
             <source>Open DLC</source>
@@ -1343,23 +1343,23 @@
         </message>
         <message>
             <source>Notify in the system tray when transfers finish</source>
-            <translation>Baigus siuntimus pranešti sistemos dėkle</translation>
+            <translation>Baigus perdavimus pranešti sistemos dėkle</translation>
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>Naudokite 0 nelimitetiniam greičiui.</translation>
+            <translation>Nustačius 0, sparta neribojama. Kiekvienas apribojimas taikomas visiems atitinkamiems aktyviems perdavimams kartu.</translation>
         </message>
         <message>
             <source>1 link</source>
-            <translation>1 ryšys</translation>
+            <translation>1 nuoroda</translation>
         </message>
         <message>
             <source>%1 links</source>
-            <translation>%1 nuorodos</translation>
+            <translation>Nuorodų skaičius: %1</translation>
         </message>
         <message>
             <source>Paste MEGA or MegaCrypter links, or text containing them</source>
-            <translation>Paslėpkite nuorodas arba tekstą, kuriame yra MEGA arba MegaCrypter nuorodos</translation>
+            <translation>Įklijuokite nuorodas arba tekstą su MEGA ar „MegaCrypter“ nuorodomis</translation>
         </message>
         <message>
             <source>Add</source>
@@ -1367,11 +1367,11 @@
         </message>
         <message>
             <source>Reading…</source>
-            <translation>Skaityti…</translation>
+            <translation>Skaitoma…</translation>
         </message>
         <message>
             <source>Choose download folder</source>
-            <translation>Pasirinkite atsisiųsti laptą</translation>
+            <translation>Pasirinkite atsisiuntimų aplanką</translation>
         </message>
         <message>
             <source>MEGA download account</source>
@@ -1399,15 +1399,15 @@
         </message>
         <message>
             <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Įrašytos atsisiuntimo nuorodos ir nebaigtų atsisiuntimų blokai bus pašalinti. Vykdomi persiuntimai ir užbaigti failai bus išsaugoti.</translation>
+            <translation>Įrašytos atsisiuntimo nuorodos ir nebaigtų atsisiuntimų blokai bus pašalinti. Vykdomi perdavimai ir baigti siųsti failai bus išsaugoti.</translation>
         </message>
         <message>
             <source>Download folder</source>
-            <translation>Atsisiųskite lapelius</translation>
+            <translation>Atsisiuntimų aplankas</translation>
         </message>
         <message>
             <source>Choose a writable local folder.</source>
-            <translation>Pasirinkite užrašomą vietinį lentelę.</translation>
+            <translation>Pasirinkite vietinį aplanką, į kurį galima rašyti.</translation>
         </message>
         <message>
             <source>Change…</source>
@@ -1415,7 +1415,7 @@
         </message>
         <message>
             <source>Simultaneous downloads</source>
-            <translation>Vienkartiniai atsisiųsti</translation>
+            <translation>Vienalaikių atsisiuntimų skaičius</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1423,7 +1423,7 @@
         </message>
         <message>
             <source>Export settings</source>
-            <translation>Eksporto nustatymai</translation>
+            <translation>Eksportuoti nuostatas</translation>
         </message>
         <message>
             <source>Closing…</source>
@@ -1439,23 +1439,23 @@
         </message>
         <message>
             <source>Import settings</source>
-            <translation>Importo nustatymai</translation>
+            <translation>Importuoti nuostatas</translation>
         </message>
         <message>
             <source>MegaBasterd2 settings (*.json)</source>
-            <translation>MegaBasterd2 / Nuostatos (*.json)</translation>
+            <translation>„MegaBasterd2“ nuostatos (*.json)</translation>
         </message>
         <message>
             <source>Settings imported.</source>
-            <translation>Importuoti nustatymus.</translation>
+            <translation>Nuostatos importuotos.</translation>
         </message>
         <message>
             <source>Settings exported.</source>
-            <translation>Įrankos eksportuojamos.</translation>
+            <translation>Nuostatos eksportuotos.</translation>
         </message>
         <message>
             <source>Could not read or write these settings.</source>
-            <translation>Negaliu perskaityti ar parašyti šių nustatymų.</translation>
+            <translation>Nepavyko perskaityti arba įrašyti šių nuostatų.</translation>
         </message>
         <message>
             <source>Choose a folder for these downloads</source>
@@ -1467,7 +1467,7 @@
         </message>
         <message>
             <source>Exit when all transfers finish successfully</source>
-            <translation>Išeiti sėkmingai baigus visus perkėlimus</translation>
+            <translation>Išeiti sėkmingai baigus visus perdavimus</translation>
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
@@ -1503,31 +1503,31 @@
         </message>
         <message>
             <source>Detect links on the clipboard</source>
-            <translation>Atpažinti ryšius ant klipo plokštelės</translation>
+            <translation>Aptikti nuorodas iškarpinėje</translation>
         </message>
         <message>
             <source>Dismiss</source>
-            <translation>Atleidimas</translation>
+            <translation>Atmesti</translation>
         </message>
         <message>
             <source>Insert links</source>
-            <translation>Įveskite nuorodas</translation>
+            <translation>Įterpti nuorodas</translation>
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Saitai iškarpinėje (%1)</translation>
+            <translation>Nuorodos iškarpinėje (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
-            <translation>MegaCrypter slaptažodis</translation>
+            <translation>„MegaCrypter“ slaptažodis</translation>
         </message>
         <message>
             <source>Incorrect password. Try again.</source>
-            <translation>Nelaidingas slaptažodis, bandyk dar kartą.</translation>
+            <translation>Neteisingas slaptažodis. Bandykite dar kartą.</translation>
         </message>
         <message>
             <source>Link password</source>
-            <translation>Paslaptas nuorodos</translation>
+            <translation>Nuorodos slaptažodis</translation>
         </message>
         <message>
             <source>Later</source>
@@ -1535,7 +1535,7 @@
         </message>
         <message>
             <source>Unlock</source>
-            <translation>Išblokavimas</translation>
+            <translation>Atrakinti</translation>
         </message>
         <message>
             <source>Accounts</source>
@@ -1543,11 +1543,11 @@
         </message>
         <message>
             <source>Resume downloads</source>
-            <translation>Atsisiuntimai / Tęsti</translation>
+            <translation>Tęsti atsisiuntimus</translation>
         </message>
         <message>
             <source>Pause downloads</source>
-            <translation>Atsisiuntimai / Pristabdyti</translation>
+            <translation>Pristabdyti atsisiuntimus</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1571,23 +1571,23 @@
         </message>
         <message>
             <source>General</source>
-            <translation>Bendrasis</translation>
+            <translation>Bendrosios</translation>
         </message>
         <message>
             <source>Transfer history</source>
-            <translation>Perdavimo istorija</translation>
+            <translation>Perdavimų istorija</translation>
         </message>
         <message>
             <source>No finished transfers</source>
-            <translation>Be baigtų pervedimų</translation>
+            <translation>Nėra baigtų perdavimų</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Importo sąskaitos</translation>
+            <translation>Importuoti paskyras</translation>
         </message>
         <message>
             <source>Enable SmartProxy</source>
-            <translation>Įgalinti SmartProxy</translation>
+            <translation>Įjungti „SmartProxy“</translation>
         </message>
         <message>
             <source>Resume uploads</source>
@@ -1595,7 +1595,7 @@
         </message>
         <message>
             <source>Pause uploads</source>
-            <translation>Pauzai perkelti</translation>
+            <translation>Pristabdyti įkėlimus</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1603,15 +1603,15 @@
         </message>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>Naudokite SmartProxy šiuos atsisiųsti</translation>
+            <translation>Šiems atsisiuntimams naudoti „SmartProxy“</translation>
         </message>
         <message>
             <source>Drop files or folders here</source>
-            <translation>Išleiskite failus arba laptus čia</translation>
+            <translation>Nuvilkite failus arba aplankus čia</translation>
         </message>
         <message>
             <source>Back to MegaDoctor</source>
-            <translation>Grįžkime prie "MegaDoctor"</translation>
+            <translation>Grįžti į „MegaDoctor“</translation>
         </message>
         <message>
             <source>New download</source>
@@ -1619,7 +1619,7 @@
         </message>
         <message>
             <source>Search files</source>
-            <translation>Paieška failų</translation>
+            <translation>Ieškoti failų</translation>
         </message>
         <message>
             <source>Check the selected accounts or, if none are selected, all filtered accounts.</source>
@@ -1631,7 +1631,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation>Tęsite</translation>
+            <translation>Tęsti</translation>
         </message>
         <message>
             <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
@@ -1643,7 +1643,7 @@
         </message>
         <message>
             <source>Add entire folders without asking me to select files</source>
-            <translation>Pridėti visus aplankus neprašant pasirinkti failų</translation>
+            <translation>Pridėti visus aplanko failus neprašant jų pasirinkti</translation>
         </message>
         <message>
             <source>Always reload folders from MEGA</source>
@@ -1663,7 +1663,7 @@
         </message>
         <message>
             <source>Simultaneous uploads</source>
-            <translation>Vienkartiniai atsisiųsti</translation>
+            <translation>Vienalaikių įkėlimų skaičius</translation>
         </message>
         <message>
             <source>Language</source>
@@ -1675,23 +1675,23 @@
         </message>
         <message>
             <source>System</source>
-            <translation>Sistema</translation>
+            <translation>Pagal sistemą</translation>
         </message>
         <message>
             <source>Dark</source>
-            <translation>Tamsa</translation>
+            <translation>Tamsi</translation>
         </message>
         <message>
             <source>Light</source>
-            <translation>Šviesa</translation>
+            <translation>Šviesi</translation>
         </message>
         <message>
             <source>Interface zoom</source>
-            <translation>Sąsajos zoomas</translation>
+            <translation>Sąsajos mastelis</translation>
         </message>
         <message>
             <source>Zoom out</source>
-            <translation>Nutolinti</translation>
+            <translation>Mažinti</translation>
         </message>
         <message>
             <source>%1%</source>
@@ -1699,7 +1699,7 @@
         </message>
         <message>
             <source>Zoom in</source>
-            <translation>Priartinti</translation>
+            <translation>Didinti</translation>
         </message>
         <message>
             <source>Reset</source>
@@ -1707,15 +1707,15 @@
         </message>
         <message>
             <source>Reset interface zoom</source>
-            <translation>Atkurti sąsajos zoomą</translation>
+            <translation>Atkurti numatytąjį sąsajos mastelį</translation>
         </message>
         <message>
             <source>Freeze new downloads</source>
-            <translation>Pristabdyti naujus atsisiuntimus</translation>
+            <translation>Blokuoti naujus atsisiuntimus</translation>
         </message>
         <message>
             <source>Freeze new uploads</source>
-            <translation>Pristabdyti naujus įkėlimus</translation>
+            <translation>Blokuoti naujus įkėlimus</translation>
         </message>
         <message>
             <source>Debug log</source>
@@ -1773,7 +1773,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Delete downloaded parts after successful verification</source>
-            <translation>Po sėkmingos patikros pašalinti atsisiųstas dalis</translation>
+            <translation>Po sėkmingos patikros ištrinti atsisiųstas dalis</translation>
         </message>
         <message>
             <source>View original link</source>
@@ -1789,11 +1789,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Show icon in system tray</source>
-            <translation>Sistemos lentelėje rodomas atvaizdas</translation>
+            <translation>Rodyti piktogramą sistemos dėkle</translation>
         </message>
         <message>
             <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
-            <translation>Dar viena MegaBasterd2 versija veikia. Pasirinkite Išvykimo iš jos lentelės piktogramos ir vėl atidarykite šią versiją.</translation>
+            <translation>Jau veikia kita „MegaBasterd2“ versija. Jos piktogramos meniu sistemos dėkle pasirinkite „Išeiti“ ir dar kartą paleiskite šią versiją.</translation>
         </message>
         <message>
             <source>Split folder: maximum size per subfolder</source>
@@ -1801,22 +1801,22 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Keep finished transfers in the list</source>
-            <translation>Palikti pasibaigusius siuntimus sąraše</translation>
+            <translation>Palikti pasibaigusius perdavimus sąraše</translation>
         </message>
         <message>
             <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
-            <translation>Baigti, nepavykę ir atšaukti siuntimai lieka, kol išvalysite sąrašą. Istorija išsaugoma.</translation>
+            <translation>Baigti, nepavykę ir atšaukti perdavimai liks sąraše, kol jį išvalysite. Istorija bus išsaugota.</translation>
         </message>
     </context>
     <context>
         <name>ProxyPage</name>
         <message>
             <source>Test in progress. See the debug log for details.</source>
-            <translation>VYKSTA BANDYMAS (išsamesnius rezultatus rasite derinimo žurnale)</translation>
+            <translation>Vyksta bandymas. Išsamesnius rezultatus rasite derinimo žurnale.</translation>
         </message>
         <message>
             <source>Cancelling…</source>
-            <translation>ATŠAUKIAMA...</translation>
+            <translation>Atšaukiama…</translation>
         </message>
         <message>
             <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
@@ -1832,11 +1832,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Export all proxies</source>
-            <translation>Eksportuoti visus</translation>
+            <translation>Eksportuoti visus tarpinius serverius</translation>
         </message>
         <message>
             <source>Export working proxies</source>
-            <translation>Eksportuoti veikiančius</translation>
+            <translation>Eksportuoti veikiančius tarpinius serverius</translation>
         </message>
         <message>
             <source>Edit remote proxy lists</source>
@@ -1848,7 +1848,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Tests only this proxy. A successful test clears its block.</source>
-            <translation>Tikrina tik šį serverį. Sėkmingas testas jį atblokuoja.</translation>
+            <translation>Tikrina tik šį tarpinį serverį. Sėkminga patikra jį atblokuoja.</translation>
         </message>
         <message>
             <source>Unblock proxies</source>
@@ -1872,7 +1872,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Block proxies that fail the test</source>
-            <translation>Blokuoti testo neišlaikiusius serverius</translation>
+            <translation>Blokuoti patikros neišlaikiusius tarpinius serverius</translation>
         </message>
         <message>
             <source>Unblock</source>
@@ -1880,35 +1880,35 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Unblock all proxies?</source>
-            <translation>Atblokuoti visus serverius?</translation>
+            <translation>Atblokuoti visus tarpinius serverius?</translation>
         </message>
         <message>
             <source>Clears the block without changing the test result or MEGA quota.</source>
-            <translation>Testo rezultatas ir MEGA kvota nesikeičia.</translation>
+            <translation>Panaikina blokavimą nekeisdama patikros rezultato ar MEGA kvotos.</translation>
         </message>
         <message>
             <source>Removes the proxy and its block. Remote lists will skip it.</source>
-            <translation>Pašalina serverį ir blokavimą. Nuotoliniai sąrašai jį praleis.</translation>
+            <translation>Pašalina tarpinį serverį ir jo blokavimą. Įkeliant nuotolinius sąrašus jis bus praleistas.</translation>
         </message>
         <message>
             <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
-            <translation>Eksportuoja visus be prisijungimo duomenų, įskaitant užblokuotus ir netikrintus.</translation>
+            <translation>Eksportuoja visus tarpinius serverius, įskaitant užblokuotus ir netikrintus, be prisijungimo duomenų.</translation>
         </message>
         <message>
             <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
-            <translation>Pakartoja testą, išskyrus laukiančius kvotos. Sėkmė atblokuoja serverį.</translation>
+            <translation>Dar kartą tikrina užblokuotus tarpinius serverius, išskyrus laukiančius kvotos atnaujinimo. Sėkminga patikra atblokuoja serverį.</translation>
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
-            <translation>Iki atblokavimo, pašalinimo arba sėkmingo testo.</translation>
+            <translation>Galioja iki atblokavimo, pašalinimo arba sėkmingos pakartotinės patikros.</translation>
         </message>
         <message>
             <source>Stops pending tests and keeps completed results.</source>
-            <translation>Stabdo laukiančius testus ir išsaugo rezultatus.</translation>
+            <translation>Sustabdo laukiančias patikras ir išsaugo baigtų patikrų rezultatus.</translation>
         </message>
         <message>
             <source>Stars reflect reliability and recent speed. A dash means untested.</source>
-            <translation>Žvaigždės rodo patikimumą ir naujausią greitį. Brūkšnys reiškia, kad netikrinta.</translation>
+            <translation>Žvaigždutės rodo patikimumą ir paskutinę išmatuotą spartą. Brūkšnys reiškia, kad serveris netikrintas.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -1916,7 +1916,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Paste proxies</source>
-            <translation>Įklijuoti serverius</translation>
+            <translation>Įklijuoti tarpinius serverius</translation>
         </message>
         <message>
             <source>Remote lists</source>
@@ -1928,15 +1928,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>
-            <translation>Tik nauji įrašai, po vieną eilutėje. Esami serveriai ir sąrašai išsaugomi.</translation>
+            <translation>Tik nauji įrašai, po vieną eilutėje. Esami tarpiniai serveriai ir sąrašai išsaugomi.</translation>
         </message>
         <message>
             <source>Test SmartProxy list</source>
-            <translation>Tikrinti SmartProxy sąrašą</translation>
+            <translation>Tikrinti „SmartProxy“ sąrašą</translation>
         </message>
         <message>
             <source>Parallel tests (1–100)</source>
-            <translation>Lygiagretūs testai (1–100)</translation>
+            <translation>Vienalaikės patikros (1–100)</translation>
         </message>
         <message>
             <source>Quota recovery</source>
@@ -1944,31 +1944,31 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Time on SmartProxy after the wait (min)</source>
-            <translation>SmartProxy naudojimo trukmė po laukimo (min.)</translation>
+            <translation>„SmartProxy“ naudojimo trukmė po laukimo (min.)</translation>
         </message>
         <message>
             <source>After this interval, the next attempt can use the direct connection again. Active transfers keep their route.</source>
-            <translation>Praėjus šiam laikui, kito bandymo metu vėl galima naudoti tiesioginį ryšį. Vykdomų siuntimų maršrutas nesikeičia.</translation>
+            <translation>Praėjus šiam laikui, kito bandymo metu vėl galima naudoti tiesioginį ryšį. Vykdomų perdavimų maršrutai nesikeičia.</translation>
         </message>
         <message>
             <source>Advanced settings</source>
-            <translation>Išplėstiniai nustatymai</translation>
+            <translation>Išplėstinės nuostatos</translation>
         </message>
         <message>
             <source>Refresh every (min, 0 to disable)</source>
-            <translation>Atsinaujinkite kiekvieną (min, nuo 0 iki išjungimo)</translation>
+            <translation>Atnaujinimo intervalas (min., 0 išjungia)</translation>
         </message>
         <message>
             <source>Refresh interval</source>
-            <translation>Atsinaujinimo intervalas</translation>
+            <translation>Atnaujinimo intervalas</translation>
         </message>
         <message>
             <source>Connection timeout (1–120 s)</source>
-            <translation>Prisijungimo skirtasis laikas (1–120 s)</translation>
+            <translation>Ryšio laukimo laikas (1–120 s)</translation>
         </message>
         <message>
             <source>Connection timeout</source>
-            <translation>Prisijungimo skirtasis laikas</translation>
+            <translation>Ryšio laukimo laikas</translation>
         </message>
         <message>
             <source>Block failed proxies for (1–3600 s)</source>
@@ -1976,15 +1976,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Block duration</source>
-            <translation>Blokų trukmė</translation>
+            <translation>Blokavimo trukmė</translation>
         </message>
         <message>
             <source>Choose randomly among equally ranked proxies</source>
-            <translation>Atsitiktinai pasirinkti iš vienodo prioriteto tarpinių serverių</translation>
+            <translation>Atsitiktinai pasirinkti vienodai įvertintą tarpinį serverį</translation>
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Po kiekvieno sėkmingo bloko sukeltas</translation>
+            <translation>Sėkmingai atsisiuntus kiekvieną bloką keisti tarpinį serverį</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1992,7 +1992,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Save and refresh</source>
-            <translation>Išsaugoti ir atnaujinti</translation>
+            <translation>Įrašyti ir atnaujinti</translation>
         </message>
         <message>
             <source>Export proxies</source>
@@ -2004,7 +2004,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Import authorized proxy list</source>
-            <translation>Įvežimo įgaliotas proxy sąrašas</translation>
+            <translation>Importuoti leidžiamų tarpinių serverių sąrašą</translation>
         </message>
         <message>
             <source>SmartProxy</source>
@@ -2012,15 +2012,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>Išsirinkite SmartProxy, kai pridedate viešą failą atsisiųsti. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a ir SOCKS5 su nuotoliniu DNS yra tinkami.</translation>
+            <translation>Pridėdami viešą failą atsisiųsti, pasirinkite „SmartProxy“. Palaikomi HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a ir SOCKS5 su nuotoliniu DNS vardų nustatymu.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
-            <translation>Šis statymas naudoja privalomą MEGA ryšį perdavimo.</translation>
+            <translation>Šioje versijoje perdavimams naudojamas numatytasis MEGA ryšys.</translation>
         </message>
         <message>
             <source>Working proxies</source>
-            <translation>Darbiniai pavaduotojai</translation>
+            <translation>Veikiantys tarpiniai serveriai</translation>
         </message>
         <message>
             <source>Active routes: %1</source>
@@ -2032,7 +2032,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Test blocked proxies</source>
-            <translation>Tikrinti užblokuotus</translation>
+            <translation>Tikrinti užblokuotus tarpinius serverius</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2040,15 +2040,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Remove %1</source>
-            <translation>Ištrinkite %1</translation>
+            <translation>Pašalinti %1</translation>
         </message>
         <message>
             <source>Loading proxy catalog…</source>
-            <translation>Įkrauname proxy katalogą…</translation>
+            <translation>Įkeliamas tarpinių serverių katalogas…</translation>
         </message>
         <message>
             <source>No proxies saved</source>
-            <translation>Nėra išsaugotų pavaduotojų</translation>
+            <translation>Nėra įrašytų tarpinių serverių</translation>
         </message>
         <message>
             <source>Remove all proxies</source>
@@ -2056,7 +2056,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Reset ranking</source>
-            <translation>Atkurti reitingą</translation>
+            <translation>Išvalyti įvertinimus</translation>
         </message>
         <message>
             <source>Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.</source>
@@ -2079,7 +2079,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>%1 of %2 files  /  %3</source>
-            <translation>%1 iš %2 dokumentų / %3</translation>
+            <translation>Failai: %1 iš %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2087,7 +2087,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Deselect</source>
-            <translation>Atžymėti</translation>
+            <translation>Panaikinti žymėjimą</translation>
         </message>
         <message>
             <source>A folder listing was saved in the last 24 hours.</source>
@@ -2103,11 +2103,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Expand</source>
-            <translation>Išplėsti</translation>
+            <translation>Išskleisti</translation>
         </message>
         <message>
             <source>Collapse</source>
-            <translation>Padaryta žlugimas</translation>
+            <translation>Suskleisti</translation>
         </message>
         <message>
             <source>Keep selected</source>
@@ -2119,11 +2119,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Reading folder…</source>
-            <translation>Skaityti lentelę…</translation>
+            <translation>Skaitomas aplankas…</translation>
         </message>
         <message>
             <source>Open a folder to choose which files to download.</source>
-            <translation>Atidarykite laptą ir pasirinkite, kokius failus atsisiųsti.</translation>
+            <translation>Atverkite aplanką ir pasirinkite, kuriuos failus atsisiųsti.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2135,7 +2135,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Close folder</source>
-            <translation>Uždarykite lentelę</translation>
+            <translation>Užverti aplanką</translation>
         </message>
     </context>
     <context>
@@ -2146,7 +2146,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Calculating SHA-1…</source>
-            <translation>Skaičiuojama SHA-1…</translation>
+            <translation>Skaičiuojama SHA-1 kontrolinė suma…</translation>
         </message>
         <message>
             <source>Creating part…</source>
@@ -2166,7 +2166,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
-            <translation>Atšaukti skaidymą? Palikti ar pašalinti užbaigtas ir nebaigtas dalis? Originalas liks.</translation>
+            <translation>Atšaukti skaidymą? Baigtas ir nebaigtas dalis galite palikti vėlesniam naudojimui arba ištrinti. Pradinis failas liks nepakeistas.</translation>
         </message>
         <message>
             <source>Keep parts</source>
@@ -2174,7 +2174,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Delete parts</source>
-            <translation>Pašalinti dalis</translation>
+            <translation>Ištrinti dalis</translation>
         </message>
         <message>
             <source>Will be deleted when finished</source>
@@ -2190,7 +2190,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Delete local folder after upload</source>
-            <translation>Įkėlus pašalinti vietinį aplanką</translation>
+            <translation>Įkėlus ištrinti vietinį aplanką</translation>
         </message>
         <message>
             <source>Delete local file after upload</source>
@@ -2198,7 +2198,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Copy original link</source>
-            <translation>Kopiruokite originalią nuorodą</translation>
+            <translation>Kopijuoti pradinę nuorodą</translation>
         </message>
         <message>
             <source>1 connection</source>
@@ -2206,15 +2206,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>%1 connections</source>
-            <translation>%1 ryšiai</translation>
+            <translation>Ryšių skaičius: %1</translation>
         </message>
         <message>
             <source>Cancel uploads</source>
-            <translation>Atšaukite atsisiuntimus</translation>
+            <translation>Atšaukti įkėlimus</translation>
         </message>
         <message>
             <source>Restart download?</source>
-            <translation>Atkurti atsisiųsti?</translation>
+            <translation>Pradėti atsisiuntimą iš naujo?</translation>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
@@ -2222,7 +2222,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Restart upload?</source>
-            <translation>Atnaujinti atsisiuntimą?</translation>
+            <translation>Pradėti įkėlimą iš naujo?</translation>
         </message>
         <message>
             <source>Resume folder upload?</source>
@@ -2238,7 +2238,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
-            <translation>Jei MEGA priims išsaugotą eigą, bus išsiųsti tik likę blokai. Kitu atveju failas bus siunčiamas iš pradžių.</translation>
+            <translation>Jei MEGA priims įrašytą eigą, bus įkelti tik likę blokai. Kitu atveju failas bus įkeliamas iš pradžių.</translation>
         </message>
         <message>
             <source>The upload will start from the beginning. Existing files and folders will be preserved.</source>
@@ -2246,19 +2246,19 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Restart upload</source>
-            <translation>Perkelti iš naujo</translation>
+            <translation>Pradėti įkėlimą iš naujo</translation>
         </message>
         <message>
             <source>Copy email address</source>
-            <translation>Kopiruokite el. pašto adresą</translation>
+            <translation>Kopijuoti el. pašto adresą</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Išleiskite failus ir failus čia.</translation>
+            <translation>Nuvilkite failus ir aplankus čia.</translation>
         </message>
         <message>
             <source>New upload</source>
-            <translation>Naujasis įkelimas</translation>
+            <translation>Naujas įkėlimas</translation>
         </message>
         <message>
             <source>Reconnecting slots…</source>
@@ -2266,11 +2266,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>%1 active  /  %2 paused  /  %3 queued</source>
-            <translation>%1 vykdoma / %2 pristabdyta / %3 eilėje</translation>
+            <translation>Vykdoma: %1  /  Pristabdyta: %2  /  Eilėje: %3</translation>
         </message>
         <message>
             <source>Unfreeze all</source>
-            <translation>Atlaisvinti visas</translation>
+            <translation>Atblokuoti visus</translation>
         </message>
         <message>
             <source>Reconnect active downloads</source>
@@ -2278,63 +2278,63 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Copy download links</source>
-            <translation>Kopiruokite atsisiųsti nuorodas</translation>
+            <translation>Kopijuoti atsisiuntimo nuorodas</translation>
         </message>
         <message>
             <source>Copy upload links</source>
-            <translation>Kopiruokite atsisiųsti nuorodas</translation>
+            <translation>Kopijuoti įkeltų failų nuorodas</translation>
         </message>
         <message>
             <source>Cancel downloads</source>
-            <translation>Atšaukti atsisiųsti</translation>
+            <translation>Atšaukti atsisiuntimus</translation>
         </message>
         <message>
             <source>Cancel all uploads?</source>
-            <translation>Atšaukti visus įrašus?</translation>
+            <translation>Atšaukti visus įkėlimus?</translation>
         </message>
         <message>
             <source>Cancel all downloads?</source>
-            <translation>Atšaukti visus atsisiųsti?</translation>
+            <translation>Atšaukti visus atsisiuntimus?</translation>
         </message>
         <message>
             <source>Interrupted</source>
-            <translation>Prarasti</translation>
+            <translation>Nutraukta</translation>
         </message>
         <message>
             <source>Public link</source>
-            <translation>Viešas saitas</translation>
+            <translation>Viešoji nuoroda</translation>
         </message>
         <message>
             <source>Paused</source>
-            <translation>Pauzavimas</translation>
+            <translation>Pristabdyta</translation>
         </message>
         <message>
             <source>Saved upload</source>
-            <translation>Paslėptas įkelimas</translation>
+            <translation>Įrašytas įkėlimas</translation>
         </message>
         <message>
             <source>Frozen</source>
-            <translation>Sulaikyta</translation>
+            <translation>Užblokuota</translation>
         </message>
         <message>
             <source>Sign in to resume</source>
-            <translation>Pasirašykite, kad galėtumėte tęsti</translation>
+            <translation>Prisijunkite, kad galėtumėte tęsti</translation>
         </message>
         <message>
             <source>Resume queue</source>
-            <translation>Atnaujinti eilę</translation>
+            <translation>Tęsti eilės apdorojimą</translation>
         </message>
         <message>
             <source>Resume pending uploads</source>
-            <translation>Atnaujinti laukiamus įrašus</translation>
+            <translation>Tęsti laukiančius įkėlimus</translation>
         </message>
         <message>
             <source>Move to top</source>
-            <translation>Prisijunk į viršūnę</translation>
+            <translation>Perkelti į pradžią</translation>
         </message>
         <message>
             <source>Remove from queue</source>
-            <translation>Ištraukti iš eilės</translation>
+            <translation>Pašalinti iš eilės</translation>
         </message>
         <message>
             <source>Reconnect slots</source>
@@ -2342,11 +2342,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Select a file or folder to upload.</source>
-            <translation>Pasirinkite įkelti failą ar laptą.</translation>
+            <translation>Pasirinkite failą arba aplanką, kurį norite įkelti.</translation>
         </message>
         <message>
             <source>Drop a MEGA or MegaCrypter link here or press Ctrl+L to paste one.</source>
-            <translation>Išleiskite MEGA arba MegaCrypter nuorodą čia arba paspauskite Ctrl+L, kad paspaustumėte vieną.</translation>
+            <translation>Nuvilkite čia MEGA arba „MegaCrypter“ nuorodą arba paspauskite Ctrl+L, kad ją įklijuotumėte.</translation>
         </message>
         <message>
             <source>Downloads</source>
@@ -2358,15 +2358,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>%1 active  /  %2 queued</source>
-            <translation>%1 aktyvūs / %2 eilės</translation>
+            <translation>Vykdoma: %1  /  Eilėje: %2</translation>
         </message>
         <message>
             <source>Split and merge files</source>
-            <translation>Pasiskirstyti ir sujungti failus</translation>
+            <translation>Failų skaidymas ir sujungimas</translation>
         </message>
         <message>
             <source>Show account</source>
-            <translation>Parodykite sąskaitą</translation>
+            <translation>Rodyti paskyrą</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2386,15 +2386,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Drag to reorder</source>
-            <translation>Ištrūkite iš naujo</translation>
+            <translation>Vilkite, kad pakeistumėte eilės tvarką</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
-            <translation>Nėra atnaujinamų įrašų</translation>
+            <translation>Šiuo metu niekas neįkeliama</translation>
         </message>
         <message>
             <source>Ready to download</source>
-            <translation>Listo atsisiųsti</translation>
+            <translation>Paruošta atsisiųsti</translation>
         </message>
         <message>
             <source>Cancel all</source>
@@ -2406,18 +2406,18 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Clear finished transfers</source>
-            <translation>Pašalinti pasibaigusius</translation>
+            <translation>Išvalyti baigtus perdavimus</translation>
         </message>
     </context>
     <context>
         <name>SavedFilesDialog</name>
         <message>
             <source>Saved files and folders</source>
-            <translation>Išslaptinti failai ir lapai</translation>
+            <translation>Įrašyti failai ir aplankai</translation>
         </message>
         <message>
             <source>Search by name or public link</source>
-            <translation>Paieška pagal vardą arba viešą nuorodą</translation>
+            <translation>Ieškoti pagal pavadinimą arba viešąją nuorodą</translation>
         </message>
         <message>
             <source>Close</source>
@@ -2432,15 +2432,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <name>TransferList</name>
         <message>
             <source>Remove from history</source>
-            <translation>Išbraukti iš istorijos</translation>
+            <translation>Pašalinti iš istorijos</translation>
         </message>
         <message>
             <source>Use normal priority</source>
-            <translation>Naudokite įprastą prioritetą</translation>
+            <translation>Naudoti įprastą prioritetą</translation>
         </message>
         <message>
             <source>Prioritize download</source>
-            <translation>Priorizuokite atsisiųsti</translation>
+            <translation>Suteikti atsisiuntimui pirmenybę</translation>
         </message>
     </context>
     <context>
@@ -2451,7 +2451,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Delete originals after splitting and other files after successful upload</source>
-            <translation>Ištrinti originalus po skaidymo, o kitus failus sėkmingai įkėlus</translation>
+            <translation>Suskaidžius ištrinti originalus, o kitus failus ištrinti sėkmingai juos įkėlus</translation>
         </message>
         <message>
             <source>Delete the original after splitting</source>
@@ -2467,7 +2467,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Delete local files and folders after each successful upload</source>
-            <translation>Po kiekvieno sėkmingo įkėlimo pašalinti vietinius failus ir aplankus</translation>
+            <translation>Po kiekvieno sėkmingo įkėlimo ištrinti vietinius failus ir aplankus</translation>
         </message>
         <message>
             <source>Delete each local file after a successful upload</source>
@@ -2487,7 +2487,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Upload the checksum of the original file with part 1 in the same account and folder.</source>
-            <translation>Įkelti pradinio failo kontrolinę sumą kartu su 1 dalimi į tą pačią paskyrą ir aplanką.</translation>
+            <translation>Įkelti pradinio failo kontrolinę sumą kartu su 1 dalimi į tą pačią paskyrą ir tą patį aplanką.</translation>
         </message>
         <message>
             <source>Upload metadata as TXT</source>
@@ -2502,7 +2502,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <name>UploadReviewDialog</name>
         <message>
             <source>Folder name on MEGA</source>
-            <translation>Aplanko pavadinimas MEGA</translation>
+            <translation>Aplanko pavadinimas MEGA saugykloje</translation>
         </message>
     </context>
     <context>
@@ -2520,67 +2520,67 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Reading accounts…</source>
-            <translation>Skaityti sąskaitą...</translation>
+            <translation>Skaitomos paskyros…</translation>
         </message>
         <message>
             <source>The folder is incomplete, encrypted, or unreadable. No accounts were imported.</source>
-            <translation>Draudyklė yra nepilna, užšifruota arba nepasižyminama.</translation>
+            <translation>Aplankas ne visas, užšifruotas arba neperskaitomas. Neimportuota nė viena paskyra.</translation>
         </message>
         <message>
             <source>No new accounts found.</source>
-            <translation>Nėra naujų sąskaitų.</translation>
+            <translation>Naujų paskyrų nerasta.</translation>
         </message>
         <message>
             <source>Could not save the backup. Choose a new file name.</source>
-            <translation>Nepavyko įrašyti kopijos. Pasirinkite naują failo vardą.</translation>
+            <translation>Nepavyko įrašyti atsarginės kopijos. Pasirinkite naują failo pavadinimą.</translation>
         </message>
         <message>
             <source>Incorrect password or invalid backup.</source>
-            <translation>Neteisingas slaptažodis arba netinkama kopija.</translation>
+            <translation>Neteisingas slaptažodis arba netinkama atsarginė kopija.</translation>
         </message>
         <message>
             <source>Nodes</source>
-            <translation>Žibintai</translation>
+            <translation>Mazgai</translation>
         </message>
         <message>
             <source>Cached free space</source>
-            <translation>Laisvas saugomas erdvė</translation>
+            <translation>Laisva vieta pagal podėlio duomenis</translation>
         </message>
         <message>
             <source>Excluded from automatic allocation</source>
-            <translation>Neįtraukiami nuo automatiško paskirstymo</translation>
+            <translation>Neįtraukta į automatinį paskirstymą</translation>
         </message>
         <message>
             <source>Skipped accounts</source>
-            <translation>Išleisti sąskaitos</translation>
+            <translation>Praleistos paskyros</translation>
         </message>
         <message>
             <source>Unmatched records</source>
-            <translation>Nepertraukiami įrašai</translation>
+            <translation>Nesusieti įrašai</translation>
         </message>
         <message>
             <source>The source changed. Select the folder again.</source>
-            <translation>Šalutinis šaltinis pasikeitė. Pasirinkite lentelę.</translation>
+            <translation>Šaltinis pasikeitė. Dar kartą pasirinkite aplanką.</translation>
         </message>
         <message>
             <source>Could not save the accounts. Check the system credential store.</source>
-            <translation>Negaliu išsaugoti sąskaitų.</translation>
+            <translation>Nepavyko įrašyti paskyrų. Patikrinkite sistemos prisijungimo duomenų saugyklą.</translation>
         </message>
         <message>
             <source>Some saved accounts are unavailable.</source>
-            <translation>Kai kurios išsaugotos paskyros nėra prieinamos.</translation>
+            <translation>Kai kurios įrašytos paskyros nepasiekiamos.</translation>
         </message>
         <message>
             <source>Could not load the saved accounts.</source>
-            <translation>Negaliu įkrauti išsaugotų paskyrų.</translation>
+            <translation>Nepavyko įkelti įrašytų paskyrų.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Pasirinkimas viršija %1 failų eilės pajėgumą.</translation>
+            <translation>Pasirinktų failų skaičius viršija eilės ribą (%1).</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>Ši privačia atsisiųsti jau nėra prieinama.</translation>
+            <translation>Šis privatus atsisiuntimas nebepasiekiamas.</translation>
         </message>
         <message>
             <source>No saved data</source>
@@ -2588,15 +2588,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Searching…</source>
-            <translation>Ieškoti...</translation>
+            <translation>Ieškoma…</translation>
         </message>
         <message>
             <source>Some accounts could not be searched.</source>
-            <translation>Kai kurių sąskaitų negalima ieškoti.</translation>
+            <translation>Kai kuriose paskyrose nepavyko atlikti paieškos.</translation>
         </message>
         <message>
             <source>Showing the first 500 results</source>
-            <translation>Parodyta pirmoji 500 rezultatų</translation>
+            <translation>Rodoma pirmųjų 500 rezultatų</translation>
         </message>
         <message>
             <source>No matches</source>
@@ -2604,7 +2604,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Negaliu atnaujinti vietinės kopijos.</translation>
+            <translation>Nepavyko atnaujinti vietinės kopijos.</translation>
         </message>
     </context>
     <context>
@@ -2658,71 +2658,71 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <name>mb2::desktop::AccountController</name>
         <message>
             <source>Paused</source>
-            <translation>Pauzavimas</translation>
+            <translation>Pristabdyta</translation>
         </message>
         <message>
             <source>Check the email, password and verification code.</source>
-            <translation>Patikrinkite el. pašto adresą, slaptažodį ir patikros kodą.</translation>
+            <translation>Patikrinkite el. pašto adresą, slaptažodį ir patvirtinimo kodą.</translation>
         </message>
         <message>
             <source>This action is unavailable in the current session.</source>
-            <translation>Šis veiksmas nėra prieinamas dabartinėje sesijoje.</translation>
+            <translation>Šis veiksmas dabartinio seanso metu negalimas.</translation>
         </message>
         <message>
             <source>Enter your email and password again with a verification code.</source>
-            <translation>Įveskite savo el. pašto paštą ir slaptažodį kartu su patikros kodu.</translation>
+            <translation>Dar kartą įveskite el. pašto adresą ir slaptažodį kartu su patvirtinimo kodu.</translation>
         </message>
         <message>
             <source>This session expired. Sign in with your password to continue.</source>
-            <translation>Ši sesija pasibaigė, prisijungkite su slaptažodžiu, kad galėtumėte tęsti.</translation>
+            <translation>Seansas baigėsi. Norėdami tęsti, prisijunkite naudodami slaptažodį.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time. Try again.</source>
-            <translation>MEGA neatsakė laiku, bandyk dar kartą.</translation>
+            <translation>MEGA laiku neatsakė. Bandykite dar kartą.</translation>
         </message>
         <message>
             <source>The account request was cancelled.</source>
-            <translation>Sąskaitų prašymas buvo atšauktas.</translation>
+            <translation>Paskyros užklausa atšaukta.</translation>
         </message>
         <message>
             <source>No saved session was found for that email address.</source>
-            <translation>Tuo el. pašto adresu nebuvo rastos išsaugotos sesijos.</translation>
+            <translation>Šiam el. pašto adresui įrašyto seanso nerasta.</translation>
         </message>
         <message>
             <source>Unlock the system credential store and try again.</source>
-            <translation>Išblokuokite sistemos kreditorių parduotuvę ir pabandykite dar kartą.</translation>
+            <translation>Atrakinkite sistemos prisijungimo duomenų saugyklą ir bandykite dar kartą.</translation>
         </message>
         <message>
             <source>The system credential store could not complete this action.</source>
-            <translation>Sistemos akreditacijos parduotuvė negalėjo užbaigti šio veiksmo.</translation>
+            <translation>Sistemos prisijungimo duomenų saugyklai nepavyko užbaigti šio veiksmo.</translation>
         </message>
         <message>
             <source>MEGA could not complete the account request.</source>
-            <translation>MEGA negalėjo užbaigti sąskaitos prašymo.</translation>
+            <translation>MEGA nepavyko įvykdyti paskyros užklausos.</translation>
         </message>
         <message>
             <source>Enter your email, password and any requested verification code.</source>
-            <translation>Įveskite savo el. pašto adresą, slaptažodį ir bet kokį reikalaujamą patikrinimo kodą.</translation>
+            <translation>Įveskite el. pašto adresą, slaptažodį ir patvirtinimo kodą, jei jo prašoma.</translation>
         </message>
         <message>
             <source>Enter the email address used to save the session.</source>
-            <translation>Įveskite el. pašto adresą, kuriuo buvo išsaugota sesija.</translation>
+            <translation>Įveskite el. pašto adresą, naudotą įrašant seansą.</translation>
         </message>
         <message>
             <source>Invalid file or folder name.</source>
-            <translation>Negalima failų ar laptų pavadinimas.</translation>
+            <translation>Netinkamas failo arba aplanko pavadinimas.</translation>
         </message>
         <message>
             <source>This folder already contains an item with that name.</source>
-            <translation>Šioje mapėje jau yra šio pavadinimo elementas.</translation>
+            <translation>Šiame aplanke jau yra elementas tokiu pavadinimu.</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation>Nepažįstamas</translation>
+            <translation>Nežinoma</translation>
         </message>
         <message>
             <source>%1 free</source>
-            <translation>Laisva %1</translation>
+            <translation>Laisva vieta: %1</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2730,27 +2730,27 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Used</source>
-            <translation>Naudotas</translation>
+            <translation>Užimta</translation>
         </message>
         <message>
             <source>Files</source>
-            <translation>Daktarai</translation>
+            <translation>Failai</translation>
         </message>
         <message>
             <source>Folders</source>
-            <translation>Lėktuvai</translation>
+            <translation>Aplankai</translation>
         </message>
         <message>
             <source>Public links</source>
-            <translation>Vieši saitai</translation>
+            <translation>Viešosios nuorodos</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>Nėra tinkamų sąskaitų</translation>
+            <translation>Nėra tinkamų paskyrų</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
-            <translation>Kai kuriuos failus negalėjo perskaityti.</translation>
+            <translation>Nepavyko perskaityti kai kurių failų.</translation>
         </message>
         <message>
             <source>Preparing files…</source>
@@ -2758,35 +2758,35 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>Nė viena sąskaita neturi pakankamai laisvos vietos.</translation>
+            <translation>Nė vienoje paskyroje nepakanka laisvos vietos.</translation>
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Pasirinkti failai viršija atsisiųsti eilės ribą.</translation>
+            <translation>Pasirinkti failai viršija įkėlimo eilės ribą.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Įkelti / Atšauktas</translation>
+            <translation>Įkėlimas atšauktas.</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
-            <translation>Failas su šiuo pavadinimu jau yra įkelto sąraše.</translation>
+            <translation>Failas tokiu pavadinimu jau yra įkėlimo sąraše.</translation>
         </message>
         <message>
             <source>Uploading file…</source>
-            <translation>Įkelti failą…</translation>
+            <translation>Įkeliamas failas…</translation>
         </message>
         <message>
             <source>Working with MEGA…</source>
-            <translation>Dirbant su MEGA…</translation>
+            <translation>Keičiamasi duomenimis su MEGA…</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Peržiūrėk laisvą erdvę…</translation>
+            <translation>Tikrinama laisva vieta…</translation>
         </message>
         <message>
             <source>The upload completed but the link could not be created.</source>
-            <translation>Paskelbimas baigtas, bet nuorodos nebuvo galima sukurti.</translation>
+            <translation>Įkėlimas baigtas, bet nepavyko sukurti nuorodos.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2794,23 +2794,23 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Unable to verify the available space.</source>
-            <translation>Negaliu patikrinti turimo vietos.</translation>
+            <translation>Nepavyko patikrinti laisvos vietos.</translation>
         </message>
         <message>
             <source>The cloud drive and the Rubbish Bin are empty.</source>
-            <translation>Mėlyno diskas ir šiukšlių dėžė yra tušti.</translation>
+            <translation>Debesijos diskas ir šiukšlinė tušti.</translation>
         </message>
         <message>
             <source>The account contents have changed. Refresh and try again.</source>
-            <translation>Sąskaitų turinys pasikeitė.</translation>
+            <translation>Paskyros turinys pasikeitė. Atnaujinkite paskyros duomenis ir bandykite dar kartą.</translation>
         </message>
         <message>
             <source>The account could not be emptied.</source>
-            <translation>Sąskaitą negalėjo išvalyti.</translation>
+            <translation>Nepavyko ištuštinti paskyros.</translation>
         </message>
         <message>
             <source>Moving…</source>
-            <translation>Prisiekiu...</translation>
+            <translation>Perkeliama…</translation>
         </message>
         <message>
             <source>Deleting…</source>
@@ -2818,7 +2818,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Copying…</source>
-            <translation>Kopiruoti...</translation>
+            <translation>Kopijuojama…</translation>
         </message>
         <message>
             <source>Deleted permanently.</source>
@@ -2826,15 +2826,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Move completed.</source>
-            <translation>Pristatymas baigtas.</translation>
+            <translation>Perkėlimas baigtas.</translation>
         </message>
         <message>
             <source>Copy completed.</source>
-            <translation>Užpildytas kopija.</translation>
+            <translation>Kopijavimas baigtas.</translation>
         </message>
         <message>
             <source>This item is shared, public or has previous versions.</source>
-            <translation>Šis straipsnis yra bendras, viešasis arba turi ankstesnes versijas.</translation>
+            <translation>Šis elementas yra bendrinamas, viešas arba turi ankstesnių versijų.</translation>
         </message>
         <message>
             <source>Could not delete all items.</source>
@@ -2842,23 +2842,23 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Could not complete the move. Check both folders before retrying.</source>
-            <translation>Negaliu užbaigti judėjimo.</translation>
+            <translation>Nepavyko baigti perkėlimo. Prieš bandydami dar kartą patikrinkite abu aplankus.</translation>
         </message>
         <message>
             <source>Could not complete the copy. Check the destination before retrying.</source>
-            <translation>Negaliu užbaigti kopijos.</translation>
+            <translation>Nepavyko baigti kopijavimo. Prieš bandydami dar kartą patikrinkite paskirties vietą.</translation>
         </message>
         <message>
             <source>Creating public links…</source>
-            <translation>Sukurti viešus ryšius...</translation>
+            <translation>Kuriamos viešosios nuorodos…</translation>
         </message>
         <message>
             <source>Revoking public links…</source>
-            <translation>Atšaukiant viešųjų ryšių...</translation>
+            <translation>Atšaukiamos viešosios nuorodos…</translation>
         </message>
         <message>
             <source>Copying public links…</source>
-            <translation>Kopiruoti viešąsias nuorodas...</translation>
+            <translation>Kopijuojamos viešosios nuorodos…</translation>
         </message>
         <message>
             <source>Reconnections</source>
@@ -2866,19 +2866,19 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Name changed.</source>
-            <translation>Vardas pasikeitė.</translation>
+            <translation>Pavadinimas pakeistas.</translation>
         </message>
         <message>
             <source>Folder created.</source>
-            <translation>Sukurta lentelė.</translation>
+            <translation>Aplankas sukurtas.</translation>
         </message>
         <message>
             <source>Public link revoked.</source>
-            <translation>Publikuo ryšys atšauktas.</translation>
+            <translation>Viešoji nuoroda atšaukta.</translation>
         </message>
         <message>
             <source>Links revoked</source>
-            <translation>Atšaukti nuorodos</translation>
+            <translation>Atšauktos nuorodos</translation>
         </message>
         <message>
             <source>Links created</source>
@@ -2886,19 +2886,19 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>No active public links.</source>
-            <translation>Nėra aktyvių viešųjų ryšių.</translation>
+            <translation>Nėra aktyvių viešųjų nuorodų.</translation>
         </message>
         <message>
             <source>Public link copied.</source>
-            <translation>Publikuo ryšys kopijuotas.</translation>
+            <translation>Viešoji nuoroda nukopijuota.</translation>
         </message>
         <message>
             <source>Links copied</source>
-            <translation>Susijungos kopijuotos</translation>
+            <translation>Nukopijuotos nuorodos</translation>
         </message>
         <message>
             <source>The selected item has changed. Refresh and try again.</source>
-            <translation>Pasirinktas objektas pasikeitė.</translation>
+            <translation>Pasirinktas elementas pasikeitė. Atnaujinkite rodinį ir bandykite dar kartą.</translation>
         </message>
         <message>
             <source>%1 of %2</source>
@@ -2906,47 +2906,47 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Some changes may already be visible. Refresh before trying again.</source>
-            <translation>Kai kurie pokyčiai jau gali būti matomi.</translation>
+            <translation>Kai kurie pakeitimai jau gali būti matomi. Prieš bandydami dar kartą atnaujinkite rodinį.</translation>
         </message>
         <message>
             <source>Session saved in the system credential store.</source>
-            <translation>Sesija išsaugota sistemos akreditacijų parduotuvėje.</translation>
+            <translation>Seansas įrašytas sistemos prisijungimo duomenų saugykloje.</translation>
         </message>
         <message>
             <source>File uploaded.</source>
-            <translation>Duomenys įkeltas.</translation>
+            <translation>Failas įkeltas.</translation>
         </message>
         <message>
             <source>MEGA moved the uploaded file to the Rubbish Bin as %1.</source>
-            <translation>MEGA perkelė įrašytą failą į striuką kaip %1.</translation>
+            <translation>MEGA perkėlė įkeltą failą į šiukšlinę pavadinimu „%1“.</translation>
         </message>
         <message>
             <source>The uploaded file remains in this folder as %1.</source>
-            <translation>Įkeltas failas šiame lauke lieka kaip %1.</translation>
+            <translation>Įkeltas failas lieka šiame aplanke pavadinimu „%1“.</translation>
         </message>
         <message>
             <source>The upload was redirected. Check the MEGA Rubbish Bin for %1 before retrying.</source>
-            <translation>MEGA / Pasvarstyk šiukšlę prieš bandydamas dar kartą. / %1</translation>
+            <translation>Įkėlimas buvo nukreiptas kitur. Prieš bandydami dar kartą patikrinkite, ar MEGA šiukšlinėje yra „%1“.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Refresh before retrying.</source>
-            <translation>MEGA negalėjo patvirtinti atsinaujinimo.</translation>
+            <translation>MEGA nepatvirtino įkėlimo. Prieš bandydami dar kartą atnaujinkite rodinį.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Check this folder for %1 before retrying.</source>
-            <translation>MEGA negalėjo patvirtinti atsisiuntimo. Peržiūrėkite šį lapelį %1 prieš bandydami iš naujo.</translation>
+            <translation>MEGA nepatvirtino įkėlimo. Prieš bandydami dar kartą patikrinkite, ar šiame aplanke yra „%1“.</translation>
         </message>
         <message>
             <source>A file or folder with that name already exists at the destination.</source>
-            <translation>Pažymimo vietoje jau yra failo arba lapo su tuo vardu.</translation>
+            <translation>Paskirties vietoje jau yra failas arba aplankas tokiu pavadinimu.</translation>
         </message>
         <message>
             <source>The destination folder is unavailable.</source>
-            <translation>Nuotolinio laido nėra prieinama.</translation>
+            <translation>Paskirties aplankas nepasiekiamas.</translation>
         </message>
         <message>
             <source>Choose a regular local file with a valid name for this folder.</source>
-            <translation>Pasirinkite įprastą vietinį failą su galiojančiu šio laido vardu.</translation>
+            <translation>Pasirinkite įprastą vietinį failą, kurio pavadinimas tinka šiam aplankui.</translation>
         </message>
         <message>
             <source>This session belongs to a different MEGA account.</source>
@@ -2954,7 +2954,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Negaliu atnaujinti vietinės kopijos.</translation>
+            <translation>Nepavyko atnaujinti vietinės kopijos.</translation>
         </message>
         <message>
             <source>The folder in MEGA has changed. Check its contents before resuming.</source>
@@ -2962,11 +2962,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Šalinio failo ar lapelio pakeitimas.</translation>
+            <translation>Pradinis failas arba aplankas pasikeitė.</translation>
         </message>
         <message>
             <source>Some items may already be in the destination folder.</source>
-            <translation>Kai kurie straipsniai jau gali būti paskirties lauke.</translation>
+            <translation>Kai kurie elementai jau gali būti paskirties aplanke.</translation>
         </message>
         <message>
             <source>Uploading folder…</source>
@@ -2977,7 +2977,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <name>mb2::desktop::AccountLinks</name>
         <message>
             <source>Sign in and wait for pending transfers to finish.</source>
-            <translation>Prisijunkite ir palaukite, kol baigsis laukiantys perkėlimai.</translation>
+            <translation>Prisijunkite ir palaukite, kol bus baigti laukiantys perdavimai.</translation>
         </message>
         <message>
             <source>Stopped</source>
@@ -2992,34 +2992,34 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <name>mb2::desktop::DesktopPreferences</name>
         <message>
             <source>System default</source>
-            <translation>Numatytasis sistemos</translation>
+            <translation>Numatytoji sistemos kalba</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::DesktopTray</name>
         <message>
             <source>Downloads have finished.</source>
-            <translation>Atsiuntimai baigti.</translation>
+            <translation>Atsisiuntimai baigti.</translation>
         </message>
         <message>
             <source>Uploads have finished.</source>
-            <translation>Išsiuntimai baigti.</translation>
+            <translation>Įkėlimai baigti.</translation>
         </message>
         <message>
             <source>Show</source>
-            <translation>RODYTI</translation>
+            <translation>Rodyti</translation>
         </message>
         <message>
             <source>Hide</source>
-            <translation>Paslėpkite</translation>
+            <translation>Slėpti</translation>
         </message>
         <message>
             <source>All transfers have finished.</source>
-            <translation>Visi perkėlimai baigti.</translation>
+            <translation>Visi perdavimai baigti.</translation>
         </message>
         <message>
             <source>Quit</source>
-            <translation>Palikite.</translation>
+            <translation>Išeiti</translation>
         </message>
         <message>
             <source>MegaBasterd2</source>
@@ -3030,7 +3030,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <name>mb2::desktop::FileTools</name>
         <message>
             <source>Files are ready.</source>
-            <translation>Duomenys paruošti.</translation>
+            <translation>Failai paruošti.</translation>
         </message>
         <message>
             <source>File merged. Some source files could not be deleted.</source>
@@ -3038,15 +3038,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>File operation cancelled.</source>
-            <translation>Failo operacija atšaukta.</translation>
+            <translation>Veiksmas su failais atšauktas.</translation>
         </message>
         <message>
             <source>Check the files, available space and destination.</source>
-            <translation>Patikrinkite failus, turimą erdvę ir paskirties vietą.</translation>
+            <translation>Patikrinkite failus, laisvą vietą ir paskirties vietą.</translation>
         </message>
         <message>
             <source>Missing or invalid parts.</source>
-            <translation>Nėra arba nėra galiojamų dalių.</translation>
+            <translation>Trūksta dalių arba jos netinkamos.</translation>
         </message>
         <message>
             <source>SHA-1 verification failed. The merged file, the parts and the .sha1 file have been kept.</source>
@@ -3054,45 +3054,45 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>A destination file already exists.</source>
-            <translation>Nuotolinio failą jau turime.</translation>
+            <translation>Paskirties failas jau yra.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Prieiga negauta, patikrinkite laišką ir slaptažodį.</translation>
+            <translation>Prieiga uždrausta. Patikrinkite pašto dėžutę ir slaptažodį.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
-            <translation>Per daug prašymų, pabandyk vėliau.</translation>
+            <translation>Per daug užklausų. Bandykite vėliau.</translation>
         </message>
         <message>
             <source>The message is too large to display.</source>
-            <translation>Žinutė per didelė, kad būtų galima ją parodyti.</translation>
+            <translation>Laiškas per didelis, kad būtų galima jį parodyti.</translation>
         </message>
         <message>
             <source>Could not read the mailbox.</source>
-            <translation>Negaliu perskaityti pašto dėžutės.</translation>
+            <translation>Nepavyko perskaityti pašto dėžutės.</translation>
         </message>
         <message>
             <source>The server returned an invalid response.</source>
-            <translation>Serveriui atsako negaliojančio atsakymo.</translation>
+            <translation>Serveris pateikė netinkamą atsakymą.</translation>
         </message>
         <message>
             <source>No subject</source>
-            <translation>Nėra dalyko</translation>
+            <translation>Be temos</translation>
         </message>
         <message>
             <source>No plain text available.</source>
-            <translation>Nėra aiškų teksto.</translation>
+            <translation>Nėra grynojo teksto versijos.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::ProxyController</name>
         <message>
             <source>Test failed</source>
-            <translation>Testas nepavyko</translation>
+            <translation>Patikra nepavyko</translation>
         </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
@@ -3104,7 +3104,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source> / Refresh to load remote lists</source>
-            <translation> / Atnaujinti nuotolinių sąrašų įkrovimą</translation>
+            <translation> / Atnaujinkite, kad įkeltumėte nuotolinius sąrašus</translation>
         </message>
         <message>
             <source>Unavailable lists: %1. The last valid entries were kept.</source>
@@ -3112,35 +3112,35 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Proxy lists updated.</source>
-            <translation>Proksi sąrašai atnaujinami.</translation>
+            <translation>Tarpinių serverių sąrašai atnaujinti.</translation>
         </message>
         <message>
             <source>Could not update the proxy lists.</source>
-            <translation>Negaliu atnaujinti įgaliotinių sąrašų.</translation>
+            <translation>Nepavyko atnaujinti tarpinių serverių sąrašų.</translation>
         </message>
         <message>
             <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 šaltiniai / %2 pridėtinas / %3 nepakartotas</translation>
+            <translation>Šaltiniai: %1 / Pridėta: %2 / Praleista: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
-            <translation>Laukiame saugyklos atkūrimo</translation>
+            <translation>Laukiama, kol bus atkurta prieiga prie prisijungimo duomenų saugyklos</translation>
         </message>
         <message>
             <source>Unverified</source>
-            <translation>Nepatikrotas</translation>
+            <translation>Nepatikrinta</translation>
         </message>
         <message>
             <source>Active requests</source>
-            <translation>Aktyvūs prašymai</translation>
+            <translation>Aktyvios užklausos</translation>
         </message>
         <message>
             <source>Successful requests</source>
-            <translation>Sėkmingi prašymai</translation>
+            <translation>Sėkmingos užklausos</translation>
         </message>
         <message>
             <source>Proxy errors</source>
-            <translation>Proksi klaidos</translation>
+            <translation>Tarpinio serverio klaidos</translation>
         </message>
         <message>
             <source>Service errors</source>
@@ -3152,55 +3152,55 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>No authentication</source>
-            <translation>Nėra autentiškumo</translation>
+            <translation>Be tapatybės patvirtinimo</translation>
         </message>
         <message>
             <source>Credential saved</source>
-            <translation>Paslaugotas pažymėjimas</translation>
+            <translation>Prisijungimo duomenys įrašyti</translation>
         </message>
         <message>
             <source>No working proxies to export.</source>
-            <translation>Nėra darbo atstovų eksportuoti.</translation>
+            <translation>Nėra veikiančių tarpinių serverių, kuriuos būtų galima eksportuoti.</translation>
         </message>
         <message>
             <source>Could not save the proxy list.</source>
-            <translation>Negaliu išsaugoti įgaliotojo sąrašo.</translation>
+            <translation>Nepavyko įrašyti tarpinių serverių sąrašo.</translation>
         </message>
         <message>
             <source>Proxy list exported.</source>
-            <translation>Išvežtas įgaliotinio sąrašas.</translation>
+            <translation>Tarpinių serverių sąrašas eksportuotas.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this proxy catalog open.</source>
-            <translation>Kitas MegaBasterd2 langas atveria proxy katalogą.</translation>
+            <translation>Šis tarpinių serverių katalogas atvertas kitame „MegaBasterd2“ lange.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>Proksi katalogas negalėjo būti užrakintas.</translation>
+            <translation>Nepavyko užrakinti tarpinių serverių katalogo.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
-            <translation>Proksi katalogą negalėjo atidaryti.</translation>
+            <translation>Nepavyko atverti tarpinių serverių katalogo.</translation>
         </message>
         <message>
             <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 išsaugoti / %2 nešioti / %3 pažymėjimai nepasiekiami</translation>
+            <translation>Įrašyta: %1 / Praleista: %2 / Nepasiekiami prisijungimo duomenys: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
-            <translation>Išrinktas sąrašas viršija importo ribas.</translation>
+            <translation>Pasirinktas sąrašas viršija importavimo ribas.</translation>
         </message>
         <message>
             <source>The selected proxy list could not be imported.</source>
-            <translation>Pasirinktas proxy sąrašas negalėjo būti importuojamas.</translation>
+            <translation>Nepavyko importuoti pasirinkto tarpinių serverių sąrašo.</translation>
         </message>
         <message>
             <source>Proxy removed. Its credential will be removed when the vault is available.</source>
-            <translation>Jo įgaliojimai bus pašalinti, kai saugykla bus prieinama.</translation>
+            <translation>Tarpinis serveris pašalintas. Jo prisijungimo duomenys bus pašalinti, kai saugykla taps pasiekiama.</translation>
         </message>
         <message>
             <source>The proxy could not be removed.</source>
-            <translation>Proksi negalėjo būti pašalintas.</translation>
+            <translation>Nepavyko pašalinti tarpinio serverio.</translation>
         </message>
     </context>
     <context>
@@ -3211,46 +3211,46 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Could not read links at positions %1.</source>
-            <translation>Negaliu perskaityti nuorodų pozicijoje %1.</translation>
+            <translation>Nepavyko perskaityti nuorodų šiose vietose: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
-            <translation>Per daug nuorodų.</translation>
+            <translation>Per daug nuorodų. Padalykite sąrašą į mažesnes grupes.</translation>
         </message>
         <message>
             <source>This folder contains no files.</source>
-            <translation>Šiame lauke nėra failų.</translation>
+            <translation>Šiame aplanke nėra failų.</translation>
         </message>
         <message>
             <source>Enter a complete MEGA folder link.</source>
-            <translation>Įveskite visą MEGA lapo nuorodą.</translation>
+            <translation>Įveskite visą MEGA aplanko nuorodą.</translation>
         </message>
         <message>
             <source>Open the MEGA folder again to continue.</source>
-            <translation>Atsidaryti MEGA lapelio dar kartą tęsti.</translation>
+            <translation>Norėdami tęsti, dar kartą atverkite MEGA aplanką.</translation>
         </message>
         <message>
             <source>The requested item is unavailable in this folder.</source>
-            <translation>Prašytas elementas nėra prieinamas šiame lapelyje.</translation>
+            <translation>Prašomas elementas šiame aplanke nepasiekiamas.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time.</source>
-            <translation>MEGA neatsiliepė laiku.</translation>
+            <translation>MEGA laiku neatsakė.</translation>
         </message>
         <message>
             <source>The folder request was cancelled.</source>
-            <translation>Draudyklės prašymas buvo atšauktas.</translation>
+            <translation>Aplanko užklausa atšaukta.</translation>
         </message>
         <message>
             <source>MEGA could not open or list this folder.</source>
-            <translation>MEGA negalėjo atidaryti arba išvardyti šio laido.</translation>
+            <translation>MEGA nepavyko atverti šio aplanko arba parodyti jo turinio.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::TransferController</name>
         <message>
             <source>Download completed</source>
-            <translation>Atsiuntimas baigtas</translation>
+            <translation>Atsisiuntimas baigtas</translation>
         </message>
         <message>
             <source>Upload completed</source>
@@ -3258,7 +3258,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Download cancelled</source>
-            <translation>Atsiuntimas atšauktas</translation>
+            <translation>Atsisiuntimas atšauktas</translation>
         </message>
         <message>
             <source>Upload cancelled</source>
@@ -3266,7 +3266,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Download failed</source>
-            <translation>Atsiuntimo klaida</translation>
+            <translation>Atsisiuntimo klaida</translation>
         </message>
         <message>
             <source>Upload failed</source>
@@ -3274,19 +3274,19 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Original link copied.</source>
-            <translation>Orijinaliasis nuorodos kopijavimas.</translation>
+            <translation>Pradinė nuoroda nukopijuota.</translation>
         </message>
         <message>
             <source>The original link is unavailable.</source>
-            <translation>Pradinis ryšys nėra prieinamas.</translation>
+            <translation>Pradinė nuoroda nepasiekiama.</translation>
         </message>
         <message>
             <source>Choose a writable download folder in Settings.</source>
-            <translation>Pasirinkite įrašomą atsisiųsti lentelę nustatymuose.</translation>
+            <translation>Nuostatose pasirinkite atsisiuntimų aplanką, į kurį galima rašyti.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Pasirinkimas viršija %1 failų eilės pajėgumą.</translation>
+            <translation>Pasirinktų failų skaičius viršija eilės ribą (%1).</translation>
         </message>
         <message>
             <source>Choose a local destination folder.</source>
@@ -3298,7 +3298,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>The list was cleared only for this session.</source>
-            <translation>Šis sąrašas buvo išvalytas tik šiam posėdžiui.</translation>
+            <translation>Sąrašas išvalytas tik šiam seansui.</translation>
         </message>
         <message>
             <source>Enter a complete HTTPS link for MEGA or MegaCrypter.</source>
@@ -3306,15 +3306,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Incorrect MegaCrypter password.</source>
-            <translation>Nelaidingas MegaCrypter slaptažodis.</translation>
+            <translation>Neteisingas „MegaCrypter“ slaptažodis.</translation>
         </message>
         <message>
             <source>This MegaCrypter link requires a password.</source>
-            <translation>Šis MegaCrypter ryšys reikalauja slaptažodžio.</translation>
+            <translation>Šiai „MegaCrypter“ nuorodai reikia slaptažodžio.</translation>
         </message>
         <message>
             <source>MegaCrypter connection failed.</source>
-            <translation>MegaCrypter ryšys nepavyko.</translation>
+            <translation>Nepavyko prisijungti prie „MegaCrypter“.</translation>
         </message>
         <message>
             <source>Quota reached. Retry at %1.</source>
@@ -3330,7 +3330,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Transfer quota reached. Retry later.</source>
-            <translation>Užfiksuota pervedimo kvotas.</translation>
+            <translation>Perdavimo kvota išnaudota. Bandykite vėliau.</translation>
         </message>
         <message>
             <source>MegaCrypter error %1</source>
@@ -3338,35 +3338,35 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Invalid MegaCrypter response.</source>
-            <translation>Negalima MegaCrypter atsakymas.</translation>
+            <translation>Netinkamas „MegaCrypter“ atsakymas.</translation>
         </message>
         <message>
             <source>The file failed MEGA integrity verification.</source>
-            <translation>Duomenys nepavyko patikrinti MEGA vientisumo.</translation>
+            <translation>Failas neatitiko MEGA vientisumo patikros reikalavimų.</translation>
         </message>
         <message>
             <source>The file could not be written.</source>
-            <translation>Daktaro negalima parašyti.</translation>
+            <translation>Nepavyko įrašyti failo.</translation>
         </message>
         <message>
             <source>The new order applies only to this session.</source>
-            <translation>Naujasis reglamentas taikomas tik šiam posėdyjui.</translation>
+            <translation>Nauja eilės tvarka galioja tik šiam seansui.</translation>
         </message>
         <message>
             <source>Paused</source>
-            <translation>Pauzavimas</translation>
+            <translation>Pristabdyta</translation>
         </message>
         <message>
             <source>Complete</source>
-            <translation>Visiškas</translation>
+            <translation>Baigta</translation>
         </message>
         <message>
             <source>Failed</source>
-            <translation>Nesėkmingas</translation>
+            <translation>Nepavyko</translation>
         </message>
         <message>
             <source>Cancelled</source>
-            <translation>Atšauktas</translation>
+            <translation>Atšaukta</translation>
         </message>
         <message>
             <source>%1 / %2</source>
@@ -3374,11 +3374,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Held</source>
-            <translation>Pasirinkti</translation>
+            <translation>Sulaikyta</translation>
         </message>
         <message>
             <source>Frozen</source>
-            <translation>Sulaikyta</translation>
+            <translation>Užblokuota</translation>
         </message>
         <message>
             <source>Priority</source>
@@ -3386,79 +3386,79 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Private download</source>
-            <translation>Privatinis atsisiųsti</translation>
+            <translation>Privatus atsisiuntimas</translation>
         </message>
         <message>
             <source>Choose an absolute local file path for the download.</source>
-            <translation>Pasirinkite atsisiųsti absoliučią vietinę failų kelią.</translation>
+            <translation>Nurodykite absoliutų vietinį atsisiunčiamo failo kelią.</translation>
         </message>
         <message>
             <source>A transfer already uses that save location.</source>
-            <translation>Transferas jau naudoja tą saugomą vietą.</translation>
+            <translation>Šią įrašymo vietą jau naudoja kitas perdavimas.</translation>
         </message>
         <message>
             <source>Import an eligible authorized proxy before requesting SmartProxy.</source>
-            <translation>Importuoti reikalavimus atitinkančią įgaliotą atstovą prieš prašydami SmartProxy.</translation>
+            <translation>Prieš naudodami „SmartProxy“, importuokite reikalavimus atitinkantį leidžiamą tarpinį serverį.</translation>
         </message>
         <message>
             <source>Could not read the saved private download.</source>
-            <translation>Negalėjau perskaityti išsaugoto privačio atsisiųsti.</translation>
+            <translation>Nepavyko perskaityti įrašyto privataus atsisiuntimo duomenų.</translation>
         </message>
         <message>
             <source>The queue settings for this download could not be saved.</source>
-            <translation>Šio atsisiųsti eilės nustatymus negalėjo išsaugoti.</translation>
+            <translation>Nepavyko įrašyti šio atsisiuntimo eilės nuostatų.</translation>
         </message>
         <message>
             <source>Stopping the active transfer before closing…</source>
-            <translation>sustabdyti aktyvų perdavimo prieš uždarymą…</translation>
+            <translation>Prieš užveriant stabdomas aktyvus perdavimas…</translation>
         </message>
         <message>
             <source>Queued</source>
-            <translation>Į eilę</translation>
+            <translation>Eilėje</translation>
         </message>
         <message>
             <source>Waiting for retry</source>
-            <translation>Laukiame naujo bandymo.</translation>
+            <translation>Laukiama kito bandymo</translation>
         </message>
         <message>
             <source>Running</source>
-            <translation>Bėgimas</translation>
+            <translation>Vykdoma</translation>
         </message>
         <message>
             <source>Stopping…</source>
-            <translation>Sustojant…</translation>
+            <translation>Stabdoma…</translation>
         </message>
         <message>
             <source>This download requires an authorized SmartProxy route.</source>
-            <translation>Šiems atsisiųstiems reikia patvirtinto SmartProxy maršruto.</translation>
+            <translation>Šiam atsisiuntimui reikia leidžiamo „SmartProxy“ maršruto.</translation>
         </message>
         <message>
             <source>The saved link is missing from the credential vault.</source>
-            <translation>Išsigelbėtas ryšys trūksta įžvalgos saugykloje.</translation>
+            <translation>Prisijungimo duomenų saugykloje trūksta įrašytos nuorodos.</translation>
         </message>
         <message>
             <source>The credential vault could not return this link.</source>
-            <translation>Paslaugų saugykla negalėjo grąžinti šios nuorodos.</translation>
+            <translation>Nepavyko gauti šios nuorodos iš prisijungimo duomenų saugyklos.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>Ši privačia atsisiųsti jau nėra prieinama.</translation>
+            <translation>Šis privatus atsisiuntimas nebepasiekiamas.</translation>
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
-            <translation>Atnaujinkite %1 MegaDoctor toliau.</translation>
+            <translation>Norėdami tęsti, atnaujinkite %1 programoje „MegaDoctor“.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Šalinio failo ar lapelio pakeitimas.</translation>
+            <translation>Pradinis failas arba aplankas pasikeitė.</translation>
         </message>
         <message>
             <source>Invalid public file link.</source>
-            <translation>Nelaidingas viešasis failų nuorodas.</translation>
+            <translation>Netinkama viešoji failo nuoroda.</translation>
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Baigėsi siuntimo laukimo laikas.</translation>
+            <translation>Baigėsi perdavimui skirtas laikas.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3466,7 +3466,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>The destination already exists or could not be used safely.</source>
-            <translation>Atvykimo vieta jau egzistuoja arba negali būti saugiai naudojama.</translation>
+            <translation>Paskirties vieta jau yra arba jos negalima saugiai naudoti.</translation>
         </message>
         <message>
             <source>Could not save the retry. The original download is still available.</source>
@@ -3478,7 +3478,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>No eligible SmartProxy route or proxy credential is available.</source>
-            <translation>Nėra tinkamo SmartProxy maršruto ar įgaliotojo pažymėjimo.</translation>
+            <translation>Nėra tinkamo „SmartProxy“ maršruto arba trūksta tarpinio serverio prisijungimo duomenų.</translation>
         </message>
         <message>
             <source>MEGA error %1</source>
@@ -3486,15 +3486,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>The transfer could not be started or saved.</source>
-            <translation>Transferą negalėjo pradėti arba išsaugoti.</translation>
+            <translation>Nepavyko pradėti arba įrašyti perdavimo.</translation>
         </message>
         <message>
             <source>Transfer history could not be opened.</source>
-            <translation>Perdavimo istorija negali būti atidaryta.</translation>
+            <translation>Nepavyko atverti perdavimų istorijos.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
-            <translation>Kitas MegaBasterd2 langas atveria perdavimo eilę.</translation>
+            <translation>Ši perdavimų eilė atverta kitame „MegaBasterd2“ lange.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3502,19 +3502,19 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>No links available</source>
-            <translation>Nėra tinklų</translation>
+            <translation>Nėra pasiekiamų nuorodų</translation>
         </message>
         <message>
             <source>Some links could not be copied.</source>
-            <translation>Kai kurių nuorodų nebuvo galima kopiuoti.</translation>
+            <translation>Nepavyko nukopijuoti kai kurių nuorodų.</translation>
         </message>
         <message>
             <source>Download links copied.</source>
-            <translation>Atsisiųsti nuorodos kopijuotos.</translation>
+            <translation>Atsisiuntimo nuorodos nukopijuotos.</translation>
         </message>
         <message>
             <source>Some recent transfers could not be saved to history.</source>
-            <translation>Kai kurie neseniai atlikti pervedimai negalėjo būti įrašyti į istoriją.</translation>
+            <translation>Kai kurių naujausių perdavimų nepavyko įrašyti į istoriją.</translation>
         </message>
         <message>
             <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
@@ -3522,7 +3522,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
-            <translation>Eiga neišsaugota. Patikrinkite vietinę saugyklą ir bandykite dar kartą.</translation>
+            <translation>Nepavyko įrašyti atsisiuntimo eigos. Patikrinkite vietinę saugyklą ir bandykite dar kartą.</translation>
         </message>
     </context>
     <context>
@@ -3533,11 +3533,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Files</source>
-            <translation>Daktarai</translation>
+            <translation>Failai</translation>
         </message>
         <message>
             <source>Folders</source>
-            <translation>Lėktuvai</translation>
+            <translation>Aplankai</translation>
         </message>
         <message>
             <source>Total size</source>
@@ -3545,19 +3545,19 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Pasirinkti failai viršija atsisiųsti eilės ribą.</translation>
+            <translation>Pasirinkti failai viršija įkėlimo eilės ribą.</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>Nėra tinkamų sąskaitų</translation>
+            <translation>Nėra tinkamų paskyrų</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
-            <translation>Kai kuriuos failus negalėjo perskaityti.</translation>
+            <translation>Nepavyko perskaityti kai kurių failų.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Įkelti / Atšauktas</translation>
+            <translation>Įkėlimas atšauktas.</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
@@ -3565,27 +3565,27 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>Nė viena sąskaita neturi pakankamai laisvos vietos.</translation>
+            <translation>Nė vienoje paskyroje nepakanka laisvos vietos.</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Peržiūrėk laisvą erdvę…</translation>
+            <translation>Tikrinama laisva vieta…</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
-            <translation>Failas su šiuo pavadinimu jau yra įkelto sąraše.</translation>
+            <translation>Failas tokiu pavadinimu jau yra įkėlimo sąraše.</translation>
         </message>
         <message>
             <source>The upload list could not be restored. Your saved data has been preserved.</source>
-            <translation>Negalima atkurti atsisiųsti sąrašo. Jūsų išsaugoti duomenys buvo išsaugoti.</translation>
+            <translation>Nepavyko atkurti įkėlimų sąrašo. Įrašyti duomenys išsaugoti.</translation>
         </message>
         <message>
             <source>Changes to the upload list could not be saved.</source>
-            <translation>Pakeitimai įkelto sąraše negalėjo būti išsaugoti.</translation>
+            <translation>Nepavyko įrašyti įkėlimų sąrašo pakeitimų.</translation>
         </message>
         <message>
             <source>Waiting to upload</source>
-            <translation>Laukiant įkelti</translation>
+            <translation>Laukiama įkėlimo</translation>
         </message>
         <message>
             <source>Could not read the MEGA links.</source>
@@ -3603,94 +3603,94 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Kalba / Numatytasis sistemos</translation>
+            <translation>Pakeiskite sąsajos kalbą nestabdydami perdavimų.</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Sistema / Šviesa / Tamsa</translation>
+            <translation>Naudokite sistemos temą arba pasirinkite šviesią ar tamsią veikseną.</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Sistemos lentelėje rodomas atvaizdas / Perdavimai</translation>
+            <translation>Užvėrus langą programa lieka sistemos dėkle, o perdavimai tęsiami.</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Rodyti patvirtinimą nukopijavus / Nukopijuota į iškarpinę</translation>
+            <translation>Nukopijavus elementą į iškarpinę, trumpam parodomas pranešimas.</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
-            <translation>Baigus siuntimus pranešti sistemos dėkle</translation>
+            <translation>Baigus visas eilės užduotis darbalaukyje parodomas pranešimas.</translation>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Užveria programą sėkmingai baigus visus siuntimus. Jei kuris nors nepavyksta, programa lieka atverta.</translation>
+            <translation>Programa užveriama tik sėkmingai baigus visus perdavimus. Jei bent vienas nepavyksta, programa lieka atverta.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Laikinasis naujų atsisiuntimų aplankas / Pasirinkite užrašomą vietinį lentelę.</translation>
+            <translation>Čia saugomi nebaigti atsisiuntimai. Pasirinkite vietinį diską, kuriame pakanka laisvos vietos.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
-            <translation>Pridėti visus aplankus neprašant pasirinkti failų</translation>
+            <translation>Į eilę įtraukiami visi aplanko nuorodoje esantys failai neatveriant pasirinkimo lango.</translation>
         </message>
         <message>
             <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
-            <translation>Visada iš naujo įkelti aplankus iš MEGA</translation>
+            <translation>Vietoje įrašytos kopijos iš MEGA gaunamas naujas failų sąrašas.</translation>
         </message>
         <message>
             <source>Join numbered parts once the complete set has downloaded.</source>
-            <translation>Automatiškai sujungti atsisiųstas dalis</translation>
+            <translation>Atsisiuntus visas sunumeruotas dalis, jos sujungiamos.</translation>
         </message>
         <message>
             <source>Keep the merged file and remove its parts only after verification succeeds.</source>
-            <translation>Po sėkmingos patikros pašalinti atsisiųstas dalis</translation>
+            <translation>Sujungtas failas paliekamas, o jo dalys ištrinamos tik po sėkmingos patikros.</translation>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Atšaukus išsaugoti atsisiųstus blokus / Atsisiuntimai / Tęsti</translation>
+            <translation>Išsaugomi iš dalies atsisiųsti duomenys, kad galėtumėte tęsti atšauktą atsisiuntimą.</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Atpažinti ryšius ant klipo plokštelės / Įveskite nuorodas</translation>
+            <translation>Nukopijuotame tekste ieškoma palaikomų atsisiuntimo nuorodų.</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
-            <translation>Įkeliant kurti paveikslėlių ir vaizdo įrašų miniatiūras</translation>
+            <translation>Įkeliant kuriamos palaikomų nuotraukų ir vaizdo įrašų miniatiūros.</translation>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Įkelti metaduomenis TXT formatu / Vaizdo įrašo metaduomenys</translation>
+            <translation>Kartu įkeliamas tekstinis failas su medijos duomenimis.</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
-            <translation>Įgalinti SmartProxy</translation>
+            <translation>Naujiems atsisiuntimams pagal numatytąją nuostatą taikomos sukonfigūruotos „SmartProxy“ taisyklės.</translation>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Pirmiausia naudoti tiesioginę MEGA kvotą / SmartProxy</translation>
+            <translation>Prieš pereinant prie „SmartProxy“ naudojama tiesioginė MEGA kvota.</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
-            <translation>Atsitiktinai pasirinkti iš vienodo prioriteto tarpinių serverių</translation>
+            <translation>Iš vienodai įvertintų tarpinių serverių pasirenkamas atsitiktinis.</translation>
         </message>
         <message>
             <source>Choose a new route after each block downloads successfully.</source>
-            <translation>Po kiekvieno sėkmingo bloko sukeltas</translation>
+            <translation>Sėkmingai atsisiuntus kiekvieną bloką pasirenkamas naujas maršrutas.</translation>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Atnaujinti / SmartProxy</translation>
+            <translation>Iš karto iš naujo įkeliami įrašyti „SmartProxy“ šaltiniai.</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
-            <translation>Įrašo diagnostikos įvykius. Tiesioginiame rodinyje išsaugoma %1 paskutinių eilučių.</translation>
+            <translation>Įrašomi diagnostikos įvykiai, padedantys spręsti problemas. Tiesioginiame rodinyje saugomų paskutinių eilučių skaičius: %1.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::Streaming</name>
         <message>
             <source>No MEGA or MegaCrypter file links found.</source>
-            <translation>Nerasta MEGA ar MegaCrypter nuorodų.</translation>
+            <translation>Nerasta MEGA ar „MegaCrypter“ failų nuorodų.</translation>
         </message>
         <message>
             <source>Check the links and port.</source>
@@ -3706,7 +3706,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Cannot open file link %1.</source>
-            <translation>Nepavyko atverti nuorodos %1.</translation>
+            <translation>Nepavyko atverti failo nuorodos %1.</translation>
         </message>
         <message>
             <source>Check the names and numbering of the parts.</source>
@@ -3718,14 +3718,14 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
-            <translation>Skaitymo klaida. Vėl atverkite nuorodą.</translation>
+            <translation>Nepavyko perskaityti srauto. Norėdami bandyti dar kartą, iš naujo atverkite nuorodą.</translation>
         </message>
     </context>
     <context>
         <name>QObject</name>
         <message>
             <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
-            <translation>Negaliu įkrauti proxy duomenų. Atsiskiltink sistemos akreditacijos saugyklą ir bandyk dar kartą.</translation>
+            <translation>Nepavyko įkelti tarpinio serverio prisijungimo duomenų. Atrakinkite sistemos prisijungimo duomenų saugyklą ir bandykite dar kartą.</translation>
         </message>
     </context>
 </TS>

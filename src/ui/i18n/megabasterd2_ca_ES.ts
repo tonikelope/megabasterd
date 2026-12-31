@@ -5,7 +5,7 @@
         <name>AboutDialog</name>
         <message>
             <source>Checking for updates…</source>
-            <translation>Cercant actualitzacions…</translation>
+            <translation>S’estan cercant actualitzacions…</translation>
         </message>
         <message>
             <source>No newer release found.</source>
@@ -17,15 +17,15 @@
         </message>
         <message>
             <source>Downloading %1%</source>
-            <translation>Baixant %1%</translation>
+            <translation>S’està baixant el %1%</translation>
         </message>
         <message>
             <source>Verifying startup…</source>
-            <translation>Comprovant l’inici…</translation>
+            <translation>S’està comprovant l’inici…</translation>
         </message>
         <message>
             <source>Version %1 is ready.</source>
-            <translation>Versió %1 preparada.</translation>
+            <translation>La versió %1 ja és a punt.</translation>
         </message>
         <message>
             <source>Finish pending tasks before restarting.</source>
@@ -65,7 +65,7 @@
         </message>
         <message>
             <source>Made in Spain</source>
-            <translation>Fabricada a Espanya</translation>
+            <translation>Fet a Espanya</translation>
         </message>
         <message>
             <source>Close</source>
@@ -111,7 +111,7 @@
         </message>
         <message>
             <source>Only expired MEGA sessions on this device will be cleared. Accounts, passwords and cached files will be kept.</source>
-            <translation>Només s’esborraran les sessions caducades de MEGA d’aquest dispositiu. Es conservaran els comptes, les contrasenyes i la memòria cau.</translation>
+            <translation>Només s’esborraran les sessions caducades de MEGA d’aquest dispositiu. Es conservaran els comptes, les contrasenyes i els fitxers de la memòria cau.</translation>
         </message>
         <message>
             <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
@@ -142,26 +142,26 @@
         <name>AccountLinksDialog</name>
         <message>
             <source>All files and folders in each selected cloud drive</source>
-            <translation>Tots els fitxers i carpetes del núvol dels comptes seleccionats</translation>
+            <translation>Tots els fitxers i carpetes de la unitat al núvol de cada compte seleccionat</translation>
         </message>
     </context>
     <context>
         <name>AccountList</name>
         <message>
             <source>Remove selected accounts from this device?</source>
-            <translation>Eliminar comptes seleccionats d'aquest dispositiu?</translation>
+            <translation>Vols treure els comptes seleccionats d’aquest dispositiu?</translation>
         </message>
         <message>
             <source>Saved passwords for these accounts will also be removed. Files in MEGA will be kept.</source>
-            <translation>També se suprimiran les contrasenyes desades. Els fitxers de MEGA es conservaran.</translation>
+            <translation>També s’esborraran les contrasenyes desades d’aquests comptes. Es conservaran els fitxers de MEGA.</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation>Cancel/la</translation>
+            <translation>Torna enrere</translation>
         </message>
         <message>
             <source>Remove</source>
-            <translation>Elimina</translation>
+            <translation>Treu</translation>
         </message>
         <message>
             <source>Search accounts</source>
@@ -177,15 +177,15 @@
         </message>
         <message>
             <source>Selected: %1</source>
-            <translation>Marcades %1</translation>
+            <translation>Comptes marcats: %1</translation>
         </message>
         <message>
             <source>Free space in selection</source>
-            <translation>Lliure a la selecció</translation>
+            <translation>Espai lliure de la selecció</translation>
         </message>
         <message>
             <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
-            <translation>Marca comptes per fer accions en grup. Fes clic a l’adreça electrònica per veure els fitxers.</translation>
+            <translation>Marca els comptes per fer accions en grup. Fes clic en una adreça electrònica per veure els fitxers del compte.</translation>
         </message>
         <message>
             <source>Sort by free space</source>
@@ -193,19 +193,19 @@
         </message>
         <message>
             <source>Include in automatic allocation</source>
-            <translation>Incloure en la repartició automàtica</translation>
+            <translation>Inclou en l’assignació automàtica</translation>
         </message>
         <message>
             <source>Exclude from automatic allocation</source>
-            <translation>Exclusió de l'allotjament automàtic</translation>
+            <translation>Exclou de l’assignació automàtica</translation>
         </message>
         <message>
             <source>Copy email addresses</source>
-            <translation>Copia d'adreces de correu electrònic</translation>
+            <translation>Copia les adreces electròniques</translation>
         </message>
         <message>
             <source>Remove selected</source>
-            <translation>Eliminar seleccionat</translation>
+            <translation>Treu els comptes seleccionats</translation>
         </message>
         <message>
             <source>Free space</source>
@@ -213,15 +213,15 @@
         </message>
         <message>
             <source>Sort by email</source>
-            <translation>Sort per correu electrònic</translation>
+            <translation>Ordena per adreça electrònica</translation>
         </message>
         <message>
             <source>Connection</source>
-            <translation>Connexió</translation>
+            <translation>Estat del compte</translation>
         </message>
         <message>
             <source>Cached</source>
-            <translation>En memòria cau</translation>
+            <translation>A la memòria cau</translation>
         </message>
         <message>
             <source>Showing saved data. File actions connect to MEGA and check the selection first.</source>
@@ -229,7 +229,7 @@
         </message>
         <message>
             <source>Used space</source>
-            <translation>Espaci utilitzat</translation>
+            <translation>Espai utilitzat</translation>
         </message>
         <message>
             <source>No accounts yet</source>
@@ -241,7 +241,7 @@
         </message>
         <message>
             <source>Busy</source>
-            <translation>Buscada</translation>
+            <translation>Ocupat</translation>
         </message>
         <message>
             <source>Signed in</source>
@@ -253,15 +253,15 @@
         </message>
         <message>
             <source>No matching accounts</source>
-            <translation>No hi ha comptes correspondents</translation>
+            <translation>No hi ha cap compte que coincideixi amb la cerca</translation>
         </message>
         <message>
             <source>Hide password</source>
-            <translation>Escondeix la contrasenya</translation>
+            <translation>Amaga la contrasenya</translation>
         </message>
         <message>
             <source>Total free space</source>
-            <translation>Espaci lliure total</translation>
+            <translation>Espai lliure total</translation>
         </message>
     </context>
     <context>
@@ -276,79 +276,79 @@
         </message>
         <message>
             <source>Choose files to upload</source>
-            <translation>Puja fitxers</translation>
+            <translation>Tria els fitxers que vols pujar</translation>
         </message>
         <message>
             <source>Copy public links</source>
-            <translation>Copia de enllaços públics</translation>
+            <translation>Copia els enllaços públics</translation>
         </message>
         <message>
             <source>Copy public link</source>
-            <translation>Copia de enllaç públic</translation>
+            <translation>Copia l’enllaç públic</translation>
         </message>
         <message>
             <source>Create public links</source>
-            <translation>Crear enllaços públics</translation>
+            <translation>Crea enllaços públics</translation>
         </message>
         <message>
             <source>Create public link</source>
-            <translation>Creació de enllaç públic</translation>
+            <translation>Crea un enllaç públic</translation>
         </message>
         <message>
             <source>Revoke public links</source>
-            <translation>Revocar els enllaços públics</translation>
+            <translation>Revoca els enllaços públics</translation>
         </message>
         <message>
             <source>Revoke public link</source>
-            <translation>Revocar el enllaç públic</translation>
+            <translation>Revoca l’enllaç públic</translation>
         </message>
         <message>
             <source>Select visible items</source>
-            <translation>Seleccionar elements visibles</translation>
+            <translation>Selecciona els elements visibles</translation>
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Neteja la selecció</translation>
+            <translation>Desselecciona-ho tot</translation>
         </message>
         <message>
             <source>Rename</source>
-            <translation>Renomenar</translation>
+            <translation>Canvia el nom</translation>
         </message>
         <message>
             <source>Copy name</source>
-            <translation>Nom de còpia</translation>
+            <translation>Copia el nom</translation>
         </message>
         <message>
             <source>Copy path</source>
-            <translation>Capa de còpia</translation>
+            <translation>Copia el camí</translation>
         </message>
         <message>
             <source>Create folder</source>
-            <translation>Crear carpeta</translation>
+            <translation>Crea una carpeta</translation>
         </message>
         <message>
             <source>New name</source>
-            <translation>Nova denominació</translation>
+            <translation>Nom nou</translation>
         </message>
         <message>
             <source>Folder name</source>
-            <translation>Nom de carpeta</translation>
+            <translation>Nom de la carpeta</translation>
         </message>
         <message>
             <source>Create</source>
-            <translation>Creació</translation>
+            <translation>Crea</translation>
         </message>
         <message>
             <source>Remove this account from the list?</source>
-            <translation>Eliminar aquest compte de la llista?</translation>
+            <translation>Vols treure aquest compte de la llista?</translation>
         </message>
         <message>
             <source>Remove</source>
-            <translation>Elimina</translation>
+            <translation>Treu</translation>
         </message>
         <message>
             <source>Upload folder</source>
-            <translation>Carregar carregador</translation>
+            <translation>Puja una carpeta</translation>
         </message>
         <message>
             <source>Import MEGA links</source>
@@ -364,11 +364,11 @@
         </message>
         <message>
             <source>Edit</source>
-            <translation>Edició</translation>
+            <translation>Edita</translation>
         </message>
         <message>
             <source>%1 files</source>
-            <translation>%1 arxius</translation>
+            <translation>%1 fitxers</translation>
         </message>
         <message>
             <source>Automatic allocation</source>
@@ -376,19 +376,19 @@
         </message>
         <message>
             <source>Part size (MiB)</source>
-            <translation>Dimensió de la part (MiB)</translation>
+            <translation>Mida de les parts (MiB)</translation>
         </message>
         <message>
             <source>Create public links after upload</source>
-            <translation>Crear enllaços públics després de subir</translation>
+            <translation>Crea enllaços públics després de la pujada</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Qualsevol persona amb un enllaç pot accedir al fitxer o carpeta corresponent.</translation>
+            <translation>Qualsevol persona que tingui l’enllaç podrà accedir al fitxer o a la carpeta corresponent.</translation>
         </message>
         <message>
             <source>Saved on this device</source>
-            <translation>Emmagatzemat en aquest dispositiu</translation>
+            <translation>Desat en aquest dispositiu</translation>
         </message>
         <message>
             <source>This session only</source>
@@ -396,7 +396,7 @@
         </message>
         <message>
             <source>Email address</source>
-            <translation>Direcció de correu electrònic</translation>
+            <translation>Adreça electrònica</translation>
         </message>
         <message>
             <source>Password</source>
@@ -412,11 +412,11 @@
         </message>
         <message>
             <source>Restore saved session</source>
-            <translation>Restaura la sessió</translation>
+            <translation>Restaura la sessió desada</translation>
         </message>
         <message>
             <source>Remove account from this device</source>
-            <translation>Eliminar compte d'aquest dispositiu</translation>
+            <translation>Treu el compte d’aquest dispositiu</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -436,47 +436,47 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation>Cancel/la</translation>
+            <translation>Torna enrere</translation>
         </message>
         <message>
             <source>New upload</source>
-            <translation>Nova càrrega</translation>
+            <translation>Pujada nova</translation>
         </message>
         <message>
             <source>Select files</source>
-            <translation>Seleccionar arxius</translation>
+            <translation>Selecciona fitxers</translation>
         </message>
         <message>
             <source>Select folder</source>
-            <translation>Seleccioneu la carpeta</translation>
+            <translation>Selecciona una carpeta</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Deixar aquí els arxius i les carregades.</translation>
+            <translation>Deixa anar els fitxers i les carpetes aquí.</translation>
         </message>
         <message>
             <source>Destination</source>
-            <translation>Destinat</translation>
+            <translation>Destinació</translation>
         </message>
         <message>
             <source>Automatically selects an account with enough free space for each upload.</source>
-            <translation>Tria un compte amb prou espai per a cada pujada.</translation>
+            <translation>L’aplicació tria un compte amb prou espai per a cada pujada.</translation>
         </message>
         <message>
             <source>Select an account</source>
-            <translation>Seleccionar un compte</translation>
+            <translation>Selecciona un compte</translation>
         </message>
         <message>
             <source>Manage account</source>
-            <translation>Gestió de compte</translation>
+            <translation>Gestiona el compte</translation>
         </message>
         <message>
             <source>The first account with enough space will be used.</source>
-            <translation>S'utilitzarà el primer compte amb suficient espai.</translation>
+            <translation>Es farà servir el primer compte amb prou espai.</translation>
         </message>
         <message>
             <source>Remote folder (optional)</source>
-            <translation>Carpeta de destinació (opcional)</translation>
+            <translation>Carpeta remota (opcional)</translation>
         </message>
         <message>
             <source>Batch folder (optional)</source>
@@ -492,19 +492,19 @@
         </message>
         <message>
             <source>Split folder</source>
-            <translation>Carregador dividit</translation>
+            <translation>Divideix la carpeta</translation>
         </message>
         <message>
             <source>Create a separate transfer for each top-level file and folder.</source>
-            <translation>Crear una transferència separada per a cada fitxer i carpeta de nivell superior.</translation>
+            <translation>Crea una transferència independent per a cada fitxer i carpeta del primer nivell.</translation>
         </message>
         <message>
             <source>Split file</source>
-            <translation>Arxiu dividit</translation>
+            <translation>Divideix el fitxer</translation>
         </message>
         <message>
             <source>Keep all items in one account</source>
-            <translation>Mantingueu tots els articles en un compte</translation>
+            <translation>Mantén tots els elements en un sol compte</translation>
         </message>
         <message>
             <source>Part</source>
@@ -516,11 +516,11 @@
         </message>
         <message>
             <source>Start upload</source>
-            <translation>Comença a subir</translation>
+            <translation>Inicia la pujada</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>Importació</translation>
+            <translation>Importa</translation>
         </message>
         <message>
             <source>Save or renew the session on this device</source>
@@ -532,11 +532,11 @@
         </message>
         <message>
             <source>Copy all public links in this account</source>
-            <translation>Copia tots els enllaços públics en aquest compte</translation>
+            <translation>Copia tots els enllaços públics d’aquest compte</translation>
         </message>
         <message>
             <source>Upload folder…</source>
-            <translation>Carrega la carpeta...</translation>
+            <translation>Puja una carpeta…</translation>
         </message>
         <message>
             <source>Upload files…</source>
@@ -544,11 +544,11 @@
         </message>
         <message>
             <source>Upload progress</source>
-            <translation>Puja</translation>
+            <translation>Progrés de la pujada</translation>
         </message>
         <message>
             <source>Files in %1</source>
-            <translation>Arxius en %1</translation>
+            <translation>Fitxers de %1</translation>
         </message>
         <message>
             <source>Unavailable link</source>
@@ -572,76 +572,76 @@
         </message>
         <message>
             <source>Load more</source>
-            <translation>Carrega més</translation>
+            <translation>Carrega’n més</translation>
         </message>
     </context>
     <context>
         <name>DoctorNodeDialog</name>
         <message>
             <source>This selection is no longer available. Refresh the account.</source>
-            <translation>Aquesta selecció ja no està disponible.</translation>
+            <translation>Aquesta selecció ja no està disponible. Actualitza el compte.</translation>
         </message>
         <message>
             <source>Destination account</source>
-            <translation>Conta de destinació</translation>
+            <translation>Compte de destinació</translation>
         </message>
         <message>
             <source>Destination folder</source>
-            <translation>Carregador de destinació</translation>
+            <translation>Carpeta de destinació</translation>
         </message>
         <message>
             <source>The originals will be moved to the Rubbish Bin after the copies are verified.</source>
-            <translation>Els originals seran traslladats a la caixeta de residus després de verificar les còpies.</translation>
+            <translation>Un cop verificades les còpies, els originals es mouran a la paperera.</translation>
         </message>
         <message>
             <source>Move</source>
-            <translation>Moure-se</translation>
+            <translation>Mou</translation>
         </message>
     </context>
     <context>
         <name>CommonActions</name>
         <message>
             <source>Save</source>
-            <translation>Salvar</translation>
+            <translation>Desa</translation>
         </message>
     </context>
     <context>
         <name>DoctorTree</name>
         <message>
             <source>Open folder</source>
-            <translation>Obre carregador</translation>
+            <translation>Obre la carpeta</translation>
         </message>
         <message>
             <source>Copy to…</source>
-            <translation>Copia de...</translation>
+            <translation>Copia a…</translation>
         </message>
         <message>
             <source>Move to…</source>
-            <translation>Movedir-se a...</translation>
+            <translation>Mou a…</translation>
         </message>
         <message>
             <source>Copy paths</source>
-            <translation>Camins de còpia</translation>
+            <translation>Copia els camins</translation>
         </message>
         <message>
             <source>Copy names</source>
-            <translation>Nomes de còpies</translation>
+            <translation>Copia els noms</translation>
         </message>
         <message>
             <source>Copy node ID</source>
-            <translation>Identificació de node de còpia</translation>
+            <translation>Copia l’ID del node</translation>
         </message>
         <message>
             <source>Copy public link ID</source>
-            <translation>Copia d'identificació de enllaç públic</translation>
+            <translation>Copia l’ID de l’enllaç públic</translation>
         </message>
         <message>
             <source>Manage account</source>
-            <translation>Gestió de compte</translation>
+            <translation>Gestiona el compte</translation>
         </message>
         <message>
             <source>Permanently delete all files in the cloud drive and the Rubbish Bin?</source>
-            <translation>Esborrar permanentment tots els arxius de la nube i de la caixeta?</translation>
+            <translation>Vols suprimir definitivament tots els fitxers de la unitat al núvol i de la paperera?</translation>
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
@@ -649,19 +649,19 @@
         </message>
         <message>
             <source>Next</source>
-            <translation>A continuació</translation>
+            <translation>Següent</translation>
         </message>
         <message>
             <source>Permanently delete</source>
-            <translation>Eliminar permanentment</translation>
+            <translation>Suprimeix definitivament</translation>
         </message>
         <message>
             <source>Copy all public links</source>
-            <translation>Copiar tots els enllaços públics</translation>
+            <translation>Copia tots els enllaços públics</translation>
         </message>
         <message>
             <source>Read emails</source>
-            <translation>Llegeix correus electrònics</translation>
+            <translation>Llegeix els missatges de correu</translation>
         </message>
         <message>
             <source>Empty account</source>
@@ -669,46 +669,46 @@
         </message>
         <message>
             <source>Show in folder</source>
-            <translation>Mostra en la carpeta</translation>
+            <translation>Mostra a la carpeta</translation>
         </message>
         <message>
             <source>Delete</source>
-            <translation>Elimina</translation>
+            <translation>Suprimeix</translation>
         </message>
         <message>
             <source>Expand all</source>
-            <translation>Ampliar tot</translation>
+            <translation>Desplega-ho tot</translation>
         </message>
         <message>
             <source>Collapse all</source>
-            <translation>Colapseu tots.</translation>
+            <translation>Plega-ho tot</translation>
         </message>
         <message>
             <source>Refresh account</source>
-            <translation>Conta de refrescament</translation>
+            <translation>Actualitza el compte</translation>
         </message>
         <message>
             <source>Account actions</source>
-            <translation>Accions de compte</translation>
+            <translation>Accions del compte</translation>
         </message>
         <message>
             <source>Loading…</source>
-            <translation>Carregant...</translation>
+            <translation>S’està carregant…</translation>
         </message>
         <message>
             <source>Could not read the saved contents.</source>
-            <translation>No vaig poder llegir el contingut guardat.</translation>
+            <translation>No s’ha pogut llegir el contingut desat.</translation>
         </message>
         <message>
             <source>No saved files or folders</source>
-            <translation>No hi ha fitxers o carregats guardats</translation>
+            <translation>No hi ha fitxers ni carpetes desats</translation>
         </message>
     </context>
     <context>
         <name>DownloadOptions</name>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>Utilitzeu SmartProxy per a aquestes descàrregues</translation>
+            <translation>Utilitza SmartProxy per a aquestes baixades</translation>
         </message>
         <message>
             <source>Use SmartProxy for file data only.</source>
@@ -762,19 +762,19 @@
         </message>
         <message>
             <source>Choose files</source>
-            <translation>Seleccionar arxius</translation>
+            <translation>Tria els fitxers</translation>
         </message>
         <message>
             <source>Output folder</source>
-            <translation>Carregador de sortida</translation>
+            <translation>Carpeta de sortida</translation>
         </message>
         <message>
             <source>File tools</source>
-            <translation>Ferramients de fitxers</translation>
+            <translation>Eines de fitxers</translation>
         </message>
         <message>
             <source>Split files</source>
-            <translation>Arxius dividits</translation>
+            <translation>Divideix fitxers</translation>
         </message>
         <message>
             <source>Merge parts</source>
@@ -782,26 +782,26 @@
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Suprimeix les parts i el fitxer .sha1 després de verificar-los</translation>
+            <translation>Suprimeix les parts i el fitxer .sha1 un cop verificat el fitxer unit</translation>
         </message>
         <message>
             <source>Start</source>
-            <translation>Comença</translation>
+            <translation>Inicia</translation>
         </message>
     </context>
     <context>
         <name>ImportAccountsDialog</name>
         <message>
             <source>Choose the MegaDoctor folder</source>
-            <translation>Seleccioneu la carpeta MegaDoctor</translation>
+            <translation>Tria la carpeta de MegaDoctor</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Contes d'importació</translation>
+            <translation>Importa comptes</translation>
         </message>
         <message>
             <source>Import accounts and cache from MegaDoctor</source>
-            <translation>Importar comptes i caix de MegaDoctor</translation>
+            <translation>Importa els comptes i la memòria cau de MegaDoctor</translation>
         </message>
         <message>
             <source>Paste accounts</source>
@@ -809,15 +809,15 @@
         </message>
         <message>
             <source>Import from MegaDoctor</source>
-            <translation>Import de MegaDoctor</translation>
+            <translation>Importa des de MegaDoctor</translation>
         </message>
         <message>
             <source>Select the .megadoctor folder. Accounts and cached data will be stored encrypted on this device. Existing accounts will be skipped.</source>
-            <translation>Seleccioneu la carpeta .megadoctor. Els comptes i les dades emmagatzemades s'emmagatzemaran encriptades en aquest dispositiu. Els comptes existents es saltaran.</translation>
+            <translation>Selecciona la carpeta .megadoctor. Els comptes i les dades de la memòria cau es desaran xifrats en aquest dispositiu. S’ometran els comptes que ja existeixin.</translation>
         </message>
         <message>
             <source>Choose folder…</source>
-            <translation>Seleccioneu la carpeta...</translation>
+            <translation>Tria una carpeta…</translation>
         </message>
         <message>
             <source>One account per line</source>
@@ -825,7 +825,7 @@
         </message>
         <message>
             <source>Paste a list of existing accounts</source>
-            <translation>Collar una llista de comptes existents</translation>
+            <translation>Enganxa una llista de comptes existents</translation>
         </message>
         <message>
             <source>Remember passwords for new accounts</source>
@@ -833,7 +833,7 @@
         </message>
         <message>
             <source>Remember passwords in the system credential store</source>
-            <translation>Recordar contrasenyes en la botiga de credencials del sistema</translation>
+            <translation>Desa les contrasenyes al magatzem de credencials del sistema</translation>
         </message>
         <message>
             <source>Update local passwords</source>
@@ -841,30 +841,30 @@
         </message>
         <message>
             <source>Only signed-out accounts are updated. Saved sessions are removed from this device. Passwords on MEGA stay the same.</source>
-            <translation>Només s'actualitzen els comptes amb la sessió tancada. S'esborren les sessions desades en aquest dispositiu. Les contrasenyes de MEGA no canvien.</translation>
+            <translation>Només s’actualitzen els comptes amb la sessió tancada. S’esborren les sessions desades en aquest dispositiu. Les contrasenyes de MEGA no canvien.</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation>Cancel/la</translation>
+            <translation>Torna enrere</translation>
         </message>
         <message>
             <source>Apply</source>
-            <translation>Aplicar</translation>
+            <translation>Aplica</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>Importació</translation>
+            <translation>Importa</translation>
         </message>
     </context>
     <context>
         <name>LinkConfirmation</name>
         <message>
             <source>Revoke public links</source>
-            <translation>Revocar els enllaços públics</translation>
+            <translation>Revoca els enllaços públics</translation>
         </message>
         <message>
             <source>Create public links</source>
-            <translation>Crear enllaços públics</translation>
+            <translation>Crea enllaços públics</translation>
         </message>
         <message>
             <source>The links will stop working.</source>
@@ -872,46 +872,46 @@
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Qualsevol persona amb un enllaç pot accedir al fitxer o carpeta corresponent.</translation>
+            <translation>Qualsevol persona que tingui l’enllaç podrà accedir al fitxer o a la carpeta corresponent.</translation>
         </message>
         <message>
             <source>Public links will include the decryption keys.</source>
-            <translation>Els enllaços públics inclouran les claus de descriptura.</translation>
+            <translation>Els enllaços públics inclouran les claus de desxifratge.</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation>Cancel/la</translation>
+            <translation>Torna enrere</translation>
         </message>
         <message>
             <source>Revoke link</source>
-            <translation>Enllaç de revocació</translation>
+            <translation>Revoca l’enllaç</translation>
         </message>
         <message>
             <source>Create and copy</source>
-            <translation>Crear i copiar</translation>
+            <translation>Crea i copia</translation>
         </message>
     </context>
     <context>
         <name>MailInboxDialog</name>
         <message>
             <source>Inbox</source>
-            <translation>Caixa de recepció</translation>
+            <translation>Safata d’entrada</translation>
         </message>
         <message>
             <source>This action will send the address and mailbox password to the email provider.</source>
-            <translation>Aquesta acció enviarà l'adreça i la contrasenya de la caixa de correus al proveïdor d'e-mail.</translation>
+            <translation>S’enviaran l’adreça i la contrasenya de la bústia al proveïdor de correu electrònic.</translation>
         </message>
         <message>
             <source>Mailbox password</source>
-            <translation>Password de caixa de correu</translation>
+            <translation>Contrasenya de la bústia</translation>
         </message>
         <message>
             <source>Use saved password</source>
-            <translation>Utilitzeu la contrasenya guardada</translation>
+            <translation>Utilitza la contrasenya desada</translation>
         </message>
         <message>
             <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
-            <translation>Només utilitzeu la contrasenya guardada si aquesta adreça i contrasenya també pertanyen a la vostra caixa de correu.</translation>
+            <translation>Utilitza la contrasenya desada només si accedeixes a la bústia amb aquesta mateixa adreça i contrasenya.</translation>
         </message>
         <message>
             <source>No messages</source>
@@ -931,7 +931,7 @@
         </message>
         <message>
             <source>Next</source>
-            <translation>A continuació</translation>
+            <translation>Següent</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -939,7 +939,7 @@
         </message>
         <message>
             <source>Back to inbox</source>
-            <translation>Torna a la caixa de entrada</translation>
+            <translation>Torna a la safata d’entrada</translation>
         </message>
         <message>
             <source>Close</source>
@@ -947,7 +947,7 @@
         </message>
         <message>
             <source>Open inbox</source>
-            <translation>Apert caixa de entrada</translation>
+            <translation>Obre la safata d’entrada</translation>
         </message>
     </context>
     <context>
@@ -966,7 +966,7 @@
         </message>
         <message>
             <source>Sends a GET request to your URL without adding account or file data.</source>
-            <translation>S’envia una petició GET a l’URL sense dades de comptes ni fitxers.</translation>
+            <translation>Envia una petició GET a l’URL indicat sense afegir-hi dades de comptes ni de fitxers.</translation>
         </message>
         <message>
             <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
@@ -1021,7 +1021,7 @@
         </message>
         <message>
             <source>Keep this key private. It disappears after 30 seconds.</source>
-            <translation>Mantén la clau privada. S’amagarà en 30 segons.</translation>
+            <translation>No comparteixis aquesta clau. S’amagarà d’aquí a 30 segons.</translation>
         </message>
         <message>
             <source>Download personal data</source>
@@ -1033,7 +1033,7 @@
         </message>
         <message>
             <source>Only accounts and cache are imported. Queues and settings are skipped.</source>
-            <translation>Només s’importen els comptes i la memòria cau. S’ometen les cues i els ajustos.</translation>
+            <translation>Només s’importen els comptes i la memòria cau. S’ometen les cues i la configuració.</translation>
         </message>
         <message>
             <source>Remove all local accounts</source>
@@ -1045,15 +1045,15 @@
         </message>
         <message>
             <source>The app will close and remove local accounts, sessions and cache.</source>
-            <translation>L’aplicació es tancarà i esborrarà els comptes, les sessions i la memòria cau locals.</translation>
+            <translation>L’aplicació es tancarà i esborrarà els comptes, les sessions i la memòria cau d’aquest dispositiu.</translation>
         </message>
         <message>
             <source>History, settings and proxies will also be deleted.</source>
-            <translation>També s’esborraran l’historial, els ajustos i els servidors intermediaris.</translation>
+            <translation>També s’esborraran l’historial, la configuració i els servidors intermediaris.</translation>
         </message>
         <message>
             <source>Type MegaBasterd2 to confirm.</source>
-            <translation>Escriu MegaBasterd2 per confirmar.</translation>
+            <translation>Escriu MegaBasterd2 per confirmar-ho.</translation>
         </message>
         <message>
             <source>The local reset could not be completed.</source>
@@ -1087,7 +1087,7 @@
         </message>
         <message>
             <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
-            <translation>Si feu servir un compte, els llocs autoritzats poden utilitzar la vostra sessió i quota de MEGA.</translation>
+            <translation>Si utilitzes un compte, els llocs autoritzats poden fer servir la teva sessió i la teva quota de MEGA.</translation>
         </message>
         <message>
             <source>Delete from MEGA</source>
@@ -1099,7 +1099,7 @@
         </message>
         <message>
             <source>This will delete the folder and all its contents.</source>
-            <translation>Se suprimirà la carpeta i tot el contingut.</translation>
+            <translation>Se suprimiran la carpeta i tot el seu contingut.</translation>
         </message>
         <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
@@ -1107,7 +1107,7 @@
         </message>
         <message>
             <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
-            <translation>Restaureu només còpies de confiança. Se substituirà el perfil, es combinaran els servidors intermediaris i es reiniciarà l’aplicació. Les ordres restaurades es poden executar.</translation>
+            <translation>Restaura només còpies de confiança. Se substituirà el perfil, es combinaran les llistes de servidors intermediaris i es reiniciarà l’aplicació. Les ordres restaurades es poden executar.</translation>
         </message>
         <message>
             <source>Load translation</source>
@@ -1135,31 +1135,31 @@
         </message>
         <message>
             <source>Applied. Active transfers keep their route.</source>
-            <translation>Aplicació de les configuracions. Les transferències actius mantenen la seva connexió actual.</translation>
+            <translation>S’ha aplicat la configuració. Les transferències en curs mantenen la ruta actual.</translation>
         </message>
         <message>
             <source>Check the profile, credentials and credential store.</source>
-            <translation>Vegeu el perfil, les credencials i la botiga de credencials.</translation>
+            <translation>Comprova el perfil, les credencials i el magatzem de credencials.</translation>
         </message>
         <message>
             <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
-            <translation>Aquest lloc rebrà l'identificador de sessió (SID) de qualsevol compte MEGA que seleccioneu per descarregar o transmetre. Pot servir la teva sessió i quota. Només autoritza un lloc en el que confiis. El permís dura fins a la revocació. Revocar el permís no pot invalidar un SID ja enviat.</translation>
+            <translation>Aquest lloc rebrà l’identificador de sessió (SID) de qualsevol compte de MEGA que triïs per a les baixades o la reproducció en continu. Podria utilitzar la teva sessió i consumir la teva quota. Autoritza només llocs de confiança. El permís és vigent fins que el revoquis. Si el revoques, no podràs recuperar cap SID que ja s’hagi enviat.</translation>
         </message>
         <message>
             <source>Authorize SID</source>
-            <translation>Autoritza SID</translation>
+            <translation>Autoritza l’enviament del SID</translation>
         </message>
         <message>
             <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
-            <translation>S'utilitza per descarregar i transmetre des de MEGA i dominis MegaCrypter autoritzats.</translation>
+            <translation>S’utilitza per a les baixades i la reproducció en continu de MEGA i dels dominis autoritzats de MegaCrypter.</translation>
         </message>
         <message>
             <source>Clear selection</source>
-            <translation>Neteja la selecció</translation>
+            <translation>Desselecciona-ho tot</translation>
         </message>
         <message>
             <source>Select completed transfers in the loaded history</source>
-            <translation>Seleccioneu transferències completades en l'historial de càrrega</translation>
+            <translation>Selecciona les transferències completades de l’historial carregat</translation>
         </message>
         <message>
             <source>Copy</source>
@@ -1167,7 +1167,7 @@
         </message>
         <message>
             <source>Copy available public links. Private files stay private.</source>
-            <translation>Copia de enllaços públics disponibles. Els arxius privats segueixen sent privats.</translation>
+            <translation>Copia els enllaços públics disponibles. Els fitxers privats continuaran sent privats.</translation>
         </message>
         <message>
             <source>Re-enter the password to edit</source>
@@ -1175,7 +1175,7 @@
         </message>
         <message>
             <source>Testing proxy…</source>
-            <translation>S'està provant el servidor intermediari...</translation>
+            <translation>S’està provant el servidor intermediari…</translation>
         </message>
         <message>
             <source>General proxy</source>
@@ -1195,11 +1195,11 @@
         </message>
         <message>
             <source>GitHub, mail.tm, proxy feeds and other services</source>
-            <translation>GitHub, mail.tm, llistes de proxy i altres serveis</translation>
+            <translation>GitHub, mail.tm, llistes de servidors intermediaris i altres serveis</translation>
         </message>
         <message>
             <source>Apply</source>
-            <translation>Aplicar</translation>
+            <translation>Aplica</translation>
         </message>
         <message>
             <source>New</source>
@@ -1207,11 +1207,11 @@
         </message>
         <message>
             <source>Edit</source>
-            <translation>Edició</translation>
+            <translation>Edita</translation>
         </message>
         <message>
             <source>Remove</source>
-            <translation>Elimina</translation>
+            <translation>Treu</translation>
         </message>
         <message>
             <source>Profile name</source>
@@ -1235,19 +1235,19 @@
         </message>
         <message>
             <source>Saved. Apply to switch profiles.</source>
-            <translation>El perfil guardat. Clica en Aplicar per canviar de perfils.</translation>
+            <translation>S’ha desat el perfil. Prem «Aplica» per canviar de perfil.</translation>
         </message>
         <message>
             <source>SmartProxy takes priority for download and streaming data when enabled.</source>
-            <translation>Quan està activat, SmartProxy té prioritat per a les descargues i streaming.</translation>
+            <translation>Si està activat, SmartProxy té prioritat per a les dades de baixada i de reproducció en continu.</translation>
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Permis / MegaCrypter (SID)</translation>
+            <translation>Permisos de MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Les descargues i streaming utilitzen el compte seleccionat només per a MEGA i dominis autoritzats. Altres enllaços de MegaCrypter segueixen sent anònims.</translation>
+            <translation>Les baixades i la reproducció en continu només utilitzen el compte seleccionat per a MEGA i els dominis autoritzats. Els altres enllaços de MegaCrypter s’utilitzen sense compte.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1255,7 +1255,7 @@
         </message>
         <message>
             <source>Could not save this permission.</source>
-            <translation>No podia guardar aquest permís.</translation>
+            <translation>No s’ha pogut desar aquest permís.</translation>
         </message>
         <message>
             <source>Revoke</source>
@@ -1263,7 +1263,7 @@
         </message>
         <message>
             <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
-            <translation>Collar text que contenga enllaços MEGA o MegaCrypter. Cada vídeo té un enllaç de reproductor. Els arxius .part numerats s'uneixen automàticament.</translation>
+            <translation>Enganxa text amb enllaços de MEGA o MegaCrypter. Cada vídeo tindrà un enllaç de reproducció. Els fitxers .part numerats s’uniran automàticament.</translation>
         </message>
         <message>
             <source>Port</source>
@@ -1275,7 +1275,7 @@
         </message>
         <message>
             <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (Només anònim)</translation>
+            <translation>SmartProxy (només sense compte)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1287,7 +1287,7 @@
         </message>
         <message>
             <source>Checking links…</source>
-            <translation>Comprovant els enllaços…</translation>
+            <translation>S’estan comprovant els enllaços…</translation>
         </message>
         <message>
             <source>Copy link</source>
@@ -1307,7 +1307,7 @@
         </message>
         <message>
             <source>Clear temporary files</source>
-            <translation>Neteja els fitxers temporals</translation>
+            <translation>Esborra els fitxers temporals</translation>
         </message>
         <message>
             <source>View in browser</source>
@@ -1315,7 +1315,7 @@
         </message>
         <message>
             <source>New transfers wait in the queue until you unfreeze them.</source>
-            <translation>Les transferències noves esperen fins que les descongelis.</translation>
+            <translation>Les transferències noves esperen a la cua fins que les descongelis.</translation>
         </message>
         <message>
             <source>Open DLC</source>
@@ -1347,7 +1347,7 @@
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>Utilitzeu 0 per a la velocitat il/limitada.</translation>
+            <translation>Indica 0 per no limitar la velocitat. Les transferències en curs comparteixen cada límit.</translation>
         </message>
         <message>
             <source>1 link</source>
@@ -1359,7 +1359,7 @@
         </message>
         <message>
             <source>Paste MEGA or MegaCrypter links, or text containing them</source>
-            <translation>Enllaços o text que contenen MEGA o MegaCrypter enllaços</translation>
+            <translation>Enganxa enllaços o text amb enllaços de MEGA o MegaCrypter</translation>
         </message>
         <message>
             <source>Add</source>
@@ -1367,15 +1367,15 @@
         </message>
         <message>
             <source>Reading…</source>
-            <translation>Llegeix…</translation>
+            <translation>S’està llegint…</translation>
         </message>
         <message>
             <source>Choose download folder</source>
-            <translation>Seleccioneu la carpeta de descarregar</translation>
+            <translation>Tria la carpeta de baixades</translation>
         </message>
         <message>
             <source>MEGA download account</source>
-            <translation>Compte de descàrrega de MEGA</translation>
+            <translation>Compte de MEGA per a les baixades</translation>
         </message>
         <message>
             <source>Without an account</source>
@@ -1391,31 +1391,31 @@
         </message>
         <message>
             <source>Clear history</source>
-            <translation>Neteja l’historial</translation>
+            <translation>Buida l’historial</translation>
         </message>
         <message>
             <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>Se suprimiran l’enllaç desat i els blocs d’aquesta descàrrega incompleta.</translation>
+            <translation>S’esborraran l’enllaç desat i els blocs parcials d’aquesta baixada.</translation>
         </message>
         <message>
             <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Se suprimiran els enllaços de descàrrega desats i els blocs parcials. Es conservaran les transferències en curs i els fitxers complets.</translation>
+            <translation>S’esborraran els enllaços de baixada desats i els blocs parcials. Es conservaran les transferències en curs i els fitxers complets.</translation>
         </message>
         <message>
             <source>Download folder</source>
-            <translation>Descargar carpeta</translation>
+            <translation>Carpeta de baixades</translation>
         </message>
         <message>
             <source>Choose a writable local folder.</source>
-            <translation>Seleccioneu una carpeta local escritible.</translation>
+            <translation>Tria una carpeta local amb permís d’escriptura.</translation>
         </message>
         <message>
             <source>Change…</source>
-            <translation>Canviar…</translation>
+            <translation>Canvia…</translation>
         </message>
         <message>
             <source>Simultaneous downloads</source>
-            <translation>Descargues simultànies</translation>
+            <translation>Baixades simultànies</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1423,7 +1423,7 @@
         </message>
         <message>
             <source>Export settings</source>
-            <translation>Configuracions d'exportació</translation>
+            <translation>Exporta la configuració</translation>
         </message>
         <message>
             <source>Closing…</source>
@@ -1439,23 +1439,23 @@
         </message>
         <message>
             <source>Import settings</source>
-            <translation>Configuracions d'import</translation>
+            <translation>Importa la configuració</translation>
         </message>
         <message>
             <source>MegaBasterd2 settings (*.json)</source>
-            <translation>MegaBasterd2 / Configuració (*.json)</translation>
+            <translation>Configuració de MegaBasterd2 (*.json)</translation>
         </message>
         <message>
             <source>Settings imported.</source>
-            <translation>Configuracions importades.</translation>
+            <translation>S’ha importat la configuració.</translation>
         </message>
         <message>
             <source>Settings exported.</source>
-            <translation>Configuracions exportades.</translation>
+            <translation>S’ha exportat la configuració.</translation>
         </message>
         <message>
             <source>Could not read or write these settings.</source>
-            <translation>No podia llegir ni escriure aquestes configuracions.</translation>
+            <translation>No s’ha pogut llegir o escriure la configuració.</translation>
         </message>
         <message>
             <source>Choose a folder for these downloads</source>
@@ -1463,7 +1463,7 @@
         </message>
         <message>
             <source>Temporary folder for new downloads</source>
-            <translation>Carpeta temporal per a les descàrregues noves</translation>
+            <translation>Carpeta temporal per a les baixades noves</translation>
         </message>
         <message>
             <source>Exit when all transfers finish successfully</source>
@@ -1475,7 +1475,7 @@
         </message>
         <message>
             <source>Check every (seconds)</source>
-            <translation>Comprova cada (segons)</translation>
+            <translation>Interval de comprovació (segons)</translation>
         </message>
         <message>
             <source>After queuing all links, TXT files move to the processed subfolder.</source>
@@ -1503,15 +1503,15 @@
         </message>
         <message>
             <source>Detect links on the clipboard</source>
-            <translation>Detectar enllaços en el tablil</translation>
+            <translation>Detecta els enllaços del porta-retalls</translation>
         </message>
         <message>
             <source>Dismiss</source>
-            <translation>Desestimar</translation>
+            <translation>Ignora</translation>
         </message>
         <message>
             <source>Insert links</source>
-            <translation>Insertar enllaços</translation>
+            <translation>Insereix els enllaços</translation>
         </message>
         <message>
             <source>Clipboard links (%1)</source>
@@ -1519,15 +1519,15 @@
         </message>
         <message>
             <source>MegaCrypter password</source>
-            <translation>MegaCrypter contrasenya</translation>
+            <translation>Contrasenya de MegaCrypter</translation>
         </message>
         <message>
             <source>Incorrect password. Try again.</source>
-            <translation>Password incorrecte.</translation>
+            <translation>La contrasenya és incorrecta. Torna-ho a provar.</translation>
         </message>
         <message>
             <source>Link password</source>
-            <translation>Password de enllaç</translation>
+            <translation>Contrasenya de l’enllaç</translation>
         </message>
         <message>
             <source>Later</source>
@@ -1535,7 +1535,7 @@
         </message>
         <message>
             <source>Unlock</source>
-            <translation>Desbloquejar</translation>
+            <translation>Desbloqueja</translation>
         </message>
         <message>
             <source>Accounts</source>
@@ -1543,11 +1543,11 @@
         </message>
         <message>
             <source>Resume downloads</source>
-            <translation>Baixades / Reprèn</translation>
+            <translation>Reprèn les baixades</translation>
         </message>
         <message>
             <source>Pause downloads</source>
-            <translation>Baixades / Pausa</translation>
+            <translation>Posa en pausa les baixades</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1575,19 +1575,19 @@
         </message>
         <message>
             <source>Transfer history</source>
-            <translation>Història de transferències</translation>
+            <translation>Historial de transferències</translation>
         </message>
         <message>
             <source>No finished transfers</source>
-            <translation>No hi ha transferències terminades</translation>
+            <translation>No hi ha transferències finalitzades</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Contes d'importació</translation>
+            <translation>Importa comptes</translation>
         </message>
         <message>
             <source>Enable SmartProxy</source>
-            <translation>Abilitar SmartProxy</translation>
+            <translation>Activa SmartProxy</translation>
         </message>
         <message>
             <source>Resume uploads</source>
@@ -1595,23 +1595,23 @@
         </message>
         <message>
             <source>Pause uploads</source>
-            <translation>Pausa de càrrecs</translation>
+            <translation>Posa en pausa les pujades</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation>Cancel/la</translation>
+            <translation>Torna enrere</translation>
         </message>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>Utilitzeu SmartProxy per a aquestes descàrregues</translation>
+            <translation>Utilitza SmartProxy per a aquestes baixades</translation>
         </message>
         <message>
             <source>Drop files or folders here</source>
-            <translation>Deixar arxius o carregats aquí</translation>
+            <translation>Deixa anar els fitxers o les carpetes aquí</translation>
         </message>
         <message>
             <source>Back to MegaDoctor</source>
-            <translation>Tornar a MegaDoctor</translation>
+            <translation>Torna a MegaDoctor</translation>
         </message>
         <message>
             <source>New download</source>
@@ -1619,7 +1619,7 @@
         </message>
         <message>
             <source>Search files</source>
-            <translation>Arxius de cerca</translation>
+            <translation>Cerca fitxers</translation>
         </message>
         <message>
             <source>Check the selected accounts or, if none are selected, all filtered accounts.</source>
@@ -1627,19 +1627,19 @@
         </message>
         <message>
             <source>Selected files</source>
-            <translation>Arxius seleccionats</translation>
+            <translation>Fitxers seleccionats</translation>
         </message>
         <message>
             <source>Continue</source>
-            <translation>Continuar</translation>
+            <translation>Continua</translation>
         </message>
         <message>
             <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
-            <translation>Permet l’accés del grup a les descàrregues parcials desxifrades (només grups de confiança)</translation>
+            <translation>Permet l’accés del grup a les baixades parcials desxifrades (només per a grups de confiança)</translation>
         </message>
         <message>
             <source>Same as download folder</source>
-            <translation>La mateixa que la de descàrregues</translation>
+            <translation>La mateixa que la de baixades</translation>
         </message>
         <message>
             <source>Add entire folders without asking me to select files</source>
@@ -1651,7 +1651,7 @@
         </message>
         <message>
             <source>Reconnect slow uploads</source>
-            <translation>Reconnecta les pujades lentes</translation>
+            <translation>Torna a connectar les pujades lentes</translation>
         </message>
         <message>
             <source>Minimum speed</source>
@@ -1659,11 +1659,11 @@
         </message>
         <message>
             <source>Set a minimum speed above 0. Reconnect after 30 seconds below it, up to 10 times per file.</source>
-            <translation>Indica una velocitat mínima superior a 0. Si la pujada queda per sota durant 30 segons, es reconnecta fins a 10 vegades per fitxer.</translation>
+            <translation>Indica una velocitat mínima superior a 0. Si la pujada es manté per sota d’aquest mínim durant 30 segons, l’aplicació es tornarà a connectar fins a 10 vegades per fitxer.</translation>
         </message>
         <message>
             <source>Simultaneous uploads</source>
-            <translation>Carregacions simultànies</translation>
+            <translation>Pujades simultànies</translation>
         </message>
         <message>
             <source>Language</source>
@@ -1671,23 +1671,23 @@
         </message>
         <message>
             <source>Appearance</source>
-            <translation>Aparença</translation>
+            <translation>Tema</translation>
         </message>
         <message>
             <source>System</source>
-            <translation>Sistema</translation>
+            <translation>Del sistema</translation>
         </message>
         <message>
             <source>Dark</source>
-            <translation>Escura</translation>
+            <translation>Fosc</translation>
         </message>
         <message>
             <source>Light</source>
-            <translation>Llum</translation>
+            <translation>Clar</translation>
         </message>
         <message>
             <source>Interface zoom</source>
-            <translation>Zoom d'interfície</translation>
+            <translation>Zoom de la interfície</translation>
         </message>
         <message>
             <source>Zoom out</source>
@@ -1703,11 +1703,11 @@
         </message>
         <message>
             <source>Reset</source>
-            <translation>Reinicia</translation>
+            <translation>Restableix</translation>
         </message>
         <message>
             <source>Reset interface zoom</source>
-            <translation>Redireccionar el zoom de l'interfície</translation>
+            <translation>Restableix el zoom de la interfície</translation>
         </message>
         <message>
             <source>Freeze new downloads</source>
@@ -1727,7 +1727,7 @@
         </message>
         <message>
             <source>Live log</source>
-            <translation>Registre en directe</translation>
+            <translation>Torna al registre en directe</translation>
         </message>
         <message>
             <source>Open log</source>
@@ -1769,11 +1769,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Automatically merge downloaded parts</source>
-            <translation>Uneix automàticament les parts descarregades</translation>
+            <translation>Uneix automàticament les parts baixades</translation>
         </message>
         <message>
             <source>Delete downloaded parts after successful verification</source>
-            <translation>Suprimeix les parts descarregades després de verificar-les correctament</translation>
+            <translation>Suprimeix les parts baixades només si el fitxer unit supera la verificació</translation>
         </message>
         <message>
             <source>View original link</source>
@@ -1781,7 +1781,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Keep downloaded blocks when cancelling</source>
-            <translation>Conserva els blocs baixats en aturar la baixada</translation>
+            <translation>Conserva els blocs baixats en abandonar la baixada</translation>
         </message>
         <message>
             <source>Create image and video thumbnails on upload</source>
@@ -1789,15 +1789,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Show icon in system tray</source>
-            <translation>Mostra icones en la bandeja del sistema</translation>
+            <translation>Mostra la icona a la safata del sistema</translation>
         </message>
         <message>
             <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
-            <translation>Una altra versió de MegaBasterd2 està funcionant. Seleccioneu sortida de la seva icona de la bandeja i obre aquesta versió de nou.</translation>
+            <translation>Ja s’està executant una altra versió de MegaBasterd2. Tria «Surt» al menú de la icona de la safata del sistema i torna a obrir aquesta versió.</translation>
         </message>
         <message>
             <source>Split folder: maximum size per subfolder</source>
-            <translation>Mida màxima per subcarpeta en dividir</translation>
+            <translation>En dividir una carpeta, mida màxima per subcarpeta</translation>
         </message>
         <message>
             <source>Keep finished transfers in the list</source>
@@ -1805,18 +1805,18 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Completed, failed and cancelled transfers stay here until cleared. History is preserved.</source>
-            <translation>Les transferències completades, fallides o interrompudes es mostren fins que netegis la llista. Es conserven a l’historial.</translation>
+            <translation>Les transferències completades, fallides o abandonades es mostren fins que netegis la llista. Es conserven a l’historial.</translation>
         </message>
     </context>
     <context>
         <name>ProxyPage</name>
         <message>
             <source>Test in progress. See the debug log for details.</source>
-            <translation>PROVA EN CURS (pots consultar el registre de depuració per veure resultats més detallats)</translation>
+            <translation>Prova en curs. Consulta el registre de depuració per veure’n els detalls.</translation>
         </message>
         <message>
             <source>Cancelling…</source>
-            <translation>S’ESTÀ ATURANT...</translation>
+            <translation>S’està interrompent la prova…</translation>
         </message>
         <message>
             <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
@@ -1832,11 +1832,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Export all proxies</source>
-            <translation>Exporta tots els servidors</translation>
+            <translation>Exporta tots els servidors intermediaris</translation>
         </message>
         <message>
             <source>Export working proxies</source>
-            <translation>Exporta els operatius</translation>
+            <translation>Exporta els servidors operatius</translation>
         </message>
         <message>
             <source>Edit remote proxy lists</source>
@@ -1872,7 +1872,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Block proxies that fail the test</source>
-            <translation>Bloqueja els servidors que fallin la prova</translation>
+            <translation>Bloqueja els servidors que no superin la prova</translation>
         </message>
         <message>
             <source>Unblock</source>
@@ -1884,27 +1884,27 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Clears the block without changing the test result or MEGA quota.</source>
-            <translation>Manté el resultat de la prova i la quota de MEGA.</translation>
+            <translation>Desbloqueja el servidor sense canviar el resultat de la prova ni la quota de MEGA.</translation>
         </message>
         <message>
             <source>Removes the proxy and its block. Remote lists will skip it.</source>
-            <translation>Elimina el servidor i el bloqueig. Les llistes remotes l’ometran.</translation>
+            <translation>Treu el servidor i el seu bloqueig. En actualitzar les llistes remotes, s’ometrà aquest servidor.</translation>
         </message>
         <message>
             <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
-            <translation>Exporta tots els servidors sense credencials, inclosos els bloquejats i els no provats.</translation>
+            <translation>Exporta tots els servidors, inclosos els bloquejats i els que no s’han provat, sense incloure-hi les credencials.</translation>
         </message>
         <message>
             <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
-            <translation>Torna a provar els bloquejats excepte si esperen quota. Si passen la prova, es desbloquegen.</translation>
+            <translation>Torna a provar els servidors bloquejats, excepte els que esperen a recuperar la quota. Si superen la prova, es desbloquegen.</translation>
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
-            <translation>Fins al desbloqueig, l’eliminació o una prova correcta.</translation>
+            <translation>El bloqueig és permanent fins que desbloquegis el servidor, el treguis o superi una altra prova.</translation>
         </message>
         <message>
             <source>Stops pending tests and keeps completed results.</source>
-            <translation>Atura les proves pendents i conserva els resultats.</translation>
+            <translation>Atura les proves pendents i conserva els resultats de les proves acabades.</translation>
         </message>
         <message>
             <source>Stars reflect reliability and recent speed. A dash means untested.</source>
@@ -1924,7 +1924,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Saved HTTP/HTTPS lists, one URL per line. Remove a line to unsubscribe.</source>
-            <translation>Llistes HTTP/HTTPS desades, un URL per línia. Suprimiu una línia per donar-vos de baixa.</translation>
+            <translation>Llistes HTTP/HTTPS desades, un URL per línia. Suprimeix una línia per donar-te de baixa de la llista.</translation>
         </message>
         <message>
             <source>New entries only, one per line. Existing proxies and lists are kept.</source>
@@ -1956,11 +1956,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Refresh every (min, 0 to disable)</source>
-            <translation>Actualitzar cada (min, 0 a desactivar)</translation>
+            <translation>Interval d’actualització (min, 0 per desactivar)</translation>
         </message>
         <message>
             <source>Refresh interval</source>
-            <translation>Interval de refrescament</translation>
+            <translation>Interval d’actualització</translation>
         </message>
         <message>
             <source>Connection timeout (1–120 s)</source>
@@ -1972,27 +1972,27 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Block failed proxies for (1–3600 s)</source>
-            <translation>Bloqueja els servidors intermediaris que fallin (1–3600 s)</translation>
+            <translation>Durada del bloqueig dels servidors que fallin (1–3600 s)</translation>
         </message>
         <message>
             <source>Block duration</source>
-            <translation>Durada del bloc</translation>
+            <translation>Durada del bloqueig</translation>
         </message>
         <message>
             <source>Choose randomly among equally ranked proxies</source>
-            <translation>Triar a l’atzar entre servidors intermediaris amb la mateixa prioritat</translation>
+            <translation>Tria a l’atzar entre servidors amb la mateixa puntuació</translation>
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Rotar després de cada bloc exitós</translation>
+            <translation>Canvia de ruta després de cada bloc baixat correctament</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation>Cancel/la</translation>
+            <translation>Deixa-ho</translation>
         </message>
         <message>
             <source>Save and refresh</source>
-            <translation>Salvar i refrescar</translation>
+            <translation>Desa i actualitza</translation>
         </message>
         <message>
             <source>Export proxies</source>
@@ -2004,7 +2004,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Import authorized proxy list</source>
-            <translation>Lista de proxy autorizats d'import</translation>
+            <translation>Importa una llista de servidors intermediaris autoritzats</translation>
         </message>
         <message>
             <source>SmartProxy</source>
@@ -2012,15 +2012,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>Seleccioneu SmartProxy quan s'agrega una descarga de fitxer públic. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a i SOCKS5 amb DNS remot són elegibles.</translation>
+            <translation>Selecciona SmartProxy quan afegeixis una baixada d’un fitxer públic. S’admeten HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a i SOCKS5 amb DNS remot.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
-            <translation>Aquesta construcció utilitza la connexió MEGA predeterminada per a les transferències.</translation>
+            <translation>Aquesta versió utilitza la connexió predeterminada de MEGA per a les transferències.</translation>
         </message>
         <message>
             <source>Working proxies</source>
-            <translation>Proxies de treball</translation>
+            <translation>Servidors intermediaris operatius</translation>
         </message>
         <message>
             <source>Active routes: %1</source>
@@ -2028,35 +2028,35 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Export working proxies without credentials.</source>
-            <translation>Exporta els servidors intermediaris que funcionen sense les credencials.</translation>
+            <translation>Exporta els servidors intermediaris operatius sense incloure-hi les credencials.</translation>
         </message>
         <message>
             <source>Test blocked proxies</source>
-            <translation>Prova els bloquejats</translation>
+            <translation>Inclou els servidors bloquejats a la prova</translation>
         </message>
         <message>
             <source>Remove</source>
-            <translation>Elimina</translation>
+            <translation>Treu</translation>
         </message>
         <message>
             <source>Remove %1</source>
-            <translation>Retirar %1</translation>
+            <translation>Treu %1</translation>
         </message>
         <message>
             <source>Loading proxy catalog…</source>
-            <translation>Carregant el catàleg proxy…</translation>
+            <translation>S’està carregant el catàleg de servidors intermediaris…</translation>
         </message>
         <message>
             <source>No proxies saved</source>
-            <translation>No s'han guardat proxies</translation>
+            <translation>No hi ha servidors intermediaris desats</translation>
         </message>
         <message>
             <source>Remove all proxies</source>
-            <translation>Elimina tots els servidors intermediaris</translation>
+            <translation>Treu tots els servidors intermediaris</translation>
         </message>
         <message>
             <source>Reset ranking</source>
-            <translation>Restableix el rànquing</translation>
+            <translation>Restableix la classificació</translation>
         </message>
         <message>
             <source>Clear saved scores and statistics? The proxy list, active downloads and temporary blocks will be kept.</source>
@@ -2079,11 +2079,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>%1 of %2 files  /  %3</source>
-            <translation>%1 dels %2 arxius / %3</translation>
+            <translation>%1 de %2 fitxers  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
-            <translation>Conserva només això</translation>
+            <translation>Conserva només aquest element</translation>
         </message>
         <message>
             <source>Deselect</source>
@@ -2103,15 +2103,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Expand</source>
-            <translation>Ampliar</translation>
+            <translation>Desplega</translation>
         </message>
         <message>
             <source>Collapse</source>
-            <translation>Col/lapse</translation>
+            <translation>Plega</translation>
         </message>
         <message>
             <source>Keep selected</source>
-            <translation>Conserva la selecció</translation>
+            <translation>Conserva només els elements seleccionats</translation>
         </message>
         <message>
             <source>Restore tree</source>
@@ -2119,11 +2119,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Reading folder…</source>
-            <translation>La carpeta de lectura…</translation>
+            <translation>S’està llegint la carpeta…</translation>
         </message>
         <message>
             <source>Open a folder to choose which files to download.</source>
-            <translation>Abrir una carpeta per triar quins arxius descarregar.</translation>
+            <translation>Obre una carpeta per triar quins fitxers vols baixar.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2131,26 +2131,26 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Cancel</source>
-            <translation>Cancel/la</translation>
+            <translation>Interromp</translation>
         </message>
         <message>
             <source>Close folder</source>
-            <translation>Tancar la carpeta</translation>
+            <translation>Tanca la carpeta</translation>
         </message>
     </context>
     <context>
         <name>QueueView</name>
         <message>
             <source>Waiting to split</source>
-            <translation>Esperant per dividir</translation>
+            <translation>Pendent de divisió</translation>
         </message>
         <message>
             <source>Calculating SHA-1…</source>
-            <translation>Calculant SHA-1…</translation>
+            <translation>S’està calculant la suma SHA-1…</translation>
         </message>
         <message>
             <source>Creating part…</source>
-            <translation>Creant la part…</translation>
+            <translation>S’està creant la part…</translation>
         </message>
         <message>
             <source>Part created</source>
@@ -2158,7 +2158,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Verifying part…</source>
-            <translation>Verificant la part…</translation>
+            <translation>S’està verificant la part…</translation>
         </message>
         <message>
             <source>Ready to upload</source>
@@ -2166,7 +2166,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
-            <translation>Vols aturar la divisió? Pots conservar les parts completes i parcials o eliminar-les. Es conserva l’original.</translation>
+            <translation>Vols interrompre la divisió? Pots conservar les parts completes i incompletes per reutilitzar-les més endavant o bé suprimir-les. El fitxer original quedarà intacte.</translation>
         </message>
         <message>
             <source>Keep parts</source>
@@ -2174,7 +2174,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Delete parts</source>
-            <translation>Elimina les parts</translation>
+            <translation>Suprimeix les parts</translation>
         </message>
         <message>
             <source>Will be deleted when finished</source>
@@ -2194,11 +2194,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Delete local file after upload</source>
-            <translation>Esborra el fitxer local després de la pujada</translation>
+            <translation>Suprimeix el fitxer local després de pujar-lo</translation>
         </message>
         <message>
             <source>Copy original link</source>
-            <translation>Copia el enllaç original</translation>
+            <translation>Copia l’enllaç original</translation>
         </message>
         <message>
             <source>1 connection</source>
@@ -2210,11 +2210,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Cancel uploads</source>
-            <translation>Cancellar les submissions</translation>
+            <translation>Abandona les pujades</translation>
         </message>
         <message>
             <source>Restart download?</source>
-            <translation>Reiniciar la descarga?</translation>
+            <translation>Vols reiniciar la baixada?</translation>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
@@ -2222,7 +2222,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Restart upload?</source>
-            <translation>Reiniciar el subministrament?</translation>
+            <translation>Vols reiniciar la pujada?</translation>
         </message>
         <message>
             <source>Resume folder upload?</source>
@@ -2246,19 +2246,19 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Restart upload</source>
-            <translation>Reiniciar l' càrrega</translation>
+            <translation>Reinicia la pujada</translation>
         </message>
         <message>
             <source>Copy email address</source>
-            <translation>Copia d'adreça de correu electrònic</translation>
+            <translation>Copia l’adreça electrònica</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Deixar aquí els arxius i les carregades.</translation>
+            <translation>Deixa anar els fitxers i les carpetes aquí.</translation>
         </message>
         <message>
             <source>New upload</source>
-            <translation>Nova càrrega</translation>
+            <translation>Pujada nova</translation>
         </message>
         <message>
             <source>Reconnecting slots…</source>
@@ -2266,7 +2266,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>%1 active  /  %2 paused  /  %3 queued</source>
-            <translation>%1 en curs / %2 en pausa / %3 en cua</translation>
+            <translation>%1 en curs  /  %2 en pausa  /  %3 a la cua</translation>
         </message>
         <message>
             <source>Unfreeze all</source>
@@ -2274,27 +2274,27 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Reconnect active downloads</source>
-            <translation>Reconnecta les baixades actives</translation>
+            <translation>Torna a connectar les baixades en curs</translation>
         </message>
         <message>
             <source>Copy download links</source>
-            <translation>Copiar enllaços de descarregar</translation>
+            <translation>Copia els enllaços de baixada</translation>
         </message>
         <message>
             <source>Copy upload links</source>
-            <translation>Copiar enllaços de càrrega</translation>
+            <translation>Copia els enllaços de pujada</translation>
         </message>
         <message>
             <source>Cancel downloads</source>
-            <translation>Cancellar les descarregues</translation>
+            <translation>Abandona les baixades</translation>
         </message>
         <message>
             <source>Cancel all uploads?</source>
-            <translation>Cancellar totes les submissions?</translation>
+            <translation>Vols abandonar totes les pujades?</translation>
         </message>
         <message>
             <source>Cancel all downloads?</source>
-            <translation>Cancellar totes les descarregades?</translation>
+            <translation>Vols abandonar totes les baixades?</translation>
         </message>
         <message>
             <source>Interrupted</source>
@@ -2306,11 +2306,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Paused</source>
-            <translation>Pausa</translation>
+            <translation>En pausa</translation>
         </message>
         <message>
             <source>Saved upload</source>
-            <translation>Encarregat guardat</translation>
+            <translation>Pujada desada</translation>
         </message>
         <message>
             <source>Frozen</source>
@@ -2318,23 +2318,23 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Sign in to resume</source>
-            <translation>Inscriure-se per continuar</translation>
+            <translation>Inicia la sessió per reprendre la transferència</translation>
         </message>
         <message>
             <source>Resume queue</source>
-            <translation>Resumir la fila</translation>
+            <translation>Reprèn la cua</translation>
         </message>
         <message>
             <source>Resume pending uploads</source>
-            <translation>Resumir les submissions pendents</translation>
+            <translation>Reprèn les pujades pendents</translation>
         </message>
         <message>
             <source>Move to top</source>
-            <translation>Passa a l'altura</translation>
+            <translation>Mou al principi</translation>
         </message>
         <message>
             <source>Remove from queue</source>
-            <translation>Retirar de la fila</translation>
+            <translation>Treu de la cua</translation>
         </message>
         <message>
             <source>Reconnect slots</source>
@@ -2342,11 +2342,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Select a file or folder to upload.</source>
-            <translation>Seleccioneu un fitxer o carpeta per carregar.</translation>
+            <translation>Selecciona un fitxer o una carpeta per pujar.</translation>
         </message>
         <message>
             <source>Drop a MEGA or MegaCrypter link here or press Ctrl+L to paste one.</source>
-            <translation>Deixar un enllaç MEGA o MegaCrypter aquí o premir Ctrl+L per coller un.</translation>
+            <translation>Deixa anar aquí un enllaç de MEGA o MegaCrypter o prem Ctrl+L per enganxar-ne un.</translation>
         </message>
         <message>
             <source>Downloads</source>
@@ -2358,19 +2358,19 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>%1 active  /  %2 queued</source>
-            <translation>%1 actiu / %2 en fila</translation>
+            <translation>%1 en curs  /  %2 a la cua</translation>
         </message>
         <message>
             <source>Split and merge files</source>
-            <translation>Divisió i fusió de fitxers</translation>
+            <translation>Divisió i unió de fitxers</translation>
         </message>
         <message>
             <source>Show account</source>
-            <translation>Montre compte</translation>
+            <translation>Mostra el compte</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation>Cancel/la</translation>
+            <translation>Deixa-ho</translation>
         </message>
         <message>
             <source>Retry</source>
@@ -2386,19 +2386,19 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Drag to reorder</source>
-            <translation>Arrastar per reordenar</translation>
+            <translation>Arrossega per canviar l’ordre</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
-            <translation>No hi ha submissions en curs</translation>
+            <translation>No hi ha pujades en curs</translation>
         </message>
         <message>
             <source>Ready to download</source>
-            <translation>Preparat per descarregar</translation>
+            <translation>A punt per baixar</translation>
         </message>
         <message>
             <source>Cancel all</source>
-            <translation>Atura-ho tot</translation>
+            <translation>Abandona-ho tot</translation>
         </message>
         <message>
             <source>Back</source>
@@ -2406,18 +2406,18 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Clear finished transfers</source>
-            <translation>Neteja les finalitzades</translation>
+            <translation>Treu les transferències finalitzades</translation>
         </message>
     </context>
     <context>
         <name>SavedFilesDialog</name>
         <message>
             <source>Saved files and folders</source>
-            <translation>Arxius i carregats guardats</translation>
+            <translation>Fitxers i carpetes desats</translation>
         </message>
         <message>
             <source>Search by name or public link</source>
-            <translation>Recerca per nom o enllaç públic</translation>
+            <translation>Cerca per nom o enllaç públic</translation>
         </message>
         <message>
             <source>Close</source>
@@ -2432,15 +2432,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <name>TransferList</name>
         <message>
             <source>Remove from history</source>
-            <translation>Eliminar de la història</translation>
+            <translation>Treu de l’historial</translation>
         </message>
         <message>
             <source>Use normal priority</source>
-            <translation>Utilitzar la prioritat normal</translation>
+            <translation>Utilitza la prioritat normal</translation>
         </message>
         <message>
             <source>Prioritize download</source>
-            <translation>Prioritzar la descarga</translation>
+            <translation>Dona prioritat a la baixada</translation>
         </message>
     </context>
     <context>
@@ -2451,7 +2451,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Delete originals after splitting and other files after successful upload</source>
-            <translation>Esborra els originals després de dividir-los i la resta de fitxers un cop pujats correctament</translation>
+            <translation>Suprimeix els originals després de dividir-los i la resta de fitxers només un cop pujats correctament</translation>
         </message>
         <message>
             <source>Delete the original after splitting</source>
@@ -2463,7 +2463,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Delete each part after a successful upload</source>
-            <translation>Esborra cada part quan s’hagi pujat correctament</translation>
+            <translation>Suprimeix cada part quan s’hagi pujat correctament</translation>
         </message>
         <message>
             <source>Delete local files and folders after each successful upload</source>
@@ -2471,7 +2471,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Delete each local file after a successful upload</source>
-            <translation>Esborra cada fitxer local quan s’hagi pujat correctament</translation>
+            <translation>Suprimeix cada fitxer local quan s’hagi pujat correctament</translation>
         </message>
         <message>
             <source>Parts are saved next to the original file.</source>
@@ -2487,7 +2487,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Upload the checksum of the original file with part 1 in the same account and folder.</source>
-            <translation>Puja la suma de verificació del fitxer original amb la part 1 al mateix compte i carpeta.</translation>
+            <translation>Puja la suma de verificació de l’original amb la part 1 al mateix compte i a la mateixa carpeta.</translation>
         </message>
         <message>
             <source>Upload metadata as TXT</source>
@@ -2520,7 +2520,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Reading accounts…</source>
-            <translation>La lectura de comptes...</translation>
+            <translation>S’estan llegint els comptes…</translation>
         </message>
         <message>
             <source>The folder is incomplete, encrypted, or unreadable. No accounts were imported.</source>
@@ -2528,7 +2528,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>No new accounts found.</source>
-            <translation>No s'han trobat noves comptes.</translation>
+            <translation>No s’ha trobat cap compte nou.</translation>
         </message>
         <message>
             <source>Could not save the backup. Choose a new file name.</source>
@@ -2544,59 +2544,59 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Cached free space</source>
-            <translation>Espaci lliure amagat</translation>
+            <translation>Espai lliure segons la memòria cau</translation>
         </message>
         <message>
             <source>Excluded from automatic allocation</source>
-            <translation>Exclòs de l'allotjament automàtic</translation>
+            <translation>Exclòs de l’assignació automàtica</translation>
         </message>
         <message>
             <source>Skipped accounts</source>
-            <translation>Contes saltats</translation>
+            <translation>Comptes omesos</translation>
         </message>
         <message>
             <source>Unmatched records</source>
-            <translation>Records incomparables</translation>
+            <translation>Registres sense coincidència</translation>
         </message>
         <message>
             <source>The source changed. Select the folder again.</source>
-            <translation>La font ha canviat. Seleccioneu la carpeta de nou.</translation>
+            <translation>L’origen ha canviat. Torna a seleccionar la carpeta.</translation>
         </message>
         <message>
             <source>Could not save the accounts. Check the system credential store.</source>
-            <translation>No vaig poder guardar els comptes.</translation>
+            <translation>No s’han pogut desar els comptes. Comprova el magatzem de credencials del sistema.</translation>
         </message>
         <message>
             <source>Some saved accounts are unavailable.</source>
-            <translation>Alguns comptes guardats no estan disponibles.</translation>
+            <translation>Alguns comptes desats no estan disponibles.</translation>
         </message>
         <message>
             <source>Could not load the saved accounts.</source>
-            <translation>No vaig poder carregar els comptes salvats.</translation>
+            <translation>No s’han pogut carregar els comptes desats.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>La selecció supera la capacitat de fila de %1 arxius.</translation>
+            <translation>La selecció supera el límit de %1 fitxers de la cua.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>Aquesta descarga privada ja no està disponible.</translation>
+            <translation>Aquesta baixada privada ja no està disponible.</translation>
         </message>
         <message>
             <source>No saved data</source>
-            <translation>No s'han guardat dades</translation>
+            <translation>No hi ha dades desades</translation>
         </message>
         <message>
             <source>Searching…</source>
-            <translation>Buscant...</translation>
+            <translation>S’està cercant…</translation>
         </message>
         <message>
             <source>Some accounts could not be searched.</source>
-            <translation>Alguns comptes no es van poder buscar.</translation>
+            <translation>No s’ha pogut fer la cerca en alguns comptes.</translation>
         </message>
         <message>
             <source>Showing the first 500 results</source>
-            <translation>Mostrant els primers 500 resultats</translation>
+            <translation>Es mostren els primers 500 resultats</translation>
         </message>
         <message>
             <source>No matches</source>
@@ -2604,7 +2604,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>No vaig poder actualitzar la còpia local.</translation>
+            <translation>No s’ha pogut actualitzar la còpia local.</translation>
         </message>
     </context>
     <context>
@@ -2627,7 +2627,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Sign in required</source>
-            <translation>Cal iniciar sessió</translation>
+            <translation>Cal iniciar la sessió</translation>
         </message>
         <message>
             <source>Session expired</source>
@@ -2639,7 +2639,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Session cleared</source>
-            <translation>Sessió suprimida</translation>
+            <translation>Sessió esborrada</translation>
         </message>
         <message>
             <source>Could not clear session</source>
@@ -2658,11 +2658,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <name>mb2::desktop::AccountController</name>
         <message>
             <source>Paused</source>
-            <translation>Pausa</translation>
+            <translation>En pausa</translation>
         </message>
         <message>
             <source>Check the email, password and verification code.</source>
-            <translation>Vegeu el correu electrònic, contrasenya i codi de verificació.</translation>
+            <translation>Comprova l’adreça electrònica, la contrasenya i el codi de verificació.</translation>
         </message>
         <message>
             <source>This action is unavailable in the current session.</source>
@@ -2670,47 +2670,47 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Enter your email and password again with a verification code.</source>
-            <translation>Introdueix el teu correu electrònic i contrasenya de nou amb un codi de verificació.</translation>
+            <translation>Torna a introduir l’adreça electrònica i la contrasenya juntament amb un codi de verificació.</translation>
         </message>
         <message>
             <source>This session expired. Sign in with your password to continue.</source>
-            <translation>Aquesta sessió ha expirat, entre amb la teva contrasenya per continuar.</translation>
+            <translation>La sessió ha caducat. Inicia la sessió amb la contrasenya per continuar.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time. Try again.</source>
-            <translation>MEGA no va respondre a temps.</translation>
+            <translation>MEGA no ha respost a temps. Torna-ho a provar.</translation>
         </message>
         <message>
             <source>The account request was cancelled.</source>
-            <translation>La petició de compte va ser cancel/lada.</translation>
+            <translation>S’ha interromput la petició del compte.</translation>
         </message>
         <message>
             <source>No saved session was found for that email address.</source>
-            <translation>No s'ha trobat cap sessió guardada per a aquesta adreça de correu electrònic.</translation>
+            <translation>No s’ha trobat cap sessió desada per a aquesta adreça electrònica.</translation>
         </message>
         <message>
             <source>Unlock the system credential store and try again.</source>
-            <translation>Desbloqueja la botiga de credencials del sistema i torna a intentar-ho.</translation>
+            <translation>Desbloqueja el magatzem de credencials del sistema i torna-ho a provar.</translation>
         </message>
         <message>
             <source>The system credential store could not complete this action.</source>
-            <translation>La botiga de credencials del sistema no va poder completar aquesta acció.</translation>
+            <translation>El magatzem de credencials del sistema no ha pogut completar aquesta acció.</translation>
         </message>
         <message>
             <source>MEGA could not complete the account request.</source>
-            <translation>MEGA no va poder completar la petició de compte.</translation>
+            <translation>MEGA no ha pogut completar la petició del compte.</translation>
         </message>
         <message>
             <source>Enter your email, password and any requested verification code.</source>
-            <translation>Introdueix el teu correu electrònic, contrasenya i qualsevol codi de verificació sol/licitat.</translation>
+            <translation>Introdueix l’adreça electrònica, la contrasenya i, si se’t demana, el codi de verificació.</translation>
         </message>
         <message>
             <source>Enter the email address used to save the session.</source>
-            <translation>Introdueix l'adreça de correu electrònic utilitzada per guardar la sessió.</translation>
+            <translation>Introdueix l’adreça electrònica que vas utilitzar per desar la sessió.</translation>
         </message>
         <message>
             <source>Invalid file or folder name.</source>
-            <translation>Nombre de fitxer o carpeta invalida.</translation>
+            <translation>El nom del fitxer o de la carpeta no és vàlid.</translation>
         </message>
         <message>
             <source>This folder already contains an item with that name.</source>
@@ -2718,7 +2718,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Unknown</source>
-            <translation>Desconeguda</translation>
+            <translation>Desconegut</translation>
         </message>
         <message>
             <source>%1 free</source>
@@ -2730,15 +2730,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Used</source>
-            <translation>Utilitzats</translation>
+            <translation>Espai utilitzat</translation>
         </message>
         <message>
             <source>Files</source>
-            <translation>Arxius</translation>
+            <translation>Fitxers</translation>
         </message>
         <message>
             <source>Folders</source>
-            <translation>Carregadisses</translation>
+            <translation>Carpetes</translation>
         </message>
         <message>
             <source>Public links</source>
@@ -2746,47 +2746,47 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>Cap compte eligible</translation>
+            <translation>Cap compte compleix els requisits</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
-            <translation>Alguns arxius no es podien llegir.</translation>
+            <translation>No s’han pogut llegir alguns fitxers.</translation>
         </message>
         <message>
             <source>Preparing files…</source>
-            <translation>S'estan preparant fitxers…</translation>
+            <translation>S’estan preparant els fitxers…</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>Cap compte té suficient espai lliure.</translation>
+            <translation>Cap compte té prou espai lliure.</translation>
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Els arxius seleccionats superen el límit de fila de càrrega.</translation>
+            <translation>Els fitxers seleccionats superen el límit de la cua de pujades.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Puja / Cancel/la</translation>
+            <translation>S’ha abandonat la pujada.</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
-            <translation>Un arxiu amb aquest nom ja està a la llista de submissions.</translation>
+            <translation>Ja hi ha un fitxer amb aquest nom a la llista de pujades.</translation>
         </message>
         <message>
             <source>Uploading file…</source>
-            <translation>Carregant arxius…</translation>
+            <translation>S’està pujant el fitxer…</translation>
         </message>
         <message>
             <source>Working with MEGA…</source>
-            <translation>Treballar amb el MEGA…</translation>
+            <translation>Operació en curs a MEGA…</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Controlar l'espai disponible…</translation>
+            <translation>S’està comprovant l’espai disponible…</translation>
         </message>
         <message>
             <source>The upload completed but the link could not be created.</source>
-            <translation>El submarcament completat però el enllaç no es va poder crear.</translation>
+            <translation>La pujada ha acabat, però no s’ha pogut crear l’enllaç.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2794,71 +2794,71 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Unable to verify the available space.</source>
-            <translation>No es pot verificar l'espai disponible.</translation>
+            <translation>No s’ha pogut comprovar l’espai disponible.</translation>
         </message>
         <message>
             <source>The cloud drive and the Rubbish Bin are empty.</source>
-            <translation>La nuvola i la caixeta de residus estan buides.</translation>
+            <translation>La unitat al núvol i la paperera són buides.</translation>
         </message>
         <message>
             <source>The account contents have changed. Refresh and try again.</source>
-            <translation>El contingut del compte ha canviat.</translation>
+            <translation>El contingut del compte ha canviat. Actualitza el compte i torna-ho a provar.</translation>
         </message>
         <message>
             <source>The account could not be emptied.</source>
-            <translation>El compte no es podia deixar buit.</translation>
+            <translation>No s’ha pogut buidar el compte.</translation>
         </message>
         <message>
             <source>Moving…</source>
-            <translation>- Moviu-vos.</translation>
+            <translation>S’està movent…</translation>
         </message>
         <message>
             <source>Deleting…</source>
-            <translation>S’està eliminant…</translation>
+            <translation>S’està suprimint…</translation>
         </message>
         <message>
             <source>Copying…</source>
-            <translation>Copiació...</translation>
+            <translation>S’està copiant…</translation>
         </message>
         <message>
             <source>Deleted permanently.</source>
-            <translation>S’ha eliminat definitivament.</translation>
+            <translation>S’ha suprimit definitivament.</translation>
         </message>
         <message>
             <source>Move completed.</source>
-            <translation>Moció completat.</translation>
+            <translation>S’ha completat el trasllat.</translation>
         </message>
         <message>
             <source>Copy completed.</source>
-            <translation>Copia completada.</translation>
+            <translation>S’ha completat la còpia.</translation>
         </message>
         <message>
             <source>This item is shared, public or has previous versions.</source>
-            <translation>Aquesta entrada és compartida, pública o té versions anteriors.</translation>
+            <translation>Aquest element és compartit, és públic o té versions anteriors.</translation>
         </message>
         <message>
             <source>Could not delete all items.</source>
-            <translation>No s’han pogut eliminar tots els elements.</translation>
+            <translation>No s’han pogut suprimir tots els elements.</translation>
         </message>
         <message>
             <source>Could not complete the move. Check both folders before retrying.</source>
-            <translation>No vaig poder completar la mudança, verifiqui les dues carregades abans de tornar a intentar.</translation>
+            <translation>No s’ha pogut completar el trasllat. Comprova les dues carpetes abans de tornar-ho a provar.</translation>
         </message>
         <message>
             <source>Could not complete the copy. Check the destination before retrying.</source>
-            <translation>No vaig poder completar la còpia.</translation>
+            <translation>No s’ha pogut completar la còpia. Comprova la destinació abans de tornar-ho a provar.</translation>
         </message>
         <message>
             <source>Creating public links…</source>
-            <translation>Crear enllaços públics...</translation>
+            <translation>S’estan creant els enllaços públics…</translation>
         </message>
         <message>
             <source>Revoking public links…</source>
-            <translation>Revocar les relacions públiques...</translation>
+            <translation>S’estan revocant els enllaços públics…</translation>
         </message>
         <message>
             <source>Copying public links…</source>
-            <translation>Copiació de enllaços públics...</translation>
+            <translation>S’estan copiant els enllaços públics…</translation>
         </message>
         <message>
             <source>Reconnections</source>
@@ -2866,15 +2866,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Name changed.</source>
-            <translation>El nom ha canviat.</translation>
+            <translation>S’ha canviat el nom.</translation>
         </message>
         <message>
             <source>Folder created.</source>
-            <translation>Es va crear una carpeta.</translation>
+            <translation>S’ha creat la carpeta.</translation>
         </message>
         <message>
             <source>Public link revoked.</source>
-            <translation>L'enllaç públic va ser revocat.</translation>
+            <translation>S’ha revocat l’enllaç públic.</translation>
         </message>
         <message>
             <source>Links revoked</source>
@@ -2898,7 +2898,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>The selected item has changed. Refresh and try again.</source>
-            <translation>L'article seleccionat ha canviat.</translation>
+            <translation>L’element seleccionat ha canviat. Actualitza el compte i torna-ho a provar.</translation>
         </message>
         <message>
             <source>%1 of %2</source>
@@ -2906,39 +2906,39 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Some changes may already be visible. Refresh before trying again.</source>
-            <translation>Alguns canvis ja poden ser visibles.</translation>
+            <translation>És possible que alguns canvis ja siguin visibles. Actualitza el compte abans de tornar-ho a provar.</translation>
         </message>
         <message>
             <source>Session saved in the system credential store.</source>
-            <translation>Sessió guardada en la botiga de credencials del sistema.</translation>
+            <translation>S’ha desat la sessió al magatzem de credencials del sistema.</translation>
         </message>
         <message>
             <source>File uploaded.</source>
-            <translation>Arxiu carregat.</translation>
+            <translation>S’ha pujat el fitxer.</translation>
         </message>
         <message>
             <source>MEGA moved the uploaded file to the Rubbish Bin as %1.</source>
-            <translation>MEGA va traslladar el fitxer carregat a la caixeta de residus com %1.</translation>
+            <translation>MEGA ha mogut el fitxer pujat a la paperera amb el nom %1.</translation>
         </message>
         <message>
             <source>The uploaded file remains in this folder as %1.</source>
-            <translation>El fitxer carregat queda en aquesta carpeta com a %1.</translation>
+            <translation>El fitxer pujat continua en aquesta carpeta amb el nom %1.</translation>
         </message>
         <message>
             <source>The upload was redirected. Check the MEGA Rubbish Bin for %1 before retrying.</source>
-            <translation>MEGA / Vegeu la basura abans de tornar a intentar-ho. / %1</translation>
+            <translation>S’ha redirigit la pujada. Cerca %1 a la paperera de MEGA abans de tornar-ho a provar.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Refresh before retrying.</source>
-            <translation>MEGA no va poder confirmar la càrrega.</translation>
+            <translation>MEGA no ha pogut confirmar la pujada. Actualitza la carpeta abans de tornar-ho a provar.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Check this folder for %1 before retrying.</source>
-            <translation>MEGA no va poder confirmar la càrrega. Vegeu aquesta carpeta per %1 abans de tornar a intentar.</translation>
+            <translation>MEGA no ha pogut confirmar la pujada. Cerca %1 en aquesta carpeta abans de tornar-ho a provar.</translation>
         </message>
         <message>
             <source>A file or folder with that name already exists at the destination.</source>
-            <translation>Un fitxer o carpeta amb aquest nom ja existeix a la destinació.</translation>
+            <translation>Ja hi ha un fitxer o una carpeta amb aquest nom a la destinació.</translation>
         </message>
         <message>
             <source>The destination folder is unavailable.</source>
@@ -2946,7 +2946,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Choose a regular local file with a valid name for this folder.</source>
-            <translation>Seleccioneu un fitxer local normal amb un nom válid per a aquesta carpeta.</translation>
+            <translation>Tria un fitxer local ordinari amb un nom vàlid per a aquesta carpeta.</translation>
         </message>
         <message>
             <source>This session belongs to a different MEGA account.</source>
@@ -2954,7 +2954,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>No vaig poder actualitzar la còpia local.</translation>
+            <translation>No s’ha pogut actualitzar la còpia local.</translation>
         </message>
         <message>
             <source>The folder in MEGA has changed. Check its contents before resuming.</source>
@@ -2962,15 +2962,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>El fitxer o carpeta font ha canviat.</translation>
+            <translation>El fitxer o la carpeta d’origen ha canviat.</translation>
         </message>
         <message>
             <source>Some items may already be in the destination folder.</source>
-            <translation>Alguns elements ja poden estar en la carpeta de destinació.</translation>
+            <translation>És possible que alguns elements ja siguin a la carpeta de destinació.</translation>
         </message>
         <message>
             <source>Uploading folder…</source>
-            <translation>Pujant la carpeta…</translation>
+            <translation>S’està pujant la carpeta…</translation>
         </message>
     </context>
     <context>
@@ -2992,7 +2992,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <name>mb2::desktop::DesktopPreferences</name>
         <message>
             <source>System default</source>
-            <translation>Sistema predeterminat</translation>
+            <translation>Idioma del sistema</translation>
         </message>
     </context>
     <context>
@@ -3011,7 +3011,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Hide</source>
-            <translation>Escondeix-te</translation>
+            <translation>Amaga</translation>
         </message>
         <message>
             <source>All transfers have finished.</source>
@@ -3030,7 +3030,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <name>mb2::desktop::FileTools</name>
         <message>
             <source>Files are ready.</source>
-            <translation>Els arxius estan preparats.</translation>
+            <translation>Els fitxers ja són a punt.</translation>
         </message>
         <message>
             <source>File merged. Some source files could not be deleted.</source>
@@ -3038,15 +3038,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>File operation cancelled.</source>
-            <translation>Operació de fitxer cancel/lada.</translation>
+            <translation>S’ha interromput l’operació amb els fitxers.</translation>
         </message>
         <message>
             <source>Check the files, available space and destination.</source>
-            <translation>Vegeu els arxius, l'espai disponible i la destinació.</translation>
+            <translation>Comprova els fitxers, l’espai disponible i la destinació.</translation>
         </message>
         <message>
             <source>Missing or invalid parts.</source>
-            <translation>Partes desaparegudes o invalides.</translation>
+            <translation>Falten parts o n’hi ha que no són vàlides.</translation>
         </message>
         <message>
             <source>SHA-1 verification failed. The merged file, the parts and the .sha1 file have been kept.</source>
@@ -3054,14 +3054,14 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>A destination file already exists.</source>
-            <translation>Un fitxer de destinació ja existeix.</translation>
+            <translation>Ja existeix un dels fitxers de destinació.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Accés negat, comprova la caixa de correu i la contrasenya.</translation>
+            <translation>Accés denegat. Comprova la bústia i la contrasenya.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
@@ -3069,23 +3069,23 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>The message is too large to display.</source>
-            <translation>El missatge és massa gran per mostrar-se.</translation>
+            <translation>El missatge és massa gran per mostrar-lo.</translation>
         </message>
         <message>
             <source>Could not read the mailbox.</source>
-            <translation>No podia llegir la caixa de correu.</translation>
+            <translation>No s’ha pogut llegir la bústia.</translation>
         </message>
         <message>
             <source>The server returned an invalid response.</source>
-            <translation>El servidor va retornar una resposta invalida.</translation>
+            <translation>El servidor ha retornat una resposta que no és vàlida.</translation>
         </message>
         <message>
             <source>No subject</source>
-            <translation>Cap tema</translation>
+            <translation>Sense assumpte</translation>
         </message>
         <message>
             <source>No plain text available.</source>
-            <translation>No hi ha cap text clar disponible.</translation>
+            <translation>No hi ha cap versió en text sense format.</translation>
         </message>
     </context>
     <context>
@@ -3096,7 +3096,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>HTTPS only. File download was not tested.</source>
-            <translation>Només HTTPS. No s'ha provat la baixada del fitxer.</translation>
+            <translation>Només HTTPS. No s’ha provat la baixada del fitxer.</translation>
         </message>
         <message>
             <source>Remote list</source>
@@ -3104,7 +3104,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source> / Refresh to load remote lists</source>
-            <translation> / Actualitzar per carregar listes remotes</translation>
+            <translation> / Prem «Actualitza els servidors intermediaris» per carregar les llistes remotes</translation>
         </message>
         <message>
             <source>Unavailable lists: %1. The last valid entries were kept.</source>
@@ -3112,19 +3112,19 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Proxy lists updated.</source>
-            <translation>Les llistes de proxy actualitzades.</translation>
+            <translation>S’han actualitzat les llistes de servidors intermediaris.</translation>
         </message>
         <message>
             <source>Could not update the proxy lists.</source>
-            <translation>No vaig poder actualitzar les llistes de delegats.</translation>
+            <translation>No s’han pogut actualitzar les llistes de servidors intermediaris.</translation>
         </message>
         <message>
             <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 fonts / %2 afegits / %3 saltats</translation>
+            <translation>Fonts: %1 / Afegits: %2 / Omesos: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
-            <translation>Esperant la recuperació de la bóveda</translation>
+            <translation>A l’espera que es recuperi el magatzem de credencials</translation>
         </message>
         <message>
             <source>Unverified</source>
@@ -3132,15 +3132,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Active requests</source>
-            <translation>Pediments actius</translation>
+            <translation>Peticions actives</translation>
         </message>
         <message>
             <source>Successful requests</source>
-            <translation>Solicitaments satisfets</translation>
+            <translation>Peticions correctes</translation>
         </message>
         <message>
             <source>Proxy errors</source>
-            <translation>Errors de proxy</translation>
+            <translation>Errors del servidor intermediari</translation>
         </message>
         <message>
             <source>Service errors</source>
@@ -3152,55 +3152,55 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>No authentication</source>
-            <translation>No hi ha autenticació</translation>
+            <translation>Sense autenticació</translation>
         </message>
         <message>
             <source>Credential saved</source>
-            <translation>Credencial guardat</translation>
+            <translation>Credencial desada</translation>
         </message>
         <message>
             <source>No working proxies to export.</source>
-            <translation>No hi ha proxies de treball per exportar.</translation>
+            <translation>No hi ha servidors intermediaris operatius per exportar.</translation>
         </message>
         <message>
             <source>Could not save the proxy list.</source>
-            <translation>No vaig poder guardar la llista de delegats.</translation>
+            <translation>No s’ha pogut desar la llista de servidors intermediaris.</translation>
         </message>
         <message>
             <source>Proxy list exported.</source>
-            <translation>Lista de proxy exportada.</translation>
+            <translation>S’ha exportat la llista de servidors intermediaris.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this proxy catalog open.</source>
-            <translation>Una altra finestra del MegaBasterd2 té obert aquest catàleg de proxy.</translation>
+            <translation>Una altra finestra de MegaBasterd2 té obert aquest catàleg de servidors intermediaris.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>El catàleg del proxy no va poder ser bloquejat.</translation>
+            <translation>No s’ha pogut bloquejar el catàleg de servidors intermediaris.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
-            <translation>No es va poder obrir el catàleg del proxy.</translation>
+            <translation>No s’ha pogut obrir el catàleg de servidors intermediaris.</translation>
         </message>
         <message>
             <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 guardats / %2 saltats / %3 credencials no disponibles</translation>
+            <translation>Desats: %1 / Omesos: %2 / Credencials no disponibles: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
-            <translation>La llista seleccionada supera els límits d'importació.</translation>
+            <translation>La llista seleccionada supera els límits d’importació.</translation>
         </message>
         <message>
             <source>The selected proxy list could not be imported.</source>
-            <translation>La llista de proxy seleccionada no es va poder importar.</translation>
+            <translation>No s’ha pogut importar la llista de servidors intermediaris seleccionada.</translation>
         </message>
         <message>
             <source>Proxy removed. Its credential will be removed when the vault is available.</source>
-            <translation>La seva acreditació es retirarà quan la bóveda estigui disponible.</translation>
+            <translation>S’ha tret el servidor intermediari. Se n’esborrarà la credencial quan el magatzem de credencials estigui disponible.</translation>
         </message>
         <message>
             <source>The proxy could not be removed.</source>
-            <translation>No s'ha pogut eliminar el proxy.</translation>
+            <translation>No s’ha pogut treure el servidor intermediari.</translation>
         </message>
     </context>
     <context>
@@ -3211,46 +3211,46 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Could not read links at positions %1.</source>
-            <translation>No podia llegir enllaços a les posicions %1.</translation>
+            <translation>No s’han pogut llegir els enllaços de les posicions %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
-            <translation>Tantes enllaços, divideix la llista en lots més petits.</translation>
+            <translation>Hi ha massa enllaços. Divideix la llista en lots més petits.</translation>
         </message>
         <message>
             <source>This folder contains no files.</source>
-            <translation>Aquesta carpeta no conté arxius.</translation>
+            <translation>Aquesta carpeta no conté fitxers.</translation>
         </message>
         <message>
             <source>Enter a complete MEGA folder link.</source>
-            <translation>Introdueix un enllaç complet a la carpeta MEGA.</translation>
+            <translation>Introdueix l’enllaç complet d’una carpeta de MEGA.</translation>
         </message>
         <message>
             <source>Open the MEGA folder again to continue.</source>
-            <translation>Abrir la carpeta MEGA de nou per continuar.</translation>
+            <translation>Torna a obrir la carpeta de MEGA per continuar.</translation>
         </message>
         <message>
             <source>The requested item is unavailable in this folder.</source>
-            <translation>L'article sol/licitat no està disponible en aquesta carpeta.</translation>
+            <translation>L’element demanat no està disponible en aquesta carpeta.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time.</source>
-            <translation>MEGA no va respondre a temps.</translation>
+            <translation>MEGA no ha respost a temps.</translation>
         </message>
         <message>
             <source>The folder request was cancelled.</source>
-            <translation>La sol/licitud de carpeta va ser cancel/lada.</translation>
+            <translation>S’ha interromput la petició de la carpeta.</translation>
         </message>
         <message>
             <source>MEGA could not open or list this folder.</source>
-            <translation>MEGA no va poder obrir o enumerar aquesta carpeta.</translation>
+            <translation>MEGA no ha pogut obrir aquesta carpeta o llegir-ne el contingut.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::TransferController</name>
         <message>
             <source>Download completed</source>
-            <translation>Descàrrega completada</translation>
+            <translation>Baixada completada</translation>
         </message>
         <message>
             <source>Upload completed</source>
@@ -3258,15 +3258,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Download cancelled</source>
-            <translation>Baixada interrompuda</translation>
+            <translation>Baixada abandonada</translation>
         </message>
         <message>
             <source>Upload cancelled</source>
-            <translation>Pujada interrompuda</translation>
+            <translation>Pujada abandonada</translation>
         </message>
         <message>
             <source>Download failed</source>
-            <translation>Error de descàrrega</translation>
+            <translation>Error de baixada</translation>
         </message>
         <message>
             <source>Upload failed</source>
@@ -3274,23 +3274,23 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Original link copied.</source>
-            <translation>El enllaç original copiat.</translation>
+            <translation>S’ha copiat l’enllaç original.</translation>
         </message>
         <message>
             <source>The original link is unavailable.</source>
-            <translation>El enllaç original no està disponible.</translation>
+            <translation>L’enllaç original no està disponible.</translation>
         </message>
         <message>
             <source>Choose a writable download folder in Settings.</source>
-            <translation>Seleccioneu una carpeta de descarregar escritible en Configuracions.</translation>
+            <translation>A Configuració, tria una carpeta de baixades amb permís d’escriptura.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>La selecció supera la capacitat de fila de %1 arxius.</translation>
+            <translation>La selecció supera el límit de %1 fitxers de la cua.</translation>
         </message>
         <message>
             <source>Choose a local destination folder.</source>
-            <translation>Seleccioneu una carpeta de destinació local.</translation>
+            <translation>Tria una carpeta de destinació local.</translation>
         </message>
         <message>
             <source>List updated. Cleanup will resume the next time you start the app.</source>
@@ -3298,23 +3298,23 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>The list was cleared only for this session.</source>
-            <translation>La llista es va eliminar només per a aquesta sessió.</translation>
+            <translation>La llista només s’ha buidat per a aquesta sessió.</translation>
         </message>
         <message>
             <source>Enter a complete HTTPS link for MEGA or MegaCrypter.</source>
-            <translation>Introdueix un enllaç complet HTTPS per MEGA o MegaCrypter.</translation>
+            <translation>Introdueix un enllaç HTTPS complet de MEGA o MegaCrypter.</translation>
         </message>
         <message>
             <source>Incorrect MegaCrypter password.</source>
-            <translation>Password incorrecte MegaCrypter.</translation>
+            <translation>La contrasenya de MegaCrypter és incorrecta.</translation>
         </message>
         <message>
             <source>This MegaCrypter link requires a password.</source>
-            <translation>Aquest enllaç MegaCrypter requereix una contrasenya.</translation>
+            <translation>Aquest enllaç de MegaCrypter requereix una contrasenya.</translation>
         </message>
         <message>
             <source>MegaCrypter connection failed.</source>
-            <translation>La connexió MegaCrypter ha fallat.</translation>
+            <translation>Ha fallat la connexió amb MegaCrypter.</translation>
         </message>
         <message>
             <source>Quota reached. Retry at %1.</source>
@@ -3322,7 +3322,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Direct MEGA download quota reached. Retry at %1.</source>
-            <translation>Quota de descàrrega directa de MEGA esgotada. Nou intent a les %1.</translation>
+            <translation>Quota de baixada directa de MEGA esgotada. Nou intent a les %1.</translation>
         </message>
         <message>
             <source>Too many requests. Retry at %1.</source>
@@ -3330,35 +3330,35 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Transfer quota reached. Retry later.</source>
-            <translation>La quota de transferència ha arribat.</translation>
+            <translation>S’ha esgotat la quota de transferència. Torna-ho a provar més tard.</translation>
         </message>
         <message>
             <source>MegaCrypter error %1</source>
-            <translation>MegaCrypter Error %1</translation>
+            <translation>Error %1 de MegaCrypter</translation>
         </message>
         <message>
             <source>Invalid MegaCrypter response.</source>
-            <translation>Resposta invalida MegaCrypter.</translation>
+            <translation>La resposta de MegaCrypter no és vàlida.</translation>
         </message>
         <message>
             <source>The file failed MEGA integrity verification.</source>
-            <translation>El fitxer va fallar en la verificació d'integritat del MEGA.</translation>
+            <translation>El fitxer no ha superat la verificació d’integritat de MEGA.</translation>
         </message>
         <message>
             <source>The file could not be written.</source>
-            <translation>El fitxer no va poder ser escrit.</translation>
+            <translation>No s’ha pogut escriure el fitxer.</translation>
         </message>
         <message>
             <source>The new order applies only to this session.</source>
-            <translation>La nova ordre s'aplica només a aquesta sessió.</translation>
+            <translation>El nou ordre només s’aplica a aquesta sessió.</translation>
         </message>
         <message>
             <source>Paused</source>
-            <translation>Pausa</translation>
+            <translation>En pausa</translation>
         </message>
         <message>
             <source>Complete</source>
-            <translation>Complet</translation>
+            <translation>Completada</translation>
         </message>
         <message>
             <source>Failed</source>
@@ -3366,7 +3366,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Cancelled</source>
-            <translation>Cancel/la</translation>
+            <translation>Abandonada</translation>
         </message>
         <message>
             <source>%1 / %2</source>
@@ -3374,7 +3374,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Held</source>
-            <translation>Enserts</translation>
+            <translation>Retinguda</translation>
         </message>
         <message>
             <source>Frozen</source>
@@ -3386,11 +3386,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Private download</source>
-            <translation>Descarga privada</translation>
+            <translation>Baixada privada</translation>
         </message>
         <message>
             <source>Choose an absolute local file path for the download.</source>
-            <translation>Seleccioneu un camí de fitxer local absolut per a la descarga.</translation>
+            <translation>Tria un camí absolut per al fitxer local de la baixada.</translation>
         </message>
         <message>
             <source>A transfer already uses that save location.</source>
@@ -3398,23 +3398,23 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Import an eligible authorized proxy before requesting SmartProxy.</source>
-            <translation>Importar un proxy autoritzat elegible abans de sol/licitar el SmartProxy.</translation>
+            <translation>Importa un servidor intermediari autoritzat i compatible abans de demanar SmartProxy.</translation>
         </message>
         <message>
             <source>Could not read the saved private download.</source>
-            <translation>No vaig poder llegir la descarga privada guardada.</translation>
+            <translation>No s’ha pogut llegir la baixada privada desada.</translation>
         </message>
         <message>
             <source>The queue settings for this download could not be saved.</source>
-            <translation>Les configuracions de fila per a aquesta descarga no es van poder guardar.</translation>
+            <translation>No s’ha pogut desar la configuració de la cua d’aquesta baixada.</translation>
         </message>
         <message>
             <source>Stopping the active transfer before closing…</source>
-            <translation>Aturar la transferència activa abans de tancar…</translation>
+            <translation>S’està aturant la transferència en curs abans de tancar…</translation>
         </message>
         <message>
             <source>Queued</source>
-            <translation>En fila</translation>
+            <translation>A la cua</translation>
         </message>
         <message>
             <source>Waiting for retry</source>
@@ -3422,39 +3422,39 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Running</source>
-            <translation>Correr</translation>
+            <translation>En curs</translation>
         </message>
         <message>
             <source>Stopping…</source>
-            <translation>Parar…</translation>
+            <translation>S’està aturant…</translation>
         </message>
         <message>
             <source>This download requires an authorized SmartProxy route.</source>
-            <translation>Aquesta descarga requereix una ruta autoritzada SmartProxy.</translation>
+            <translation>Aquesta baixada requereix una ruta autoritzada de SmartProxy.</translation>
         </message>
         <message>
             <source>The saved link is missing from the credential vault.</source>
-            <translation>L'enllaç guardat falta a la bóveda de credencials.</translation>
+            <translation>No s’ha trobat l’enllaç desat al magatzem de credencials.</translation>
         </message>
         <message>
             <source>The credential vault could not return this link.</source>
-            <translation>La bóveda de credencial no va poder retornar aquest enllaç.</translation>
+            <translation>El magatzem de credencials no ha pogut retornar aquest enllaç.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>Aquesta descarga privada ja no està disponible.</translation>
+            <translation>Aquesta baixada privada ja no està disponible.</translation>
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
-            <translation>Refrescar %1 en MegaDoctor per continuar.</translation>
+            <translation>Actualitza %1 a MegaDoctor per continuar.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>El fitxer o carpeta font ha canviat.</translation>
+            <translation>El fitxer o la carpeta d’origen ha canviat.</translation>
         </message>
         <message>
             <source>Invalid public file link.</source>
-            <translation>Enllaç de fitxer públic invalide.</translation>
+            <translation>L’enllaç públic del fitxer no és vàlid.</translation>
         </message>
         <message>
             <source>The transfer timed out.</source>
@@ -3466,11 +3466,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>The destination already exists or could not be used safely.</source>
-            <translation>La destinació ja existeix o no pot ser utilitzada de forma segura.</translation>
+            <translation>La destinació ja existeix o no s’ha pogut utilitzar de manera segura.</translation>
         </message>
         <message>
             <source>Could not save the retry. The original download is still available.</source>
-            <translation>No s’ha pogut desar el nou intent. La descàrrega original continua disponible.</translation>
+            <translation>No s’ha pogut desar el nou intent. La baixada original continua disponible.</translation>
         </message>
         <message>
             <source>Temporary folder unavailable. Check %1 and retry.</source>
@@ -3478,27 +3478,27 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>No eligible SmartProxy route or proxy credential is available.</source>
-            <translation>No hi ha cap acreditament per ruta o proxy admissible SmartProxy.</translation>
+            <translation>No hi ha cap ruta compatible de SmartProxy o no es disposa de les credencials del servidor intermediari.</translation>
         </message>
         <message>
             <source>MEGA error %1</source>
-            <translation>MEGA Error %1</translation>
+            <translation>Error %1 de MEGA</translation>
         </message>
         <message>
             <source>The transfer could not be started or saved.</source>
-            <translation>La transferència no es va poder iniciar ni guardar.</translation>
+            <translation>No s’ha pogut iniciar o desar la transferència.</translation>
         </message>
         <message>
             <source>Transfer history could not be opened.</source>
-            <translation>No s'ha pogut obrir l'historial de transferències.</translation>
+            <translation>No s’ha pogut obrir l’historial de transferències.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
-            <translation>Una altra finestra MegaBasterd2 té aquesta fila de transferències oberta.</translation>
+            <translation>Una altra finestra de MegaBasterd2 té oberta aquesta cua de transferències.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
-            <translation>No s'han pogut recuperar les dades per tornar-ho a provar.</translation>
+            <translation>No s’han pogut recuperar les dades per tornar-ho a provar.</translation>
         </message>
         <message>
             <source>No links available</source>
@@ -3506,58 +3506,58 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Some links could not be copied.</source>
-            <translation>Alguns enllaços no es van poder copiar.</translation>
+            <translation>No s’han pogut copiar alguns enllaços.</translation>
         </message>
         <message>
             <source>Download links copied.</source>
-            <translation>Descargar enllaços copiats.</translation>
+            <translation>S’han copiat els enllaços de baixada.</translation>
         </message>
         <message>
             <source>Some recent transfers could not be saved to history.</source>
-            <translation>Algunes transferències recents no s'han pogut guardar a la història.</translation>
+            <translation>No s’han pogut desar algunes transferències recents a l’historial.</translation>
         </message>
         <message>
             <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
-            <translation>No s’ha desat l’origen. Després de reiniciar, afegeix el mateix fitxer amb la mateixa destinació i carpeta temporal per recuperar els blocs verificats.</translation>
+            <translation>No s’ha pogut desar l’origen. Després de reiniciar, afegeix el mateix fitxer amb la mateixa destinació i la mateixa carpeta temporal per recuperar els blocs verificats.</translation>
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
-            <translation>No s’ha desat el progrés. Comprova l’emmagatzematge local i torna-ho a provar.</translation>
+            <translation>No s’ha pogut desar el progrés de la baixada. Comprova l’emmagatzematge local i torna-ho a provar.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
         <message>
             <source>Preparing files…</source>
-            <translation>S'estan preparant fitxers…</translation>
+            <translation>S’estan preparant els fitxers…</translation>
         </message>
         <message>
             <source>Files</source>
-            <translation>Arxius</translation>
+            <translation>Fitxers</translation>
         </message>
         <message>
             <source>Folders</source>
-            <translation>Carregadisses</translation>
+            <translation>Carpetes</translation>
         </message>
         <message>
             <source>Total size</source>
-            <translation>Dimensió total</translation>
+            <translation>Mida total</translation>
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Els arxius seleccionats superen el límit de fila de càrrega.</translation>
+            <translation>Els fitxers seleccionats superen el límit de la cua de pujades.</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
-            <translation>Cap compte eligible</translation>
+            <translation>Cap compte compleix els requisits</translation>
         </message>
         <message>
             <source>Some files could not be read.</source>
-            <translation>Alguns arxius no es podien llegir.</translation>
+            <translation>No s’han pogut llegir alguns fitxers.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Puja / Cancel/la</translation>
+            <translation>S’ha abandonat la pujada.</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
@@ -3565,31 +3565,31 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>Cap compte té suficient espai lliure.</translation>
+            <translation>Cap compte té prou espai lliure.</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Controlar l'espai disponible…</translation>
+            <translation>S’està comprovant l’espai disponible…</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
-            <translation>Un arxiu amb aquest nom ja està a la llista de submissions.</translation>
+            <translation>Ja hi ha un fitxer amb aquest nom a la llista de pujades.</translation>
         </message>
         <message>
             <source>The upload list could not be restored. Your saved data has been preserved.</source>
-            <translation>La llista de càrrega no es va poder restaurar. Les seves dades guardades s'han conservat.</translation>
+            <translation>No s’ha pogut restaurar la llista de pujades. S’han conservat les dades desades.</translation>
         </message>
         <message>
             <source>Changes to the upload list could not be saved.</source>
-            <translation>Els canvis a la llista de submissions no es van poder guardar.</translation>
+            <translation>No s’han pogut desar els canvis a la llista de pujades.</translation>
         </message>
         <message>
             <source>Waiting to upload</source>
-            <translation>Esperant per subir</translation>
+            <translation>Pendent de pujada</translation>
         </message>
         <message>
             <source>Could not read the MEGA links.</source>
-            <translation>No s'han pogut llegir els enllaços de MEGA.</translation>
+            <translation>No s’han pogut llegir els enllaços de MEGA.</translation>
         </message>
     </context>
     <context>
@@ -3603,94 +3603,94 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Idioma / Sistema predeterminat</translation>
+            <translation>Canvia l’idioma de la interfície sense aturar les transferències.</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Sistema / Llum / Escura</translation>
+            <translation>Utilitza el tema del sistema o tria el mode clar o fosc.</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Mostra icones en la bandeja del sistema / Transferències</translation>
+            <translation>En tancar la finestra, l’aplicació es queda a la safata del sistema i les transferències continuen en segon pla.</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Mostra una confirmació en copiar / Copiat al porta-retalls</translation>
+            <translation>Mostra un avís breu en copiar un element al porta-retalls.</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
-            <translation>Avisa a la safata del sistema quan acabin les transferències</translation>
+            <translation>Mostra una notificació a l’escriptori quan acabin les transferències de la cua.</translation>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Tanca l’aplicació quan totes les transferències acaben bé. Si alguna falla, queda oberta.</translation>
+            <translation>Tanca l’aplicació quan totes les transferències acabin correctament. Si alguna falla, l’aplicació es manté oberta.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Carpeta temporal per a les descàrregues noves / Seleccioneu una carpeta local escritible.</translation>
+            <translation>Desa aquí les baixades incompletes. Tria un disc local amb prou espai lliure.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
-            <translation>Afegeix carpetes senceres sense demanar-me que triï els fitxers</translation>
+            <translation>Afegeix a la cua tots els fitxers de l’enllaç de carpeta sense obrir el diàleg de selecció.</translation>
         </message>
         <message>
             <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
-            <translation>Torna a carregar sempre les carpetes des de MEGA</translation>
+            <translation>Demana a MEGA una llista de fitxers actualitzada en lloc de fer servir la còpia desada.</translation>
         </message>
         <message>
             <source>Join numbered parts once the complete set has downloaded.</source>
-            <translation>Uneix automàticament les parts descarregades</translation>
+            <translation>Uneix les parts numerades quan s’hagin baixat totes.</translation>
         </message>
         <message>
             <source>Keep the merged file and remove its parts only after verification succeeds.</source>
-            <translation>Suprimeix les parts descarregades després de verificar-les correctament</translation>
+            <translation>Conserva el fitxer unit i suprimeix les parts només si el fitxer supera la verificació.</translation>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Conserva les dades parcials per poder reprendre una baixada interrompuda.</translation>
+            <translation>Conserva les dades parcials per poder reprendre una baixada abandonada.</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Detectar enllaços en el tablil / Insertar enllaços</translation>
+            <translation>Cerca enllaços de baixada compatibles al text copiat.</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
-            <translation>Crea miniatures d’imatges i vídeos en pujar-los</translation>
+            <translation>Crea previsualitzacions de les fotos i els vídeos compatibles durant la pujada.</translation>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Puja les metadades en TXT / Metadades del vídeo</translation>
+            <translation>Afegeix a la pujada un fitxer de text amb les metadades del contingut multimèdia.</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
-            <translation>Abilitar SmartProxy</translation>
+            <translation>Aplica per defecte les regles de SmartProxy configurades a les baixades noves.</translation>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Utilitza primer la quota directa de MEGA / SmartProxy</translation>
+            <translation>Utilitza primer la quota directa de MEGA abans de passar a SmartProxy.</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
-            <translation>Triar a l’atzar entre servidors intermediaris amb la mateixa prioritat</translation>
+            <translation>Tria a l’atzar entre els servidors intermediaris que tinguin la mateixa puntuació.</translation>
         </message>
         <message>
             <source>Choose a new route after each block downloads successfully.</source>
-            <translation>Rotar després de cada bloc exitós</translation>
+            <translation>Tria una ruta nova cada vegada que es baixi un bloc correctament.</translation>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Actualitza / SmartProxy</translation>
+            <translation>Torna a carregar ara les fonts desades de SmartProxy.</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
-            <translation>Registra esdeveniments de diagnòstic. La vista en directe conserva les últimes %1 línies.</translation>
+            <translation>Registra esdeveniments de diagnòstic per resoldre problemes. La vista en directe conserva les últimes %1 línies.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::Streaming</name>
         <message>
             <source>No MEGA or MegaCrypter file links found.</source>
-            <translation>No s’ha trobat cap enllaç de MEGA o MegaCrypter.</translation>
+            <translation>No s’ha trobat cap enllaç a fitxers de MEGA o MegaCrypter.</translation>
         </message>
         <message>
             <source>Check the links and port.</source>
@@ -3706,7 +3706,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Cannot open file link %1.</source>
-            <translation>No es pot obrir l’enllaç %1.</translation>
+            <translation>No es pot obrir l’enllaç al fitxer %1.</translation>
         </message>
         <message>
             <source>Check the names and numbering of the parts.</source>
@@ -3718,14 +3718,14 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
-            <translation>Error de lectura. Torna a obrir l’enllaç.</translation>
+            <translation>Error de lectura durant la reproducció en continu. Torna a obrir l’enllaç per provar-ho de nou.</translation>
         </message>
     </context>
     <context>
         <name>QObject</name>
         <message>
             <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
-            <translation>No puc carregar les credencials de proxy. Desbloqueja la botiga de credencials del sistema i torna a intentar-ho.</translation>
+            <translation>No s’han pogut carregar les credencials del servidor intermediari. Desbloqueja el magatzem de credencials del sistema i torna-ho a provar.</translation>
         </message>
     </context>
 </TS>

@@ -17,7 +17,7 @@
         </message>
         <message>
             <source>Downloading %1%</source>
-            <translation>Đang tải %1%</translation>
+            <translation>Đang tải xuống %1%</translation>
         </message>
         <message>
             <source>Verifying startup…</source>
@@ -29,7 +29,7 @@
         </message>
         <message>
             <source>Finish pending tasks before restarting.</source>
-            <translation>Hoàn tất công việc trước khi khởi động lại.</translation>
+            <translation>Hoàn tất các tác vụ đang chờ trước khi khởi động lại.</translation>
         </message>
         <message>
             <source>Update failed. Try again or visit GitHub Releases.</source>
@@ -111,7 +111,7 @@
         </message>
         <message>
             <source>Only expired MEGA sessions on this device will be cleared. Accounts, passwords and cached files will be kept.</source>
-            <translation>Chỉ các phiên MEGA đã hết hạn trên thiết bị này sẽ bị xóa. Tài khoản, mật khẩu và bộ nhớ đệm sẽ được giữ lại.</translation>
+            <translation>Chỉ xóa các phiên MEGA đã hết hạn trên thiết bị này. Tài khoản, mật khẩu và các tệp trong bộ nhớ đệm sẽ được giữ lại.</translation>
         </message>
         <message>
             <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
@@ -149,11 +149,11 @@
         <name>AccountList</name>
         <message>
             <source>Remove selected accounts from this device?</source>
-            <translation>Xóa các tài khoản được chọn từ thiết bị này?</translation>
+            <translation>Xóa các tài khoản đã chọn khỏi thiết bị này?</translation>
         </message>
         <message>
             <source>Saved passwords for these accounts will also be removed. Files in MEGA will be kept.</source>
-            <translation>Mật khẩu đã lưu cũng sẽ bị xóa. Các tệp trên MEGA sẽ được giữ lại.</translation>
+            <translation>Mật khẩu đã lưu của các tài khoản này cũng sẽ bị xóa. Các tệp trên MEGA sẽ được giữ lại.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -161,7 +161,7 @@
         </message>
         <message>
             <source>Remove</source>
-            <translation>Xoá</translation>
+            <translation>Xóa</translation>
         </message>
         <message>
             <source>Search accounts</source>
@@ -181,7 +181,7 @@
         </message>
         <message>
             <source>Free space in selection</source>
-            <translation>Trống trong mục đã chọn</translation>
+            <translation>Dung lượng trống của các tài khoản đã chọn</translation>
         </message>
         <message>
             <source>Select accounts for bulk actions. Click an email address to view the files in that account.</source>
@@ -189,15 +189,15 @@
         </message>
         <message>
             <source>Sort by free space</source>
-            <translation>Xếp theo chỗ trống</translation>
+            <translation>Sắp xếp theo dung lượng trống</translation>
         </message>
         <message>
             <source>Include in automatic allocation</source>
-            <translation>Bao gồm trong phân bổ tự động</translation>
+            <translation>Đưa vào danh sách phân bổ tự động</translation>
         </message>
         <message>
             <source>Exclude from automatic allocation</source>
-            <translation>Không được phân bổ tự động</translation>
+            <translation>Loại khỏi danh sách phân bổ tự động</translation>
         </message>
         <message>
             <source>Copy email addresses</source>
@@ -205,15 +205,15 @@
         </message>
         <message>
             <source>Remove selected</source>
-            <translation>Xóa chọn</translation>
+            <translation>Xóa tài khoản đã chọn</translation>
         </message>
         <message>
             <source>Free space</source>
-            <translation>Không gian trống</translation>
+            <translation>Dung lượng trống</translation>
         </message>
         <message>
             <source>Sort by email</source>
-            <translation>Định dạng theo email</translation>
+            <translation>Sắp xếp theo email</translation>
         </message>
         <message>
             <source>Connection</source>
@@ -221,7 +221,7 @@
         </message>
         <message>
             <source>Cached</source>
-            <translation>Bộ nhớ đệm</translation>
+            <translation>Đã lưu vào bộ nhớ đệm</translation>
         </message>
         <message>
             <source>Showing saved data. File actions connect to MEGA and check the selection first.</source>
@@ -229,7 +229,7 @@
         </message>
         <message>
             <source>Used space</source>
-            <translation>Không gian được sử dụng</translation>
+            <translation>Dung lượng đã dùng</translation>
         </message>
         <message>
             <source>No accounts yet</source>
@@ -237,11 +237,11 @@
         </message>
         <message>
             <source>Show password</source>
-            <translation>hiển thị mật khẩu</translation>
+            <translation>Hiện mật khẩu</translation>
         </message>
         <message>
             <source>Busy</source>
-            <translation>Trộn lắm</translation>
+            <translation>Đang bận</translation>
         </message>
         <message>
             <source>Signed in</source>
@@ -257,11 +257,11 @@
         </message>
         <message>
             <source>Hide password</source>
-            <translation>ẩn mật khẩu</translation>
+            <translation>Ẩn mật khẩu</translation>
         </message>
         <message>
             <source>Total free space</source>
-            <translation>Tổng không gian trống</translation>
+            <translation>Tổng dung lượng trống</translation>
         </message>
     </context>
     <context>
@@ -276,31 +276,31 @@
         </message>
         <message>
             <source>Choose files to upload</source>
-            <translation>Tải tệp lên</translation>
+            <translation>Chọn tệp để tải lên</translation>
         </message>
         <message>
             <source>Copy public links</source>
-            <translation>Sao chép các liên kết công cộng</translation>
+            <translation>Sao chép các liên kết công khai</translation>
         </message>
         <message>
             <source>Copy public link</source>
-            <translation>Tải lại liên kết công cộng</translation>
+            <translation>Sao chép liên kết công khai</translation>
         </message>
         <message>
             <source>Create public links</source>
-            <translation>Tạo liên kết công cộng</translation>
+            <translation>Tạo các liên kết công khai</translation>
         </message>
         <message>
             <source>Create public link</source>
-            <translation>Tạo liên kết công cộng</translation>
+            <translation>Tạo liên kết công khai</translation>
         </message>
         <message>
             <source>Revoke public links</source>
-            <translation>Tháo gỡ các liên kết công cộng</translation>
+            <translation>Thu hồi các liên kết công khai</translation>
         </message>
         <message>
             <source>Revoke public link</source>
-            <translation>Tháo lại liên kết công cộng</translation>
+            <translation>Thu hồi liên kết công khai</translation>
         </message>
         <message>
             <source>Select visible items</source>
@@ -312,15 +312,15 @@
         </message>
         <message>
             <source>Rename</source>
-            <translation>Thay đổi tên</translation>
+            <translation>Đổi tên</translation>
         </message>
         <message>
             <source>Copy name</source>
-            <translation>Tên sao chép</translation>
+            <translation>Sao chép tên</translation>
         </message>
         <message>
             <source>Copy path</source>
-            <translation>Hướng dẫn sao chép</translation>
+            <translation>Sao chép đường dẫn</translation>
         </message>
         <message>
             <source>Create folder</source>
@@ -340,15 +340,15 @@
         </message>
         <message>
             <source>Remove this account from the list?</source>
-            <translation>Tránh tài khoản này khỏi danh sách?</translation>
+            <translation>Xóa tài khoản này khỏi danh sách?</translation>
         </message>
         <message>
             <source>Remove</source>
-            <translation>Xoá</translation>
+            <translation>Xóa</translation>
         </message>
         <message>
             <source>Upload folder</source>
-            <translation>tải lên thư mục</translation>
+            <translation>Tải thư mục lên</translation>
         </message>
         <message>
             <source>Import MEGA links</source>
@@ -364,11 +364,11 @@
         </message>
         <message>
             <source>Edit</source>
-            <translation>Đổi chỉnh</translation>
+            <translation>Chỉnh sửa</translation>
         </message>
         <message>
             <source>%1 files</source>
-            <translation>%1 tập tin</translation>
+            <translation>%1 tệp</translation>
         </message>
         <message>
             <source>Automatic allocation</source>
@@ -376,15 +376,15 @@
         </message>
         <message>
             <source>Part size (MiB)</source>
-            <translation>Kích thước phần (MiB)</translation>
+            <translation>Kích thước mỗi phần (MiB)</translation>
         </message>
         <message>
             <source>Create public links after upload</source>
-            <translation>Tạo liên kết công cộng sau khi tải lên</translation>
+            <translation>Tạo liên kết công khai sau khi tải lên</translation>
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Bất cứ ai có liên kết có thể truy cập vào tệp hoặc thư mục tương ứng.</translation>
+            <translation>Bất kỳ ai có liên kết đều có thể truy cập tệp hoặc thư mục tương ứng.</translation>
         </message>
         <message>
             <source>Saved on this device</source>
@@ -392,7 +392,7 @@
         </message>
         <message>
             <source>This session only</source>
-            <translation>Trò chơi này chỉ</translation>
+            <translation>Chỉ trong phiên này</translation>
         </message>
         <message>
             <source>Email address</source>
@@ -412,11 +412,11 @@
         </message>
         <message>
             <source>Restore saved session</source>
-            <translation>Khôi phục phiên</translation>
+            <translation>Khôi phục phiên đã lưu</translation>
         </message>
         <message>
             <source>Remove account from this device</source>
-            <translation>Xóa tài khoản từ thiết bị này</translation>
+            <translation>Xóa tài khoản khỏi thiết bị này</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -432,7 +432,7 @@
         </message>
         <message>
             <source>Up</source>
-            <translation>LÊN</translation>
+            <translation>Lên một cấp</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -452,15 +452,15 @@
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Thả các tập tin và thư mục ở đây.</translation>
+            <translation>Thả tệp và thư mục vào đây.</translation>
         </message>
         <message>
             <source>Destination</source>
-            <translation>Điểm đến</translation>
+            <translation>Nơi lưu</translation>
         </message>
         <message>
             <source>Automatically selects an account with enough free space for each upload.</source>
-            <translation>Chọn tài khoản có đủ dung lượng cho mỗi lần tải lên.</translation>
+            <translation>Tự động chọn tài khoản có đủ dung lượng cho từng lượt tải lên.</translation>
         </message>
         <message>
             <source>Select an account</source>
@@ -472,11 +472,11 @@
         </message>
         <message>
             <source>The first account with enough space will be used.</source>
-            <translation>Tài khoản đầu tiên có đủ không gian sẽ được sử dụng.</translation>
+            <translation>Sử dụng tài khoản đầu tiên có đủ dung lượng trống.</translation>
         </message>
         <message>
             <source>Remote folder (optional)</source>
-            <translation>Thư mục đích (không bắt buộc)</translation>
+            <translation>Thư mục trên đám mây (không bắt buộc)</translation>
         </message>
         <message>
             <source>Batch folder (optional)</source>
@@ -492,19 +492,19 @@
         </message>
         <message>
             <source>Split folder</source>
-            <translation>Dữ liệu chia</translation>
+            <translation>Chia thư mục</translation>
         </message>
         <message>
             <source>Create a separate transfer for each top-level file and folder.</source>
-            <translation>Tạo một chuyển đổi riêng cho mỗi tệp và thư mục cấp cao.</translation>
+            <translation>Tạo một lượt truyền riêng cho từng tệp và thư mục ở cấp cao nhất.</translation>
         </message>
         <message>
             <source>Split file</source>
-            <translation>Dữ liệu chia</translation>
+            <translation>Chia tệp</translation>
         </message>
         <message>
             <source>Keep all items in one account</source>
-            <translation>Giữ tất cả các mặt hàng trong một tài khoản</translation>
+            <translation>Lưu tất cả các mục trong cùng một tài khoản</translation>
         </message>
         <message>
             <source>Part</source>
@@ -512,7 +512,7 @@
         </message>
         <message>
             <source>All parts</source>
-            <translation>Tất cả các bộ phận</translation>
+            <translation>Tất cả các phần</translation>
         </message>
         <message>
             <source>Start upload</source>
@@ -520,7 +520,7 @@
         </message>
         <message>
             <source>Import</source>
-            <translation>Nhập khẩu</translation>
+            <translation>Nhập</translation>
         </message>
         <message>
             <source>Save or renew the session on this device</source>
@@ -528,15 +528,15 @@
         </message>
         <message>
             <source>Selection</source>
-            <translation>Sự lựa chọn</translation>
+            <translation>Mục đã chọn</translation>
         </message>
         <message>
             <source>Copy all public links in this account</source>
-            <translation>Sao chép tất cả các liên kết công cộng trong tài khoản này</translation>
+            <translation>Sao chép tất cả liên kết công khai của tài khoản này</translation>
         </message>
         <message>
             <source>Upload folder…</source>
-            <translation>Lắp đặt thư mục...</translation>
+            <translation>Tải thư mục lên…</translation>
         </message>
         <message>
             <source>Upload files…</source>
@@ -544,7 +544,7 @@
         </message>
         <message>
             <source>Upload progress</source>
-            <translation>Tải lên</translation>
+            <translation>Tiến trình tải lên</translation>
         </message>
         <message>
             <source>Files in %1</source>
@@ -552,7 +552,7 @@
         </message>
         <message>
             <source>Unavailable link</source>
-            <translation>Không có liên kết</translation>
+            <translation>Liên kết không khả dụng</translation>
         </message>
         <message>
             <source>Open</source>
@@ -564,7 +564,7 @@
         </message>
         <message>
             <source>More actions</source>
-            <translation>Nhiều hành động hơn</translation>
+            <translation>Thao tác khác</translation>
         </message>
         <message>
             <source>This folder is empty.</source>
@@ -572,14 +572,14 @@
         </message>
         <message>
             <source>Load more</source>
-            <translation>Lắp thêm</translation>
+            <translation>Tải thêm</translation>
         </message>
     </context>
     <context>
         <name>DoctorNodeDialog</name>
         <message>
             <source>This selection is no longer available. Refresh the account.</source>
-            <translation>Chọn chọn này không còn sẵn sàng.</translation>
+            <translation>Mục đã chọn không còn khả dụng. Hãy làm mới tài khoản.</translation>
         </message>
         <message>
             <source>Destination account</source>
@@ -587,7 +587,7 @@
         </message>
         <message>
             <source>Destination folder</source>
-            <translation>Dữ liệu mục đích</translation>
+            <translation>Thư mục đích</translation>
         </message>
         <message>
             <source>The originals will be moved to the Rubbish Bin after the copies are verified.</source>
@@ -602,7 +602,7 @@
         <name>CommonActions</name>
         <message>
             <source>Save</source>
-            <translation>Cứu</translation>
+            <translation>Lưu</translation>
         </message>
     </context>
     <context>
@@ -613,19 +613,19 @@
         </message>
         <message>
             <source>Copy to…</source>
-            <translation>Được rồi...</translation>
+            <translation>Sao chép vào…</translation>
         </message>
         <message>
             <source>Move to…</source>
-            <translation>Đi tới...</translation>
+            <translation>Di chuyển đến…</translation>
         </message>
         <message>
             <source>Copy paths</source>
-            <translation>Các con đường sao chép</translation>
+            <translation>Sao chép đường dẫn</translation>
         </message>
         <message>
             <source>Copy names</source>
-            <translation>Tên sao chép</translation>
+            <translation>Sao chép tên</translation>
         </message>
         <message>
             <source>Copy node ID</source>
@@ -633,7 +633,7 @@
         </message>
         <message>
             <source>Copy public link ID</source>
-            <translation>Bản sao ID liên kết công cộng</translation>
+            <translation>Sao chép ID liên kết công khai</translation>
         </message>
         <message>
             <source>Manage account</source>
@@ -641,7 +641,7 @@
         </message>
         <message>
             <source>Permanently delete all files in the cloud drive and the Rubbish Bin?</source>
-            <translation>Hủy vĩnh viễn tất cả các tập tin trong ổ đĩa đám mây và thùng rác?</translation>
+            <translation>Xóa vĩnh viễn tất cả các tệp trong ổ đĩa đám mây và thùng rác?</translation>
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
@@ -653,11 +653,11 @@
         </message>
         <message>
             <source>Permanently delete</source>
-            <translation>Dỡ vĩnh viễn</translation>
+            <translation>Xóa vĩnh viễn</translation>
         </message>
         <message>
             <source>Copy all public links</source>
-            <translation>Sao chép tất cả các liên kết công cộng</translation>
+            <translation>Sao chép tất cả liên kết công khai</translation>
         </message>
         <message>
             <source>Read emails</source>
@@ -669,7 +669,7 @@
         </message>
         <message>
             <source>Show in folder</source>
-            <translation>hiển thị trong thư mục</translation>
+            <translation>Hiện trong thư mục</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -677,23 +677,23 @@
         </message>
         <message>
             <source>Expand all</source>
-            <translation>Thúc đẩy tất cả</translation>
+            <translation>Mở rộng tất cả</translation>
         </message>
         <message>
             <source>Collapse all</source>
-            <translation>Đã sụp đổ tất cả</translation>
+            <translation>Thu gọn tất cả</translation>
         </message>
         <message>
             <source>Refresh account</source>
-            <translation>Tài khoản làm mới</translation>
+            <translation>Làm mới tài khoản</translation>
         </message>
         <message>
             <source>Account actions</source>
-            <translation>Hành động tài khoản</translation>
+            <translation>Thao tác với tài khoản</translation>
         </message>
         <message>
             <source>Loading…</source>
-            <translation>Lái...</translation>
+            <translation>Đang tải…</translation>
         </message>
         <message>
             <source>Could not read the saved contents.</source>
@@ -708,7 +708,7 @@
         <name>DownloadOptions</name>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>Sử dụng SmartProxy cho các tải xuống này</translation>
+            <translation>Dùng SmartProxy cho các lượt tải xuống này</translation>
         </message>
         <message>
             <source>Use SmartProxy for file data only.</source>
@@ -766,15 +766,15 @@
         </message>
         <message>
             <source>Output folder</source>
-            <translation>Dữ liệu đầu ra</translation>
+            <translation>Thư mục đầu ra</translation>
         </message>
         <message>
             <source>File tools</source>
-            <translation>Các công cụ tập tin</translation>
+            <translation>Công cụ xử lý tệp</translation>
         </message>
         <message>
             <source>Split files</source>
-            <translation>Các tập tin chia</translation>
+            <translation>Chia tệp</translation>
         </message>
         <message>
             <source>Merge parts</source>
@@ -782,7 +782,7 @@
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Xóa các phần và tệp .sha1 sau khi xác minh</translation>
+            <translation>Xóa các phần và tệp .sha1 sau khi xác minh thành công</translation>
         </message>
         <message>
             <source>Start</source>
@@ -797,35 +797,35 @@
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Tài khoản nhập khẩu</translation>
+            <translation>Nhập tài khoản</translation>
         </message>
         <message>
             <source>Import accounts and cache from MegaDoctor</source>
-            <translation>Nhập tài khoản và cache từ MegaDoctor</translation>
+            <translation>Nhập tài khoản và bộ nhớ đệm từ MegaDoctor</translation>
         </message>
         <message>
             <source>Paste accounts</source>
-            <translation>Tài khoản dán</translation>
+            <translation>Dán tài khoản</translation>
         </message>
         <message>
             <source>Import from MegaDoctor</source>
-            <translation>Xuất khẩu từ MegaDoctor</translation>
+            <translation>Nhập từ MegaDoctor</translation>
         </message>
         <message>
             <source>Select the .megadoctor folder. Accounts and cached data will be stored encrypted on this device. Existing accounts will be skipped.</source>
-            <translation>Chọn thư mục .megadoctor. Tài khoản và dữ liệu được lưu trữ sẽ được mã hóa trên thiết bị này. Tài khoản hiện có sẽ bị bỏ qua.</translation>
+            <translation>Chọn thư mục .megadoctor. Tài khoản và dữ liệu trong bộ nhớ đệm sẽ được mã hóa và lưu trên thiết bị này. Các tài khoản hiện có sẽ được bỏ qua.</translation>
         </message>
         <message>
             <source>Choose folder…</source>
-            <translation>Chọn thư mục...</translation>
+            <translation>Chọn thư mục…</translation>
         </message>
         <message>
             <source>One account per line</source>
-            <translation>Một tài khoản cho mỗi dòng</translation>
+            <translation>Mỗi dòng một tài khoản</translation>
         </message>
         <message>
             <source>Paste a list of existing accounts</source>
-            <translation>Chuyển danh sách các tài khoản hiện có</translation>
+            <translation>Dán danh sách tài khoản hiện có</translation>
         </message>
         <message>
             <source>Remember passwords for new accounts</source>
@@ -833,7 +833,7 @@
         </message>
         <message>
             <source>Remember passwords in the system credential store</source>
-            <translation>Nhớ mật khẩu trong cửa hàng chứng chỉ hệ thống</translation>
+            <translation>Lưu mật khẩu vào kho thông tin xác thực của hệ thống</translation>
         </message>
         <message>
             <source>Update local passwords</source>
@@ -849,22 +849,22 @@
         </message>
         <message>
             <source>Apply</source>
-            <translation>Sử dụng</translation>
+            <translation>Áp dụng</translation>
         </message>
         <message>
             <source>Import</source>
-            <translation>Nhập khẩu</translation>
+            <translation>Nhập</translation>
         </message>
     </context>
     <context>
         <name>LinkConfirmation</name>
         <message>
             <source>Revoke public links</source>
-            <translation>Tháo gỡ các liên kết công cộng</translation>
+            <translation>Thu hồi các liên kết công khai</translation>
         </message>
         <message>
             <source>Create public links</source>
-            <translation>Tạo liên kết công cộng</translation>
+            <translation>Tạo các liên kết công khai</translation>
         </message>
         <message>
             <source>The links will stop working.</source>
@@ -872,11 +872,11 @@
         </message>
         <message>
             <source>Anyone with a link can access the corresponding file or folder.</source>
-            <translation>Bất cứ ai có liên kết có thể truy cập vào tệp hoặc thư mục tương ứng.</translation>
+            <translation>Bất kỳ ai có liên kết đều có thể truy cập tệp hoặc thư mục tương ứng.</translation>
         </message>
         <message>
             <source>Public links will include the decryption keys.</source>
-            <translation>Các liên kết công cộng sẽ bao gồm các khóa giải mã.</translation>
+            <translation>Các liên kết công khai sẽ chứa khóa giải mã.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -884,7 +884,7 @@
         </message>
         <message>
             <source>Revoke link</source>
-            <translation>Liên kết hủy bỏ</translation>
+            <translation>Thu hồi liên kết</translation>
         </message>
         <message>
             <source>Create and copy</source>
@@ -903,19 +903,19 @@
         </message>
         <message>
             <source>Mailbox password</source>
-            <translation>mật khẩu hộp thư</translation>
+            <translation>Mật khẩu hộp thư</translation>
         </message>
         <message>
             <source>Use saved password</source>
-            <translation>Sử dụng mật khẩu được lưu</translation>
+            <translation>Dùng mật khẩu đã lưu</translation>
         </message>
         <message>
             <source>Use the saved password only if you sign in to your mailbox with the same address and password.</source>
-            <translation>Chỉ sử dụng mật khẩu được lưu nếu địa chỉ và mật khẩu này cũng thuộc về hộp thư của bạn.</translation>
+            <translation>Chỉ dùng mật khẩu đã lưu nếu bạn cũng dùng địa chỉ và mật khẩu này để đăng nhập vào hộp thư.</translation>
         </message>
         <message>
             <source>No messages</source>
-            <translation>Không tin nhắn</translation>
+            <translation>Không có thư</translation>
         </message>
         <message>
             <source>Previous mailbox</source>
@@ -1002,7 +1002,7 @@
         </message>
         <message>
             <source>Command started</source>
-            <translation>Đã chạy lệnh</translation>
+            <translation>Đã bắt đầu chạy lệnh</translation>
         </message>
         <message>
             <source>Test</source>
@@ -1025,7 +1025,7 @@
         </message>
         <message>
             <source>Download personal data</source>
-            <translation>Tải dữ liệu cá nhân</translation>
+            <translation>Tải dữ liệu cá nhân xuống</translation>
         </message>
         <message>
             <source>Open in system browser</source>
@@ -1037,7 +1037,7 @@
         </message>
         <message>
             <source>Remove all local accounts</source>
-            <translation>Xóa mọi tài khoản cục bộ</translation>
+            <translation>Xóa tất cả tài khoản khỏi thiết bị này</translation>
         </message>
         <message>
             <source>Reset MegaBasterd2</source>
@@ -1135,19 +1135,19 @@
         </message>
         <message>
             <source>Applied. Active transfers keep their route.</source>
-            <translation>Cài đặt được áp dụng. Chuyển chuyển hoạt động giữ kết nối hiện tại của họ.</translation>
+            <translation>Đã áp dụng. Các lượt truyền đang chạy vẫn dùng tuyến kết nối hiện tại.</translation>
         </message>
         <message>
             <source>Check the profile, credentials and credential store.</source>
-            <translation>Kiểm tra hồ sơ, thông tin và cửa hàng thông tin.</translation>
+            <translation>Kiểm tra hồ sơ, thông tin xác thực và kho lưu trữ thông tin xác thực.</translation>
         </message>
         <message>
             <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
-            <translation>Trang web này sẽ nhận được thẻ nhận dạng phiên (SID) của bất kỳ tài khoản MEGA nào bạn chọn để tải xuống hoặc phát trực tuyến. Nó có thể sử dụng phiên và hạn chế của bạn. Chỉ cho phép một trang web mà bạn tin tưởng. Giấy phép kéo dài cho đến khi bị hủy bỏ. Việc hủy bỏ sự cho phép không thể vô hiệu hóa một SID đã gửi.</translation>
+            <translation>Trang web này sẽ nhận mã phiên (SID) của mọi tài khoản MEGA bạn chọn để tải xuống hoặc phát trực tuyến. Trang web có thể dùng phiên và hạn mức của bạn. Chỉ cấp quyền cho trang web bạn tin cậy. Quyền có hiệu lực cho đến khi bạn thu hồi. Việc thu hồi quyền không thể lấy lại SID đã gửi.</translation>
         </message>
         <message>
             <source>Authorize SID</source>
-            <translation>Cho phép SID</translation>
+            <translation>Cho phép gửi SID</translation>
         </message>
         <message>
             <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
@@ -1159,7 +1159,7 @@
         </message>
         <message>
             <source>Select completed transfers in the loaded history</source>
-            <translation>Chọn chuyển giao đã hoàn thành trong lịch sử tải</translation>
+            <translation>Chọn các lượt truyền đã hoàn tất trong phần lịch sử đã tải</translation>
         </message>
         <message>
             <source>Copy</source>
@@ -1167,11 +1167,11 @@
         </message>
         <message>
             <source>Copy available public links. Private files stay private.</source>
-            <translation>Sao chép các liên kết công cộng có sẵn. Dữ liệu riêng tư vẫn là riêng tư.</translation>
+            <translation>Sao chép các liên kết công khai hiện có. Các tệp riêng tư vẫn được giữ riêng tư.</translation>
         </message>
         <message>
             <source>Re-enter the password to edit</source>
-            <translation>Nhập mật khẩu lại để chỉnh sửa hồ sơ</translation>
+            <translation>Nhập lại mật khẩu để chỉnh sửa</translation>
         </message>
         <message>
             <source>Testing proxy…</source>
@@ -1195,11 +1195,11 @@
         </message>
         <message>
             <source>GitHub, mail.tm, proxy feeds and other services</source>
-            <translation>GitHub, mail.tm, danh sách đại diện và các dịch vụ khác</translation>
+            <translation>GitHub, mail.tm, nguồn danh sách proxy và các dịch vụ khác</translation>
         </message>
         <message>
             <source>Apply</source>
-            <translation>Sử dụng</translation>
+            <translation>Áp dụng</translation>
         </message>
         <message>
             <source>New</source>
@@ -1207,11 +1207,11 @@
         </message>
         <message>
             <source>Edit</source>
-            <translation>Đổi chỉnh</translation>
+            <translation>Chỉnh sửa</translation>
         </message>
         <message>
             <source>Remove</source>
-            <translation>Xoá</translation>
+            <translation>Xóa</translation>
         </message>
         <message>
             <source>Profile name</source>
@@ -1235,19 +1235,19 @@
         </message>
         <message>
             <source>Saved. Apply to switch profiles.</source>
-            <translation>Hồ sơ được lưu lại. Nhấp vào ứng dụng để chuyển đổi hồ sơ.</translation>
+            <translation>Đã lưu. Chọn “Áp dụng” để chuyển hồ sơ.</translation>
         </message>
         <message>
             <source>SmartProxy takes priority for download and streaming data when enabled.</source>
-            <translation>Khi được bật, SmartProxy có ưu tiên cho tải xuống và phát trực tuyến.</translation>
+            <translation>Khi được bật, SmartProxy được ưu tiên cho dữ liệu tải xuống và phát trực tuyến.</translation>
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
-            <translation>Giấy phép / MegaCrypter (SID)</translation>
+            <translation>Quyền của MegaCrypter (SID)</translation>
         </message>
         <message>
             <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Việc tải xuống và phát trực tuyến chỉ sử dụng tài khoản được chọn cho MEGA và các tên miền được ủy quyền. Các liên kết khác của MegaCrypter vẫn ẩn danh.</translation>
+            <translation>Khi tải xuống hoặc phát trực tuyến, tài khoản đã chọn chỉ được dùng cho MEGA và các tên miền được cấp phép. Các liên kết MegaCrypter khác vẫn được truy cập ẩn danh.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1255,7 +1255,7 @@
         </message>
         <message>
             <source>Could not save this permission.</source>
-            <translation>Tôi không thể giữ lại giấy phép này.</translation>
+            <translation>Không thể lưu quyền này.</translation>
         </message>
         <message>
             <source>Revoke</source>
@@ -1263,7 +1263,7 @@
         </message>
         <message>
             <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
-            <translation>Nhập văn bản có chứa các liên kết MEGA hoặc MegaCrypter. Mỗi video đều có liên kết người chơi. Các tập tin .part có số được kết nối tự động.</translation>
+            <translation>Dán văn bản chứa liên kết MEGA hoặc MegaCrypter. Mỗi video sẽ có một liên kết phát riêng. Các tệp .part được đánh số sẽ tự động được ghép lại.</translation>
         </message>
         <message>
             <source>Port</source>
@@ -1275,7 +1275,7 @@
         </message>
         <message>
             <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (Chỉ có ẩn danh)</translation>
+            <translation>SmartProxy (chỉ khi ẩn danh)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1315,7 +1315,7 @@
         </message>
         <message>
             <source>New transfers wait in the queue until you unfreeze them.</source>
-            <translation>Các lượt truyền mới sẽ chờ cho đến khi bạn bỏ đóng băng.</translation>
+            <translation>Các lượt truyền mới sẽ nằm trong hàng đợi cho đến khi bạn bỏ đóng băng.</translation>
         </message>
         <message>
             <source>Open DLC</source>
@@ -1339,7 +1339,7 @@
         </message>
         <message>
             <source>Show confirmation when copying</source>
-            <translation>Hiện xác nhận khi sao chép</translation>
+            <translation>Hiện thông báo xác nhận khi sao chép</translation>
         </message>
         <message>
             <source>Notify in the system tray when transfers finish</source>
@@ -1347,7 +1347,7 @@
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>Sử dụng 0 cho tốc độ không giới hạn.</translation>
+            <translation>Đặt 0 để không giới hạn tốc độ. Các lượt truyền đang chạy dùng chung từng hạn mức tốc độ.</translation>
         </message>
         <message>
             <source>1 link</source>
@@ -1359,7 +1359,7 @@
         </message>
         <message>
             <source>Paste MEGA or MegaCrypter links, or text containing them</source>
-            <translation>Lắp các liên kết hoặc văn bản có chứa MEGA hoặc MegaCrypter liên kết</translation>
+            <translation>Dán liên kết MEGA hoặc MegaCrypter hay văn bản chứa các liên kết này</translation>
         </message>
         <message>
             <source>Add</source>
@@ -1367,7 +1367,7 @@
         </message>
         <message>
             <source>Reading…</source>
-            <translation>Đọc…</translation>
+            <translation>Đang đọc…</translation>
         </message>
         <message>
             <source>Choose download folder</source>
@@ -1395,11 +1395,11 @@
         </message>
         <message>
             <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>Liên kết đã lưu và các khối của bản tải xuống chưa hoàn tất này sẽ bị xóa.</translation>
+            <translation>Liên kết đã lưu và các khối dữ liệu tải dở của lượt tải xuống này sẽ bị xóa.</translation>
         </message>
         <message>
             <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Các liên kết tải xuống đã lưu và các khối của bản tải xuống chưa hoàn tất sẽ bị xóa. Các lượt truyền đang diễn ra và tệp đã hoàn tất sẽ được giữ lại.</translation>
+            <translation>Các liên kết tải xuống đã lưu và các khối dữ liệu tải dở sẽ bị xóa. Các lượt truyền đang chạy và tệp đã hoàn tất sẽ được giữ lại.</translation>
         </message>
         <message>
             <source>Download folder</source>
@@ -1407,7 +1407,7 @@
         </message>
         <message>
             <source>Choose a writable local folder.</source>
-            <translation>Chọn một thư mục địa phương có thể viết.</translation>
+            <translation>Chọn một thư mục trên máy mà bạn có quyền ghi.</translation>
         </message>
         <message>
             <source>Change…</source>
@@ -1415,7 +1415,7 @@
         </message>
         <message>
             <source>Simultaneous downloads</source>
-            <translation>Việc tải xuống đồng thời</translation>
+            <translation>Số lượt tải xuống đồng thời</translation>
         </message>
         <message>
             <source>Uploads</source>
@@ -1423,7 +1423,7 @@
         </message>
         <message>
             <source>Export settings</source>
-            <translation>XUẤT CÁC CÀI ĐẶT</translation>
+            <translation>Xuất cài đặt</translation>
         </message>
         <message>
             <source>Closing…</source>
@@ -1435,27 +1435,27 @@
         </message>
         <message>
             <source>Some transfers could not be saved. Exit anyway?</source>
-            <translation>Không thể lưu một số tác vụ truyền tệp. Vẫn thoát?</translation>
+            <translation>Không thể lưu một số lượt truyền. Vẫn thoát?</translation>
         </message>
         <message>
             <source>Import settings</source>
-            <translation>NHẬP CÁC CÀI ĐẶT</translation>
+            <translation>Nhập cài đặt</translation>
         </message>
         <message>
             <source>MegaBasterd2 settings (*.json)</source>
-            <translation>MegaBasterd2 / Cài đặt (*.json)</translation>
+            <translation>Cài đặt MegaBasterd2 (*.json)</translation>
         </message>
         <message>
             <source>Settings imported.</source>
-            <translation>Đã nhập các cài đặt</translation>
+            <translation>Đã nhập cài đặt.</translation>
         </message>
         <message>
             <source>Settings exported.</source>
-            <translation>Đã xuất các cài đặt</translation>
+            <translation>Đã xuất cài đặt.</translation>
         </message>
         <message>
             <source>Could not read or write these settings.</source>
-            <translation>Không thể đọc hoặc viết các thiết lập này.</translation>
+            <translation>Không thể đọc hoặc ghi các cài đặt này.</translation>
         </message>
         <message>
             <source>Choose a folder for these downloads</source>
@@ -1471,7 +1471,7 @@
         </message>
         <message>
             <source>Watch a folder for TXT files with download links</source>
-            <translation>Theo dõi thư mục chứa tệp TXT có liên kết tải xuống</translation>
+            <translation>Theo dõi thư mục để tìm tệp TXT chứa liên kết tải xuống</translation>
         </message>
         <message>
             <source>Check every (seconds)</source>
@@ -1503,15 +1503,15 @@
         </message>
         <message>
             <source>Detect links on the clipboard</source>
-            <translation>Khám phá các liên kết trên clipboard</translation>
+            <translation>Phát hiện liên kết trong bộ nhớ tạm</translation>
         </message>
         <message>
             <source>Dismiss</source>
-            <translation>Tháo bỏ</translation>
+            <translation>Bỏ qua</translation>
         </message>
         <message>
             <source>Insert links</source>
-            <translation>Thêm liên kết</translation>
+            <translation>Chèn liên kết</translation>
         </message>
         <message>
             <source>Clipboard links (%1)</source>
@@ -1519,11 +1519,11 @@
         </message>
         <message>
             <source>MegaCrypter password</source>
-            <translation>MegaCrypter mật khẩu</translation>
+            <translation>Mật khẩu MegaCrypter</translation>
         </message>
         <message>
             <source>Incorrect password. Try again.</source>
-            <translation>Chữ mật khẩu sai, thử lại.</translation>
+            <translation>Mật khẩu không đúng. Hãy thử lại.</translation>
         </message>
         <message>
             <source>Link password</source>
@@ -1531,7 +1531,7 @@
         </message>
         <message>
             <source>Later</source>
-            <translation>sau này</translation>
+            <translation>Để sau</translation>
         </message>
         <message>
             <source>Unlock</source>
@@ -1543,11 +1543,11 @@
         </message>
         <message>
             <source>Resume downloads</source>
-            <translation>Tải xuống / Tiếp tục</translation>
+            <translation>Tiếp tục tải xuống</translation>
         </message>
         <message>
             <source>Pause downloads</source>
-            <translation>Tải xuống / Tạm dừng</translation>
+            <translation>Tạm dừng tải xuống</translation>
         </message>
         <message>
             <source>Transfers</source>
@@ -1571,23 +1571,23 @@
         </message>
         <message>
             <source>General</source>
-            <translation>Tổng thống</translation>
+            <translation>Chung</translation>
         </message>
         <message>
             <source>Transfer history</source>
-            <translation>Lịch sử chuyển nhượng</translation>
+            <translation>Lịch sử truyền tệp</translation>
         </message>
         <message>
             <source>No finished transfers</source>
-            <translation>Không có chuyển nhượng hoàn thành</translation>
+            <translation>Chưa có lượt truyền nào kết thúc</translation>
         </message>
         <message>
             <source>Import accounts</source>
-            <translation>Tài khoản nhập khẩu</translation>
+            <translation>Nhập tài khoản</translation>
         </message>
         <message>
             <source>Enable SmartProxy</source>
-            <translation>Thiết lập SmartProxy</translation>
+            <translation>Bật SmartProxy</translation>
         </message>
         <message>
             <source>Resume uploads</source>
@@ -1595,7 +1595,7 @@
         </message>
         <message>
             <source>Pause uploads</source>
-            <translation>Hỗng tải lên</translation>
+            <translation>Tạm dừng tải lên</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1603,11 +1603,11 @@
         </message>
         <message>
             <source>Use SmartProxy for these downloads</source>
-            <translation>Sử dụng SmartProxy cho các tải xuống này</translation>
+            <translation>Dùng SmartProxy cho các lượt tải xuống này</translation>
         </message>
         <message>
             <source>Drop files or folders here</source>
-            <translation>Thả các tệp hoặc thư mục ở đây</translation>
+            <translation>Thả tệp hoặc thư mục vào đây</translation>
         </message>
         <message>
             <source>Back to MegaDoctor</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Allow group access to decrypted partial downloads (trusted groups only)</source>
-            <translation>Cho phép nhóm truy cập các phần tải xuống đã giải mã (chỉ nhóm đáng tin cậy)</translation>
+            <translation>Cho phép nhóm truy cập các tệp tải dở đã được giải mã (chỉ dành cho nhóm đáng tin cậy)</translation>
         </message>
         <message>
             <source>Same as download folder</source>
@@ -1663,7 +1663,7 @@
         </message>
         <message>
             <source>Simultaneous uploads</source>
-            <translation>Tải lên đồng thời</translation>
+            <translation>Số lượt tải lên đồng thời</translation>
         </message>
         <message>
             <source>Language</source>
@@ -1671,23 +1671,23 @@
         </message>
         <message>
             <source>Appearance</source>
-            <translation>Ngoại hình</translation>
+            <translation>Giao diện</translation>
         </message>
         <message>
             <source>System</source>
-            <translation>Hệ thống</translation>
+            <translation>Theo hệ thống</translation>
         </message>
         <message>
             <source>Dark</source>
-            <translation>Đen tối</translation>
+            <translation>Tối</translation>
         </message>
         <message>
             <source>Light</source>
-            <translation>Ánh sáng</translation>
+            <translation>Sáng</translation>
         </message>
         <message>
             <source>Interface zoom</source>
-            <translation>Zoom giao diện</translation>
+            <translation>Tỷ lệ hiển thị</translation>
         </message>
         <message>
             <source>Zoom out</source>
@@ -1707,15 +1707,15 @@
         </message>
         <message>
             <source>Reset interface zoom</source>
-            <translation>Reset zoom giao diện</translation>
+            <translation>Đặt lại tỷ lệ hiển thị</translation>
         </message>
         <message>
             <source>Freeze new downloads</source>
-            <translation>Tạm dừng lượt tải xuống mới</translation>
+            <translation>Đóng băng các lượt tải xuống mới</translation>
         </message>
         <message>
             <source>Freeze new uploads</source>
-            <translation>Tạm dừng lượt tải lên mới</translation>
+            <translation>Đóng băng các lượt tải lên mới</translation>
         </message>
         <message>
             <source>Debug log</source>
@@ -1789,11 +1789,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Show icon in system tray</source>
-            <translation>hiển thị biểu tượng trong tray hệ thống</translation>
+            <translation>Hiện biểu tượng trong khay hệ thống</translation>
         </message>
         <message>
             <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
-            <translation>Một phiên bản khác của MegaBasterd2 đang chạy. Chọn Exit từ biểu tượng đĩa của nó và mở phiên bản này lại.</translation>
+            <translation>Một phiên bản MegaBasterd2 khác đang chạy. Chọn “Thoát” từ biểu tượng của phiên bản đó trên khay hệ thống rồi mở lại phiên bản này.</translation>
         </message>
         <message>
             <source>Split folder: maximum size per subfolder</source>
@@ -1812,15 +1812,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <name>ProxyPage</name>
         <message>
             <source>Test in progress. See the debug log for details.</source>
-            <translation>ĐANG KIỂM TRA (xem nhật ký gỡ lỗi để biết kết quả chi tiết hơn)</translation>
+            <translation>Đang kiểm tra. Xem nhật ký gỡ lỗi để biết thêm chi tiết.</translation>
         </message>
         <message>
             <source>Cancelling…</source>
-            <translation>ĐANG HỦY...</translation>
+            <translation>Đang hủy…</translation>
         </message>
         <message>
             <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
-            <translation>Để kiểm tra đáng tin cậy, cần ít nhất một tài khoản MegaDoctor để tạo và tải xuống tệp thử nghiệm 256 byte.</translation>
+            <translation>Để có kết quả đáng tin cậy, cần ít nhất một tài khoản MegaDoctor để tạo và tải xuống tệp thử nghiệm 256 byte.</translation>
         </message>
         <message>
             <source>Continue with HTTPS only</source>
@@ -1836,7 +1836,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Export working proxies</source>
-            <translation>Xuất proxy đang hoạt động</translation>
+            <translation>Xuất các proxy dùng được</translation>
         </message>
         <message>
             <source>Edit remote proxy lists</source>
@@ -1884,7 +1884,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Clears the block without changing the test result or MEGA quota.</source>
-            <translation>Giữ nguyên kết quả kiểm tra và hạn mức MEGA.</translation>
+            <translation>Bỏ chặn mà không thay đổi kết quả kiểm tra hay hạn mức MEGA.</translation>
         </message>
         <message>
             <source>Removes the proxy and its block. Remote lists will skip it.</source>
@@ -1892,19 +1892,19 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Exports all proxies, including blocked and untested ones, without credentials.</source>
-            <translation>Xuất tất cả không kèm thông tin đăng nhập, kể cả proxy bị chặn và chưa kiểm tra.</translation>
+            <translation>Xuất tất cả proxy, kể cả proxy bị chặn và chưa kiểm tra, mà không kèm thông tin xác thực.</translation>
         </message>
         <message>
             <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
-            <translation>Kiểm tra lại trừ khi đang chờ hạn mức. Thành công sẽ bỏ chặn.</translation>
+            <translation>Kiểm tra lại các proxy bị chặn, trừ khi đang chờ khôi phục hạn mức. Proxy vượt qua kiểm tra sẽ được bỏ chặn.</translation>
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
-            <translation>Đến khi bỏ chặn, xóa hoặc kiểm tra thành công.</translation>
+            <translation>Proxy vẫn bị chặn cho đến khi được bỏ chặn, bị xóa hoặc vượt qua lần kiểm tra lại.</translation>
         </message>
         <message>
             <source>Stops pending tests and keeps completed results.</source>
-            <translation>Dừng kiểm tra đang chờ và giữ kết quả.</translation>
+            <translation>Dừng các lượt kiểm tra đang chờ và giữ kết quả của các lượt đã hoàn tất.</translation>
         </message>
         <message>
             <source>Stars reflect reliability and recent speed. A dash means untested.</source>
@@ -1940,7 +1940,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Quota recovery</source>
-            <translation>Tiếp tục sau khi hết hạn mức</translation>
+            <translation>Khôi phục hạn mức</translation>
         </message>
         <message>
             <source>Time on SmartProxy after the wait (min)</source>
@@ -1956,15 +1956,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Refresh every (min, 0 to disable)</source>
-            <translation>Tới thiệu mỗi (min, 0 để vô hiệu hóa)</translation>
+            <translation>Chu kỳ làm mới (phút, 0 để tắt)</translation>
         </message>
         <message>
             <source>Refresh interval</source>
-            <translation>Khoảng thời gian làm mới</translation>
+            <translation>Chu kỳ làm mới</translation>
         </message>
         <message>
             <source>Connection timeout (1–120 s)</source>
-            <translation>Thời gian chờ kết nối (1–120 s)</translation>
+            <translation>Thời gian chờ kết nối (1–120 giây)</translation>
         </message>
         <message>
             <source>Connection timeout</source>
@@ -1972,19 +1972,19 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Block failed proxies for (1–3600 s)</source>
-            <translation>Chặn proxy bị lỗi (1–3600 s)</translation>
+            <translation>Thời gian chặn proxy bị lỗi (1–3600 giây)</translation>
         </message>
         <message>
             <source>Block duration</source>
-            <translation>Thời gian khối</translation>
+            <translation>Thời gian chặn</translation>
         </message>
         <message>
             <source>Choose randomly among equally ranked proxies</source>
-            <translation>Chọn ngẫu nhiên giữa các proxy có cùng mức ưu tiên</translation>
+            <translation>Chọn ngẫu nhiên giữa các proxy đồng hạng</translation>
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Chuyển sau mỗi khối thành công</translation>
+            <translation>Đổi proxy sau mỗi khối dữ liệu tải xuống thành công</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1992,7 +1992,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Save and refresh</source>
-            <translation>Tiết kiệm và làm mới</translation>
+            <translation>Lưu và làm mới</translation>
         </message>
         <message>
             <source>Export proxies</source>
@@ -2004,7 +2004,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Import authorized proxy list</source>
-            <translation>Danh sách ủy quyền nhập khẩu</translation>
+            <translation>Nhập danh sách proxy được phép sử dụng</translation>
         </message>
         <message>
             <source>SmartProxy</source>
@@ -2012,15 +2012,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>Chọn SmartProxy khi thêm một tệp tải xuống công cộng. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a và SOCKS5 với điều khiển từ xa DNS đủ điều kiện.</translation>
+            <translation>Chọn SmartProxy khi thêm lượt tải xuống tệp công khai. Hỗ trợ HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a và SOCKS5 với phân giải DNS từ xa.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
-            <translation>Thiết lập này sử dụng kết nối mặc định MEGA để chuyển.</translation>
+            <translation>Bản dựng này dùng kết nối MEGA mặc định để truyền tệp.</translation>
         </message>
         <message>
             <source>Working proxies</source>
-            <translation>Các nhân viên ủy nhiệm làm việc</translation>
+            <translation>Proxy dùng được</translation>
         </message>
         <message>
             <source>Active routes: %1</source>
@@ -2028,7 +2028,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Export working proxies without credentials.</source>
-            <translation>Xuất proxy đang hoạt động mà không kèm thông tin đăng nhập.</translation>
+            <translation>Xuất các proxy dùng được mà không kèm thông tin xác thực.</translation>
         </message>
         <message>
             <source>Test blocked proxies</source>
@@ -2036,7 +2036,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Remove</source>
-            <translation>Xoá</translation>
+            <translation>Xóa</translation>
         </message>
         <message>
             <source>Remove %1</source>
@@ -2044,11 +2044,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Loading proxy catalog…</source>
-            <translation>Lắp đặt danh mục đại diện…</translation>
+            <translation>Đang tải danh mục proxy…</translation>
         </message>
         <message>
             <source>No proxies saved</source>
-            <translation>Không có ủy quyền được lưu</translation>
+            <translation>Chưa lưu proxy nào</translation>
         </message>
         <message>
             <source>Remove all proxies</source>
@@ -2079,7 +2079,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>%1 of %2 files  /  %3</source>
-            <translation>%1 trong số %2 tập tin / %3</translation>
+            <translation>Đã chọn %1 trong số %2 tệp / %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2107,7 +2107,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Collapse</source>
-            <translation>Sự sụp đổ</translation>
+            <translation>Thu gọn</translation>
         </message>
         <message>
             <source>Keep selected</source>
@@ -2115,15 +2115,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Restore tree</source>
-            <translation>Khôi phục cây</translation>
+            <translation>Khôi phục cây thư mục</translation>
         </message>
         <message>
             <source>Reading folder…</source>
-            <translation>Đọc thư mục…</translation>
+            <translation>Đang đọc thư mục…</translation>
         </message>
         <message>
             <source>Open a folder to choose which files to download.</source>
-            <translation>Mở một thư mục để chọn các tệp để tải xuống.</translation>
+            <translation>Mở thư mục để chọn tệp cần tải xuống.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2166,7 +2166,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Cancel splitting? You can keep finished and unfinished parts for later use or delete them. The original file stays intact.</source>
-            <translation>Hủy chia tệp? Giữ hoặc xóa các phần hoàn chỉnh và dang dở. Tệp gốc được giữ nguyên.</translation>
+            <translation>Hủy chia tệp? Bạn có thể giữ các phần đã hoàn tất và các phần đang tạo dở để dùng lại sau hoặc xóa chúng. Tệp gốc vẫn được giữ nguyên.</translation>
         </message>
         <message>
             <source>Keep parts</source>
@@ -2210,19 +2210,19 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Cancel uploads</source>
-            <translation>Tháo gỡ tải lên</translation>
+            <translation>Hủy các lượt tải lên</translation>
         </message>
         <message>
             <source>Restart download?</source>
-            <translation>Bắt đầu lại tải xuống?</translation>
+            <translation>Tải xuống lại từ đầu?</translation>
         </message>
         <message>
             <source>The previous destination is unknown. Use the current download folder?</source>
-            <translation>Không rõ đích trước đó. Dùng thư mục tải xuống hiện tại?</translation>
+            <translation>Không rõ nơi lưu trước đó. Dùng thư mục tải xuống hiện tại?</translation>
         </message>
         <message>
             <source>Restart upload?</source>
-            <translation>Bắt đầu lại tải lên?</translation>
+            <translation>Tải lên lại từ đầu?</translation>
         </message>
         <message>
             <source>Resume folder upload?</source>
@@ -2246,15 +2246,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Restart upload</source>
-            <translation>Bắt đầu lại tải lên</translation>
+            <translation>Tải lên lại từ đầu</translation>
         </message>
         <message>
             <source>Copy email address</source>
-            <translation>Bản sao địa chỉ email</translation>
+            <translation>Sao chép địa chỉ email</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
-            <translation>Thả các tập tin và thư mục ở đây.</translation>
+            <translation>Thả tệp và thư mục vào đây.</translation>
         </message>
         <message>
             <source>New upload</source>
@@ -2270,35 +2270,35 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Unfreeze all</source>
-            <translation>Bỏ giữ tất cả</translation>
+            <translation>Bỏ đóng băng tất cả</translation>
         </message>
         <message>
             <source>Reconnect active downloads</source>
-            <translation>Kết nối lại các lượt tải đang chạy</translation>
+            <translation>Kết nối lại các lượt tải xuống đang chạy</translation>
         </message>
         <message>
             <source>Copy download links</source>
-            <translation>Copy download link</translation>
+            <translation>Sao chép liên kết tải xuống</translation>
         </message>
         <message>
             <source>Copy upload links</source>
-            <translation>Copy upload link</translation>
+            <translation>Sao chép liên kết tải lên</translation>
         </message>
         <message>
             <source>Cancel downloads</source>
-            <translation>Tháo gỡ tải xuống</translation>
+            <translation>Hủy các lượt tải xuống</translation>
         </message>
         <message>
             <source>Cancel all uploads?</source>
-            <translation>Tháo tất cả các upload?</translation>
+            <translation>Hủy tất cả các lượt tải lên?</translation>
         </message>
         <message>
             <source>Cancel all downloads?</source>
-            <translation>Tháo tất cả các download?</translation>
+            <translation>Hủy tất cả các lượt tải xuống?</translation>
         </message>
         <message>
             <source>Interrupted</source>
-            <translation>Đỗ tay</translation>
+            <translation>Bị gián đoạn</translation>
         </message>
         <message>
             <source>Public link</source>
@@ -2306,15 +2306,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Paused</source>
-            <translation>Chạm dừng</translation>
+            <translation>Tạm dừng</translation>
         </message>
         <message>
             <source>Saved upload</source>
-            <translation>Lưu trữ tải lên</translation>
+            <translation>Lượt tải lên đã lưu</translation>
         </message>
         <message>
             <source>Frozen</source>
-            <translation>Đang giữ</translation>
+            <translation>Đã đóng băng</translation>
         </message>
         <message>
             <source>Sign in to resume</source>
@@ -2322,19 +2322,19 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Resume queue</source>
-            <translation>Đặt lại hàng</translation>
+            <translation>Tiếp tục xử lý hàng đợi</translation>
         </message>
         <message>
             <source>Resume pending uploads</source>
-            <translation>Tái lại các upload đang chờ</translation>
+            <translation>Tiếp tục các lượt tải lên đang chờ</translation>
         </message>
         <message>
             <source>Move to top</source>
-            <translation>Di chuyển lên phía trên</translation>
+            <translation>Đưa lên đầu</translation>
         </message>
         <message>
             <source>Remove from queue</source>
-            <translation>Xóa khỏi hàng</translation>
+            <translation>Xóa khỏi hàng đợi</translation>
         </message>
         <message>
             <source>Reconnect slots</source>
@@ -2346,7 +2346,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Drop a MEGA or MegaCrypter link here or press Ctrl+L to paste one.</source>
-            <translation>Đưa một liên kết MEGA hoặc MegaCrypter ở đây hoặc nhấn Ctrl+L để dán một.</translation>
+            <translation>Thả liên kết MEGA hoặc MegaCrypter vào đây hoặc nhấn Ctrl+L để dán liên kết.</translation>
         </message>
         <message>
             <source>Downloads</source>
@@ -2358,15 +2358,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>%1 active  /  %2 queued</source>
-            <translation>%1 hoạt động / %2 xếp hàng</translation>
+            <translation>%1 đang chạy / %2 đang chờ</translation>
         </message>
         <message>
             <source>Split and merge files</source>
-            <translation>Chia và hợp nhất các tệp</translation>
+            <translation>Chia và ghép tệp</translation>
         </message>
         <message>
             <source>Show account</source>
-            <translation>Tài khoản hiển thị</translation>
+            <translation>Hiện tài khoản</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2386,11 +2386,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Drag to reorder</source>
-            <translation>Chuyển sang sắp xếp lại</translation>
+            <translation>Kéo để sắp xếp lại</translation>
         </message>
         <message>
             <source>No uploads in progress</source>
-            <translation>Không tải lên đang diễn ra</translation>
+            <translation>Không có lượt tải lên nào đang chạy</translation>
         </message>
         <message>
             <source>Ready to download</source>
@@ -2413,11 +2413,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <name>SavedFilesDialog</name>
         <message>
             <source>Saved files and folders</source>
-            <translation>Các tệp và thư mục được lưu</translation>
+            <translation>Tệp và thư mục đã lưu</translation>
         </message>
         <message>
             <source>Search by name or public link</source>
-            <translation>Tìm kiếm theo tên hoặc liên kết công cộng</translation>
+            <translation>Tìm theo tên hoặc liên kết công khai</translation>
         </message>
         <message>
             <source>Close</source>
@@ -2432,15 +2432,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <name>TransferList</name>
         <message>
             <source>Remove from history</source>
-            <translation>Tắt khỏi lịch sử</translation>
+            <translation>Xóa khỏi lịch sử</translation>
         </message>
         <message>
             <source>Use normal priority</source>
-            <translation>Sử dụng ưu tiên bình thường</translation>
+            <translation>Dùng mức ưu tiên bình thường</translation>
         </message>
         <message>
             <source>Prioritize download</source>
-            <translation>Đặt ưu tiên tải xuống</translation>
+            <translation>Ưu tiên lượt tải xuống</translation>
         </message>
     </context>
     <context>
@@ -2475,7 +2475,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Parts are saved next to the original file.</source>
-            <translation>Các phần được lưu cạnh tệp gốc.</translation>
+            <translation>Các phần được lưu trong cùng thư mục với tệp gốc.</translation>
         </message>
         <message>
             <source>Local folder kept</source>
@@ -2520,15 +2520,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Reading accounts…</source>
-            <translation>Đọc tài khoản...</translation>
+            <translation>Đang đọc tài khoản…</translation>
         </message>
         <message>
             <source>The folder is incomplete, encrypted, or unreadable. No accounts were imported.</source>
-            <translation>Thư mục không đầy đủ, được mã hóa, hoặc không thể đọc được.</translation>
+            <translation>Thư mục không đầy đủ, đã được mã hóa hoặc không đọc được. Không có tài khoản nào được nhập.</translation>
         </message>
         <message>
             <source>No new accounts found.</source>
-            <translation>Không có tài khoản mới nào được tìm thấy.</translation>
+            <translation>Không tìm thấy tài khoản mới nào.</translation>
         </message>
         <message>
             <source>Could not save the backup. Choose a new file name.</source>
@@ -2544,11 +2544,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Cached free space</source>
-            <translation>Không gian trống được lưu trữ</translation>
+            <translation>Dung lượng trống theo bộ nhớ đệm</translation>
         </message>
         <message>
             <source>Excluded from automatic allocation</source>
-            <translation>Không được phân bổ tự động</translation>
+            <translation>Đã loại khỏi danh sách phân bổ tự động</translation>
         </message>
         <message>
             <source>Skipped accounts</source>
@@ -2556,47 +2556,47 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Unmatched records</source>
-            <translation>Các hồ sơ không thể sánh được</translation>
+            <translation>Bản ghi không khớp</translation>
         </message>
         <message>
             <source>The source changed. Select the folder again.</source>
-            <translation>Nguồn đã thay đổi. Chọn thư mục lại.</translation>
+            <translation>Nguồn đã thay đổi. Hãy chọn lại thư mục.</translation>
         </message>
         <message>
             <source>Could not save the accounts. Check the system credential store.</source>
-            <translation>Không thể lưu được tài khoản.</translation>
+            <translation>Không thể lưu tài khoản. Hãy kiểm tra kho thông tin xác thực của hệ thống.</translation>
         </message>
         <message>
             <source>Some saved accounts are unavailable.</source>
-            <translation>Một số tài khoản lưu đã không có sẵn.</translation>
+            <translation>Một số tài khoản đã lưu không khả dụng.</translation>
         </message>
         <message>
             <source>Could not load the saved accounts.</source>
-            <translation>Không thể tải tài khoản được lưu.</translation>
+            <translation>Không thể tải các tài khoản đã lưu.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Sự lựa chọn vượt quá khả năng xếp hàng của %1 tập tin.</translation>
+            <translation>Số tệp đã chọn vượt quá giới hạn %1 tệp của hàng đợi.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>Việc tải xuống cá nhân này không còn có.</translation>
+            <translation>Lượt tải xuống riêng tư này không còn khả dụng.</translation>
         </message>
         <message>
             <source>No saved data</source>
-            <translation>Không lưu dữ liệu</translation>
+            <translation>Không có dữ liệu đã lưu</translation>
         </message>
         <message>
             <source>Searching…</source>
-            <translation>Tìm kiếm...</translation>
+            <translation>Đang tìm kiếm…</translation>
         </message>
         <message>
             <source>Some accounts could not be searched.</source>
-            <translation>Một số tài khoản không thể tìm kiếm.</translation>
+            <translation>Không thể tìm kiếm trong một số tài khoản.</translation>
         </message>
         <message>
             <source>Showing the first 500 results</source>
-            <translation>Khải thị 500 kết quả đầu tiên</translation>
+            <translation>Đang hiển thị 500 kết quả đầu tiên</translation>
         </message>
         <message>
             <source>No matches</source>
@@ -2604,7 +2604,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Không thể cập nhật bản sao địa phương.</translation>
+            <translation>Không thể cập nhật bản sao cục bộ.</translation>
         </message>
     </context>
     <context>
@@ -2658,51 +2658,51 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <name>mb2::desktop::AccountController</name>
         <message>
             <source>Paused</source>
-            <translation>Chạm dừng</translation>
+            <translation>Tạm dừng</translation>
         </message>
         <message>
             <source>Check the email, password and verification code.</source>
-            <translation>Kiểm tra email, mật khẩu và mã xác minh.</translation>
+            <translation>Kiểm tra địa chỉ email, mật khẩu và mã xác minh.</translation>
         </message>
         <message>
             <source>This action is unavailable in the current session.</source>
-            <translation>Hành động này không có sẵn trong phiên họp hiện tại.</translation>
+            <translation>Không thể thực hiện thao tác này trong phiên hiện tại.</translation>
         </message>
         <message>
             <source>Enter your email and password again with a verification code.</source>
-            <translation>Nhập email và mật khẩu của bạn một lần nữa với mã xác minh.</translation>
+            <translation>Nhập lại địa chỉ email và mật khẩu cùng với mã xác minh.</translation>
         </message>
         <message>
             <source>This session expired. Sign in with your password to continue.</source>
-            <translation>Trò chơi đã hết hạn, hãy đăng nhập bằng mật khẩu để tiếp tục.</translation>
+            <translation>Phiên này đã hết hạn. Hãy đăng nhập bằng mật khẩu để tiếp tục.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time. Try again.</source>
-            <translation>MEGA không trả lời đúng giờ.</translation>
+            <translation>MEGA không phản hồi kịp thời. Hãy thử lại.</translation>
         </message>
         <message>
             <source>The account request was cancelled.</source>
-            <translation>Việc yêu cầu tài khoản đã bị hủy bỏ.</translation>
+            <translation>Yêu cầu liên quan đến tài khoản đã bị hủy.</translation>
         </message>
         <message>
             <source>No saved session was found for that email address.</source>
-            <translation>Không tìm thấy session được lưu cho địa chỉ email đó.</translation>
+            <translation>Không tìm thấy phiên đã lưu cho địa chỉ email đó.</translation>
         </message>
         <message>
             <source>Unlock the system credential store and try again.</source>
-            <translation>Mở khóa cửa hàng chứng chỉ hệ thống và thử lại.</translation>
+            <translation>Mở khóa kho thông tin xác thực của hệ thống rồi thử lại.</translation>
         </message>
         <message>
             <source>The system credential store could not complete this action.</source>
-            <translation>Cửa hàng chứng chỉ hệ thống không thể hoàn thành hành động này.</translation>
+            <translation>Kho thông tin xác thực của hệ thống không thể hoàn tất thao tác này.</translation>
         </message>
         <message>
             <source>MEGA could not complete the account request.</source>
-            <translation>MEGA không thể hoàn thành yêu cầu tài khoản.</translation>
+            <translation>MEGA không thể xử lý yêu cầu liên quan đến tài khoản.</translation>
         </message>
         <message>
             <source>Enter your email, password and any requested verification code.</source>
-            <translation>Nhập email, mật khẩu và bất kỳ mã xác minh nào bạn yêu cầu.</translation>
+            <translation>Nhập địa chỉ email, mật khẩu và mã xác minh nếu được yêu cầu.</translation>
         </message>
         <message>
             <source>Enter the email address used to save the session.</source>
@@ -2714,11 +2714,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>This folder already contains an item with that name.</source>
-            <translation>Máy thư này đã chứa một mục có tên đó.</translation>
+            <translation>Thư mục này đã có một mục trùng tên.</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation>Không biết</translation>
+            <translation>Không rõ</translation>
         </message>
         <message>
             <source>%1 free</source>
@@ -2726,11 +2726,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Last update</source>
-            <translation>Cập nhật cuối cùng</translation>
+            <translation>Lần cập nhật gần nhất</translation>
         </message>
         <message>
             <source>Used</source>
-            <translation>Sử dụng</translation>
+            <translation>Đã dùng</translation>
         </message>
         <message>
             <source>Files</source>
@@ -2750,43 +2750,43 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Some files could not be read.</source>
-            <translation>Một số tập tin không thể đọc được.</translation>
+            <translation>Không thể đọc một số tệp.</translation>
         </message>
         <message>
             <source>Preparing files…</source>
-            <translation>Đang chuẩn bị tập tin…</translation>
+            <translation>Đang chuẩn bị tệp…</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>Không tài khoản nào có đủ không gian.</translation>
+            <translation>Không có tài khoản nào đủ dung lượng trống.</translation>
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Các tập tin được chọn vượt quá giới hạn hàng tải lên.</translation>
+            <translation>Các tệp đã chọn vượt quá giới hạn của hàng đợi tải lên.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Tải lên / Hủy bỏ</translation>
+            <translation>Đã hủy tải lên.</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
-            <translation>Một tệp có tên này đã có trong danh sách tải lên.</translation>
+            <translation>Danh sách tải lên đã có một tệp trùng tên.</translation>
         </message>
         <message>
             <source>Uploading file…</source>
-            <translation>Lưu tập tải lên…</translation>
+            <translation>Đang tải tệp lên…</translation>
         </message>
         <message>
             <source>Working with MEGA…</source>
-            <translation>Làm việc với MEGA…</translation>
+            <translation>Đang làm việc với MEGA…</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Kiểm tra không gian sẵn có…</translation>
+            <translation>Đang kiểm tra dung lượng trống…</translation>
         </message>
         <message>
             <source>The upload completed but the link could not be created.</source>
-            <translation>Việc tải lên đã hoàn thành nhưng liên kết không thể được tạo ra.</translation>
+            <translation>Đã tải lên xong nhưng không thể tạo liên kết.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -2794,23 +2794,23 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Unable to verify the available space.</source>
-            <translation>Không thể xác minh không gian có sẵn.</translation>
+            <translation>Không thể xác minh dung lượng trống.</translation>
         </message>
         <message>
             <source>The cloud drive and the Rubbish Bin are empty.</source>
-            <translation>Máy lưu trữ đám mây và thùng rác trống.</translation>
+            <translation>Ổ đĩa đám mây và thùng rác đều trống.</translation>
         </message>
         <message>
             <source>The account contents have changed. Refresh and try again.</source>
-            <translation>Nội dung tài khoản đã thay đổi.</translation>
+            <translation>Nội dung tài khoản đã thay đổi. Hãy làm mới rồi thử lại.</translation>
         </message>
         <message>
             <source>The account could not be emptied.</source>
-            <translation>Tài khoản không thể làm trống.</translation>
+            <translation>Không thể xóa toàn bộ nội dung tài khoản.</translation>
         </message>
         <message>
             <source>Moving…</source>
-            <translation>Dời đi...</translation>
+            <translation>Đang di chuyển…</translation>
         </message>
         <message>
             <source>Deleting…</source>
@@ -2818,7 +2818,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Copying…</source>
-            <translation>Sao chép...</translation>
+            <translation>Đang sao chép…</translation>
         </message>
         <message>
             <source>Deleted permanently.</source>
@@ -2826,15 +2826,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Move completed.</source>
-            <translation>Di chuyển hoàn thành.</translation>
+            <translation>Đã di chuyển xong.</translation>
         </message>
         <message>
             <source>Copy completed.</source>
-            <translation>Bản sao hoàn thành.</translation>
+            <translation>Đã sao chép xong.</translation>
         </message>
         <message>
             <source>This item is shared, public or has previous versions.</source>
-            <translation>Khoản này được chia sẻ, công khai hoặc có phiên bản trước đó.</translation>
+            <translation>Mục này đang được chia sẻ, được công khai hoặc có phiên bản trước.</translation>
         </message>
         <message>
             <source>Could not delete all items.</source>
@@ -2842,23 +2842,23 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Could not complete the move. Check both folders before retrying.</source>
-            <translation>Không thể hoàn thành chuyển động, hãy kiểm tra cả hai thư mục trước khi thử lại.</translation>
+            <translation>Không thể hoàn tất việc di chuyển. Hãy kiểm tra cả hai thư mục trước khi thử lại.</translation>
         </message>
         <message>
             <source>Could not complete the copy. Check the destination before retrying.</source>
-            <translation>Không thể hoàn thành bản sao, hãy kiểm tra điểm đến trước khi thử lại.</translation>
+            <translation>Không thể hoàn tất việc sao chép. Hãy kiểm tra nơi lưu trước khi thử lại.</translation>
         </message>
         <message>
             <source>Creating public links…</source>
-            <translation>Tạo các liên kết công cộng...</translation>
+            <translation>Đang tạo liên kết công khai…</translation>
         </message>
         <message>
             <source>Revoking public links…</source>
-            <translation>Tháo lại các liên kết công cộng...</translation>
+            <translation>Đang thu hồi liên kết công khai…</translation>
         </message>
         <message>
             <source>Copying public links…</source>
-            <translation>Sao chép các liên kết công cộng...</translation>
+            <translation>Đang sao chép liên kết công khai…</translation>
         </message>
         <message>
             <source>Reconnections</source>
@@ -2866,19 +2866,19 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Name changed.</source>
-            <translation>Tên đổi.</translation>
+            <translation>Đã đổi tên.</translation>
         </message>
         <message>
             <source>Folder created.</source>
-            <translation>Dữ liệu được tạo ra.</translation>
+            <translation>Đã tạo thư mục.</translation>
         </message>
         <message>
             <source>Public link revoked.</source>
-            <translation>Liên kết công khai bị hủy bỏ.</translation>
+            <translation>Đã thu hồi liên kết công khai.</translation>
         </message>
         <message>
             <source>Links revoked</source>
-            <translation>Các liên kết bị hủy bỏ</translation>
+            <translation>Liên kết đã thu hồi</translation>
         </message>
         <message>
             <source>Links created</source>
@@ -2886,19 +2886,19 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>No active public links.</source>
-            <translation>Không có liên kết công cộng hoạt động.</translation>
+            <translation>Không có liên kết công khai nào đang hoạt động.</translation>
         </message>
         <message>
             <source>Public link copied.</source>
-            <translation>Liên kết công cộng được sao chép.</translation>
+            <translation>Đã sao chép liên kết công khai.</translation>
         </message>
         <message>
             <source>Links copied</source>
-            <translation>Các liên kết được sao chép</translation>
+            <translation>Liên kết đã sao chép</translation>
         </message>
         <message>
             <source>The selected item has changed. Refresh and try again.</source>
-            <translation>Các mục đã được chọn đã thay đổi, làm mới và thử lại.</translation>
+            <translation>Mục đã chọn đã thay đổi. Hãy làm mới rồi thử lại.</translation>
         </message>
         <message>
             <source>%1 of %2</source>
@@ -2906,47 +2906,47 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Some changes may already be visible. Refresh before trying again.</source>
-            <translation>Một số thay đổi có thể đã được nhìn thấy.</translation>
+            <translation>Một số thay đổi có thể đã hiển thị. Hãy làm mới trước khi thử lại.</translation>
         </message>
         <message>
             <source>Session saved in the system credential store.</source>
-            <translation>Trò chơi được lưu trong cửa hàng chứng chỉ hệ thống.</translation>
+            <translation>Đã lưu phiên vào kho thông tin xác thực của hệ thống.</translation>
         </message>
         <message>
             <source>File uploaded.</source>
-            <translation>Tệp tải lên.</translation>
+            <translation>Đã tải tệp lên.</translation>
         </message>
         <message>
             <source>MEGA moved the uploaded file to the Rubbish Bin as %1.</source>
-            <translation>MEGA chuyển tập tin được tải lên vào thùng rác như là %1.</translation>
+            <translation>MEGA đã chuyển tệp vừa tải lên vào thùng rác với tên %1.</translation>
         </message>
         <message>
             <source>The uploaded file remains in this folder as %1.</source>
-            <translation>Các tập tin tải lên vẫn còn trong thư mục này như %1.</translation>
+            <translation>Tệp vừa tải lên vẫn nằm trong thư mục này với tên %1.</translation>
         </message>
         <message>
             <source>The upload was redirected. Check the MEGA Rubbish Bin for %1 before retrying.</source>
-            <translation>Việc tải lên đã được chuyển hướng, kiểm tra thùng rác MEGA cho %1 trước khi thử lại.</translation>
+            <translation>Lượt tải lên đã được chuyển hướng. Hãy tìm %1 trong thùng rác MEGA trước khi thử lại.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Refresh before retrying.</source>
-            <translation>MEGA không thể xác nhận tải lên.</translation>
+            <translation>MEGA không thể xác nhận lượt tải lên. Hãy làm mới trước khi thử lại.</translation>
         </message>
         <message>
             <source>MEGA could not confirm the upload. Check this folder for %1 before retrying.</source>
-            <translation>MEGA không thể xác nhận tải lên. kiểm tra thư mục này cho %1 trước khi thử lại.</translation>
+            <translation>MEGA không thể xác nhận lượt tải lên. Hãy tìm %1 trong thư mục này trước khi thử lại.</translation>
         </message>
         <message>
             <source>A file or folder with that name already exists at the destination.</source>
-            <translation>Một tệp hoặc thư mục có tên đó đã tồn tại tại điểm đến.</translation>
+            <translation>Nơi lưu đã có tệp hoặc thư mục trùng tên.</translation>
         </message>
         <message>
             <source>The destination folder is unavailable.</source>
-            <translation>Bộ thư mục đích không có sẵn.</translation>
+            <translation>Thư mục đích không khả dụng.</translation>
         </message>
         <message>
             <source>Choose a regular local file with a valid name for this folder.</source>
-            <translation>Chọn một tệp địa phương thông thường với tên hợp lệ cho thư mục này.</translation>
+            <translation>Chọn một tệp thông thường trên máy có tên hợp lệ cho thư mục này.</translation>
         </message>
         <message>
             <source>This session belongs to a different MEGA account.</source>
@@ -2954,7 +2954,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Could not update the local copy.</source>
-            <translation>Không thể cập nhật bản sao địa phương.</translation>
+            <translation>Không thể cập nhật bản sao cục bộ.</translation>
         </message>
         <message>
             <source>The folder in MEGA has changed. Check its contents before resuming.</source>
@@ -2962,7 +2962,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Dữ liệu nguồn hoặc thư mục đã thay đổi.</translation>
+            <translation>Tệp hoặc thư mục nguồn đã thay đổi.</translation>
         </message>
         <message>
             <source>Some items may already be in the destination folder.</source>
@@ -2977,7 +2977,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <name>mb2::desktop::AccountLinks</name>
         <message>
             <source>Sign in and wait for pending transfers to finish.</source>
-            <translation>Đăng nhập và đợi các tác vụ truyền đang chờ hoàn tất.</translation>
+            <translation>Đăng nhập và đợi các lượt truyền đang chờ hoàn tất.</translation>
         </message>
         <message>
             <source>Stopped</source>
@@ -2992,26 +2992,26 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <name>mb2::desktop::DesktopPreferences</name>
         <message>
             <source>System default</source>
-            <translation>Mặc định hệ thống</translation>
+            <translation>Mặc định của hệ thống</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::DesktopTray</name>
         <message>
             <source>Downloads have finished.</source>
-            <translation>Đã tải xuống xong.</translation>
+            <translation>Các lượt tải xuống đã kết thúc.</translation>
         </message>
         <message>
             <source>Uploads have finished.</source>
-            <translation>Đã tải lên xong.</translation>
+            <translation>Các lượt tải lên đã kết thúc.</translation>
         </message>
         <message>
             <source>Show</source>
-            <translation>LẬT BÀI</translation>
+            <translation>Hiện</translation>
         </message>
         <message>
             <source>Hide</source>
-            <translation>Cẩn trốn</translation>
+            <translation>Ẩn</translation>
         </message>
         <message>
             <source>All transfers have finished.</source>
@@ -3019,7 +3019,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Quit</source>
-            <translation>Quên đi.</translation>
+            <translation>Thoát</translation>
         </message>
         <message>
             <source>MegaBasterd2</source>
@@ -3030,7 +3030,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <name>mb2::desktop::FileTools</name>
         <message>
             <source>Files are ready.</source>
-            <translation>Các tập tin đã sẵn sàng.</translation>
+            <translation>Các tệp đã sẵn sàng.</translation>
         </message>
         <message>
             <source>File merged. Some source files could not be deleted.</source>
@@ -3038,15 +3038,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>File operation cancelled.</source>
-            <translation>Hoạt động tập tin bị hủy bỏ.</translation>
+            <translation>Đã hủy thao tác với tệp.</translation>
         </message>
         <message>
             <source>Check the files, available space and destination.</source>
-            <translation>Kiểm tra hồ sơ, không gian và điểm đến.</translation>
+            <translation>Kiểm tra các tệp, dung lượng trống và nơi lưu.</translation>
         </message>
         <message>
             <source>Missing or invalid parts.</source>
-            <translation>Các bộ phận bị mất tích hoặc không hợp lệ.</translation>
+            <translation>Thiếu phần hoặc có phần không hợp lệ.</translation>
         </message>
         <message>
             <source>SHA-1 verification failed. The merged file, the parts and the .sha1 file have been kept.</source>
@@ -3054,22 +3054,22 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>A destination file already exists.</source>
-            <translation>Một tập tin đích đã tồn tại.</translation>
+            <translation>Tệp đích đã tồn tại.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Nhận quyền bị từ chối, kiểm tra hộp thư và mật khẩu.</translation>
+            <translation>Truy cập bị từ chối. Hãy kiểm tra hộp thư và mật khẩu.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
-            <translation>Có quá nhiều yêu cầu.</translation>
+            <translation>Có quá nhiều yêu cầu. Hãy thử lại sau.</translation>
         </message>
         <message>
             <source>The message is too large to display.</source>
-            <translation>Thông điệp quá lớn để hiển thị.</translation>
+            <translation>Thư quá lớn nên không thể hiển thị.</translation>
         </message>
         <message>
             <source>Could not read the mailbox.</source>
@@ -3077,7 +3077,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>The server returned an invalid response.</source>
-            <translation>Máy chủ trả lời không hợp lệ.</translation>
+            <translation>Máy chủ trả về phản hồi không hợp lệ.</translation>
         </message>
         <message>
             <source>No subject</source>
@@ -3085,7 +3085,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>No plain text available.</source>
-            <translation>Không có văn bản đơn giản.</translation>
+            <translation>Không có nội dung dạng văn bản thuần túy.</translation>
         </message>
     </context>
     <context>
@@ -3104,7 +3104,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source> / Refresh to load remote lists</source>
-            <translation> / Tự cập nhật để tải danh sách từ xa</translation>
+            <translation> / Làm mới để tải danh sách từ xa</translation>
         </message>
         <message>
             <source>Unavailable lists: %1. The last valid entries were kept.</source>
@@ -3112,27 +3112,27 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Proxy lists updated.</source>
-            <translation>Danh sách đại diện được cập nhật.</translation>
+            <translation>Đã cập nhật các danh sách proxy.</translation>
         </message>
         <message>
             <source>Could not update the proxy lists.</source>
-            <translation>Không thể cập nhật danh sách đại diện.</translation>
+            <translation>Không thể cập nhật các danh sách proxy.</translation>
         </message>
         <message>
             <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 nguồn / %2 thêm / %3 bỏ qua</translation>
+            <translation>%1 nguồn / đã thêm %2 / đã bỏ qua %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
-            <translation>Chờ cho việc phục hồi kho</translation>
+            <translation>Đang chờ khôi phục kho thông tin xác thực</translation>
         </message>
         <message>
             <source>Unverified</source>
-            <translation>Không được xác minh</translation>
+            <translation>Chưa xác minh</translation>
         </message>
         <message>
             <source>Active requests</source>
-            <translation>Các yêu cầu hoạt động</translation>
+            <translation>Yêu cầu đang xử lý</translation>
         </message>
         <message>
             <source>Successful requests</source>
@@ -3140,11 +3140,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Proxy errors</source>
-            <translation>Trận lỗi đại diện</translation>
+            <translation>Lỗi proxy</translation>
         </message>
         <message>
             <source>Service errors</source>
-            <translation>Trận lỗi dịch vụ</translation>
+            <translation>Lỗi dịch vụ</translation>
         </message>
         <message>
             <source>Average duration</source>
@@ -3156,51 +3156,51 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Credential saved</source>
-            <translation>Tài liệu tín dụng được lưu</translation>
+            <translation>Đã lưu thông tin xác thực</translation>
         </message>
         <message>
             <source>No working proxies to export.</source>
-            <translation>Không có nhân viên thay thế để xuất khẩu.</translation>
+            <translation>Không có proxy nào dùng được để xuất.</translation>
         </message>
         <message>
             <source>Could not save the proxy list.</source>
-            <translation>Không thể lưu danh sách đại diện.</translation>
+            <translation>Không thể lưu danh sách proxy.</translation>
         </message>
         <message>
             <source>Proxy list exported.</source>
-            <translation>Danh sách đại diện xuất khẩu.</translation>
+            <translation>Đã xuất danh sách proxy.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this proxy catalog open.</source>
-            <translation>Một cửa sổ MegaBasterd2 khác có danh mục đại diện mở.</translation>
+            <translation>Một cửa sổ MegaBasterd2 khác đang mở danh mục proxy này.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>Các danh mục đại diện không thể khóa được.</translation>
+            <translation>Không thể khóa danh mục proxy.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
-            <translation>Thư mục đại diện không thể mở được.</translation>
+            <translation>Không thể mở danh mục proxy.</translation>
         </message>
         <message>
             <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 lưu / %2 bỏ qua / %3 chứng chỉ không có sẵn</translation>
+            <translation>Đã lưu %1 / đã bỏ qua %2 / không truy cập được %3 mục thông tin xác thực</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
-            <translation>Danh sách được chọn vượt quá giới hạn nhập khẩu.</translation>
+            <translation>Danh sách đã chọn vượt quá giới hạn nhập dữ liệu.</translation>
         </message>
         <message>
             <source>The selected proxy list could not be imported.</source>
-            <translation>Danh sách đại diện được chọn không thể nhập khẩu.</translation>
+            <translation>Không thể nhập danh sách proxy đã chọn.</translation>
         </message>
         <message>
             <source>Proxy removed. Its credential will be removed when the vault is available.</source>
-            <translation>Tài liệu chứng thực của nó sẽ bị loại bỏ khi kho có sẵn.</translation>
+            <translation>Đã xóa proxy. Thông tin xác thực của proxy này sẽ bị xóa khi có thể truy cập lại kho thông tin xác thực.</translation>
         </message>
         <message>
             <source>The proxy could not be removed.</source>
-            <translation>Đơn ủy quyền không thể được gỡ bỏ.</translation>
+            <translation>Không thể xóa proxy.</translation>
         </message>
     </context>
     <context>
@@ -3215,11 +3215,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
-            <translation>Quá nhiều liên kết, chia danh sách thành các lô nhỏ hơn.</translation>
+            <translation>Quá nhiều liên kết. Hãy chia danh sách thành các nhóm nhỏ hơn.</translation>
         </message>
         <message>
             <source>This folder contains no files.</source>
-            <translation>Dữ liệu này không chứa các tập tin.</translation>
+            <translation>Thư mục này không chứa tệp nào.</translation>
         </message>
         <message>
             <source>Enter a complete MEGA folder link.</source>
@@ -3227,23 +3227,23 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Open the MEGA folder again to continue.</source>
-            <translation>Mở thư mục MEGA lại để tiếp tục.</translation>
+            <translation>Mở lại thư mục MEGA để tiếp tục.</translation>
         </message>
         <message>
             <source>The requested item is unavailable in this folder.</source>
-            <translation>Các mục yêu cầu không có sẵn trong thư mục này.</translation>
+            <translation>Mục được yêu cầu không khả dụng trong thư mục này.</translation>
         </message>
         <message>
             <source>MEGA did not respond in time.</source>
-            <translation>MEGA không trả lời kịp thời.</translation>
+            <translation>MEGA không phản hồi kịp thời.</translation>
         </message>
         <message>
             <source>The folder request was cancelled.</source>
-            <translation>Việc yêu cầu thư mục đã bị hủy bỏ.</translation>
+            <translation>Đã hủy yêu cầu truy cập thư mục.</translation>
         </message>
         <message>
             <source>MEGA could not open or list this folder.</source>
-            <translation>MEGA không thể mở hoặc liệt kê thư mục này.</translation>
+            <translation>MEGA không thể mở hoặc liệt kê nội dung thư mục này.</translation>
         </message>
     </context>
     <context>
@@ -3274,23 +3274,23 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Original link copied.</source>
-            <translation>Liên kết gốc được sao chép.</translation>
+            <translation>Đã sao chép liên kết gốc.</translation>
         </message>
         <message>
             <source>The original link is unavailable.</source>
-            <translation>Liên kết ban đầu không có sẵn.</translation>
+            <translation>Liên kết gốc không khả dụng.</translation>
         </message>
         <message>
             <source>Choose a writable download folder in Settings.</source>
-            <translation>Chọn thư mục tải xuống có thể viết trong Settings.</translation>
+            <translation>Trong Cài đặt, chọn thư mục tải xuống mà bạn có quyền ghi.</translation>
         </message>
         <message>
             <source>The selection exceeds the queue capacity of %1 files.</source>
-            <translation>Sự lựa chọn vượt quá khả năng xếp hàng của %1 tập tin.</translation>
+            <translation>Số tệp đã chọn vượt quá giới hạn %1 tệp của hàng đợi.</translation>
         </message>
         <message>
             <source>Choose a local destination folder.</source>
-            <translation>Chọn thư mục đích địa phương.</translation>
+            <translation>Chọn thư mục đích trên máy.</translation>
         </message>
         <message>
             <source>List updated. Cleanup will resume the next time you start the app.</source>
@@ -3298,11 +3298,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>The list was cleared only for this session.</source>
-            <translation>Danh sách chỉ được xóa cho phiên họp này.</translation>
+            <translation>Danh sách chỉ được xóa trong phiên này.</translation>
         </message>
         <message>
             <source>Enter a complete HTTPS link for MEGA or MegaCrypter.</source>
-            <translation>Nhập một liên kết đầy đủ HTTPS cho MEGA hoặc MegaCrypter.</translation>
+            <translation>Nhập liên kết HTTPS đầy đủ của MEGA hoặc MegaCrypter.</translation>
         </message>
         <message>
             <source>Incorrect MegaCrypter password.</source>
@@ -3314,7 +3314,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>MegaCrypter connection failed.</source>
-            <translation>Kết nối MegaCrypter bị hỏng.</translation>
+            <translation>Không thể kết nối với MegaCrypter.</translation>
         </message>
         <message>
             <source>Quota reached. Retry at %1.</source>
@@ -3330,35 +3330,35 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Transfer quota reached. Retry later.</source>
-            <translation>Quảng cáo chuyển nhượng đã đạt được.</translation>
+            <translation>Đã hết hạn mức truyền tệp. Hãy thử lại sau.</translation>
         </message>
         <message>
             <source>MegaCrypter error %1</source>
-            <translation>MegaCrypter lỗi %1</translation>
+            <translation>Lỗi MegaCrypter %1</translation>
         </message>
         <message>
             <source>Invalid MegaCrypter response.</source>
-            <translation>Phản ứng không hợp lệ MegaCrypter.</translation>
+            <translation>Phản hồi từ MegaCrypter không hợp lệ.</translation>
         </message>
         <message>
             <source>The file failed MEGA integrity verification.</source>
-            <translation>Các tập tin thất bại kiểm tra tính toàn vẹn MEGA.</translation>
+            <translation>Tệp không vượt qua bước kiểm tra tính toàn vẹn của MEGA.</translation>
         </message>
         <message>
             <source>The file could not be written.</source>
-            <translation>Các hồ sơ không thể được viết.</translation>
+            <translation>Không thể ghi tệp.</translation>
         </message>
         <message>
             <source>The new order applies only to this session.</source>
-            <translation>Trật tự mới chỉ áp dụng cho phiên họp này.</translation>
+            <translation>Thứ tự mới chỉ áp dụng trong phiên này.</translation>
         </message>
         <message>
             <source>Paused</source>
-            <translation>Chạm dừng</translation>
+            <translation>Tạm dừng</translation>
         </message>
         <message>
             <source>Complete</source>
-            <translation>Toàn bộ</translation>
+            <translation>Hoàn tất</translation>
         </message>
         <message>
             <source>Failed</source>
@@ -3366,7 +3366,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Cancelled</source>
-            <translation>Hủy bỏ</translation>
+            <translation>Đã hủy</translation>
         </message>
         <message>
             <source>%1 / %2</source>
@@ -3374,83 +3374,83 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Held</source>
-            <translation>Được giữ</translation>
+            <translation>Tạm giữ</translation>
         </message>
         <message>
             <source>Frozen</source>
-            <translation>Đang giữ</translation>
+            <translation>Đã đóng băng</translation>
         </message>
         <message>
             <source>Priority</source>
-            <translation>Tự ưu tiên</translation>
+            <translation>Ưu tiên</translation>
         </message>
         <message>
             <source>Private download</source>
-            <translation>Tải riêng</translation>
+            <translation>Tải xuống riêng tư</translation>
         </message>
         <message>
             <source>Choose an absolute local file path for the download.</source>
-            <translation>Chọn một con đường tập tin địa phương tuyệt đối để tải xuống.</translation>
+            <translation>Chọn đường dẫn tuyệt đối đến tệp trên máy để lưu bản tải xuống.</translation>
         </message>
         <message>
             <source>A transfer already uses that save location.</source>
-            <translation>Một chuyển nhượng đã sử dụng vị trí lưu đó.</translation>
+            <translation>Một lượt truyền khác đang dùng vị trí lưu đó.</translation>
         </message>
         <message>
             <source>Import an eligible authorized proxy before requesting SmartProxy.</source>
-            <translation>Nhập khẩu một đại diện được ủy quyền đủ điều kiện trước khi yêu cầu SmartProxy.</translation>
+            <translation>Trước khi dùng SmartProxy, hãy nhập một proxy đáp ứng yêu cầu mà bạn được phép sử dụng.</translation>
         </message>
         <message>
             <source>Could not read the saved private download.</source>
-            <translation>Không thể đọc được bản tải xuống riêng được lưu lại.</translation>
+            <translation>Không thể đọc thông tin lượt tải xuống riêng tư đã lưu.</translation>
         </message>
         <message>
             <source>The queue settings for this download could not be saved.</source>
-            <translation>Các cài đặt xếp hàng cho tải xuống này không thể được lưu.</translation>
+            <translation>Không thể lưu cài đặt hàng đợi cho lượt tải xuống này.</translation>
         </message>
         <message>
             <source>Stopping the active transfer before closing…</source>
-            <translation>Ngừng chuyển động hoạt động trước khi đóng cửa…</translation>
+            <translation>Đang dừng lượt truyền đang chạy trước khi đóng…</translation>
         </message>
         <message>
             <source>Queued</source>
-            <translation>Đặt hàng</translation>
+            <translation>Trong hàng đợi</translation>
         </message>
         <message>
             <source>Waiting for retry</source>
-            <translation>Chờ đợi thử lại</translation>
+            <translation>Đang chờ thử lại</translation>
         </message>
         <message>
             <source>Running</source>
-            <translation>Đi chạy</translation>
+            <translation>Đang chạy</translation>
         </message>
         <message>
             <source>Stopping…</source>
-            <translation>Ngừng lại…</translation>
+            <translation>Đang dừng…</translation>
         </message>
         <message>
             <source>This download requires an authorized SmartProxy route.</source>
-            <translation>Việc tải xuống này đòi hỏi một tuyến đường được ủy quyền SmartProxy.</translation>
+            <translation>Lượt tải xuống này cần một tuyến kết nối SmartProxy được cấp phép.</translation>
         </message>
         <message>
             <source>The saved link is missing from the credential vault.</source>
-            <translation>Cụm liên kết được lưu lại bị mất trong kho tín dụng.</translation>
+            <translation>Không tìm thấy liên kết đã lưu trong kho thông tin xác thực.</translation>
         </message>
         <message>
             <source>The credential vault could not return this link.</source>
-            <translation>Kho tài liệu không thể trả lại liên kết này.</translation>
+            <translation>Không thể lấy liên kết này từ kho thông tin xác thực.</translation>
         </message>
         <message>
             <source>This private download is no longer available.</source>
-            <translation>Việc tải xuống cá nhân này không còn có.</translation>
+            <translation>Lượt tải xuống riêng tư này không còn khả dụng.</translation>
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
-            <translation>Tới thiệu %1 trong MegaDoctor để tiếp tục.</translation>
+            <translation>Làm mới %1 trong MegaDoctor để tiếp tục.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Dữ liệu nguồn hoặc thư mục đã thay đổi.</translation>
+            <translation>Tệp hoặc thư mục nguồn đã thay đổi.</translation>
         </message>
         <message>
             <source>Invalid public file link.</source>
@@ -3466,7 +3466,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>The destination already exists or could not be used safely.</source>
-            <translation>Điểm đến đã tồn tại hoặc không thể được sử dụng an toàn.</translation>
+            <translation>Nơi lưu đã tồn tại hoặc không thể sử dụng an toàn.</translation>
         </message>
         <message>
             <source>Could not save the retry. The original download is still available.</source>
@@ -3478,23 +3478,23 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>No eligible SmartProxy route or proxy credential is available.</source>
-            <translation>Không có giấy chứng nhận tuyến đường SmartProxy hoặc đại diện đủ điều kiện.</translation>
+            <translation>Không có tuyến kết nối SmartProxy phù hợp hoặc không có thông tin xác thực proxy khả dụng.</translation>
         </message>
         <message>
             <source>MEGA error %1</source>
-            <translation>MEGA lỗi %1</translation>
+            <translation>Lỗi MEGA %1</translation>
         </message>
         <message>
             <source>The transfer could not be started or saved.</source>
-            <translation>Việc chuyển không thể được bắt đầu hoặc lưu.</translation>
+            <translation>Không thể bắt đầu hoặc lưu lượt truyền.</translation>
         </message>
         <message>
             <source>Transfer history could not be opened.</source>
-            <translation>Lịch sử chuyển nhượng không thể mở được.</translation>
+            <translation>Không thể mở lịch sử truyền tệp.</translation>
         </message>
         <message>
             <source>Another MegaBasterd2 window has this transfer queue open.</source>
-            <translation>Một cửa sổ MegaBasterd2 khác mở hàng chuyển nhượng này.</translation>
+            <translation>Một cửa sổ MegaBasterd2 khác đang mở hàng đợi truyền tệp này.</translation>
         </message>
         <message>
             <source>Could not restore the retry details.</source>
@@ -3506,30 +3506,30 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Some links could not be copied.</source>
-            <translation>Một số liên kết không thể sao chép được.</translation>
+            <translation>Không thể sao chép một số liên kết.</translation>
         </message>
         <message>
             <source>Download links copied.</source>
-            <translation>Download link được sao chép.</translation>
+            <translation>Đã sao chép liên kết tải xuống.</translation>
         </message>
         <message>
             <source>Some recent transfers could not be saved to history.</source>
-            <translation>Một số chuyển nhượng gần đây không thể được lưu lại trong lịch sử.</translation>
+            <translation>Không thể lưu một số lượt truyền gần đây vào lịch sử.</translation>
         </message>
         <message>
             <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
-            <translation>Không lưu được nguồn. Sau khi khởi động lại, hãy thêm cùng tệp với cùng đích và thư mục tạm để khôi phục các khối đã xác minh.</translation>
+            <translation>Không thể lưu nguồn. Sau khi khởi động lại, hãy thêm lại cùng tệp với cùng nơi lưu và thư mục tạm để tiếp tục tải từ các khối đã xác minh.</translation>
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
-            <translation>Không lưu được tiến độ. Kiểm tra bộ nhớ cục bộ và thử lại.</translation>
+            <translation>Không thể lưu tiến trình tải xuống. Hãy kiểm tra bộ nhớ cục bộ rồi thử lại.</translation>
         </message>
     </context>
     <context>
         <name>mb2::desktop::UploadQueue</name>
         <message>
             <source>Preparing files…</source>
-            <translation>Đang chuẩn bị tập tin…</translation>
+            <translation>Đang chuẩn bị tệp…</translation>
         </message>
         <message>
             <source>Files</source>
@@ -3545,7 +3545,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>The selected files exceed the upload queue limit.</source>
-            <translation>Các tập tin được chọn vượt quá giới hạn hàng tải lên.</translation>
+            <translation>Các tệp đã chọn vượt quá giới hạn của hàng đợi tải lên.</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3553,11 +3553,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Some files could not be read.</source>
-            <translation>Một số tập tin không thể đọc được.</translation>
+            <translation>Không thể đọc một số tệp.</translation>
         </message>
         <message>
             <source>Upload cancelled.</source>
-            <translation>Tải lên / Hủy bỏ</translation>
+            <translation>Đã hủy tải lên.</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
@@ -3565,27 +3565,27 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>No account has enough free space.</source>
-            <translation>Không tài khoản nào có đủ không gian.</translation>
+            <translation>Không có tài khoản nào đủ dung lượng trống.</translation>
         </message>
         <message>
             <source>Checking available space…</source>
-            <translation>Kiểm tra không gian sẵn có…</translation>
+            <translation>Đang kiểm tra dung lượng trống…</translation>
         </message>
         <message>
             <source>A file with this name is already in the upload list.</source>
-            <translation>Một tệp có tên này đã có trong danh sách tải lên.</translation>
+            <translation>Danh sách tải lên đã có một tệp trùng tên.</translation>
         </message>
         <message>
             <source>The upload list could not be restored. Your saved data has been preserved.</source>
-            <translation>Danh sách tải lên không thể phục hồi được. Dữ liệu lưu của bạn đã được bảo tồn.</translation>
+            <translation>Không thể khôi phục danh sách tải lên. Dữ liệu đã lưu của bạn vẫn được giữ nguyên.</translation>
         </message>
         <message>
             <source>Changes to the upload list could not be saved.</source>
-            <translation>Những thay đổi vào danh sách tải lên không thể được lưu.</translation>
+            <translation>Không thể lưu thay đổi trong danh sách tải lên.</translation>
         </message>
         <message>
             <source>Waiting to upload</source>
-            <translation>Chờ để tải lên</translation>
+            <translation>Đang chờ tải lên</translation>
         </message>
         <message>
             <source>Could not read the MEGA links.</source>
@@ -3603,83 +3603,83 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <name>SettingsHelp</name>
         <message>
             <source>Change the interface language without stopping transfers.</source>
-            <translation>Ngôn ngữ / Mặc định hệ thống</translation>
+            <translation>Đổi ngôn ngữ giao diện mà không dừng các lượt truyền.</translation>
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Hệ thống / Ánh sáng / Đen tối</translation>
+            <translation>Dùng giao diện của hệ thống hoặc chọn chế độ sáng hay tối.</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>hiển thị biểu tượng trong tray hệ thống / Truyền tệp</translation>
+            <translation>Khi bạn đóng cửa sổ, các lượt truyền vẫn tiếp tục chạy trong khay hệ thống.</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
-            <translation>Hiện xác nhận khi sao chép / Đã sao chép vào bộ nhớ tạm</translation>
+            <translation>Hiện thông báo ngắn khi bạn sao chép một mục vào bộ nhớ tạm.</translation>
         </message>
         <message>
             <source>Show a desktop notification when the queue finishes.</source>
-            <translation>Thông báo ở khay hệ thống khi truyền xong</translation>
+            <translation>Hiện thông báo trên màn hình khi xử lý xong hàng đợi.</translation>
         </message>
         <message>
             <source>Close the app once all transfers have succeeded. A failed transfer keeps it open.</source>
-            <translation>Đóng ứng dụng khi tất cả lượt truyền đều thành công. Nếu có lỗi, ứng dụng vẫn mở.</translation>
+            <translation>Đóng ứng dụng khi tất cả lượt truyền đều thành công. Nếu có lượt truyền thất bại, ứng dụng vẫn mở.</translation>
         </message>
         <message>
             <source>Store incomplete downloads here. Choose a local disk with enough free space.</source>
-            <translation>Thư mục tạm cho lượt tải xuống mới / Chọn một thư mục địa phương có thể viết.</translation>
+            <translation>Lưu các tệp đang tải dở tại đây. Hãy chọn ổ đĩa trên máy có đủ dung lượng trống.</translation>
         </message>
         <message>
             <source>Queue all files in a folder link without opening the selection dialog.</source>
-            <translation>Thêm toàn bộ thư mục mà không yêu cầu chọn tệp</translation>
+            <translation>Đưa tất cả tệp trong liên kết thư mục vào hàng đợi mà không mở hộp thoại chọn tệp.</translation>
         </message>
         <message>
             <source>Request a fresh file list from MEGA instead of using the saved copy.</source>
-            <translation>Luôn tải lại thư mục từ MEGA</translation>
+            <translation>Yêu cầu danh sách tệp mới từ MEGA thay vì dùng bản đã lưu.</translation>
         </message>
         <message>
             <source>Join numbered parts once the complete set has downloaded.</source>
-            <translation>Tự động ghép các phần đã tải xuống</translation>
+            <translation>Ghép các phần được đánh số khi đã tải xuống đủ tất cả các phần.</translation>
         </message>
         <message>
             <source>Keep the merged file and remove its parts only after verification succeeds.</source>
-            <translation>Xóa các phần đã tải sau khi xác minh thành công</translation>
+            <translation>Giữ lại tệp đã ghép và chỉ xóa các phần sau khi xác minh thành công.</translation>
         </message>
         <message>
             <source>Retain partial data so you can resume a cancelled download.</source>
-            <translation>Giữ các khối đã tải xuống khi hủy / Tải xuống / Tiếp tục</translation>
+            <translation>Giữ dữ liệu đã tải để bạn có thể tiếp tục lượt tải xuống đã hủy.</translation>
         </message>
         <message>
             <source>Look for supported download links in copied text.</source>
-            <translation>Khám phá các liên kết trên clipboard / Thêm liên kết</translation>
+            <translation>Tìm các liên kết tải xuống được hỗ trợ trong văn bản đã sao chép.</translation>
         </message>
         <message>
             <source>Generate previews for compatible photos and videos during upload.</source>
-            <translation>Tạo hình thu nhỏ cho ảnh và video khi tải lên</translation>
+            <translation>Tạo bản xem trước cho ảnh và video được hỗ trợ trong khi tải lên.</translation>
         </message>
         <message>
             <source>Add a text file containing the media details to the upload.</source>
-            <translation>Tải siêu dữ liệu lên dưới dạng TXT / Siêu dữ liệu video</translation>
+            <translation>Tải lên kèm một tệp văn bản chứa thông tin chi tiết về nội dung đa phương tiện.</translation>
         </message>
         <message>
             <source>Use the configured SmartProxy rules by default for new downloads.</source>
-            <translation>Thiết lập SmartProxy</translation>
+            <translation>Mặc định áp dụng các quy tắc SmartProxy đã cấu hình cho lượt tải xuống mới.</translation>
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Dùng hạn mức trực tiếp của MEGA trước / SmartProxy</translation>
+            <translation>Dùng hạn mức tải trực tiếp từ MEGA trước khi chuyển sang SmartProxy.</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>
-            <translation>Chọn ngẫu nhiên giữa các proxy có cùng mức ưu tiên</translation>
+            <translation>Chọn ngẫu nhiên giữa các proxy đồng hạng.</translation>
         </message>
         <message>
             <source>Choose a new route after each block downloads successfully.</source>
-            <translation>Chuyển sau mỗi khối thành công</translation>
+            <translation>Chọn tuyến kết nối mới sau mỗi khối dữ liệu tải xuống thành công.</translation>
         </message>
         <message>
             <source>Reload saved SmartProxy sources now.</source>
-            <translation>Làm mới / SmartProxy</translation>
+            <translation>Tải lại ngay các nguồn SmartProxy đã lưu.</translation>
         </message>
         <message>
             <source>Record diagnostic events for troubleshooting. The live view keeps the latest %1 lines.</source>
@@ -3690,7 +3690,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         <name>mb2::desktop::Streaming</name>
         <message>
             <source>No MEGA or MegaCrypter file links found.</source>
-            <translation>Không tìm thấy liên kết MEGA hoặc MegaCrypter.</translation>
+            <translation>Không tìm thấy liên kết tệp MEGA hoặc MegaCrypter.</translation>
         </message>
         <message>
             <source>Check the links and port.</source>
@@ -3706,7 +3706,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Cannot open file link %1.</source>
-            <translation>Không mở được liên kết %1.</translation>
+            <translation>Không thể mở liên kết tệp %1.</translation>
         </message>
         <message>
             <source>Check the names and numbering of the parts.</source>
@@ -3718,14 +3718,14 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
-            <translation>Lỗi đọc. Hãy mở lại liên kết.</translation>
+            <translation>Không thể đọc dữ liệu phát trực tuyến. Hãy mở lại liên kết để thử lại.</translation>
         </message>
     </context>
     <context>
         <name>QObject</name>
         <message>
             <source>Cannot load proxy credentials. Unlock the system credential store and retry.</source>
-            <translation>Không thể tải thông tin ủy quyền. Mở khóa cửa hàng chứng chỉ hệ thống và thử lại.</translation>
+            <translation>Không thể tải thông tin xác thực proxy. Hãy mở khóa kho thông tin xác thực của hệ thống rồi thử lại.</translation>
         </message>
     </context>
 </TS>
