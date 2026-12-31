@@ -374,7 +374,7 @@ An individual error or cancellation holds remaining uploads on that account whil
 
 Live updates require a signed-in session. SDK sign-in, storage reporting, remote edits and uploads still need validation on live accounts. Account registration is outside this build. The Mail.tm reader has only been exercised with synthetic responses.
 
-The new translations are machine-assisted drafts with reviewed core controls. Native-language review and testing of longer strings on small displays remain open. System dialogs can use the operating system language.
+The interface includes English and 30 translated catalogs. See the [localization guide](localization.md) for regional terminology, review procedures and compact-window checks. Native speakers can preview corrections before submitting them. System dialogs can use the operating system language.
 
 ### SmartProxy validation
 
