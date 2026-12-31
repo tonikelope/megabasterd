@@ -1,0 +1,8 @@
+31 languages, 900 messages per translation, all placeholders preserved
+caught Uploads
+caught Exit when all transfers finish successfully
+caught Dark
+caught Zoom out
+caught General
+caught Generate a .sha1 file
+caught Keep this key private. It will be hidden after 30 seconds.

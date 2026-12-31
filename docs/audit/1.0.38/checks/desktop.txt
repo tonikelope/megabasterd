@@ -1,0 +1,35 @@
+Test project MegaBasterd2
+      Start 14: desktop.legacy_file
+ 1/15 Test #14: desktop.legacy_file ..............   Passed    1.40 sec
+      Start 18: desktop.release
+ 2/15 Test #18: desktop.release ..................   Passed    0.47 sec
+      Start 19: desktop.dlc
+ 3/15 Test #19: desktop.dlc ......................   Passed    0.10 sec
+      Start 20: desktop.smoke
+ 4/15 Test #20: desktop.smoke ....................   Passed   31.61 sec
+      Start 21: desktop.i18n.es
+ 5/15 Test #21: desktop.i18n.es ..................   Passed   80.48 sec
+      Start 23: desktop.proxy_list
+ 6/15 Test #23: desktop.proxy_list ...............   Passed    6.61 sec
+      Start 24: desktop.general_proxy
+ 7/15 Test #24: desktop.general_proxy ............   Passed    3.42 sec
+      Start 25: desktop.translation_profile
+ 8/15 Test #25: desktop.translation_profile ......   Passed    2.15 sec
+      Start 26: desktop.catalogs
+ 9/15 Test #26: desktop.catalogs .................   Passed    0.88 sec
+      Start 27: desktop.automation
+10/15 Test #27: desktop.automation ...............   Passed    1.65 sec
+      Start 28: desktop.queue.native
+11/15 Test #28: desktop.queue.native .............   Passed   38.66 sec
+      Start 29: desktop.streaming
+12/15 Test #29: desktop.streaming ................   Passed    6.19 sec
+      Start 30: desktop.download.waits
+13/15 Test #30: desktop.download.waits ...........   Passed    7.72 sec
+      Start 31: desktop.profile_backup
+14/15 Test #31: desktop.profile_backup ...........   Passed    0.47 sec
+      Start 32: desktop.tray
+15/15 Test #32: desktop.tray .....................   Passed    0.48 sec
+
+100% tests passed, 0 tests failed out of 15
+
+Total Test time (real) = 182.36 sec
