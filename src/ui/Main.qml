@@ -133,7 +133,7 @@ ApplicationWindow {
                 Layout.alignment: Qt.AlignRight
                 AppButton { colors: theme; text: qsTr("Cancel"); onClicked: sidWarning.reject() }
                 AppButton {
-                    colors: theme; text: qsTr("Authorize SID")
+                    colors: theme; text: qsTr("Allow sending the SID")
                     onClicked: {
                         sidError.visible = !window.streaming.permit(sidWarning.domain, true)
                         if (!sidError.visible) sidHost.clear()
@@ -769,8 +769,8 @@ ApplicationWindow {
                 color: theme.text
                 wrapMode: Text.Wrap
                 message: confirmHistory.downloadId
-                      ? qsTr("The saved link and partial blocks for this download will be removed.")
-                      : qsTr("Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.")
+                      ? qsTr("The saved link and downloaded blocks for this download will be removed.")
+                      : qsTr("Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.")
             }
             RowLayout {
                 Layout.alignment: Qt.AlignRight
@@ -3386,7 +3386,7 @@ ApplicationWindow {
                                             textFormat: Text.PlainText
                                             color: translationRow.failed || window.preferences.translationError ? theme.accent : theme.muted
                                             text: translationRow.failed ? qsTr("Cannot load the translation file.") :
-                                                  window.preferences.translationError ? qsTr("Cannot save or restore the translation.") :
+                                                  window.preferences.translationError ? qsTr("Could not update or restore the saved translation.") :
                                                   window.preferences.savedTranslation.length > 0
                                                       ? qsTr("Saved for next launch: %1").arg(window.preferences.savedTranslation)
                                                       : window.preferences.translationFile.length ? qsTr("Only load translation files you trust.") : ""
@@ -4148,7 +4148,7 @@ ApplicationWindow {
                                                 id: watchLabel
                                                 Layout.fillWidth: true
                                                 wrapMode: Text.Wrap
-                                                text: qsTr("Check every (seconds)")
+                                                text: qsTr("Check interval (seconds)")
                                                 color: theme.text
                                             }
                                             AppTextField {
@@ -4202,7 +4202,7 @@ ApplicationWindow {
                                 visible: sidDisclosure.checked
                                 Label {
                                     Layout.fillWidth: true; wrapMode: Text.Wrap; color: theme.muted
-                                    text: qsTr("Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.")
+                                    text: qsTr("Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.")
                                 }
                                 RowLayout {
                                     Layout.fillWidth: true
@@ -4502,7 +4502,7 @@ ApplicationWindow {
                             model: ["16","32","64","128","256","512"]
                             currentIndex: window.streaming ? Math.max(0,model.indexOf(String(window.streaming.capacity))) : 2
                         }
-                        CheckBox { id: smartStream; text: window.preferences.downloadAccount.length ? qsTr("SmartProxy (anonymous only)") : "SmartProxy"; palette.windowText: theme.text }
+                        CheckBox { id: smartStream; text: window.preferences.downloadAccount.length ? qsTr("SmartProxy (only without an account)") : "SmartProxy"; palette.windowText: theme.text }
                     }
                     AppButton {
                         id: streamToggle

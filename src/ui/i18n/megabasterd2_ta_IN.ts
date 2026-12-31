@@ -781,7 +781,7 @@
             <translation>பகுதிகளை இணை</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
+            <source>Delete parts and the .sha1 file after successful verification</source>
             <translation>சரிபார்ப்பு வெற்றியடைந்ததும் பகுதிகளையும் .sha1 கோப்பையும் நீக்கு</translation>
         </message>
         <message>
@@ -1020,7 +1020,7 @@
             <translation>கடவுச்சொல்லைச் சரிபார்க்க முடியவில்லை.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>விசையை ரகசியமாக வைத்திருங்கள். 30 வினாடிகளில் மறையும்.</translation>
         </message>
         <message>
@@ -1053,7 +1053,7 @@
         </message>
         <message>
             <source>Type MegaBasterd2 to confirm.</source>
-            <translation>உறுதிப்படுத்த MegaBasterd2 எனத் தட்டச்சு செய்க.</translation>
+            <translation>உறுதிப்படுத்த MegaBasterd2 எனத் தட்டச்சு செய்யவும்.</translation>
         </message>
         <message>
             <source>The local reset could not be completed.</source>
@@ -1103,7 +1103,7 @@
         </message>
         <message>
             <source>Encrypted profile including accounts, passwords, proxies, queues, history and automation. Files are not included. The app will restart.</source>
-            <translation>கணக்குகள், கடவுச்சொற்கள், ப்ராக்ஸிகள், வரிசைகள், வரலாறு மற்றும் தானியக்கத்துடன் மறையாக்கப்பட்ட சுயவிவரம். கோப்புகள் சேர்க்கப்படாது. பயன்பாடு மீண்டும் தொடங்கும்.</translation>
+            <translation>கணக்குகள், கடவுச்சொற்கள், ப்ராக்ஸிகள், வரிசைகள், வரலாறு மற்றும் தானியக்க அமைப்புகள் அடங்கிய மறையாக்கப்பட்ட சுயவிவரம். கோப்புகள் சேர்க்கப்படாது. செயலி மீண்டும் தொடங்கும்.</translation>
         </message>
         <message>
             <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
@@ -1119,15 +1119,15 @@
         </message>
         <message>
             <source>Keep a local copy for future sessions</source>
-            <translation>அடுத்தடுத்த அமர்வுகளுக்கு உள்ளக நகலைச் சேமி</translation>
+            <translation>அடுத்த அமர்வுகளுக்காக இந்தச் சாதனத்தில் ஒரு நகலைச் சேமி</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>மொழிபெயர்ப்பைச் சேமிக்கவோ மீட்டெடுக்கவோ முடியவில்லை.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>சேமித்த மொழிபெயர்ப்பைப் புதுப்பிக்கவோ மீட்டெடுக்கவோ முடியவில்லை.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
-            <translation>அடுத்த முறை தொடங்கும்போது பயன்படுத்தச் சேமித்தது: %1</translation>
+            <translation>அடுத்த முறை தொடங்கும்போது பயன்படுத்தச் சேமிக்கப்பட்டது: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>
@@ -1146,7 +1146,7 @@
             <translation>பதிவிறக்கத்திற்கோ ஸ்ட்ரீமிங்கிற்கோ நீங்கள் தேர்ந்தெடுக்கும் ஒவ்வொரு MEGA கணக்கின் அமர்வு அடையாளமும் (SID) இந்தத் தளத்திற்கு அனுப்பப்படும். இந்தத் தளம் உங்கள் அமர்வையும் ஒதுக்கீட்டையும் பயன்படுத்தக்கூடும். நீங்கள் நம்பும் தளத்திற்கு மட்டுமே அனுமதி வழங்கவும். அனுமதியை ரத்துசெய்யும் வரை அது செல்லுபடியாகும். ரத்துசெய்தாலும் ஏற்கெனவே அனுப்பிய SID ஐத் திரும்பப் பெற முடியாது.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>SID ஐ அனுப்ப அனுமதி</translation>
         </message>
         <message>
@@ -1239,14 +1239,14 @@
         </message>
         <message>
             <source>SmartProxy takes priority for download and streaming data when enabled.</source>
-            <translation>இயக்கப்பட்டால், பதிவிறக்கங்களுக்கும் ஸ்ட்ரீமிங்கிற்கும் SmartProxy முன்னுரிமை பெறும்.</translation>
+            <translation>இயக்கப்பட்டால், பதிவிறக்கம் மற்றும் ஸ்ட்ரீமிங் தரவுப் பரிமாற்றத்தில் SmartProxy முன்னுரிமை பெறும்.</translation>
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
             <translation>MegaCrypter அனுமதிகள் (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
             <translation>பதிவிறக்கத்திற்கும் ஸ்ட்ரீமிங்கிற்கும் தேர்ந்தெடுத்த கணக்கு MEGA மற்றும் அனுமதித்த டொமைன்களுக்கு மட்டுமே பயன்படுத்தப்படும். மற்ற MegaCrypter இணைப்புகள் கணக்கு இல்லாமலேயே அணுகப்படும்.</translation>
         </message>
         <message>
@@ -1259,7 +1259,7 @@
         </message>
         <message>
             <source>Revoke</source>
-            <translation>ரத்துசெய்</translation>
+            <translation>அனுமதியை ரத்துசெய்</translation>
         </message>
         <message>
             <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
@@ -1274,7 +1274,7 @@
             <translation>இடையகம் (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
+            <source>SmartProxy (only without an account)</source>
             <translation>SmartProxy (கணக்கு இல்லாதபோது மட்டும்)</translation>
         </message>
         <message>
@@ -1394,11 +1394,11 @@
             <translation>வரலாற்றை அழி</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
             <translation>இந்தப் பதிவிறக்கத்திற்காகச் சேமித்த இணைப்பும் பகுதியளவு பதிவிறக்கிய தரவுத் தொகுதிகளும் நீக்கப்படும்.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
             <translation>சேமித்த பதிவிறக்க இணைப்புகளும் பகுதியளவு பதிவிறக்கிய தரவுத் தொகுதிகளும் நீக்கப்படும். நடப்பிலுள்ள பரிமாற்றங்களும் முழுமையான கோப்புகளும் பாதுகாக்கப்படும்.</translation>
         </message>
         <message>
@@ -1474,7 +1474,7 @@
             <translation>பதிவிறக்க இணைப்புகள் உள்ள TXT கோப்புகளுக்காக ஒரு கோப்புறையைக் கண்காணி</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>சரிபார்ப்பு இடைவெளி (விநாடிகள்)</translation>
         </message>
         <message>
@@ -1792,7 +1792,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>கணினித் தட்டில் சின்னத்தைக் காட்டு</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>MegaBasterd2 இன் மற்றொரு பதிப்பு இயங்குகிறது. கணினித் தட்டில் அதன் சின்னத்தில் “வெளியேறு” என்பதைத் தேர்ந்தெடுத்து இந்தப் பதிப்பை மீண்டும் திறக்கவும்.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>HTTPS மட்டும் பயன்படுத்தித் தொடர்</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>ஒவ்வொரு சோதனையும் MegaDoctor மூலம் 256 பைட் பொதுக் கோப்பை உருவாக்கி நீக்குகிறது.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>பதிவிறக்கச் சோதனையின்போது MegaDoctor மூலம் 256 பைட் அளவுள்ள பொதுக் கோப்பு உருவாக்கப்படும். அதன் பிறகு அந்தக் கோப்பை நீக்க முயற்சி செய்யப்படும்.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>மேம்பட்ட அமைப்புகள்</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>புதுப்பிப்பு இடைவெளி (நிமிடங்கள், முடக்க 0)</translation>
         </message>
         <message>
@@ -1984,7 +1984,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>ஒவ்வொரு தரவுத் தொகுதியும் வெற்றிகரமாகப் பதிவிறங்கியதும் ப்ராக்ஸியை மாற்று</translation>
+            <translation>ஒவ்வொரு தரவுத் தொகுதியும் வெற்றிகரமாகப் பதிவிறங்கியதும் இணைப்புப் பாதையை மாற்று</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2012,7 +2012,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>பொதுக் கோப்பின் பதிவிறக்கத்தைச் சேர்க்கும்போது SmartProxy ஐத் தேர்ந்தெடுக்கவும். தொலைநிலை DNS பயன்படுத்தும் HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a மற்றும் SOCKS5 ஆதரிக்கப்படுகின்றன.</translation>
+            <translation>பொதுக் கோப்பின் பதிவிறக்கத்தைச் சேர்க்கும்போது SmartProxy ஐத் தேர்ந்தெடுக்கவும். HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a மற்றும் தொலைநிலை DNS பயன்படுத்தும் SOCKS5 ஆதரிக்கப்படுகின்றன.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
@@ -2024,15 +2024,15 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Active routes: %1</source>
-            <translation>பயன்பாட்டில் உள்ள வழித்தடங்கள்: %1</translation>
+            <translation>பயன்பாட்டில் உள்ள இணைப்புப் பாதைகள்: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>
             <translation>இயங்கும் ப்ராக்ஸிகளை உள்நுழைவுத் தகவல்கள் இல்லாமல் ஏற்றுமதி செய்யும்.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
-            <translation>தடுக்கப்பட்ட ப்ராக்ஸிகளைச் சோதி</translation>
+            <source>Include blocked proxies in tests</source>
+            <translation>தடுக்கப்பட்ட ப்ராக்ஸிகளையும் சோதி</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2064,7 +2064,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Saved sources will refill the list on refresh.</source>
-            <translation>புதுப்பிக்கும்போது சேமித்த மூலங்கள் பட்டியலை மீண்டும் நிரப்பும்.</translation>
+            <translation>புதுப்பிக்கும்போது சேமித்த மூலங்களிலிருந்து பட்டியல் மீண்டும் நிரப்பப்படும்.</translation>
         </message>
         <message>
             <source>Quota (HTTP 509)</source>
@@ -2078,8 +2078,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>பதிவிறக்கு</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>%2 கோப்புகளில் %1 / %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>தேர்ந்தெடுத்த கோப்புகள்: %1 (மொத்தம் %2)  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>MEGA இல் பதிவேற்றிய கோப்பை மீண்டும் அனுப்பாமல் சரிபார்க்கவும்.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>MEGA இல் சேமித்த உருப்படிகள் (%1) சரிபார்க்கப்படும். அவை பொருந்தினால் மீதமுள்ள கோப்புகள் மட்டும் பதிவேற்றப்படும்.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>MEGA இல் சரிபார்க்க வேண்டிய சேமித்த உருப்படிகளின் எண்ணிக்கை: %1. அனைத்தும் பொருந்தினால் மீதமுள்ள கோப்புகள் மட்டும் பதிவேற்றப்படும்.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>சேமித்த முன்னேற்றத்தை MEGA ஏற்றால் மீதமுள்ள தொகுதிகள் மட்டுமே பதிவேற்றப்படும். இல்லையெனில் கோப்பு மீண்டும் தொடக்கத்திலிருந்து பதிவேற்றப்படும்.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>புதிய பதிவேற்றம்</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>ஸ்லாட்டுகள் மீண்டும் இணைக்கப்படுகின்றன…</translation>
         </message>
         <message>
@@ -2337,7 +2337,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>வரிசையிலிருந்து அகற்று</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>ஸ்லாட்டுகளை மீண்டும் இணை</translation>
         </message>
         <message>
@@ -2406,7 +2406,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Clear finished transfers</source>
-            <translation>முடிந்த பரிமாற்றங்களை நீக்கு</translation>
+            <translation>முடிந்த பரிமாற்றங்களைப் பட்டியலிலிருந்து அகற்று</translation>
         </message>
     </context>
     <context>
@@ -2814,7 +2814,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Deleting…</source>
-            <translation>நீக்குகிறது…</translation>
+            <translation>நீக்கப்படுகிறது…</translation>
         </message>
         <message>
             <source>Copying…</source>
@@ -2826,11 +2826,11 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Move completed.</source>
-            <translation>நகர்த்தி முடித்தது.</translation>
+            <translation>நகர்த்தும் பணி முடிந்தது.</translation>
         </message>
         <message>
             <source>Copy completed.</source>
-            <translation>நகலெடுத்து முடித்தது.</translation>
+            <translation>நகலெடுக்கும் பணி முடிந்தது.</translation>
         </message>
         <message>
             <source>This item is shared, public or has previous versions.</source>
@@ -2861,7 +2861,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>பொது இணைப்புகள் நகலெடுக்கப்படுகின்றன…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>மறு இணைப்புகள்</translation>
         </message>
         <message>
@@ -3119,8 +3119,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>ப்ராக்ஸி பட்டியல்களைப் புதுப்பிக்க முடியவில்லை.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>மூலங்கள் %1 / சேர்த்தவை %2 / தவிர்த்தவை %3</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>மூலங்கள்: %1 / சேர்த்தவை: %2 / தவிர்த்தவை: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3183,8 +3183,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>ப்ராக்ஸி பட்டியலைத் திறக்க முடியவில்லை.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>சேமித்தவை %1 / தவிர்த்தவை %2 / கிடைக்காத உள்நுழைவுத் தகவல்கள் %3</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>சேமித்தவை: %1 / தவிர்த்தவை: %2 / உள்நுழைவுத் தகவல் கிடைக்காதவை: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,8 +3210,8 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>தேர்ந்தெடுக்கப்பட்ட இணைப்புகள்</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
-            <translation>%1 ஆகிய இடங்களில் உள்ள இணைப்புகளைப் படிக்க முடியவில்லை.</translation>
+            <source>Could not read the links at these positions: %1.</source>
+            <translation>பின்வரும் இடங்களில் உள்ள இணைப்புகளைப் படிக்க முடியவில்லை: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
@@ -3513,11 +3513,15 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
             <translation>பதிவிறக்க இணைப்புகள் நகலெடுக்கப்பட்டன.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>பரிமாற்ற வரலாற்றிலிருந்து பதிவுகளை அகற்ற முடியவில்லை.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>சமீபத்திய சில பரிமாற்றங்களை வரலாற்றில் சேமிக்க முடியவில்லை.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>மூலத்தைச் சேமிக்க முடியவில்லை. சரிபார்த்த தரவுத் தொகுதிகளிலிருந்து தொடர, மறுதொடக்கத்திற்குப் பின் அதே கோப்பை அதே இலக்கு மற்றும் தற்காலிகக் கோப்புறையுடன் சேர்க்கவும்.</translation>
         </message>
         <message>
@@ -3706,7 +3710,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Cannot open file link %1.</source>
-            <translation>%1 என்ற கோப்பு இணைப்பைத் திறக்க முடியவில்லை.</translation>
+            <translation>கோப்பு இணைப்பு எண் %1 ஐத் திறக்க முடியவில்லை.</translation>
         </message>
         <message>
             <source>Check the names and numbering of the parts.</source>

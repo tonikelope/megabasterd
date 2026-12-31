@@ -368,7 +368,7 @@
         </message>
         <message>
             <source>%1 files</source>
-            <translation>%1 файла</translation>
+            <translation>Брой файлове: %1</translation>
         </message>
         <message>
             <source>Automatic allocation</source>
@@ -781,8 +781,8 @@
             <translation>Обединяване на части</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Изтриване на частите и файла .sha1 след проверка</translation>
+            <source>Delete parts and the .sha1 file after successful verification</source>
+            <translation>Изтриване на частите и файла .sha1 след успешна проверка</translation>
         </message>
         <message>
             <source>Start</source>
@@ -1020,7 +1020,7 @@
             <translation>Паролата не може да бъде проверена.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Пазете ключа в тайна. Ще се скрие след 30 секунди.</translation>
         </message>
         <message>
@@ -1119,15 +1119,15 @@
         </message>
         <message>
             <source>Keep a local copy for future sessions</source>
-            <translation>Запази локално копие за следващите сесии</translation>
+            <translation>Запазване на локално копие за следващите сесии</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Преводът не може да бъде запазен или възстановен.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Запазеният превод не можа да бъде актуализиран или възстановен.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
-            <translation>Запазен за следващото стартиране: %1</translation>
+            <translation>Преводът е запазен за следващото стартиране: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>
@@ -1146,12 +1146,12 @@
             <translation>Този сайт ще получи идентификатора на сесията (SID) на всеки акаунт в MEGA, който изберете за изтегляне или стрийминг. Сайтът може да използва сесията и квотата ви. Разрешавайте това само на сайт, на който имате доверие. Разрешението важи до оттеглянето му. Оттеглянето не може да върне вече изпратен SID.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>Разрешаване на изпращането на SID</translation>
         </message>
         <message>
             <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
-            <translation>Използва се за изтегляне и стрийминг от MEGA и упълномощени домейни на MegaCrypter.</translation>
+            <translation>Използва се за изтегляне и стрийминг от MEGA и разрешените домейни на MegaCrypter.</translation>
         </message>
         <message>
             <source>Clear selection</source>
@@ -1246,8 +1246,8 @@
             <translation>Разрешения за MegaCrypter (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>При изтегляне и стрийминг избраният акаунт се използва само за MEGA и разрешените домейни. Останалите връзки на MegaCrypter се отварят анонимно.</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>При изтегляне и стрийминг избраният акаунт се използва само за MEGA и разрешените домейни. Останалите връзки на MegaCrypter се отварят без акаунт.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>Буфер (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (само анонимно)</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy (само без акаунт)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1394,12 +1394,12 @@
             <translation>Изчистване на историята</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
             <translation>Запазената връзка и блоковете на това незавършено изтегляне ще бъдат премахнати.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Запазените връзки за изтегляне и частичните блокове ще бъдат премахнати. Текущите трансфери и завършените файлове ще се запазят.</translation>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
+            <translation>Запазените връзки за изтегляне и блоковете на незавършените изтегляния ще бъдат премахнати. Текущите трансфери и завършените файлове ще се запазят.</translation>
         </message>
         <message>
             <source>Download folder</source>
@@ -1474,7 +1474,7 @@
             <translation>Следене на папка за TXT файлове с връзки за изтегляне</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Интервал за проверка (секунди)</translation>
         </message>
         <message>
@@ -1719,7 +1719,7 @@
         </message>
         <message>
             <source>Debug log</source>
-            <translation>Дневник за отстраняване на грешки</translation>
+            <translation>Диагностичен дневник</translation>
         </message>
         <message>
             <source>Record activity</source>
@@ -1751,7 +1751,7 @@
         </message>
         <message>
             <source>Restore defaults</source>
-            <translation>Възстановяване на настройките по подразбиране</translation>
+            <translation>Възстановяване на стандартните настройки</translation>
         </message>
         <message>
             <source>Import TXT…</source>
@@ -1792,7 +1792,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Показване на икона в системната област</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>Вече работи друга версия на MegaBasterd2. Изберете „Изход“ от менюто на иконата ѝ в системната област и отворете тази версия отново.</translation>
         </message>
         <message>
@@ -1812,7 +1812,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <name>ProxyPage</name>
         <message>
             <source>Test in progress. See the debug log for details.</source>
-            <translation>Тестът е в ход. Подробности ще намерите в дневника за отстраняване на грешки.</translation>
+            <translation>Тестът е в ход. Вижте подробностите в диагностичния дневник.</translation>
         </message>
         <message>
             <source>Cancelling…</source>
@@ -1827,8 +1827,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Продължаване само с HTTPS</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Всеки тест създава и изтрива публичен файл от 256 байта чрез MegaDoctor.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>При теста за изтегляне приложението създава публичен файл от 256 байта чрез MegaDoctor и след това се опитва да го изтрие.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1840,7 +1840,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Edit remote proxy lists</source>
-            <translation>Редактиране на отдалечените списъци с прокси сървъри</translation>
+            <translation>Редактиране на отдалечени прокси списъци</translation>
         </message>
         <message>
             <source>Last checked</source>
@@ -1896,7 +1896,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
-            <translation>Тества отново блокираните прокси сървъри, освен когато се изчаква възстановяване на квотата. Успешният тест отблокира сървъра.</translation>
+            <translation>Тества отново блокираните прокси сървъри с изключение на тези, които изчакват възстановяване на квотата. Успешният тест отблокира сървъра.</translation>
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
@@ -1955,7 +1955,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Разширени настройки</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Интервал на обновяване (мин, 0 за изключване)</translation>
         </message>
         <message>
@@ -2031,7 +2031,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Експортиране на работещите прокси сървъри без данни за вход.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>Тестване на блокираните прокси сървъри</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Изтегляне</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>%1 от %2 файла / %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Избрани файлове: %1 от %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2202,11 +2202,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>1 connection</source>
-            <translation>1 свързване</translation>
+            <translation>1 мрежова връзка</translation>
         </message>
         <message>
             <source>%1 connections</source>
-            <translation>%1 свързвания</translation>
+            <translation>%1 мрежови връзки</translation>
         </message>
         <message>
             <source>Cancel uploads</source>
@@ -2233,11 +2233,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Проверете качения файл в MEGA, без да го изпращате отново.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>Ще бъдат проверени %1 запазени елемента в MEGA. При съвпадение ще се качат само останалите файлове.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>Запазени елементи за проверка в MEGA: %1. При съвпадение ще се качат само останалите файлове.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Ако MEGA приеме запазения напредък, ще се качат само оставащите блокове. В противен случай качването на файла ще започне отначало.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Ново качване</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Слотовете се свързват отново…</translation>
         </message>
         <message>
@@ -2337,7 +2337,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Премахване от опашката</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Повторно свързване на слотовете</translation>
         </message>
         <message>
@@ -2861,7 +2861,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Копиране на публичните връзки…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>Повторни свързвания</translation>
         </message>
         <message>
@@ -2962,7 +2962,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Изходният файл или папка е променен.</translation>
+            <translation>Има промяна в изходния файл или папка.</translation>
         </message>
         <message>
             <source>Some items may already be in the destination folder.</source>
@@ -2992,7 +2992,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <name>mb2::desktop::DesktopPreferences</name>
         <message>
             <source>System default</source>
-            <translation>Език по подразбиране за системата</translation>
+            <translation>Език на системата</translation>
         </message>
     </context>
     <context>
@@ -3061,7 +3061,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Достъпът е отказан. Проверете пощенската кутия и паролата.</translation>
+            <translation>Достъпът е отказан. Проверете адреса на пощенската кутия и паролата.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
@@ -3119,7 +3119,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Списъците с прокси сървъри не могат да бъдат обновени.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
             <translation>Източници: %1 / Добавени: %2 / Пропуснати: %3</translation>
         </message>
         <message>
@@ -3183,7 +3183,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Каталогът с прокси сървъри не може да бъде отворен.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
             <translation>Запазени: %1 / Пропуснати: %2 / Недостъпни данни за вход: %3</translation>
         </message>
         <message>
@@ -3210,8 +3210,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Избрани връзки</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
-            <translation>Връзките на позиции %1 не могат да бъдат прочетени.</translation>
+            <source>Could not read the links at these positions: %1.</source>
+            <translation>Неуспешно прочитане на връзките на следните позиции: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
@@ -3450,7 +3450,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
-            <translation>Изходният файл или папка е променен.</translation>
+            <translation>Има промяна в изходния файл или папка.</translation>
         </message>
         <message>
             <source>Invalid public file link.</source>
@@ -3513,11 +3513,15 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>Връзките за изтегляне са копирани.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Записите не можаха да бъдат премахнати от историята на трансферите.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Някои от последните трансфери не могат да бъдат запазени в историята.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>Източникът не беше запазен. След рестартиране добавете същия файл със същото местоназначение и същата временна папка, за да използвате отново проверените блокове.</translation>
         </message>
         <message>
@@ -3577,7 +3581,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The upload list could not be restored. Your saved data has been preserved.</source>
-            <translation>Списъкът за качване не може да бъде възстановен. Запазените ви данни са съхранени.</translation>
+            <translation>Списъкът за качване не може да бъде възстановен. Запазените данни не са загубени.</translation>
         </message>
         <message>
             <source>Changes to the upload list could not be saved.</source>

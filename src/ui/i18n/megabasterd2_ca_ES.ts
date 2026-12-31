@@ -17,7 +17,7 @@
         </message>
         <message>
             <source>Downloading %1%</source>
-            <translation>S’està baixant el %1%</translation>
+            <translation>S’està baixant: %1%</translation>
         </message>
         <message>
             <source>Verifying startup…</source>
@@ -115,7 +115,7 @@
         </message>
         <message>
             <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
-            <translation>Actualitza l’espai, els fitxers i els enllaços amb la sessió de MEGA o la contrasenya importada.</translation>
+            <translation>Actualitza les dades sobre l’espai, els fitxers i els enllaços amb la sessió de MEGA o la contrasenya importada.</translation>
         </message>
         <message>
             <source>Only new or unverified accounts</source>
@@ -781,7 +781,7 @@
             <translation>Uneix les parts</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
+            <source>Delete parts and the .sha1 file after successful verification</source>
             <translation>Suprimeix les parts i el fitxer .sha1 un cop verificat el fitxer unit</translation>
         </message>
         <message>
@@ -970,7 +970,7 @@
         </message>
         <message>
             <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
-            <translation>Cada ordre s’executa com a màxim un cop cada 2 minuts. «Prova» l’executa a l’instant.</translation>
+            <translation>Cada ordre s’executa automàticament com a màxim un cop cada 2 minuts. «Prova» l’executa a l’instant.</translation>
         </message>
         <message>
             <source>When the download quota is reached</source>
@@ -1020,7 +1020,7 @@
             <translation>No s’ha pogut verificar la contrasenya.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>No comparteixis aquesta clau. S’amagarà d’aquí a 30 segons.</translation>
         </message>
         <message>
@@ -1037,7 +1037,7 @@
         </message>
         <message>
             <source>Remove all local accounts</source>
-            <translation>Esborra tots els comptes locals</translation>
+            <translation>Treu tots els comptes locals</translation>
         </message>
         <message>
             <source>Reset MegaBasterd2</source>
@@ -1122,8 +1122,8 @@
             <translation>Desa una còpia local per a les properes sessions</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>No s’ha pogut desar o restaurar la traducció.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>No s’ha pogut actualitzar o restaurar la traducció desada.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
@@ -1146,7 +1146,7 @@
             <translation>Aquest lloc rebrà l’identificador de sessió (SID) de qualsevol compte de MEGA que triïs per a les baixades o la reproducció en continu. Podria utilitzar la teva sessió i consumir la teva quota. Autoritza només llocs de confiança. El permís és vigent fins que el revoquis. Si el revoques, no podràs recuperar cap SID que ja s’hagi enviat.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>Autoritza l’enviament del SID</translation>
         </message>
         <message>
@@ -1246,7 +1246,7 @@
             <translation>Permisos de MegaCrypter (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
             <translation>Les baixades i la reproducció en continu només utilitzen el compte seleccionat per a MEGA i els dominis autoritzats. Els altres enllaços de MegaCrypter s’utilitzen sense compte.</translation>
         </message>
         <message>
@@ -1274,7 +1274,7 @@
             <translation>Memòria intermèdia (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
+            <source>SmartProxy (only without an account)</source>
             <translation>SmartProxy (només sense compte)</translation>
         </message>
         <message>
@@ -1394,11 +1394,11 @@
             <translation>Buida l’historial</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
             <translation>S’esborraran l’enllaç desat i els blocs parcials d’aquesta baixada.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
             <translation>S’esborraran els enllaços de baixada desats i els blocs parcials. Es conservaran les transferències en curs i els fitxers complets.</translation>
         </message>
         <message>
@@ -1474,7 +1474,7 @@
             <translation>Vigila una carpeta per detectar fitxers TXT amb enllaços de baixada</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Interval de comprovació (segons)</translation>
         </message>
         <message>
@@ -1792,7 +1792,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Mostra la icona a la safata del sistema</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>Ja s’està executant una altra versió de MegaBasterd2. Tria «Surt» al menú de la icona de la safata del sistema i torna a obrir aquesta versió.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Continua només amb HTTPS</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Cada prova crea i elimina un fitxer públic de 256 bytes amb MegaDoctor.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>La prova de baixada crea un fitxer públic de 256 bytes amb MegaDoctor i després intenta eliminar-lo.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Configuració avançada</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Interval d’actualització (min, 0 per desactivar)</translation>
         </message>
         <message>
@@ -2031,7 +2031,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Exporta els servidors intermediaris operatius sense incloure-hi les credencials.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>Inclou els servidors bloquejats a la prova</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Baixa</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>%1 de %2 fitxers  /  %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Fitxers seleccionats: %1 de %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Comprova el fitxer pujat a MEGA sense tornar-lo a enviar.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>Es comprovaran %1 elements desats a MEGA. Si coincideixen, només es pujaran els fitxers pendents.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>Elements desats que es comprovaran a MEGA: %1. Si coincideixen, només es pujaran els fitxers pendents.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Si MEGA accepta el progrés desat, només es pujaran els blocs pendents. Altrament, el fitxer es tornarà a pujar des del principi.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Pujada nova</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>S’estan reconnectant els slots…</translation>
         </message>
         <message>
@@ -2282,7 +2282,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Copy upload links</source>
-            <translation>Copia els enllaços de pujada</translation>
+            <translation>Copia els enllaços dels fitxers pujats</translation>
         </message>
         <message>
             <source>Cancel downloads</source>
@@ -2337,7 +2337,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Treu de la cua</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Reconnecta els slots</translation>
         </message>
         <message>
@@ -2861,7 +2861,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>S’estan copiant els enllaços públics…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>Reconnexions</translation>
         </message>
         <message>
@@ -3119,7 +3119,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>No s’han pogut actualitzar les llistes de servidors intermediaris.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
             <translation>Fonts: %1 / Afegits: %2 / Omesos: %3</translation>
         </message>
         <message>
@@ -3176,14 +3176,14 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>No s’ha pogut bloquejar el catàleg de servidors intermediaris.</translation>
+            <translation>No s’ha pogut obtenir accés exclusiu al catàleg de servidors intermediaris.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
             <translation>No s’ha pogut obrir el catàleg de servidors intermediaris.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
             <translation>Desats: %1 / Omesos: %2 / Credencials no disponibles: %3</translation>
         </message>
         <message>
@@ -3210,8 +3210,8 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>Enllaços seleccionats</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
-            <translation>No s’han pogut llegir els enllaços de les posicions %1.</translation>
+            <source>Could not read the links at these positions: %1.</source>
+            <translation>No s’han pogut llegir els enllaços de les posicions següents: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
@@ -3513,11 +3513,15 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
             <translation>S’han copiat els enllaços de baixada.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>No s’han pogut eliminar les entrades de l’historial de transferències.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>No s’han pogut desar algunes transferències recents a l’historial.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>No s’ha pogut desar l’origen. Després de reiniciar, afegeix el mateix fitxer amb la mateixa destinació i la mateixa carpeta temporal per recuperar els blocs verificats.</translation>
         </message>
         <message>
@@ -3667,7 +3671,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Use your direct MEGA quota before switching to SmartProxy.</source>
-            <translation>Utilitza primer la quota directa de MEGA abans de passar a SmartProxy.</translation>
+            <translation>Utilitza la quota directa de MEGA abans de passar a SmartProxy.</translation>
         </message>
         <message>
             <source>Break ties between proxies of the same rank at random.</source>

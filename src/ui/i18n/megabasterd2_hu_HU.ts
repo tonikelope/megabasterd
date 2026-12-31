@@ -781,8 +781,8 @@
             <translation>Részek egyesítése</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
-            <translation>A részek és a .sha1 fájl törlése ellenőrzés után</translation>
+            <source>Delete parts and the .sha1 file after successful verification</source>
+            <translation>A részek és a .sha1 fájl törlése sikeres ellenőrzés után</translation>
         </message>
         <message>
             <source>Start</source>
@@ -1020,7 +1020,7 @@
             <translation>A jelszó nem ellenőrizhető.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Tartsa titokban a kulcsot. 30 másodperc után eltűnik.</translation>
         </message>
         <message>
@@ -1122,8 +1122,8 @@
             <translation>Helyi másolat mentése a későbbi munkamenetekhez</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Nem sikerült menteni vagy visszaállítani a fordítást.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Nem sikerült frissíteni vagy visszaállítani a mentett fordítást.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
@@ -1146,7 +1146,7 @@
             <translation>Ez a webhely megkapja minden olyan MEGA-fiók munkamenet-azonosítóját (SID), amelyet letöltéshez vagy streameléshez kiválaszt. A webhely használhatja a munkamenetét és az adatátviteli keretét. Csak megbízható webhelynek adjon engedélyt. Az engedély visszavonásig érvényes. A már elküldött SID az engedély visszavonásával sem kérhető vissza.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>SID elküldésének engedélyezése</translation>
         </message>
         <message>
@@ -1246,8 +1246,8 @@
             <translation>MegaCrypter-engedélyek (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Letöltéskor és streameléskor a kiválasztott fiókot csak a MEGA és az engedélyezett tartományok esetén használja az alkalmazás. A többi MegaCrypter-hivatkozást névtelenül nyitja meg.</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>Letöltéskor és streameléskor a kiválasztott fiókot csak a MEGA és az engedélyezett tartományok esetén használja az alkalmazás. A többi MegaCrypter-hivatkozást fiók használata nélkül nyitja meg.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>Puffer (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (csak névtelenül)</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy (csak fiók nélkül)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1343,7 +1343,7 @@
         </message>
         <message>
             <source>Notify in the system tray when transfers finish</source>
-            <translation>Értesítés a tálcán az átvitelek befejezésekor</translation>
+            <translation>Jelzés az értesítési területen az átvitelek befejezésekor</translation>
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
@@ -1394,12 +1394,12 @@
             <translation>Előzmények törlése</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
             <translation>A mentett hivatkozás és a befejezetlen letöltés blokkjai törlődnek.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>A mentett letöltési hivatkozások és a részleges blokkok törlődnek. A folyamatban lévő átvitelek és a kész fájlok megmaradnak.</translation>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
+            <translation>A mentett letöltési hivatkozások és a befejezetlen letöltések blokkjai törlődnek. A folyamatban lévő átvitelek és a kész fájlok megmaradnak.</translation>
         </message>
         <message>
             <source>Download folder</source>
@@ -1474,7 +1474,7 @@
             <translation>Letöltési hivatkozásokat tartalmazó TXT-fájlok figyelése egy mappában</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Ellenőrzési időköz (másodperc)</translation>
         </message>
         <message>
@@ -1792,7 +1792,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Ikon megjelenítése az értesítési területen</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>A MegaBasterd2 másik verziója már fut. Az értesítési területen az ikonja menüjében válassza a „Kilépés” lehetőséget, majd indítsa el újra ezt a verziót.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Folytatás csak HTTPS-sel</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Minden teszt létrehoz és töröl egy 256 bájtos nyilvános fájlt a MegaDoctor segítségével.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>A letöltési teszt során a program a MegaDoctor segítségével létrehoz egy 256 bájtos nyilvános fájlt, majd megpróbálja törölni.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Speciális beállítások</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Frissítési időköz (perc, 0 esetén kikapcsolva)</translation>
         </message>
         <message>
@@ -2031,7 +2031,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Működő proxyk exportálása hitelesítő adatok nélkül.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>Letiltott proxyk tesztelése</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Letöltés</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>Fájlok: %1 / %2  /  %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Kijelölt fájlok: %1 / %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>A MEGA-fiókba feltöltött fájl ellenőrzése újbóli elküldés nélkül.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>A program ellenőrzi a MEGA tárhelyén mentett elemeket (%1). Egyezés esetén csak a hátralévő fájlokat tölti fel.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>A MEGA tárhelyén ellenőrizendő mentett elemek száma: %1. Egyezés esetén a program csak a hátralévő fájlokat tölti fel.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Ha a MEGA elfogadja a mentett állapotot, csak a hátralévő blokkok töltődnek fel. Ellenkező esetben a fájl feltöltése elölről indul.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Új feltöltés</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Letöltési szálak újracsatlakoztatása…</translation>
         </message>
         <message>
@@ -2337,7 +2337,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Eltávolítás a várólistáról</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Letöltési szálak újracsatlakoztatása</translation>
         </message>
         <message>
@@ -2532,7 +2532,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>Could not save the backup. Choose a new file name.</source>
-            <translation>Nem sikerült menteni a biztonsági másolatot. Válasszon új fájlnevet.</translation>
+            <translation>Nem sikerült létrehozni a biztonsági mentést. Válasszon új fájlnevet.</translation>
         </message>
         <message>
             <source>Incorrect password or invalid backup.</source>
@@ -2682,7 +2682,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>The account request was cancelled.</source>
-            <translation>A fiókkal kapcsolatos kérés megszakadt.</translation>
+            <translation>A fiókkal kapcsolatos kérés megszakítva.</translation>
         </message>
         <message>
             <source>No saved session was found for that email address.</source>
@@ -2861,7 +2861,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Nyilvános hivatkozások másolása…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>Újracsatlakozások</translation>
         </message>
         <message>
@@ -3038,7 +3038,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>File operation cancelled.</source>
-            <translation>A fájlművelet megszakadt.</translation>
+            <translation>Fájlművelet megszakítva.</translation>
         </message>
         <message>
             <source>Check the files, available space and destination.</source>
@@ -3061,7 +3061,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Hozzáférés megtagadva. Ellenőrizze a postafiókot és a jelszót.</translation>
+            <translation>Hozzáférés megtagadva. Ellenőrizze a postafiók címét és a jelszót.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
@@ -3119,8 +3119,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Nem sikerült frissíteni a proxylistákat.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 forrás / %2 hozzáadva / %3 kihagyva</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>Források: %1 / Hozzáadva: %2 / Kihagyva: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3183,8 +3183,8 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Nem sikerült megnyitni a proxykatalógust.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 mentve / %2 kihagyva / %3 hitelesítő adat nem érhető el</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>Mentve: %1 / Kihagyva: %2 / Nem elérhető hitelesítő adatok: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,7 +3210,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Kiválasztott hivatkozások</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
+            <source>Could not read the links at these positions: %1.</source>
             <translation>Nem sikerült beolvasni a következő helyeken lévő hivatkozásokat: %1.</translation>
         </message>
         <message>
@@ -3239,7 +3239,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>The folder request was cancelled.</source>
-            <translation>A mappával kapcsolatos kérés megszakadt.</translation>
+            <translation>A mappával kapcsolatos kérés megszakítva.</translation>
         </message>
         <message>
             <source>MEGA could not open or list this folder.</source>
@@ -3342,7 +3342,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>The file failed MEGA integrity verification.</source>
-            <translation>A fájl nem felelt meg a MEGA integritás-ellenőrzésén.</translation>
+            <translation>A fájl nem ment át a MEGA integritás-ellenőrzésén.</translation>
         </message>
         <message>
             <source>The file could not be written.</source>
@@ -3446,7 +3446,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
-            <translation>A folytatáshoz frissítse a következőt a MegaDoctorban: %1.</translation>
+            <translation>A folytatáshoz frissítse ezt a fiókot a MegaDoctorban: %1.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
@@ -3466,7 +3466,7 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
         </message>
         <message>
             <source>The destination already exists or could not be used safely.</source>
-            <translation>A rendeltetési hely már létezik, vagy nem használható biztonságosan.</translation>
+            <translation>A célhely már létezik, vagy nem használható biztonságosan.</translation>
         </message>
         <message>
             <source>Could not save the retry. The original download is still available.</source>
@@ -3513,11 +3513,15 @@ A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltétel
             <translation>Letöltési hivatkozások a vágólapra másolva.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Nem sikerült törölni a bejegyzéseket az átviteli előzményekből.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Néhány legutóbbi átvitelt nem sikerült menteni az előzményekbe.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>Nem sikerült menteni a forrást. Újraindítás után adja hozzá ugyanazt a fájlt ugyanazzal a célhellyel és ideiglenes mappával, hogy a már ellenőrzött blokkokat újra felhasználhassa.</translation>
         </message>
         <message>

@@ -507,11 +507,11 @@ ColumnLayout {
                             color: page.colors.text
                             wrapMode: Text.Wrap
                             Layout.minimumWidth: 0
-                            text: qsTr("Refresh every (min, 0 to disable)")
+                            text: qsTr("Refresh interval (min, 0 to disable)")
                         }
                         AppTextField {
                             id: minutes
-                            helpText: qsTr("Refresh every (min, 0 to disable)")
+                            helpText: qsTr("Refresh interval (min, 0 to disable)")
                             objectName: "proxyRefresh"
                             horizontalAlignment: TextInput.AlignRight
                             Layout.preferredWidth: 92
@@ -1024,7 +1024,7 @@ ColumnLayout {
                     Layout.minimumWidth: 0
                     wrapLabel: true
                     enabled: page.proxies.canEdit
-                    text: qsTr("Test blocked proxies") + " (" + page.proxies.blockedCount + ")"
+                    text: qsTr("Include blocked proxies in tests") + " (" + page.proxies.blockedCount + ")"
                     helpText: qsTr("Retries blocked proxies except during quota waits. A successful test unblocks the proxy.")
                     checked: page.proxies.testBlocked
                     onToggled: {
@@ -1060,7 +1060,7 @@ ColumnLayout {
                                                   : page.proxies.canEdit && entries.count > 0 && parallelTests.acceptableInput
                     text: page.proxies.cancellingTest ? qsTr("Cancelling…") : page.proxies.testing ? qsTr("Cancel") : qsTranslate("AutomationPage", "Test")
                     helpText: page.proxies.testing ? qsTr("Stops pending tests and keeps completed results.") : qsTr("Test SmartProxy list") + "\n"
-                        + qsTr("Each test creates and removes a public 256-byte file through MegaDoctor.")
+                        + qsTr("The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.")
                         + "\nsmart_proxy_test_do_not_remove_<UUID>"
                     onClicked: page.proxies.testing ? page.proxies.cancelTest() : page.proxies.testList(Number(parallelTests.text), page.accountBook, page.sessions)
                 }

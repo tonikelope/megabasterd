@@ -205,7 +205,7 @@
         </message>
         <message>
             <source>Remove selected</source>
-            <translation>Auswahl entfernen</translation>
+            <translation>Ausgewählte Konten entfernen</translation>
         </message>
         <message>
             <source>Free space</source>
@@ -480,7 +480,7 @@
         </message>
         <message>
             <source>Batch folder (optional)</source>
-            <translation>Gemeinsamer Ordner (optional)</translation>
+            <translation>Ordner für diesen Upload (optional)</translation>
         </message>
         <message>
             <source>Missing folders will be created. Start with / to use the cloud root.</source>
@@ -781,7 +781,7 @@
             <translation>Teile zusammenfügen</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
+            <source>Delete parts and the .sha1 file after successful verification</source>
             <translation>Teile und .sha1-Datei nach erfolgreicher Prüfung löschen</translation>
         </message>
         <message>
@@ -841,7 +841,7 @@
         </message>
         <message>
             <source>Only signed-out accounts are updated. Saved sessions are removed from this device. Passwords on MEGA stay the same.</source>
-            <translation>Nur abgemeldete Konten werden aktualisiert. Gespeicherte Sitzungen werden von diesem Gerät entfernt. Die Passwörter bei MEGA bleiben unverändert.</translation>
+            <translation>Nur abgemeldete Konten werden aktualisiert. Ihre gespeicherten Sitzungen werden von diesem Gerät entfernt. Die Passwörter bei MEGA bleiben unverändert.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1020,7 +1020,7 @@
             <translation>Passwort konnte nicht überprüft werden.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Schlüssel geheim halten. Er wird nach 30 Sekunden ausgeblendet.</translation>
         </message>
         <message>
@@ -1122,8 +1122,8 @@
             <translation>Lokale Kopie für künftige Sitzungen speichern</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Die Übersetzung lässt sich nicht speichern oder wiederherstellen.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Die gespeicherte Übersetzung konnte nicht aktualisiert oder wiederhergestellt werden.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
@@ -1146,7 +1146,7 @@
             <translation>Diese Website erhält die SID jedes MEGA-Kontos, das Sie für Downloads oder Streaming auswählen. Sie könnte Ihre Sitzung und Ihr Kontingent nutzen. Erlauben Sie dies nur vertrauenswürdigen Websites. Die Berechtigung gilt bis zum Widerruf. Bereits gesendete SIDs lassen sich dadurch nicht zurückholen.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>SID-Übermittlung erlauben</translation>
         </message>
         <message>
@@ -1246,8 +1246,8 @@
             <translation>MegaCrypter-Berechtigungen (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Bei Downloads und beim Streaming wird das ausgewählte Konto nur für MEGA und autorisierte Domains verwendet. Bei anderen MegaCrypter-Links bleiben Sie anonym.</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>Bei Downloads und beim Streaming wird das ausgewählte Konto nur für MEGA und autorisierte Domains verwendet. Andere MegaCrypter-Links werden ohne Konto geöffnet.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>Puffer (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (nur anonym)</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy (nur ohne Konto)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1394,12 +1394,12 @@
             <translation>Verlauf löschen</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>Der gespeicherte Link und die unvollständigen Blöcke dieses Downloads werden entfernt.</translation>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
+            <translation>Der gespeicherte Link und die bereits heruntergeladenen Blöcke dieses Downloads werden entfernt.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Gespeicherte Downloadlinks und unvollständige Blöcke werden entfernt. Laufende Übertragungen und fertige Dateien bleiben erhalten.</translation>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
+            <translation>Gespeicherte Downloadlinks und die Blöcke unvollständiger Downloads werden entfernt. Laufende Übertragungen und fertige Dateien bleiben erhalten.</translation>
         </message>
         <message>
             <source>Download folder</source>
@@ -1474,7 +1474,7 @@
             <translation>Ordner auf TXT-Dateien mit Downloadlinks überwachen</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Prüfintervall (Sekunden)</translation>
         </message>
         <message>
@@ -1792,7 +1792,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Symbol im Infobereich anzeigen</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>Eine andere Version von MegaBasterd2 läuft bereits. Wählen Sie im Menü des Symbols im Infobereich „Beenden“ und öffnen Sie diese Version erneut.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Nur mit HTTPS fortfahren</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Jeder Test erstellt und löscht über MegaDoctor eine öffentliche Datei mit 256 Byte.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>Beim Download-Test wird über MegaDoctor eine öffentliche Datei mit 256 Byte erstellt. Anschließend wird versucht, sie zu löschen.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Erweiterte Einstellungen</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Aktualisieren alle (Min., 0 zum Deaktivieren)</translation>
         </message>
         <message>
@@ -2031,7 +2031,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Funktionierende Proxys ohne Zugangsdaten exportieren.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>Gesperrte Proxys testen</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Herunterladen</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>%1 von %2 Dateien / %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Ausgewählte Dateien: %1 von %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Die hochgeladene Datei in MEGA prüfen, ohne sie erneut zu senden.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>%1 gespeicherte Elemente werden in MEGA geprüft. Stimmen sie überein, werden nur die übrigen Dateien hochgeladen.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>Gespeicherte Elemente, die bei MEGA geprüft werden: %1. Stimmen sie überein, werden nur die übrigen Dateien hochgeladen.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Wenn MEGA den gespeicherten Fortschritt akzeptiert, werden nur die fehlenden Blöcke hochgeladen. Andernfalls beginnt der Upload der Datei von vorn.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Neuer Upload</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Verbindungen werden neu aufgebaut…</translation>
         </message>
         <message>
@@ -2282,7 +2282,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>Copy upload links</source>
-            <translation>Uploadlinks kopieren</translation>
+            <translation>Links zu hochgeladenen Dateien kopieren</translation>
         </message>
         <message>
             <source>Cancel downloads</source>
@@ -2337,8 +2337,8 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Aus Warteschlange entfernen</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
-            <translation>Verbindungen neu aufbauen</translation>
+            <source>Reconnect download</source>
+            <translation>Download neu verbinden</translation>
         </message>
         <message>
             <source>Select a file or folder to upload.</source>
@@ -2861,8 +2861,8 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Öffentliche Links werden kopiert…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
-            <translation>Neuverbindungen</translation>
+            <source>Reconnection attempts</source>
+            <translation>Verbindungsversuche</translation>
         </message>
         <message>
             <source>Name changed.</source>
@@ -3119,8 +3119,8 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Die Proxy-Listen konnten nicht aktualisiert werden.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 Quellen / %2 hinzugefügt / %3 übersprungen</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>Quellen: %1 / Hinzugefügt: %2 / Übersprungen: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3176,15 +3176,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>Der Proxy-Katalog konnte nicht gesperrt werden.</translation>
+            <translation>Der exklusive Zugriff auf den Proxy-Katalog ist fehlgeschlagen.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
             <translation>Der Proxy-Katalog konnte nicht geöffnet werden.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 gespeichert / %2 übersprungen / %3 ohne verfügbare Zugangsdaten</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>Gespeichert: %1 / Übersprungen: %2 / Zugangsdaten nicht verfügbar: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,7 +3210,7 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Ausgewählte Links</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
+            <source>Could not read the links at these positions: %1.</source>
             <translation>Die Links an folgenden Positionen konnten nicht gelesen werden: %1.</translation>
         </message>
         <message>
@@ -3513,11 +3513,15 @@ Für die Nutzung von MegaBasterd2 müssen Sie die Nutzungsbedingungen von MEGA e
             <translation>Downloadlinks kopiert.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Einträge konnten nicht aus dem Übertragungsverlauf entfernt werden.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Einige der letzten Übertragungen konnten nicht im Verlauf gespeichert werden.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>Die Quelle konnte nicht gespeichert werden. Fügen Sie nach dem Neustart dieselbe Datei mit demselben Ziel und demselben temporären Ordner hinzu, um die geprüften Blöcke weiterzuverwenden.</translation>
         </message>
         <message>

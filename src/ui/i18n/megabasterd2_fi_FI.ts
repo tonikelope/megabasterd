@@ -123,7 +123,7 @@
         </message>
         <message>
             <source>Exit if every account was updated and no transfers are pending</source>
-            <translation>Lopeta, jos kaikki tilit päivitettiin eikä siirtoja ole kesken</translation>
+            <translation>Lopeta, jos kaikki tilit päivitettiin eikä siirtoja ole kesken tai jonossa</translation>
         </message>
         <message>
             <source>Copy report</source>
@@ -781,7 +781,7 @@
             <translation>Yhdistä osat</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
+            <source>Delete parts and the .sha1 file after successful verification</source>
             <translation>Poista osat ja .sha1-tiedosto onnistuneen tarkistuksen jälkeen</translation>
         </message>
         <message>
@@ -1020,7 +1020,7 @@
             <translation>Salasanaa ei voitu vahvistaa.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Pidä avain salassa. Se piilotetaan 30 sekunnin kuluttua.</translation>
         </message>
         <message>
@@ -1107,7 +1107,7 @@
         </message>
         <message>
             <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
-            <translation>Palauta vain luotettavia varmuuskopioita. Profiili korvataan, välityspalvelimet yhdistetään ja sovellus käynnistyy uudelleen. Palautettuja komentoja voidaan suorittaa.</translation>
+            <translation>Palauta vain luotettavia varmuuskopioita. Profiili korvataan, välityspalvelinluettelot yhdistetään ja sovellus käynnistyy uudelleen. Palautettuja komentoja voidaan suorittaa.</translation>
         </message>
         <message>
             <source>Load translation</source>
@@ -1122,8 +1122,8 @@
             <translation>Tallenna paikallinen kopio tulevia istuntoja varten</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Käännöstä ei voitu tallentaa tai palauttaa.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Tallennettua käännöstä ei voitu päivittää tai palauttaa.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
@@ -1146,7 +1146,7 @@
             <translation>Tämä sivusto saa kaikkien latauksiin tai suoratoistoon valitsemiesi MEGA-tilien istuntotunnukset (SID). Sivusto voi käyttää istuntoasi ja siirtokiintiötäsi. Anna lupa vain sivustolle, johon luotat. Lupa on voimassa, kunnes perut sen. Luvan peruminen ei poista sivustolta sille jo lähetettyä SID-tunnusta.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>Salli SID-tunnuksen lähettäminen</translation>
         </message>
         <message>
@@ -1239,15 +1239,15 @@
         </message>
         <message>
             <source>SmartProxy takes priority for download and streaming data when enabled.</source>
-            <translation>Kun SmartProxy on käytössä, sitä käytetään ensisijaisesti latauksiin ja suoratoistoon.</translation>
+            <translation>Kun SmartProxy on käytössä, sitä käytetään ensisijaisesti latausten ja suoratoiston tiedonsiirtoon.</translation>
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
             <translation>MegaCrypter-luvat (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Latauksissa ja suoratoistossa valittua tiliä käytetään vain MEGA-palvelussa ja hyväksytyissä verkkotunnuksissa. Muita MegaCrypter-linkkejä käytetään nimettömästi.</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>Latauksissa ja suoratoistossa valittua tiliä käytetään vain MEGA-palvelussa ja hyväksytyissä verkkotunnuksissa. Muita MegaCrypter-linkkejä käytetään ilman tiliä.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1263,7 +1263,7 @@
         </message>
         <message>
             <source>Paste text containing MEGA or MegaCrypter links. Each video gets its own playback link. Numbered .part files are joined automatically.</source>
-            <translation>Liitä tekstiä, jossa on MEGA- tai MegaCrypter-linkkejä. Jokaiselle videolle luodaan oma toistolinkki. Numeroituja .part-tiedostoja yhdistetään automaattisesti.</translation>
+            <translation>Liitä tekstiä, jossa on MEGA- tai MegaCrypter-linkkejä. Jokaiselle videolle luodaan oma toistolinkki. Numeroidut .part-tiedostot yhdistetään automaattisesti.</translation>
         </message>
         <message>
             <source>Port</source>
@@ -1274,7 +1274,7 @@
             <translation>Puskuri (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
+            <source>SmartProxy (only without an account)</source>
             <translation>SmartProxy (vain ilman tiliä)</translation>
         </message>
         <message>
@@ -1394,12 +1394,12 @@
             <translation>Tyhjennä historia</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>Tämän latauksen tallennettu linkki ja keskeneräiset lohkot poistetaan.</translation>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
+            <translation>Tämän latauksen tallennettu linkki ja jo ladatut lohkot poistetaan.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Tallennetut latauslinkit ja keskeneräiset lohkot poistetaan. Käynnissä olevat siirrot ja valmiit tiedostot säilyvät.</translation>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
+            <translation>Tallennetut latauslinkit ja keskeneräisten latausten lohkot poistetaan. Käynnissä olevat siirrot ja valmiit tiedostot säilyvät.</translation>
         </message>
         <message>
             <source>Download folder</source>
@@ -1474,7 +1474,7 @@
             <translation>Tarkkaile kansiota latauslinkkejä sisältävien TXT-tiedostojen varalta</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Tarkistusväli (sekuntia)</translation>
         </message>
         <message>
@@ -1765,7 +1765,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
         </message>
         <message>
             <source>Use direct MEGA quota first</source>
-            <translation>Käytä ensin suoraa MEGA-kiintiötä</translation>
+            <translation>Käytä ensin suoran MEGA-yhteyden kiintiötä</translation>
         </message>
         <message>
             <source>Automatically merge downloaded parts</source>
@@ -1792,7 +1792,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Näytä kuvake ilmaisinalueella</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>Toinen MegaBasterd2-versio on käynnissä. Valitse sen ilmaisinalueen kuvakkeen valikosta Lopeta ja avaa tämä versio uudelleen.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Jatka vain HTTPS-yhteydellä</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Jokainen testi luo ja poistaa 256 tavun julkisen tiedoston MegaDoctorin kautta.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>Lataustesti luo MegaDoctorin kautta 256 tavun julkisen tiedoston ja yrittää poistaa sen testin jälkeen.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Lisäasetukset</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Päivitysväli (min, 0 poistaa käytöstä)</translation>
         </message>
         <message>
@@ -1984,7 +1984,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Vaihda välityspalvelinta jokaisen onnistuneesti ladatun lohkon jälkeen</translation>
+            <translation>Vaihda reittiä jokaisen onnistuneesti ladatun lohkon jälkeen</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2012,7 +2012,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>Valitse SmartProxy, kun lisäät julkisen tiedoston ladattavaksi. Tuettuja ovat HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a ja SOCKS5, kun DNS-nimenselvitys tehdään etänä.</translation>
+            <translation>Valitse SmartProxy, kun lisäät julkisen tiedoston ladattavaksi. Tuettuja ovat HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a sekä etänimenselvitystä (DNS) käyttävä SOCKS5.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
@@ -2031,8 +2031,8 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Vie toimivat välityspalvelimet ilman tunnistetietoja.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
-            <translation>Testaa estetyt välityspalvelimet</translation>
+            <source>Include blocked proxies in tests</source>
+            <translation>Testaa myös estetyt välityspalvelimet</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2078,8 +2078,8 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Lataa</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>Valittu %1 / %2 tiedostoa  /  %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Valitut tiedostot: %1 (yhteensä %2)  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Tarkista MEGAan lähetetty tiedosto lähettämättä sitä uudelleen.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>MEGA-palvelussa tarkistetaan %1 tallennettua kohdetta. Jos ne täsmäävät, vain jäljellä olevat tiedostot lähetetään.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>MEGA-palvelussa tarkistettavat tallennetut kohteet: %1. Jos kaikki täsmäävät, vain jäljellä olevat tiedostot lähetetään.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Jos MEGA hyväksyy tallennetun edistymisen, vain puuttuvat lohkot lähetetään. Muussa tapauksessa tiedoston lähetys alkaa alusta.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Uusi lähetys</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Yhdistetään siirtopaikkoja uudelleen…</translation>
         </message>
         <message>
@@ -2337,7 +2337,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Poista jonosta</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Yhdistä siirtopaikat uudelleen</translation>
         </message>
         <message>
@@ -2451,7 +2451,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
         </message>
         <message>
             <source>Delete originals after splitting and other files after successful upload</source>
-            <translation>Poista osiin jaetut alkuperäistiedostot heti jakamisen jälkeen ja muut tiedostot onnistuneen lähetyksen jälkeen</translation>
+            <translation>Poista osiin jaetut alkuperäistiedostot jakamisen jälkeen ja muut tiedostot onnistuneen lähetyksen jälkeen</translation>
         </message>
         <message>
             <source>Delete the original after splitting</source>
@@ -2861,7 +2861,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Kopioidaan julkisia linkkejä…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>Uudelleenyhdistämiset</translation>
         </message>
         <message>
@@ -3119,8 +3119,8 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Välityspalvelinluetteloita ei voitu päivittää.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 lähdettä / %2 lisätty / %3 ohitettu</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>Lähteitä: %1 / Lisätty: %2 / Ohitettu: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3183,8 +3183,8 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Välityspalvelinluetteloa ei voitu avata.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 tallennettu / %2 ohitettu / %3 tunnistetietoa ei käytettävissä</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>Tallennettu: %1 / Ohitettu: %2 / Tunnistetietoja ei saatavilla: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,8 +3210,8 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Valitut linkit</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
-            <translation>Linkkejä ei voitu lukea kohdissa %1.</translation>
+            <source>Could not read the links at these positions: %1.</source>
+            <translation>Linkkien lukeminen epäonnistui seuraavissa kohdissa: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
@@ -3338,7 +3338,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
         </message>
         <message>
             <source>Invalid MegaCrypter response.</source>
-            <translation>Virheellinen vastaus MegaCrypterilta.</translation>
+            <translation>Virheellinen vastaus MegaCrypter-palvelusta.</translation>
         </message>
         <message>
             <source>The file failed MEGA integrity verification.</source>
@@ -3513,11 +3513,15 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
             <translation>Latauslinkit kopioitiin.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Merkintöjen poistaminen siirtohistoriasta epäonnistui.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Joitakin viimeaikaisia siirtoja ei voitu tallentaa historiaan.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>Lähdettä ei voitu tallentaa. Jatka latausta tarkistetuista lohkoista lisäämällä uudelleenkäynnistyksen jälkeen sama tiedosto samalla kohteella ja samalla väliaikaiskansiolla.</translation>
         </message>
         <message>
@@ -3718,7 +3722,7 @@ MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamis
         </message>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
-            <translation>Suoratoiston luku epäonnistui. Yritä uudelleen avaamalla linkki uudestaan.</translation>
+            <translation>Suoratoistodatan lukeminen epäonnistui. Yritä uudelleen avaamalla linkki uudestaan.</translation>
         </message>
     </context>
     <context>

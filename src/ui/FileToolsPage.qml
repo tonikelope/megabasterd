@@ -219,7 +219,7 @@ ScrollView {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
             wrapLabel: true
-            text: qsTr("Delete parts and the .sha1 file after verification")
+            text: qsTr("Delete parts and the .sha1 file after successful verification")
         }
         RowLayout {
             visible: !dialog.joining

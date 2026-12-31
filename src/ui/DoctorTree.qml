@@ -381,7 +381,7 @@ Pane {
                 color: keyDialog.failed ? panel.colors.accent : panel.colors.muted
                 wrapMode: Text.Wrap
                 text: keyDialog.failed ? qsTranslate("AccountSecurity", "Could not verify the password.")
-                    : qsTranslate("AccountSecurity", "Keep this key private. It disappears after 30 seconds.")
+                    : qsTranslate("AccountSecurity", "Keep this key private. It will be hidden after 30 seconds.")
             }
             RowLayout {
                 Layout.alignment: Qt.AlignRight

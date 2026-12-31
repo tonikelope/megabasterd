@@ -620,7 +620,7 @@ void ProxyController::configure(const QString& text, int minutes, int seconds, i
         const auto stale = append && urls.isEmpty() ? 0 : refreshFeeds(settings, catalog, stop);
         if (!stop.stop_requested()) settings.save(sourceFile(path));
         return Snapshot{lock, catalog.entries(), stale ? tr("Unavailable lists: %1. The last valid entries were kept.").arg(stale)
-            : tr("%1 sources / %2 added / %3 skipped").arg(urls.size()).arg(report.saved)
+            : tr("Sources: %1 / Added: %2 / Skipped: %3").arg(urls.size()).arg(report.saved)
                 .arg(report.skipped + report.credentialsUnavailable)};
     }, tr("Could not update the proxy lists."));
 }
@@ -649,7 +649,7 @@ void ProxyController::importFile(const QUrl& localFile)
         }
         const auto report = catalog.importAuthorizedList(list.text(), stop);
         auto message = report.status == smartproxy::ProxyListStatus::parsed ?
-                           tr("%1 saved / %2 skipped / %3 credentials unavailable")
+                           tr("Saved: %1 / Skipped: %2 / Credentials unavailable: %3")
                                .arg(report.saved).arg(report.skipped).arg(report.credentialsUnavailable) :
                            tr("The selected list exceeds the import limits.");
         if (!feeds.isEmpty()) message += tr(" / Refresh to load remote lists");

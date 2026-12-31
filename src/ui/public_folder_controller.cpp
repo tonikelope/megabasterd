@@ -461,7 +461,7 @@ void PublicFolderController::startLinks(QStringList links, Policy policy)
                 if (!failure.reason.isEmpty()) range += " (" + failure.reason + ")";
                 ranges.append(range);
             }
-            message = tr("Could not read links at positions %1.").arg(ranges.join(", "));
+            message = tr("Could not read the links at these positions: %1.").arg(ranges.join(", "));
         }
         else if (!tree.empty() && !tree.front().files) message = tr("This folder contains no files.");
         QMetaObject::invokeMethod(this, [this, tree = std::move(tree), sources = std::move(sources), message]() mutable {

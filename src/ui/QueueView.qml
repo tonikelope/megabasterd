@@ -321,8 +321,8 @@ ColumnLayout {
                 text: restartJob.verifyFile
                     ? qsTr("Check the uploaded file in MEGA without sending it again.")
                     : restartJob.confirmedNodes
-                    ? qsTr("%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.").arg(restartJob.confirmedNodes)
-                    : restartJob.recovering ? qsTr("If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.")
+                    ? qsTr("Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.").arg(restartJob.confirmedNodes)
+                    : restartJob.recovering ? qsTr("If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.")
                     : qsTr("The upload will start from the beginning. Existing files and folders will be preserved.")
             }
             AppSwitch {
@@ -629,7 +629,7 @@ ColumnLayout {
                                                   : view.transfers.pausedCount
             readonly property int running: view.up ? view.uploads - paused : view.transfers.runningCount
             readonly property int pending: view.up ? view.uploadsModel.count : view.transfers.queuedCount
-            text: !view.up && reconnectNotice.running ? qsTr("Reconnecting slots…")
+            text: !view.up && reconnectNotice.running ? qsTr("Reconnecting…")
                 : view.up && view.uploadNotice ? view.uploadNotice
                 : paused ? qsTr("%1 active  /  %2 paused  /  %3 queued").arg(running).arg(paused).arg(pending)
                 : qsTr("%1 active  /  %2 queued").arg(running).arg(pending)
@@ -1373,7 +1373,7 @@ ColumnLayout {
                             visible: row.activeTransfer
                             enabled: row.canReconnect
                             symbol: "retry"
-                            Accessible.name: qsTr("Reconnect slots") + " / " + row.fileName
+                            Accessible.name: qsTr("Reconnect download") + " / " + row.fileName
                             onClicked: if (view.transfers.reconnectDownload(row.sourceIndex())) reconnectNotice.restart()
                         }
                         AppButton {

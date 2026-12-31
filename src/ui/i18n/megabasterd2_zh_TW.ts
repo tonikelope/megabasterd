@@ -524,7 +524,7 @@
         </message>
         <message>
             <source>Save or renew the session on this device</source>
-            <translation>在此裝置上儲存工作階段或延長效期</translation>
+            <translation>在此裝置上儲存或更新工作階段</translation>
         </message>
         <message>
             <source>Selection</source>
@@ -781,7 +781,7 @@
             <translation>合併分割檔</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
+            <source>Delete parts and the .sha1 file after successful verification</source>
             <translation>驗證成功後刪除分割檔與 .sha1 檔案</translation>
         </message>
         <message>
@@ -1020,7 +1020,7 @@
             <translation>無法驗證密碼。</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>請勿透露這組金鑰。30 秒後將自動隱藏。</translation>
         </message>
         <message>
@@ -1122,12 +1122,12 @@
             <translation>在本機保留副本，供日後啟動時使用</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>無法儲存或還原翻譯。</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>無法更新或還原已儲存的翻譯。</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
-            <translation>下次啟動時使用的翻譯：%1</translation>
+            <translation>已儲存供下次啟動時使用的翻譯：%1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>
@@ -1146,8 +1146,8 @@
             <translation>這個網站會收到您為下載或串流所選的任何 MEGA 帳號的 SID，因此可能使用您的工作階段及傳輸額度。請只授權您信任的網站。授權會持續有效，直到您撤銷為止。撤銷授權無法收回已送出的 SID。</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
-            <translation>授權 SID</translation>
+            <source>Allow sending the SID</source>
+            <translation>允許傳送 SID</translation>
         </message>
         <message>
             <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
@@ -1159,7 +1159,7 @@
         </message>
         <message>
             <source>Select completed transfers in the loaded history</source>
-            <translation>選取已載入的歷程記錄中所有已完成的傳輸</translation>
+            <translation>選取已載入的歷程記錄中已完成的傳輸</translation>
         </message>
         <message>
             <source>Copy</source>
@@ -1246,8 +1246,8 @@
             <translation>MegaCrypter 權限 (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>只有 MEGA 和已授權網域的下載與串流會使用所選帳號。其他 MegaCrypter 連結仍會以匿名方式存取。</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>只有 MEGA 和已授權網域的下載與串流會使用所選帳號。存取其他 MegaCrypter 連結時不會使用帳號。</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>緩衝區 (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy（僅限匿名存取）</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy（僅限未使用帳號時）</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1394,12 +1394,12 @@
             <translation>清除歷程記錄</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>將移除此下載已儲存的連結和未完成的資料區塊。</translation>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
+            <translation>將刪除此下載工作已儲存的連結及已下載的資料區塊。</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>將移除已儲存的下載連結和未完成的資料區塊。進行中的傳輸和已下載完成的檔案會保留。</translation>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
+            <translation>將移除已儲存的下載連結和未完成下載的資料區塊。進行中的傳輸及已完成的檔案都會保留。</translation>
         </message>
         <message>
             <source>Download folder</source>
@@ -1474,7 +1474,7 @@
             <translation>監控資料夾中含有下載連結的 TXT 檔案</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>檢查間隔（秒）</translation>
         </message>
         <message>
@@ -1727,7 +1727,7 @@
         </message>
         <message>
             <source>Live log</source>
-            <translation>即時記錄</translation>
+            <translation>返回即時記錄</translation>
         </message>
         <message>
             <source>Open log</source>
@@ -1792,7 +1792,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>在系統匣顯示圖示</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>另一個版本的 MegaBasterd2 正在執行。請從系統匣圖示的選單選取「結束」，再重新開啟此版本。</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>僅使用 HTTPS 繼續</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>每次測試都會透過 MegaDoctor 建立並刪除一個 256 位元組的公開檔案。</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>下載測試會透過 MegaDoctor 建立一個 256 位元組的公開檔案，之後會嘗試刪除該檔案。</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>進階設定</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>更新間隔（分鐘，設為 0 即停用）</translation>
         </message>
         <message>
@@ -1984,7 +1984,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>每成功下載一個資料區塊就切換代理伺服器</translation>
+            <translation>每成功下載一個資料區塊就切換路由</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2024,14 +2024,14 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Active routes: %1</source>
-            <translation>使用中的路徑：%1</translation>
+            <translation>使用中的路由：%1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>
             <translation>匯出可用代理伺服器，不包含登入認證資訊。</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>測試已封鎖的代理伺服器</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>下載</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>已選 %1 個檔案，共 %2 個  /  %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>已選取的檔案：%1 個，共 %2 個  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>檢查已上傳到 MEGA 的檔案，無需重新傳送。</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>將在 MEGA 上核對已記錄的 %1 個項目。如果都相符，就只上傳剩下的檔案。</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>需在 MEGA 上核對的已儲存項目數：%1。如果都相符，就只上傳剩下的檔案。</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>若 MEGA 接受已儲存的進度，就只上傳剩下的資料區塊。否則會從頭上傳檔案。</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>新增上傳</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>正在重新建立下載連線…</translation>
         </message>
         <message>
@@ -2274,7 +2274,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Reconnect active downloads</source>
-            <translation>重新連線進行中的下載</translation>
+            <translation>重新連線以繼續進行中的下載</translation>
         </message>
         <message>
             <source>Copy download links</source>
@@ -2337,7 +2337,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>從佇列移除</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>重新建立下載連線</translation>
         </message>
         <message>
@@ -2861,7 +2861,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>正在複製公開連結…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>重新連線次數</translation>
         </message>
         <message>
@@ -3119,8 +3119,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>無法更新代理伺服器清單。</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 個來源 / 新增 %2 筆 / 略過 %3 筆</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>來源：%1 / 已新增：%2 / 已略過：%3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3183,8 +3183,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>無法開啟代理伺服器目錄。</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>已儲存 %1 筆 / 略過 %2 筆 / %3 筆認證資訊無法使用</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>已儲存：%1 / 已略過：%2 / 認證資訊無法使用：%3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,8 +3210,8 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>所選連結</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
-            <translation>無法讀取位置 %1 處的連結。</translation>
+            <source>Could not read the links at these positions: %1.</source>
+            <translation>無法讀取下列位置的連結：%1。</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
@@ -3513,11 +3513,15 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
             <translation>已複製下載連結。</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>無法從傳輸歷程記錄中移除項目。</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>無法將部分近期傳輸儲存至歷程記錄。</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>無法儲存下載來源。重新啟動後，請以相同的目的地和暫存資料夾重新加入同一檔案，即可沿用已驗證的資料區塊繼續下載。</translation>
         </message>
         <message>

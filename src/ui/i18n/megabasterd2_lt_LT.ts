@@ -712,7 +712,7 @@
         </message>
         <message>
             <source>Use SmartProxy for file data only.</source>
-            <translation>Naudoti SmartProxy tik failų duomenims.</translation>
+            <translation>Naudoti „SmartProxy“ tik failų duomenims.</translation>
         </message>
         <message>
             <source>Use default download folder</source>
@@ -781,8 +781,8 @@
             <translation>Sujungti dalis</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Po patikros ištrinti dalis ir .sha1 failą</translation>
+            <source>Delete parts and the .sha1 file after successful verification</source>
+            <translation>Po sėkmingos patikros ištrinti dalis ir .sha1 failą</translation>
         </message>
         <message>
             <source>Start</source>
@@ -966,7 +966,7 @@
         </message>
         <message>
             <source>Sends a GET request to your URL without adding account or file data.</source>
-            <translation>Siunčia GET užklausą nurodytu URL be paskyrų ar failų duomenų.</translation>
+            <translation>Siunčia GET užklausą nurodytu URL nepridėdama paskyrų ar failų duomenų.</translation>
         </message>
         <message>
             <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
@@ -1020,7 +1020,7 @@
             <translation>Nepavyko patvirtinti slaptažodžio.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Laikykite raktą paslaptyje. Jis bus paslėptas po 30 sekundžių.</translation>
         </message>
         <message>
@@ -1033,7 +1033,7 @@
         </message>
         <message>
             <source>Only accounts and cache are imported. Queues and settings are skipped.</source>
-            <translation>Importuojamos tik paskyros ir podėlis. Eilės ir nustatymai praleidžiami.</translation>
+            <translation>Importuojamos tik paskyros ir podėlis. Eilės ir nuostatos praleidžiamos.</translation>
         </message>
         <message>
             <source>Remove all local accounts</source>
@@ -1049,7 +1049,7 @@
         </message>
         <message>
             <source>History, settings and proxies will also be deleted.</source>
-            <translation>Taip pat bus pašalinta istorija, nustatymai ir tarpiniai serveriai.</translation>
+            <translation>Taip pat bus pašalinta istorija, nuostatos ir tarpiniai serveriai.</translation>
         </message>
         <message>
             <source>Type MegaBasterd2 to confirm.</source>
@@ -1119,15 +1119,15 @@
         </message>
         <message>
             <source>Keep a local copy for future sessions</source>
-            <translation>Išsaugoti vietinę kopiją būsimiems seansams</translation>
+            <translation>Įrašyti vietinę kopiją būsimiems seansams</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Nepavyko įrašyti arba atkurti vertimo.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Nepavyko atnaujinti arba atkurti įrašyto vertimo.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
-            <translation>Išsaugota kitam paleidimui: %1</translation>
+            <translation>Įrašyta kitam paleidimui: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>
@@ -1146,12 +1146,12 @@
             <translation>Ši svetainė gaus kiekvienos MEGA paskyros, kurią pasirinksite atsisiuntimui ar transliacijai, seanso identifikatorių (SID). Ji galės naudotis jūsų seansu ir kvota. Suteikite leidimą tik svetainei, kuria pasitikite. Leidimas galioja, kol jį atšauksite. Atšaukus leidimą jau išsiųsto SID susigrąžinti negalima.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>Leisti siųsti SID</translation>
         </message>
         <message>
             <source>Used for MEGA and authorized MegaCrypter domains in downloads and streaming.</source>
-            <translation>Naudojama atsisiuntimui ir transliacijai iš MEGA ir leidžiamų MegaCrypter domenų.</translation>
+            <translation>Naudojama atsisiunčiant ir transliuojant iš MEGA ir įgaliotų „MegaCrypter“ domenų.</translation>
         </message>
         <message>
             <source>Clear selection</source>
@@ -1246,8 +1246,8 @@
             <translation>„MegaCrypter“ leidimai (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Atsisiunčiant ir transliuojant pasirinkta paskyra naudojama tik MEGA ir įgaliotiems domenams. Kitos „MegaCrypter“ nuorodos atveriamos anonimiškai.</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>Atsisiunčiant ir transliuojant pasirinkta paskyra naudojama tik MEGA ir įgaliotiems domenams. Kitos „MegaCrypter“ nuorodos atveriamos be paskyros.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>Buferis (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (tik anonimiškai)</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy (tik be paskyros)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1394,12 +1394,12 @@
             <translation>Išvalyti istoriją</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
             <translation>Įrašyta nuoroda ir šio nebaigto atsisiuntimo blokai bus pašalinti.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Įrašytos atsisiuntimo nuorodos ir nebaigtų atsisiuntimų blokai bus pašalinti. Vykdomi perdavimai ir baigti siųsti failai bus išsaugoti.</translation>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
+            <translation>Įrašytos atsisiuntimo nuorodos ir nebaigtų atsisiuntimų blokai bus pašalinti. Vykdomi perdavimai ir atsisiųsti failai bus išsaugoti.</translation>
         </message>
         <message>
             <source>Download folder</source>
@@ -1474,7 +1474,7 @@
             <translation>Stebėti aplanką su TXT failais, kuriuose yra atsisiuntimo nuorodų</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Tikrinimo intervalas (sekundėmis)</translation>
         </message>
         <message>
@@ -1747,7 +1747,7 @@
         </message>
         <message>
             <source>Accounts, history, queues, SmartProxy and automation will be kept.</source>
-            <translation>Paskyros, istorija, eilės, SmartProxy ir automatizavimas bus išsaugoti.</translation>
+            <translation>Paskyros, istorija, eilės, „SmartProxy“ ir automatizavimas bus išsaugoti.</translation>
         </message>
         <message>
             <source>Restore defaults</source>
@@ -1792,7 +1792,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Rodyti piktogramą sistemos dėkle</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>Jau veikia kita „MegaBasterd2“ versija. Jos piktogramos meniu sistemos dėkle pasirinkite „Išeiti“ ir dar kartą paleiskite šią versiją.</translation>
         </message>
         <message>
@@ -1820,15 +1820,15 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>A reliable test requires at least one MegaDoctor account to create and download a 256-byte test file.</source>
-            <translation>Patikimam bandymui reikia bent vienos MegaDoctor paskyros, kad būtų galima sukurti ir atsisiųsti 256 baitų bandomąjį failą.</translation>
+            <translation>Kad patikros rezultatai būtų patikimi, reikia bent vienos paskyros programoje „MegaDoctor“. Ji naudojama 256 baitų bandomajam failui sukurti ir atsisiųsti.</translation>
         </message>
         <message>
             <source>Continue with HTTPS only</source>
             <translation>Tęsti tik su HTTPS</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Kiekvienas bandymas per MegaDoctor sukuria ir pašalina viešą 256 baitų failą.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>Tikrindama atsisiuntimą programa per MegaDoctor sukuria viešą 256 baitų failą ir paskui bando jį pašalinti.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Išplėstinės nuostatos</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Atnaujinimo intervalas (min., 0 išjungia)</translation>
         </message>
         <message>
@@ -2031,7 +2031,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Eksportuoti veikiančius tarpinius serverius be prisijungimo duomenų.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>Tikrinti užblokuotus tarpinius serverius</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Atsisiųsti</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>Failai: %1 iš %2  /  %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Pasirinkta failų: %1 iš %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Patikrinti į MEGA įkeltą failą jo nesiunčiant dar kartą.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>Bus patikrinti MEGA saugykloje įrašyti elementai (%1). Jei jie sutaps, bus įkelti tik likę failai.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>MEGA saugykloje tikrintinų įrašytų elementų skaičius: %1. Jei jie sutaps, bus įkelti tik likę failai.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Jei MEGA priims įrašytą eigą, bus įkelti tik likę blokai. Kitu atveju failas bus įkeliamas iš pradžių.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Naujas įkėlimas</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Srautai prijungiami iš naujo…</translation>
         </message>
         <message>
@@ -2337,7 +2337,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Pašalinti iš eilės</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Iš naujo prijungti srautus</translation>
         </message>
         <message>
@@ -2861,7 +2861,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Kopijuojamos viešosios nuorodos…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>Pakartotiniai prisijungimai</translation>
         </message>
         <message>
@@ -3061,7 +3061,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Prieiga uždrausta. Patikrinkite pašto dėžutę ir slaptažodį.</translation>
+            <translation>Prieiga uždrausta. Patikrinkite pašto dėžutės adresą ir slaptažodį.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
@@ -3119,7 +3119,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Nepavyko atnaujinti tarpinių serverių sąrašų.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
             <translation>Šaltiniai: %1 / Pridėta: %2 / Praleista: %3</translation>
         </message>
         <message>
@@ -3183,7 +3183,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Nepavyko atverti tarpinių serverių katalogo.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
             <translation>Įrašyta: %1 / Praleista: %2 / Nepasiekiami prisijungimo duomenys: %3</translation>
         </message>
         <message>
@@ -3210,7 +3210,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Pasirinktos nuorodos</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
+            <source>Could not read the links at these positions: %1.</source>
             <translation>Nepavyko perskaityti nuorodų šiose vietose: %1.</translation>
         </message>
         <message>
@@ -3302,7 +3302,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Enter a complete HTTPS link for MEGA or MegaCrypter.</source>
-            <translation>Įveskite visą HTTPS nuorodą į MEGA arba MegaCrypter.</translation>
+            <translation>Įveskite visą HTTPS nuorodą į MEGA arba „MegaCrypter“.</translation>
         </message>
         <message>
             <source>Incorrect MegaCrypter password.</source>
@@ -3513,12 +3513,16 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
             <translation>Atsisiuntimo nuorodos nukopijuotos.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Nepavyko pašalinti įrašų iš perdavimų istorijos.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Kai kurių naujausių perdavimų nepavyko įrašyti į istoriją.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
-            <translation>Šaltinis neišsaugotas. Paleidę iš naujo pridėkite tą patį failą su ta pačia paskirties vieta ir laikinuoju aplanku, kad atkurtumėte patikrintus blokus.</translation>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
+            <translation>Nepavyko įrašyti šaltinio. Paleidę programą iš naujo pridėkite tą patį failą, pasirinkite tą pačią paskirties vietą ir tą patį laikinąjį aplanką, kad galėtumėte tęsti atsisiuntimą naudodami patikrintus blokus.</translation>
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
@@ -3698,7 +3702,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>SmartProxy is unavailable.</source>
-            <translation>SmartProxy nepasiekiamas.</translation>
+            <translation>„SmartProxy“ nepasiekiamas.</translation>
         </message>
         <message>
             <source>Port unavailable.</source>
@@ -3714,7 +3718,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Refresh the download account in MegaDoctor.</source>
-            <translation>Atnaujinkite atsisiuntimo paskyrą programoje MegaDoctor.</translation>
+            <translation>Atnaujinkite atsisiuntimo paskyrą programoje „MegaDoctor“.</translation>
         </message>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>

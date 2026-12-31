@@ -591,7 +591,7 @@
         </message>
         <message>
             <source>The originals will be moved to the Rubbish Bin after the copies are verified.</source>
-            <translation>Na controle van de kopieën worden de originelen naar de prullenbak verplaatst.</translation>
+            <translation>Nadat de kopieën met succes zijn gecontroleerd, worden de originelen naar de prullenbak verplaatst.</translation>
         </message>
         <message>
             <source>Move</source>
@@ -781,8 +781,8 @@
             <translation>Delen samenvoegen</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Delen en het .sha1-bestand verwijderen na controle van het samengevoegde bestand</translation>
+            <source>Delete parts and the .sha1 file after successful verification</source>
+            <translation>Delen en het .sha1-bestand verwijderen als het samengevoegde bestand de controle doorstaat</translation>
         </message>
         <message>
             <source>Start</source>
@@ -841,7 +841,7 @@
         </message>
         <message>
             <source>Only signed-out accounts are updated. Saved sessions are removed from this device. Passwords on MEGA stay the same.</source>
-            <translation>Alleen afgemelde accounts worden bijgewerkt. Opgeslagen sessies worden van dit apparaat verwijderd. De wachtwoorden op MEGA blijven hetzelfde.</translation>
+            <translation>Alleen afgemelde accounts worden bijgewerkt. De opgeslagen sessies van die accounts worden van dit apparaat verwijderd. De wachtwoorden op MEGA blijven hetzelfde.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -970,7 +970,7 @@
         </message>
         <message>
             <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
-            <translation>Elke opdracht wordt maximaal één keer per 2 minuten uitgevoerd. ‘Testen’ voert deze direct uit.</translation>
+            <translation>Elke opdracht wordt automatisch maximaal één keer per 2 minuten uitgevoerd. Klik op ‘Testen’ om de opdracht direct uit te voeren.</translation>
         </message>
         <message>
             <source>When the download quota is reached</source>
@@ -1020,7 +1020,7 @@
             <translation>Kan het wachtwoord niet controleren.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Houd deze sleutel geheim. Na 30 seconden wordt hij verborgen.</translation>
         </message>
         <message>
@@ -1122,12 +1122,12 @@
             <translation>Een lokale kopie bewaren voor volgende sessies</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>De vertaling kan niet worden opgeslagen of hersteld.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Kan de opgeslagen vertaling niet bijwerken of herstellen.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
-            <translation>Opgeslagen voor de volgende keer: %1</translation>
+            <translation>Vertaling opgeslagen voor de volgende keer dat je de app start: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>
@@ -1146,7 +1146,7 @@
             <translation>Deze site ontvangt de sessie-ID (SID) van elk MEGA-account dat je kiest om te downloaden of te streamen. De site kan je sessie gebruiken en je quotum verbruiken. Geef alleen toestemming aan sites die je vertrouwt. De toestemming blijft geldig totdat je die intrekt. Je kunt een al verstuurde SID daarmee niet terughalen.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>Verzenden van SID toestaan</translation>
         </message>
         <message>
@@ -1246,7 +1246,7 @@
             <translation>Machtigingen voor MegaCrypter (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
             <translation>Bij downloads en streaming wordt het geselecteerde account alleen gebruikt voor MEGA en toegestane domeinen. Andere MegaCrypter-links worden zonder account gebruikt.</translation>
         </message>
         <message>
@@ -1274,7 +1274,7 @@
             <translation>Buffer (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
+            <source>SmartProxy (only without an account)</source>
             <translation>SmartProxy (alleen zonder account)</translation>
         </message>
         <message>
@@ -1394,11 +1394,11 @@
             <translation>Geschiedenis wissen</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
             <translation>De opgeslagen link en de blokken van deze onvoltooide download worden verwijderd.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
             <translation>Opgeslagen downloadlinks en blokken van onvoltooide downloads worden verwijderd. Lopende overdrachten en voltooide bestanden blijven behouden.</translation>
         </message>
         <message>
@@ -1474,7 +1474,7 @@
             <translation>Een map controleren op TXT-bestanden met downloadlinks</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Controle-interval (seconden)</translation>
         </message>
         <message>
@@ -1792,7 +1792,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Pictogram in het systeemvak tonen</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>Er is al een andere versie van MegaBasterd2 actief. Kies ‘Afsluiten’ in het menu van het pictogram in het systeemvak en open deze versie opnieuw.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Doorgaan met alleen HTTPS</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Elke test maakt via MegaDoctor een openbaar bestand van 256 bytes en verwijdert het daarna.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>De downloadtest maakt via MegaDoctor een openbaar bestand van 256 bytes en probeert het daarna te verwijderen.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Geavanceerde instellingen</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Vernieuwingsinterval (min, 0 om uit te schakelen)</translation>
         </message>
         <message>
@@ -2031,7 +2031,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Exporteert werkende proxy’s zonder aanmeldgegevens.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>Ook geblokkeerde proxy’s testen</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Downloaden</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>%1 van %2 bestanden  /  %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Geselecteerde bestanden: %1 van %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Controleert het geüploade bestand op MEGA zonder het opnieuw te verzenden.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>%1 opgeslagen items worden gecontroleerd in MEGA. Als ze overeenkomen, worden alleen de resterende bestanden geüpload.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>Opgeslagen items die in MEGA worden gecontroleerd: %1. Als ze overeenkomen, worden alleen de resterende bestanden geüpload.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Als MEGA de opgeslagen voortgang accepteert, worden alleen de resterende blokken geüpload. Anders begint het uploaden van het bestand opnieuw.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Nieuwe upload</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Slots worden opnieuw verbonden…</translation>
         </message>
         <message>
@@ -2282,7 +2282,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>Copy upload links</source>
-            <translation>Uploadlinks kopiëren</translation>
+            <translation>Links naar geüploade bestanden kopiëren</translation>
         </message>
         <message>
             <source>Cancel downloads</source>
@@ -2337,7 +2337,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Uit de wachtrij verwijderen</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Slots opnieuw verbinden</translation>
         </message>
         <message>
@@ -2861,8 +2861,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Openbare links kopiëren…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
-            <translation>Herstelde verbindingen</translation>
+            <source>Reconnection attempts</source>
+            <translation>Pogingen om opnieuw verbinding te maken</translation>
         </message>
         <message>
             <source>Name changed.</source>
@@ -3119,8 +3119,8 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>De proxylijsten konden niet worden bijgewerkt.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 bronnen / %2 toegevoegd / %3 overgeslagen</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>Bronnen: %1 / Toegevoegd: %2 / Overgeslagen: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3176,14 +3176,14 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>Kan de proxycatalogus niet vergrendelen.</translation>
+            <translation>Kan geen exclusieve toegang krijgen tot de proxycatalogus.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
             <translation>Kan de proxycatalogus niet openen.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
             <translation>Opgeslagen: %1 / Overgeslagen: %2 / Aanmeldgegevens niet beschikbaar: %3</translation>
         </message>
         <message>
@@ -3210,7 +3210,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Geselecteerde links</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
+            <source>Could not read the links at these positions: %1.</source>
             <translation>Kan de links op de volgende posities niet lezen: %1.</translation>
         </message>
         <message>
@@ -3513,11 +3513,15 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
             <translation>Downloadlinks gekopieerd.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Kan de vermeldingen niet uit de overdrachtsgeschiedenis verwijderen.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Sommige recente overdrachten konden niet in de geschiedenis worden opgeslagen.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>Kan de bron niet opslaan. Voeg na de herstart hetzelfde bestand toe met dezelfde bestemming en dezelfde tijdelijke map om de gecontroleerde blokken opnieuw te gebruiken.</translation>
         </message>
         <message>

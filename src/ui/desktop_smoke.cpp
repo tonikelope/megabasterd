@@ -6069,7 +6069,8 @@ bool verifyCancelledHistoryFailure()
         store::sqlite::execute(sql.get(), "CREATE TRIGGER reject_clear BEFORE INSERT ON result_hidden "
             "BEGIN SELECT RAISE(ABORT,'simulated removal failure'); END;");
         restored.clearHistory();
-        if (!waitForIdle(restored) || !restored.canClearHistory() || restored.historyMessage().isEmpty() ||
+        if (!waitForIdle(restored) || !restored.canClearHistory() ||
+            restored.historyMessage() != mb2::desktop::TransferController::tr("Could not remove entries from the transfer history.") ||
             restored.history()->rowCount() != 4 || db.visibleResults().size() != 3 || !db.dismissedLinks().empty() ||
             !restored.history()->index(0, 0).data(restored.history()->roleNames().key("canRetry")).toBool()) return false;
         store::sqlite::execute(sql.get(), "DROP TRIGGER reject_clear;");
@@ -9718,7 +9719,8 @@ int main(int argc, char* argv[])
                 QCoreApplication::processEvents();
                 auto* hint = window->findChild<QObject*>("uploadRecoveryHint");
                 auto* resumeFolder = visibleChild(visibleChild, quickWindow->contentItem(), "confirmRestartUpload");
-                if (!hint || !hint->property("text").toString().contains("MEGA (3)") ||
+                if (!hint || hint->property("text").toString() != QCoreApplication::translate(
+                        "QueueView", "Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.").arg(3) ||
                     !resumeFolder || resumeFolder->property("text").toString() !=
                         QCoreApplication::translate("QueueView", "Resume") ||
                     !quickWindow->grabWindow().save(output.filePath("recover-folder-spanish.png")) ||

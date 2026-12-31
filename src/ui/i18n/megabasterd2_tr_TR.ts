@@ -781,7 +781,7 @@
             <translation>Parçaları birleştir</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
+            <source>Delete parts and the .sha1 file after successful verification</source>
             <translation>Doğrulama başarılı olduğunda parçaları ve .sha1 dosyasını sil</translation>
         </message>
         <message>
@@ -970,7 +970,7 @@
         </message>
         <message>
             <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
-            <translation>Her komut en fazla 2 dakikada bir çalışır. “Dene” komutu hemen çalıştırır.</translation>
+            <translation>Her komut en fazla 2 dakikada bir çalışır. “Dene”yi seçerseniz komut hemen çalışır.</translation>
         </message>
         <message>
             <source>When the download quota is reached</source>
@@ -1020,7 +1020,7 @@
             <translation>Parola doğrulanamadı.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Bu anahtarı kimseyle paylaşmayın. 30 saniye sonra ekrandan kaybolur.</translation>
         </message>
         <message>
@@ -1122,12 +1122,12 @@
             <translation>Sonraki oturumlar için yerel bir kopya sakla</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Çeviri kaydedilemedi veya geri yüklenemedi.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Kayıtlı çeviri güncellenemedi veya geri yüklenemedi.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
-            <translation>Sonraki başlatma için kaydedildi: %1</translation>
+            <translation>Bir sonraki açılış için kaydedildi: %1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>
@@ -1146,7 +1146,7 @@
             <translation>Bu site, indirme veya akış için seçtiğiniz her MEGA hesabının oturum kimliğini (SID) alacak. Site oturumunuzu ve kotanızı kullanabilir. Yalnızca güvendiğiniz sitelere izin verin. İzin, siz iptal edene kadar geçerlidir. İzni iptal etmek, daha önce gönderilen SID bilgisini geri almaz.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>SID gönderimine izin ver</translation>
         </message>
         <message>
@@ -1246,8 +1246,8 @@
             <translation>MegaCrypter izinleri (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>İndirme ve akış sırasında seçili hesap yalnızca MEGA ve izin verdiğiniz alan adları için kullanılır. Diğer MegaCrypter bağlantılarına anonim olarak erişilir.</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>İndirme ve akış sırasında seçili hesap yalnızca MEGA ve izin verdiğiniz alan adları için kullanılır. Diğer MegaCrypter bağlantılarına hesap kullanılmadan erişilir.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>Arabellek (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (yalnızca anonim erişim)</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy (yalnızca hesapsız kullanımda)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1394,11 +1394,11 @@
             <translation>Geçmişi temizle</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>Bu indirmeye ait kayıtlı bağlantı ve kısmen indirilen bloklar silinecek.</translation>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
+            <translation>Bu indirmeye ait kayıtlı bağlantı ve şu ana kadar indirilen bloklar silinecek.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
             <translation>Kayıtlı indirme bağlantıları ve tamamlanmamış indirmelerin blokları silinecek. Devam eden aktarımlar ve tamamlanmış dosyalar korunacak.</translation>
         </message>
         <message>
@@ -1474,7 +1474,7 @@
             <translation>İndirme bağlantıları içeren TXT dosyaları için bir klasörü izle</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Denetim aralığı (saniye)</translation>
         </message>
         <message>
@@ -1792,7 +1792,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Sistem tepsisinde simge göster</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>Başka bir MegaBasterd2 sürümü çalışıyor. Sistem tepsisinde o sürümün simgesinden “Çık”ı seçin ve bu sürümü yeniden açın.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Yalnızca HTTPS ile devam et</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Her test MegaDoctor üzerinden 256 baytlık herkese açık bir dosya oluşturur ve siler.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>İndirme testi MegaDoctor üzerinden 256 baytlık herkese açık bir dosya oluşturur, ardından bu dosyayı silmeyi dener.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1900,7 +1900,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
-            <translation>Engeli kaldırılana, sunucu silinene veya yeni bir testi geçene kadar engel kalır.</translation>
+            <translation>Vekil sunucunun engeli siz kaldırana, sunucuyu silene veya sunucu yeni bir testi geçene kadar sürer.</translation>
         </message>
         <message>
             <source>Stops pending tests and keeps completed results.</source>
@@ -1955,7 +1955,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Gelişmiş ayarlar</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Yenileme aralığı (dakika, kapatmak için 0)</translation>
         </message>
         <message>
@@ -1984,7 +1984,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Her blok başarıyla indirildiğinde vekil sunucuyu değiştir</translation>
+            <translation>Her blok başarıyla indirildiğinde rotayı değiştir</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2012,7 +2012,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>Herkese açık bir dosyayı indirmeye eklerken SmartProxy’yi seçin. Uzak DNS çözümlemesiyle HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a ve SOCKS5 desteklenir.</translation>
+            <translation>Herkese açık bir dosyayı indirme listesine eklerken SmartProxy’yi seçin. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a ve uzak DNS çözümlemesi kullanan SOCKS5 desteklenir.</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
@@ -2024,15 +2024,15 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Active routes: %1</source>
-            <translation>Etkin yollar: %1</translation>
+            <translation>Etkin rotalar: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>
             <translation>Çalışan vekil sunucuları kimlik bilgileri olmadan dışa aktarır.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
-            <translation>Engellenen vekil sunucuları test et</translation>
+            <source>Include blocked proxies in tests</source>
+            <translation>Engellenen vekil sunucuları da test et</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2078,8 +2078,8 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>İndir</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>Seçili dosya %1 / %2  /  %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Seçili dosya: %1 (toplam %2)  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>MEGA’ya yüklenen dosya yeniden gönderilmeden kontrol edilecek.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>MEGA üzerinde kayıtlı %1 öğe kontrol edilecek. Eşleşirlerse yalnızca kalan dosyalar yüklenecek.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>MEGA üzerinde kontrol edilecek kayıtlı öğe sayısı: %1. Tümü eşleşirse yalnızca kalan dosyalar yüklenecek.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>MEGA kaydedilen ilerlemeyi kabul ederse yalnızca kalan bloklar yüklenir. Aksi halde dosya baştan yüklenir.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Yeni yükleme</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Bağlantı yuvaları yeniden bağlanıyor…</translation>
         </message>
         <message>
@@ -2337,7 +2337,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Kuyruktan kaldır</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Bağlantı yuvalarını yeniden bağla</translation>
         </message>
         <message>
@@ -2406,7 +2406,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Clear finished transfers</source>
-            <translation>Biten aktarımları temizle</translation>
+            <translation>Biten aktarımları listeden kaldır</translation>
         </message>
     </context>
     <context>
@@ -2861,7 +2861,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Herkese açık bağlantılar kopyalanıyor…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>Yeniden bağlanma sayısı</translation>
         </message>
         <message>
@@ -3119,8 +3119,8 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Vekil sunucu listeleri güncellenemedi.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 kaynak / %2 eklendi / %3 atlandı</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>Kaynak: %1 / Eklenen: %2 / Atlanan: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3183,8 +3183,8 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Vekil sunucu kataloğu açılamadı.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 kaydedildi / %2 atlandı / %3 kayıt için kimlik bilgilerine erişilemedi</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>Kaydedilen: %1 / Atlanan: %2 / Kimlik bilgilerine erişilemeyen: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,7 +3210,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>Seçili bağlantılar</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
+            <source>Could not read the links at these positions: %1.</source>
             <translation>Şu konumlardaki bağlantılar okunamadı: %1.</translation>
         </message>
         <message>
@@ -3513,12 +3513,16 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
             <translation>İndirme bağlantıları kopyalandı.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Aktarım geçmişinden kayıtlar kaldırılamadı.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Son aktarımlardan bazıları geçmişe kaydedilemedi.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
-            <translation>Kaynak kaydedilemedi. Doğrulanan blokları kurtarmak için yeniden başlattıktan sonra aynı dosyayı aynı hedef ve geçici klasörle ekleyin.</translation>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
+            <translation>Kaynak kaydedilemedi. Doğrulanmış bloklardan devam etmek için uygulamayı yeniden başlattıktan sonra aynı dosyayı aynı hedef ve geçici klasörü seçerek ekleyin.</translation>
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
@@ -3706,7 +3710,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Cannot open file link %1.</source>
-            <translation>%1 dosya bağlantısı açılamadı.</translation>
+            <translation>%1 numaralı dosya bağlantısı açılamadı.</translation>
         </message>
         <message>
             <source>Check the names and numbering of the parts.</source>

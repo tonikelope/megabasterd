@@ -1678,7 +1678,7 @@ void TransferController::preparationDone(int row, bool stored, QByteArray link, 
             pending_.erase(job);
         } else if (!stored && !vaultNoticeShown_) {
             vaultNoticeShown_ = true;
-            setMessage(tr("The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks."));
+            setMessage(tr("Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks."));
         }
         notifySchedule(row);
     }
@@ -3451,7 +3451,7 @@ void TransferController::changeHistory(std::string id)
             finishHistoryRemoval(id, saved);
             if (!saved || !cleaned) {
                 historyMessage_ = saved ? tr("List updated. Cleanup will resume the next time you start the app.")
-                                        : tr("Some recent transfers could not be saved to history.");
+                                        : tr("Could not remove entries from the transfer history.");
                 emit historyMessageChanged();
             }
             emit queueChanged();

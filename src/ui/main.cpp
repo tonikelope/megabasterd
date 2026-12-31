@@ -129,7 +129,7 @@ int main(int argc, char* argv[])
         if (result == Result::differentVersion) {
             installStartupLanguage();
             QMessageBox::information(nullptr, application.applicationDisplayName(),
-                QCoreApplication::translate("Main", "Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again."));
+                QCoreApplication::translate("Main", "Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again."));
             return EXIT_FAILURE;
         }
         if (result != Result::primary) return result == Result::activated ? EXIT_SUCCESS : EXIT_FAILURE;

@@ -781,8 +781,8 @@
             <translation>Zlúčiť časti</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Po overení vymazať časti a súbor .sha1</translation>
+            <source>Delete parts and the .sha1 file after successful verification</source>
+            <translation>Po úspešnom overení vymazať časti a súbor .sha1</translation>
         </message>
         <message>
             <source>Start</source>
@@ -1020,7 +1020,7 @@
             <translation>Heslo sa nepodarilo overiť.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Kľúč uchovajte v tajnosti. Skryje sa o 30 sekúnd.</translation>
         </message>
         <message>
@@ -1119,11 +1119,11 @@
         </message>
         <message>
             <source>Keep a local copy for future sessions</source>
-            <translation>Uložiť lokálnu kópiu pre ďalšie spustenia</translation>
+            <translation>Uložiť miestnu kópiu pre ďalšie relácie</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Preklad sa nepodarilo uložiť alebo obnoviť.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Nepodarilo sa aktualizovať ani obnoviť uložený preklad.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
@@ -1146,7 +1146,7 @@
             <translation>Tento web dostane identifikátor relácie (SID) každého účtu MEGA, ktorý vyberiete na sťahovanie alebo streamovanie. Môže využiť vašu reláciu aj kvótu. Povoľte to iba webu, ktorému dôverujete. Povolenie platí až do odvolania. Odvolaním povolenia nemožno vziať späť už odoslaný SID.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>Povoliť odoslanie SID</translation>
         </message>
         <message>
@@ -1246,8 +1246,8 @@
             <translation>Povolenia MegaCrypter (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Pri sťahovaní a streamovaní sa vybraný účet používa iba pre MEGA a povolené domény. Ostatné odkazy MegaCrypter sa otvárajú anonymne.</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>Pri sťahovaní a streamovaní sa vybraný účet používa iba pre MEGA a povolené domény. Ostatné odkazy MegaCrypter sa otvárajú bez účtu.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>Vyrovnávacia pamäť (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (iba anonymne)</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy (iba bez účtu)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1394,11 +1394,11 @@
             <translation>Vymazať históriu</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
             <translation>Uložený odkaz a bloky tohto nedokončeného sťahovania sa odstránia.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
             <translation>Uložené odkazy na stiahnutie a bloky nedokončených sťahovaní sa odstránia. Prebiehajúce prenosy a dokončené súbory sa zachovajú.</translation>
         </message>
         <message>
@@ -1474,7 +1474,7 @@
             <translation>Sledovať priečinok so súbormi TXT s odkazmi na stiahnutie</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Interval kontroly (sekundy)</translation>
         </message>
         <message>
@@ -1792,7 +1792,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Zobraziť ikonu v oblasti oznámení</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>Je spustená iná verzia MegaBasterd2. V ponuke jej ikony v oblasti oznámení vyberte „Ukončiť“ a znova spustite túto verziu.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Pokračovať iba s HTTPS</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Každý test vytvorí a odstráni verejný súbor s veľkosťou 256 bajtov cez MegaDoctor.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>Pri teste sťahovania aplikácia cez MegaDoctor vytvorí verejný súbor s veľkosťou 256 bajtov a potom sa ho pokúsi odstrániť.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Pokročilé nastavenia</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Interval aktualizácie (min, 0 vypne)</translation>
         </message>
         <message>
@@ -2031,7 +2031,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Exportovať funkčné proxy servery bez prihlasovacích údajov.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>Otestovať blokované proxy servery</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Stiahnuť</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>Súbory: %1 z %2  /  %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Vybrané súbory: %1 z %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Skontrolujte súbor nahraný do MEGA bez opätovného odosielania.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>V MEGA sa skontrolujú uložené položky (%1). Ak sa zhodujú, nahrajú sa iba zostávajúce súbory.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>Uložené položky na kontrolu v MEGA: %1. Ak sa zhodujú, nahrajú sa iba zostávajúce súbory.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Ak MEGA prijme uložený priebeh, nahrajú sa iba zostávajúce bloky. V opačnom prípade sa súbor nahrá od začiatku.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Nové nahrávanie</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Opätovné pripájanie slotov…</translation>
         </message>
         <message>
@@ -2337,7 +2337,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Odstrániť z frontu</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Znova pripojiť sloty</translation>
         </message>
         <message>
@@ -2861,7 +2861,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Kopírujú sa verejné odkazy…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>Opätovné pripojenia</translation>
         </message>
         <message>
@@ -2914,7 +2914,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>File uploaded.</source>
-            <translation>Súbor nahraný.</translation>
+            <translation>Súbor sa nahral.</translation>
         </message>
         <message>
             <source>MEGA moved the uploaded file to the Rubbish Bin as %1.</source>
@@ -3104,7 +3104,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source> / Refresh to load remote lists</source>
-            <translation> / Obnovte zobrazenie, aby sa načítali vzdialené zoznamy</translation>
+            <translation> / Vzdialené zoznamy načítate aktualizáciou proxy serverov</translation>
         </message>
         <message>
             <source>Unavailable lists: %1. The last valid entries were kept.</source>
@@ -3119,7 +3119,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Zoznamy proxy serverov sa nepodarilo aktualizovať.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
             <translation>Zdroje: %1 / Pridané: %2 / Preskočené: %3</translation>
         </message>
         <message>
@@ -3183,7 +3183,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Katalóg proxy serverov sa nepodarilo otvoriť.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
             <translation>Uložené: %1 / Preskočené: %2 / Nedostupné prihlasovacie údaje: %3</translation>
         </message>
         <message>
@@ -3210,8 +3210,8 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Vybrané odkazy</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
-            <translation>Nepodarilo sa načítať odkazy na pozíciách %1.</translation>
+            <source>Could not read the links at these positions: %1.</source>
+            <translation>Nepodarilo sa načítať odkazy na týchto pozíciách: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
@@ -3513,12 +3513,16 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
             <translation>Odkazy na stiahnutie boli skopírované.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Nepodarilo sa odstrániť záznamy z histórie prenosov.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Niektoré nedávne prenosy sa nepodarilo uložiť do histórie.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
-            <translation>Zdroj sa neuložil. Po reštarte pridajte rovnaký súbor s rovnakým cieľom a dočasným priečinkom na obnovenie overených blokov.</translation>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
+            <translation>Zdroj sa nepodarilo uložiť. Po reštarte pridajte rovnaký súbor s rovnakým cieľom a rovnakým dočasným priečinkom. Sťahovanie potom bude pokračovať s využitím overených blokov.</translation>
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>

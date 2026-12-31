@@ -781,7 +781,7 @@
             <translation>Ghép các phần</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
+            <source>Delete parts and the .sha1 file after successful verification</source>
             <translation>Xóa các phần và tệp .sha1 sau khi xác minh thành công</translation>
         </message>
         <message>
@@ -899,7 +899,7 @@
         </message>
         <message>
             <source>This action will send the address and mailbox password to the email provider.</source>
-            <translation>Hành động này sẽ gửi địa chỉ và mật khẩu hộp thư đến nhà cung cấp email.</translation>
+            <translation>Địa chỉ email và mật khẩu hộp thư sẽ được gửi đến nhà cung cấp dịch vụ email.</translation>
         </message>
         <message>
             <source>Mailbox password</source>
@@ -970,7 +970,7 @@
         </message>
         <message>
             <source>Each command runs automatically at most once every 2 minutes. Select Test to run it immediately.</source>
-            <translation>Mỗi lệnh chạy tối đa một lần mỗi 2 phút. “Thử” chạy lệnh ngay lập tức.</translation>
+            <translation>Mỗi lệnh chỉ chạy tối đa một lần trong 2 phút. Chọn “Thử” để chạy lệnh ngay.</translation>
         </message>
         <message>
             <source>When the download quota is reached</source>
@@ -1020,7 +1020,7 @@
             <translation>Không thể xác minh mật khẩu.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Giữ bí mật khóa này. Khóa sẽ ẩn sau 30 giây.</translation>
         </message>
         <message>
@@ -1115,15 +1115,15 @@
         </message>
         <message>
             <source>Only load translation files you trust.</source>
-            <translation>Chỉ nạp các tệp bản dịch mà bạn tin cậy.</translation>
+            <translation>Chỉ tải các tệp bản dịch mà bạn tin cậy.</translation>
         </message>
         <message>
             <source>Keep a local copy for future sessions</source>
             <translation>Lưu bản sao trên máy cho các phiên sau</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Không thể lưu hoặc khôi phục bản dịch.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Không thể cập nhật hoặc khôi phục bản dịch đã lưu.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
@@ -1139,14 +1139,14 @@
         </message>
         <message>
             <source>Check the profile, credentials and credential store.</source>
-            <translation>Kiểm tra hồ sơ, thông tin xác thực và kho lưu trữ thông tin xác thực.</translation>
+            <translation>Kiểm tra hồ sơ, thông tin xác thực và kho thông tin xác thực.</translation>
         </message>
         <message>
             <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
             <translation>Trang web này sẽ nhận mã phiên (SID) của mọi tài khoản MEGA bạn chọn để tải xuống hoặc phát trực tuyến. Trang web có thể dùng phiên và hạn mức của bạn. Chỉ cấp quyền cho trang web bạn tin cậy. Quyền có hiệu lực cho đến khi bạn thu hồi. Việc thu hồi quyền không thể lấy lại SID đã gửi.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>Cho phép gửi SID</translation>
         </message>
         <message>
@@ -1246,8 +1246,8 @@
             <translation>Quyền của MegaCrypter (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Khi tải xuống hoặc phát trực tuyến, tài khoản đã chọn chỉ được dùng cho MEGA và các tên miền được cấp phép. Các liên kết MegaCrypter khác vẫn được truy cập ẩn danh.</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>Khi tải xuống hoặc phát trực tuyến, tài khoản đã chọn chỉ được dùng cho MEGA và các tên miền được cấp phép. Các liên kết MegaCrypter khác được mở mà không dùng tài khoản.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>Bộ đệm (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (chỉ khi ẩn danh)</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy (chỉ khi không dùng tài khoản)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1347,7 +1347,7 @@
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>Đặt 0 để không giới hạn tốc độ. Các lượt truyền đang chạy dùng chung từng hạn mức tốc độ.</translation>
+            <translation>Đặt 0 để không giới hạn tốc độ. Các lượt tải xuống dùng chung giới hạn tải xuống, còn các lượt tải lên dùng chung giới hạn tải lên.</translation>
         </message>
         <message>
             <source>1 link</source>
@@ -1394,11 +1394,11 @@
             <translation>Xóa lịch sử</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
             <translation>Liên kết đã lưu và các khối dữ liệu tải dở của lượt tải xuống này sẽ bị xóa.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
             <translation>Các liên kết tải xuống đã lưu và các khối dữ liệu tải dở sẽ bị xóa. Các lượt truyền đang chạy và tệp đã hoàn tất sẽ được giữ lại.</translation>
         </message>
         <message>
@@ -1474,7 +1474,7 @@
             <translation>Theo dõi thư mục để tìm tệp TXT chứa liên kết tải xuống</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Chu kỳ kiểm tra (giây)</translation>
         </message>
         <message>
@@ -1671,7 +1671,7 @@
         </message>
         <message>
             <source>Appearance</source>
-            <translation>Giao diện</translation>
+            <translation>Chủ đề</translation>
         </message>
         <message>
             <source>System</source>
@@ -1792,7 +1792,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Hiện biểu tượng trong khay hệ thống</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>Một phiên bản MegaBasterd2 khác đang chạy. Chọn “Thoát” từ biểu tượng của phiên bản đó trên khay hệ thống rồi mở lại phiên bản này.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Chỉ tiếp tục với HTTPS</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Mỗi lần kiểm tra tạo và xóa một tệp công khai 256 byte qua MegaDoctor.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>Khi kiểm tra tải xuống, ứng dụng tạo một tệp công khai 256 byte qua MegaDoctor, sau đó thử xóa tệp này.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1908,7 +1908,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Stars reflect reliability and recent speed. A dash means untested.</source>
-            <translation>Sao thể hiện độ tin cậy và tốc độ gần đây. Dấu gạch là chưa kiểm tra.</translation>
+            <translation>Số sao cho biết độ tin cậy và tốc độ gần đây. Dấu gạch ngang cho biết proxy chưa được kiểm tra.</translation>
         </message>
         <message>
             <source>Single proxy</source>
@@ -1955,7 +1955,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Cài đặt nâng cao</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Chu kỳ làm mới (phút, 0 để tắt)</translation>
         </message>
         <message>
@@ -1984,7 +1984,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Đổi proxy sau mỗi khối dữ liệu tải xuống thành công</translation>
+            <translation>Đổi tuyến kết nối sau mỗi khối dữ liệu tải xuống thành công</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2024,15 +2024,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Active routes: %1</source>
-            <translation>Số tuyến đang hoạt động: %1</translation>
+            <translation>Số tuyến kết nối đang hoạt động: %1</translation>
         </message>
         <message>
             <source>Export working proxies without credentials.</source>
             <translation>Xuất các proxy dùng được mà không kèm thông tin xác thực.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
-            <translation>Kiểm tra proxy bị chặn</translation>
+            <source>Include blocked proxies in tests</source>
+            <translation>Kiểm tra cả các proxy bị chặn</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2064,7 +2064,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Saved sources will refill the list on refresh.</source>
-            <translation>Các nguồn đã lưu sẽ điền lại danh sách khi làm mới.</translation>
+            <translation>Khi làm mới, danh sách sẽ được tạo lại từ các nguồn đã lưu.</translation>
         </message>
         <message>
             <source>Quota (HTTP 509)</source>
@@ -2078,8 +2078,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Tải xuống</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>Đã chọn %1 trong số %2 tệp / %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Số tệp đã chọn: %1 trên tổng số %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Kiểm tra tệp đã tải lên MEGA mà không gửi lại.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>Sẽ kiểm tra %1 mục đã lưu trên MEGA. Nếu trùng khớp, chỉ các tệp còn lại sẽ được tải lên.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>Số mục đã lưu cần kiểm tra trên MEGA: %1. Nếu tất cả đều khớp, chỉ các tệp còn lại sẽ được tải lên.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Nếu MEGA chấp nhận tiến trình đã lưu, chỉ các khối còn lại được tải lên. Nếu không, tệp sẽ được tải lên lại từ đầu.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Tải lên mới</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Đang kết nối lại các luồng…</translation>
         </message>
         <message>
@@ -2337,7 +2337,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Xóa khỏi hàng đợi</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Kết nối lại các luồng</translation>
         </message>
         <message>
@@ -2487,7 +2487,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Upload the checksum of the original file with part 1 in the same account and folder.</source>
-            <translation>Tải mã kiểm tra của tệp gốc lên cùng tài khoản và thư mục với phần 1.</translation>
+            <translation>Tải mã kiểm tra của tệp gốc lên cùng với phần 1, trong cùng tài khoản và thư mục.</translation>
         </message>
         <message>
             <source>Upload metadata as TXT</source>
@@ -2861,7 +2861,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Đang sao chép liên kết công khai…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>Số lần kết nối lại</translation>
         </message>
         <message>
@@ -3119,8 +3119,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Không thể cập nhật các danh sách proxy.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 nguồn / đã thêm %2 / đã bỏ qua %3</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>Nguồn: %1 / Đã thêm: %2 / Đã bỏ qua: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3183,8 +3183,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Không thể mở danh mục proxy.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>Đã lưu %1 / đã bỏ qua %2 / không truy cập được %3 mục thông tin xác thực</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>Đã lưu: %1 / Đã bỏ qua: %2 / Không truy cập được thông tin xác thực: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,8 +3210,8 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Các liên kết được chọn</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
-            <translation>Không thể đọc liên kết ở vị trí %1.</translation>
+            <source>Could not read the links at these positions: %1.</source>
+            <translation>Không thể đọc liên kết tại các vị trí sau: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
@@ -3513,11 +3513,15 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
             <translation>Đã sao chép liên kết tải xuống.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Không thể xóa mục khỏi lịch sử truyền tệp.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Không thể lưu một số lượt truyền gần đây vào lịch sử.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>Không thể lưu nguồn. Sau khi khởi động lại, hãy thêm lại cùng tệp với cùng nơi lưu và thư mục tạm để tiếp tục tải từ các khối đã xác minh.</translation>
         </message>
         <message>
@@ -3607,11 +3611,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Dùng giao diện của hệ thống hoặc chọn chế độ sáng hay tối.</translation>
+            <translation>Dùng chủ đề của hệ thống hoặc chọn chế độ sáng hay tối.</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Khi bạn đóng cửa sổ, các lượt truyền vẫn tiếp tục chạy trong khay hệ thống.</translation>
+            <translation>Khi bạn đóng cửa sổ, ứng dụng vẫn nằm trong khay hệ thống và các lượt truyền vẫn tiếp tục chạy nền.</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>

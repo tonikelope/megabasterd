@@ -159,7 +159,7 @@ ColumnLayout {
         spacing: 10
         Label {
             Layout.fillWidth: true
-            text: qsTr("%1 of %2 files  /  %3").arg(page.folder.selectedCount).arg(page.folder.fileCount).arg(page.folder.selectedSize)
+            text: qsTr("Files selected: %1 of %2  /  %3").arg(page.folder.selectedCount).arg(page.folder.fileCount).arg(page.folder.selectedSize)
             wrapMode: Text.Wrap
             color: page.colors.text
             font.weight: Font.DemiBold

@@ -115,7 +115,7 @@
         </message>
         <message>
             <source>Refreshes storage details, files and links using your MEGA session or imported password.</source>
-            <translation>Ùraichidh seo an t-àite, na faidhlichean is na ceanglaichean leis an t-seisean MEGA no leis an fhacal-fhaire ion-phortaichte.</translation>
+            <translation>Ùraichidh seo am fiosrachadh mun àite stòraidh, na faidhlichean is na ceanglaichean leis an t-seisean MEGA no leis an fhacal-fhaire ion-phortaichte.</translation>
         </message>
         <message>
             <source>Only new or unverified accounts</source>
@@ -781,7 +781,7 @@
             <translation>Cuir na pàirtean ri chèile</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
+            <source>Delete parts and the .sha1 file after successful verification</source>
             <translation>Sguab às na pàirtean agus am faidhle .sha1 nuair a bhios an dearbhadh soirbheachail</translation>
         </message>
         <message>
@@ -1020,7 +1020,7 @@
             <translation>Cha b’ urrainn dhuinn am facal-faire a dhearbhadh.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Cùm an iuchair seo dìomhair. Thèid a falach an dèidh 30 diog.</translation>
         </message>
         <message>
@@ -1107,7 +1107,7 @@
         </message>
         <message>
             <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
-            <translation>Na h-aisig ach lethbhreacan-glèidhidh anns a bheil earbsa agad. Thèid a’ phròifil a tha agad a chur an àite leis an tè on lethbhreac, na progsaidhean a chur ri chèile agus an aplacaid a thòiseachadh às ùr. Dh’fhaoidte gun ruith àitheantan a chaidh aiseag.</translation>
+            <translation>Na h-aisig ach lethbhreacan-glèidhidh anns a bheil earbsa agad. Thig a’ phròifil on lethbhreac an àite na pròifil làithrich. Thèid liostaichean nam progsaidhean a chur ri chèile agus an aplacaid a thòiseachadh às ùr. Dh’fhaoidte gun ruith àitheantan a chaidh aiseag.</translation>
         </message>
         <message>
             <source>Load translation</source>
@@ -1119,11 +1119,11 @@
         </message>
         <message>
             <source>Keep a local copy for future sessions</source>
-            <translation>Cùm lethbhreac ionadail airson seiseanan eile</translation>
+            <translation>Cùm lethbhreac ionadail airson sheiseanan san àm ri teachd</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Cha ghabh an t-eadar-theangachadh a shàbhaladh no aiseag.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Cha b’ urrainn dhuinn an t-eadar-theangachadh a chaidh a shàbhaladh ùrachadh no aiseag.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
@@ -1146,7 +1146,7 @@
             <translation>Gheibh an làrach seo aithnichear an t-seisein (SID) airson gach cunntas MEGA a thaghas tu airson luchdadh a-nuas no sruthadh. Dh’fhaodadh an làrach an seisean agus an cuòta agad a chleachdadh. Na toir cead ach do làrach anns a bheil earbsa agad. Mairidh an cead gus an cùl-ghairm thu e. Chan fhaigh thu SID a chaidh a chur mu thràth air ais le bhith a’ cùl-ghairm a’ chead.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>Ceadaich cur an SID</translation>
         </message>
         <message>
@@ -1246,7 +1246,7 @@
             <translation>Ceadan MegaCrypter (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
             <translation>Airson luchdadh a-nuas agus sruthadh, cha chleachdar an cunntas a thagh thu ach airson MEGA agus nan àrainnean a dh’ùghdarraich thu. Cleachdar ceanglaichean MegaCrypter eile gun chunntas.</translation>
         </message>
         <message>
@@ -1274,7 +1274,7 @@
             <translation>Bufair (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
+            <source>SmartProxy (only without an account)</source>
             <translation>SmartProxy (gun chunntas a-mhàin)</translation>
         </message>
         <message>
@@ -1394,12 +1394,12 @@
             <translation>Falamhaich an eachdraidh</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>Thèid an ceangal a chaidh a shàbhaladh agus na blocaichean neo-choileanta airson an luchdaidh a-nuas seo a thoirt air falbh.</translation>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
+            <translation>Thèid an ceangal a chaidh a shàbhaladh agus na blocaichean a chaidh a luchdadh a-nuas mu thràth airson an fhaidhle seo a thoirt air falbh.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Thèid na ceanglaichean luchdaidh a-nuas a chaidh a shàbhaladh agus na blocaichean neo-choileanta a thoirt air falbh. Thèid na tar-chuir a tha a’ dol agus na faidhlichean coileanta a chumail.</translation>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
+            <translation>Thèid na ceanglaichean luchdaidh a-nuas a chaidh a shàbhaladh agus blocaichean nan luchdaidhean a-nuas neo-choileanta a thoirt air falbh. Cumar na tar-chuir a tha a’ dol agus na faidhlichean coileanta.</translation>
         </message>
         <message>
             <source>Download folder</source>
@@ -1474,7 +1474,7 @@
             <translation>Cum sùil air pasgan airson faidhlichean TXT le ceanglaichean luchdaidh a-nuas</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>An ùine eadar sgrùdaidhean (diogan)</translation>
         </message>
         <message>
@@ -1639,7 +1639,7 @@
         </message>
         <message>
             <source>Same as download folder</source>
-            <translation>An aon phasgan ris a’ phasgan luchdaidh a-nuas</translation>
+            <translation>Mar am pasgan luchdaidh a-nuas</translation>
         </message>
         <message>
             <source>Add entire folders without asking me to select files</source>
@@ -1792,12 +1792,12 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Seall ìomhaigheag ann an treidhe an t-siostaim</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>Tha tionndadh eile de MegaBasterd2 a’ ruith. Tagh “Fàg” on ìomhaigheag aige ann an treidhe an t-siostaim agus fosgail an tionndadh seo a-rithist.</translation>
         </message>
         <message>
             <source>Split folder: maximum size per subfolder</source>
-            <translation>A’ mheud as motha airson gach fo-phasgan nuair a roinnear pasgan</translation>
+            <translation>Am meud as motha airson gach fo-phasgan nuair a roinnear pasgan</translation>
         </message>
         <message>
             <source>Keep finished transfers in the list</source>
@@ -1827,8 +1827,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Lean air adhart le HTTPS a-mhàin</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Rè gach deuchainn, thèid faidhle poblach 256 baidht a chruthachadh agus a sguabadh às le MegaDoctor.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>Cruthaichidh deuchainn an luchdaidh a-nuas faidhle poblach 256 baidht le MegaDoctor agus feuchaidh i ris a sguabadh às an dèidh sin.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Roghainnean adhartach</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Ùraich gach (mionaid, 0 gus seo a chur à comas)</translation>
         </message>
         <message>
@@ -1984,7 +1984,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>Atharraich am progsaidh às dèidh gach bloc a luchdadh a-nuas gu soirbheachail</translation>
+            <translation>Atharraich an t-slighe às dèidh gach bloc a luchdadh a-nuas gu soirbheachail</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2031,8 +2031,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Às-phortaich na progsaidhean a tha ag obair gun dàta dearbhaidh.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
-            <translation>Dèan deuchainn air na progsaidhean bacte</translation>
+            <source>Include blocked proxies in tests</source>
+            <translation>Dèan deuchainn air na progsaidhean bacte cuideachd</translation>
         </message>
         <message>
             <source>Remove</source>
@@ -2078,8 +2078,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Luchdaich a-nuas</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>Faidhlichean air an taghadh %1 / %2  /  %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Faidhlichean air an taghadh: %1 à %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Thoir sùil air an fhaidhle a chaidh a luchdadh suas gu MEGA gun a chur a-rithist.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>Thèid na nithean air an sàbhaladh ann am MEGA (%1) a sgrùdadh. Ma tha iad co-ionann, cha tèid a luchdadh suas ach na faidhlichean a tha air fhàgail.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>Nithean air an sàbhaladh a thèid a sgrùdadh ann am MEGA: %1. Ma tha iad uile a’ freagairt, cha tèid a luchdadh suas ach na faidhlichean a tha air fhàgail.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Ma ghabhas MEGA ris an adhartas a chaidh a shàbhaladh, cha tèid ach na blocaichean a tha air fhàgail a luchdadh suas. Air neo, tòisichidh luchdadh suas an fhaidhle às ùr.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Luchdadh suas ùr</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Ag ath-cheangal nan sliotan…</translation>
         </message>
         <message>
@@ -2337,7 +2337,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Thoir air falbh on chiudha</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Ath-cheangail na sliotan</translation>
         </message>
         <message>
@@ -2406,7 +2406,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Clear finished transfers</source>
-            <translation>Glan na tar-chuir a tha deiseil</translation>
+            <translation>Thoir na tar-chuir a tha deiseil air falbh on liosta</translation>
         </message>
     </context>
     <context>
@@ -2861,7 +2861,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>A’ dèanamh lethbhreac de cheanglaichean poblach…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>Ath-cheanglaichean</translation>
         </message>
         <message>
@@ -3119,8 +3119,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Cha b’ urrainn dhuinn liostaichean nam progsaidhean ùrachadh.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>Tùsan %1 / Air an cur ris %2 / Air an leigeil seachad %3</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>Tùsan: %1 / Air an cur ris: %2 / Air an leigeil seachad: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3183,8 +3183,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Cha b’ urrainn dhuinn catalog nam progsaidhean fhosgladh.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>Air an sàbhaladh %1 / Air an leigeil seachad %2 / Gun dàta dearbhaidh ri fhaighinn %3</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>Air an sàbhaladh: %1 / Air an leigeil seachad: %2 / Gun dàta dearbhaidh ri fhaighinn: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,8 +3210,8 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Ceanglaichean taghte</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
-            <translation>Cha b’ urrainn dhuinn na ceanglaichean aig na h-àiteachan %1 a leughadh.</translation>
+            <source>Could not read the links at these positions: %1.</source>
+            <translation>Cha b’ urrainn dhuinn na ceanglaichean aig na h-àiteachan seo a leughadh: %1.</translation>
         </message>
         <message>
             <source>Too many links. Split the list into smaller batches.</source>
@@ -3513,12 +3513,16 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
             <translation>Chaidh lethbhreac a dhèanamh de na ceanglaichean luchdaidh a-nuas.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Cha b’ urrainn dhuinn innteartan a thoirt air falbh o eachdraidh nan tar-chur.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Cha b’ urrainn dhuinn cuid de na tar-chuir o chionn ghoirid a shàbhaladh san eachdraidh.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
-            <translation>Cha deach an tùs a shàbhaladh. Às dèidh ath-thòiseachadh, cuir an aon fhaidhle ris leis an aon cheann-uidhe is pasgan sealach gus blocaichean dearbhte fhaighinn air ais.</translation>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
+            <translation>Cha deach an tùs a shàbhaladh. Às dèidh ath-thòiseachadh, cuir an aon fhaidhle ris leis an aon cheann-uidhe is an aon phasgan sealach gus leantainn air an luchdadh a-nuas o na blocaichean a chaidh a dhearbhadh.</translation>
         </message>
         <message>
             <source>Could not save download progress. Check local storage and retry.</source>
@@ -3718,7 +3722,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Streaming read failed. Reopen the link to retry.</source>
-            <translation>Dh’fhàillig leughadh an t-srutha. Fosgail an ceangal a-rithist gus feuchainn ris a-rithist.</translation>
+            <translation>Dh’fhàillig leughadh an t-srutha. Fosgail an ceangal a-rithist airson oidhirp eile.</translation>
         </message>
     </context>
     <context>

@@ -284,7 +284,7 @@ QString AccountController::message() const
     if (!uploading_) return message_;
     if (uploadPaused()) return tr("Paused");
     if (!reconnectDetail_.isEmpty())
-        return tr("Reconnections") + QStringLiteral(" / ") + QString::number(reconnectAttempt_) +
+        return tr("Reconnection attempts") + QStringLiteral(" / ") + QString::number(reconnectAttempt_) +
             QStringLiteral(" / ") + QLocale{}.formattedDataSize(reconnectSpeed_) + QStringLiteral("/s");
     if (!canPauseUpload()) return tr("Working with MEGA…");
     return uploadingFolder() ? tr("Uploading folder…") : tr("Uploading file…");
@@ -1779,7 +1779,7 @@ void AccountController::start(Action action, QByteArray email, QByteArray passwo
                             if (!uploading_ || !uploadRecord_ || uploadRecord_->id != record->id) return;
                             reconnectAttempt_ = attempt;
                             reconnectSpeed_ = speed;
-                            reconnectDetail_ = tr("Reconnections") + QStringLiteral(" / ") + QString::number(attempt) +
+                            reconnectDetail_ = tr("Reconnection attempts") + QStringLiteral(" / ") + QString::number(attempt) +
                                 QStringLiteral(" / ") + QLocale{}.formattedDataSize(speed) + QStringLiteral("/s");
                             if (!paused_.load()) message_ = reconnectDetail_;
                             emit stateChanged();

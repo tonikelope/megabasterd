@@ -645,7 +645,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>この操作は元に戻せません。完全に削除することを確認してください。</translation>
+            <translation>この操作は取り消せません。本当にすべてのファイルを完全に削除しますか？</translation>
         </message>
         <message>
             <source>Next</source>
@@ -781,7 +781,7 @@
             <translation>分割ファイルを結合</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
+            <source>Delete parts and the .sha1 file after successful verification</source>
             <translation>検証成功後に分割ファイルと .sha1 ファイルを削除</translation>
         </message>
         <message>
@@ -1020,7 +1020,7 @@
             <translation>パスワードを確認できませんでした。</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>このキーは他人に教えないでください。30 秒後に非表示になります。</translation>
         </message>
         <message>
@@ -1122,12 +1122,12 @@
             <translation>次回以降も使用するためにローカルにコピーを保存する</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>翻訳を保存または復元できません。</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>保存した翻訳を更新または復元できませんでした。</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
-            <translation>次回起動時に使用する翻訳：%1</translation>
+            <translation>次回起動時に使用する翻訳を保存しました：%1</translation>
         </message>
         <message>
             <source>Cannot load the translation file.</source>
@@ -1146,7 +1146,7 @@
             <translation>ダウンロードやストリーミングで選択した各 MEGA アカウントの SID がこのサイトに送信されます。サイトがセッションや転送枠を使用する可能性があります。信頼できるサイトにのみ許可してください。許可は取り消すまで有効です。取り消しても、送信済みの SID は回収できません。</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>SID の送信を許可</translation>
         </message>
         <message>
@@ -1239,15 +1239,15 @@
         </message>
         <message>
             <source>SmartProxy takes priority for download and streaming data when enabled.</source>
-            <translation>有効な場合、ダウンロードとストリーミングには SmartProxy が優先されます。</translation>
+            <translation>有効にすると、ダウンロードとストリーミングのデータ転送に SmartProxy が優先して使われます。</translation>
         </message>
         <message>
             <source>MegaCrypter permissions (SID)</source>
             <translation>MegaCrypter のアクセス許可 (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>ダウンロードとストリーミングでは、MEGA と許可済みのドメインにのみ選択したアカウントを使用します。その他の MegaCrypter リンクには匿名でアクセスします。</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>ダウンロードとストリーミングでは、MEGA と許可済みのドメインにのみ選択したアカウントを使用します。その他の MegaCrypter リンクにはアカウントを使用しません。</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>バッファ (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (匿名のみ)</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy (アカウント未使用時のみ)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1347,7 +1347,7 @@
         </message>
         <message>
             <source>Use 0 for unlimited speed. Active transfers share each limit.</source>
-            <translation>0 を指定すると速度は無制限になります。各上限は進行中の転送全体に適用されます。</translation>
+            <translation>速度を無制限にするには 0 を指定します。ダウンロードとアップロードの上限は、それぞれ進行中の転送全体に適用されます。</translation>
         </message>
         <message>
             <source>1 link</source>
@@ -1394,11 +1394,11 @@
             <translation>履歴を消去</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
-            <translation>このダウンロードの保存済みリンクとダウンロード途中のブロックを削除します。</translation>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
+            <translation>このダウンロードの保存済みリンクと取得済みのデータブロックを削除します。</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
             <translation>保存済みのダウンロードリンクと未完了のダウンロードのブロックを削除します。進行中の転送と完了したファイルは保持されます。</translation>
         </message>
         <message>
@@ -1474,7 +1474,7 @@
             <translation>フォルダーを監視してダウンロードリンクを含む TXT ファイルを検出</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>確認間隔（秒）</translation>
         </message>
         <message>
@@ -1792,7 +1792,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>システムトレイでアイコンを表示する</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>別のバージョンの MegaBasterd2 が実行中です。そのトレイアイコンから「終了」を選択し、このバージョンをもう一度開いてください。</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>HTTPS のみで続行</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>テストごとに MegaDoctor で 256 バイトの公開ファイルを作成し、削除します。</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>ダウンロードテストでは、MegaDoctor で 256 バイトの公開ファイルを作成し、テスト後にそのファイルの削除を試みます。</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>詳細設定</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>更新間隔（分、0 で無効）</translation>
         </message>
         <message>
@@ -1984,7 +1984,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
-            <translation>データブロックのダウンロードに成功するたびにプロキシを切り替える</translation>
+            <translation>データブロックを正常にダウンロードするたびに経路を切り替える</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2012,7 +2012,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
         </message>
         <message>
             <source>Select SmartProxy when adding a public file download. HTTP CONNECT, HTTPS CONNECT, SOCKS4/4a and SOCKS5 with remote DNS are eligible.</source>
-            <translation>公開ファイルのダウンロードを追加する際に SmartProxy を選択してください。リモート DNS を使用する HTTP CONNECT、HTTPS CONNECT、SOCKS4/4a、SOCKS5 に対応しています。</translation>
+            <translation>公開ファイルのダウンロードを追加する際に SmartProxy を選択してください。HTTP CONNECT、HTTPS CONNECT、SOCKS4/4a、リモート DNS を使用する SOCKS5 に対応しています。</translation>
         </message>
         <message>
             <source>This build uses the default MEGA connection for transfers.</source>
@@ -2031,7 +2031,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>利用可能なプロキシを資格情報なしでエクスポートします。</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>ブロック中のプロキシをテスト</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>ダウンロード</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>%2 ファイル中 %1 件を選択 / %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>選択したファイル：%1 件（全 %2 件）  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>再送信せずに MEGA にアップロード済みのファイルを確認します。</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>MEGA に保存済みの %1 項目を確認します。一致した場合、残りのファイルのみアップロードします。</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>MEGA で照合する保存済みの項目数：%1。すべて一致した場合、残りのファイルのみアップロードします。</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>保存した進捗を MEGA が受け入れた場合、残りのブロックのみをアップロードします。それ以外の場合は、ファイルを最初からアップロードします。</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>新規アップロード</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>スロットを再接続しています…</translation>
         </message>
         <message>
@@ -2337,7 +2337,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>キューから削除</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>スロットを再接続</translation>
         </message>
         <message>
@@ -2487,7 +2487,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
         </message>
         <message>
             <source>Upload the checksum of the original file with part 1 in the same account and folder.</source>
-            <translation>元のファイルのチェックサムを、パート 1 と同じアカウントの同じフォルダーにアップロードします。</translation>
+            <translation>元のファイルのチェックサムを、分割ファイルのパート 1 と一緒に同じアカウントの同じフォルダーにアップロードします。</translation>
         </message>
         <message>
             <source>Upload metadata as TXT</source>
@@ -2592,7 +2592,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
         </message>
         <message>
             <source>Some accounts could not be searched.</source>
-            <translation>一部のアカウントを検索できませんでした。</translation>
+            <translation>一部のアカウントで検索を実行できませんでした。</translation>
         </message>
         <message>
             <source>Showing the first 500 results</source>
@@ -2861,7 +2861,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>公開リンクをコピー中…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
+            <source>Reconnection attempts</source>
             <translation>再接続回数</translation>
         </message>
         <message>
@@ -3119,8 +3119,8 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>プロキシリストを更新できませんでした。</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>配信元 %1 件 / 追加 %2 件 / スキップ %3 件</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>配信元：%1 件 / 追加：%2 件 / スキップ：%3 件</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3183,8 +3183,8 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>プロキシ一覧を開けませんでした。</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>保存 %1 件 / スキップ %2 件 / 資格情報を利用できない項目 %3 件</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>保存：%1 件 / スキップ：%2 件 / 資格情報を利用できない項目：%3 件</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,7 +3210,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>選択したリンク</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
+            <source>Could not read the links at these positions: %1.</source>
             <translation>次の位置にあるリンクを読み取れませんでした：%1</translation>
         </message>
         <message>
@@ -3513,11 +3513,15 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
             <translation>ダウンロードリンクをコピーしました。</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>転送履歴から項目を削除できませんでした。</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>最近の転送の一部を履歴に保存できませんでした。</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>取得元を保存できませんでした。確認済みブロックを復元するには、再起動後に同じファイルを同じ保存先と一時フォルダーで追加してください。</translation>
         </message>
         <message>
@@ -3611,7 +3615,7 @@ MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してくだ�
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>ウィンドウを閉じても、システムトレイで転送を続けます。</translation>
+            <translation>ウィンドウを閉じても、アプリはシステムトレイに常駐し、バックグラウンドで転送を続けます。</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>

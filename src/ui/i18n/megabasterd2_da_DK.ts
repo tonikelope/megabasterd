@@ -142,7 +142,7 @@
         <name>AccountLinksDialog</name>
         <message>
             <source>All files and folders in each selected cloud drive</source>
-            <translation>Alle filer og mapper på hver af de valgte kontis drev i skyen</translation>
+            <translation>Alle filer og mapper i skyen på hver af de valgte konti</translation>
         </message>
     </context>
     <context>
@@ -781,8 +781,8 @@
             <translation>Saml dele</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
-            <translation>Slet delene og .sha1-filen efter kontrol</translation>
+            <source>Delete parts and the .sha1 file after successful verification</source>
+            <translation>Slet delene og .sha1-filen, når kontrollen er gennemført uden fejl</translation>
         </message>
         <message>
             <source>Start</source>
@@ -1020,7 +1020,7 @@
             <translation>Kunne ikke bekræfte adgangskoden.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Hold nøglen hemmelig. Den skjules efter 30 sekunder.</translation>
         </message>
         <message>
@@ -1122,8 +1122,8 @@
             <translation>Gem en lokal kopi til fremtidige sessioner</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Oversættelsen kan ikke gemmes eller gendannes.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Kunne ikke opdatere eller gendanne den gemte oversættelse.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
@@ -1143,10 +1143,10 @@
         </message>
         <message>
             <source>This site will receive the SID of any MEGA account you select for downloads or streaming. It could use your session and quota. Only authorize a site you trust. Permission lasts until revoked. Revoking cannot recall a SID already sent.</source>
-            <translation>Dette websted modtager sessions-id'et (SID) for hver MEGA-konto, du vælger til download eller streaming. Det kan bruge din session og din kvote. Giv kun tilladelse til et websted, du har tillid til. Tilladelsen gælder, indtil du tilbagekalder den. En SID, der allerede er sendt, kan ikke trækkes tilbage.</translation>
+            <translation>Dette websted modtager sessions-id’et (SID) for hver MEGA-konto, du vælger til download eller streaming. Det kan bruge din session og din kvote. Giv kun tilladelse til et websted, du har tillid til. Tilladelsen gælder, indtil du tilbagekalder den. Du kan ikke trække et allerede afsendt SID tilbage.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>Tillad afsendelse af SID</translation>
         </message>
         <message>
@@ -1246,8 +1246,8 @@
             <translation>MegaCrypter-tilladelser (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Ved download og streaming bruges den valgte konto kun til MEGA og godkendte domæner. Andre MegaCrypter-links åbnes anonymt.</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>Ved download og streaming bruges den valgte konto kun til MEGA og godkendte domæner. Andre MegaCrypter-links åbnes uden en konto.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>Buffer (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (kun anonymt)</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy (kun uden konto)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1394,12 +1394,12 @@
             <translation>Ryd historik</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
             <translation>Det gemte link og blokkene fra denne ufuldstændige download fjernes.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
-            <translation>Gemte downloadlinks og delvise blokke fjernes. Igangværende overførsler og færdige filer bevares.</translation>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
+            <translation>Gemte downloadlinks og blokke fra ufuldstændige downloads fjernes. Igangværende overførsler og færdige filer bevares.</translation>
         </message>
         <message>
             <source>Download folder</source>
@@ -1474,7 +1474,7 @@
             <translation>Overvåg en mappe for TXT-filer med downloadlinks</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Kontrolinterval (sekunder)</translation>
         </message>
         <message>
@@ -1503,7 +1503,7 @@
         </message>
         <message>
             <source>Detect links on the clipboard</source>
-            <translation>Registrer links i udklipsholderen</translation>
+            <translation>Registrér links i udklipsholderen</translation>
         </message>
         <message>
             <source>Dismiss</source>
@@ -1773,7 +1773,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>Delete downloaded parts after successful verification</source>
-            <translation>Slet hentede dele efter godkendt kontrol</translation>
+            <translation>Slet hentede dele, når kontrollen er gennemført uden fejl</translation>
         </message>
         <message>
             <source>View original link</source>
@@ -1792,7 +1792,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Vis ikon i systembakken</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>En anden version af MegaBasterd2 kører allerede. Vælg »Afslut« i menuen for dens ikon i systembakken, og åbn denne version igen.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Fortsæt kun med HTTPS</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Hver test opretter og sletter en offentlig fil på 256 byte via MegaDoctor.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>Downloadtesten opretter en offentlig fil på 256 byte via MegaDoctor og forsøger derefter at slette den.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1896,7 +1896,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>Retries blocked proxies except during quota waits. A successful test unblocks the proxy.</source>
-            <translation>Tester blokerede proxyer igen, undtagen mens der ventes på ny kvote. En bestået test ophæver blokeringen.</translation>
+            <translation>Tester blokerede proxyer igen, bortset fra dem, der venter på ny kvote. En bestået test ophæver blokeringen.</translation>
         </message>
         <message>
             <source>Permanent until unblocked, removed or successfully retested.</source>
@@ -1955,7 +1955,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Avancerede indstillinger</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Opdateringsinterval (min., 0 slår funktionen fra)</translation>
         </message>
         <message>
@@ -2031,7 +2031,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Eksportér fungerende proxyer uden loginoplysninger.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>Test blokerede proxyer</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Hent</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>%1 af %2 filer / %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Valgte filer: %1 af %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Kontrollér den uploadede fil i MEGA uden at sende den igen.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>De gemte elementer (%1) kontrolleres i MEGA. Hvis de stemmer overens, uploades kun de resterende filer.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>Gemte elementer, der skal kontrolleres i MEGA: %1. Hvis de stemmer overens, uploades kun de resterende filer.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Hvis MEGA accepterer den gemte status, uploades kun de resterende blokke. Ellers starter upload af filen forfra.</translation>
         </message>
         <message>
@@ -2261,8 +2261,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Ny upload</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
-            <translation>Genopretter forbindelsen til slots…</translation>
+            <source>Reconnecting…</source>
+            <translation>Genopretter downloadforbindelser…</translation>
         </message>
         <message>
             <source>%1 active  /  %2 paused  /  %3 queued</source>
@@ -2337,8 +2337,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Fjern fra køen</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
-            <translation>Genopret forbindelsen til slots</translation>
+            <source>Reconnect download</source>
+            <translation>Genopret downloadforbindelser</translation>
         </message>
         <message>
             <source>Select a file or folder to upload.</source>
@@ -2861,8 +2861,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Kopierer offentlige links…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
-            <translation>Genoprettede forbindelser</translation>
+            <source>Reconnection attempts</source>
+            <translation>Forsøg på at genoprette forbindelsen</translation>
         </message>
         <message>
             <source>Name changed.</source>
@@ -2958,7 +2958,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>The folder in MEGA has changed. Check its contents before resuming.</source>
-            <translation>Mappen i MEGA er ændret. Tjek indholdet, før du fortsætter.</translation>
+            <translation>Mappen i MEGA er ændret. Kontrollér indholdet, før du fortsætter.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
@@ -2977,7 +2977,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         <name>mb2::desktop::AccountLinks</name>
         <message>
             <source>Sign in and wait for pending transfers to finish.</source>
-            <translation>Log ind, og vent på, at ventende overførsler afsluttes.</translation>
+            <translation>Log ind, og vent, til overførslerne i køen er afsluttet.</translation>
         </message>
         <message>
             <source>Stopped</source>
@@ -3061,7 +3061,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         <name>mb2::desktop::MailInbox</name>
         <message>
             <source>Access denied. Check the mailbox and password.</source>
-            <translation>Adgang nægtet. Kontrollér postkassen og adgangskoden.</translation>
+            <translation>Adgang nægtet. Kontrollér mailadressen og adgangskoden til postkassen.</translation>
         </message>
         <message>
             <source>Too many requests. Try again later.</source>
@@ -3108,7 +3108,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>Unavailable lists: %1. The last valid entries were kept.</source>
-            <translation>%1 lister er utilgængelige. De seneste gyldige poster er bevaret.</translation>
+            <translation>Utilgængelige lister: %1. De seneste gyldige poster er bevaret.</translation>
         </message>
         <message>
             <source>Proxy lists updated.</source>
@@ -3119,8 +3119,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Kunne ikke opdatere proxylisterne.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 kilder / %2 tilføjet / %3 sprunget over</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>Kilder: %1 / Tilføjet: %2 / Sprunget over: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3183,8 +3183,8 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Proxykataloget kunne ikke åbnes.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 gemt / %2 sprunget over / Loginoplysninger mangler for %3</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>Gemt: %1 / Sprunget over: %2 / Loginoplysninger ikke tilgængelige: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,7 +3210,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Valgte links</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
+            <source>Could not read the links at these positions: %1.</source>
             <translation>Kunne ikke læse links på følgende placeringer: %1.</translation>
         </message>
         <message>
@@ -3513,11 +3513,15 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
             <translation>Downloadlinks kopieret.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Kunne ikke fjerne poster fra overførselshistorikken.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Nogle af de seneste overførsler kunne ikke gemmes i historikken.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>Kilden blev ikke gemt. Efter genstart skal du tilføje den samme fil med samme destination og samme midlertidige mappe for at genbruge de kontrollerede blokke.</translation>
         </message>
         <message>
@@ -3611,7 +3615,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>Når du lukker vinduet, fortsætter overførslerne med appen i systembakken.</translation>
+            <translation>Når du lukker vinduet, bliver appen i systembakken, og overførslerne fortsætter.</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>

@@ -781,7 +781,7 @@
             <translation>Slå ihop delar</translation>
         </message>
         <message>
-            <source>Delete parts and the .sha1 file after verification</source>
+            <source>Delete parts and the .sha1 file after successful verification</source>
             <translation>Ta bort delarna och .sha1-filen efter godkänd kontroll</translation>
         </message>
         <message>
@@ -841,7 +841,7 @@
         </message>
         <message>
             <source>Only signed-out accounts are updated. Saved sessions are removed from this device. Passwords on MEGA stay the same.</source>
-            <translation>Bara utloggade konton uppdateras. Sparade sessioner tas bort från den här enheten. Lösenorden på MEGA ändras inte.</translation>
+            <translation>Bara utloggade konton uppdateras. Deras sparade sessioner tas bort från den här enheten. Lösenorden på MEGA ändras inte.</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1020,7 +1020,7 @@
             <translation>Lösenordet kunde inte verifieras.</translation>
         </message>
         <message>
-            <source>Keep this key private. It disappears after 30 seconds.</source>
+            <source>Keep this key private. It will be hidden after 30 seconds.</source>
             <translation>Håll nyckeln hemlig. Den döljs efter 30 sekunder.</translation>
         </message>
         <message>
@@ -1083,7 +1083,7 @@
         <name>Main</name>
         <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
-            <translation>Andra användare med åtkomst till mappen kan kanske läsa delvis nedladdade filer.</translation>
+            <translation>Andra användare med åtkomst till mappen kan ha möjlighet att läsa delvis nedladdade filer.</translation>
         </message>
         <message>
             <source>When you use an account, authorized sites can use your MEGA session and quota.</source>
@@ -1107,7 +1107,7 @@
         </message>
         <message>
             <source>Only restore trusted backups. This replaces the profile, merges proxies and restarts the app. Restored commands may run.</source>
-            <translation>Återställ bara betrodda säkerhetskopior. Profilen ersätts, proxyservrarna slås ihop och appen startar om. Återställda kommandon kan köras.</translation>
+            <translation>Återställ bara säkerhetskopior du litar på. Profilen ersätts, proxylistorna slås ihop och appen startar om. Återställda kommandon kan köras.</translation>
         </message>
         <message>
             <source>Load translation</source>
@@ -1122,8 +1122,8 @@
             <translation>Spara en lokal kopia för kommande sessioner</translation>
         </message>
         <message>
-            <source>Cannot save or restore the translation.</source>
-            <translation>Det går inte att spara eller återställa översättningen.</translation>
+            <source>Could not update or restore the saved translation.</source>
+            <translation>Det gick inte att uppdatera eller återställa den sparade översättningen.</translation>
         </message>
         <message>
             <source>Saved for next launch: %1</source>
@@ -1146,7 +1146,7 @@
             <translation>Webbplatsen får sessions-ID (SID) för varje MEGA-konto som du väljer för nedladdningar eller strömning. Den kan använda din session och din kvot. Ge bara behörighet till webbplatser du litar på. Behörigheten gäller tills du återkallar den. Det går inte att ta tillbaka ett SID som redan har skickats.</translation>
         </message>
         <message>
-            <source>Authorize SID</source>
+            <source>Allow sending the SID</source>
             <translation>Tillåt att SID skickas</translation>
         </message>
         <message>
@@ -1246,8 +1246,8 @@
             <translation>Behörigheter för MegaCrypter (SID)</translation>
         </message>
         <message>
-            <source>Downloads and streaming use the selected account for MEGA and authorized domains only. Other MegaCrypter links remain anonymous.</source>
-            <translation>Vid nedladdningar och strömning används det valda kontot bara för MEGA och godkända domäner. För andra MegaCrypter-länkar är du anonym.</translation>
+            <source>Downloads and streaming use the selected account only for MEGA and authorized domains. Other MegaCrypter links open without an account.</source>
+            <translation>Vid nedladdningar och strömning används det valda kontot bara för MEGA och godkända domäner. Andra MegaCrypter-länkar öppnas utan konto.</translation>
         </message>
         <message>
             <source>Review…</source>
@@ -1274,8 +1274,8 @@
             <translation>Buffert (MiB)</translation>
         </message>
         <message>
-            <source>SmartProxy (anonymous only)</source>
-            <translation>SmartProxy (endast anonymt)</translation>
+            <source>SmartProxy (only without an account)</source>
+            <translation>SmartProxy (endast utan konto)</translation>
         </message>
         <message>
             <source>Stop streaming</source>
@@ -1323,7 +1323,7 @@
         </message>
         <message>
             <source>Send only the DLC identifier to JDownloader to get the key? You can review the links before adding them.</source>
-            <translation>Vill du bara skicka DLC-id:t till JDownloader för att hämta nyckeln? Du kan granska länkarna innan du lägger till dem.</translation>
+            <translation>Vill du skicka enbart DLC-filens ID till JDownloader för att hämta nyckeln? Du kan granska länkarna innan du lägger till dem.</translation>
         </message>
         <message>
             <source>The DLC service did not return a key. Try again later.</source>
@@ -1394,11 +1394,11 @@
             <translation>Rensa historik</translation>
         </message>
         <message>
-            <source>The saved link and partial blocks for this download will be removed.</source>
+            <source>The saved link and downloaded blocks for this download will be removed.</source>
             <translation>Den sparade länken och blocken från den här ofullständiga nedladdningen tas bort.</translation>
         </message>
         <message>
-            <source>Saved download links and partial blocks will be removed. Ongoing transfers and completed files will be kept.</source>
+            <source>Saved download links and blocks from unfinished downloads will be removed. Ongoing transfers and completed files will be kept.</source>
             <translation>Sparade nedladdningslänkar och block från ofullständiga nedladdningar tas bort. Pågående överföringar och färdiga filer behålls.</translation>
         </message>
         <message>
@@ -1474,7 +1474,7 @@
             <translation>Bevaka en mapp med TXT-filer som innehåller nedladdningslänkar</translation>
         </message>
         <message>
-            <source>Check every (seconds)</source>
+            <source>Check interval (seconds)</source>
             <translation>Kontrollintervall (sekunder)</translation>
         </message>
         <message>
@@ -1792,7 +1792,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Visa ikon i systemfältet</translation>
         </message>
         <message>
-            <source>Another version of MegaBasterd2 is running. Choose Exit from its tray icon and open this version again.</source>
+            <source>Another version of MegaBasterd2 is running. Choose Quit from its system tray menu, then open this version again.</source>
             <translation>En annan version av MegaBasterd2 körs. Välj ”Avsluta” i menyn för dess ikon i systemfältet och öppna sedan den här versionen igen.</translation>
         </message>
         <message>
@@ -1827,8 +1827,8 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Fortsätt endast med HTTPS</translation>
         </message>
         <message>
-            <source>Each test creates and removes a public 256-byte file through MegaDoctor.</source>
-            <translation>Varje test skapar och tar bort en offentlig fil på 256 byte via MegaDoctor.</translation>
+            <source>The download test creates a public 256-byte file through MegaDoctor and tries to delete it afterward.</source>
+            <translation>Nedladdningstestet skapar en offentlig fil på 256 byte via MegaDoctor och försöker sedan radera den.</translation>
         </message>
         <message>
             <source>Export all proxies</source>
@@ -1955,7 +1955,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Avancerade inställningar</translation>
         </message>
         <message>
-            <source>Refresh every (min, 0 to disable)</source>
+            <source>Refresh interval (min, 0 to disable)</source>
             <translation>Uppdateringsintervall (min, 0 för att stänga av)</translation>
         </message>
         <message>
@@ -1980,7 +1980,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Choose randomly among equally ranked proxies</source>
-            <translation>Välj slumpmässigt bland proxyservrar med samma prioritet</translation>
+            <translation>Välj slumpmässigt bland proxyservrar med samma rang</translation>
         </message>
         <message>
             <source>Switch routes after each successful block download</source>
@@ -2031,7 +2031,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Exportera fungerande proxyservrar utan inloggningsuppgifter.</translation>
         </message>
         <message>
-            <source>Test blocked proxies</source>
+            <source>Include blocked proxies in tests</source>
             <translation>Testa blockerade proxyservrar</translation>
         </message>
         <message>
@@ -2078,8 +2078,8 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Ladda ned</translation>
         </message>
         <message>
-            <source>%1 of %2 files  /  %3</source>
-            <translation>%1 av %2 filer / %3</translation>
+            <source>Files selected: %1 of %2  /  %3</source>
+            <translation>Valda filer: %1 av %2  /  %3</translation>
         </message>
         <message>
             <source>Keep only this</source>
@@ -2233,11 +2233,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Kontrollera den uppladdade filen i MEGA utan att skicka den igen.</translation>
         </message>
         <message>
-            <source>%1 saved items will be checked in MEGA. If they match, only the remaining files will be uploaded.</source>
-            <translation>%1 sparade objekt kontrolleras i MEGA. Om de stämmer överens laddas bara de återstående filerna upp.</translation>
+            <source>Saved items to check in MEGA: %1. If they match, only the remaining files will be uploaded.</source>
+            <translation>Sparade objekt som ska kontrolleras på MEGA: %1. Om de stämmer överens laddas bara de återstående filerna upp.</translation>
         </message>
         <message>
-            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the file will start again.</source>
+            <source>If MEGA accepts the saved progress, only the remaining blocks will be uploaded. Otherwise the upload will restart from the beginning.</source>
             <translation>Om MEGA godtar det sparade förloppet laddas bara de återstående blocken upp. Annars börjar uppladdningen av filen om från början.</translation>
         </message>
         <message>
@@ -2261,7 +2261,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Ny uppladdning</translation>
         </message>
         <message>
-            <source>Reconnecting slots…</source>
+            <source>Reconnecting…</source>
             <translation>Återansluter överföringskanaler…</translation>
         </message>
         <message>
@@ -2282,7 +2282,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Copy upload links</source>
-            <translation>Kopiera uppladdningslänkar</translation>
+            <translation>Kopiera länkar till uppladdade filer</translation>
         </message>
         <message>
             <source>Cancel downloads</source>
@@ -2337,7 +2337,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Ta bort från kön</translation>
         </message>
         <message>
-            <source>Reconnect slots</source>
+            <source>Reconnect download</source>
             <translation>Återanslut överföringskanaler</translation>
         </message>
         <message>
@@ -2861,8 +2861,8 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Kopierar offentliga länkar…</translation>
         </message>
         <message>
-            <source>Reconnections</source>
-            <translation>Återanslutningar</translation>
+            <source>Reconnection attempts</source>
+            <translation>Återanslutningsförsök</translation>
         </message>
         <message>
             <source>Name changed.</source>
@@ -3119,8 +3119,8 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Det gick inte att uppdatera proxylistorna.</translation>
         </message>
         <message>
-            <source>%1 sources / %2 added / %3 skipped</source>
-            <translation>%1 källor / %2 tillagda / %3 överhoppade</translation>
+            <source>Sources: %1 / Added: %2 / Skipped: %3</source>
+            <translation>Källor: %1 / Tillagda: %2 / Överhoppade: %3</translation>
         </message>
         <message>
             <source>Awaiting vault recovery</source>
@@ -3176,15 +3176,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>The proxy catalog could not be locked.</source>
-            <translation>Proxykatalogen kunde inte låsas.</translation>
+            <translation>Det gick inte att få exklusiv åtkomst till proxykatalogen.</translation>
         </message>
         <message>
             <source>The proxy catalog could not be opened.</source>
             <translation>Proxykatalogen kunde inte öppnas.</translation>
         </message>
         <message>
-            <source>%1 saved / %2 skipped / %3 credentials unavailable</source>
-            <translation>%1 sparade / %2 överhoppade / %3 utan tillgängliga inloggningsuppgifter</translation>
+            <source>Saved: %1 / Skipped: %2 / Credentials unavailable: %3</source>
+            <translation>Sparade: %1 / Överhoppade: %2 / Inloggningsuppgifter saknas: %3</translation>
         </message>
         <message>
             <source>The selected list exceeds the import limits.</source>
@@ -3210,7 +3210,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Valda länkar</translation>
         </message>
         <message>
-            <source>Could not read links at positions %1.</source>
+            <source>Could not read the links at these positions: %1.</source>
             <translation>Det gick inte att läsa länkarna på följande positioner: %1.</translation>
         </message>
         <message>
@@ -3513,11 +3513,15 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
             <translation>Nedladdningslänkar kopierade.</translation>
         </message>
         <message>
+            <source>Could not remove entries from the transfer history.</source>
+            <translation>Det gick inte att ta bort poster ur överföringshistoriken.</translation>
+        </message>
+        <message>
             <source>Some recent transfers could not be saved to history.</source>
             <translation>Vissa av de senaste överföringarna kunde inte sparas i historiken.</translation>
         </message>
         <message>
-            <source>The source could not be saved. After restarting, add the same file with the same destination and temporary folder to resume verified blocks.</source>
+            <source>Could not save the source. After restarting, add the same file with the same destination and temporary folder to resume the download using the verified blocks.</source>
             <translation>Det gick inte att spara källan. Lägg till samma fil med samma mål och samma tillfälliga mapp efter omstart för att återanvända verifierade block.</translation>
         </message>
         <message>
@@ -3607,11 +3611,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Follow the system theme or choose light or dark mode.</source>
-            <translation>Följ systemets tema eller välj ljust eller mörkt läge.</translation>
+            <translation>Följer systemets tema eller använder ljust eller mörkt läge.</translation>
         </message>
         <message>
             <source>Keep transfers running in the tray when you close the window.</source>
-            <translation>När du stänger fönstret fortsätter överföringarna med appen i systemfältet.</translation>
+            <translation>När du stänger fönstret finns appen kvar i systemfältet och överföringarna fortsätter.</translation>
         </message>
         <message>
             <source>Show a brief notice when an item is copied to the clipboard.</source>
