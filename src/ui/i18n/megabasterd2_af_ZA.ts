@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Soekrekeninge</translation>
+            <translation>Soek rekeninge</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Teken in</translation>
+            <translation>Aangemeld</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Ondertekening</translation>
+            <translation>Afgemeld</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Dit kan nie ongedaan gemaak word nie.</translation>
+            <translation>Dit kan nie ongedaan gemaak word nie. Bevestig permanente verwydering.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Leë rekening</translation>
+            <translation>Maak rekening leeg</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Kies 'n rol</translation>
+            <translation>Kies ’n lêerdeel</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Fuseeronderdele</translation>
+            <translation>Voeg dele saam</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Klipbordskakels (%1)</translation>
+            <translation>Skakels op die knipbord (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Resume oplaai</translation>
+            <translation>Hervat oplaaie</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Maak klaar oordragte en hou geskiedenis</translation>
+            <translation>Verwyder voltooide oordragte en behou geskiedenis</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Verwyder deur</translation>
+            <translation>Verwyder gekanselleerdes</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Klare mislukte</translation>
+            <translation>Verwyder misluktes</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2744,7 +2744,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>No matches</source>
-            <translation>Geen wedstryde</translation>
+            <translation>Geen resultate</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 gratis</translation>
+            <translation>%1 beskikbaar</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -3610,7 +3610,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Die oordrag is uitgestel.</translation>
+            <translation>Die oordrag het uitgetel.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Ek kon nie die beskikbare ruimte nagaan nie.</translation>
+            <translation>Kon nie die beskikbare spasie nagaan nie. Gaan die rekeninge in MegaDoctor na.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

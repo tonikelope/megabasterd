@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Λογαριασμοί αναζήτησης</translation>
+            <translation>Αναζήτηση λογαριασμών</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Υπογράφεται</translation>
+            <translation>Σε σύνδεση</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Υπέγραψε .</translation>
+            <translation>Εκτός σύνδεσης</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Επιβεβαιώστε τη μόνιμη διαγραφή.</translation>
+            <translation>Αυτή η ενέργεια δεν μπορεί να αναιρεθεί. Επιβεβαιώστε την οριστική διαγραφή.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Χωρίς λογαριασμό</translation>
+            <translation>Άδειασμα λογαριασμού</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Επιλέξτε ένα ρόλο.</translation>
+            <translation>Επιλογή τμήματος αρχείου</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Μέρη συγχώνευσης</translation>
+            <translation>Συγχώνευση τμημάτων</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Σύνδεσμοι κλιπ (%1)</translation>
+            <translation>Σύνδεσμοι στο πρόχειρο (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Ανανεώσεις μεταφορτών</translation>
+            <translation>Συνέχιση μεταφορτώσεων</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Καθαρές ολοκληρωμένες μεταβιβάσεις και να κρατήσει ιστορία</translation>
+            <translation>Εκκαθάριση ολοκληρωμένων μεταφορών και διατήρηση ιστορικού</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Ακύρωση</translation>
+            <translation>Εκκαθάριση ακυρωμένων</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Επέτυχαν καθαρά</translation>
+            <translation>Εκκαθάριση αποτυχημένων</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Public link</source>
-            <translation>Δημόσια σύνδεση</translation>
+            <translation>Δημόσιος σύνδεσμος</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>No matches</source>
-            <translation>Δεν υπάρχουν σπίρτα .</translation>
+            <translation>Δεν βρέθηκαν αποτελέσματα</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 δωρεάν</translation>
+            <translation>%1 διαθέσιμα</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Public links</source>
-            <translation>Δημόσιες συνδέσεις</translation>
+            <translation>Δημόσιοι σύνδεσμοι</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Η μεταφορά τελείωσε.</translation>
+            <translation>Έληξε το χρονικό όριο της μεταφοράς.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Δεν μπόρεσα να ελέγξω το διαθέσιμο χώρο.</translation>
+            <translation>Δεν ήταν δυνατός ο έλεγχος του διαθέσιμου χώρου. Ελέγξτε τους λογαριασμούς στο MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

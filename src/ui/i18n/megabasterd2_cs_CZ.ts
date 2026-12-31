@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Vyhledávací účty</translation>
+            <translation>Hledat účty</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Podepsané</translation>
+            <translation>Přihlášen</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Podepsaný</translation>
+            <translation>Odhlášen</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Toto nemůže být zrušeno.</translation>
+            <translation>Tuto akci nelze vrátit zpět. Potvrďte trvalé odstranění.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Prázdný účet</translation>
+            <translation>Vyprázdnit účet</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Vyberte si roli</translation>
+            <translation>Vyberte část souboru</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Spojovací díly</translation>
+            <translation>Sloučit části</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Odkazy na desku (%1)</translation>
+            <translation>Odkazy ve schránce (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Úvodní přepisy</translation>
+            <translation>Pokračovat v nahrávání</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Čisté hotové převody a záznam</translation>
+            <translation>Vymazat ukončené přenosy a zachovat historii</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Zrušení</translation>
+            <translation>Vymazat zrušené</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Jasně selhal</translation>
+            <translation>Vymazat neúspěšné</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         </message>
         <message>
             <source>Public link</source>
-            <translation>Veřejný vztah</translation>
+            <translation>Veřejný odkaz</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         </message>
         <message>
             <source>No matches</source>
-            <translation>Žádné shody.</translation>
+            <translation>Žádné shody</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 zdarma</translation>
+            <translation>%1 volného místa</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         </message>
         <message>
             <source>Public links</source>
-            <translation>Veřejné vazby</translation>
+            <translation>Veřejné odkazy</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Přeprava skončila.</translation>
+            <translation>Vypršel časový limit přenosu.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Při používání MegaBasterd2 musíte dodržovat podmínky služby MEGA.</tran
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Nedokázal jsem zkontrolovat volný prostor.</translation>
+            <translation>Nelze ověřit dostupné místo. Zkontrolujte účty v MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

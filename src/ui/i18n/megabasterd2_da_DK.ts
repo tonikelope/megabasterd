@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Søgningskontoer</translation>
+            <translation>Søg efter konti</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Signeret</translation>
+            <translation>Logget ind</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Signeret ud</translation>
+            <translation>Logget ud</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -316,7 +316,7 @@
         </message>
         <message>
             <source>Rename</source>
-            <translation>Omdøbt</translation>
+            <translation>Omdøb</translation>
         </message>
         <message>
             <source>Copy name</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Det kan ikke afvikles.</translation>
+            <translation>Handlingen kan ikke fortrydes. Bekræft permanent sletning.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Fuld konto</translation>
+            <translation>Tøm konto</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Vælg en rolle</translation>
+            <translation>Vælg en fildel</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Fusionsdele</translation>
+            <translation>Saml dele</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Klipbordsforbindelser (%1)</translation>
+            <translation>Links i udklipsholderen (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Optagelser af CV</translation>
+            <translation>Genoptag uploads</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Klar færdige overførsler og historie</translation>
+            <translation>Ryd afsluttede overførsler og behold historikken</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Frit annulleret</translation>
+            <translation>Fjern annullerede</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Klar mislykkedes</translation>
+            <translation>Fjern mislykkede</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2744,7 +2744,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>No matches</source>
-            <translation>Ingen matcher</translation>
+            <translation>Ingen resultater</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 gratis</translation>
+            <translation>%1 ledig plads</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>Public links</source>
-            <translation>Offentlige forbindelser</translation>
+            <translation>Offentlige links</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Overførslen er udløbet.</translation>
+            <translation>Tidsfristen for overførslen blev overskredet.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Jeg kunne ikke tjekke den tilgængelige plads.</translation>
+            <translation>Kunne ikke kontrollere ledig plads. Gennemgå kontiene i MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Пошукові рахунки</translation>
+            <translation>Пошук облікових записів</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Підписані</translation>
+            <translation>Вхід виконано</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Підписані</translation>
+            <translation>Вихід виконано</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Це не можна відновити, підтвердимо постійне видалення.</translation>
+            <translation>Цю дію неможливо скасувати. Підтвердьте остаточне видалення.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Попульний рахунок</translation>
+            <translation>Очистити обліковий запис</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Виберіть роль</translation>
+            <translation>Виберіть частину файлу</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Частини злиття</translation>
+            <translation>Об’єднати частини</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Зв'язки з кліпбордами (%1)</translation>
+            <translation>Посилання в буфері обміну (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Завантаження резюме</translation>
+            <translation>Продовжити вивантаження</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -1655,7 +1655,7 @@
         </message>
         <message>
             <source>Back to MegaDoctor</source>
-            <translation>Повернімося до МегаДоктора</translation>
+            <translation>Назад до MegaDoctor</translation>
         </message>
         <message>
             <source>New download</source>
@@ -2298,7 +2298,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Чисті завершені переведення і збереження історії</translation>
+            <translation>Прибрати завершені передавання та зберегти історію</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Звернення відміни</translation>
+            <translation>Прибрати скасовані</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Ясно провалився</translation>
+            <translation>Прибрати невдалі</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Public link</source>
-            <translation>Публічна зв'язок</translation>
+            <translation>Публічне посилання</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>No matches</source>
-            <translation>Немає побіг.</translation>
+            <translation>Збігів немає</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 безкоштовний</translation>
+            <translation>Вільно %1</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Public links</source>
-            <translation>Публічні зв'язки</translation>
+            <translation>Публічні посилання</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3598,7 +3598,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
-            <translation>Відновить %1 у МегаДокторі.</translation>
+            <translation>Щоб продовжити, оновіть %1 у MegaDoctor.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
@@ -3610,7 +3610,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Перенос закінчився.</translation>
+            <translation>Час очікування передавання минув.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Не вдалося перевірити доступний простір.</translation>
+            <translation>Не вдалося перевірити вільне місце. Перевірте облікові записи в MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

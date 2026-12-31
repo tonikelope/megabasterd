@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Cunntasan rannsachaidh</translation>
+            <translation>Lorg cunntasan</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -213,7 +213,7 @@
         </message>
         <message>
             <source>Free space</source>
-            <translation>Spèis shaor</translation>
+            <translation>Àite ri fhaighinn</translation>
         </message>
         <message>
             <source>Sort by email</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Air a chlàradh</translation>
+            <translation>Air logadh a-steach</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Air a sonadh a-mach</translation>
+            <translation>Air logadh a-mach</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Chan urrainnear seo a cheangal.</translation>
+            <translation>Cha ghabh seo a neo-dhèanamh. Dearbhaich an sguabadh às buan.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Cunntas falamh</translation>
+            <translation>Falamhaich an cunntas</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Tagh pàirt</translation>
+            <translation>Tagh pàirt dhen fhaidhle</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Co-phàirtean fuasgladh</translation>
+            <translation>Cuir na pàirtean ri chèile</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Ceanglaichean clàraidh (%1)</translation>
+            <translation>Ceanglaichean sa bhòrd-bhrath (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>A ' luchdachadh a-steach ath-bheatha</translation>
+            <translation>Lean air na luchdaidhean suas</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Transfers crìochnaichte soilleir agus a chumail eachdraidh</translation>
+            <translation>Falamhaich na tar-chuir chrìochnaichte is glèidh an eachdraidh</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Air a chuir dheth gu soilleir</translation>
+            <translation>Thoir air falbh an fheadhainn a chaidh a sgur</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Fìor-fhàillig</translation>
+            <translation>Thoir air falbh an fheadhainn a dh’fhàillig</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2744,7 +2744,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>No matches</source>
-            <translation>Chan eil ceumannan</translation>
+            <translation>Cha deach dad a lorg</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 an-asgaidh</translation>
+            <translation>%1 ri fhaighinn</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -3610,7 +3610,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Chaidh an gluasad a chrìochnachadh.</translation>
+            <translation>Dh’fhalbh an ùine air an tar-chur.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Cha b' urrainn dhomh sgrùdadh a dhèanamh air an àite rim faighinn.</translation>
+            <translation>Cha b’ urrainn dhuinn an t-àite ri fhaighinn a sgrùdadh. Thoir sùil air na cunntasan ann am MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

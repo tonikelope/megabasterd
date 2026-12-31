@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Etsijä tiliä</translation>
+            <translation>Hae tilejä</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -213,7 +213,7 @@
         </message>
         <message>
             <source>Free space</source>
-            <translation>Vapaan tilaan</translation>
+            <translation>Vapaa tila</translation>
         </message>
         <message>
             <source>Sort by email</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Allekirjoitettu</translation>
+            <translation>Kirjautunut sisään</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Allekirjoitettu .</translation>
+            <translation>Kirjautunut ulos</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -316,7 +316,7 @@
         </message>
         <message>
             <source>Rename</source>
-            <translation>Muutetaan nimi</translation>
+            <translation>Nimeä uudelleen</translation>
         </message>
         <message>
             <source>Copy name</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Tämä ei voi peruuttaa.</translation>
+            <translation>Tätä ei voi kumota. Vahvista pysyvä poisto.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Tyhjä tili</translation>
+            <translation>Tyhjennä tili</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Valitse rooli</translation>
+            <translation>Valitse tiedoston osa</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Liittämisosat</translation>
+            <translation>Yhdistä osat</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Klippa-laitteiden yhteydet (%1)</translation>
+            <translation>Leikepöydän linkit (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Jatkotoiminnan lataukset</translation>
+            <translation>Jatka lähetyksiä</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Selkeät ja valmiit siirrot ja historiaa</translation>
+            <translation>Poista päättyneet siirrot ja säilytä historia</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Ilmoitus</translation>
+            <translation>Poista perutut</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Selvä epäonnistunut</translation>
+            <translation>Poista epäonnistuneet</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>Public link</source>
-            <translation>Julkinen yhteys</translation>
+            <translation>Julkinen linkki</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>No matches</source>
-            <translation>Ei yhtään .</translation>
+            <translation>Ei osumia</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 ilmainen</translation>
+            <translation>%1 vapaana</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>Public links</source>
-            <translation>Julkiset yhteydet</translation>
+            <translation>Julkiset linkit</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Siirto päättyi.</translation>
+            <translation>Siirto aikakatkaistiin.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Käyttäessäsi MegaBasterd2:ta sinun on noudatettava MEGAn käyttöehtoja.</tra
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>En voinut tarkistaa käytettävissä olevaa tilaa.</translation>
+            <translation>Vapaata tilaa ei voitu tarkistaa. Tarkista tilit MegaDoctorissa.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

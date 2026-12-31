@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>தேடல் கணக்குகள்</translation>
+            <translation>கணக்குகளைத் தேடு</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -213,7 +213,7 @@
         </message>
         <message>
             <source>Free space</source>
-            <translation>இலவச இடம்</translation>
+            <translation>காலியிடம்</translation>
         </message>
         <message>
             <source>Sort by email</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>கையெழுத்திட்டது</translation>
+            <translation>உள்நுழைந்துள்ளது</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>கையெழுத்திட்டது</translation>
+            <translation>வெளியேறியுள்ளது</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>இதைத் திருத்த முடியாது. நிரந்தரமாக நீக்கப்படுவதை உறுதிப்படுத்தவும்.</translation>
+            <translation>இந்தச் செயலைச் செயல்தவிர்க்க முடியாது. நிரந்தர நீக்கத்தை உறுதிப்படுத்தவும்.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>காலி கணக்கு</translation>
+            <translation>கணக்கைக் காலிசெய்</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>ஒரு பங்கை தேர்ந்தெடுக்கவும்</translation>
+            <translation>கோப்பின் ஒரு பகுதியைத் தேர்ந்தெடு</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>இணைப்பு பாகங்கள்</translation>
+            <translation>பகுதிகளை இணை</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>கிளிப்போர்டு இணைப்புகள் (%1)</translation>
+            <translation>கிளிப்போர்டில் உள்ள இணைப்புகள் (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>சுருக்கம் பதிவேற்றங்கள்</translation>
+            <translation>பதிவேற்றங்களைத் தொடர்</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>முடிக்கப்பட்ட இடமாற்றங்களை தெளிவுபடுத்துதல் மற்றும் வரலாற்றை வைத்திருத்தல்</translation>
+            <translation>முடிந்த பரிமாற்றங்களை நீக்கி வரலாற்றை வைத்திரு</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>தெளிவாக ரத்து செய்யப்பட்டது</translation>
+            <translation>ரத்தானவற்றை நீக்கு</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>தெளிவான தோல்வி</translation>
+            <translation>தோல்வியடைந்தவற்றை நீக்கு</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2744,7 +2744,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>No matches</source>
-            <translation>எந்த போட்டியும் இல்லை</translation>
+            <translation>பொருத்தங்கள் இல்லை</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 இலவசம்</translation>
+            <translation>%1 இடம் உள்ளது</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>Public links</source>
-            <translation>பொது உறவுகள்</translation>
+            <translation>பொது இணைப்புகள்</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவ�
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>இடமாற்ற நேரம் முடிந்தது.</translation>
+            <translation>பரிமாற்றத்திற்கான நேரம் முடிந்தது.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>

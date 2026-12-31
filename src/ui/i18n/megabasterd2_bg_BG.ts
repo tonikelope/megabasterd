@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Изследващи сметки</translation>
+            <translation>Търсене на акаунти</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Подписано</translation>
+            <translation>Влязъл</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Подписано.</translation>
+            <translation>Излязъл</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Това не може да бъде отменено.</translation>
+            <translation>Това действие е необратимо. Потвърдете окончателното изтриване.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Пуснат акаунт</translation>
+            <translation>Изпразване на акаунта</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Изберете роля.</translation>
+            <translation>Изберете част от файла</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Части за сливане</translation>
+            <translation>Обединяване на части</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Свързания с клипборд (%1)</translation>
+            <translation>Връзки в клипборда (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Завършване на резюме</translation>
+            <translation>Продължи качванията</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -1655,7 +1655,7 @@
         </message>
         <message>
             <source>Back to MegaDoctor</source>
-            <translation>Връщаме се към Мегадоктор.</translation>
+            <translation>Назад към MegaDoctor</translation>
         </message>
         <message>
             <source>New download</source>
@@ -2298,7 +2298,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Прочиствайте приключените трансфери и запазете историята.</translation>
+            <translation>Изчисти приключилите прехвърляния и запази историята</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Отменено ясно</translation>
+            <translation>Изчисти отменените</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Провалил е</translation>
+            <translation>Изчисти неуспешните</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2744,7 +2744,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>No matches</source>
-            <translation>Няма съвпадения.</translation>
+            <translation>Няма съвпадения</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 безплатно</translation>
+            <translation>%1 свободни</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -3598,7 +3598,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
-            <translation>Обнови %1 в МегаДоктор.</translation>
+            <translation>Обновете %1 в MegaDoctor, за да продължите.</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
@@ -3610,7 +3610,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Прехвърлянето е приключило.</translation>
+            <translation>Времето за прехвърляне изтече.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Не можах да проверя свободното пространство.</translation>
+            <translation>Свободното място не може да бъде проверено. Проверете акаунтите в MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

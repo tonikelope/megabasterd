@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Contes de cerca</translation>
+            <translation>Cerca comptes</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -213,7 +213,7 @@
         </message>
         <message>
             <source>Free space</source>
-            <translation>Espaci lliure</translation>
+            <translation>Espai lliure</translation>
         </message>
         <message>
             <source>Sort by email</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Inscrits</translation>
+            <translation>Sessió iniciada</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Signat fora</translation>
+            <translation>Sessió tancada</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Això no pot ser revocat.</translation>
+            <translation>Aquesta acció no es pot desfer. Confirma la supressió definitiva.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Compte buit</translation>
+            <translation>Buida el compte</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Escollir un paper</translation>
+            <translation>Tria una part</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Parts de fusió</translation>
+            <translation>Uneix les parts</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Enllaços de fitxa (%1)</translation>
+            <translation>Enllaços al porta-retalls (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Carregaments de resum</translation>
+            <translation>Reprèn les pujades</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Transferències finalitzades clares i guardar història</translation>
+            <translation>Neteja les transferències finalitzades i conserva l’historial</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Cancel/lació clara</translation>
+            <translation>Treu les interrompudes</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Clar fracassat</translation>
+            <translation>Treu les fallides</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2744,7 +2744,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>No matches</source>
-            <translation>No hi ha fósforis.</translation>
+            <translation>Sense coincidències</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 lliure</translation>
+            <translation>%1 lliures</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -3610,7 +3610,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>La transferència va acabar.</translation>
+            <translation>S’ha esgotat el temps d’espera de la transferència.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Per fer servir MegaBasterd2 has de complir les condicions del servei de MEGA.</t
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>No vaig poder comprovar l'espai disponible.</translation>
+            <translation>No s’ha pogut comprovar l’espai disponible. Revisa els comptes a MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

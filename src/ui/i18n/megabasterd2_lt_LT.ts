@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Paieškos sąskaitos</translation>
+            <translation>Ieškoti paskyrų</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Pasirašyta</translation>
+            <translation>Prisijungta</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Pasirašyta</translation>
+            <translation>Atsijungta</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -316,7 +316,7 @@
         </message>
         <message>
             <source>Rename</source>
-            <translation>Paskutinis pavadinimas</translation>
+            <translation>Pervadinti</translation>
         </message>
         <message>
             <source>Copy name</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Negalima atšaukti, patvirtinkite nuolatinį ištrinimą.</translation>
+            <translation>Šio veiksmo atšaukti negalima. Patvirtinkite ištrynimą visam laikui.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Tuščias paskyras</translation>
+            <translation>Ištuštinti paskyrą</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Pasirinkite vaidmenį</translation>
+            <translation>Pasirinkti failo dalį</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Susijungimo dalys</translation>
+            <translation>Sujungti dalis</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Ženklinės plokštelės nuorodos (%1)</translation>
+            <translation>Saitai iškarpinėje (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Atnaujinti įrašus</translation>
+            <translation>Tęsti įkėlimus</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Išskyrus baigtus pervedimus ir išsaugoti istoriją</translation>
+            <translation>Pašalinti baigtus siuntimus ir išsaugoti istoriją</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Atšaukiama informacija</translation>
+            <translation>Pašalinti atšauktus</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Išskirtinis nesėkmingas</translation>
+            <translation>Pašalinti nepavykusius</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Public link</source>
-            <translation>Viešoji ryšys</translation>
+            <translation>Viešas saitas</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>No matches</source>
-            <translation>Nėra rungtynių.</translation>
+            <translation>Atitikmenų nėra</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 nemokamas</translation>
+            <translation>Laisva %1</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Public links</source>
-            <translation>Bendrovės ryšiai</translation>
+            <translation>Vieši saitai</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Transferas baigtas.</translation>
+            <translation>Baigėsi siuntimo laukimo laikas.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Negaliu patikrinti erdvės.</translation>
+            <translation>Nepavyko patikrinti laisvos vietos. Patikrinkite paskyras programoje „MegaDoctor“.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

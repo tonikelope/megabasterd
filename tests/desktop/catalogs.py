@@ -6,8 +6,8 @@ import xml.etree.ElementTree as ET
 ui = Path(__file__).resolve().parents[2] / "src/ui"
 codes = set("""af_ZA bg_BG ca_ES cs_CZ da_DK de_DE el_GR en es fi_FI fr_FR gd_GB gl_ES hu_HU
                it_IT ja_JP lt_LT nb_NO nl_NL pl_PL pt_BR pt_PT ru_RU sk_SK sv_SE ta_IN tr_TR
-               uk_UA vi_VN zh_CN""".split())
-reserved = re.compile(r"%\d+|SmartProxy|MegaCrypter|MegaBasterd2|MEGA|BASTERD|Ctrl\+L|"
+               uk_UA vi_VN zh_CN zh_TW""".split())
+reserved = re.compile(r"%\d+|SID|SHA-1|MiB|\.sha1|MegaDoctor|SmartProxy|MegaCrypter|MegaBasterd2|MEGA|BASTERD|Ctrl\+L|"
                       r"#https://|\*\.json|HTTP CONNECT|HTTPS CONNECT|HTTPS|SOCKS4/4a|SOCKS5|socks5h://|DNS")
 paths = {p.stem.removeprefix("megabasterd2_"): p for p in (ui / "i18n").glob("megabasterd2_*.ts")}
 assert paths.keys() == codes - {"en"}, "Unexpected set of desktop catalogs"
@@ -43,7 +43,12 @@ for code, path in paths.items():
     if reference is None:
         reference = set(translations)
     assert reference == translations.keys(), (code, reference.symmetric_difference(translations.keys()))
-    assert translations["QueueView", "Downloads"] != translations["QueueView", "Uploads"]
+    for context, first, second in (
+        ("QueueView", "Downloads", "Uploads"),
+        ("AccountList", "Signed in", "Signed out"),
+        ("QueueView", "Clear cancelled", "Clear failed"),
+    ):
+        assert translations[context, first] != translations[context, second], (code, context, first, second)
 main = (ui / "Main.qml").read_text(encoding="utf-8")
 assert "netText(" not in main
 for source in re.findall(r'qsTr\("([^"\\\\]+)"', main):

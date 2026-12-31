@@ -12514,10 +12514,10 @@ int main(int argc, char* argv[])
 #endif
             if (!choose("appearancePicker", 3, 1, 3) || preferences.appearance() != 1 ||
                 !window->property("dark").toBool()) return fail("Three visible theme choices and dark mode required");
-            if (!choose("interfaceLanguage", 31, 3, 6) || preferences.languageIndex() != 3)
+            if (!choose("interfaceLanguage", 32, 3, 6) || preferences.languageIndex() != 3)
                 return fail("The language list could not show and select multiple choices");
             quickWindow->grabWindow();
-            if (!choose("interfaceLanguage", 31, 30, 6) || preferences.languageIndex() != 30)
+            if (!choose("interfaceLanguage", 32, 31, 6) || preferences.languageIndex() != 31)
                 return fail("Last language could not be reached in the dropdown");
             {
                 const auto checkPath = directory.filePath(QStringLiteral("appearance.ini"));
@@ -12527,7 +12527,7 @@ int main(int argc, char* argv[])
                     store.setAppearance(preferences.appearance());
                 }
                 mb2::desktop::DesktopPreferences restored{checkPath};
-                if (restored.languageIndex() != 30 || restored.appearance() != 1)
+                if (restored.languageIndex() != 31 || restored.appearance() != 1)
                     return fail("Appearance and language did not survive reopening preferences");
             }
             preferences.setAppearance(2);
@@ -13661,7 +13661,11 @@ int main(int argc, char* argv[])
         preferences.setKeepCrypterParts(false);
         preferences.setExitAfterTransfers(true);
         preferences.setUploadMetadata(true);
-        if (preferences.languageNames().size() != 31 ||
+        if (preferences.languageNames().size() != 32 ||
+            preferences.languageCode(30) != "zh_CN" || preferences.languageCode(31) != "zh_TW" ||
+            preferences.matchLanguage({"zh-TW"}) != "zh_TW" || preferences.matchLanguage({"zh-HK"}) != "zh_TW" ||
+            preferences.matchLanguage({"zh-MO"}) != "zh_TW" || preferences.matchLanguage({"zh-Hant"}) != "zh_TW" ||
+            preferences.matchLanguage({"zh-SG"}) != "zh_CN" || preferences.matchLanguage({"zh-Hans-HK"}) != "zh_CN" ||
             preferences.matchLanguage({"pt-BR"}) != "pt_BR" || preferences.matchLanguage({"pt-PT"}) != "pt_PT" ||
             preferences.matchLanguage({"es-MX"}) != "es" || preferences.matchLanguage({"zh-Hans-CN"}) != "zh_CN" ||
             preferences.matchLanguage({"ja-JP"}) != "ja_JP" || preferences.matchLanguage({"en-US"}) != "en")

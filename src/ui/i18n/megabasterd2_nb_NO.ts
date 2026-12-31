@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Søkkontoer</translation>
+            <translation>Søk etter kontoer</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Signerte inn</translation>
+            <translation>Logget inn</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Signerte ut</translation>
+            <translation>Logget ut</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -316,7 +316,7 @@
         </message>
         <message>
             <source>Rename</source>
-            <translation>Omnavn</translation>
+            <translation>Gi nytt navn</translation>
         </message>
         <message>
             <source>Copy name</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Dette kan ikke gjenspeiles.</translation>
+            <translation>Handlingen kan ikke angres. Bekreft permanent sletting.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Ledig konto</translation>
+            <translation>Tøm konto</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Velg en rolle</translation>
+            <translation>Velg en fildel</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Fusionsdeler</translation>
+            <translation>Slå sammen deler</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Klippbrettkoblinger (%1)</translation>
+            <translation>Lenker på utklippstavlen (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Oppstart opplastinger</translation>
+            <translation>Gjenoppta opplastinger</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Klar ferdige overføringer og beholde historie</translation>
+            <translation>Fjern avsluttede overføringer og behold historikken</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Klar annullert</translation>
+            <translation>Fjern avbrutte</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Klar mislyktes</translation>
+            <translation>Fjern mislykkede</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>Public link</source>
-            <translation>Offentlig tilknytning</translation>
+            <translation>Offentlig lenke</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>No matches</source>
-            <translation>Ingen matcher</translation>
+            <translation>Ingen treff</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 gratis</translation>
+            <translation>%1 ledig</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>Public links</source>
-            <translation>Offentlig tilknytning</translation>
+            <translation>Offentlige lenker</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Overføringen er avklart.</translation>
+            <translation>Tidsavbrudd for overføringen.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ For å bruke MegaBasterd2 må du følge MEGAs tjenestevilkår.</translation>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Jeg kunne ikke sjekke den tilgjengelige plassen.</translation>
+            <translation>Kunne ikke kontrollere ledig plass. Se over kontoene i MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

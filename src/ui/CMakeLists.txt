@@ -247,6 +247,7 @@ qt_add_translations(megabasterd2
         i18n/megabasterd2_uk_UA.ts
         i18n/megabasterd2_vi_VN.ts
         i18n/megabasterd2_zh_CN.ts
+        i18n/megabasterd2_zh_TW.ts
     RESOURCE_PREFIX /i18n
     LRELEASE_OPTIONS -nounfinished
     ${desktop_translation_options}

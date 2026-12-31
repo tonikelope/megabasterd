@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Contas de busca</translation>
+            <translation>Buscar contas</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Subscribido</translation>
+            <translation>Sesión iniciada</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Firmado</translation>
+            <translation>Sesión pechada</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Confirme a eliminación permanente.</translation>
+            <translation>Esta acción non se pode desfacer. Confirma a eliminación definitiva.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Conta vacía</translation>
+            <translation>Baleirar conta</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Escolle unha parte</translation>
+            <translation>Escoller unha parte</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Partes de fusión</translation>
+            <translation>Unir partes</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Enlaces de cartón de gravación (%1)</translation>
+            <translation>Ligazóns no portapapeis (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Cargas de currículo</translation>
+            <translation>Retomar as subidas</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Traslados completos e historia</translation>
+            <translation>Limpar as transferencias rematadas e conservar o historial</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Cancelado de forma clara</translation>
+            <translation>Quitar canceladas</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Fallado claro</translation>
+            <translation>Quitar fallidas</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>Public link</source>
-            <translation>Enlace público</translation>
+            <translation>Ligazón pública</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>No matches</source>
-            <translation>Non hai fósforos.</translation>
+            <translation>Sen coincidencias</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 libre</translation>
+            <translation>%1 libres</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>Public links</source>
-            <translation>Enlaces públicos</translation>
+            <translation>Ligazóns públicas</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>A transferencia rematou.</translation>
+            <translation>Esgotouse o tempo de espera da transferencia.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Para usar MegaBasterd2 debes cumprir as condicións do servizo de MEGA.</transla
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Non puiden comprobar o espazo dispoñible.</translation>
+            <translation>Non se puido comprobar o espazo dispoñible. Revisa as contas en MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

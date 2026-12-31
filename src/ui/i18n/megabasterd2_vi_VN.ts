@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Tài khoản tìm kiếm</translation>
+            <translation>Tìm tài khoản</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Đăng ký</translation>
+            <translation>Đã đăng nhập</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Đăng ký ra</translation>
+            <translation>Đã đăng xuất</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Điều này không thể hủy bỏ được.</translation>
+            <translation>Không thể hoàn tác thao tác này. Hãy xác nhận xóa vĩnh viễn.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Tài khoản trống</translation>
+            <translation>Xóa toàn bộ nội dung tài khoản</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Chọn một phần</translation>
+            <translation>Chọn một phần của tệp</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Các bộ phận hợp nhất</translation>
+            <translation>Ghép các phần</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Các liên kết clipboard (%1)</translation>
+            <translation>Liên kết trong bộ nhớ tạm (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Lưu tập tải lên</translation>
+            <translation>Tiếp tục tải lên</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Chuyển chuyển hoàn thành và giữ lịch sử</translation>
+            <translation>Xóa các lượt truyền đã kết thúc và giữ lịch sử</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Tấm thông tin hủy</translation>
+            <translation>Xóa các lượt đã hủy</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Rõ ràng thất bại</translation>
+            <translation>Xóa các lượt thất bại</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Public link</source>
-            <translation>Liên kết công cộng</translation>
+            <translation>Liên kết công khai</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>No matches</source>
-            <translation>Không có trận đấu</translation>
+            <translation>Không có kết quả</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 miễn phí</translation>
+            <translation>Còn trống %1</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Public links</source>
-            <translation>Liên kết công cộng</translation>
+            <translation>Liên kết công khai</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Việc chuyển giao đã hết thời gian.</translation>
+            <translation>Đã hết thời gian chờ truyền dữ liệu.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng Mega
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Không thể kiểm tra không gian sẵn có.</translation>
+            <translation>Không thể kiểm tra dung lượng trống. Hãy kiểm tra các tài khoản trong MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

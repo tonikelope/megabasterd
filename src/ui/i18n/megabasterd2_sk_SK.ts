@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Hľadanie účtov</translation>
+            <translation>Hľadať účty</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Podpísané</translation>
+            <translation>Prihlásený</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Podpísané</translation>
+            <translation>Odhlásený</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Toto nemožno zrušiť, potvrďte trvalé vymazanie.</translation>
+            <translation>Túto akciu nemožno vrátiť späť. Potvrďte trvalé odstránenie.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Prázdny účet</translation>
+            <translation>Vyprázdniť účet</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Vyberte si úlohu</translation>
+            <translation>Vyberte časť súboru</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Zlúčenie častí</translation>
+            <translation>Zlúčiť časti</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Pripojenia na klipovky (%1)</translation>
+            <translation>Odkazy v schránke (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Následné nahrávanie</translation>
+            <translation>Pokračovať v nahrávaní</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Čisté hotové transfery a uchovávanie histórie</translation>
+            <translation>Vymazať ukončené prenosy a ponechať históriu</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Číslo zrušené</translation>
+            <translation>Vymazať zrušené</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Jasné zlyhanie</translation>
+            <translation>Vymazať neúspešné</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Public link</source>
-            <translation>Verejné prepojenie</translation>
+            <translation>Verejný odkaz</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>No matches</source>
-            <translation>Žiadne zápalky</translation>
+            <translation>Žiadne zhody</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 bezplatné</translation>
+            <translation>Voľné miesto: %1</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>Public links</source>
-            <translation>Verejné prepojenia</translation>
+            <translation>Verejné odkazy</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</tran
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Prenos skončil.</translation>
+            <translation>Časový limit prenosu vypršal.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>

@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Arama hesapları</translation>
+            <translation>Hesap ara</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>İmzalanmış .</translation>
+            <translation>Oturum açık</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>İmzalanmış .</translation>
+            <translation>Oturum kapalı</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Bunu iptal edemezsiniz.</translation>
+            <translation>Bu işlem geri alınamaz. Kalıcı silmeyi onaylayın.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Boş hesap</translation>
+            <translation>Hesabı boşalt</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Bir rol seç</translation>
+            <translation>Dosya parçası seç</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Birleştirme parçaları</translation>
+            <translation>Parçaları birleştir</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Klipboard bağlantıları (%1)</translation>
+            <translation>Panodaki bağlantılar (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Özetleme yüklemeleri</translation>
+            <translation>Yüklemeleri sürdür</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Bitmiş transferleri temizle ve tarihi koru</translation>
+            <translation>Biten aktarımları temizle ve geçmişi koru</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Açık iptal edildi</translation>
+            <translation>İptal edilenleri temizle</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Açık başarısız oldu</translation>
+            <translation>Başarısız olanları temizle</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Public link</source>
-            <translation>Halk bağlantısı</translation>
+            <translation>Herkese açık bağlantı</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>No matches</source>
-            <translation>Hiç eşleşme yok.</translation>
+            <translation>Eşleşme yok</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 ücretsiz</translation>
+            <translation>%1 boş alan</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>Public links</source>
-            <translation>Halk bağlantıları</translation>
+            <translation>Herkese açık bağlantılar</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.<
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Değişim zamanı bitmiş.</translation>
+            <translation>Aktarım zaman aşımına uğradı.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>

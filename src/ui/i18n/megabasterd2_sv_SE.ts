@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Sökkontoer</translation>
+            <translation>Sök konton</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -213,7 +213,7 @@
         </message>
         <message>
             <source>Free space</source>
-            <translation>Fri utrymme</translation>
+            <translation>Ledigt utrymme</translation>
         </message>
         <message>
             <source>Sort by email</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Inskriven</translation>
+            <translation>Inloggad</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Jag har skrivit ut.</translation>
+            <translation>Utloggad</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -316,7 +316,7 @@
         </message>
         <message>
             <source>Rename</source>
-            <translation>Förändring av namn</translation>
+            <translation>Byt namn</translation>
         </message>
         <message>
             <source>Copy name</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Det här kan inte göras omedelbart.</translation>
+            <translation>Åtgärden kan inte ångras. Bekräfta permanent radering.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Fult konto</translation>
+            <translation>Töm konto</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Välj en roll</translation>
+            <translation>Välj en fildel</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Sammanslutande delar</translation>
+            <translation>Slå ihop delar</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Klippanlänkar (%1)</translation>
+            <translation>Länkar i urklipp (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Uppladdningar av resumé</translation>
+            <translation>Återuppta uppladdningar</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Öppna färdiga överföringar och spara historia</translation>
+            <translation>Rensa avslutade överföringar och behåll historiken</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Klart avbokat</translation>
+            <translation>Rensa avbrutna</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Klart misslyckats</translation>
+            <translation>Rensa misslyckade</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Public link</source>
-            <translation>Offentliga länkar</translation>
+            <translation>Offentlig länk</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>No matches</source>
-            <translation>Inga matcher.</translation>
+            <translation>Inga träffar</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 gratis</translation>
+            <translation>%1 ledigt</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -3610,7 +3610,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Överföringen är avklarad.</translation>
+            <translation>Tidsgränsen för överföringen överskreds.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Du måste följa MEGA:s användarvillkor för att använda MegaBasterd2.</transl
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Jag kunde inte kontrollera det tillgängliga utrymmet.</translation>
+            <translation>Det gick inte att kontrollera ledigt utrymme. Kontrollera kontona i MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

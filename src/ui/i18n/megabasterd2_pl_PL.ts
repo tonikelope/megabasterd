@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Konta wyszukiwania</translation>
+            <translation>Szukaj kont</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Podpisane</translation>
+            <translation>Zalogowano</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Podpisałem.</translation>
+            <translation>Wylogowano</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -316,7 +316,7 @@
         </message>
         <message>
             <source>Rename</source>
-            <translation>Zmiana nazwy</translation>
+            <translation>Zmień nazwę</translation>
         </message>
         <message>
             <source>Copy name</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Nie można tego odwrócić, potwierdź trwałe usuwanie.</translation>
+            <translation>Tej operacji nie można cofnąć. Potwierdź trwałe usunięcie.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Puste konto</translation>
+            <translation>Opróżnij konto</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Wybierz rolę</translation>
+            <translation>Wybierz część pliku</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Części łączące</translation>
+            <translation>Scal części</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Linki z płytki (%1)</translation>
+            <translation>Linki w schowku (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Podniesienie CV</translation>
+            <translation>Wznów wysyłanie</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Wyjaśnij gotowe transfery i zachowaj historię</translation>
+            <translation>Wyczyść zakończone transfery i zachowaj historię</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Odwołane</translation>
+            <translation>Usuń anulowane</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Wyraźne niepowodzenie</translation>
+            <translation>Usuń nieudane</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2744,7 +2744,7 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
         </message>
         <message>
             <source>No matches</source>
-            <translation>Nie ma dopasowań.</translation>
+            <translation>Brak wyników</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 bezpłatne</translation>
+            <translation>Wolne miejsce: %1</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -3610,7 +3610,7 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>Przeniesienie się skończyło.</translation>
+            <translation>Upłynął limit czasu transferu.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Aby używać MegaBasterd2, musisz przestrzegać warunków świadczenia usług ME
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Nie mogłem sprawdzić dostępnej przestrzeni.</translation>
+            <translation>Nie można sprawdzić dostępnego miejsca. Sprawdź konta w MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

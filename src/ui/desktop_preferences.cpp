@@ -856,6 +856,7 @@ constexpr Language languages[] = {
     {"uk_UA", "Українська"},
     {"vi_VN", "Tiếng Việt"},
     {"zh_CN", "简体中文"},
+    {"zh_TW", "繁體中文"},
 };
 } // namespace
 
@@ -877,6 +878,10 @@ QString DesktopPreferences::matchLanguage(const QStringList& locales)
 {
     for (const auto& locale : locales) {
         const auto requested = QLocale(locale);
+        // A script tag can override the territory (e.g. zh-Hans-HK).
+        if (requested.language() == QLocale::Chinese)
+            return requested.script() == QLocale::TraditionalHanScript ? QStringLiteral("zh_TW")
+                                                                       : QStringLiteral("zh_CN");
         QString fallback;
         for (const auto& language : languages) {
             if (!*language.code) continue;

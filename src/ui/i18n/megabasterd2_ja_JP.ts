@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>検索アカウント</translation>
+            <translation>アカウントを検索</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -213,7 +213,7 @@
         </message>
         <message>
             <source>Free space</source>
-            <translation>空間</translation>
+            <translation>空き容量</translation>
         </message>
         <message>
             <source>Sort by email</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>署名した</translation>
+            <translation>ログイン中</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>署名した</translation>
+            <translation>ログアウト中</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>永久削除を確認する</translation>
+            <translation>この操作は元に戻せません。完全に削除することを確認してください。</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>空き口座</translation>
+            <translation>アカウントを空にする</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>役を選んで</translation>
+            <translation>分割ファイルを選択</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>合併部品</translation>
+            <translation>分割ファイルを結合</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -805,7 +805,7 @@
         <name>ImportAccountsDialog</name>
         <message>
             <source>Choose the MegaDoctor folder</source>
-            <translation>メガドクターフォルダを選択</translation>
+            <translation>MegaDoctor フォルダーを選択</translation>
         </message>
         <message>
             <source>Import accounts</source>
@@ -821,7 +821,7 @@
         </message>
         <message>
             <source>Import from MegaDoctor</source>
-            <translation>メガドクターからの輸入</translation>
+            <translation>MegaDoctor からインポート</translation>
         </message>
         <message>
             <source>Select the .megadoctor folder. Accounts and cached data will be stored encrypted on this device. Existing accounts will be skipped.</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>履歴書アップ</translation>
+            <translation>アップロードを再開</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -1655,7 +1655,7 @@
         </message>
         <message>
             <source>Back to MegaDoctor</source>
-            <translation>メガドクターへ戻る</translation>
+            <translation>MegaDoctor に戻る</translation>
         </message>
         <message>
             <source>New download</source>
@@ -2298,7 +2298,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>完成した移転を明確にし,歴史を保存する</translation>
+            <translation>履歴を残して終了した転送を一覧から削除</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>クリアキャンセル</translation>
+            <translation>キャンセルした転送を消去</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>明らかに失敗</translation>
+            <translation>失敗した転送を消去</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Public link</source>
-            <translation>公的リンク</translation>
+            <translation>公開リンク</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>No matches</source>
-            <translation>匹配がない</translation>
+            <translation>一致する項目がありません</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 無料</translation>
+            <translation>空き容量 %1</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Public links</source>
-            <translation>公共のリンク</translation>
+            <translation>公開リンク</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3598,7 +3598,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Refresh %1 in MegaDoctor to continue.</source>
-            <translation>メガドクターで%1を更新します</translation>
+            <translation>続行するには MegaDoctor で %1 を更新してください。</translation>
         </message>
         <message>
             <source>The source file or folder has changed.</source>
@@ -3610,7 +3610,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>移転は終了しました</translation>
+            <translation>転送がタイムアウトしました。</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>メガドクターでのアカウントを確認できませんでした</translation>
+            <translation>空き容量を確認できませんでした。MegaDoctor でアカウントを確認してください。</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>

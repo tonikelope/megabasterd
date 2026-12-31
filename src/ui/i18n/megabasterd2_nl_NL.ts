@@ -169,7 +169,7 @@
         </message>
         <message>
             <source>Search accounts</source>
-            <translation>Zoekrekeningen</translation>
+            <translation>Accounts zoeken</translation>
         </message>
         <message>
             <source>Previous match</source>
@@ -249,11 +249,11 @@
         </message>
         <message>
             <source>Signed in</source>
-            <translation>Ingeschreven .</translation>
+            <translation>Aangemeld</translation>
         </message>
         <message>
             <source>Signed out</source>
-            <translation>Afgesloten .</translation>
+            <translation>Afgemeld</translation>
         </message>
         <message>
             <source>No matching accounts</source>
@@ -657,7 +657,7 @@
         </message>
         <message>
             <source>This cannot be undone. Confirm permanent deletion.</source>
-            <translation>Dit kan niet worden ongedaan gemaakt.</translation>
+            <translation>Deze actie kan niet ongedaan worden gemaakt. Bevestig de definitieve verwijdering.</translation>
         </message>
         <message>
             <source>Next</source>
@@ -677,7 +677,7 @@
         </message>
         <message>
             <source>Empty account</source>
-            <translation>Leeg account</translation>
+            <translation>Account leegmaken</translation>
         </message>
         <message>
             <source>Show in folder</source>
@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Choose a part</source>
-            <translation>Kies een rol .</translation>
+            <translation>Kies een bestandsdeel</translation>
         </message>
         <message>
             <source>Choose files</source>
@@ -790,7 +790,7 @@
         </message>
         <message>
             <source>Merge parts</source>
-            <translation>Fusiesonderdelen</translation>
+            <translation>Delen samenvoegen</translation>
         </message>
         <message>
             <source>Delete parts and the .sha1 file after verification</source>
@@ -1555,7 +1555,7 @@
         </message>
         <message>
             <source>Clipboard links (%1)</source>
-            <translation>Clipboardverbindingen (%1)</translation>
+            <translation>Links op het klembord (%1)</translation>
         </message>
         <message>
             <source>MegaCrypter password</source>
@@ -1635,7 +1635,7 @@
         </message>
         <message>
             <source>Resume uploads</source>
-            <translation>Uploaden van cv</translation>
+            <translation>Uploads hervatten</translation>
         </message>
         <message>
             <source>Pause uploads</source>
@@ -2298,7 +2298,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>Clear finished transfers and keep history</source>
-            <translation>Verklaring van de afgeronde overdrachten en het bewaren van de geschiedenis</translation>
+            <translation>Afgeronde overdrachten wissen en geschiedenis behouden</translation>
         </message>
         <message>
             <source>Restart download?</source>
@@ -2342,11 +2342,11 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>Clear cancelled</source>
-            <translation>Verklaring geannuleerd</translation>
+            <translation>Geannuleerde wissen</translation>
         </message>
         <message>
             <source>Clear failed</source>
-            <translation>Klaarblijkelijk mislukt</translation>
+            <translation>Mislukte wissen</translation>
         </message>
         <message>
             <source>Drop files and folders here.</source>
@@ -2398,7 +2398,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>Public link</source>
-            <translation>Openbare verbinding</translation>
+            <translation>Openbare link</translation>
         </message>
         <message>
             <source>Paused</source>
@@ -2744,7 +2744,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>No matches</source>
-            <translation>Geen lucifers .</translation>
+            <translation>Geen resultaten</translation>
         </message>
         <message>
             <source>Could not update the local copy.</source>
@@ -2866,7 +2866,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>%1 free</source>
-            <translation>%1 gratis</translation>
+            <translation>%1 beschikbaar</translation>
         </message>
         <message>
             <source>Last update</source>
@@ -2886,7 +2886,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>Public links</source>
-            <translation>Openbare verbindingen</translation>
+            <translation>Openbare links</translation>
         </message>
         <message>
             <source>No eligible accounts</source>
@@ -3610,7 +3610,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>The transfer timed out.</source>
-            <translation>De overdracht is afgerond.</translation>
+            <translation>De overdracht heeft de tijdslimiet overschreden.</translation>
         </message>
         <message>
             <source>Retry is only available in this session.</source>
@@ -3725,7 +3725,7 @@ Om MegaBasterd2 te gebruiken moet je de servicevoorwaarden van MEGA naleven.</tr
         </message>
         <message>
             <source>Could not check the available space. Review the accounts in MegaDoctor.</source>
-            <translation>Ik kon de beschikbare ruimte niet controleren.</translation>
+            <translation>Kan de beschikbare ruimte niet controleren. Controleer de accounts in MegaDoctor.</translation>
         </message>
         <message>
             <source>No account has enough free space.</source>
