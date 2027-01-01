@@ -8,7 +8,7 @@ Start with the [one-command guide](desktop-build.md). Use a regular terminal in 
 
 The [report checker](../scripts/verify_desktop_tests.py) requires 28 common CTest cases. Windows also requires the three native credential and UI cases and the Windows profile test. Linux adds the three native cases when `MB2_TEST_NATIVE_CREDENTIAL_VAULT=ON`. macOS uses the common suite. Every reported case must run successfully, including any extra tests. Missing cases, duplicates, skips or inconsistent totals stop packaging. Run `python3 -I -B tests/desktop_build_report.py` or `py -3.12 -I -B tests/desktop_build_report.py` to exercise the report checker independently.
 
-After an interrupted setup, rerun the same command. The launchers check for pip inside the private Python environment. If the build fails, check the first error and the date of the test report. Packages from a previous successful run can still exist. A changed SDK revision or a moved source directory may require a new work directory.
+After an interrupted setup, rerun the same command. The launchers check for pip inside the private Python environment. If the build fails, check the first error and the date of the test report. Packages from a previous successful run can still exist. Use a new work directory if you move the source tree. SDK upgrades reuse the work directory and keep previous checkouts intact.
 
 ## Windows x64 portable build
 
@@ -26,7 +26,7 @@ Start with the [Windows build guide](desktop-build.md#build-on-windows). Run the
 | :--- | :--- |
 | Python tools | A private virtual environment in `venv` uses PyCryptodome 3.23.0 for the local MegaCrypter fixture and aqtinstall 3.3.0 for the default Qt download. |
 | Qt 6.10.1 | The MSVC 2022 x64 kit goes in `qt\6.10.1\msvc2022_64`. It contains qtbase, qtdeclarative, qtsvg, qttools and qttranslations. |
-| MEGA SDK | [FetchDependencies.cmake](../cmake/FetchDependencies.cmake) checks out the pinned revision in `sdk`. The script applies desktop patches 0002 through 0016 in order and recognizes already applied patches. If you built 1.0.25 with the original 0013 patch, use a fresh SDK checkout for the revised patch. Keep the Qt and vcpkg caches. Patch 0001 belongs to the separate loopback experiment. |
+| MEGA SDK | [FetchDependencies.cmake](../cmake/FetchDependencies.cmake) checks out the pinned revision in `sdk-<first 12 commit digits>` and records that directory name in `sdk-directory.txt`. The script applies desktop patches 0002 through 0016 in order and recognizes already applied patches. If you built 1.0.25 with the original 0013 patch, use a fresh SDK checkout for the revised patch. Keep the Qt and vcpkg caches. Patch 0001 belongs to the separate loopback experiment. |
 | vcpkg | The pinned checkout in `vcpkg` bootstraps the package manager. CMake resolves [the manifest](../vcpkg.json) for x64-windows and applies the Crypto++ compatibility overlay. |
 | Build | The Release preset uses Ninja in `build`. CMake 3.25 or newer is required. The desktop, external Qt kit, SDK route provider, native credential tests and local MegaCrypter tests are enabled. |
 
@@ -144,7 +144,7 @@ The Python fixtures bind to 127.0.0.1 on ephemeral ports and avoid reverse DNS d
 
 ## Build the desktop on your own Mac
 
-Follow [Build on macOS](desktop-build.md#build-on-macos). Use `MB2_JOBS=2 bash build-macos.sh` to reduce peak memory. A dedicated work path set with `export MB2_WORK_DIR="$HOME/mb2-$(uname -m)"` keeps dependency checkouts and compiler output outside the source directory. Use a fresh path after changing architecture or updating a pinned SDK revision.
+Follow [Build on macOS](desktop-build.md#build-on-macos). Use `MB2_JOBS=2 bash build-macos.sh` to reduce peak memory. A dedicated work path set with `export MB2_WORK_DIR="$HOME/mb2-$(uname -m)"` keeps dependency checkouts and compiler output outside the source directory. Use a fresh path after changing architecture.
 
 - If Apple Clang reports missing `std::stop_token` or `std::stop_source` in proxy or streaming headers, check that you have the updated source including `core/cancellation.hpp` and both desktop components. The project selects its portable implementation when libc++ lacks these types. Rebuild from the same commit throughout.
 - If compilation finishes but no ZIP appears, check CTest first. See [test timeouts](#test-timeouts-and-local-servers). A failed manual run can include the `macos-test-diagnostics` artifact. After tests pass, check Qt deployment, the extracted bundle signature and the offscreen startup check for each language. A previous ZIP in the work directory may belong to another run.

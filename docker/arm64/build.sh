@@ -16,8 +16,9 @@ aqt install-qt linux desktop 6.10.1 linux_gcc_64 -O host --archives icu qtbase q
 ln -s host/6.10.1/gcc_64 hostqt
 aqt install-qt linux_arm64 desktop 6.10.1 linux_gcc_arm64 -O qt --archives icu qtbase qtdeclarative qtsvg qttranslations qttools
 cmake -DMB2_DEPENDENCIES_DIR=/arm -P src/cmake/FetchDependencies.cmake
+sdk="/arm/$(cat /arm/sdk-directory.txt)"
 for patch in /arm/src/third_party/mega-sdk/{000[2-9],001[0123456]}-*.patch; do
-    git -C sdk apply --reverse --check "$patch" 2>/dev/null || git -C sdk apply "$patch"
+    git -C "$sdk" apply --reverse --check "$patch" 2>/dev/null || git -C "$sdk" apply "$patch"
 done
 cp src/docker/arm64/toolchain.cmake tool.cmake
 curl -fsSL --retry 3 https://codeload.github.com/curl/curl/tar.gz/curl-8_21_0 -o curl.tar.gz
@@ -44,6 +45,6 @@ for spec in 'unofficial-sqlite3 sqlite3 unofficial::sqlite3::sqlite3' 'unofficia
  mkdir -p "$d"
  printf 'if(NOT TARGET %s)\nfind_package(PkgConfig REQUIRED)\npkg_check_modules(%s REQUIRED IMPORTED_TARGET GLOBAL %s)\nadd_library(%s ALIAS PkgConfig::%s)\nendif()\n' "$3" "$1" "$2" "$3" "$1" >"$d/${1}Config.cmake"
 done
-cmake -S src -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=/arm/tool.cmake -DCMAKE_PREFIX_PATH=/arm/qt/6.10.1/gcc_arm64 -DQT_HOST_PATH=/arm/hostqt -DMB2_EXTERNAL_QT=ON -DMB2_ENABLE_SDK_ROUTE_PROVIDER=ON -DMB2_BUILD_DESKTOP=ON -DVCPKG_ROOT=/arm/vcpkg -DMB2_SDK_SOURCE=/arm/sdk -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O2 -DNDEBUG"
+cmake -S src -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=/arm/tool.cmake -DCMAKE_PREFIX_PATH=/arm/qt/6.10.1/gcc_arm64 -DQT_HOST_PATH=/arm/hostqt -DMB2_EXTERNAL_QT=ON -DMB2_ENABLE_SDK_ROUTE_PROVIDER=ON -DMB2_BUILD_DESKTOP=ON -DVCPKG_ROOT=/arm/vcpkg -DMB2_SDK_SOURCE="$sdk" -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O2 -DNDEBUG"
 ninja -C build -j"${JOBS:-6}" megabasterd2
 python3 src/docker/arm64/package.py

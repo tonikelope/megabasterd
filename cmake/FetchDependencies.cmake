@@ -32,17 +32,21 @@ function(fetch_revision directory url revision)
                     COMMAND_ERROR_IS_FATAL ANY)
 endfunction()
 
-fetch_revision("${MB2_DEPENDENCIES_DIR}/sdk" "https://github.com/meganz/sdk.git" "${MB2_MEGA_SDK_REVISION}")
+# Keep older patched checkouts intact when the pinned SDK changes.
+string(SUBSTRING "${MB2_MEGA_SDK_REVISION}" 0 12 sdk_id)
+set(sdk_name "sdk-${sdk_id}")
+fetch_revision("${MB2_DEPENDENCIES_DIR}/${sdk_name}" "https://github.com/meganz/sdk.git" "${MB2_MEGA_SDK_REVISION}")
 # Upgrade only recognized revisions in development caches. A fresh SDK
 # receives the complete patches in the Windows or Linux build script.
 foreach(change IN ITEMS 0002-socks4 0002-proxy-timeout 0007-slot-occupancy 0007-passive-meter)
     set(upgrade "${CMAKE_CURRENT_LIST_DIR}/../third_party/mega-sdk/upgrades/${change}.patch")
-    execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${MB2_DEPENDENCIES_DIR}/sdk" apply --check "${upgrade}"
+    execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${MB2_DEPENDENCIES_DIR}/${sdk_name}" apply --check "${upgrade}"
                     RESULT_VARIABLE applicable ERROR_QUIET)
     if(applicable EQUAL 0)
-        execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${MB2_DEPENDENCIES_DIR}/sdk" apply "${upgrade}"
+        execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${MB2_DEPENDENCIES_DIR}/${sdk_name}" apply "${upgrade}"
                         COMMAND_ERROR_IS_FATAL ANY)
     endif()
 endforeach()
 
 fetch_revision("${MB2_DEPENDENCIES_DIR}/vcpkg" "https://github.com/microsoft/vcpkg.git" "${MB2_VCPKG_REVISION}")
+file(WRITE "${MB2_DEPENDENCIES_DIR}/sdk-directory.txt" "${sdk_name}\n")

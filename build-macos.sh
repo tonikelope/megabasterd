@@ -87,10 +87,11 @@ export PATH="$qt/bin:$PATH"
 
 export VCPKG_ROOT="$work/vcpkg" VCPKG_DISABLE_METRICS=1 VCPKG_MAX_CONCURRENCY="$jobs"
 cmake -DMB2_DEPENDENCIES_DIR="$work" -P cmake/FetchDependencies.cmake
+sdk="$work/$(cat "$work/sdk-directory.txt")"
 for patch in "$root"/third_party/mega-sdk/{000[2-9],001[0123456]}-*.patch; do
-    if ! git -C "$work/sdk" apply --reverse --check "$patch" 2>/dev/null; then
-        git -C "$work/sdk" apply --check "$patch"
-        git -C "$work/sdk" apply "$patch"
+    if ! git -C "$sdk" apply --reverse --check "$patch" 2>/dev/null; then
+        git -C "$sdk" apply --check "$patch"
+        git -C "$sdk" apply "$patch"
     fi
 done
 [[ -x "$VCPKG_ROOT/vcpkg" ]] || "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
@@ -98,7 +99,7 @@ done
 build="$work/build"
 deps="$build/vcpkg_installed/$triplet"
 export PKG_CONFIG_PATH="$deps/lib/pkgconfig:$deps/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
-cmake --preset release -B "$build" -DVCPKG_ROOT="$VCPKG_ROOT" -DMB2_SDK_SOURCE="$work/sdk" \
+cmake --preset release -B "$build" -DVCPKG_ROOT="$VCPKG_ROOT" -DMB2_SDK_SOURCE="$sdk" \
     -DVCPKG_TARGET_TRIPLET="$triplet" -DCMAKE_OSX_ARCHITECTURES="$arch" -DMB2_BUILD_DESKTOP=ON -DBUILD_TESTING=ON -DMB2_TEST_OPENSSL="$prefix/opt/openssl@3/bin/openssl" \
     -DMB2_EXTERNAL_QT=ON -DCMAKE_PREFIX_PATH="$qt" \
     -DMB2_ENABLE_SDK_ROUTE_PROVIDER=ON -DMB2_TEST_MEGACRYPTER=ON \

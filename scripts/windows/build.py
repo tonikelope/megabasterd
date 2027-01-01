@@ -93,7 +93,7 @@ def setup_tools(work, supplied_qt):
 
 def dependencies(work):
     run("cmake", f"-DMB2_DEPENDENCIES_DIR={work.as_posix()}", "-P", "cmake/FetchDependencies.cmake")
-    sdk = work / "sdk"
+    sdk = work / (work / "sdk-directory.txt").read_text(encoding="ascii").strip()
     for name in SDK_PATCHES:
         patch = ROOT / "third_party/mega-sdk" / (name + ".patch")
         apply = ["git", "-C", sdk, "apply"]
@@ -104,9 +104,10 @@ def dependencies(work):
     os.environ.update(VCPKG_ROOT=str(vcpkg), VCPKG_DISABLE_METRICS="1")
     if not (vcpkg / "vcpkg.exe").is_file():
         run("cmd.exe", "/d", "/c", "bootstrap-vcpkg.bat", "-disableMetrics", cwd=vcpkg)
+    return sdk
 
 
-def compile_and_test(work, jobs, python, qt):
+def compile_and_test(work, jobs, python, qt, sdk):
     build = work / "build"
     os.environ.update(PATH=str(qt / "bin") + os.pathsep + os.environ["PATH"],
                       VCPKG_MAX_CONCURRENCY=str(jobs), VCPKG_BUILD_TYPE="release")
@@ -116,7 +117,7 @@ def compile_and_test(work, jobs, python, qt):
     require(openssl, "Proxy tests require OpenSSL. Install the full Git for Windows distribution.")
     run("cmake", "--preset", "release", "-B", build,
         "-DBUILD_TESTING=ON", f"-DMB2_TEST_OPENSSL={Path(openssl).as_posix()}",
-        f"-DMB2_SDK_SOURCE={work.as_posix()}/sdk", f"-DVCPKG_ROOT={work.as_posix()}/vcpkg",
+        f"-DMB2_SDK_SOURCE={sdk.as_posix()}", f"-DVCPKG_ROOT={work.as_posix()}/vcpkg",
         f"-DCMAKE_PREFIX_PATH={qt.as_posix()}", f"-DPython3_EXECUTABLE={python.as_posix()}",
         "-DVCPKG_TARGET_TRIPLET=x64-windows", "-DMB2_BUILD_DESKTOP=ON", "-DMB2_EXTERNAL_QT=ON",
         "-DMB2_ENABLE_SDK_ROUTE_PROVIDER=ON", "-DMB2_TEST_NATIVE_CREDENTIAL_VAULT=ON",
@@ -255,8 +256,8 @@ def main():
     require(match and tuple(map(int, match.groups())) >= (3, 25), "CMake 3.25 or newer is required.")
     print(version, flush=True)
     python, qt = setup_tools(work, args.qt.resolve() if args.qt else None)
-    dependencies(work)
-    build = compile_and_test(work, args.jobs, python, qt)
+    sdk = dependencies(work)
+    build = compile_and_test(work, args.jobs, python, qt, sdk)
     package(build, python, installer)
 
 
