@@ -500,8 +500,6 @@ ColumnLayout {
                         columns: 2
                         rowSpacing: 6
                         columnSpacing: 12
-                        Layout.maximumWidth: 400
-                        Layout.alignment: Qt.AlignLeft
                         Label {
                             Layout.fillWidth: true
                             color: page.colors.text
@@ -563,8 +561,6 @@ ColumnLayout {
                     RowLayout {
                         Layout.fillWidth: true
                         visible: page.proxies.directFirst
-                        Layout.maximumWidth: 400
-                        Layout.alignment: Qt.AlignLeft
                         spacing: 12
                         Label {
                             id: recheckLabel

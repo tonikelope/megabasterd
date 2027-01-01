@@ -11649,6 +11649,16 @@ int main(int argc, char* argv[])
                         settings->property("visible").toBool() || !advancedOptions->property("visible").toBool())
                         return fail("Missing field in advanced SmartProxy settings");
                 }
+                for (auto name : {"proxyRefresh", "proxyTimeout", "proxyBlock", "directRecheckMinutes"}) {
+                    auto* field = window->findChild<QQuickItem*>(QString::fromLatin1(name));
+                    if (!field || !field->parentItem() || !field->parentItem()->parentItem())
+                        return fail("Missing advanced SmartProxy numeric field");
+                    if (!field->isVisible() && field->objectName() == "directRecheckMinutes") continue;
+                    auto* column = field->parentItem()->parentItem();
+                    const auto right = field->mapToItem(column, {field->width(), 0}).x();
+                    if (qAbs(right - column->width()) > 1)
+                        return fail("Advanced SmartProxy values must align with the right edge of the form");
+                }
                 if (!quickWindow->grabWindow().save(output.filePath("proxy-advanced-spanish.png")))
                     return fail("Cannot capture advanced settings");
                 QMetaObject::invokeMethod(advancedOptions, "close");
