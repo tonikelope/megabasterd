@@ -298,6 +298,9 @@ int main(int argc, char* argv[])
             if (external) application.installTranslator(external);
             engine.setUiLanguage(selected);
             engine.retranslate();
+            // The language list includes a translated label. Refresh it only after
+            // both the built-in and the optional preview translator are in place.
+            emit preferences.languageNamesChanged();
             // The delegates also read strings formatted in C++ models. Preserve indexes,
             // scroll positions and selections by notifying without resetting the models.
             const auto updateModel = [](QAbstractItemModel* model) {
@@ -419,9 +422,15 @@ int main(int argc, char* argv[])
             const auto catalogPath = temporary->filePath(QStringLiteral("Prueba ñ.qm"));
             const auto catalog = QUrl::fromLocalFile(catalogPath);
             const auto labelBefore = createDownload->property("text").toString();
+            const auto* languageBox = root->findChild<QObject*>("interfaceLanguage");
+            const auto languageBoxMatches = [&] {
+                return languageBox && languageBox->property("model").toStringList() == Languages::languageNames()
+                    && languageBox->property("currentIndex").toInt() == initialIndex;
+            };
+            if (!languageBoxMatches()) return EXIT_FAILURE;
             if (!root->findChild<QObject*>("loadTranslation") ||
                 !QFile::copy(QStringLiteral(":/i18n/megabasterd2_es.qm"), catalogPath) ||
-                !preferences.loadTranslation(catalog) || preferences.languageIndex() != initialIndex ||
+                !preferences.loadTranslation(catalog) || preferences.languageIndex() != initialIndex || !languageBoxMatches() ||
                 !createDownload->property("text").toString().contains(QStringLiteral("Nueva descarga")) ||
                 preferences.loadTranslation(QUrl::fromLocalFile(catalogPath + ".missing.qm")) ||
                 preferences.translationFile() != catalog.fileName() || !proxyLabelsMatch() ||
@@ -432,7 +441,7 @@ int main(int argc, char* argv[])
                 return EXIT_FAILURE;
             auto* resetTranslation = root->findChild<QObject*>("clearTranslation");
             if (!resetTranslation || !QMetaObject::invokeMethod(resetTranslation, "clicked")) return EXIT_FAILURE;
-            if (preferences.previewTranslator() || preferences.translationKept() || createDownload->property("text").toString() != labelBefore ||
+            if (!languageBoxMatches() || preferences.previewTranslator() || preferences.translationKept() || createDownload->property("text").toString() != labelBefore ||
                 root->property("page").toInt() != 2 || !localizedValuesMatch()) return EXIT_FAILURE;
             const QImage original(QStringLiteral(":/qt/qml/MegaBasterd/Desktop/assets/megadoctor-frame.png"));
             auto* titleIcon = root->findChild<QObject*>(QStringLiteral("doctorTitleIcon"));

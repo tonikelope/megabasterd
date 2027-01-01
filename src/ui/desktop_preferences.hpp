@@ -34,7 +34,7 @@ class DesktopPreferences final : public QObject
     Q_PROPERTY(QObject* diagnostics READ diagnostics CONSTANT)
     Q_PROPERTY(QStringList mailProviderNames READ mailProviderNames CONSTANT)
     Q_PROPERTY(int mailProviderIndex READ mailProviderIndex WRITE setMailProviderIndex NOTIFY mailProviderChanged)
-    Q_PROPERTY(QStringList languageNames READ languageNames NOTIFY languageChanged)
+    Q_PROPERTY(QStringList languageNames READ languageNames NOTIFY languageNamesChanged)
     Q_PROPERTY(bool translationKept READ translationKept NOTIFY translationStorageChanged)
     Q_PROPERTY(QString savedTranslation READ savedTranslation NOTIFY translationStorageChanged)
     Q_PROPERTY(bool translationError READ translationError NOTIFY translationStorageChanged)
@@ -235,6 +235,7 @@ public:
 signals:
     void mailProviderChanged();
     void languageChanged();
+    void languageNamesChanged();
     void translationStorageChanged();
     void uploadPreviewsChanged();
     void reloadFoldersChanged();

@@ -3322,7 +3322,8 @@ ApplicationWindow {
                                             colors: theme
                                             zoom: window.interfaceScale
                                             model: window.preferences.languageNames
-                                            currentIndex: window.preferences.languageIndex
+                                            // Reapply the selection when a translated model replaces the old list.
+                                            currentIndex: model.length ? window.preferences.languageIndex : -1
                                             Accessible.name: qsTr("Language")
                                             onActivated: {
                                                 translationRow.failed = false
