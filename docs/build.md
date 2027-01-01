@@ -26,7 +26,7 @@ Start with the [Windows build guide](desktop-build.md#build-on-windows). Run the
 | :--- | :--- |
 | Python tools | A private virtual environment in `venv` uses PyCryptodome 3.23.0 for the local MegaCrypter fixture and aqtinstall 3.3.0 for the default Qt download. |
 | Qt 6.10.1 | The MSVC 2022 x64 kit goes in `qt\6.10.1\msvc2022_64`. It contains qtbase, qtdeclarative, qtsvg, qttools and qttranslations. |
-| MEGA SDK | [FetchDependencies.cmake](../cmake/FetchDependencies.cmake) checks out the pinned revision in `sdk-<first 12 commit digits>` and records that directory name in `sdk-directory.txt`. The script applies desktop patches 0002 through 0016 in order and recognizes already applied patches. If you built 1.0.25 with the original 0013 patch, use a fresh SDK checkout for the revised patch. Keep the Qt and vcpkg caches. Patch 0001 belongs to the separate loopback experiment. |
+| MEGA SDK | [FetchDependencies.cmake](../cmake/FetchDependencies.cmake) checks out the pinned revision in `sdk-<first 12 commit digits>` and records that directory name in `sdk-directory.txt`. The script applies desktop patches 0002 through 0016 in order and recognizes already applied patches. Existing Qt and vcpkg caches can be reused. Patch 0001 belongs to the separate loopback experiment. |
 | vcpkg | The pinned checkout in `vcpkg` bootstraps the package manager. CMake resolves [the manifest](../vcpkg.json) for x64-windows and applies the Crypto++ compatibility overlay. |
 | Build | The Release preset uses Ninja in `build`. CMake 3.25 or newer is required. The desktop, external Qt kit, SDK route provider, native credential tests and local MegaCrypter tests are enabled. |
 
@@ -62,7 +62,7 @@ $expected = (Get-Content -LiteralPath ($zip.FullName + '.sha256') -Raw).Split(' 
 | Visual Studio, cl, rc, CMake or Ninja missing | Modify the Visual Studio installation. Check the C++ workload, x64 tools, Windows SDK and CMake tools. Reopen the terminal. |
 | Python or pip missing | Check `py -3.12 --version` or `python.exe --version`. Repair the Python installation with pip and venv enabled. |
 | Download interrupted | Reconnect and run the same command again. A Qt download is moved into the cache only after extraction succeeds. |
-| SDK revision mismatch, patch conflict or invalid CMake cache | Use a fresh `--work-dir` for the new revision. Keep any local edits to dependencies in the old directory. |
+| SDK revision mismatch, patch conflict or invalid CMake cache | SDK updates select a separate checkout automatically. If that checkout has local edits or the CMake cache still refers to another source tree, preserve the old directory and retry with a fresh `--work-dir`. |
 | Very long paths or compiler memory errors | Choose a shorter `--work-dir` or lower the job count with `-j 2`. |
 | Test failed or skipped | Read `build\Testing\Temporary\LastTest.log` and `build\tests.xml` in the printed work directory. Use a normal signed-in desktop session with the Windows credential store available. |
 | EXE in use | Exit the previous copy from the tray, then run the command again. |
@@ -81,7 +81,7 @@ The script writes its tools and build products under `out/linux` by default. Cha
 | :--- | :--- |
 | `venv` | Python environment for CMake, Ninja, aqtinstall and the local MegaCrypter fixture |
 | `qt/6.10.1/gcc_64` | Qt, ICU, QML, translations, SVG and the graphics plugins |
-| `sdk` and `vcpkg` | Pinned Git checkouts. Desktop SDK patches 0002–0016 are checked before application. |
+| `sdk-<revision>` and `vcpkg` | Pinned Git checkouts. The file `sdk-directory.txt` identifies the active SDK directory. Desktop SDK patches 0002–0016 are checked before application. |
 | `build/vcpkg_installed/x64-linux-dynamic` | Libraries for the SDK and the desktop client, including libsecret |
 | `build/src/ui` | Development executable `megabasterd2` and desktop test binary |
 | `build/Testing/Temporary` | CTest logs. The machine-readable report is `build/tests.xml`. |

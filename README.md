@@ -36,7 +36,7 @@ Run `bash build-linux.sh` as your regular user. On Ubuntu 24.04 the script uses 
 
 ### Linux ARM64 for Docker
 
-[Cross-compile the ARM64 package and check startup](docs/docker.md#build-the-arm64-docker-package-from-source)
+[Cross-compile the ARM64 package for Docker](docs/docker.md#build-the-arm64-docker-package-from-source)
 
 Use an x86-64 Linux host with Docker. Build the Linux x64 ZIP from the same revision first. The cross-build uses its shared resources and writes the ARM64 ZIP to `docker/dist/`.
 

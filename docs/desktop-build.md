@@ -190,7 +190,9 @@ bash build-macos.sh
 
 On the first run, stay near the Mac to review the official [Homebrew installer](https://brew.sh/) and any Apple Command Line Tools prompts. You may need an administrator password. The script installs missing build tools, uses Python 3.12, downloads Qt and the pinned dependencies, compiles, runs CTest and verifies the packaged app. It sets PATH for this build only. Homebrew and its packages remain installed for reuse.
 
-On a smaller Mac, use `MB2_JOBS=2 bash build-macos.sh`.
+Run Terminal natively, with Rosetta disabled. Keep separate work directories for Intel and Apple Silicon. On a smaller Mac, use `MB2_JOBS=2 bash build-macos.sh`.
+
+The [dependency pins](../cmake/DependencyRevisions.cmake) select the exact MEGA SDK commit. The build downloads it into `sdk-<first 12 commit digits>` under the architecture’s work directory, then applies patches 0002 through 0016. Check `sdk-directory.txt` there to see which checkout is active. You can rerun the same command after an SDK update. It preserves the previous checkout and reuses the Qt and vcpkg caches. Windows and Linux use the same SDK selection process.
 
 If a slow Mac hits a test deadline, use `MB2_NO_TEST_TIMEOUTS=ON bash build-macos.sh` for one run. All tests still run. [Diagnose a stalled build](build.md#test-timeouts-and-local-servers) before leaving it unattended.
 
