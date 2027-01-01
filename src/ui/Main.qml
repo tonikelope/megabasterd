@@ -1365,16 +1365,16 @@ ApplicationWindow {
         transformOrigin: Popup.TopLeft
         // Track the requested rectangle in unscaled coordinates. Clamping to a
         // smaller window must not discard the user's preferred size.
-        property rect requested: Qt.rect(0, 0, 0, 0)
+        property rect requested: Qt.rect(-1, -1, 0, 0)
         readonly property real inset: 12
         readonly property real rightLimit: window.layoutWidth - inset
         readonly property real bottomLimit: window.height / scale - inset
         readonly property real minWidth: Math.min(520, rightLimit - inset)
         readonly property real minHeight: Math.min(bottomLimit - inset, Math.ceil(implicitHeight -
             linkScroll.Layout.preferredHeight + linkScroll.Layout.minimumHeight))
-        x: Math.round(scale * (requested.width > 0
+        x: Math.round(scale * (requested.x >= 0
             ? Math.max(inset, Math.min(requested.x, rightLimit - width)) : (window.layoutWidth - width) / 2))
-        y: Math.round(scale * (requested.height > 0
+        y: Math.round(scale * (requested.y >= 0
             ? Math.max(inset, Math.min(requested.y, bottomLimit - height)) : (window.height / scale - height) / 2))
         modal: true
         focus: true
@@ -1462,6 +1462,16 @@ ApplicationWindow {
                 Label {
                     Layout.fillWidth: true
                     text: qsTr("New download")
+                    DialogMoveArea {
+                        objectName: "downloadMoveArea"
+                        dialog: downloadEditor
+                        onMoved: (left, top) => {
+                            const d = downloadEditor
+                            d.requested = Qt.rect(Math.max(d.inset, Math.min(left, d.rightLimit - d.width)),
+                                                  Math.max(d.inset, Math.min(top, d.bottomLimit - d.height)),
+                                                  d.requested.width, d.requested.height)
+                        }
+                    }
                     elide: Text.ElideRight
                     font.pixelSize: 22
                     font.weight: Font.DemiBold

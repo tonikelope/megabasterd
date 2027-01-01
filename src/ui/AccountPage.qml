@@ -497,10 +497,15 @@ ColumnLayout {
             if (!visible) autoSwitch.checked = !specific && uploadOptions.hasCandidate()
             open()
         }
-        anchors.centerIn: Overlay.overlay
+        parent: Overlay.overlay
+        property point userPosition: Qt.point(-1, -1)
+        readonly property bool positioned: userPosition.x >= 0
+        readonly property real panelWidth: parent ? parent.width : 0
+        x: Math.round(positioned ? Math.max(22, Math.min(userPosition.x, panelWidth - width - 22)) : (panelWidth - width) / 2)
+        y: Math.round(positioned ? Math.max(18, Math.min(userPosition.y, panelHeight - height - 18)) : (panelHeight - height) / 2)
         property real userWidth: 0
         property real userHeight: 0
-        width: Math.min(userWidth || 980, Math.max(0, Overlay.overlay.width - 44))
+        width: Math.min(userWidth || 980, Math.max(0, panelWidth - 44))
         height: Math.min(Math.max(0, panelHeight - 36), userHeight || body.implicitHeight + 112)
         modal: true
         padding: 18
@@ -540,10 +545,19 @@ ColumnLayout {
             onPositionChanged: mouse => {
                 if (!pressed) return
                 const p = mapToItem(Overlay.overlay, mouse.x, mouse.y)
-                confirmUpload.userWidth = Math.min(Overlay.overlay.width - 44, Math.max(540, startSize.width + 2 * (p.x - startPoint.x)))
-                confirmUpload.userHeight = Math.min(confirmUpload.panelHeight - 36, Math.max(270, startSize.height + 2 * (p.y - startPoint.y)))
+                // Keep centered resizing until the user moves the dialog.
+                const d = confirmUpload
+                const factor = d.positioned ? 1 : 2
+                const maxWidth = d.panelWidth - 22 - (d.positioned ? d.x : 22)
+                const maxHeight = d.panelHeight - 18 - (d.positioned ? d.y : 18)
+                d.userWidth = Math.min(maxWidth, Math.max(540, startSize.width + factor * (p.x - startPoint.x)))
+                d.userHeight = Math.min(maxHeight, Math.max(270, startSize.height + factor * (p.y - startPoint.y)))
             }
-            onDoubleClicked: { confirmUpload.userWidth = 0; confirmUpload.userHeight = 0 }
+            onDoubleClicked: {
+                confirmUpload.userPosition = Qt.point(-1, -1)
+                confirmUpload.userWidth = 0
+                confirmUpload.userHeight = 0
+            }
             Repeater {
                 model: 3
                 Rectangle {
@@ -650,6 +664,15 @@ ColumnLayout {
                             Layout.columnSpan: uploadHeader.columns === 3 ? 3 : 1
                             color: page.colors.text
                             text: qsTr("New upload")
+                            DialogMoveArea {
+                                objectName: "uploadMoveArea"
+                                dialog: confirmUpload
+                                onMoved: (left, top) => {
+                                    const d = confirmUpload
+                                    d.userPosition = Qt.point(Math.max(22, Math.min(left, d.panelWidth - d.width - 22)),
+                                                              Math.max(18, Math.min(top, d.panelHeight - d.height - 18)))
+                                }
+                            }
                             font.pixelSize: 24
                             font.weight: Font.DemiBold
                         }

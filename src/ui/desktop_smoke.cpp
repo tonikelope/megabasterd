@@ -9434,10 +9434,7 @@ int main(int argc, char* argv[])
                     return fail("Ctrl+L did not open the new download dialog");
                 const auto initialSizeForDownload = quickWindow->size();
                 auto* viewport = window->findChild<QQuickItem*>("linkViewport");
-                const auto dragCorner = [&](QObject* editor, QPointF delta, bool topLeft = false) {
-                    auto* bg = editor->property("background").value<QQuickItem*>();
-                    if (!bg) return false;
-                    const auto from = bg->mapToScene(topLeft ? QPointF{9, 9} : QPointF{bg->width() - 9, bg->height() - 9});
+                const auto dragFrom = [&](QPointF from, QPointF delta) {
                     for (auto type : {QEvent::MouseButtonPress, QEvent::MouseMove, QEvent::MouseButtonRelease}) {
                         const auto point = type == QEvent::MouseButtonPress ? from : from + delta;
                         QMouseEvent mouse{type, point, point, type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton,
@@ -9448,6 +9445,29 @@ int main(int argc, char* argv[])
                     quickWindow->grabWindow();
                     return true;
                 };
+                const auto dragCorner = [&](QObject* editor, QPointF delta, bool topLeft = false) {
+                    auto* bg = editor->property("background").value<QQuickItem*>();
+                    if (!bg) return false;
+                    const auto from = bg->mapToScene(topLeft ? QPointF{9, 9} : QPointF{bg->width() - 9, bg->height() - 9});
+                    return dragFrom(from, delta);
+                };
+                const auto moveDialog = [&](QObject* editor, const char* name, QPointF margin) {
+                    auto* title = editor->findChild<QQuickItem*>(QString::fromLatin1(name));
+                    auto* bg = editor->property("background").value<QQuickItem*>();
+                    if (!title || !bg || !title->isVisible()) return false;
+                    const auto rect = [&] { return bg->mapRectToScene(QRectF({}, bg->size())); };
+                    const auto original = rect();
+                    const auto move = [&](QPointF delta, QPointF expected) {
+                        dragFrom(title->mapToScene(title->boundingRect().center()), delta);
+                        return rect().size() == original.size() && (rect().topLeft() - expected).manhattanLength() < 1.5;
+                    };
+                    const QPointF limit{quickWindow->width() - original.width() - margin.x(),
+                                        quickWindow->height() - original.height() - margin.y()};
+                    return move({-3000, -3000}, margin) && move({3000, 3000}, limit) &&
+                           move(original.topLeft() - limit, original.topLeft());
+                };
+                if (!moveDialog(downloadEditor, "downloadMoveArea", {12, 12}))
+                    return fail("Dragging the download title changed its size or escaped the window");
                 if (!viewport) return fail("Missing download editor viewport");
                 const auto initial = viewport->size();
                 if (!dragCorner(downloadEditor, {100, 110}) || viewport->width() < initial.width() + 95 ||
@@ -9497,6 +9517,9 @@ int main(int argc, char* argv[])
                     viewport->height() < small.height() + 57 || linkField->property("text").toString() != draft ||
                     !quickWindow->grabWindow().save(output.filePath("new-download-resize-150.png")))
                     return fail("Dragging at 150 percent lost text or applied an incorrect scale");
+                if (!moveDialog(downloadEditor, "downloadMoveArea", {18, 18}) ||
+                    linkField->property("text").toString() != draft)
+                    return fail("Moving the download dialog at 150 percent lost text or escaped the window");
                 preferences.setZoomPercent(100);
                 quickWindow->resize(initialSizeForDownload);
                 QCoreApplication::processEvents();
@@ -9946,6 +9969,11 @@ int main(int argc, char* argv[])
                 if (!dragCorner(batch, {-70, -40}) || batch->property("width").toReal() > batchWidth - 60 ||
                     batch->property("userHeight").toReal() <= 0)
                     return fail("Upload resize grip did not resize the batch dialog");
+                const auto resizedWidth = batch->property("width").toReal();
+                if (!moveDialog(batch, "uploadMoveArea", {22, 18}) ||
+                    !dragCorner(batch, {-30, 0}) || qAbs(batch->property("width").toReal() - resizedWidth + 30) > 1)
+                    return fail("Moving or resizing the upload dialog after a move failed");
+                batch->setProperty("userPosition", QPointF{-1, -1});
                 batch->setProperty("userWidth", 0);
                 batch->setProperty("userHeight", 0);
                 QMetaObject::invokeMethod(batch, "close");

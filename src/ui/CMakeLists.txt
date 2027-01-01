@@ -158,6 +158,7 @@ qt_add_qml_module(megabasterd2
         AppCheckBox.qml
         AppSwitch.qml
         AppComboBox.qml
+        DialogMoveArea.qml
         AppTextField.qml
         AppTextArea.qml
         AppTextScroll.qml
