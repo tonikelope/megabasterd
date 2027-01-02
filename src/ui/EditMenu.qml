@@ -39,13 +39,16 @@ Menu {
             font.pixelSize: 14
             verticalAlignment: Text.AlignVCenter
             leftPadding: 35
-            AppIcon {
-                symbol: option.symbol
-                ink: option.enabled ? menu.colors.muted : menu.colors.disabledText
+            Loader {
+                active: menu.visible
                 width: 17
                 height: 17
                 x: 8
                 anchors.verticalCenter: parent.verticalCenter
+                sourceComponent: AppIcon {
+                    symbol: option.symbol
+                    ink: option.enabled ? menu.colors.muted : menu.colors.disabledText
+                }
             }
             rightPadding: 61
             elide: Text.ElideRight
