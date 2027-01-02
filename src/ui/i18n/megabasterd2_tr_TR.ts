@@ -1762,12 +1762,12 @@
             <translation>TXT içe aktar…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
-            <translation>MegaBasterd2 resmi bir MEGA uygulaması değildir. Resmi MEGA SDK’sını kullanır.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.</source>
+            <translation>MegaBasterd2 resmi bir MEGA uygulaması değildir. %1Resmi MEGA SDK’sını%2 kullanır.</translation>
         </message>
         <message>
-            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2’yi kullanmak için MEGA Hizmet Şartları’na uymanız gerekir.</translation>
+            <source>To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.</source>
+            <translation>MegaBasterd2’yi kullanmak için %1MEGA Hizmet Şartları’na%2 uymanız gerekir.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

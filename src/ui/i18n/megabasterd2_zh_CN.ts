@@ -1762,12 +1762,12 @@
             <translation>导入 TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
-            <translation>MegaBasterd2 使用了 MEGA 官方 SDK，但并非 MEGA 官方应用。</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.</source>
+            <translation>MegaBasterd2 使用了 %1MEGA 官方 SDK%2，但并非 MEGA 官方应用。</translation>
         </message>
         <message>
-            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>使用 MegaBasterd2 必须遵守 MEGA 的服务条款。</translation>
+            <source>To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.</source>
+            <translation>使用 MegaBasterd2 必须遵守 %1MEGA 的服务条款%2。</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

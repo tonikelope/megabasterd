@@ -1762,12 +1762,12 @@
             <translation>Importér TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
-            <translation>MegaBasterd2 er ikke en officiel MEGA-app. Den bruger MEGAs officielle SDK.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.</source>
+            <translation>MegaBasterd2 er ikke en officiel MEGA-app. Den bruger %1MEGAs officielle SDK%2.</translation>
         </message>
         <message>
-            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>Du skal overholde MEGAs tjenestevilkår for at bruge MegaBasterd2.</translation>
+            <source>To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.</source>
+            <translation>Du skal overholde %1MEGAs tjenestevilkår%2 for at bruge MegaBasterd2.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

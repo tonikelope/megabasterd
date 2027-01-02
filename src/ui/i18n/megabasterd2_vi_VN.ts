@@ -1762,12 +1762,12 @@
             <translation>Nhập TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
-            <translation>MegaBasterd2 không phải là ứng dụng chính thức của MEGA. Ứng dụng dùng SDK chính thức của MEGA.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.</source>
+            <translation>MegaBasterd2 không phải là ứng dụng chính thức của MEGA. Ứng dụng dùng %1SDK chính thức của MEGA%2.</translation>
         </message>
         <message>
-            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>Bạn phải tuân thủ Điều khoản dịch vụ của MEGA để dùng MegaBasterd2.</translation>
+            <source>To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.</source>
+            <translation>Bạn phải tuân thủ %1Điều khoản dịch vụ của MEGA%2 để dùng MegaBasterd2.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

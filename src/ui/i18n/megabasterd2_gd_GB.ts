@@ -1762,12 +1762,12 @@
             <translation>Ion-phortaich TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
-            <translation>Chan e aplacaid oifigeil MEGA a th’ ann am MegaBasterd2. Cleachdaidh e SDK oifigeil MEGA.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.</source>
+            <translation>Chan e aplacaid oifigeil MEGA a th’ ann am MegaBasterd2. Cleachdaidh e %1SDK oifigeil MEGA%2.</translation>
         </message>
         <message>
-            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh.</translation>
+            <source>To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.</source>
+            <translation>Feumaidh tu cumail ri %1teirmichean seirbheise MEGA%2 gus MegaBasterd2 a chleachdadh.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

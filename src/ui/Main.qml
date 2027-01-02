@@ -3330,6 +3330,7 @@ ApplicationWindow {
                                             color: theme.text
                                         }
                                         AppComboBox {
+                                            id: languagePicker
                                             objectName: "interfaceLanguage"
                                             helpText: qsTranslate("SettingsHelp", "Change the interface language without stopping transfers.")
                                             Layout.preferredWidth: preferencesForm.fieldWidth
@@ -3355,7 +3356,9 @@ ApplicationWindow {
                                         spacing: 5
                                         AppButton {
                                             objectName: "loadTranslation"
-                                            Layout.alignment: Qt.AlignHCenter
+                                            Layout.alignment: Qt.AlignRight
+                                            Layout.preferredWidth: languagePicker.width
+                                            Layout.minimumWidth: 0
                                             colors: theme
                                             text: qsTr("Load translation") + " (.qm)"
                                             helpText: qsTr("Only load translation files you trust.")

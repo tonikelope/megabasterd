@@ -1762,12 +1762,12 @@
             <translation>Εισαγωγή TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
-            <translation>Το MegaBasterd2 δεν είναι επίσημη εφαρμογή της MEGA. Χρησιμοποιεί το επίσημο SDK της MEGA.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.</source>
+            <translation>Το MegaBasterd2 δεν είναι επίσημη εφαρμογή της MEGA. Χρησιμοποιεί το %1επίσημο SDK της MEGA%2.</translation>
         </message>
         <message>
-            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>Για να χρησιμοποιήσετε το MegaBasterd2, πρέπει να τηρείτε τους όρους χρήσης της MEGA.</translation>
+            <source>To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.</source>
+            <translation>Για να χρησιμοποιήσετε το MegaBasterd2, πρέπει να τηρείτε τους %1όρους χρήσης της MEGA%2.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

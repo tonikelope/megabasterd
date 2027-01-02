@@ -1762,12 +1762,12 @@
             <translation>Importuoti TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
-            <translation>MegaBasterd2 nėra oficiali MEGA programa. Ji naudoja oficialų MEGA SDK.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.</source>
+            <translation>MegaBasterd2 nėra oficiali MEGA programa. Ji naudoja %1oficialų MEGA SDK%2.</translation>
         </message>
         <message>
-            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>Norėdami naudoti MegaBasterd2, turite laikytis MEGA paslaugų teikimo sąlygų.</translation>
+            <source>To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.</source>
+            <translation>Norėdami naudoti MegaBasterd2, turite laikytis %1MEGA paslaugų teikimo sąlygų%2.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

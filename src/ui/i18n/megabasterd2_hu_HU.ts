@@ -1762,12 +1762,12 @@
             <translation>TXT importálása…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
-            <translation>A MegaBasterd2 nem a MEGA hivatalos alkalmazása. A MEGA hivatalos SDK-ját használja.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.</source>
+            <translation>A MegaBasterd2 nem a MEGA hivatalos alkalmazása. A %1MEGA hivatalos SDK-ját%2 használja.</translation>
         </message>
         <message>
-            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>A MegaBasterd2 használatához be kell tartania a MEGA szolgáltatási feltételeit.</translation>
+            <source>To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.</source>
+            <translation>A MegaBasterd2 használatához be kell tartania a %1MEGA szolgáltatási feltételeit%2.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

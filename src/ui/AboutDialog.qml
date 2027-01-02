@@ -245,25 +245,31 @@ Dialog {
                 }
             }
         }
-        component NoticeLink: AbstractButton {
+        component NoticeLink: Label {
             id: notice
             required property url link
+            required property string message
             Layout.fillWidth: true
-            hoverEnabled: true
-            Accessible.name: text
+            font.pixelSize: Math.max(12, Math.round(14 * dialog.zoom))
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            color: dialog.colors.muted
+            linkColor: hoveredLink || activeFocus ? dialog.colors.text : dialog.colors.accent
+            textFormat: Text.StyledText
+            // Translators position the link boundaries. Keep markup and URLs local.
+            text: message.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                         .replace("%1", '<a href="notice">').replace("%2", "</a>")
+            activeFocusOnTab: true
             Accessible.role: Accessible.Link
-            onClicked: Qt.openUrlExternally(link)
-            ToolTip.visible: hovered || visualFocus
-            ToolTip.text: link.toString()
-            HoverHandler { cursorShape: Qt.PointingHandCursor }
-            contentItem: Label {
-                text: notice.text
-                font.pixelSize: Math.max(12, Math.round(14 * dialog.zoom))
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.Wrap
-                color: notice.hovered || notice.visualFocus ? dialog.colors.text : dialog.colors.muted
-                font.underline: notice.hovered || notice.visualFocus
-            }
+            Accessible.name: message.replace("%1", "").replace("%2", "")
+            Accessible.onPressAction: Qt.openUrlExternally(notice.link)
+            onLinkActivated: Qt.openUrlExternally(notice.link)
+            Keys.onReturnPressed: Qt.openUrlExternally(notice.link)
+            Keys.onEnterPressed: Qt.openUrlExternally(notice.link)
+            Keys.onSpacePressed: Qt.openUrlExternally(notice.link)
+            ToolTip.visible: hoveredLink.length > 0 || activeFocus
+            ToolTip.text: notice.link.toString()
+            HoverHandler { cursorShape: notice.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor }
         }
         ColumnLayout {
             Layout.fillWidth: true
@@ -272,12 +278,12 @@ Dialog {
             NoticeLink {
                 objectName: "megaSdk"
                 link: "https://github.com/meganz/sdk"
-                text: qsTranslate("Main", "MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.")
+                message: qsTranslate("Main", "MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.")
             }
             NoticeLink {
                 objectName: "megaTerms"
                 link: "https://mega.io/terms"
-                text: qsTranslate("Main", "To use MegaBasterd2, you must comply with MEGA’s Terms of Service.")
+                message: qsTranslate("Main", "To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.")
             }
         }
     }

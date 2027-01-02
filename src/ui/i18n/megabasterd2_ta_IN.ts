@@ -1762,12 +1762,12 @@
             <translation>TXT ஐ இறக்குமதி செய்…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
-            <translation>MegaBasterd2 என்பது MEGA இன் அதிகாரப்பூர்வச் செயலி அல்ல. இது MEGA இன் அதிகாரப்பூர்வ SDK ஐப் பயன்படுத்துகிறது.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.</source>
+            <translation>MegaBasterd2 என்பது MEGA இன் அதிகாரப்பூர்வச் செயலி அல்ல. இது %1MEGA இன் அதிகாரப்பூர்வ SDK%2 ஐப் பயன்படுத்துகிறது.</translation>
         </message>
         <message>
-            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவை விதிமுறைகளைப் பின்பற்ற வேண்டும்.</translation>
+            <source>To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.</source>
+            <translation>MegaBasterd2 ஐப் பயன்படுத்த %1MEGA இன் சேவை விதிமுறைகளைப்%2 பின்பற்ற வேண்டும்.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

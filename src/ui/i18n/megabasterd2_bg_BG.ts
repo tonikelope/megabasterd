@@ -1762,12 +1762,12 @@
             <translation>Импортиране от TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
-            <translation>MegaBasterd2 не е официално приложение на MEGA. Използва официалния SDK на MEGA.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the %1official MEGA SDK%2.</source>
+            <translation>MegaBasterd2 не е официално приложение на MEGA. Използва %1официалния SDK на MEGA%2.</translation>
         </message>
         <message>
-            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>За да използвате MegaBasterd2, трябва да спазвате условията за ползване на MEGA.</translation>
+            <source>To use MegaBasterd2, you must comply with %1MEGA’s Terms of Service%2.</source>
+            <translation>За да използвате MegaBasterd2, трябва да спазвате %1условията за ползване на MEGA%2.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

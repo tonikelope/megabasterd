@@ -12680,10 +12680,11 @@ int main(int argc, char* argv[])
                 }
             }
             auto* loadTranslationButton = window->findChild<QQuickItem*>("loadTranslation");
-            if (!loadTranslationButton || !loadTranslationButton->parentItem() ||
-                std::abs(2 * loadTranslationButton->x() + loadTranslationButton->width() -
-                         loadTranslationButton->parentItem()->width()) > 1)
-                return fail("Load translation button is not centered");
+            auto* languagePicker = window->findChild<QQuickItem*>("interfaceLanguage");
+            if (!loadTranslationButton || !languagePicker ||
+                std::abs(loadTranslationButton->mapToScene({}).x() - languagePicker->mapToScene({}).x()) > 1 ||
+                std::abs(loadTranslationButton->width() - languagePicker->width()) > 1)
+                return fail("Load translation button is not aligned with the language picker");
             for (const auto& name : {QStringLiteral("appearancePicker"), QStringLiteral("resetZoom")}) {
                 auto* const item = window->findChild<QQuickItem*>(name);
                 if (!item || item->mapRectToScene(item->boundingRect()).right() > quickWindow->width()) {
@@ -12740,11 +12741,11 @@ int main(int argc, char* argv[])
             collect(collect, quickWindow->contentItem());
             auto* sdkLink = window->findChild<QQuickItem*>("megaSdk");
             if (!sdkLink || !sdkLink->isVisible() || sdkLink->property("link").toUrl() != QUrl("https://github.com/meganz/sdk") ||
-                !sdkLink->property("text").toString().endsWith("SDK oficial de MEGA."))
+                !sdkLink->property("text").toString().endsWith("<a href=\"notice\">SDK oficial de MEGA</a>."))
                 return fail("About SDK notice missing or linked to an unexpected domain");
             auto* terms = window->findChild<QQuickItem*>("megaTerms");
             if (!terms || !terms->isVisible() || terms->property("link").toUrl() != QUrl("https://mega.io/terms") ||
-                !terms->property("text").toString().startsWith("Para usar") ||
+                !terms->property("text").toString().endsWith("<a href=\"notice\">Términos de Servicio de MEGA</a>.") ||
                 sdkLink->mapToScene({0, sdkLink->height()}).y() > terms->mapToScene({0, 0}).y() ||
                 terms->mapToScene({0, terms->height()}).y() > quickWindow->height())
                 return fail("About notice missing, clipped or linked to an unexpected domain");
