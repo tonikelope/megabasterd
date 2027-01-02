@@ -51,13 +51,21 @@ ComboBox {
         border.color: control.visualFocus ? control.colors.accent : control.colors.controlLine
     }
 
+    // Keep the saved choice distinct from temporary keyboard navigation.
+    property bool keyboardNavigation: false
+    Keys.onPressed: event => {
+        keyboardNavigation = true
+        event.accepted = false
+    }
+    onDownChanged: if (!down) keyboardNavigation = false
     delegate: ItemDelegate {
         id: choice
         required property int index
         required property string modelData
         width: control.popup.availableWidth - (control.count > 8 ? Math.round(12 * control.zoom) : 0)
         height: control.choiceHeight
-        highlighted: control.highlightedIndex === index
+        highlighted: control.keyboardNavigation && control.highlightedIndex === index
+        onHoveredChanged: control.keyboardNavigation = false
         hoverEnabled: true
         padding: Math.round(11 * control.zoom)
         Accessible.name: modelData

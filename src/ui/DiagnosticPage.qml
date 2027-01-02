@@ -21,7 +21,7 @@ Pane {
     Menu {
         id: lineMenu
         property string line
-        MenuItem {
+        AppMenuItem {
             objectName: "copyDiagnosticLine"
             text: qsTranslate("EditMenu", "Copy")
             onTriggered: dialog.logModel.copyLine(lineMenu.line)

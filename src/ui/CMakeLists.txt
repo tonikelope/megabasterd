@@ -140,6 +140,7 @@ qt_add_qml_module(megabasterd2
         VideoBadges.qml
         VideoDetails.qml
         ActionChoice.qml
+        AppMenuItem.qml
         ActionMenu.qml
         LinkConfirmation.qml
         AccountLinksDialog.qml

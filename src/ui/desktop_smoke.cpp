@@ -10846,7 +10846,26 @@ int main(int argc, char* argv[])
                 settle();
                 auto* downloadAction = window->findChild<QQuickItem*>("doctorDownload");
                 auto* transferTabs = window->findChild<QObject*>("transferTabs");
-                if (!downloadAction || !transferTabs || !clickItem(downloadAction))
+                if (!downloadAction || !transferTabs) return fail("Missing MegaDoctor download action");
+                const auto movePointer = [&](QPointF where) {
+                    QMouseEvent move{QEvent::MouseMove, where, where, Qt::NoButton, Qt::NoButton, Qt::NoModifier};
+                    QCoreApplication::sendEvent(quickWindow, &move);
+                    settle();
+                };
+                movePointer(downloadAction->mapToScene(downloadAction->boundingRect().center()));
+                if (!downloadAction->property("hovered").toBool()) return fail("Menu hover not established");
+                movePointer({1, 1});
+                if (downloadAction->property("hovered").toBool() || downloadAction->property("highlighted").toBool())
+                    return fail("MegaDoctor menu retained its highlight after pointer exit");
+                auto* menuCursor = downloadAction->property("menu").value<QObject*>();
+                if (!menuCursor || menuCursor->property("currentIndex").toInt() != -1)
+                    return fail("Pointer exit left a menu action selected");
+                QKeyEvent downKey(QEvent::KeyPress, Qt::Key_Down, Qt::NoModifier);
+                QCoreApplication::sendEvent(quickWindow, &downKey);
+                settle();
+                if (menuCursor->property("currentIndex").toInt() < 0)
+                    return fail("Keyboard navigation failed after pointer exit");
+                if (!clickItem(downloadAction))
                     return fail("Could not click Download in MegaDoctor");
                 settle();
                 if (!waitForIdle(controller) || controller.queuedCount() != 1 || controller.rowCount() != 1 ||

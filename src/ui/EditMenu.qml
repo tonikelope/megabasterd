@@ -22,12 +22,11 @@ Menu {
     padding: 5
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
     background: Rectangle { radius: 9; color: menu.colors.surface; border.color: menu.colors.line }
-    component Option: MenuItem {
+    component Option: AppMenuItem {
         id: option
         property string keyText
         width: menu.availableWidth
         implicitHeight: 33
-        hoverEnabled: true
         background: Rectangle {
             radius: 6
             color: option.enabled && (option.highlighted || option.hovered)

@@ -157,6 +157,10 @@ struct TrayTest {
         const auto actions = menu.actions();
         if (actions.size() != 4 || !actions[2]->isSeparator()) return fail(__LINE__);
         menu.aboutToShow();
+        menu.setActiveAction(actions[0]);
+        QEvent leave(QEvent::Leave);
+        QCoreApplication::sendEvent(&menu, &leave);
+        if (menu.activeAction()) return fail(__LINE__);
         const QRect simulatedIcon(32, 32, 20, 20);
         for (int tick = 0; tick < 3; ++tick) tray.inspectHover(simulatedIcon.center(), simulatedIcon);
         if (tray.hovering_ || (tray.card_ && tray.card_->isVisible())) return fail(__LINE__);

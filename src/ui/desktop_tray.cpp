@@ -345,6 +345,7 @@ void DesktopTray::createTray()
 #endif
     });
     menu_ = std::make_unique<QMenu>();
+    menu_->installEventFilter(this);
     QAction* show = menu_->addAction(tr("Show"));
     QAction* hide = menu_->addAction(tr("Hide"));
     menu_->addSeparator();
@@ -388,6 +389,8 @@ void DesktopTray::createTray()
 
 bool DesktopTray::eventFilter(QObject* watched, QEvent* event)
 {
+    if (watched == menu_.get() && event->type() == QEvent::Leave)
+        menu_->setActiveAction(nullptr);
     if (watched == tray_.get() && event->type() == QEvent::ToolTip) {
         const auto cursor = QCursor::pos();
         const auto icon = tray_->geometry();
