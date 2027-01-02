@@ -514,7 +514,8 @@ ColumnLayout {
         property real userWidth: 0
         property real userHeight: 0
         width: Math.min(userWidth || 980, Math.max(0, panelWidth - 44))
-        height: Math.min(Math.max(0, panelHeight - 36), userHeight || body.implicitHeight + 112)
+        readonly property real preferredHeight: body.implicitHeight + 112 + 40
+        height: Math.min(Math.max(0, panelHeight - 36), userHeight || preferredHeight)
         modal: true
         padding: 18
         onAboutToHide: uploadAccess.reset()
@@ -714,9 +715,10 @@ ColumnLayout {
                     }
                     Rectangle {
                         Layout.fillWidth: true
-                        Layout.fillHeight: draftTree.visible
+                        Layout.fillHeight: draftTree.visible || !confirmUpload.files.length
                         Layout.minimumHeight: implicitHeight
-                        implicitHeight: draftTree.visible ? 58 + Math.min(196, Math.max(50, draftTree.contentHeight + 16)) : 72
+                        implicitHeight: draftTree.visible ? 58 + Math.min(196, Math.max(50, draftTree.contentHeight + 16))
+                                        : confirmUpload.files.length ? 72 : Math.max(72, Math.min(144, confirmUpload.panelHeight - 500))
                         SelectionTree {
                             id: draftTree
                             objectName: "draftUploadTree"
@@ -729,10 +731,13 @@ ColumnLayout {
                             anchors.topMargin: 58
                         }
                         radius: 10
-                        color: page.colors.input
-                        border.color: uploadSourceDrop.containsDrag ? page.colors.accent : page.colors.line
+                        color: uploadSourceDrop.containsDrag
+                               ? Qt.tint(page.colors.input, Qt.alpha(page.colors.upload, 0.12)) : page.colors.input
+                        border.width: uploadSourceDrop.containsDrag ? 3 : 1
+                        border.color: uploadSourceDrop.containsDrag ? page.colors.upload : page.colors.line
                         DropArea {
                             id: uploadSourceDrop
+                            objectName: "uploadSourceDrop"
                             anchors.fill: parent
                             function accepts(event) {
                                 return !confirmUpload.queue.inspecting && event.hasUrls && (event.supportedActions & Qt.CopyAction) && event.urls.length > 0 &&
@@ -772,6 +777,8 @@ ColumnLayout {
                             Label {
                                 Layout.fillWidth: true
                                 visible: !draftTree.visible
+                                objectName: "uploadSourceCaption"
+                                horizontalAlignment: !confirmUpload.files.length ? Text.AlignHCenter : Text.AlignLeft
                                 text: !confirmUpload.files.length ? qsTr("Drop files and folders here.") :
                                     confirmUpload.queue.importingLinks ? (confirmUpload.queue.importName ||
                                         (confirmUpload.files.length === 1 ? qsTranslate("Main", "1 link")

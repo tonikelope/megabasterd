@@ -50,6 +50,7 @@
 #include <QWheelEvent>
 #include <QKeyEvent>
 #include <QDragEnterEvent>
+#include <QDragLeaveEvent>
 #include <QDropEvent>
 #include <QFile>
 #include <QFontInfo>
@@ -10068,6 +10069,30 @@ int main(int argc, char* argv[])
                 if (!startBatch || !QMetaObject::invokeMethod(appendFiles, "clicked") ||
                     !batch->property("visible").toBool() || startBatch->property("enabled").toBool())
                     return fail("New upload was not reachable before signing in");
+                settle();
+                auto* dropZone = window->findChild<QQuickItem*>("uploadSourceDrop");
+                auto* dropCaption = window->findChild<QQuickItem*>("uploadSourceCaption");
+                const auto maxUploadHeight = batch->property("panelHeight").toReal() - 36;
+                const auto uploadHeight = batch->property("height").toReal();
+                if (std::abs(uploadHeight - std::min(batch->property("preferredHeight").toReal(), maxUploadHeight)) > 1)
+                    return fail("New upload should use available height within the main window");
+                if (!dropZone || !dropCaption || !dropCaption->isVisible() ||
+                    dropCaption->property("horizontalAlignment").toInt() != Qt::AlignHCenter ||
+                    dropZone->height() < std::clamp(batch->property("panelHeight").toReal() - 500., 72., 144.) ||
+                    !quickWindow->grabWindow().save(output.filePath("empty-upload-spanish.png")))
+                    return fail("New upload needs a tall drop target with a centered prompt");
+                const auto dropPoint = dropZone->mapToScene(dropZone->boundingRect().center()).toPoint();
+                QDragEnterEvent overTarget(dropPoint, actions, &folderDrag, Qt::LeftButton, Qt::NoModifier);
+                QCoreApplication::sendEvent(window, &overTarget);
+                settle();
+                if (!overTarget.isAccepted() || !dropZone->property("containsDrag").toBool() ||
+                    !quickWindow->grabWindow().save(output.filePath("active-upload-drop-spanish.png")))
+                    return fail("The upload drop target did not accept a folder");
+                QDragLeaveEvent leaveTarget;
+                QCoreApplication::sendEvent(window, &leaveTarget);
+                settle();
+                if (dropZone->property("containsDrag").toBool())
+                    return fail("The upload drop target remained active after drag exit");
                 QMetaObject::invokeMethod(batch, "close");
                 tabs->setProperty("currentIndex", 0);
                 QCoreApplication::processEvents();
