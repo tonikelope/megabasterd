@@ -18,10 +18,13 @@ Pane {
     }
     background: Rectangle { radius: 14; color: dialog.colors.surface; border.color: dialog.colors.line }
     // Keep the selected text even when the rolling log recycles its delegate.
-    Menu {
+    ActionMenu {
         id: lineMenu
+        widthLimit: dialog.width
         property string line
-        AppMenuItem {
+        ActionChoice {
+            symbol: "copy"
+            colors: dialog.colors
             objectName: "copyDiagnosticLine"
             text: qsTranslate("EditMenu", "Copy")
             onTriggered: dialog.logModel.copyLine(lineMenu.line)

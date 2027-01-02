@@ -1082,6 +1082,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>(by tonikelope)</source>
+            <translation>(le tonikelope)</translation>
+        </message>
+        <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
             <translation>Dh’fhaodadh gun leugh cleachdaichean eile aig a bheil cothrom air a’ phasgan seo faidhlichean nach deach a luchdadh a-nuas gu tur.</translation>
         </message>

@@ -1082,6 +1082,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>(by tonikelope)</source>
+            <translation>(από τον tonikelope)</translation>
+        </message>
+        <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
             <translation>Άλλοι χρήστες με πρόσβαση σε αυτόν τον φάκελο ενδέχεται να μπορούν να διαβάσουν ημιτελείς λήψεις.</translation>
         </message>

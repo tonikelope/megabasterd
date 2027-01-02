@@ -1082,6 +1082,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>(by tonikelope)</source>
+            <translation>(yazar: tonikelope)</translation>
+        </message>
+        <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
             <translation>Bu klasöre erişimi olan diğer kullanıcılar kısmen indirilen dosyaları okuyabilir.</translation>
         </message>

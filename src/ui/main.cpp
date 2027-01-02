@@ -78,7 +78,11 @@ int main(int argc, char* argv[])
     application.setApplicationName(QStringLiteral("MegaBasterd 2"));
     application.setApplicationVersion(QStringLiteral(MB2_APPLICATION_VERSION));
     // Windows appends the display name to a different window title.
-    application.setApplicationDisplayName(QStringLiteral("MegaBasterd2 (by tonikelope) - ") + application.applicationVersion());
+    const auto updateDisplayName = [&] {
+        application.setApplicationDisplayName(QStringLiteral("MegaBasterd2 %1 - %2").arg(
+            QCoreApplication::translate("Main", "(by tonikelope)"), application.applicationVersion()));
+    };
+    updateDisplayName();
     application.setOrganizationName(QStringLiteral("MegaBasterd"));
     application.setDesktopFileName(QStringLiteral("io.github.tonikelope.megabasterd2"));
     QTranslator translator;
@@ -94,6 +98,7 @@ int main(int argc, char* argv[])
                 application.installTranslator(&translator);
             break;
         }
+        updateDisplayName();
     };
     const auto previewIndex = args.indexOf(QStringLiteral("--translation"));
     if (previewIndex > 0) {
@@ -241,6 +246,7 @@ int main(int argc, char* argv[])
         }
         if (startupTranslation) preferences.setPreview(std::move(startupTranslation));
         if (auto* external = preferences.previewTranslator()) application.installTranslator(external);
+        updateDisplayName();
         preferences.diagnostics()->observeProxyTests(proxies);
         transfers.setProxyController(proxies);
         mb2::desktop::AccountController account;
@@ -296,6 +302,7 @@ int main(int argc, char* argv[])
                 translator.load(QStringLiteral(":/i18n/megabasterd2_") + selected + QStringLiteral(".qm")))
                 application.installTranslator(&translator);
             if (external) application.installTranslator(external);
+            updateDisplayName();
             engine.setUiLanguage(selected);
             engine.retranslate();
             // The language list includes a translated label. Refresh it only after
@@ -332,6 +339,8 @@ int main(int argc, char* argv[])
 #endif
             if (!QSslSocket::supportsSsl()) return EXIT_FAILURE;
             auto* root = qobject_cast<QQuickWindow*>(engine.rootObjects().constFirst());
+            if (code == QStringLiteral("es") && !preferences.previewTranslator() &&
+                !application.applicationDisplayName().contains(QStringLiteral("(por tonikelope)"))) return EXIT_FAILURE;
             if (!root || application.windowIcon().isNull() || root->title() != application.applicationDisplayName())
                 return EXIT_FAILURE;
 #ifdef Q_OS_WIN

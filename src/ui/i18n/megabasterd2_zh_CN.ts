@@ -1082,6 +1082,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>(by tonikelope)</source>
+            <translation>(作者：tonikelope)</translation>
+        </message>
+        <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
             <translation>有权访问此文件夹的其他用户可能会看到未下载完的文件内容。</translation>
         </message>

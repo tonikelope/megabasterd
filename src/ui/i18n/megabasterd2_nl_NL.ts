@@ -1082,6 +1082,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>(by tonikelope)</source>
+            <translation>(door tonikelope)</translation>
+        </message>
+        <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
             <translation>Andere gebruikers met toegang tot deze map kunnen mogelijk gedeeltelijk gedownloade bestanden lezen.</translation>
         </message>

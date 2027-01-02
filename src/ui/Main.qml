@@ -2278,7 +2278,7 @@ ApplicationWindow {
                     sourceSize.width: Math.ceil(Layout.preferredWidth * Screen.devicePixelRatio * window.interfaceScale * 2)
                     mipmap: true
                     fillMode: Image.PreserveAspectFit
-                    Accessible.name: "MegaBasterd2 by Tonikelope (again)"
+                    Accessible.name: "MegaBasterd2 " + qsTranslate("Main", "(by tonikelope)")
                 }
 
                 AppButton {

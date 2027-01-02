@@ -1082,6 +1082,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>(by tonikelope)</source>
+            <translation>(tekijä: tonikelope)</translation>
+        </message>
+        <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
             <translation>Muut käyttäjät, joilla on pääsy tähän kansioon, saattavat voida lukea keskeneräisiä latauksia.</translation>
         </message>

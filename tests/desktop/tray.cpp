@@ -157,6 +157,8 @@ struct TrayTest {
         const auto actions = menu.actions();
         if (actions.size() != 4 || !actions[2]->isSeparator()) return fail(__LINE__);
         menu.aboutToShow();
+        if (actions[0]->icon().isNull() || actions[1]->icon().isNull() || actions[3]->icon().isNull())
+            return fail(__LINE__);
         menu.setActiveAction(actions[0]);
         QEvent leave(QEvent::Leave);
         QCoreApplication::sendEvent(&menu, &leave);

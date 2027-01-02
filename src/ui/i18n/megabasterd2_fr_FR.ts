@@ -1082,6 +1082,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>(by tonikelope)</source>
+            <translation>(par tonikelope)</translation>
+        </message>
+        <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
             <translation>Les autres utilisateurs ayant accès à ce dossier pourraient lire les fichiers partiellement téléchargés.</translation>
         </message>

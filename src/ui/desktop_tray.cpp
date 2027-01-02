@@ -7,6 +7,7 @@
 #include <QGuiApplication>
 #include <QIcon>
 #include <QMenu>
+#include <QStyle>
 #include <QCursor>
 #include <QPainter>
 #include <QScreen>
@@ -79,7 +80,7 @@ private:
         const auto name = QStringLiteral("MegaBasterd2");
         label({53, 8, 224, 34}, name, 16, QFont::Bold, ink);
         const int byline = 59 + p.fontMetrics().horizontalAdvance(name);
-        label({byline, 9, 285 - byline, 34}, QStringLiteral("(by tonikelope)"), 13, QFont::Medium, muted);
+        label({byline, 9, 285 - byline, 34}, QCoreApplication::translate("Main", "(by tonikelope)"), 13, QFont::Medium, muted);
         label({289, 8, 63, 34}, QGuiApplication::applicationVersion(), 13, QFont::Medium, muted, Qt::AlignRight);
         p.setPen(line);
         p.drawLine(18, 49, 354, 49);
@@ -258,8 +259,8 @@ void DesktopTray::setEnabled(bool enabled)
 
 void DesktopTray::updateActivity(int downloads, const QString& downSpeed, int uploads, const QString& upSpeed, int readers)
 {
-    auto text = QStringLiteral("MegaBasterd2 (by tonikelope) - %1\n↓ %2  %3  /  %4\n↑ %5  %6  /  %7")
-        .arg(QGuiApplication::applicationVersion(), QCoreApplication::translate("QueueView", "Downloads"),
+    auto text = QStringLiteral("MegaBasterd2 %1 - %2\n↓ %3  %4  /  %5\n↑ %6  %7  /  %8")
+        .arg(QCoreApplication::translate("Main", "(by tonikelope)"), QGuiApplication::applicationVersion(), QCoreApplication::translate("QueueView", "Downloads"),
              QString::number(downloads), downSpeed, QCoreApplication::translate("QueueView", "Uploads"),
              QString::number(uploads), upSpeed);
     if (readers >= 0) text += QStringLiteral("\n▶ %1  %2  /  ✓").arg(QCoreApplication::translate("Main", "Streaming")).arg(readers);
@@ -346,10 +347,10 @@ void DesktopTray::createTray()
     });
     menu_ = std::make_unique<QMenu>();
     menu_->installEventFilter(this);
-    QAction* show = menu_->addAction(tr("Show"));
-    QAction* hide = menu_->addAction(tr("Hide"));
+    QAction* show = menu_->addAction(menu_->style()->standardIcon(QStyle::SP_TitleBarNormalButton), tr("Show"));
+    QAction* hide = menu_->addAction(menu_->style()->standardIcon(QStyle::SP_TitleBarMinButton), tr("Hide"));
     menu_->addSeparator();
-    QAction* quit = menu_->addAction(tr("Quit"));
+    QAction* quit = menu_->addAction(menu_->style()->standardIcon(QStyle::SP_DialogCloseButton), tr("Quit"));
     connect(show, &QAction::triggered, this, &DesktopTray::showWindow);
     connect(hide, &QAction::triggered, this, [this] {
         if (window_) {

@@ -90,7 +90,7 @@ Dialog {
             source: "assets/brand.png"
             fillMode: Image.PreserveAspectFit
             mipmap: true
-            Accessible.name: "MegaBasterd2 by Tonikelope (again)"
+            Accessible.name: "MegaBasterd2 " + qsTranslate("Main", "(by tonikelope)")
         }
 
         Label {

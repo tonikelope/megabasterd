@@ -1082,6 +1082,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>(by tonikelope)</source>
+            <translation>(ஆசிரியர்: tonikelope)</translation>
+        </message>
+        <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
             <translation>இந்தக் கோப்புறையை அணுகக்கூடிய பிற பயனர்கள் பகுதியளவு பதிவிறக்கிய கோப்புகளைப் படிக்கக்கூடும்.</translation>
         </message>

@@ -1082,6 +1082,10 @@
     <context>
         <name>Main</name>
         <message>
+            <source>(by tonikelope)</source>
+            <translation>(autorius: tonikelope)</translation>
+        </message>
+        <message>
             <source>Other users with access to this folder may be able to read partial downloads.</source>
             <translation>Kiti naudotojai, turintys prieigą prie šio aplanko, gali perskaityti iš dalies atsisiųstus failus.</translation>
         </message>

@@ -13,7 +13,7 @@ Menu {
         if (window && window.preferences) window.preferences.copySelection(field.selectedText)
         else field.copy()
     }
-    width: Math.max(220, widest.advanceWidth + 88)
+    width: Math.max(220, widest.advanceWidth + 115)
     TextMetrics {
         id: widest
         font.pixelSize: 14
@@ -24,6 +24,7 @@ Menu {
     background: Rectangle { radius: 9; color: menu.colors.surface; border.color: menu.colors.line }
     component Option: AppMenuItem {
         id: option
+        required property string symbol
         property string keyText
         width: menu.availableWidth
         implicitHeight: 33
@@ -37,7 +38,15 @@ Menu {
             color: option.enabled ? menu.colors.text : menu.colors.disabledText
             font.pixelSize: 14
             verticalAlignment: Text.AlignVCenter
-            leftPadding: 8
+            leftPadding: 35
+            AppIcon {
+                symbol: option.symbol
+                ink: option.enabled ? menu.colors.muted : menu.colors.disabledText
+                width: 17
+                height: 17
+                x: 8
+                anchors.verticalCenter: parent.verticalCenter
+            }
             rightPadding: 61
             elide: Text.ElideRight
             Text {
@@ -51,13 +60,13 @@ Menu {
         }
         opacity: enabled ? 1 : 0.62
     }
-    Option { objectName: "undoAction"; text: qsTr("Undo"); keyText: "Ctrl+Z"; enabled: !menu.field.readOnly && menu.field.canUndo; onTriggered: menu.field.undo() }
-    Option { objectName: "redoAction"; text: qsTr("Redo"); keyText: "Ctrl+Y"; enabled: !menu.field.readOnly && menu.field.canRedo; onTriggered: menu.field.redo() }
+    Option { symbol: "undo"; objectName: "undoAction"; text: qsTr("Undo"); keyText: "Ctrl+Z"; enabled: !menu.field.readOnly && menu.field.canUndo; onTriggered: menu.field.undo() }
+    Option { symbol: "redo"; objectName: "redoAction"; text: qsTr("Redo"); keyText: "Ctrl+Y"; enabled: !menu.field.readOnly && menu.field.canRedo; onTriggered: menu.field.redo() }
     MenuSeparator {}
-    Option { objectName: "cutAction"; text: qsTr("Cut"); keyText: "Ctrl+X"; enabled: !menu.secret && !menu.field.readOnly && menu.field.selectedText.length > 0; onTriggered: menu.field.cut() }
-    Option { objectName: "copyAction"; text: qsTr("Copy"); keyText: "Ctrl+C"; enabled: !menu.secret && menu.field.selectedText.length > 0; onTriggered: menu.copySelection() }
+    Option { symbol: "scissors"; objectName: "cutAction"; text: qsTr("Cut"); keyText: "Ctrl+X"; enabled: !menu.secret && !menu.field.readOnly && menu.field.selectedText.length > 0; onTriggered: menu.field.cut() }
+    Option { symbol: "copy"; objectName: "copyAction"; text: qsTr("Copy"); keyText: "Ctrl+C"; enabled: !menu.secret && menu.field.selectedText.length > 0; onTriggered: menu.copySelection() }
     Option {
-        objectName: "pasteAction"
+        symbol: "paste"; objectName: "pasteAction"
         text: qsTr("Paste")
         keyText: "Ctrl+V"
         // On Windows a busy clipboard can block each canPaste query. Hidden
@@ -66,5 +75,5 @@ Menu {
         onTriggered: menu.field.paste()
     }
     MenuSeparator {}
-    Option { objectName: "selectAllAction"; text: qsTr("Select all"); keyText: "Ctrl+A"; enabled: menu.field.length > 0; onTriggered: menu.field.selectAll() }
+    Option { symbol: "check"; objectName: "selectAllAction"; text: qsTr("Select all"); keyText: "Ctrl+A"; enabled: menu.field.length > 0; onTriggered: menu.field.selectAll() }
 }
