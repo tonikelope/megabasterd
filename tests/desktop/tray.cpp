@@ -93,18 +93,35 @@ struct TrayTest {
                 if (!hwnd) return fail(__LINE__);
                 const auto cursor = QCursor::pos();
                 const QRect arrow(cursor - QPoint(10, 10), QSize(20, 20));
-                tray.pollWindowsHover(cursor, arrow);
-                tray.pollWindowsHover(cursor, arrow);
+                tray.pollWindowsHover(cursor, arrow, u"Shell_TrayWnd");
+                tray.pollWindowsHover(cursor, arrow, u"Shell_TrayWnd");
                 if (tray.hover_->isActive() || tray.hovering_) return fail(__LINE__);
-                SendMessageW(hwnd, WM_APP + 101, 0, WM_MOUSEMOVE);
-                if (!tray.hover_->isActive() || tray.notifiedIcon_.isEmpty()) return fail(__LINE__);
-                QMetaObject::invokeMethod(tray.hover_, "timeout");
-                QMetaObject::invokeMethod(tray.hover_, "timeout");
-                if (!tray.card_ || !tray.card_->isVisible()) return fail(__LINE__);
-                tray.pollWindowsHover(cursor + QPoint(100, 100), arrow);
-                if (tray.card_->isVisible() || tray.hover_->isActive()) return fail(__LINE__);
+                // A synthetic callback must never turn an ordinary application
+                // window into an icon, even if the pointer stays completely still.
+                for (auto event : {UINT(WM_MOUSEMOVE), UINT(NIN_POPUPOPEN)}) {
+                    SendMessageW(hwnd, WM_APP + 101, 0, event);
+                    if (!tray.hover_->isActive()) return fail(__LINE__);
+                    tray.pollWindowsHover(cursor, tray.notifiedIcon_, u"Qt6101QWindowIcon");
+                    if (tray.hover_->isActive() || tray.hovering_ ||
+                        (tray.card_ && tray.card_->isVisible())) return fail(__LINE__);
+                }
+                for (QStringView surface : {u"Shell_TrayWnd", u"Shell_SecondaryTrayWnd",
+                                            u"NotifyIconOverflowWindow", u"TopLevelWindowForOverflowXamlIsland"}) {
+                    SendMessageW(hwnd, WM_APP + 101, 0, WM_MOUSEMOVE);
+                    if (!tray.hover_->isActive() || tray.notifiedIcon_.isEmpty()) return fail(__LINE__);
+                    const bool overflow = surface.contains(u"Overflow");
+                    tray.anchoredAtCursor_ = overflow;
+                    tray.notifiedIcon_ = overflow ? QRect(cursor - QPoint(5, 5), QSize(11, 11)) : arrow;
+                    const auto geometry = overflow ? QRect{} : arrow;
+                    tray.pollWindowsHover(cursor, geometry, surface);
+                    tray.pollWindowsHover(cursor, geometry, surface);
+                    if (!tray.card_ || !tray.card_->isVisible()) return fail(__LINE__);
+                    if (pass) tray.pollWindowsHover(cursor + QPoint(100, 100), geometry, surface);
+                    else tray.pollWindowsHover(cursor, geometry, u"Qt6101QWindowIcon");
+                    if (tray.card_->isVisible() || tray.hover_->isActive()) return fail(__LINE__);
+                }
             }
-            std::cout << "Tray HWND: arrow rejected, sent mouse event, card, departure and re-enable passed.\n";
+            std::cout << "Tray HWND: startup rejection, taskbars, overflow, departure and re-enable passed.\n";
         }
 #endif
         const auto bounds = QGuiApplication::primaryScreen()->availableGeometry();

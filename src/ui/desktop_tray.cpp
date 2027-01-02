@@ -127,6 +127,17 @@ struct DesktopTray::WindowsHover {
         if (handle) RemoveWindowSubclass(handle, callback, 1);
     }
 
+    static QString surfaceAtCursor() {
+        // Keep native hit testing in screen pixels, independent of Qt's per-screen scale.
+        POINT point{};
+        if (!GetCursorPos(&point)) return {};
+        const auto hit = WindowFromPoint(point);
+        const auto root = hit ? GetAncestor(hit, GA_ROOT) : nullptr;
+        wchar_t name[128]{};
+        if (!root || !GetClassNameW(root, name, 128)) return {};
+        return QString::fromWCharArray(name);
+    }
+
     static BOOL CALLBACK findWindow(HWND hwnd, LPARAM data) {
         wchar_t title[64]{};
         if (!GetWindowTextW(hwnd, title, 64) || wcscmp(title, L"QTrayIconMessageWindow") != 0)
@@ -174,9 +185,16 @@ struct DesktopTray::WindowsHover {
 
 void* DesktopTray::trayHandle() const { return nativeHover_->handle; }
 
-void DesktopTray::pollWindowsHover(const QPoint& cursor, const QRect& icon)
+void DesktopTray::pollWindowsHover(const QPoint& cursor, const QRect& icon, QStringView surface)
 {
-    if (!notifiedIcon_.contains(cursor) || (!anchoredAtCursor_ && icon != notifiedIcon_)) {
+    // Explorer can notify us while the pointer is over an unrelated window.
+    // Recheck at display time and while visible, including when a flyout closes
+    // without pointer movement. Qt may report the overflow arrow instead of the icon.
+    const bool taskbar = surface == u"Shell_TrayWnd" || surface == u"Shell_SecondaryTrayWnd";
+    const bool overflow = surface == u"NotifyIconOverflowWindow" ||
+                          surface == u"TopLevelWindowForOverflowXamlIsland";
+    if ((!taskbar && !overflow) || !notifiedIcon_.contains(cursor) ||
+        (!anchoredAtCursor_ && icon != notifiedIcon_)) {
         dismissCard();
         suppressed_ = false;
         return;
@@ -340,7 +358,7 @@ void DesktopTray::createTray()
         const auto cursor = QCursor::pos();
         const auto icon = tray_->geometry();
 #ifdef Q_OS_WIN
-        pollWindowsHover(cursor, icon);
+        pollWindowsHover(cursor, icon, WindowsHover::surfaceAtCursor());
 #else
         inspectHover(cursor, icon);
 #endif

@@ -43,7 +43,7 @@ private:
 #ifdef Q_OS_WIN
     struct WindowsHover;
     std::unique_ptr<WindowsHover> nativeHover_;
-    void pollWindowsHover(const QPoint& cursor, const QRect& icon);
+    void pollWindowsHover(const QPoint& cursor, const QRect& icon, QStringView surface);
     void* trayHandle() const;
     bool anchoredAtCursor_ = false;
     QRect notifiedIcon_;
