@@ -668,8 +668,8 @@
             <translation>Vaciar cuenta</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>Mostrar en carpeta</translation>
+            <source>Open folder in MEGA</source>
+            <translation>Abrir carpeta en MEGA</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>Importar TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 no es una aplicación oficial de MEGA, aunque utiliza el SDK oficial de MEGA.
-Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>MegaBasterd2 no es una aplicación oficial de MEGA, aunque utiliza el SDK oficial de MEGA.</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>Para usar MegaBasterd2 debes cumplir los Términos de Servicio de MEGA.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

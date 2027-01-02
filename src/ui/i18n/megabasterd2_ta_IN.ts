@@ -668,8 +668,8 @@
             <translation>கணக்கைக் காலிசெய்</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>கோப்புறையில் காட்டு</translation>
+            <source>Open folder in MEGA</source>
+            <translation>MEGA இல் கோப்புறையைத் திற</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>TXT ஐ இறக்குமதி செய்…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 என்பது MEGA இன் அதிகாரப்பூர்வச் செயலி அல்ல. இது MEGA இன் அதிகாரப்பூர்வ SDK ஐப் பயன்படுத்துகிறது.
-MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவை விதிமுறைகளைப் பின்பற்ற வேண்டும்.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>MegaBasterd2 என்பது MEGA இன் அதிகாரப்பூர்வச் செயலி அல்ல. இது MEGA இன் அதிகாரப்பூர்வ SDK ஐப் பயன்படுத்துகிறது.</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>MegaBasterd2 ஐப் பயன்படுத்த MEGA இன் சேவை விதிமுறைகளைப் பின்பற்ற வேண்டும்.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

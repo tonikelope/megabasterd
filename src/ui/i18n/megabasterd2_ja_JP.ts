@@ -668,8 +668,8 @@
             <translation>アカウントを空にする</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>フォルダーで表示</translation>
+            <source>Open folder in MEGA</source>
+            <translation>MEGA でフォルダーを開く</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>TXT をインポート…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 は MEGA の公式 SDK を使用していますが、MEGA の公式アプリではありません。
-MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してください。</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>MegaBasterd2 は MEGA の公式 SDK を使用していますが、MEGA の公式アプリではありません。</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>MegaBasterd2 を使用する際は、MEGA の利用規約を遵守してください。</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

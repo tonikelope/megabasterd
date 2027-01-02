@@ -668,8 +668,8 @@
             <translation>Maak rekening leeg</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>Wys in vouer</translation>
+            <source>Open folder in MEGA</source>
+            <translation>Maak vouer in MEGA oop</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>Voer TXT in…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 is nie ’n amptelike MEGA-toepassing nie. Dit gebruik die amptelike MEGA SDK.
-Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>MegaBasterd2 is nie ’n amptelike MEGA-toepassing nie. Dit gebruik die amptelike MEGA SDK.</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>Jy moet MEGA se diensvoorwaardes nakom om MegaBasterd2 te gebruik.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

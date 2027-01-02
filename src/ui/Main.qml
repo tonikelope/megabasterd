@@ -820,6 +820,7 @@ ApplicationWindow {
             if (target.node && !target.deletedFromMega) doctorTree.revealUpload(target.node)
         }
         ActionChoice {
+            symbol: resultMenu.target.node && !resultMenu.target.deletedFromMega ? "folder" : "accounts"
             objectName: "showUploadedItem"
             colors: theme
             text: resultMenu.target.node && !resultMenu.target.deletedFromMega ? qsTranslate("SavedFilesDialog", "Show in tree") + " / MegaDoctor"
@@ -827,6 +828,7 @@ ApplicationWindow {
             onTriggered: resultMenu.locate()
         }
         ActionChoice {
+            symbol: "link"
             objectName: "copyUploadedItem"
             colors: theme
             visible: !!resultMenu.target.node && !resultMenu.target.deletedFromMega
@@ -835,6 +837,7 @@ ApplicationWindow {
             onTriggered: resultMenu.copyLink()
         }
         ActionChoice {
+            symbol: "info"
             objectName: "copyUploadVideo"
             colors: theme
             visible: !!resultMenu.target.video
@@ -843,6 +846,7 @@ ApplicationWindow {
             onTriggered: window.transferController.copyResultVideo(resultMenu.target.id)
         }
         ActionChoice {
+            symbol: "mail"
             objectName: "historyCopyUploadEmail"
             colors: theme
             text: qsTranslate("QueueView", "Copy email address")
@@ -850,6 +854,7 @@ ApplicationWindow {
             onTriggered: window.transferController.copyResultEmail(resultMenu.target.email || window.uploadNames[resultMenu.target.key])
         }
         ActionChoice {
+            symbol: "clear"
             objectName: "deleteUploadedItem"
             colors: theme
             visible: !!resultMenu.target.node && !!resultMenu.target.key && !resultMenu.target.deletedFromMega

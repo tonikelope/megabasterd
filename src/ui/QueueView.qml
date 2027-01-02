@@ -394,12 +394,14 @@ ColumnLayout {
             popup(view, point.x, point.y)
         }
         Choice {
+            symbol: "mail"
             visible: !!ownerActions.owner
             objectName: "copyUploadEmail"
             text: qsTr("Copy email address")
             onTriggered: if (ownerActions.owner) view.copyEmail(ownerActions.owner)
         }
         Choice {
+            symbol: "accounts"
             visible: !!ownerActions.owner
             text: qsTr("Show account")
             onTriggered: {
@@ -408,6 +410,7 @@ ColumnLayout {
             }
         }
         Choice {
+            symbol: ownerActions.cleanup.enabled ? "backup" : "clear"
             objectName: "toggleUploadCleanup"
             visible: !!ownerActions.cleanup.id
             enabled: visible
@@ -417,6 +420,7 @@ ColumnLayout {
             onTriggered: view.uploadsModel.setUploadCleanup(ownerActions.cleanup.id, !ownerActions.cleanup.enabled)
         }
         Choice {
+            symbol: "info"
             visible: !!ownerActions.videoId
             enabled: visible
             text: qsTranslate("EditMenu", "Copy") + " / " + qsTranslate("VideoDetails", "Video metadata")

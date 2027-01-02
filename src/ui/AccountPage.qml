@@ -106,12 +106,14 @@ ColumnLayout {
             enabled: page.account.canUpload && nodeActions.revision === page.account.folderRevision
         }
         Option {
+            symbol: "copy"
             objectName: "copyDriveLinks"
             visible: nodeActions.options.copyRows.length > 0
             text: nodeActions.options.copyRows.length > 1 ? qsTr("Copy public links") : qsTr("Copy public link")
             onTriggered: page.account.copyLinks(nodeActions.options.copyRows, nodeActions.revision)
         }
         Option {
+            symbol: "link"
             objectName: "createDriveLinks"
             visible: nodeActions.options.createRows.length > 0
             text: nodeActions.options.createRows.length > 1 ? qsTr("Create public links") : qsTr("Create public link")
@@ -119,6 +121,7 @@ ColumnLayout {
                                            nodeActions.options.createLabels, false)
         }
         Option {
+            symbol: "unlink"
             objectName: "revokeDriveLinks"
             visible: nodeActions.options.revokeRows.length > 0
             text: nodeActions.options.revokeRows.length > 1 ? qsTr("Revoke public links") : qsTr("Revoke public link")
@@ -126,17 +129,20 @@ ColumnLayout {
                                            nodeActions.options.revokeLabels, true)
         }
         Option {
+            symbol: "check"
             objectName: "selectListedNodes"
             visible: rootFiles.count > 1 && page.checkedRows.size !== rootFiles.count
             text: qsTr("Select visible items")
             onTriggered: page.selectVisible()
         }
         Option {
+            symbol: "cancel"
             visible: page.checkedRows.size > 0
             text: qsTr("Clear selection")
             onTriggered: page.checkedRows = new Set()
         }
         ActionChoice {
+            symbol: "rename"
             visible: !nodeActions.multiple
             objectName: "renameNode"
             colors: page.colors
@@ -145,6 +151,7 @@ ColumnLayout {
             onTriggered: nameDialog.show(nodeActions.row, nodeActions.label, nodeActions.revision)
         }
         ActionChoice {
+            symbol: "document"
             colors: page.colors
             visible: !nodeActions.multiple
             objectName: "copyNodeName"
@@ -152,6 +159,7 @@ ColumnLayout {
             onTriggered: page.account.copyNode(nodeActions.row, nodeActions.revision, false)
         }
         ActionChoice {
+            symbol: "path"
             colors: page.colors
             visible: !nodeActions.multiple
             objectName: "copyNodePath"

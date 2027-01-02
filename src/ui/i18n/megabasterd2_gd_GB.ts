@@ -668,8 +668,8 @@
             <translation>Falamhaich an cunntas</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>Seall sa phasgan</translation>
+            <source>Open folder in MEGA</source>
+            <translation>Fosgail am pasgan ann am MEGA</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>Ion-phortaich TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>Chan e aplacaid oifigeil MEGA a th’ ann am MegaBasterd2. Cleachdaidh e SDK oifigeil MEGA.
-Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>Chan e aplacaid oifigeil MEGA a th’ ann am MegaBasterd2. Cleachdaidh e SDK oifigeil MEGA.</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>Feumaidh tu cumail ri teirmichean seirbheise MEGA gus MegaBasterd2 a chleachdadh.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

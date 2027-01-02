@@ -668,8 +668,8 @@
             <translation>Очистити обліковий запис</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>Показати в папці</translation>
+            <source>Open folder in MEGA</source>
+            <translation>Відкрити папку в MEGA</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>Імпорт TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 не є офіційним застосунком MEGA. Він використовує офіційний SDK MEGA.
-Для користування MegaBasterd2 потрібно дотримуватися умов надання послуг MEGA.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>MegaBasterd2 не є офіційним застосунком MEGA. Він використовує офіційний SDK MEGA.</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>Для користування MegaBasterd2 потрібно дотримуватися умов надання послуг MEGA.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

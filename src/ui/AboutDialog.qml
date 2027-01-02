@@ -245,14 +245,11 @@ Dialog {
                 }
             }
         }
-        AbstractButton {
-            id: terms
-            objectName: "megaTerms"
+        component NoticeLink: AbstractButton {
+            id: notice
+            required property url link
             Layout.fillWidth: true
-            Layout.topMargin: 7 * dialog.zoom
-            readonly property url link: "https://mega.io/terms"
             hoverEnabled: true
-            text: qsTranslate("Main", "MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.\nTo use MegaBasterd2, you must comply with MEGA’s Terms of Service.")
             Accessible.name: text
             Accessible.role: Accessible.Link
             onClicked: Qt.openUrlExternally(link)
@@ -260,12 +257,27 @@ Dialog {
             ToolTip.text: link.toString()
             HoverHandler { cursorShape: Qt.PointingHandCursor }
             contentItem: Label {
-                text: terms.text
+                text: notice.text
                 font.pixelSize: Math.max(12, Math.round(14 * dialog.zoom))
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
-                color: terms.hovered || terms.visualFocus ? dialog.colors.text : dialog.colors.muted
-                font.underline: terms.hovered || terms.visualFocus
+                color: notice.hovered || notice.visualFocus ? dialog.colors.text : dialog.colors.muted
+                font.underline: notice.hovered || notice.visualFocus
+            }
+        }
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.topMargin: 7 * dialog.zoom
+            spacing: 0
+            NoticeLink {
+                objectName: "megaSdk"
+                link: "https://github.com/meganz/sdk"
+                text: qsTranslate("Main", "MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.")
+            }
+            NoticeLink {
+                objectName: "megaTerms"
+                link: "https://mega.io/terms"
+                text: qsTranslate("Main", "To use MegaBasterd2, you must comply with MEGA’s Terms of Service.")
             }
         }
     }

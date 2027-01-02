@@ -668,8 +668,8 @@
             <translation>Изпразване на акаунта</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>Показване в папката</translation>
+            <source>Open folder in MEGA</source>
+            <translation>Отвори папката в MEGA</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>Импортиране от TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 не е официално приложение на MEGA. Използва официалния SDK на MEGA.
-За да използвате MegaBasterd2, трябва да спазвате условията за ползване на MEGA.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>MegaBasterd2 не е официално приложение на MEGA. Използва официалния SDK на MEGA.</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>За да използвате MegaBasterd2, трябва да спазвате условията за ползване на MEGA.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

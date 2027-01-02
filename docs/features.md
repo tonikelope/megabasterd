@@ -274,6 +274,8 @@ Each export produces a TXT file containing the protocol, host and port, without 
 
 - Open MegaDoctor to review the account table and the resizable file tree together. Select a row to browse its saved contents without signing in. Search by file or folder name or paste a list of public links. Each saved account is scanned once per search, using only the public identifiers. Check several results to copy paths or reveal them together in the account tree. Across accounts, you can copy the distinct email addresses. Temporary sessions keep their tree in memory until sign-out. Passwords stay hidden until explicitly revealed.
 
+- Right-click an item or use its **…** button for the same actions. **Open folder in MEGA** opens the containing folder in the connected MEGA account. For a folder, **Open folder** enters it directly. You can browse from there or upload to that location.
+
 ### Import and back up accounts
 
 - Use **Import accounts** for one or more existing accounts. Paste one `email#password` entry per line and edit before confirming. The editor displays the entered text. Closing it clears the draft and undo history. Only the first valid entry for each new email is added. New accounts are saved in the system credential store by default. Turn off **Remember passwords** to use them for this session only. If saving fails, the dialog stays open for a retry. Importing does not sign in.
@@ -328,6 +330,7 @@ The two removal actions require an idle app and confirmation by typing `MegaBast
 - The Windows portable launcher shows the app icon while extracting the runtime and dismisses it when the application draws its first frame.
 - Reopen the current window on a second launch of the same version. A different running build shows an exit prompt. Enable **Settings → General → Show icon in system tray** on supported desktops. Minimize or close to the tray and exit from its menu. Quitting with jobs in progress or on hold shows the download and upload counts. Cancel to leave both queues untouched or confirm to stop work and close after the workers finish.
 - When the app is hidden in the tray, receive a notification when a queue finishes. Nearby completions share one notification. If any transfer failed, the notification identifies the affected queue. Click the notification to reopen the window. **Exit when all transfers finish successfully** is off by default. It leaves the app open after failures or cancellations, during account checks and while links or dialogs are awaiting review.
+- **About** links separately to the [official MEGA SDK](https://github.com/meganz/sdk) and the [MEGA Terms of Service](https://mega.io/terms).
 - Open **About → Check for updates** to check manually. A yellow bell signals a new release. Choose **Install and restart** where supported or **Open release** for manual installation. Stop streaming and let pending work finish before restarting. See [updates](getting-started.md#updates).
 
 ### Preferences and diagnostics

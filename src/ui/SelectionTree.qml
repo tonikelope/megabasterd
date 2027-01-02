@@ -42,12 +42,14 @@ ListView {
         widthLimit: tree.width
         background: Rectangle { radius: 9; color: tree.colors.surface; border.color: tree.colors.line }
         ActionChoice {
+            symbol: "check"
             objectName: tree.prefix + "keepBranch"
             colors: tree.colors
             text: qsTranslate("PublicFolderPage", "Keep only this")
             onTriggered: if (nodeActions.row >= 0) tree.model.keepOnly(nodeActions.row)
         }
         ActionChoice {
+            symbol: "cancel"
             colors: tree.colors
             text: qsTranslate("PublicFolderPage", "Deselect")
             onTriggered: if (nodeActions.row >= 0) tree.model.setSelected(nodeActions.row, false)

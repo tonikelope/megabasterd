@@ -668,8 +668,8 @@
             <translation>Άδειασμα λογαριασμού</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>Εμφάνιση στον φάκελο</translation>
+            <source>Open folder in MEGA</source>
+            <translation>Άνοιγμα φακέλου στο MEGA</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>Εισαγωγή TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>Το MegaBasterd2 δεν είναι επίσημη εφαρμογή της MEGA. Χρησιμοποιεί το επίσημο SDK της MEGA.
-Για να χρησιμοποιήσετε το MegaBasterd2, πρέπει να τηρείτε τους όρους χρήσης της MEGA.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>Το MegaBasterd2 δεν είναι επίσημη εφαρμογή της MEGA. Χρησιμοποιεί το επίσημο SDK της MEGA.</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>Για να χρησιμοποιήσετε το MegaBasterd2, πρέπει να τηρείτε τους όρους χρήσης της MEGA.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

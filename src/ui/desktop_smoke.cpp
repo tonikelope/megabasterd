@@ -12708,9 +12708,14 @@ int main(int argc, char* argv[])
                 }
             };
             collect(collect, quickWindow->contentItem());
+            auto* sdkLink = window->findChild<QQuickItem*>("megaSdk");
+            if (!sdkLink || !sdkLink->isVisible() || sdkLink->property("link").toUrl() != QUrl("https://github.com/meganz/sdk") ||
+                !sdkLink->property("text").toString().endsWith("SDK oficial de MEGA."))
+                return fail("About SDK notice missing or linked to an unexpected domain");
             auto* terms = window->findChild<QQuickItem*>("megaTerms");
             if (!terms || !terms->isVisible() || terms->property("link").toUrl() != QUrl("https://mega.io/terms") ||
-                !terms->property("text").toString().contains("SDK oficial de MEGA.\nPara usar") ||
+                !terms->property("text").toString().startsWith("Para usar") ||
+                sdkLink->mapToScene({0, sdkLink->height()}).y() > terms->mapToScene({0, 0}).y() ||
                 terms->mapToScene({0, terms->height()}).y() > quickWindow->height())
                 return fail("About notice missing, clipped or linked to an unexpected domain");
             if (artwork.size() != 4) {

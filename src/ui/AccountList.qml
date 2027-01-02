@@ -158,6 +158,7 @@ Pane {
         padding: 4
         background: Rectangle { radius: 9; color: accountList.colors.surface; border.color: accountList.colors.controlLine }
         ActionChoice {
+            symbol: "open"
             objectName: "viewInBrowser"
             colors: accountList.colors
             text: qsTranslate("Main", "View in browser")
@@ -166,6 +167,7 @@ Pane {
             onTriggered: accountList.viewInBrowser(emailMenu.clickedAccount)
         }
         ActionChoice {
+            symbol: "mail"
             objectName: "readSelectedMailTm"
             colors: accountList.colors
             text: qsTranslate("DoctorTree", "Read emails") + " / " + accountList.book.mailbox.providerName +
@@ -173,11 +175,13 @@ Pane {
             onTriggered: accountList.readEmails(emailMenu.rows)
         }
         ActionChoice {
+            symbol: "copy"
             colors: accountList.colors
             text: qsTr("Copy email addresses")
             onTriggered: accountList.book.copyEmails(emailMenu.rows)
         }
         ActionChoice {
+            symbol: "backup"
             objectName: "accountMenuExport"
             colors: accountList.colors
             text: qsTranslate("AccountBackupDialog", "Export accounts") + "…"
@@ -185,18 +189,21 @@ Pane {
             onTriggered: accountList.exportAccounts(emailMenu.rows)
         }
         ActionChoice {
+            symbol: "link"
             objectName: "accountListCreateDriveLinks"
             colors: accountList.colors
             text: qsTranslate("LinkConfirmation", "Create public links") + "…"
             onTriggered: accountList.reviewLinks(emailMenu.rows, false)
         }
         ActionChoice {
+            symbol: "unlink"
             objectName: "accountListRevokeDriveLinks"
             colors: accountList.colors
             text: qsTranslate("LinkConfirmation", "Revoke public links") + "…"
             onTriggered: accountList.reviewLinks(emailMenu.rows, true)
         }
         ActionChoice {
+            symbol: "clear"
             objectName: "accountMenuEmpty"
             colors: accountList.colors
             text: qsTranslate("DoctorTree", "Empty account").toUpperCase() + "…"

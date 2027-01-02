@@ -668,8 +668,8 @@
             <translation>Tyhjennä tili</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>Näytä kansiossa</translation>
+            <source>Open folder in MEGA</source>
+            <translation>Avaa kansio MEGAssa</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>Tuo TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 käyttää MEGAn virallista SDK:ta, mutta se ei ole MEGAn virallinen sovellus.
-MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamista.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>MegaBasterd2 käyttää MEGAn virallista SDK:ta, mutta se ei ole MEGAn virallinen sovellus.</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>MegaBasterd2-sovelluksen käyttö edellyttää MEGAn käyttöehtojen noudattamista.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

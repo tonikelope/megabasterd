@@ -668,8 +668,8 @@
             <translation>清空账户</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>在文件夹中显示</translation>
+            <source>Open folder in MEGA</source>
+            <translation>在 MEGA 中打开文件夹</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>导入 TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 使用了 MEGA 官方 SDK，但并非 MEGA 官方应用。
-使用 MegaBasterd2 必须遵守 MEGA 的服务条款。</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>MegaBasterd2 使用了 MEGA 官方 SDK，但并非 MEGA 官方应用。</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>使用 MegaBasterd2 必须遵守 MEGA 的服务条款。</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>

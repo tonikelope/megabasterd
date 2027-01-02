@@ -468,11 +468,13 @@ Pane {
         padding: 4
         background: Rectangle { radius: 9; color: panel.colors.surface; border.color: panel.colors.controlLine }
         ActionChoice {
+            symbol: "settings"
             colors: panel.colors
             text: qsTr("Manage account")
             onTriggered: panel.openAccount()
         }
         ActionChoice {
+            symbol: "download"
             id: personalData
             objectName: "doctorPersonalData"
             colors: panel.colors
@@ -480,6 +482,7 @@ Pane {
             onTriggered: dataExport.open()
         }
         ActionChoice {
+            symbol: "unlock"
             objectName: "doctorMasterKey"
             colors: panel.colors
             text: qsTranslate("AccountSecurity", "Master key")
@@ -487,12 +490,14 @@ Pane {
             onTriggered: panel.accountAction("key", text)
         }
         ActionChoice {
+            symbol: "copy"
             colors: panel.colors
             text: qsTr("Copy all public links")
             enabled: !panel.account.busy
             onTriggered: panel.accountAction("copyAll", text)
         }
         ActionChoice {
+            symbol: "link"
             objectName: "panelCreateDriveLinks"
             colors: panel.colors
             text: qsTranslate("LinkConfirmation", "Create public links") + "…"
@@ -500,6 +505,7 @@ Pane {
             onTriggered: panel.accountAction("createAll", text)
         }
         ActionChoice {
+            symbol: "unlink"
             objectName: "panelRevokeDriveLinks"
             colors: panel.colors
             text: qsTranslate("LinkConfirmation", "Revoke public links") + "…"
@@ -507,6 +513,7 @@ Pane {
             onTriggered: panel.accountAction("revokeAll", text)
         }
         ActionChoice {
+            symbol: "mail"
             objectName: "readMailTm"
             colors: panel.colors
             text: qsTr("Read emails") + " / " + panel.book.mailbox.providerName
@@ -514,6 +521,7 @@ Pane {
             onTriggered: panel.readEmails([panel.account])
         }
         ActionChoice {
+            symbol: "clear"
             objectName: "emptyDoctorAccount"
             colors: panel.colors
             enabled: !panel.account.busy && !panel.account.uploadQueue.allocating
@@ -540,12 +548,14 @@ Pane {
             colors: panel.colors
         }
         Choice {
+            symbol: "folder"
             visible: menu.single
-            text: menu.single && !menu.request.folder ? qsTr("Show in folder") : qsTr("Open folder")
+            text: menu.single && !menu.request.folder ? qsTr("Open folder in MEGA") : qsTr("Open folder")
             enabled: menu.available
             onTriggered: panel.run("open", text, menu.request)
         }
         Choice {
+            symbol: "download"
             objectName: "doctorDownload"
             visible: menu.actionable
             text: qsTranslate("PublicFolderPage", "Download")
@@ -553,6 +563,7 @@ Pane {
             onTriggered: panel.run("download", text, menu.request)
         }
         Choice {
+            symbol: "rename"
             objectName: "doctorRename"
             visible: menu.single
             text: qsTranslate("AccountPage", "Rename")
@@ -560,6 +571,7 @@ Pane {
             onTriggered: panel.run("rename", text, menu.request)
         }
         Choice {
+            symbol: "folder-add"
             objectName: "doctorCreateFolder"
             visible: menu.single && menu.request.folder
             text: qsTranslate("AccountPage", "Create folder")
@@ -567,6 +579,7 @@ Pane {
             onTriggered: panel.run("mkdir", text, menu.request)
         }
         Choice {
+            symbol: "copy"
             objectName: "doctorCopy"
             visible: menu.actionable
             text: qsTr("Copy to…")
@@ -574,6 +587,7 @@ Pane {
             onTriggered: panel.run("copy", text, menu.request)
         }
         Choice {
+            symbol: "move"
             objectName: "doctorMove"
             visible: menu.actionable
             text: qsTr("Move to…")
@@ -581,6 +595,7 @@ Pane {
             onTriggered: panel.run("move", text, menu.request)
         }
         Choice {
+            symbol: "link"
             objectName: "doctorCreateLinks"
             visible: menu.actionable && menu.request.privateItems.length > 0
             text: menu.actionable && menu.request.privateItems.length === 1 ? qsTranslate("AccountPage", "Create public link")
@@ -589,6 +604,7 @@ Pane {
             onTriggered: panel.run("create", text, menu.request)
         }
         Choice {
+            symbol: "copy"
             objectName: "doctorCopyLinks"
             visible: menu.actionable && menu.request.shared.length > 0
             text: menu.actionable && menu.request.shared.length === 1 ? qsTranslate("AccountPage", "Copy public link")
@@ -597,6 +613,7 @@ Pane {
             onTriggered: panel.run("links", text, menu.request)
         }
         Choice {
+            symbol: "unlink"
             objectName: "doctorRevokeLinks"
             visible: menu.actionable && menu.request.shared.length > 0
             text: menu.actionable && menu.request.shared.length === 1 ? qsTranslate("AccountPage", "Revoke public link")
@@ -605,6 +622,7 @@ Pane {
             onTriggered: panel.run("revoke", text, menu.request)
         }
         Choice {
+            symbol: "clear"
             objectName: "doctorDelete"
             visible: menu.actionable
             text: qsTr("Delete")
@@ -618,21 +636,25 @@ Pane {
             contentItem: Rectangle { implicitHeight: 1; color: panel.colors.line }
         }
         Choice {
+            symbol: "path"
             objectName: "copyTreePaths"
             text: menu.oneSelected ? qsTranslate("AccountPage", "Copy path") : qsTr("Copy paths")
             onTriggered: panel.book.copyItems(panel.selection.selectedIndexes, "paths")
         }
         Choice {
+            symbol: "document"
             text: menu.oneSelected ? qsTranslate("AccountPage", "Copy name") : qsTr("Copy names")
             onTriggered: panel.book.copyItems(panel.selection.selectedIndexes, "names")
         }
         Choice {
+            symbol: "hash"
             objectName: "copyTreeNodeId"
             visible: menu.handle
             text: qsTr("Copy node ID")
             onTriggered: panel.book.copyItems(panel.selection.selectedIndexes, "node")
         }
         Choice {
+            symbol: "hash"
             objectName: "copyTreeLinkId"
             visible: menu.link
             text: qsTr("Copy public link ID")

@@ -668,8 +668,8 @@
             <translation>Vyprázdniť účet</translation>
         </message>
         <message>
-            <source>Show in folder</source>
-            <translation>Zobraziť v priečinku</translation>
+            <source>Open folder in MEGA</source>
+            <translation>Otvoriť priečinok v MEGA</translation>
         </message>
         <message>
             <source>Delete</source>
@@ -1758,10 +1758,12 @@
             <translation>Importovať TXT…</translation>
         </message>
         <message>
-            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.
-To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
-            <translation>MegaBasterd2 nie je oficiálna aplikácia MEGA. Používa oficiálny SDK MEGA.
-Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</translation>
+            <source>MegaBasterd2 is not an official MEGA app, although it uses the official MEGA SDK.</source>
+            <translation>MegaBasterd2 nie je oficiálna aplikácia MEGA. Používa oficiálny SDK MEGA.</translation>
+        </message>
+        <message>
+            <source>To use MegaBasterd2, you must comply with MEGA’s Terms of Service.</source>
+            <translation>Pri používaní MegaBasterd2 musíte dodržiavať podmienky služby MEGA.</translation>
         </message>
         <message>
             <source>Use direct MEGA quota first</source>
