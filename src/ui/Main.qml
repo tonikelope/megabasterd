@@ -3353,15 +3353,17 @@ ApplicationWindow {
                                         Layout.maximumWidth: theme.settingsLaneWidth
                                         Layout.alignment: Qt.AlignLeft
                                         spacing: 5
+                                        AppButton {
+                                            objectName: "loadTranslation"
+                                            Layout.alignment: Qt.AlignHCenter
+                                            colors: theme
+                                            text: qsTr("Load translation") + " (.qm)"
+                                            helpText: qsTr("Only load translation files you trust.")
+                                            onClicked: translationPicker.open()
+                                        }
                                         RowLayout {
                                             Layout.fillWidth: true
-                                            AppButton {
-                                                objectName: "loadTranslation"
-                                                colors: theme
-                                                text: qsTr("Load translation") + " (.qm)"
-                                                helpText: qsTr("Only load translation files you trust.")
-                                                onClicked: translationPicker.open()
-                                            }
+                                            visible: window.preferences.translationFile.length > 0
                                             Label {
                                                 Layout.fillWidth: true
                                                 Layout.minimumWidth: 0
@@ -3408,6 +3410,7 @@ ApplicationWindow {
                                                       : window.preferences.translationFile.length ? qsTr("Only load translation files you trust.") : ""
                                         }
                                     }
+                                    SettingsLine {}
                                     RowLayout {
                                         Layout.fillWidth: true
                                         Layout.maximumWidth: theme.settingsLaneWidth

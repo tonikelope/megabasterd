@@ -12679,6 +12679,11 @@ int main(int argc, char* argv[])
                     return fail("A Spanish settings tab is missing or clipped at maximum zoom");
                 }
             }
+            auto* loadTranslationButton = window->findChild<QQuickItem*>("loadTranslation");
+            if (!loadTranslationButton || !loadTranslationButton->parentItem() ||
+                std::abs(2 * loadTranslationButton->x() + loadTranslationButton->width() -
+                         loadTranslationButton->parentItem()->width()) > 1)
+                return fail("Load translation button is not centered");
             for (const auto& name : {QStringLiteral("appearancePicker"), QStringLiteral("resetZoom")}) {
                 auto* const item = window->findChild<QQuickItem*>(name);
                 if (!item || item->mapRectToScene(item->boundingRect()).right() > quickWindow->width()) {
