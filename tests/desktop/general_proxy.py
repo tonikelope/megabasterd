@@ -1,4 +1,4 @@
-"""Verify the actual handshake, authentication and route of each general proxy."""
+"""Verify the actual handshake, authentication and route of each global proxy."""
 import asyncio
 import os
 from pathlib import Path

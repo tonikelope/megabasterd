@@ -1182,8 +1182,8 @@
             <translation>Vekil sunucu sınanıyor…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Genel vekil sunucu</translation>
+            <source>Global proxy</source>
+            <translation>Küresel vekil sunucu</translation>
         </message>
         <message>
             <source>Direct connection</source>

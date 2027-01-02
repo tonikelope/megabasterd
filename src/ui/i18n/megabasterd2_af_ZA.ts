@@ -1182,8 +1182,8 @@
             <translation>Toets tans die instaanbediener…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Algemene instaanbediener</translation>
+            <source>Global proxy</source>
+            <translation>Globale instaanbediener</translation>
         </message>
         <message>
             <source>Direct connection</source>

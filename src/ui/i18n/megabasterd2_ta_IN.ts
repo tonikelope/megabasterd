@@ -1182,8 +1182,8 @@
             <translation>ப்ராக்ஸி சோதிக்கப்படுகிறது…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>பொது ப்ராக்ஸி</translation>
+            <source>Global proxy</source>
+            <translation>உலகளாவிய ப்ராக்ஸி</translation>
         </message>
         <message>
             <source>Direct connection</source>

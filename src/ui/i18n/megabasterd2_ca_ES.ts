@@ -1182,8 +1182,8 @@
             <translation>S’està provant el servidor intermediari…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Servidor intermediari general</translation>
+            <source>Global proxy</source>
+            <translation>Servidor intermediari global</translation>
         </message>
         <message>
             <source>Direct connection</source>

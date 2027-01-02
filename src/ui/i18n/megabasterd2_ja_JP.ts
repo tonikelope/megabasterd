@@ -1182,8 +1182,8 @@
             <translation>プロキシをテスト中…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>汎用プロキシ</translation>
+            <source>Global proxy</source>
+            <translation>グローバルプロキシ</translation>
         </message>
         <message>
             <source>Direct connection</source>

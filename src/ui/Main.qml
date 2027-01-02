@@ -3570,7 +3570,7 @@ ApplicationWindow {
                                         visible: !!window.streaming
                                         checkable: true
                                         checked: false
-                                        text: qsTr("General proxy")
+                                        text: qsTr("Global proxy")
                                         symbol: checked ? "up" : "chevron"
                                     }
                                     ColumnLayout {

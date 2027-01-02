@@ -1182,8 +1182,8 @@
             <translation>Проверка прокси…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Общий прокси</translation>
+            <source>Global proxy</source>
+            <translation>Глобальный прокси</translation>
         </message>
         <message>
             <source>Direct connection</source>

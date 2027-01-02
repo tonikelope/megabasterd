@@ -1182,8 +1182,8 @@
             <translation>Tikrinamas tarpinis serveris…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Bendrasis tarpinis serveris</translation>
+            <source>Global proxy</source>
+            <translation>Visuotinis tarpinis serveris</translation>
         </message>
         <message>
             <source>Direct connection</source>

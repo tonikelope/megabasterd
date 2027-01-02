@@ -1182,8 +1182,8 @@
             <translation>Tester proxy…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Generel proxy</translation>
+            <source>Global proxy</source>
+            <translation>Global proxy</translation>
         </message>
         <message>
             <source>Direct connection</source>

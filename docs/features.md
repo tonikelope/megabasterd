@@ -10,7 +10,7 @@
 | :--- | :--- |
 | [Downloads](#downloads-and-folders) | Extract MEGA and MegaCrypter links, open DLC containers, select files in a folder tree or watch a folder for TXT link lists. |
 | [Streaming](#streaming) | Play individual videos or numbered parts through a local URL. |
-| [General proxy](#general-proxy) | Test a profile and choose which services use it. |
+| [Global proxy](#global-proxy) | Test a profile and choose which services use it. |
 | [SmartProxy](#smartproxy) | Test saved routes, understand rankings and cooldowns, and export working proxies. |
 | [Uploads](#uploads-and-automatic-allocation) | Choose a destination or let MegaDoctor find space. Distribute large folders, split individual files and send an optional SHA-1 checksum with the first part. |
 | [Transfers](#transfers-and-queue-recovery) | See sizes, progress and speeds per transfer. Monitor both directions from the tray, reorder jobs and pause individual transfers. |
@@ -119,19 +119,19 @@ The server listens on the local machine only. Choose a local port (default 8181)
 - Stop streaming before editing the input. If the port is busy, choose another available port, restart streaming and copy the new URL. Previous URLs expire when streaming stops.
 - For a failed multipart video, check the base names and numbering. Try one complete standalone video to distinguish problems opening the source from problems with the parts.
 
-## General proxy
+## Global proxy
 
 In **Settings → General**, save a named HTTP, HTTPS, SOCKS5 or SOCKS4a endpoint, select the profile and scope, then choose **Apply**. The yellow PROXY label shows which route new requests use. Downloads and uploads have separate indicators on their tabs. Saving a profile does not activate it. Active transfers retain their previous route. A new player request uses the new streaming route. Passwords use the system credential store. Re-enter a saved password when editing a profile. Choose the direct connection to disable the profile.
 
-Choose **New** or **Edit**, then **Test** to check HTTPS access to mega.nz with the current form values. You can cancel the check without applying the profile. The general proxy test uses the SmartProxy timeout and leaves its ranking unchanged. It does not create or download a test file. To reuse a saved password, leave the server, port, user and protocol unchanged. SOCKS5 uses remote DNS. SOCKS4a accepts a user ID without a password.
+Choose **New** or **Edit**, then **Test** to check HTTPS access to mega.nz with the current form values. You can cancel the check without applying the profile. The global proxy test uses the SmartProxy timeout and leaves its ranking unchanged. It does not create or download a test file. To reuse a saved password, leave the server, port, user and protocol unchanged. SOCKS5 uses remote DNS. SOCKS4a accepts a user ID without a password.
 
-The **General proxy** section starts collapsed. Expand it in General settings to view or edit the connection. Collapsing the section leaves routing unchanged. New profiles start with routing disabled. Choose **Downloads**, **Uploads**, **MegaDoctor**, **Streaming** and **Misc** independently. **ALL** locks all five switches on until you switch it off, then restores your individual choices. Misc uses libcurl with or without a proxy for updates, mail.tm, automation HTTP requests, DLC requests and remote proxy lists. Account sign-in and browsing follow MegaDoctor. When uploads need a different route, each job opens a separate SDK session using the signed-in account.
+The **Global proxy** section starts collapsed. Expand it in General settings to view or edit the connection. Collapsing the section leaves routing unchanged. New profiles start with routing disabled. Choose **Downloads**, **Uploads**, **MegaDoctor**, **Streaming** and **Misc** independently. **ALL** locks all five switches on until you switch it off, then restores your individual choices. Misc uses libcurl with or without a proxy for updates, mail.tm, automation HTTP requests, DLC requests and remote proxy lists. Account sign-in and browsing follow MegaDoctor. When uploads need a different route, each job opens a separate SDK session using the signed-in account.
 
 For eligible anonymous download and streaming data, [SmartProxy](#smartproxy) takes priority when enabled.
 
 ## SmartProxy
 
-Open **Settings → SmartProxy**. Use only proxies you are authorized to use. The [general proxy test](#general-proxy) checks a single profile separately.
+Open **Settings → SmartProxy**. Use only proxies you are authorized to use. The [global proxy test](#global-proxy) checks a single profile separately.
 
 ### Add and refresh proxies
 
@@ -305,7 +305,7 @@ Each export produces a TXT file containing the protocol, host and port, without 
 ### Mail, browser and recovery keys
 
 - For existing [Mail.tm](https://mail.tm/) mailboxes, select accounts and right-click a selected row, then choose **Read emails**. The app fetches the provider’s public domain list without sending account names. An unlisted domain can still belong to an older mailbox. Open each mailbox with its own password or explicitly choose **Use saved password** when both services use the same credentials.
-- Choose **Opened inboxes** to read the authorized mailboxes together, grouped in selection order. The button counts opened and selected mailboxes. The reader processes two inboxes concurrently and limits combined output to 8,388,608 UTF-16 code units. **Copy all** copies the plain-text result. Closing the dialog discards its temporary tokens and message text. Mailbox requests follow the general proxy when **Misc** or **ALL** is enabled.
+- Choose **Opened inboxes** to read the authorized mailboxes together, grouped in selection order. The button counts opened and selected mailboxes. The reader processes two inboxes concurrently and limits combined output to 8,388,608 UTF-16 code units. **Copy all** copies the plain-text result. Closing the dialog discards its temporary tokens and message text. Mailbox requests follow the global proxy when **Misc** or **ALL** is enabled.
 - Right-click an account and choose **View in browser** to open that account in a private MEGA window. This uses a separate web session from the SDK. It requires a working sign-in. Close the window to discard local browser data.
 - Use the account menu to view a recovery key after confirming the signed-in account’s password. The key hides on focus loss or after 30 seconds. Complete personal data exports on MEGA. Opening a browser window does not confirm that an export completed.
 
@@ -407,7 +407,7 @@ Each webhook sends one GET to the entered URL with no appended account or file d
 <details>
 <summary><strong>When does SmartProxy apply?</strong></summary>
 
-[SmartProxy](#smartproxy) applies to eligible anonymous MEGA and MegaCrypter download and streaming data. Account transfers and uploads follow the [general proxy](#general-proxy) settings. Set the default for new downloads under **Settings → SmartProxy** or override it in the batch. Streaming has its own switch.
+[SmartProxy](#smartproxy) applies to eligible anonymous MEGA and MegaCrypter download and streaming data. Account transfers and uploads follow the [global proxy](#global-proxy) settings. Set the default for new downloads under **Settings → SmartProxy** or override it in the batch. Streaming has its own switch.
 
 </details>
 

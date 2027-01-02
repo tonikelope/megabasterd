@@ -15,7 +15,7 @@ Download the matching package from [GitHub Releases](https://github.com/tonikelo
 - **Download** — Choose **New download** or press `Ctrl+L`. Paste links or a block of text, review the selection and start the queue.
 - **Upload** — Import your accounts in **MegaDoctor**. Drop files or a folder onto **Transfers → Uploads** and review the destination.
 - **Play a video** — Open [Streaming](features.md#streaming), paste the links, activate streaming and copy the URL into a player on the same machine. Leave MegaBasterd2 running.
-- **Route uploads through a proxy** — In [General settings](features.md#general-proxy), select a profile, turn off **All**, enable **Uploads** and apply. Leave other switches off for uploads only.
+- **Route uploads through a proxy** — In [General settings](features.md#global-proxy), select a profile, turn off **All**, enable **Uploads** and apply. Leave other switches off for uploads only.
 - **Find a result** — Open **History** to locate a file, copy its link or retry a transfer. For uploads, you can jump to the destination account.
 
 > [!IMPORTANT]

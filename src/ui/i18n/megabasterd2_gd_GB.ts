@@ -1182,8 +1182,8 @@
             <translation>A’ dèanamh deuchainn air a’ phrogsaidh...</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Progsaidh coitcheann</translation>
+            <source>Global proxy</source>
+            <translation>Progsaidh uile-choitcheann</translation>
         </message>
         <message>
             <source>Direct connection</source>

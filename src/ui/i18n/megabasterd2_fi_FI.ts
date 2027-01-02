@@ -1182,8 +1182,8 @@
             <translation>Testataan välityspalvelinta...</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Yleinen välityspalvelin</translation>
+            <source>Global proxy</source>
+            <translation>Globaali välityspalvelin</translation>
         </message>
         <message>
             <source>Direct connection</source>

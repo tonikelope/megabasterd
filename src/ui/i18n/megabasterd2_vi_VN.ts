@@ -1182,8 +1182,8 @@
             <translation>Đang kiểm tra proxy...</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Proxy chung</translation>
+            <source>Global proxy</source>
+            <translation>Proxy toàn cục</translation>
         </message>
         <message>
             <source>Direct connection</source>

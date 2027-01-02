@@ -7603,7 +7603,7 @@ int main(int argc, char* argv[])
             if (!settings.choose(n - 4, false, 1) || network.proxied() ||
                 !service::detail::dataProxy() || !service::detail::dataProxy()->endpoint.uri().starts_with(protocol.toStdString() + "://") ||
                 !settings.choose(n - 4, true, 0) || !network.proxied() || !settings.choose(-1, false, 0))
-                return fail("General proxy scope or protocol lost");
+                return fail("Global proxy scope or protocol lost");
             const auto result = test(protocol, port, pass, false);
             if (!result.startsWith("✓") || settings.selected() != -1 || network.proxied()) {
                 std::cerr << protocol.toStdString() << " probe: " << result.toStdString() << '\n';
@@ -7620,7 +7620,7 @@ int main(int argc, char* argv[])
             service::detail::publishProxy({}, 0);
         }
         if (!test("http", args.at(3).toInt(), "wrong", false).contains("407"))
-            return fail("General proxy authentication rejection lost");
+            return fail("Global proxy authentication rejection lost");
         QTcpServer stalled;
         if (!stalled.listen(QHostAddress::LocalHost)) return EXIT_FAILURE;
         if (!test("http", stalled.serverPort(), "pass", true).isEmpty()) return fail("Cancelled test returned a result");
@@ -9207,11 +9207,11 @@ int main(int argc, char* argv[])
                     auto* master = window->findChild<QQuickItem*>("generalProxyAll");
                     auto* fold = window->findChild<QQuickItem*>("generalProxyTitle");
                     if (!fold || !master || master->isVisible() || fold->property("checked").toBool() ||
-                        !QMetaObject::invokeMethod(fold, "click")) return fail("General proxy must start collapsed");
+                        !QMetaObject::invokeMethod(fold, "click")) return fail("Global proxy must start collapsed");
                     QCoreApplication::processEvents();
                     quickWindow->grabWindow();
                     if (!master->isVisible() || !master->isEnabled() || master->property("checked").toBool())
-                        return fail("General proxy must start disabled");
+                        return fail("Global proxy must start disabled");
                     const auto controls = master->parentItem()->childItems();
                     QList<QQuickItem*> switches;
                     for (auto* child : controls)
@@ -9239,7 +9239,7 @@ int main(int argc, char* argv[])
                     if (!QMetaObject::invokeMethod(fold, "click") || master->isVisible() ||
                         !QMetaObject::invokeMethod(fold, "click") || !master->isVisible() ||
                         !switches[3]->property("checked").toBool())
-                        return fail("Collapsing general proxy changed the selection");
+                        return fail("Collapsing global proxy changed the selection");
                     const auto profileData = window->property("streaming");
                     window->setProperty("streaming",QVariant::fromValue(static_cast<QObject*>(nullptr)));
                     QCoreApplication::processEvents();
@@ -9258,19 +9258,19 @@ int main(int argc, char* argv[])
                     auto* probeDialog = window->findChild<QObject*>("generalProxyTestDialog");
                     if (!protocolBox || protocolBox->property("count").toInt() != 4 ||
                         !hostField || !portField || !probeButton || !probeDialog)
-                        return fail("Incomplete general proxy form");
+                        return fail("Incomplete global proxy form");
                     hostField->setProperty("text", "127.0.0.1");
                     portField->setProperty("text", QString::number(silentProxy.serverPort()));
                     QCoreApplication::processEvents();
                     if (!QMetaObject::invokeMethod(probeButton, "click") || !probeDialog->property("pending").toBool())
-                        return fail("General proxy test did not start");
+                        return fail("Global proxy test did not start");
                     QCoreApplication::processEvents();
                     auto* probeTitle = probeDialog->findChild<QObject*>("generalProxyTestTitle");
                     auto* probeBar = probeDialog->findChild<QObject*>("generalProxyBar");
                     if (!probeTitle || probeTitle->property("text").toString() != QCoreApplication::translate("Main", "Testing proxy…") ||
                         !probeBar || !probeBar->property("indeterminate").toBool() ||
                         !QMetaObject::invokeMethod(probeDialog, "reject"))
-                        return fail("Missing translated general proxy test progress or cancel");
+                        return fail("Missing translated global proxy test progress or cancel");
                     QElapsedTimer probeTimer;
                     probeTimer.start();
                     while (probeDialog->property("pending").toBool() && probeTimer.elapsed() < 4000)

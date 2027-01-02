@@ -375,7 +375,7 @@ void mergeProxies(const Snapshot& current, Snapshot& incoming, const QDir& stage
     for (auto it = localTests.begin(); it != localTests.end(); ++it) results.insert(it.key(), it.value());
     incoming.files.insert(tests, QJsonDocument(results).toJson(QJsonDocument::Compact));
 
-    // Keep local general proxy profiles by identity and name.
+    // Keep local global proxy profiles by identity and name.
     const QString network = "network.ini";
     if (current.files.contains(network)) {
         const auto local = stage.filePath("current.ini"), next = stage.filePath(network);

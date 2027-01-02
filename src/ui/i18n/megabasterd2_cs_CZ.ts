@@ -1182,8 +1182,8 @@
             <translation>Testování proxy serveru…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Obecný proxy server</translation>
+            <source>Global proxy</source>
+            <translation>Globální proxy server</translation>
         </message>
         <message>
             <source>Direct connection</source>

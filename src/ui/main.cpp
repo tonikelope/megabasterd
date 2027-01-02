@@ -390,7 +390,7 @@ int main(int argc, char* argv[])
                 auto* all = root->findChild<QObject*>(QStringLiteral("generalProxyAll"));
                 auto* list = root->findChild<QObject*>(QStringLiteral("generalProxyList"));
                 return title && all && list &&
-                    title->property("text").toString() == QCoreApplication::translate("Main", "General proxy") &&
+                    title->property("text").toString() == QCoreApplication::translate("Main", "Global proxy") &&
                     all->property("text").toString() == QCoreApplication::translate("Main", "All") &&
                     list->property("currentText").toString() == QCoreApplication::translate("Main", "Direct connection");
             };

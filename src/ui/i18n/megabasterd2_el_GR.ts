@@ -1182,8 +1182,8 @@
             <translation>Δοκιμή διακομιστή μεσολάβησης...</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Γενικός διακομιστής μεσολάβησης</translation>
+            <source>Global proxy</source>
+            <translation>Καθολικός διακομιστής μεσολάβησης</translation>
         </message>
         <message>
             <source>Direct connection</source>

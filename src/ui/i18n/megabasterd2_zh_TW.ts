@@ -1182,8 +1182,8 @@
             <translation>正在測試代理伺服器…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>一般代理伺服器</translation>
+            <source>Global proxy</source>
+            <translation>全域代理伺服器</translation>
         </message>
         <message>
             <source>Direct connection</source>

@@ -549,7 +549,7 @@ with tempfile.TemporaryDirectory() as work, LoopbackServer(("127.0.0.1", 0), Ser
                     sock.bind(("127.0.0.1", 0))
                     port = sock.getsockname()[1]
                 flag = pathlib.Path(work, "url")
-                print("Streaming: proxy route", bool(route), "general proxy", bool(general), flush=True)
+                print("Streaming: proxy route", bool(route), "global proxy", bool(general), flush=True)
                 proc = subprocess.Popen([sys.argv[2], "--stream", origin, str(port), str(route), str(flag), str(general)])
                 try:
                     startup = process_timeout(12.5)

@@ -1182,8 +1182,8 @@
             <translation>Test del proxy in corso…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Proxy generale</translation>
+            <source>Global proxy</source>
+            <translation>Proxy globale</translation>
         </message>
         <message>
             <source>Direct connection</source>

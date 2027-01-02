@@ -1182,8 +1182,8 @@
             <translation>Proxy tesztelése…</translation>
         </message>
         <message>
-            <source>General proxy</source>
-            <translation>Általános proxy</translation>
+            <source>Global proxy</source>
+            <translation>Globális proxy</translation>
         </message>
         <message>
             <source>Direct connection</source>
